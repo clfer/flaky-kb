@@ -1,6 +1,7 @@
 {
  "maker-ci-error": "maker-bundle",
  "maker-data-provider": "maker-bundle",
+ "maker-docker-pull": "maker-bundle",
  "maker-infra-not-ci-error": "maker-bundle",
  "maker-nested": "maker-bundle",
  "maker-skipped": "maker-bundle",

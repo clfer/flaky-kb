@@ -11,12 +11,13 @@
 | owner | — |
 | board record | — (not picked) |
 | branches | 1.x |
-| first / last seen | 2026-11-12 / 2026-11-12 |
+| first / last seen | 2026-09-12 / 2026-11-12 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [34662844143](https://github.com/symfony/maker-bundle/actions/runs/34662844143) | [103468755986](https://github.com/symfony/maker-bundle/actions/runs/34662844143/job/103468755986) | 1.x | PHP 8.4 + @^8 highest deps | f4fd5834da | 2026-09-12 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "php bin/console make:webhook remote_service --no-interaction --no-ansi" exceeded the  |
 | [43246166448](https://github.com/symfony/maker-bundle/actions/runs/43246166448) | [131279271961](https://github.com/symfony/maker-bundle/actions/runs/43246166448/job/131279271961) | 1.x | Testing on Windows (8.2, highest) | 199e058785 | 2026-11-12 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "php bin/console make:webhook remote_service --no-interaction --no-ansi" exceeded the  |
 
 ## Notes, links and fix status
@@ -31,5 +32,5 @@
 - Base branch to try: **1.x** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:tests/Maker/MakeWebhookTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `tests/Maker/MakeWebhookTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testExecute@it_makes_webhook_non_interactively#a8a327f5' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

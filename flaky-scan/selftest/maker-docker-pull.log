@@ -1,0 +1,7 @@
+2026-10-09T21:33:36.1443772Z ##[group]Starting mercure service container
+2026-10-09T21:33:36.1459598Z ##[command]/usr/bin/docker pull dunglas/mercure
+2026-10-09T21:33:36.1543559Z Using default tag: latest
+2026-10-09T21:33:38.7013375Z Error response from daemon: toomanyrequests: You have reached your unauthenticated pull rate limit. https://www.docker.com/increase-rate-limit
+2026-10-09T21:33:38.7040440Z ##[warning]Docker pull failed with exit code 1, back off 3.907 seconds before retry.
+2026-10-09T21:34:16.6058420Z Error response from daemon: Head "https://registry-1.docker.io/v2/dunglas/mercure/manifests/latest": Get "https://auth.docker.io/token?account=githubactions&scope=repository%3Adunglas%2Fmercure%3Apull&service=registry.docker.io": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-10-09T21:34:16.6136725Z ##[error]Docker pull failed with exit code 1
