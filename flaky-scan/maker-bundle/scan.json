@@ -1,0 +1,20 @@
+{
+ "repo": "symfony/maker-bundle",
+ "source": "mcp",
+ "since": "2026-10-29",
+ "until": "2026-11-28",
+ "events": ["pull_request", "push", "schedule"],
+ "workflows": ["ci-linux.yaml", "ci-windows.yaml", "ci-static-analysis.yaml"],
+ "out_of_scope_branches": [],
+ "note": "Window extended to 30 days (14 days 2026-11-14..28: 89 runs, 3 failed). 30 days, 5 workflows: 415 completed runs, 30 failed. Logs parsed for the 17 failed runs of ci-linux, ci-windows and ci-static-analysis (MCP 5000-line tails). Not parsed: 13 failed fabbot.yml (CS) runs, all on 4 PR branches (code-style checks, the tail holds only cleanup); 0 failed ci-docs runs.",
+ "parser": {
+  "data_set_in_key": true,
+  "ignore_key_prefixes": ["App\\"],
+  "nested_excerpt": "Error while running the PHPUnit tests *in* the project",
+  "ci_errors": true,
+  "infra": [["sqlite not installed\\. The package was not found|Unable to connect to source 'https://community\\.chocolatey\\.org", "INFRA chocolatey: package source unreachable"]],
+  "flaky_patterns": [["exceeded the timeout of \\d+ seconds", "process timeout (generated app command)"]],
+  "test_paths": [["Symfony\\Bundle\\MakerBundle\\Tests\\", "tests/"]],
+  "component_regex": "^Symfony\\\\Bundle\\\\MakerBundle\\\\Tests\\\\(?:\\w+\\\\)*(\\w+)::"
+ }
+}

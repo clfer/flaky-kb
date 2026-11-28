@@ -53,6 +53,13 @@ everything is sorted, the time window is explicit, and network answers are cache
 - a re-parse is authoritative for the jobs it covers;
 - the manual fields (`status`, `owner`, `notes`, `classification_override`, `fixed_by`, `board`) are never overwritten, except that `classify --repo` sets `status` to `regressed` when an occurrence contains the fix.
 
+## Other repositories (`--dir <repo>/`)
+Each repository has its own state directory next to the script, e.g. `maker-bundle/` (symfony/maker-bundle): same files, run with `python3 flaky_scan.py --dir maker-bundle …`.
+Its `scan.json` sets `"repo"` (links, search, `collect`) and an optional `"parser"` block (options listed in `PARSER_OPTIONS` at the top of the script):
+`data_set_in_key` (key `Class::method@<data set>`), `ignore_key_prefixes` (nested `App\` output of generated apps), `nested_excerpt`, `ci_errors` (`##[error]` annotations of PHPStan/setup steps → `CI-ERROR …`, real unless a flaky pattern matches), extra `infra` / `real_patterns` / `flaky_patterns`, `test_paths`, `component_regex`.
+Without `repo`/`parser` the symfony/symfony behaviour is unchanged (`all` on this directory gives an empty diff).
+Generic parser fixes: `There were N skipped/incomplete tests:` sections are no longer read as failures; `1) Error` + "The data provider specified for X::m is invalid." is keyed on `X::m`.
+
 ## Quick start
 
 ### A. Agent with `gh` and full API access (normal laptop / CI)

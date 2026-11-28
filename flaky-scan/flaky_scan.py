@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Deterministic flaky-test backlog builder for symfony/symfony GitHub Actions.
+"""Deterministic flaky-test backlog builder for symfony/* GitHub Actions (default: symfony/symfony).
+
+Other repositories use their own state directory (--dir) whose scan.json sets "repo" and,
+optionally, a "parser" block (see PARSER_OPTIONS); without them the symfony/symfony behaviour is unchanged.
 
 Pipeline (each step reads/writes files under --dir, so any agent can resume):
 
@@ -31,7 +34,18 @@ import subprocess
 import sys
 import time
 
-REPO = "symfony/symfony"
+REPO = "symfony/symfony"  # overridden by scan.json "repo"
+# Per-repository parser options, read from scan.json "parser" (all off by default = symfony/symfony behaviour):
+#   data_set_in_key      append '@<data set name>' to the test key (maker tests share testExecute)
+#   ignore_key_prefixes  test classes to ignore, e.g. nested PHPUnit output of a generated app ("App\\")
+#   nested_excerpt       detail line prefix that wraps a nested PHPUnit run: use the nested error as excerpt
+#   ci_errors            jobs with no test failure: use their `##[error]` annotations (PHPStan, setup steps)
+#   infra / real_patterns / flaky_patterns   extra [regex, label] rules, appended to the built-in lists
+#   test_paths           [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
+#   component_regex      regex on the key whose group 1 names the component in candidate file names
+PARSER_OPTIONS = ("data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
+                  "real_patterns", "flaky_patterns", "test_paths", "component_regex")
+CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
 # Manual fields an agent may edit in backlog.json; never overwritten by `classify`.
 MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_by", "board")
@@ -54,7 +68,11 @@ INFRA_KEYS = [
     (r"(?:Failed to connect to|Could not resolve host:?) \S*packagist|packagist\S* port 443 after \d+ ms: Timeout", "INFRA composer: packagist network timeout"),
 ]
 INFRA = re.compile("|".join(f"(?:{p})" for p, _ in INFRA_KEYS))
-SECTION = re.compile(r"^(?:There (?:was|were) \d+|\d+ tests? triggered \d+(?: PHPUnit)?) (failures?|errors?|deprecations?|notices?|risky tests?|warnings?):")
+SECTION = re.compile(r"^(?:There (?:was|were) \d+|\d+ tests? triggered \d+(?: PHPUnit)?) (failures?|errors?|deprecations?|notices?|risky tests?|warnings?|skipped tests?|incomplete tests?):")
+IGNORED_SECTIONS = ("skipped test", "incomplete test")  # PHPUnit -v lists them; they are not failures
+DATA_SET = re.compile(r' with data set (?:"((?:[^"\\]|\\.)*)"|#(\d+))')
+DATA_PROVIDER = re.compile(r"The data provider specified for (?P<cls>[\w\\]+)::(?P<meth>\w+) is invalid")
+CI_ERROR = re.compile(r"^##\[error\](.*)")
 
 # Deterministic classification rules (first match wins). Edit/extend here, then re-run `all`.
 REAL_PATTERNS = [
@@ -284,11 +302,23 @@ def parse_log(text):
             continue
         m = NUMBERED.match(line)
         if m and section:
+            if section in IGNORED_SECTIONS:
+                continue
             subject = m.group(2).strip()
             detail = next((x.strip() for x in lines[i + 1:i + 4] if x.strip()), "")
             t = TEST_ID.match(subject)
+            dp = None if t else DATA_PROVIDER.match(detail)
+            if dp:  # "1) Error" + "The data provider specified for X::m is invalid." + the cause
+                t, detail = dp, next((x.strip() for x in lines[i + 2:i + 5] if x.strip()), detail)
+            if t and any(t["cls"].startswith(px) for px in CFG.get("ignore_key_prefixes", [])):
+                continue
+            if CFG.get("nested_excerpt") and detail.startswith(CFG["nested_excerpt"]):
+                detail = nested_error(lines, i + 1) or detail
             if t:
                 key = f"{t['cls']}::{t['meth']}"
+                ds = DATA_SET.search(subject) if CFG.get("data_set_in_key") and not dp else None
+                if ds:
+                    key += "@" + (ds.group(1) if ds.group(1) is not None else ds.group(2))
                 kind = "deprecation" if section == "deprecation" else "test"
             else:  # e.g. "1) /path/vendor/x.php:96" deprecation sources
                 key = re.sub(r"^.*?/vendor/", "vendor/", subject.replace("\\", "/"))
@@ -329,7 +359,31 @@ def parse_log(text):
                           "raw": line[:200], "excerpt": line[:200], "component": comp})
     if any(f["kind"] != "infra" for f in found):  # packagist warnings also appear in jobs that fail for other reasons
         found = [f for f in found if f["kind"] != "infra"]
+    if not found and CFG.get("ci_errors"):  # e.g. PHPStan, or a setup step: only `##[error]` annotations
+        for line in lines:
+            m = CI_ERROR.match(line)
+            if m and not m.group(1).startswith("Process completed with exit code"):
+                msg = re.sub(r"\s+", " ", m.group(1)).strip()
+                if not any(f["excerpt"] == msg[:200] for f in found):
+                    found.append({"key": "CI-ERROR " + msg[:100], "kind": "ci-error", "section": "ci-error",
+                                  "raw": line[:200], "excerpt": msg[:200], "component": component})
     return found, lines
+
+
+def nested_error(lines, start, limit=600):
+    """First error of a nested PHPUnit run printed inside a failure detail (MakerBundle runs the
+    generated app's tests): the line after its first numbered entry, prefixed with `nested:`."""
+    nested = False
+    for k in range(start, min(len(lines), start + limit)):
+        if SECTION.match(lines[k]):
+            nested = not SECTION.match(lines[k]).group(1).startswith(("skipped", "incomplete"))
+            continue
+        if nested and NUMBERED.match(lines[k]):
+            msg = next((x.strip() for x in lines[k + 1:k + 4] if x.strip()), "")
+            return f"nested: {NUMBERED.match(lines[k]).group(2).strip()[:60]}: {msg}" if msg else None
+        if k > start and NUMBERED.match(lines[k]) and not nested:
+            return None  # next outer failure
+    return None
 
 
 def cmd_parse(args):
@@ -429,7 +483,11 @@ def classify(key, kind, occ):
     if kind == "deprecation":
         return "real", "deprecation"
     if kind == "infra":
-        return "flaky", "CI infrastructure (composer download), not a test"
+        return "flaky", ("CI infrastructure (composer download), not a test" if key.startswith("INFRA composer")
+                         else "CI infrastructure, not a test")
+    if kind == "ci-error":  # `##[error]` annotation of a non-test step (static analysis, setup)
+        hit = next((why for pat, why in FLAKY_PATTERNS if re.search(pat, text, re.I)), None)
+        return ("flaky", hit) if hit else ("real", "CI step error (static analysis / setup), not a test")
     for pat, why in REAL_PATTERNS:
         if re.search(pat, text, re.I):
             return "real", why
@@ -618,7 +676,7 @@ def cmd_report(args):
         order.get(e.get("classification_override") or e["classification"], 9),
         -len(e["occurrences"]), e["id"]))
     meta = jload(p(args, "scan.json"), {}) or {}
-    out = ["# Flaky test backlog — symfony/symfony", "",
+    out = [f"# Flaky test backlog — {REPO}", "",
            f"Window: {meta.get('since', '?')} → {meta.get('until', '?')} · workflows: "
            f"{', '.join(meta.get('workflows', WORKFLOWS))} · events: {', '.join(meta.get('events', ['push']))}",
            "", "Generated by `flaky_scan.py report` from `backlog.json` (do not edit this file; edit backlog.json manual fields).",
@@ -886,6 +944,10 @@ def kb_patterns(path):
 
 def short_component(e):
     comp = e.get("component") or ""
+    if CFG.get("component_regex"):
+        m = re.search(CFG["component_regex"], e["key"])
+        if m:
+            return m.group(1)
     m = re.search(r"src/Symfony/(?:Component|Bridge|Bundle|Contracts)/([\w/]+)", comp)
     if m:
         return m.group(1).replace("/", "-")
@@ -896,7 +958,11 @@ def short_component(e):
 def test_path(key):
     if "::" not in key:
         return None
-    return "src/" + key.split("::")[0].replace("\\", "/") + ".php"
+    cls = key.split("::")[0]
+    for prefix, directory in CFG.get("test_paths", []):
+        if cls.startswith(prefix):
+            return directory + cls[len(prefix):].replace("\\", "/") + ".php"
+    return "src/" + cls.replace("\\", "/") + ".php"
 
 
 def candidate_scopes(e, out_of_scope=()):
@@ -934,7 +1000,7 @@ def cmd_candidates(args):
             branches = sorted({o["branch"] for o in occ}, key=branch_version)
             text = " ".join([e["key"]] + [o["excerpt"] for o in occ])
             kb_hits = [r for r in kb if any(f_ in text for f_ in r[3])]
-            windows_only = all(o["workflow"] == "windows.yml" for o in occ)
+            windows_only = all("windows" in o["workflow"] for o in occ)
             tp = test_path(e["key"])
             lines = [
                 f"# {e['key']}", "",
@@ -1006,6 +1072,22 @@ def cmd_all(args):
 
 
 # ---------------------------------------------------------------- main
+def load_repo_config(args):
+    """scan.json "repo" and "parser" (PARSER_OPTIONS) of this state directory; absent = symfony/symfony."""
+    global REPO, INFRA
+    scan = jload(p(args, "scan.json"), {}) or {}
+    REPO = scan.get("repo", REPO)
+    CFG.clear()
+    CFG.update(scan.get("parser") or {})
+    unknown = sorted(set(CFG) - set(PARSER_OPTIONS))
+    if unknown:
+        raise SystemExit(f"scan.json parser: unknown option(s) {', '.join(unknown)}")
+    INFRA_KEYS.extend(tuple(x) for x in CFG.get("infra", []))
+    INFRA = re.compile("|".join(f"(?:{p_})" for p_, _ in INFRA_KEYS))
+    REAL_PATTERNS.extend(tuple(x) for x in CFG.get("real_patterns", []))
+    FLAKY_PATTERNS.extend(tuple(x) for x in CFG.get("flaky_patterns", []))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dir", default=os.path.dirname(os.path.abspath(__file__)), help="state directory")
@@ -1069,6 +1151,7 @@ def main():
 
     args = ap.parse_args()
     os.makedirs(args.dir, exist_ok=True)
+    load_repo_config(args)
     if args.cmd == "collect":
         scan = jload(p(args, "scan.json"), {}) or {}
         scan.update({"since": min(filter(None, [scan.get("since"), args.since])),

@@ -1,0 +1,589 @@
+{
+ "CI-ERROR Class Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException not found.#8b9e7a29": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "CI-ERROR Class Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException not found.#8b9e7a29",
+  "key": "CI-ERROR Class Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException not found.",
+  "kind": "ci-error",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "crud-is-csrf-token-valid-attribute",
+    "date": "2026-11-08",
+    "event": "pull_request",
+    "excerpt": "Class Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException not found.",
+    "job": "PHPStan",
+    "job_id": 128726947503,
+    "run_id": 42479113805,
+    "sha": "3b4296812e",
+    "workflow": "ci-static-analysis.yaml"
+   },
+   {
+    "branch": "crud-is-csrf-token-valid-attribute",
+    "date": "2026-11-08",
+    "event": "pull_request",
+    "excerpt": "Class Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException not found.",
+    "job": "PHPStan",
+    "job_id": 128727113212,
+    "run_id": 42479167560,
+    "sha": "98820b44f5",
+    "workflow": "ci-static-analysis.yaml"
+   },
+   {
+    "branch": "crud-is-csrf-token-valid-attribute",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Class Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException not found.",
+    "job": "PHPStan",
+    "job_id": 129661612292,
+    "run_id": 42765718318,
+    "sha": "03e3fe5065",
+    "workflow": "ci-static-analysis.yaml"
+   },
+   {
+    "branch": "crud-is-csrf-token-valid-attribute",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Class Symfony\\Component\\Security\\Http\\Exception\\InvalidCsrfTokenException not found.",
+    "job": "PHPStan (PHP 8.2 + Symfony 7.4.*)",
+    "job_id": 130185938530,
+    "run_id": 42918187716,
+    "sha": "7b0e97183c",
+    "workflow": "ci-static-analysis.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "CI step error (static analysis / setup), not a test",
+  "sig": "8b9e7a29",
+  "status": "new"
+ },
+ "CI-ERROR Undefined variable: $this#7bebde74": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "CI-ERROR Undefined variable: $this#7bebde74",
+  "key": "CI-ERROR Undefined variable: $this",
+  "kind": "ci-error",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "make-validator-target-option",
+    "date": "2026-11-05",
+    "event": "pull_request",
+    "excerpt": "Undefined variable: $this",
+    "job": "PHPStan",
+    "job_id": 127373155044,
+    "run_id": 42064045050,
+    "sha": "e69eb2a252",
+    "workflow": "ci-static-analysis.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "CI step error (static analysis / setup), not a test",
+  "sig": "7bebde74",
+  "status": "new"
+ },
+ "INFRA chocolatey: package source unreachable#5e03a58d": {
+  "board": "",
+  "classification": "flaky",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "INFRA chocolatey: package source unreachable#5e03a58d",
+  "key": "INFRA chocolatey: package source unreachable",
+  "kind": "infra",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "1.x",
+    "date": "2026-10-30",
+    "event": "schedule",
+    "excerpt": "Unable to connect to source 'community.chocolatey.org':",
+    "job": "Testing on Windows (8.2, highest)",
+    "job_id": 123817908298,
+    "run_id": 40980153461,
+    "sha": "e82234fe7d",
+    "workflow": "ci-windows.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "CI infrastructure, not a test",
+  "sig": "5e03a58d",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReserved#a0690ffd": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReserved#a0690ffd",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReserved",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "fix/sql-keywords",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Error: Class \"Doctrine\\DBAL\\Platforms\\SQLitePlatform\" not found",
+    "job": "PHP 8.2 + @7.4.* lowest deps",
+    "job_id": 130114989904,
+    "run_id": 42897669633,
+    "sha": "7cd6d2eae8",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "API break / missing class",
+  "sig": "a0690ffd",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@regular_name#a0690ffd": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@regular_name#a0690ffd",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@regular_name",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "fix/sql-keywords",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Error: Class \"Doctrine\\DBAL\\Platforms\\SQLitePlatform\" not found",
+    "job": "PHP 8.2 + @7.4.* lowest deps",
+    "job_id": 130143331974,
+    "run_id": 42905749908,
+    "sha": "79d9cfd7b0",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "API break / missing class",
+  "sig": "a0690ffd",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@reserved_keyword#a0690ffd": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@reserved_keyword#a0690ffd",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@reserved_keyword",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "fix/sql-keywords",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Error: Class \"Doctrine\\DBAL\\Platforms\\SQLitePlatform\" not found",
+    "job": "PHP 8.2 + @7.4.* lowest deps",
+    "job_id": 130143331974,
+    "run_id": 42905749908,
+    "sha": "79d9cfd7b0",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "API break / missing class",
+  "sig": "a0690ffd",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@reserved_keyword_uppercase#a0690ffd": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@reserved_keyword_uppercase#a0690ffd",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Doctrine\\DoctrineHelperTest::testIsReservedKeyword@reserved_keyword_uppercase",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "fix/sql-keywords",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Error: Class \"Doctrine\\DBAL\\Platforms\\SQLitePlatform\" not found",
+    "job": "PHP 8.2 + @7.4.* lowest deps",
+    "job_id": 130143331974,
+    "run_id": 42905749908,
+    "sha": "79d9cfd7b0",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "API break / missing class",
+  "sig": "a0690ffd",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testGetTemplateOverridePath#9388e36c": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testGetTemplateOverridePath#9388e36c",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testGetTemplateOverridePath",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "feature/template-overrides",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "Testing on Windows (8.2, highest)",
+    "job_id": 130175288615,
+    "run_id": 42915048201,
+    "sha": "6bffbd55f0",
+    "workflow": "ci-windows.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "9388e36c",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveBundleTemplatePath#9388e36c": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveBundleTemplatePath#9388e36c",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveBundleTemplatePath",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "feature/template-overrides",
+    "date": "2026-11-11",
+    "event": "pull_request",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "Testing on Windows (8.2, highest)",
+    "job_id": 130457520325,
+    "run_id": 43001200951,
+    "sha": "2f913b0f6c",
+    "workflow": "ci-windows.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "9388e36c",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveMakerTemplatePath#9388e36c": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveMakerTemplatePath#9388e36c",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveMakerTemplatePath",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "feature/template-overrides",
+    "date": "2026-11-11",
+    "event": "pull_request",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "Testing on Windows (8.2, highest)",
+    "job_id": 130457520325,
+    "run_id": 43001200951,
+    "sha": "2f913b0f6c",
+    "workflow": "ci-windows.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "9388e36c",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_non_interactively#dcedfc4c": {
+  "board": "",
+  "classification": "flaky",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_non_interactively#dcedfc4c",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_non_interactively",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "1.x",
+    "date": "2026-11-12",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process \"php bin/console make:schedule --no-interaction --no-ansi\" exceeded the timeout of 30 seconds.",
+    "job": "PHP 8.4 + @7.4.* highest deps",
+    "job_id": 131280878660,
+    "run_id": 43246614620,
+    "sha": "713997f03b",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "process timeout (generated app command)",
+  "sig": "dcedfc4c",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_with_transport_name_non_interactively#e7d7b700": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_with_transport_name_non_interactively#e7d7b700",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_with_transport_name_non_interactively",
+  "kind": "test",
+  "links": [],
+  "notes": "cascade: same job as the it_generates_a_schedule_non_interactively timeout; MainSchedule.php left in the shared app (already exists)",
+  "occurrences": [
+   {
+    "branch": "1.x",
+    "date": "2026-11-12",
+    "event": "push",
+    "excerpt": "Exception: Error running command: \"php bin/console make:schedule --no-interaction --transport-name=dummy --no-ansi\". Output: \"",
+    "job": "PHP 8.4 + @7.4.* highest deps",
+    "job_id": 131280878660,
+    "run_id": 43246614620,
+    "sha": "713997f03b",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "e7d7b700",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type#94b78c8c": {
+  "board": "",
+  "classification": "flaky",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type#94b78c8c",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "1.x",
+    "date": "2026-11-04",
+    "event": "schedule",
+    "excerpt": "nested: App\\Tests\\FooBarTest::testSomething: Symfony\\Component\\Panther\\Exception\\RuntimeException: Could not connect to chrome after 30 seconds (Failed to connect to 127.0.0.1 port 9515 after 0 ms: Co",
+    "job": "PHP 8.4 + @7.4.* highest deps",
+    "job_id": 126303304057,
+    "run_id": 41747264500,
+    "sha": "c4a4f73e42",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "network/port",
+  "sig": "94b78c8c",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeValidatorTest::testExecute@it_makes_validator_constraint_with_target_invalid#8de485b9": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeValidatorTest::testExecute@it_makes_validator_constraint_with_target_invalid#8de485b9",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeValidatorTest::testExecute@it_makes_validator_constraint_with_target_invalid",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "make-validator-target-option",
+    "date": "2026-11-06",
+    "event": "pull_request",
+    "excerpt": "Exception: Error running command: \"php bin/console make:validator --target=invalid --no-ansi\". Output: \"",
+    "job": "PHP 8.4 + @^8 highest deps",
+    "job_id": 127846688087,
+    "run_id": 42204218600,
+    "sha": "7d4d92c28f",
+    "workflow": "ci-linux.yaml"
+   },
+   {
+    "branch": "make-validator-target-option",
+    "date": "2026-11-06",
+    "event": "pull_request",
+    "excerpt": "Exception: Error running command: \"php bin/console make:validator --target=invalid --no-ansi\". Output: \"",
+    "job": "PHP 8.5 + @8.* highest deps",
+    "job_id": 127846688267,
+    "run_id": 42204218600,
+    "sha": "7d4d92c28f",
+    "workflow": "ci-linux.yaml"
+   },
+   {
+    "branch": "make-validator-target-option",
+    "date": "2026-11-06",
+    "event": "pull_request",
+    "excerpt": "Exception: Error running command: \"php bin/console make:validator --target=invalid --no-ansi\". Output: \"",
+    "job": "PHP 8.4 + @7.4.* highest deps",
+    "job_id": 127846688274,
+    "run_id": 42204218600,
+    "sha": "7d4d92c28f",
+    "workflow": "ci-linux.yaml"
+   },
+   {
+    "branch": "make-validator-target-option",
+    "date": "2026-11-06",
+    "event": "pull_request",
+    "excerpt": "Exception: Error running command: \"php bin/console make:validator --target=invalid --no-ansi\". Output: \"",
+    "job": "PHP 8.2 + @7.4.* lowest deps",
+    "job_id": 127846688280,
+    "run_id": 42204218600,
+    "sha": "7d4d92c28f",
+    "workflow": "ci-linux.yaml"
+   },
+   {
+    "branch": "make-validator-target-option",
+    "date": "2026-11-06",
+    "event": "pull_request",
+    "excerpt": "Exception: Error running command: \"php bin/console make:validator --target=invalid --no-ansi\". Output: \"",
+    "job": "Testing on Windows (8.2, highest)",
+    "job_id": 127846692773,
+    "run_id": 42204219960,
+    "sha": "7d4d92c28f",
+    "workflow": "ci-windows.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "fails in 5 jobs of the same commit",
+  "sig": "8de485b9",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_non_interactively#a8a327f5": {
+  "board": "",
+  "classification": "flaky",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_non_interactively#a8a327f5",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_non_interactively",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "1.x",
+    "date": "2026-11-12",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process \"php bin/console make:webhook remote_service --no-interaction --no-ansi\" exceeded the timeout of 30 seconds.",
+    "job": "Testing on Windows (8.2, highest)",
+    "job_id": 131279271961,
+    "run_id": 43246166448,
+    "sha": "199e058785",
+    "workflow": "ci-windows.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "process timeout (generated app command)",
+  "sig": "a8a327f5",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_single_matcher#87da1d65": {
+  "board": "",
+  "classification": "flaky",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_single_matcher#87da1d65",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_single_matcher",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "crud-is-csrf-token-valid-attribute",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process \"php bin/console make:webhook  --no-ansi\" exceeded the timeout of 30 seconds.",
+    "job": "PHP 8.5 + @8.* highest deps",
+    "job_id": 129661612550,
+    "run_id": 42765718376,
+    "sha": "03e3fe5065",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "process timeout (generated app command)",
+  "sig": "87da1d65",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\ClassSourceManipulatorTest::testAddEntityField@entity_add_object#9388e36c": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\ClassSourceManipulatorTest::testAddEntityField@entity_add_object#9388e36c",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\ClassSourceManipulatorTest::testAddEntityField@entity_add_object",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "1.x",
+    "date": "2026-11-26",
+    "event": "schedule",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "PHP 8.2 + @7.4.* lowest deps",
+    "job_id": 139606784072,
+    "run_id": 45729231633,
+    "sha": "713997f03b",
+    "workflow": "ci-linux.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "9388e36c",
+  "status": "new"
+ }
+}
