@@ -7,13 +7,35 @@
   "2.x",
   "3.x"
  ],
- "note": "2026-11-14..28 (runs created from 2026-11-14T00:00Z to 2026-11-28 ~16:00Z): 1606 completed runs listed, 117 failed (56 push on 2.x/3.x, 61 pull_request), 303 failed-job logs (MCP 5000-line tails). Lint-only workflows (Code Quality, Dist Files, RST, Fabbot, zizmor) not scanned.",
+ "note": "2026-08-30..2026-11-28. Pass 1 (2026-11-14..28): 1606 completed runs listed, 117 failed (56 push on 2.x/3.x, 61 pull_request), 303 failed-job logs. Pass 2 (2026-08-30..11-13): ~5100 runs listed, 494 failed (139 push, 355 pull_request); logs fetched for all 139 push runs and for the first and last failed run per PR branch and workflow (277 PR runs, 78 skipped), 1 log expired (410), 9 short logs stored as excerpts. MCP 5000-line tails. app-bundler listed back to 2026-09-15 and app-demo-native to 2026-09-09 only. Lint-only workflows not scanned.",
  "out_of_scope_branches": [],
  "parser": {
   "flaky_patterns": [
    [
     "Timeout: +\\d+ms|Test timeout of \\d+ms exceeded|waiting for (?:locator|selector)",
     "browser test wait timed out"
+   ]
+  ],
+  "infra": [
+   [
+    "toomanyrequests: You have reached your unauthenticated pull rate limit",
+    "INFRA docker: Docker Hub pull rate limit"
+   ],
+   [
+    "Could not reach https://registry\\.npmjs\\.org|npm error 404 Not Found - GET https://registry\\.npmjs\\.org",
+    "INFRA npm: registry unreachable or version not yet published"
+   ],
+   [
+    "pnpm runtime set node \\S+ -g exited with code",
+    "INFRA pnpm: Node.js runtime download failed"
+   ],
+   [
+    "^##\\[error\\](?:rename|copy)\\(C:/Users/runneradmin/AppData/Local/Composer/",
+    "INFRA composer: Windows cache file locked"
+   ],
+   [
+    "vendor/composer/tmp-\\w+\\.zip' is not a zip archive",
+    "INFRA composer: corrupted dist download (not a zip archive)"
    ]
   ],
   "parsers": [
@@ -35,7 +57,7 @@
   "single_job_real_jobs": "\\blowest\\b|\\bdev\\b"
  },
  "repo": "symfony/ux",
- "since": "2026-11-14",
+ "since": "2026-08-30",
  "source": "mcp",
  "until": "2026-11-28",
  "workflows": [

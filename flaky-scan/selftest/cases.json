@@ -6,8 +6,10 @@
  "maker-nested": "maker-bundle",
  "maker-skipped": "maker-bundle",
  "phpunit-symfony": ".",
+ "ux-infra-config": "ux",
  "ux-phpunit": "ux",
  "ux-playwright": "ux",
+ "ux-playwright-rule": "ux",
  "ux-step-over-infra": "ux",
  "ux-vitest": "ux"
 }

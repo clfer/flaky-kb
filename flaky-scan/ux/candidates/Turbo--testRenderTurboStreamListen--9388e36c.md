@@ -6,17 +6,21 @@
 |---|---|
 | test | `Symfony\UX\Turbo\Tests\Bridge\Mercure\TurboStreamListenRendererTest::testRenderTurboStreamListen` |
 | signature | `9388e36c` (entry id `Symfony\UX\Turbo\Tests\Bridge\Mercure\TurboStreamListenRendererTest::testRenderTurboStreamListen#9388e36c`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 5 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 2.x |
-| first / last seen | 2026-11-24 / 2026-11-24 |
+| branches | 2.x, conflict-asset-mapper-8.2, twig-4.x |
+| first / last seen | 2026-09-18 / 2026-11-24 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [35337358143](https://github.com/symfony/ux/actions/runs/35337358143) | [105575194486](https://github.com/symfony/ux/actions/runs/35337358143/job/105575194486) | twig-4.x | php (dev, 8.5) | 3197bbc150 | 2026-09-18 | Failed asserting that two strings are identical. |
+| [36190111763](https://github.com/symfony/ux/actions/runs/36190111763) | [108252935463](https://github.com/symfony/ux/actions/runs/36190111763/job/108252935463) | conflict-asset-mapper-8.2 | turbo-tests (8.1, lowest) | c8584abcff | 2026-09-25 | Failed asserting that two strings are identical. |
+| [36192690453](https://github.com/symfony/ux/actions/runs/36192690453) | [108261298636](https://github.com/symfony/ux/actions/runs/36192690453/job/108261298636) | conflict-asset-mapper-8.2 | turbo-tests (8.1, lowest) | 2aaffd2ec6 | 2026-09-25 | Failed asserting that two strings are identical. |
+| [36195478761](https://github.com/symfony/ux/actions/runs/36195478761) | [108270231017](https://github.com/symfony/ux/actions/runs/36195478761/job/108270231017) | 2.x | turbo-tests (8.1, lowest) | aaff71a530 | 2026-09-25 | Failed asserting that two strings are identical. |
 | [45346226653](https://github.com/symfony/ux/actions/runs/45346226653) | [138281329952](https://github.com/symfony/ux/actions/runs/45346226653/job/138281329952) | 2.x | turbo-tests (8.1, lowest) | afae5ac0f4 | 2026-11-24 | Failed asserting that two strings are identical. |
 | [45346451842](https://github.com/symfony/ux/actions/runs/45346451842) | [138282074487](https://github.com/symfony/ux/actions/runs/45346451842/job/138282074487) | 2.x | turbo-tests (8.1, lowest) | 0a697aabc9 | 2026-11-24 | Failed asserting that two strings are identical. |
 

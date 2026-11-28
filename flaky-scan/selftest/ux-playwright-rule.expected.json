@@ -1,0 +1,10 @@
+[
+ {
+  "component": "src/Map/src/Bridge/Google/assets",
+  "excerpt": "Error: expect(locator).toBeVisible() failed",
+  "key": "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map",
+  "kind": "test",
+  "raw": "1) [chrome-lowest] › test/browser/map.test.ts:12:1 › Can render basic map ────────────────────────",
+  "section": "playwright"
+ }
+]

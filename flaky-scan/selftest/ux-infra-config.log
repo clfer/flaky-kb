@@ -1,0 +1,4 @@
+2026-10-09T20:45:56.9121905Z  mercure Pulling 
+2026-10-09T20:45:57.3833804Z  mercure Error toomanyrequests: You have reached your unauthenticated pull rate limit. https://www.docker.com/increase-rate-limit
+2026-10-09T20:45:57.3887942Z ##[error]Process completed with exit code 1.
+2026-10-09T20:46:01.0000000Z ##[error]rename(C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.org/provider-psr~log.json89ad231ad7.tmp,C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.org/provider-psr~log.json): Access is denied (code: 5)

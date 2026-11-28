@@ -1,0 +1,8 @@
+2026-10-20T10:00:00.0000000Z ##[group]@symfony/ux-google-map@3.5.1 : test:browser src/Map/src/Bridge/Google/assets
+2026-10-20T10:00:00.0000000Z   1) [chrome-lowest] › test/browser/map.test.ts:12:1 › Can render basic map ────────────────────────
+2026-10-20T10:00:00.0000000Z 
+2026-10-20T10:00:00.0000000Z     Error: expect(locator).toBeVisible() failed
+2026-10-20T10:00:00.0000000Z 
+2026-10-20T10:00:00.0000000Z   1 failed
+2026-10-20T10:00:00.0000000Z     [chrome-lowest] › test/browser/map.test.ts:12:1 › Can render basic map 
+2026-10-20T10:00:00.0000000Z ##[error]Process completed with exit code 1.

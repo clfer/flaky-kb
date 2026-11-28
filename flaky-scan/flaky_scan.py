@@ -91,7 +91,8 @@ STEP_KEYS = [
 ]
 STEP = re.compile("|".join(f"(?:{p})" for p, _ in STEP_KEYS))
 # Playwright list reporter: "  1) [project] › path/to.spec.ts:12:5 › describe › title" (indented, unlike PHPUnit)
-PW_FAIL = re.compile(r"^ {2}\d+\) \[(?P<proj>[^\]]+)\] › (?P<file>\S+?):\d+:\d+ › (?P<title>.+?)\s*$")
+# The list reporter may pad a failure header with a "────" rule up to the terminal width: not part of the title.
+PW_FAIL = re.compile(r"^ {2}\d+\) \[(?P<proj>[^\]]+)\] › (?P<file>\S+?):\d+:\d+ › (?P<title>.+?)(?:\s+─+)?\s*$")
 PW_ERROR = re.compile(r"^\s+(?:Error|\w+Error|\w+Exception)(?: \[[\w-]+\])?: \S")
 PW_SUMMARY = re.compile(r"^ {2}\d+ (failed|flaky|interrupted|did not run)$")
 PW_SUMMARY_ITEM = re.compile(r"^ {4}\[(?P<proj>[^\]]+)\] › (?P<file>\S+?):\d+:\d+ › (?P<title>.+?)\s*$")
