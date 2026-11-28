@@ -15124,7 +15124,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_non_interactively#dcedfc4c": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -15134,7 +15134,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_non_interactively",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "1.x",
@@ -15148,13 +15148,13 @@
     "workflow": "ci-linux.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "dcedfc4c",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_select_empty#6258af3a": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -15164,7 +15164,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_select_empty",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "fix/make-registration-form-non-interactive",
@@ -15189,10 +15189,10 @@
     "workflow": "ci-windows.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "6258af3a",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_select_empty#feffb025": {
   "board": "",
@@ -15450,7 +15450,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_with_transport_name_non_interactively#e7d7b700": {
-  "board": "",
+  "board": "mb-01",
   "classification": "unknown",
   "classification_override": "",
   "component": null,
@@ -15460,7 +15460,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_with_transport_name_non_interactively",
   "kind": "test",
   "links": [],
-  "notes": "cascade: same job as the it_generates_a_schedule_non_interactively timeout; MainSchedule.php left in the shared app (already exists)",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "1.x",
@@ -15474,10 +15474,10 @@
     "workflow": "ci-linux.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "single occurrence, no flaky signature",
   "sig": "e7d7b700",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeSerializerEncoderTest::testExecute@it_makes_serializer_encoder#feffb025": {
   "board": "",
@@ -18674,7 +18674,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_non_interactively#a8a327f5": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -18684,7 +18684,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_non_interactively",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "1.x",
@@ -18709,10 +18709,10 @@
     "workflow": "ci-windows.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "a8a327f5",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_non_interactively#feffb025": {
   "board": "",
@@ -18800,7 +18800,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_not_final#87da1d65": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -18810,7 +18810,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_not_final",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "fix/make-webhook-non-interactive",
@@ -18835,10 +18835,10 @@
     "workflow": "ci-windows.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "87da1d65",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_not_final#feffb025": {
   "board": "",
@@ -18926,7 +18926,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_expression_language_injection#87da1d65": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -18936,7 +18936,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_expression_language_injection",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "1.x",
@@ -18950,10 +18950,10 @@
     "workflow": "ci-windows.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "87da1d65",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_expression_language_injection#feffb025": {
   "board": "",
@@ -19041,7 +19041,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_multiple_matchers#87da1d65": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -19051,7 +19051,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_multiple_matchers",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "fix/reset-password",
@@ -19065,10 +19065,10 @@
     "workflow": "ci-linux.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "87da1d65",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_multiple_matchers#feffb025": {
   "board": "",
@@ -19326,7 +19326,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_single_matcher#87da1d65": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -19336,7 +19336,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_single_matcher",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "crud-is-csrf-token-valid-attribute",
@@ -19350,10 +19350,10 @@
     "workflow": "ci-linux.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "87da1d65",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_single_matcher#feffb025": {
   "board": "",
@@ -19441,7 +19441,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_rejects_an_invalid_webhook_name_non_interactively#63eaee65": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -19451,7 +19451,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_rejects_an_invalid_webhook_name_non_interactively",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "1.x",
@@ -19465,10 +19465,10 @@
     "workflow": "ci-windows.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "63eaee65",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_rejects_an_invalid_webhook_name_non_interactively#feffb025": {
   "board": "",
@@ -19556,7 +19556,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\Security\\MakeCustomAuthenticatorTest::testExecute@generates_custom_authenticator#7d424470": {
-  "board": "",
+  "board": "mb-01",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -19566,7 +19566,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\Security\\MakeCustomAuthenticatorTest::testExecute@generates_custom_authenticator",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "occurrences": [
    {
     "branch": "1.x",
@@ -19580,10 +19580,10 @@
     "workflow": "ci-linux.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-01-fixer",
   "reason": "process timeout (generated app command)",
   "sig": "7d424470",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\Security\\MakeCustomAuthenticatorTest::testExecute@generates_custom_authenticator#feffb025": {
   "board": "",
