@@ -36,6 +36,14 @@ This repository is public, so session IDs, handovers and the user's waiting list
   - `draft-pr`: kept only for repositories that accept drafts.
   - `ready` is retired; use `ready-for-review`.
 
+### One stack per repository (user decision 2026-11-28)
+- **Stacks:** `symfony` (symfony/symfony + amphp side PRs), `ux` (symfony/ux), `maker-bundle` (symfony/maker-bundle). Each has its own coordinator (the user talks to it about that repo; it owns that repo's backlog, fixer gate and waiting list), its own review/PR orchestrator (started lazily, when the first fix reaches `fix-proposed`), its fixers and reviewers, and a read-only **CI helper** sourced from the upstream repo (only an upstream-sourced session can read its Actions logs). Sections 1-6 were written for symfony/symfony: in the other stacks, read them with that repo's checklist, branches and test commands.
+- **Scan data:** `flaky-scan/` (symfony), `flaky-scan/ux/`, `flaky-scan/maker-bundle/`, each with its own `scan.json`, `BACKLOG.md` and `candidates/`. One shared `flaky_scan.py` (`selftest` must pass before every push of it).
+- **Forks and checklists:** `clfer/ux-fork`, `clfer/maker-bundle-fork` (the `-fork` suffix avoids the same-name checkout clash with the upstream). PR rules: `CONTRIBUTING-CHECKLIST.md` (symfony), `CONTRIBUTING-CHECKLIST-ux.md`, `CONTRIBUTING-CHECKLIST-maker-bundle.md` (each written and verified by its stack's coordinator, every rule with a source).
+- **Shared board:** one artifact for all stacks. Record ids `fix-NN` (symfony), `ux-NN`, `mb-NN`; set `repo` (e.g. `symfony/ux`) and `fork_repo` (e.g. `clfer/ux-fork`; the fix-branch link uses it, else `clfer/<name>`). `data/flaky/sessions/current` has one section per stack; a coordinator edits only its own section (`get`, then `update`/`str_replace` with `if_version`).
+- **Cross-stack rule:** stacks never message each other. Shared facts (KB lessons, `flaky_scan.py` changes) go through this repository's `main` only (`pull --rebase` on a rejected push). A lesson that matters to every stack goes in sections 2/6b, not in a message.
+- **Approvals:** the user approves `add_repo` in each new session itself; an approval relayed from another session isn't enough (2026-11-28).
+
 ### Starting sessions
 - **USER RULE:** every new session (create_session) starts with `permission_mode: "auto"`, unless the user explicitly asks for another mode.
 
