@@ -60,6 +60,18 @@ Its `scan.json` sets `"repo"` (links, search, `collect`) and an optional `"parse
 Without `repo`/`parser` the symfony/symfony behaviour is unchanged (`all` on this directory gives an empty diff).
 Generic parser fixes: `There were N skipped/incomplete tests:` sections are no longer read as failures; `1) Error` + "The data provider specified for X::m is invalid." is keyed on `X::m`.
 
+### symfony/ux (`ux/`, scan 2026-11-28)
+Run with `--dir ux`. Besides `repo`, its `scan.json` `parser` block uses the classification options:
+- `pr_commit_identity: "branch"`: pull-request pushes of one branch count as one commit, and a failure seen on one PR branch only stays `unknown` ("likely caused by the PR").
+- `same_commit_rule: "majority"`: "≥ 3 jobs of one commit → real" only when that holds for most failing commits (the Mercure browser test hit 3 jobs of 1 commit out of 36).
+- `single_job_real_commits` + `single_job_real_jobs` (`lowest|dev`): a test failing in one dependency job on ≥ N commits is a dependency break (real). Not for any job: a sharded Playwright suite runs each test in one job only.
+
+Parser additions for every repository (symfony/symfony and maker-bundle outputs checked byte-identical on 2026-11-28):
+- **Playwright** list reporter (`  N) [project] › file:L:C › title`): key `<package>/<file> › <describe> › <title>` (package from the pnpm `##[group]@pkg@ver : script src/X/assets` line), excerpt = first `Error:` line. A test listed under `N flaky` in the summary gets kind `retried` → flaky ("passed on Playwright retry").
+- **Vitest** (` FAIL  file > suite > test` + first `…Error:` line): same key format. No Vitest failure in the 2026-11-28 ux logs, so it is only checked against a synthetic log.
+- **CI step failures** (`STEP_KEYS`, kind `setup` → real, constant signature): composer "requirements could not be resolved", "Playwright does not support <browser> on <image>", "command not found".
+- **INFRA** additions: "is not a valid zip archive" (composer), jsDelivr 503 during `importmap:install`.
+
 ## Quick start
 
 ### A. Agent with `gh` and full API access (normal laptop / CI)

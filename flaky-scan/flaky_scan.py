@@ -44,7 +44,8 @@ REPO = "symfony/symfony"  # overridden by scan.json "repo"
 #   test_paths           [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
 #   component_regex      regex on the key whose group 1 names the component in candidate file names
 PARSER_OPTIONS = ("data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
-                  "real_patterns", "flaky_patterns", "test_paths", "component_regex")
+                  "real_patterns", "flaky_patterns", "test_paths", "component_regex",
+                  "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs")
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
 # Manual fields an agent may edit in backlog.json; never overwritten by `classify`.
@@ -53,7 +54,7 @@ MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
 OPEN_STATUSES = ("new", "triaged", "regressed")
 # kinds whose excerpt is noise (log tails, timings): one signature per key
-CONSTANT_SIG_KINDS = ("unattributed", "timeout", "infra")
+CONSTANT_SIG_KINDS = ("unattributed", "timeout", "infra", "setup")
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m|\[[0-9;]*m")
 TS = re.compile(r"^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ")
@@ -66,6 +67,8 @@ FATAL = re.compile(r"(?:PHP )?Fatal error: +(.*)")
 INFRA_KEYS = [
     (r"is a corrupted zip archive", "INFRA composer: corrupted (0-byte) dist download"),
     (r"(?:Failed to connect to|Could not resolve host:?) \S*packagist|packagist\S* port 443 after \d+ ms: Timeout", "INFRA composer: packagist network timeout"),
+    (r"is not a valid zip archive", "INFRA composer: corrupted dist download (not a valid zip archive)"),
+    (r"Error \d{3} downloading packages from jsDelivr|returned for \"https://cdn\.jsdelivr\.net", "INFRA importmap: jsDelivr CDN error"),
 ]
 INFRA = re.compile("|".join(f"(?:{p})" for p, _ in INFRA_KEYS))
 SECTION = re.compile(r"^(?:There (?:was|were) \d+|\d+ tests? triggered \d+(?: PHPUnit)?) (failures?|errors?|deprecations?|notices?|risky tests?|warnings?|skipped tests?|incomplete tests?):")
@@ -73,6 +76,24 @@ IGNORED_SECTIONS = ("skipped test", "incomplete test")  # PHPUnit -v lists them;
 DATA_SET = re.compile(r' with data set (?:"((?:[^"\\]|\\.)*)"|#(\d+))')
 DATA_PROVIDER = re.compile(r"The data provider specified for (?P<cls>[\w\\]+)::(?P<meth>\w+) is invalid")
 CI_ERROR = re.compile(r"^##\[error\](.*)")
+# CI step failures before/outside the test runner (setup, toolchain): one key per cause, constant signature.
+# Classified by the normal rules (usually "real": they hit every job of a commit).
+STEP_KEYS = [
+    (r"Your requirements could not be resolved to an installable set of packages", "STEP composer: requirements could not be resolved"),
+    (r"Playwright does not support (\w+) on (\S+)", "STEP playwright: browser not supported on the runner image"),
+    (r"(?:^|: )(\S+): command not found", "STEP shell: command not found"),
+]
+STEP = re.compile("|".join(f"(?:{p})" for p, _ in STEP_KEYS))
+# Playwright list reporter: "  1) [project] › path/to.spec.ts:12:5 › describe › title" (indented, unlike PHPUnit)
+PW_FAIL = re.compile(r"^ {2}\d+\) \[(?P<proj>[^\]]+)\] › (?P<file>\S+?):\d+:\d+ › (?P<title>.+?)\s*$")
+PW_ERROR = re.compile(r"^\s+(?:Error|\w+Error|\w+Exception)(?: \[[\w-]+\])?: \S")
+PW_SUMMARY = re.compile(r"^ {2}\d+ (failed|flaky|interrupted|did not run)$")
+PW_SUMMARY_ITEM = re.compile(r"^ {4}\[(?P<proj>[^\]]+)\] › (?P<file>\S+?):\d+:\d+ › (?P<title>.+?)\s*$")
+# pnpm recursive run header: "##[group]@symfony/ux-turbo@3.7.0 : test:browser src/Turbo/assets"
+PNPM_GROUP = re.compile(r"^(?:##\[group\])?@?[\w./-]+@\S+ : [\w:.-]+ (src/\S+)")
+# Vitest: " FAIL  [|project|] test/unit/foo.test.ts > suite > name"
+VITEST_FAIL = re.compile(r"^ ?FAIL +(?:\|[^|]+\| )?(?P<file>\S+\.(?:[cm]?[jt]sx?)) > (?P<title>.+?)\s*$")
+VITEST_ERROR = re.compile(r"^\s*(?:AssertionError|Error|TypeError|ReferenceError|\w+Error)(?: \[[\w-]+\])?: \S")
 
 # Deterministic classification rules (first match wins). Edit/extend here, then re-run `all`.
 REAL_PATTERNS = [
@@ -87,6 +108,8 @@ FLAKY_PATTERNS = [
     (r"filemtime|touch\(|is not fresh|false is true", "filesystem timing"),
     (r"two arrays are identical|actual size \d+ matches expected size", "ordering / leftover state"),
 ]
+# Playwright summary statuses: a test listed under "N flaky" failed, then passed on retry.
+RETRIED_REASON = "passed on Playwright retry (listed as flaky)"
 
 
 # ---------------------------------------------------------------- helpers
@@ -292,10 +315,53 @@ def parse_log(text):
     """Return list of failure dicts found in one job log (order of appearance)."""
     lines = [clean(l) for l in text.splitlines()]
     found, component, section = [], None, None
+    pw_status = {}  # (component, file, title) -> "failed" | "flaky" | ..., from the Playwright summary
+    pw_summary = None
     for i, line in enumerate(lines):
         m = re.match(r"^Testing (src[\\/]\S+)", line) or re.search(r"Configuration: .*?(src[\\/][\w\\/]+?)[\\/]phpunit", line)
         if m:
             component = m.group(1).replace("\\", "/")
+        m = PNPM_GROUP.match(line)
+        if m:
+            component = m.group(1).rstrip("/")
+            pw_summary = None
+            continue
+        # ---- Playwright (browser / e2e tests)
+        m = PW_FAIL.match(line)
+        if m:
+            key = js_test_key(component, m["file"], m["title"])
+            detail = next((x.strip() for x in lines[i + 1:i + 12] if PW_ERROR.match(x)), "")
+            if not any(f["key"] == key and f["kind"] == "test" for f in found):
+                found.append({"key": key, "kind": "test", "section": "playwright", "raw": line.strip()[:200],
+                              "excerpt": detail[:200], "component": component, "project": m["proj"]})
+            continue
+        m = PW_SUMMARY.match(line)
+        if m:
+            pw_summary = m.group(1)
+            continue
+        if pw_summary:
+            m = PW_SUMMARY_ITEM.match(line)
+            if m:
+                pw_status[js_test_key(component, m["file"], m["title"])] = pw_summary
+                continue
+            pw_summary = None
+        # ---- Vitest (JS unit tests)
+        m = VITEST_FAIL.match(line)
+        if m:
+            key = js_test_key(component, m["file"], m["title"])
+            detail = next((x.strip() for x in lines[i + 1:i + 12] if VITEST_ERROR.match(x)), "")
+            if not any(f["key"] == key for f in found):
+                found.append({"key": key, "kind": "test", "section": "vitest", "raw": line.strip()[:200],
+                              "excerpt": detail[:200], "component": component})
+            continue
+        # ---- CI step failures outside a test runner
+        m = STEP.search(line)
+        if m:
+            key = next(k for pat, k in STEP_KEYS if re.search(pat, line))
+            if not any(f["key"] == key for f in found):
+                found.append({"key": key, "kind": "setup", "section": "setup", "raw": line[:200],
+                              "excerpt": scrub(line.strip())[:200], "component": component})
+            continue
         s = SECTION.match(line)
         if s:
             section = re.sub(r"s$", "", s.group(1)).replace("risky test", "risky")
@@ -357,8 +423,16 @@ def parse_log(text):
             comp = m.group(1).replace("\\", "/")
             found.append({"key": f"TIMEOUT {comp}", "kind": "timeout", "section": "timeout",
                           "raw": line[:200], "excerpt": line[:200], "component": comp})
-    if any(f["kind"] != "infra" for f in found):  # packagist warnings also appear in jobs that fail for other reasons
-        found = [f for f in found if f["kind"] != "infra"]
+    for f in found:  # Playwright: tests that passed on retry are listed as "flaky" in the summary
+        if f.get("section") == "playwright":
+            status = pw_status.get(f["key"])
+            if status == "flaky":
+                f["kind"] = "retried"
+            f.pop("project", None)
+    if any(f["kind"] not in ("infra", "setup") for f in found):  # packagist warnings also appear in jobs that fail for other reasons
+        found = [f for f in found if f["kind"] not in ("infra", "setup")]
+    elif any(f["kind"] == "setup" for f in found):  # a step failure explains the job; a download warning doesn't
+        found = [f for f in found if f["kind"] == "setup"]
     if not found and CFG.get("ci_errors"):  # e.g. PHPStan, or a setup step: only `##[error]` annotations
         for line in lines:
             m = CI_ERROR.match(line)
@@ -384,6 +458,14 @@ def nested_error(lines, start, limit=600):
         if k > start and NUMBERED.match(lines[k]) and not nested:
             return None  # next outer failure
     return None
+
+
+def js_test_key(component, file, title):
+    """Stable key for a JS test: package-relative file (without line:col) + describe/title path."""
+    file = file.replace("\\", "/")
+    if component and not file.startswith("src/"):
+        file = f"{component}/{file}"
+    return f"{file} › {title.strip()}"
 
 
 def cmd_parse(args):
@@ -471,13 +553,25 @@ def write_ledger(args, recs):
 
 
 # ---------------------------------------------------------------- classify
-def classify(key, kind, occ):
+def classify(key, kind, occ, pr_identity="sha", rules=None):
+    """Optional scan.json "parser" settings (defaults keep the symfony/symfony behaviour):
+    - `pr_commit_identity`: "sha" counts every commit; "branch" counts a pull_request branch once, and a
+      failure seen only on one PR branch stays "unknown" (most likely caused by that PR).
+    - `same_commit_rule`: "any" = real when one commit fails in >= 3 jobs; "majority" = only when more
+      than half of the failing commits do (a matrix-wide flake can hit 3 jobs of one commit by chance).
+    - `single_job_real_commits` + `single_job_real_jobs` (regex on the job name, e.g. "lowest|dev"): real when
+      every occurrence is in one matching job, on >= N commits (a lowest/dev-deps job that breaks on every run
+      is a dependency break). Not for any job: a sharded suite runs each test in one job only."""
+    rules = rules or {}
     text = " ".join([key] + [o["excerpt"] for o in occ])
-    shas = {o["sha"] for o in occ}
+    shas = {("pr", o["branch"]) if pr_identity == "branch" and o.get("event") == "pull_request" else o["sha"] for o in occ}
     per_sha = {}
     for o in occ:
         per_sha.setdefault(o["sha"], set()).add(o["job_id"])
     max_jobs_same_sha = max(len(v) for v in per_sha.values())
+    if rules.get("same_commit_rule") == "majority":
+        wide = sum(1 for v in per_sha.values() if len(v) >= 3)
+        max_jobs_same_sha = max_jobs_same_sha if wide * 2 > len(per_sha) else min(max_jobs_same_sha, 2)
     if kind == "unattributed":
         return "unknown", "failing test not visible in log (re-fetch full log)"
     if kind == "deprecation":
@@ -488,11 +582,22 @@ def classify(key, kind, occ):
     if kind == "ci-error":  # `##[error]` annotation of a non-test step (static analysis, setup)
         hit = next((why for pat, why in FLAKY_PATTERNS if re.search(pat, text, re.I)), None)
         return ("flaky", hit) if hit else ("real", "CI step error (static analysis / setup), not a test")
+    if kind == "retried":
+        return "flaky", RETRIED_REASON
+    if kind == "setup":
+        return "real", "CI step fails outside the test runner (setup / toolchain)"
     for pat, why in REAL_PATTERNS:
         if re.search(pat, text, re.I):
             return "real", why
     if max_jobs_same_sha >= 3:
         return "real", f"fails in {max_jobs_same_sha} jobs of the same commit"
+    n_single = rules.get("single_job_real_commits") or 0
+    jobs = {o["job"] for o in occ}
+    if (n_single and len(jobs) == 1 and len(per_sha) >= n_single
+            and re.search(rules.get("single_job_real_jobs") or r"(?!)", occ[0]["job"])):
+        return "real", f"fails in one job ({occ[0]['job']}) on {len(per_sha)} commits: dependency/env break"
+    if pr_identity == "branch" and all(o.get("event") == "pull_request" for o in occ) and len({o["branch"] for o in occ}) == 1:
+        return "unknown", "seen on one PR branch only (likely caused by the PR)"
     for pat, why in FLAKY_PATTERNS:
         if re.search(pat, text, re.I):
             return "flaky", why
@@ -592,7 +697,7 @@ def cmd_classify(args):
         occurrences = [merged[k] for k in sorted(merged)]
         kind = occ[0]["kind"]
         key, sg = eid.rsplit("#", 1)
-        cls, why = classify(key, kind, occurrences)
+        cls, why = classify(key, kind, occurrences, CFG.get("pr_commit_identity", "sha"), CFG)
         entry = {
             "id": eid, "key": key, "sig": sg, "kind": kind,
             "component": next((o["component"] for o in occ if o.get("component")), prev.get("component")),
@@ -952,16 +1057,25 @@ def short_component(e):
     if m:
         return m.group(1).replace("/", "-")
     m = re.match(r"Symfony\\(?:Component|Bridge|Bundle|Contracts)\\(\w+)", e["key"])
+    if m:
+        return m.group(1)
+    m = re.match(r"Symfony\\UX\\(\w+)", e["key"]) or re.match(r"src/(\w+)/", e["key"])  # symfony/ux packages
     return m.group(1) if m else re.sub(r"\W+", "-", e["key"].split(" ")[0]).strip("-") or "misc"
 
 
 def test_path(key):
+    if " › " in key:  # JS test (Playwright / Vitest): "<file> › <title>"
+        return key.split(" › ")[0]
     if "::" not in key:
         return None
     cls = key.split("::")[0]
     for prefix, directory in CFG.get("test_paths", []):
         if cls.startswith(prefix):
             return directory + cls[len(prefix):].replace("\\", "/") + ".php"
+    m = re.match(r"Symfony\\UX\\(\w+)\\(?:(.+?)\\)?Tests\\(.+)::", key)  # symfony/ux: src/<Pkg>[/src/<sub>]/tests/...
+    if m:
+        sub = f"src/{m.group(2).replace(chr(92), '/')}/" if m.group(2) else ""
+        return f"src/{m.group(1)}/{sub}tests/{m.group(3).replace(chr(92), '/')}.php"
     return "src/" + cls.replace("\\", "/") + ".php"
 
 
@@ -969,7 +1083,7 @@ def candidate_scopes(e, out_of_scope=()):
     """(scope suffix, occurrences) pairs that make this entry a candidate.
     Occurrences on out-of-scope branches (scan.json out_of_scope_branches) never count."""
     cls = e.get("classification_override") or e["classification"]
-    if cls not in ("flaky", "unknown") or e["kind"] in ("infra", "unattributed"):
+    if cls not in ("flaky", "unknown") or e["kind"] in ("infra", "unattributed", "setup"):
         return []
     occ = [o for o in e["occurrences"] if o["branch"] not in out_of_scope]
     if not occ:
@@ -992,7 +1106,9 @@ def cmd_candidates(args):
     for eid in sorted(backlog):
         e = backlog[eid]
         for scope, occ in candidate_scopes(e, out_of_scope):
-            meth = e["key"].split("::")[-1] if "::" in e["key"] else re.sub(r"\W+", "-", e["key"]).strip("-")
+            meth = (e["key"].split("::")[-1] if "::" in e["key"]
+                    else re.sub(r"\W+", "-", e["key"].split(" › ", 1)[1]).strip("-")[-90:].strip("-") if " › " in e["key"]
+                    else re.sub(r"\W+", "-", e["key"]).strip("-"))
             fname = re.sub(r"[^\w.\-]+", "-", f"{short_component(e)}--{meth}--{e['sig']}{scope}") + ".md"
             written.add(fname)
             cls = e.get("classification_override") or e["classification"]

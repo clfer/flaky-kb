@@ -1,0 +1,46 @@
+{
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "2.x",
+  "3.x"
+ ],
+ "note": "2026-11-14..28 (runs created from 2026-11-14T00:00Z to 2026-11-28 ~16:00Z): 1606 completed runs listed, 117 failed (56 push on 2.x/3.x, 61 pull_request), 303 failed-job logs (MCP 5000-line tails). Lint-only workflows (Code Quality, Dist Files, RST, Fabbot, zizmor) not scanned.",
+ "out_of_scope_branches": [],
+ "parser": {
+  "flaky_patterns": [
+   [
+    "Timeout: +\\d+ms|Test timeout of \\d+ms exceeded|waiting for (?:locator|selector)",
+    "browser test wait timed out"
+   ]
+  ],
+  "pr_commit_identity": "branch",
+  "real_patterns": [
+   [
+    "Cannot modify readonly property|argument is no longer supported|MissingMappingDriverImplementation",
+    "dependency API break"
+   ]
+  ],
+  "same_commit_rule": "majority",
+  "single_job_real_commits": 5,
+  "single_job_real_jobs": "\\blowest\\b|\\bdev\\b"
+ },
+ "repo": "symfony/ux",
+ "since": "2026-11-14",
+ "source": "mcp",
+ "until": "2026-11-28",
+ "workflows": [
+  "app-benchmarks.yaml",
+  "app-bundler.yaml",
+  "app-demo-native.yaml",
+  "app-encore.yaml",
+  "app-toolkit.yaml",
+  "browser-tests.yml",
+  "demo-native.yaml",
+  "functional-tests.yml",
+  "toolkit-lint-kits.yaml",
+  "unit-tests.yaml"
+ ]
+}
