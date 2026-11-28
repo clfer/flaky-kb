@@ -1,21 +1,17 @@
 # Symfony flaky-test knowledge base
 
 The source of truth for fixing flaky tests in `symfony/symfony` from the fork `clfer/symfony-fork` (named `clfer/symfony` until 2026-11-27).
-This branch (`flaky-kb`) is an **orphan branch**: it shares no history with Symfony, so it can never end up in an upstream PR.
+This repository (`clfer/flaky-kb`, branch `main`) holds the KB. Until 2026-11-28 it was the orphan branch `flaky-kb` of `clfer/symfony-fork` (history kept; that branch is now only a pointer here). Keeping it in its own repository means it can never end up in an upstream PR.
 
-To load it in a new session:
-```bash
-git fetch origin flaky-kb && git worktree add ../flaky-kb origin/flaky-kb
-```
-(From a session without the fork: `git fetch https://github.com/clfer/symfony-fork flaky-kb:flaky-kb && git worktree add ../flaky-kb flaky-kb`.)
+To load it in a new session: attach `clfer/flaky-kb` as a source (or `add_repo clfer/flaky-kb`); it checks out to `<cwd>/flaky-kb`, next to `<cwd>/symfony-fork`, so the `../flaky-kb/...` paths below still work.
 Then read this file, `flaky-scan/BACKLOG.md` and the status board (section 0).
 
 ## 0. Sessions, status and handovers (private board)
-This branch is public, so session IDs, handovers and the user's waiting list are **not** kept here. They live on the private status board, an artifact titled "Flaky-test fixes": find its URL with the Artifact tool (`action: "list"`), or ask the user.
+This repository is public, so session IDs, handovers and the user's waiting list are **not** kept here. They live on the private status board, an artifact titled "Flaky-test fixes": find its URL with the Artifact tool (`action: "list"`), or ask the user.
 - **Read first:** `data/flaky/sessions/current` (live sessions, who reports to whom, in-progress work), then the latest `data/flaky/sessions/user-handoff-*` and `handover-*` documents, then `data/flaky/fixes`.
 - **Write:** ArtifactData on collection `data/flaky/sessions`. Update `current` when a session starts, hands over or ends (`get`, then `update` with `if_version`). A handover is a new document `handover-<YYYY-MM-DD>-<role>` with fields `title`, `text` (markdown), `updated_at`, `updated_by`. Move superseded lines out of `current` instead of piling them up.
 - **Never** write session IDs, scheduled-task IDs or the board URL in this repository (files or commit messages). Refer to sessions by role (`fix-03 fixer`, `orchestrator`).
-- When you push `flaky-kb` and the push is rejected, run `git pull --rebase origin flaky-kb` and push again. Force-push (`--force-with-lease`) is allowed on this branch and on other non-PR branches (`ci-repro-*`, `investigate-*`) when needed, e.g. a history cleanup (user rule, 2026-11-22); after one, tell live sessions to re-fetch `flaky-kb` and rebase their unpushed commits.
+- When you push `main` here and the push is rejected, run `git pull --rebase origin main` and push again. Force-push (`--force-with-lease`) is allowed on `main` here and on non-PR branches of the fork (`ci-repro-*`, `investigate-*`) when needed, e.g. a history cleanup (user rule, 2026-11-22); after one, tell live sessions to re-fetch `main` and rebase their unpushed commits.
 
 ### Lessons from the 2026-11-22 handovers
 - Every github.com / api.github.com request goes through the session proxy; for a repo not attached to the session it answers 403 "GitHub access to this repository is not enabled for this session". `add_repo` read access on a public repo attaches nothing: anonymous git fetch works (including `refs/pull/N/head`), the API doesn't. `add_repo` push for amphp/sql-common was refused by the permission classifier; don't route around a refusal from another session.
@@ -74,9 +70,9 @@ Each `send_message` wakes the receiver for a full turn, which re-reads its whole
    - Check the group is honoured: run again with `--exclude-group <group>`; the result should be "No tests executed".
    - Run the class with the exclusions listed in section 4.
 6a. **Commit author on fix branches (user rule, 2026-11-22):** author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>` (set `GIT_AUTHOR_NAME/EMAIL` and `GIT_COMMITTER_NAME/EMAIL`, or `git -c user.name=… -c user.email=…`). Never `Claude`, and never any other real person's name. Symfony keeps commit authors on merge. **Unsigned (user rule, 2026-11-23):** cloud sessions sign with a key GitHub can't match to the user, so the commit shows "Unverified"; commit with `--no-gpg-sign` (or `git -c commit.gpgsign=false`). No badge is the goal. All open PR heads were re-committed unsigned on 2026-11-23 (same trees; fix #5 message now names `DateTimeValueResolverTest::provideInvalidDates`).
-6. **Commit trailers on fix branches (user rule, 2026-11-21):** end fix-branch commits with `Co-Authored-By: Claude …` only. **Do not add `Claude-Session:`**, even if the harness attribution reminder asks for it; the user's rule takes precedence. Reviewers can't open that link. `flaky-kb` commits omit it too: this branch is public and the session history lives on the board (section 0). A PR session checks `git log upstream/<base>..<branch> --format=%B | grep Claude-Session`. If it finds one, it asks the user before amending and force-pushing (`--force-with-lease`).
+6. **Commit trailers on fix branches (user rule, 2026-11-21):** end fix-branch commits with `Co-Authored-By: Claude …` only. **Do not add `Claude-Session:`**, even if the harness attribution reminder asks for it; the user's rule takes precedence. Reviewers can't open that link. KB commits omit it too: this repository is public and the session history lives on the board (section 0). A PR session checks `git log upstream/<base>..<branch> --format=%B | grep Claude-Session`. If it finds one, it asks the user before amending and force-pushing (`--force-with-lease`).
 7. **Push** the branch `fix-<slug>` to `origin` (clfer/symfony-fork) and draft the PR text (section 5). The user opens the upstream PR.
-8. **Update** this file (fix log, new patterns) and record the outcome with `python3 flaky-scan/flaky_scan.py annotate '<key>' --status fix-proposed --notes '...'`, then run `report`. Commit and push `flaky-kb`.
+8. **Update** this file (fix log, new patterns) and record the outcome with `python3 flaky-scan/flaky_scan.py annotate '<key>' --status fix-proposed --notes '...'`, then run `report`. Commit and push `main` in `clfer/flaky-kb`.
 
 ### Fixer protocol (user-approved 2026-11-27)
 **Gate:** start a fixer only for a candidate (`flaky-scan/candidates/`) with ≥ 2 occurrences, or 1 occurrence plus a known section-6 pattern or a sibling fix. Others wait for a repeat.
