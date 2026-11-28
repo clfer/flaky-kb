@@ -13832,7 +13832,7 @@
   "status": "new"
  },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#fedfb5a4": {
-  "board": "",
+  "board": "ux-01",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Map",
@@ -14065,7 +14065,7 @@
     "workflow": "unit-tests.yaml"
    }
   ],
-  "owner": "",
+  "owner": "ux-01",
   "reason": "fails intermittently on 19 unrelated commits",
   "sig": "fedfb5a4",
   "status": "new"

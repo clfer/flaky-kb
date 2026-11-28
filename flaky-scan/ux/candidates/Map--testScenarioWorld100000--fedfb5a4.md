@@ -8,8 +8,8 @@
 | signature | `fedfb5a4` (entry id `Symfony\UX\Map\Tests\Cluster\ClusteringPerformanceTest::testScenarioWorld100000#fedfb5a4`) |
 | class | flaky (fails intermittently on 19 unrelated commits) |
 | status | new |
-| owner | — |
-| board record | — (not picked) |
+| owner | ux-01 |
+| board record | ux-01 |
 | branches | 3.x, calendar-link-3810-stable-uid, calendar-link-3811-tzid-vtimezone, calendar-link-3813-clock, claude/mercurebundle-0-6-support-bbeb01, feat/dropzone-same-behavior, fix-props-null-value, fix/toolkit-shadcn-data-slot-override, perf/twig-component-metadata-class-map-first, sa/ux-pagination, security/root-pnpm-lockfile, sync-translations-script, toolkit-documentation-comments, toolkit-shadcn-dialog-reconnect, twig-component-outer-blocks-backtrace |
 | first / last seen | 2026-08-30 / 2026-11-14 |
 
