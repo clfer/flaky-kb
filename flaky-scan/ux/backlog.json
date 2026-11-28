@@ -13842,7 +13842,7 @@
   "key": "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "product bug: Grid cell key ($gridX << 16) | $gridY collides in PHP hash buckets (low bits = gridY), ~12x slower at zoom 8; branch fix-map-grid-clustering-cell-key (clfer/ux-fork)",
   "occurrences": [
    {
     "branch": "toolkit-documentation-comments",
@@ -14068,7 +14068,7 @@
   "owner": "ux-01",
   "reason": "fails intermittently on 19 unrelated commits",
   "sig": "fedfb5a4",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\UX\\Pagination\\Tests\\DependencyInjection\\UXPaginationExtensionTest::testNamedPaginatorsInheritRootConfigurationAndOverrideSelectedValues#9388e36c": {
   "board": "",
