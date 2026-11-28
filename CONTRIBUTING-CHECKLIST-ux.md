@@ -20,7 +20,7 @@ Last verified: 2026-11-28 (ux coordinator, stack setup).
 | No CHANGELOG entry for a plain bug fix or test-only change. | `pr-review-merge-prep/SKILL.md` line 29 |
 | Description: problem in one paragraph, fix in one paragraph; say which checks ran and their result, and what was not covered. Plain English, short sentences, factual tone, **no em-dashes**. | `pr-authoring/SKILL.md` "Before opening it", "House rules" |
 | Change only what the fix needs; report other findings separately. Never reference an issue/PR from code or tests; no narrating comments or docblocks in tests. | `pr-authoring/SKILL.md` "While working", "House rules" |
-| Upstream rule: **no `Co-Authored-By` trailer and no credit to Claude/AI tools** in code, commits, PR titles/bodies or comments. **Conflicts with the user rule below: OPEN, the user decides before the first ux PR.** | `pr-authoring/SKILL.md` "House rules"; `pr-review-merge-prep/SKILL.md` line 83 |
+| **No `Co-Authored-By` trailer and no credit to Claude/AI tools** in code, commits, PR titles/bodies or comments. For symfony/ux this overrides the user's general trailer rule (user decision 2026-11-28: follow upstream). | `pr-authoring/SKILL.md` "House rules"; `pr-review-merge-prep/SKILL.md` line 83 |
 | Opening a PR is an outward action: ask the user first. Push only to the fork (`origin` = clfer/ux-fork), never to upstream. | `pr-authoring/SKILL.md` "Opening it" |
 
 ## Building and testing locally
@@ -38,5 +38,5 @@ Last verified: 2026-11-28 (ux coordinator, stack setup).
 | Rule | Source |
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/3.x..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| Fix-branch commits keep `Co-Authored-By: Claude …` and must NOT carry `Claude-Session:` (see the OPEN conflict above). | user decision 2026-11-21 |
+| No `Claude-Session:` line. The general rule to keep `Co-Authored-By: Claude` does **not** apply to symfony/ux: drop it (see above). | user decisions 2026-11-21, 2026-11-28 |
 | No draft PRs unless the repo accepts them; PR stages `created` / `ready-for-review` (KNOWLEDGE.md section 0). The user opens the upstream PR from a prefilled compare link stored in the board record's `draft_link`: `https://github.com/symfony/ux/compare/3.x...clfer:ux-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
