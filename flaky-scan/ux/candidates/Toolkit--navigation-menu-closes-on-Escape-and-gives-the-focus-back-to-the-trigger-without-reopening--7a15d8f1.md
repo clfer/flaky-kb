@@ -10,7 +10,7 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | toolkit-kit-copy-files, toolkit-kits-sync, 3.x, toolkit-daisyui-card |
+| branches | 3.x, toolkit-daisyui-card, toolkit-kit-copy-files, toolkit-kits-sync |
 | first / last seen | 2026-11-20 / 2026-11-28 |
 
 ## Occurrences
@@ -32,7 +32,7 @@
 
 ## Worker brief
 
-- Base branch to try: **toolkit-kit-copy-files** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **3.x** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

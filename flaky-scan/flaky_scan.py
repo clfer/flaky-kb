@@ -34,16 +34,22 @@ import subprocess
 import sys
 import time
 
-REPO = "symfony/symfony"  # overridden by scan.json "repo"
-# Per-repository parser options, read from scan.json "parser" (all off by default = symfony/symfony behaviour):
-#   data_set_in_key      append '@<data set name>' to the test key (maker tests share testExecute)
-#   ignore_key_prefixes  test classes to ignore, e.g. nested PHPUnit output of a generated app ("App\\")
-#   nested_excerpt       detail line prefix that wraps a nested PHPUnit run: use the nested error as excerpt
-#   ci_errors            jobs with no test failure: use their `##[error]` annotations (PHPStan, setup steps)
-#   infra / real_patterns / flaky_patterns   extra [regex, label] rules, appended to the built-in lists
-#   test_paths           [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
-#   component_regex      regex on the key whose group 1 names the component in candidate file names
-PARSER_OPTIONS = ("data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
+DEFAULT_REPO = "symfony/symfony"
+REPO = DEFAULT_REPO  # overridden by scan.json "repo"
+# Per-repository options, read from scan.json "parser" (all off by default = symfony/symfony behaviour):
+#   parsers              log formats to read, from PARSERS (default DEFAULT_PARSERS; see parse_log)
+#   <parser name>        {options} of one parser, e.g. "phpunit": {"data_set_in_key": true}
+#   data_set_in_key      phpunit: append '@<data set name>' to the test key (maker tests share testExecute)
+#   ignore_key_prefixes  phpunit: test classes to ignore, e.g. nested PHPUnit output of a generated app ("App\\")
+#   nested_excerpt       phpunit: detail line prefix that wraps a nested PHPUnit run: use the nested error as excerpt
+#   ci_errors            turns on the ci_error parser: jobs with no other record use their `##[error]` annotations
+#   infra                infra: extra [regex, label] rules
+#   real_patterns / flaky_patterns   classify: extra [regex, label] rules, appended to the built-in lists
+#   pr_commit_identity / same_commit_rule / single_job_real_commits / single_job_real_jobs   classify (see classify)
+#   test_paths           candidates: [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
+#   component_regex      candidates: regex on the key whose group 1 names the component in candidate file names
+# The flat phpunit/infra keys are kept for existing scan.json files; a parser sub-block overrides them.
+PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
                   "real_patterns", "flaky_patterns", "test_paths", "component_regex",
                   "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs")
 CFG = {}
@@ -108,6 +114,7 @@ FLAKY_PATTERNS = [
     (r"filemtime|touch\(|is not fresh|false is true", "filesystem timing"),
     (r"two arrays are identical|actual size \d+ matches expected size", "ordering / leftover state"),
 ]
+DEFAULT_INFRA_KEYS, DEFAULT_REAL_PATTERNS, DEFAULT_FLAKY_PATTERNS = tuple(INFRA_KEYS), tuple(REAL_PATTERNS), tuple(FLAKY_PATTERNS)
 # Playwright summary statuses: a test listed under "N flaky" failed, then passed on retry.
 RETRIED_REASON = "passed on Playwright retry (listed as flaky)"
 
@@ -311,56 +318,29 @@ def cmd_ingest_mcp(args):
 
 
 # ---------------------------------------------------------------- parse
-def parse_log(text):
-    """Return list of failure dicts found in one job log (order of appearance)."""
-    lines = [clean(l) for l in text.splitlines()]
-    found, component, section = [], None, None
-    pw_status = {}  # (component, file, title) -> "failed" | "flaky" | ..., from the Playwright summary
-    pw_summary = None
-    for i, line in enumerate(lines):
+# ---- one parser per log format. Each reads the whole log with its own state and returns
+# (line index, record) pairs; parse_log() merges them in order of appearance (see merge_records).
+def track_components(lines):
+    """Component in effect at each line: PHPUnit `Testing src/…` / `Configuration: …/src/X/phpunit…`,
+    or a pnpm recursive-run header `##[group]@pkg@ver : script src/X/assets`."""
+    comps, component = [], None
+    for line in lines:
         m = re.match(r"^Testing (src[\\/]\S+)", line) or re.search(r"Configuration: .*?(src[\\/][\w\\/]+?)[\\/]phpunit", line)
         if m:
             component = m.group(1).replace("\\", "/")
         m = PNPM_GROUP.match(line)
         if m:
             component = m.group(1).rstrip("/")
-            pw_summary = None
-            continue
-        # ---- Playwright (browser / e2e tests)
-        m = PW_FAIL.match(line)
-        if m:
-            key = js_test_key(component, m["file"], m["title"])
-            detail = next((x.strip() for x in lines[i + 1:i + 12] if PW_ERROR.match(x)), "")
-            if not any(f["key"] == key and f["kind"] == "test" for f in found):
-                found.append({"key": key, "kind": "test", "section": "playwright", "raw": line.strip()[:200],
-                              "excerpt": detail[:200], "component": component, "project": m["proj"]})
-            continue
-        m = PW_SUMMARY.match(line)
-        if m:
-            pw_summary = m.group(1)
-            continue
-        if pw_summary:
-            m = PW_SUMMARY_ITEM.match(line)
-            if m:
-                pw_status[js_test_key(component, m["file"], m["title"])] = pw_summary
-                continue
-            pw_summary = None
-        # ---- Vitest (JS unit tests)
-        m = VITEST_FAIL.match(line)
-        if m:
-            key = js_test_key(component, m["file"], m["title"])
-            detail = next((x.strip() for x in lines[i + 1:i + 12] if VITEST_ERROR.match(x)), "")
-            if not any(f["key"] == key for f in found):
-                found.append({"key": key, "kind": "test", "section": "vitest", "raw": line.strip()[:200],
-                              "excerpt": detail[:200], "component": component})
-            continue
-        # ---- CI step failures outside a test runner
-        m = STEP.search(line)
-        if m:
-            key = next(k for pat, k in STEP_KEYS if re.search(pat, line))
-            if not any(f["key"] == key for f in found):
-                found.append({"key": key, "kind": "setup", "section": "setup", "raw": line[:200],
-                              "excerpt": scrub(line.strip())[:200], "component": component})
+        comps.append(component)
+    return comps
+
+
+def parse_phpunit(lines, comps, opts):
+    """PHPUnit result sections, fatals, `An error occurred inside PHPUnit.`, simple-phpunit `Timeout src/…`."""
+    out, section = [], None
+    for i, line in enumerate(lines):
+        component = comps[i]
+        if PNPM_GROUP.match(line):
             continue
         s = SECTION.match(line)
         if s:
@@ -376,13 +356,13 @@ def parse_log(text):
             dp = None if t else DATA_PROVIDER.match(detail)
             if dp:  # "1) Error" + "The data provider specified for X::m is invalid." + the cause
                 t, detail = dp, next((x.strip() for x in lines[i + 2:i + 5] if x.strip()), detail)
-            if t and any(t["cls"].startswith(px) for px in CFG.get("ignore_key_prefixes", [])):
+            if t and any(t["cls"].startswith(px) for px in opts.get("ignore_key_prefixes", [])):
                 continue
-            if CFG.get("nested_excerpt") and detail.startswith(CFG["nested_excerpt"]):
+            if opts.get("nested_excerpt") and detail.startswith(opts["nested_excerpt"]):
                 detail = nested_error(lines, i + 1) or detail
             if t:
                 key = f"{t['cls']}::{t['meth']}"
-                ds = DATA_SET.search(subject) if CFG.get("data_set_in_key") and not dp else None
+                ds = DATA_SET.search(subject) if opts.get("data_set_in_key") and not dp else None
                 if ds:
                     key += "@" + (ds.group(1) if ds.group(1) is not None else ds.group(2))
                 kind = "deprecation" if section == "deprecation" else "test"
@@ -390,23 +370,18 @@ def parse_log(text):
                 key = re.sub(r"^.*?/vendor/", "vendor/", subject.replace("\\", "/"))
                 key = re.sub(r"^.*?/src/Symfony/", "src/Symfony/", key)
                 kind = "deprecation"
-            found.append({"key": key, "kind": kind, "section": section, "raw": subject[:200],
-                          "excerpt": detail[:200], "component": component})
+            out.append((i, {"key": key, "kind": kind, "section": section, "raw": subject[:200],
+                            "excerpt": detail[:200], "component": component}))
             continue
         m = FATAL.search(line)
         if m and not line.startswith("PHP Fatal"):
             msg = re.sub(r" in [A-Z]:\\\S+| in /\S+", "", m.group(1)).strip()
             src = re.search(r"src[\\/]Symfony[\\/][\w\\/]+\.php", m.group(1))
             key = "FATAL " + (src.group(0).replace("\\", "/") if src else msg[:80])
-            found.append({"key": key, "kind": "fatal", "section": "fatal", "raw": line[:200],
-                          "excerpt": msg[:200], "component": component})
+            out.append((i, {"key": key, "kind": "fatal", "section": "fatal", "raw": line[:200],
+                            "excerpt": msg[:200], "component": component}))
             continue
-        m = INFRA.search(line)
-        if m:
-            key = next(k for pat, k in INFRA_KEYS if re.search(pat, line))
-            if not any(f["key"] == key for f in found):
-                found.append({"key": key, "kind": "infra", "section": "infra", "raw": line[:200],
-                              "excerpt": scrub(line.strip())[:200], "component": component})
+        if INFRA.search(line):  # owned by parse_infra (kept here so such a line is not read as a PHPUnit line)
             continue
         if line.strip() == "An error occurred inside PHPUnit.":
             msg = next((x.strip() for x in lines[i + 1:i + 4] if x.startswith("Message:")), "Message: ?")
@@ -415,32 +390,144 @@ def parse_log(text):
             meth = next((re.search(r"build(?:DataProviderTestSuite)?\(.*?'(test\w*)", x) for x in lines[i + 1:i + 40]
                          if re.search(r"build(?:DataProviderTestSuite)?\(.*?'(test\w*)", x)), None)
             key = "PHPUNIT-ERROR " + (obj.group(1) if obj else "?") + (f"::{meth.group(1)}" if meth else "")
-            found.append({"key": key, "kind": "phpunit-error", "section": "phpunit-error", "raw": line[:200],
-                          "excerpt": msg[:200], "component": component})
+            out.append((i, {"key": key, "kind": "phpunit-error", "section": "phpunit-error", "raw": line[:200],
+                            "excerpt": msg[:200], "component": component}))
             continue
         m = TIMEOUT_COMPONENT.match(line)
         if m:
             comp = m.group(1).replace("\\", "/")
-            found.append({"key": f"TIMEOUT {comp}", "kind": "timeout", "section": "timeout",
-                          "raw": line[:200], "excerpt": line[:200], "component": comp})
-    for f in found:  # Playwright: tests that passed on retry are listed as "flaky" in the summary
-        if f.get("section") == "playwright":
-            status = pw_status.get(f["key"])
-            if status == "flaky":
-                f["kind"] = "retried"
-            f.pop("project", None)
+            out.append((i, {"key": f"TIMEOUT {comp}", "kind": "timeout", "section": "timeout",
+                            "raw": line[:200], "excerpt": line[:200], "component": comp}))
+    return out
+
+
+def parse_playwright(lines, comps, opts):
+    """Playwright list reporter. A test listed under `N flaky` in the summary passed on retry: kind `retried`."""
+    out, status, summary = [], {}, None
+    for i, line in enumerate(lines):
+        if PNPM_GROUP.match(line):
+            summary = None
+            continue
+        m = PW_FAIL.match(line)
+        if m:
+            key = js_test_key(comps[i], m["file"], m["title"])
+            detail = next((x.strip() for x in lines[i + 1:i + 12] if PW_ERROR.match(x)), "")
+            if not any(r["key"] == key for _, r in out):
+                out.append((i, {"key": key, "kind": "test", "section": "playwright", "raw": line.strip()[:200],
+                                "excerpt": detail[:200], "component": comps[i]}))
+            continue
+        m = PW_SUMMARY.match(line)
+        if m:
+            summary = m.group(1)
+            continue
+        if summary:
+            m = PW_SUMMARY_ITEM.match(line)
+            if m:
+                status[js_test_key(comps[i], m["file"], m["title"])] = summary
+                continue
+            summary = None
+    for _, r in out:
+        if status.get(r["key"]) == "flaky":
+            r["kind"] = "retried"
+    return out
+
+
+def parse_vitest(lines, comps, opts):
+    out = []
+    for i, line in enumerate(lines):
+        m = VITEST_FAIL.match(line)
+        if m:
+            key = js_test_key(comps[i], m["file"], m["title"])
+            detail = next((x.strip() for x in lines[i + 1:i + 12] if VITEST_ERROR.match(x)), "")
+            if not any(r["key"] == key for _, r in out):
+                out.append((i, {"key": key, "kind": "test", "section": "vitest", "raw": line.strip()[:200],
+                                "excerpt": detail[:200], "component": comps[i]}))
+    return out
+
+
+def parse_step(lines, comps, opts):
+    """CI step failures outside a test runner (STEP_KEYS): kind `setup`."""
+    out = []
+    for i, line in enumerate(lines):
+        if STEP.search(line):
+            key = next(k for pat, k in STEP_KEYS if re.search(pat, line))
+            if not any(r["key"] == key for _, r in out):
+                out.append((i, {"key": key, "kind": "setup", "section": "setup", "raw": line[:200],
+                                "excerpt": scrub(line.strip())[:200], "component": comps[i]}))
+    return out
+
+
+def parse_infra(lines, comps, opts):
+    """CI infrastructure (INFRA_KEYS + scan.json infra): kind `infra`, one record per key."""
+    out = []
+    for i, line in enumerate(lines):
+        if INFRA.search(line) and not SECTION.match(line):
+            key = next(k for pat, k in INFRA_KEYS if re.search(pat, line))
+            if not any(r["key"] == key for _, r in out):
+                out.append((i, {"key": key, "kind": "infra", "section": "infra", "raw": line[:200],
+                                "excerpt": scrub(line.strip())[:200], "component": comps[i]}))
+    return out
+
+
+def parse_ci_error(lines, comps, opts):
+    """Fallback for jobs with no other record: their `##[error]` annotations (PHPStan, setup steps)."""
+    out = []
+    for i, line in enumerate(lines):
+        m = CI_ERROR.match(line)
+        if m and not m.group(1).startswith("Process completed with exit code"):
+            msg = re.sub(r"\s+", " ", m.group(1)).strip()
+            if not any(r["excerpt"] == msg[:200] for _, r in out):
+                out.append((i, {"key": "CI-ERROR " + msg[:100], "kind": "ci-error", "section": "ci-error",
+                                "raw": line[:200], "excerpt": msg[:200], "component": comps[-1] if comps else None}))
+    return out
+
+
+# name -> (function, its options in scan.json "parser"). Order breaks ties between records of one line.
+PARSERS = {
+    "phpunit": (parse_phpunit, ("data_set_in_key", "ignore_key_prefixes", "nested_excerpt")),
+    "playwright": (parse_playwright, ()),
+    "vitest": (parse_vitest, ()),
+    "step": (parse_step, ()),
+    "infra": (parse_infra, ("infra",)),
+    "ci_error": (parse_ci_error, ()),
+}
+DEFAULT_PARSERS = ("phpunit", "infra")  # symfony/symfony; "ci_error" is also on when the legacy `ci_errors` is true
+
+
+def enabled_parsers():
+    names = CFG.get("parsers") or list(DEFAULT_PARSERS) + (["ci_error"] if CFG.get("ci_errors") else [])
+    return [n for n in PARSERS if n in names]
+
+
+def parser_opts(name):
+    """Options of one parser: legacy flat keys of the "parser" block, overridden by its own sub-block."""
+    flat = {k: CFG[k] for k in PARSERS[name][1] if k in CFG and not isinstance(CFG[k], dict)}
+    sub = CFG.get(name)
+    return {**flat, **(sub if isinstance(sub, dict) else {})}
+
+
+def merge_records(pairs):
+    """One job's records, ranked: test-level records explain the job; else a setup step; else infra.
+    `ci-error` records only come from the fallback parser, run when nothing else was found."""
+    found = [r for _, _, r in sorted(pairs, key=lambda x: (x[0], x[1]))]
     if any(f["kind"] not in ("infra", "setup") for f in found):  # packagist warnings also appear in jobs that fail for other reasons
-        found = [f for f in found if f["kind"] not in ("infra", "setup")]
-    elif any(f["kind"] == "setup" for f in found):  # a step failure explains the job; a download warning doesn't
-        found = [f for f in found if f["kind"] == "setup"]
-    if not found and CFG.get("ci_errors"):  # e.g. PHPStan, or a setup step: only `##[error]` annotations
-        for line in lines:
-            m = CI_ERROR.match(line)
-            if m and not m.group(1).startswith("Process completed with exit code"):
-                msg = re.sub(r"\s+", " ", m.group(1)).strip()
-                if not any(f["excerpt"] == msg[:200] for f in found):
-                    found.append({"key": "CI-ERROR " + msg[:100], "kind": "ci-error", "section": "ci-error",
-                                  "raw": line[:200], "excerpt": msg[:200], "component": component})
+        return [f for f in found if f["kind"] not in ("infra", "setup")]
+    if any(f["kind"] == "setup" for f in found):  # a step failure explains the job; a download warning doesn't
+        return [f for f in found if f["kind"] == "setup"]
+    return found
+
+
+def parse_log(text):
+    """Return list of failure dicts found in one job log (order of appearance)."""
+    lines = [clean(l) for l in text.splitlines()]
+    comps = track_components(lines)
+    names = enabled_parsers()
+    pairs = []
+    for rank, name in enumerate(n for n in names if n != "ci_error"):
+        pairs += [(i, rank, r) for i, r in PARSERS[name][0](lines, comps, parser_opts(name))]
+    found = merge_records(pairs)
+    if not found and "ci_error" in names:
+        found = [r for _, r in parse_ci_error(lines, comps, parser_opts("ci_error"))]
     return found, lines
 
 
@@ -997,7 +1084,7 @@ def cmd_backfill(args):
     merge commit found with `git log --first-parent --grep` on the lowest branch of an upstream clone."""
     backlog = jload(p(args, "backlog.json"), {}) or {}
     branches = sorted({o["branch"] for e in backlog.values() for o in e["occurrences"]} | set(args.branches),
-                      key=branch_version)
+                      key=lambda b: (branch_version(b), b))
     found = {}
     for eid in sorted(backlog):
         e = backlog[eid]
@@ -1113,7 +1200,7 @@ def cmd_candidates(args):
             written.add(fname)
             cls = e.get("classification_override") or e["classification"]
             fb = e.get("fixed_by") or {}
-            branches = sorted({o["branch"] for o in occ}, key=branch_version)
+            branches = sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b))
             text = " ".join([e["key"]] + [o["excerpt"] for o in occ])
             kb_hits = [r for r in kb if any(f_ in text for f_ in r[3])]
             windows_only = all("windows" in o["workflow"] for o in occ)
@@ -1187,21 +1274,58 @@ def cmd_all(args):
     cmd_candidates(args)
 
 
+# ---------------------------------------------------------------- selftest
+def cmd_selftest(args):
+    """Parse selftest/<case>.log with the "parser" block of the state directory named in selftest/cases.json
+    ("." = symfony/symfony) and compare with selftest/<case>.expected.json (--update rewrites them)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    base = os.path.join(here, "selftest")
+    cases = jload(os.path.join(base, "cases.json"), {}) or {}
+    failed = []
+    for name in sorted(cases):
+        scan = jload(os.path.join(here, cases[name], "scan.json"), {}) or {}
+        apply_parser_config(scan.get("parser") or {})
+        with open(os.path.join(base, f"{name}.log"), encoding="utf-8") as f:
+            got = parse_log(f.read())[0]
+        exp_path = os.path.join(base, f"{name}.expected.json")
+        if args.update:
+            jdump(exp_path, got)
+        elif got != jload(exp_path):
+            failed.append(name)
+            print(f"FAIL {name}:\n  expected {json.dumps(jload(exp_path), ensure_ascii=False)}\n  got      "
+                  f"{json.dumps(got, ensure_ascii=False)}", file=sys.stderr)
+    apply_parser_config({})
+    print(f"selftest: {len(cases) - len(failed)}/{len(cases)} passed" + (" (expected files rewritten)" if args.update else ""),
+          file=sys.stderr)
+    if failed:
+        raise SystemExit(1)
+
+
 # ---------------------------------------------------------------- main
 def load_repo_config(args):
-    """scan.json "repo" and "parser" (PARSER_OPTIONS) of this state directory; absent = symfony/symfony."""
-    global REPO, INFRA
+    """scan.json "repo" and "parser" of this state directory; absent = symfony/symfony."""
+    global REPO
     scan = jload(p(args, "scan.json"), {}) or {}
-    REPO = scan.get("repo", REPO)
-    CFG.clear()
-    CFG.update(scan.get("parser") or {})
-    unknown = sorted(set(CFG) - set(PARSER_OPTIONS))
+    REPO = scan.get("repo", DEFAULT_REPO)
+    apply_parser_config(scan.get("parser") or {})
+
+
+def apply_parser_config(block):
+    """Set CFG and rebuild the rule lists from their defaults (safe to call several times in one process)."""
+    global INFRA
+    unknown = sorted(set(block) - set(PARSER_OPTIONS) - set(PARSERS))
+    unknown += sorted(f"{n}.{k}" for n in PARSERS if isinstance(block.get(n), dict)
+                      for k in block[n] if k not in PARSERS[n][1])
+    unknown += sorted(f"parsers: {n}" for n in block.get("parsers") or [] if n not in PARSERS)
     if unknown:
         raise SystemExit(f"scan.json parser: unknown option(s) {', '.join(unknown)}")
-    INFRA_KEYS.extend(tuple(x) for x in CFG.get("infra", []))
+    CFG.clear()
+    CFG.update(block)
+    extra_infra = parser_opts("infra").get("infra", [])  # flat list, or the "infra": {"infra": [...]} sub-block
+    INFRA_KEYS[:] = list(DEFAULT_INFRA_KEYS) + [tuple(x) for x in extra_infra]
     INFRA = re.compile("|".join(f"(?:{p_})" for p_, _ in INFRA_KEYS))
-    REAL_PATTERNS.extend(tuple(x) for x in CFG.get("real_patterns", []))
-    FLAKY_PATTERNS.extend(tuple(x) for x in CFG.get("flaky_patterns", []))
+    REAL_PATTERNS[:] = list(DEFAULT_REAL_PATTERNS) + [tuple(x) for x in CFG.get("real_patterns", [])]
+    FLAKY_PATTERNS[:] = list(DEFAULT_FLAKY_PATTERNS) + [tuple(x) for x in CFG.get("flaky_patterns", [])]
 
 
 def main():
@@ -1261,6 +1385,8 @@ def main():
     bf.add_argument("--refresh", action="store_true")
     cd = sub.add_parser("candidates", help="write candidates/*.md for open flaky/unknown entries")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: ../KNOWLEDGE.md)")
+    st = sub.add_parser("selftest", help="parse selftest/*.log and compare with the expected records")
+    st.add_argument("--update", action="store_true", help="rewrite selftest/*.expected.json")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
@@ -1277,7 +1403,7 @@ def main():
         jdump(p(args, "scan.json"), scan)
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
-     "backfill": cmd_backfill, "candidates": cmd_candidates, "all": cmd_all}[args.cmd](args)
+     "backfill": cmd_backfill, "candidates": cmd_candidates, "selftest": cmd_selftest, "all": cmd_all}[args.cmd](args)
 
 
 if __name__ == "__main__":

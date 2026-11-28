@@ -1,0 +1,5 @@
+2026-11-28T10:00:00.0000000Z There was 1 error:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) Error
+2026-11-28T10:00:00.0000000Z The data provider specified for Symfony\Bundle\MakerBundle\Tests\Util\TemplateLinterTest::testLint is invalid.
+2026-11-28T10:00:00.0000000Z Symfony\Component\Process\Exception\ProcessTimedOutException: The process exceeded the timeout of 60 seconds.

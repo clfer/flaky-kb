@@ -1,0 +1,3 @@
+2026-11-28T10:00:00.0000000Z ##[group]@symfony/ux-live-component@3.7.0 : test:unit src/LiveComponent/assets
+2026-11-28T10:00:00.0000000Z  FAIL  test/unit/controller/model.test.ts > LiveController data-model > updates the model on input
+2026-11-28T10:00:00.0000000Z AssertionError: expected 'foo' to be 'bar'

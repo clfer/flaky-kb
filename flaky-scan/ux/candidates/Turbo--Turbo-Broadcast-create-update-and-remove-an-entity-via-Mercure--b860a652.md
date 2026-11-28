@@ -10,7 +10,7 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | sa/ux-upload, dependabot/npm_and_yarn/npm-dev-dependencies-9a550001e7, perf/twig-component-embedded-context-copies, perf/translator-icu-parser-code-points, twig-component-mount-without-accessor, 3.x, perf/translator-strtr-cache-key, perf/translator-intl-format-cache, perf/twig-component-string-attribute-values, perf/twig-component-computed-method-cache, twig-component-faster-attributes, perf/translator-plural-parts-cache |
+| branches | 3.x, dependabot/npm_and_yarn/npm-dev-dependencies-9a550001e7, perf/translator-icu-parser-code-points, perf/translator-intl-format-cache, perf/translator-plural-parts-cache, perf/translator-strtr-cache-key, perf/twig-component-computed-method-cache, perf/twig-component-embedded-context-copies, perf/twig-component-string-attribute-values, sa/ux-upload, twig-component-faster-attributes, twig-component-mount-without-accessor |
 | first / last seen | 2026-11-14 / 2026-11-15 |
 
 ## Occurrences
@@ -79,7 +79,7 @@
 
 ## Worker brief
 
-- Base branch to try: **sa/ux-upload** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Turbo/assets/test/browser/turbo.test.ts` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **3.x** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Turbo/assets/test/browser/turbo.test.ts` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Turbo/assets/test/browser/turbo.test.ts`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

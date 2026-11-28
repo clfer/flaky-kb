@@ -1,0 +1,10 @@
+[
+ {
+  "component": null,
+  "excerpt": "Call to an undefined method Foo::bar().",
+  "key": "CI-ERROR Call to an undefined method Foo::bar().",
+  "kind": "ci-error",
+  "raw": "##[error]Call to an undefined method Foo::bar().",
+  "section": "ci-error"
+ }
+]

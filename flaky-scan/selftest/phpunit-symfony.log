@@ -1,0 +1,12 @@
+2026-11-28T10:00:00.0000000Z Testing src/Symfony/Component/Config
+2026-11-28T10:00:00.0000000Z Warning: Failed to connect to repo.packagist.org port 443 after 10000 ms: Timeout
+2026-11-28T10:00:00.0000000Z There was 1 failure:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) Symfony\Component\Config\Tests\ResourceCheckerConfigCacheTest::testIsFresh
+2026-11-28T10:00:00.0000000Z Failed asserting that false is true.
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z /home/runner/work/symfony/symfony/src/Symfony/Component/Config/Tests/ResourceCheckerConfigCacheTest.php:42
+2026-11-28T10:00:00.0000000Z 1 test triggered 1 deprecation:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) /home/runner/work/symfony/symfony/vendor/doctrine/orm/src/EntityManager.php:96
+2026-11-28T10:00:00.0000000Z Method "x()" is deprecated

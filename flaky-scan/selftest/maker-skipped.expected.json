@@ -1,0 +1,18 @@
+[
+ {
+  "component": null,
+  "excerpt": "RuntimeException: The command failed",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeEntityTest::testExecute@entity_add_object",
+  "kind": "test",
+  "raw": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeEntityTest::testExecute with data set \"entity_add_object\"",
+  "section": "error"
+ },
+ {
+  "component": null,
+  "excerpt": "LogicException: boom",
+  "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeEntityTest::testExecute@3",
+  "kind": "test",
+  "raw": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeEntityTest::testExecute with data set #3",
+  "section": "error"
+ }
+]

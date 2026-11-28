@@ -1,0 +1,4 @@
+2026-11-28T10:00:00.0000000Z Failed to extract phpunit/phpunit: (9) /usr/bin/unzip -qq /home/runner/work/ux/ux/src/Icons/vendor/composer/tmp-ab.zip
+2026-11-28T10:00:00.0000000Z ##[error]'/home/runner/work/ux/ux/src/Icons/vendor/composer/tmp-ab.zip' is not a valid zip archive, got error code: 35
+2026-11-28T10:00:00.0000000Z ##[error]Your requirements could not be resolved to an installable set of packages.
+2026-11-28T10:00:00.0000000Z ##[error]Process completed with exit code 2.

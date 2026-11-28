@@ -1,0 +1,19 @@
+2026-11-28T10:00:00.0000000Z ##[group]@symfony/ux-turbo@3.7.0 : test:browser src/Turbo/assets
+2026-11-28T10:00:00.0000000Z   ✘  5 [chrome-latest] › test/browser/turbo.test.ts:104:1 › Turbo Broadcast — create, update and remove an entity via Mercure (10.8s)
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z   1) [chrome-latest] › test/browser/turbo.test.ts:104:1 › Turbo Broadcast — create, update and remove an entity via Mercure 
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z     Error: expect(locator).toHaveCount(expected) failed
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z     Locator:  locator('#book_1')
+2026-11-28T10:00:00.0000000Z     Timeout:  10000ms
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z   2) [chrome-latest] › test/browser/turbo.test.ts:26:1 › Can navigate with Turbo Drive without full page reload 
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z     TimeoutError: page.click: Timeout 5000ms exceeded.
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z   1 failed
+2026-11-28T10:00:00.0000000Z     [chrome-latest] › test/browser/turbo.test.ts:104:1 › Turbo Broadcast — create, update and remove an entity via Mercure 
+2026-11-28T10:00:00.0000000Z   1 flaky
+2026-11-28T10:00:00.0000000Z     [chrome-latest] › test/browser/turbo.test.ts:26:1 › Can navigate with Turbo Drive without full page reload 
+2026-11-28T10:00:00.0000000Z   6 passed (17.2s)

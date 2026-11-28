@@ -66,11 +66,22 @@ Run with `--dir ux`. Besides `repo`, its `scan.json` `parser` block uses the cla
 - `same_commit_rule: "majority"`: "≥ 3 jobs of one commit → real" only when that holds for most failing commits (the Mercure browser test hit 3 jobs of 1 commit out of 36).
 - `single_job_real_commits` + `single_job_real_jobs` (`lowest|dev`): a test failing in one dependency job on ≥ N commits is a dependency break (real). Not for any job: a sharded Playwright suite runs each test in one job only.
 
-Parser additions for every repository (symfony/symfony and maker-bundle outputs checked byte-identical on 2026-11-28):
-- **Playwright** list reporter (`  N) [project] › file:L:C › title`): key `<package>/<file> › <describe> › <title>` (package from the pnpm `##[group]@pkg@ver : script src/X/assets` line), excerpt = first `Error:` line. A test listed under `N flaky` in the summary gets kind `retried` → flaky ("passed on Playwright retry").
-- **Vitest** (` FAIL  file > suite > test` + first `…Error:` line): same key format. No Vitest failure in the 2026-11-28 ux logs, so it is only checked against a synthetic log.
-- **CI step failures** (`STEP_KEYS`, kind `setup` → real, constant signature): composer "requirements could not be resolved", "Playwright does not support <browser> on <image>", "command not found".
-- **INFRA** additions: "is not a valid zip archive" (composer), jsDelivr 503 during `importmap:install`.
+### Parsers (one per log format)
+`parse_log` runs every enabled parser over the whole log, each with its own state, then `merge_records` keeps the records in order of appearance and ranks them: test-level records explain the job; otherwise a `setup` step; otherwise `infra`. `ci_error` is a fallback that runs only when nothing else was found. One job can mix formats (ux unit-tests run PHPUnit for ~20 packages; pnpm runs Playwright for several packages), so there is no per-job dispatch.
+
+| parser | reads | options (`"parser": {"<name>": {...}}`; the flat keys still work) |
+|---|---|---|
+| `phpunit` | result sections (skipped/incomplete sections ignored), fatals, `An error occurred inside PHPUnit.`, `Timeout src/…` | `data_set_in_key`, `ignore_key_prefixes`, `nested_excerpt` |
+| `playwright` | `  N) [project] › file:L:C › title` + first `Error:` line; `N flaky` summary → kind `retried` (flaky) | — |
+| `vitest` | ` FAIL  file > suite > test` + first `…Error:` line (only checked on a synthetic log so far) | — |
+| `step` | `STEP_KEYS`: composer "requirements could not be resolved", Playwright browser unsupported on the runner, "command not found" → kind `setup` (real) | — |
+| `infra` | `INFRA_KEYS` (composer zip / packagist, jsDelivr 503) + extra rules | `infra` |
+| `ci_error` | `##[error]` annotations except `Process completed…` | turned on by `ci_errors: true` |
+
+`"parsers": [...]` picks them; the default is `phpunit` + `infra` (+ `ci_error` with `ci_errors`), i.e. the symfony/symfony behaviour. ux uses `phpunit, playwright, vitest, step, infra`. JS keys are `<package>/<file> › <describe> › <title>` (package from the pnpm `##[group]@pkg@ver : script src/X/assets` line).
+`apply_parser_config` rebuilds `INFRA_KEYS` / `REAL_PATTERNS` / `FLAKY_PATTERNS` from their defaults, so several configs can be loaded in one process.
+
+**`python3 flaky_scan.py selftest`**: parses `selftest/<case>.log` with the parser block of the state directory named in `selftest/cases.json` and compares with `<case>.expected.json` (`--update` rewrites them). Cases cover the maker-bundle rules (skipped sections, nested run + `App\` prefix, invalid data provider, ci_error vs infra), Playwright with a retried test, Vitest, step over infra. Run it, plus `all` on every state directory with an empty `git diff`, after any parser change.
 
 ## Quick start
 

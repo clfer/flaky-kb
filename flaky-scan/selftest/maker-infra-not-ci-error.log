@@ -1,0 +1,3 @@
+2026-11-28T10:00:00.0000000Z Chocolatey v2.4.0
+2026-11-28T10:00:00.0000000Z Unable to connect to source 'https://community.chocolatey.org/api/v2/'
+2026-11-28T10:00:00.0000000Z ##[error]Process completed with exit code 1.

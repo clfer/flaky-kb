@@ -16,6 +16,13 @@
     "browser test wait timed out"
    ]
   ],
+  "parsers": [
+   "phpunit",
+   "playwright",
+   "vitest",
+   "step",
+   "infra"
+  ],
   "pr_commit_identity": "branch",
   "real_patterns": [
    [

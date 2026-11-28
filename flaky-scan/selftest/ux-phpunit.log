@@ -1,0 +1,7 @@
+2026-11-28T10:00:00.0000000Z Configuration: /home/runner/work/ux/ux/src/Router/phpunit.dist.xml
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z There was 1 failure:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) Symfony\UX\Router\Tests\UrlGeneratorParityTest::testFixtureIsUpToDate
+2026-11-28T10:00:00.0000000Z Run "UPDATE_FIXTURES=1 vendor/bin/phpunit" to update the fixture.
+2026-11-28T10:00:00.0000000Z Failed asserting that two strings are equal.

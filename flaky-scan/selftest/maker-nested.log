@@ -1,0 +1,12 @@
+2026-11-28T10:00:00.0000000Z There was 1 failure:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) Symfony\Bundle\MakerBundle\Tests\Maker\MakeCrudTest::testExecute with data set "crud_basic"
+2026-11-28T10:00:00.0000000Z Error while running the PHPUnit tests *in* the project
+2026-11-28T10:00:00.0000000Z PHPUnit 12.5.0 by Sebastian Bergmann and contributors.
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z There was 1 failure:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) App\Tests\Controller\SweetFoodControllerTest::testIndex
+2026-11-28T10:00:00.0000000Z Failed asserting that the Response is successful.
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z FAILURES!

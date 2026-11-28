@@ -1,0 +1,15 @@
+2026-11-28T10:00:00.0000000Z There were 2 errors:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) Symfony\Bundle\MakerBundle\Tests\Maker\MakeEntityTest::testExecute with data set "entity_add_object"
+2026-11-28T10:00:00.0000000Z RuntimeException: The command failed
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 2) Symfony\Bundle\MakerBundle\Tests\Maker\MakeEntityTest::testExecute with data set #3
+2026-11-28T10:00:00.0000000Z LogicException: boom
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z There were 2 skipped tests:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) Symfony\Bundle\MakerBundle\Tests\Maker\MakeFormTest::testExecute
+2026-11-28T10:00:00.0000000Z Requires PHP 8.5
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 2) Symfony\Bundle\MakerBundle\Tests\Maker\MakeUserTest::testExecute
+2026-11-28T10:00:00.0000000Z Not on Windows

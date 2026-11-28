@@ -1,0 +1,12 @@
+{
+ "maker-ci-error": "maker-bundle",
+ "maker-data-provider": "maker-bundle",
+ "maker-infra-not-ci-error": "maker-bundle",
+ "maker-nested": "maker-bundle",
+ "maker-skipped": "maker-bundle",
+ "phpunit-symfony": ".",
+ "ux-phpunit": "ux",
+ "ux-playwright": "ux",
+ "ux-step-over-infra": "ux",
+ "ux-vitest": "ux"
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "component": "src/Router",
+  "excerpt": "Run \"UPDATE_FIXTURES=1 vendor/bin/phpunit\" to update the fixture.",
+  "key": "Symfony\\UX\\Router\\Tests\\UrlGeneratorParityTest::testFixtureIsUpToDate",
+  "kind": "test",
+  "raw": "Symfony\\UX\\Router\\Tests\\UrlGeneratorParityTest::testFixtureIsUpToDate",
+  "section": "failure"
+ }
+]

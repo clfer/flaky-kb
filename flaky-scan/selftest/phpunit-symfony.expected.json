@@ -1,0 +1,18 @@
+[
+ {
+  "component": "src/Symfony/Component/Config",
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFresh",
+  "kind": "test",
+  "raw": "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFresh",
+  "section": "failure"
+ },
+ {
+  "component": "src/Symfony/Component/Config",
+  "excerpt": "Method \"x()\" is deprecated",
+  "key": "vendor/doctrine/orm/src/EntityManager.php:96",
+  "kind": "deprecation",
+  "raw": "/home/runner/work/symfony/symfony/vendor/doctrine/orm/src/EntityManager.php:96",
+  "section": "deprecation"
+ }
+]
