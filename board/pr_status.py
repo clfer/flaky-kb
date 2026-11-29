@@ -35,6 +35,7 @@ def gh(path, *args):
     return json.loads(p.stdout or "null"), None
 
 
+BOTS = {"carsonbot", "symfony-bot"}  # bot accounts without the [bot] suffix
 EVENTS = {"convert_to_draft", "ready_for_review", "closed", "reopened", "merged",
           "review_requested", "review_request_removed", "labeled", "unlabeled",
           "head_ref_force_pushed", "base_ref_changed", "renamed"}
@@ -45,7 +46,7 @@ def activity(pr_author, items, kind, since):
     for it in items or []:
         user = (it.get("user") or it.get("actor") or {}).get("login", "")
         at = it.get("submitted_at") or it.get("created_at") or ""
-        if not user or user.endswith("[bot]") or (since and at <= since):
+        if not user or user.endswith("[bot]") or user in BOTS or (since and at <= since):
             continue
         row = {"at": at, "user": user, "kind": kind}
         if user == pr_author:

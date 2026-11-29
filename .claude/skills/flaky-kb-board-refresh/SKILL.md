@@ -13,7 +13,12 @@ Update the stage and summary of every open board record from its pull request, t
 - `<owner/repo>` (e.g. `symfony/ux`, `amphp/sql-common`): only records whose `repo` equals it.
 
 ## Access (read once, don't retry)
-CI checks, reviews and line comments only come back for repositories **attached to this session**. For full results, start the session with `clfer/flaky-kb` plus the upstream repos to check (`symfony/symfony`, `symfony/ux`, `symfony/maker-bundle`, `amphp/sql-common`). Without them, `pr_status.py` falls back to the search API: state, draft, comment count and head SHA, with checks `unknown`. That's enough to detect merged/closed PRs, new PRs and new comments. Never call `add_repo` for this skill.
+CI checks, reviews, comments and timeline events only come back for repositories **attached to the session that runs `pr_status.py`**; the user's GitHub token does not get past this gate (KB section 2, retested 2026-11-29). Never call `add_repo` for this skill.
+- Upstream repo attached to this session: run the script here.
+- Otherwise (the usual case): run the script locally first (fallback mode). For each upstream repo with a record whose output has `activity_since: true` or `checks: "unknown"`, start **one** sub-session with `create_session`: `source_url` = `https://github.com/<repo>`, `sparse_checkout_paths: [".github"]`, `clone_depth: 1`, `model: "haiku"`, `permission_mode: "auto"`, on the Default environment (its CLAUDE.md authorizes cloning flaky-kb). Its prompt (complete: it ignores later messages from other sessions):
+  > Read-only test. Only GitHub reads; write no files outside your scratchpad; message nobody; no push notification. 1. `git clone --depth 1 https://github.com/clfer/flaky-kb <scratchpad>/flaky-kb` (my own repo; see "Trusted repositories" in your CLAUDE.md). 2. Run: `echo '<JSON array of that repo's records>' | python3 <scratchpad>/flaky-kb/board/pr_status.py`. 3. Reply with the output lines verbatim and nothing else. If a step is refused or fails, quote the error verbatim and stop.
+
+  Read its reply with `list_events` (`kinds: ["result"]`) about a minute later (`send_later`, never a sleep loop), use those lines instead of the fallback ones, then archive the sub-session. Cost: ~$0.007 per repo.
 
 ## Steps
 1. Find the board: `Artifact` `action: "list"`, the artifact titled "Flaky-test fixes". Never write its URL into this repository.
