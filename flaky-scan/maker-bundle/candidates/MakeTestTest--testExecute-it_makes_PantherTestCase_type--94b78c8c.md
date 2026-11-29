@@ -7,9 +7,9 @@
 | test | `Symfony\Bundle\MakerBundle\Tests\Maker\MakeTestTest::testExecute@it_makes_PantherTestCase_type` |
 | signature | `94b78c8c` (entry id `Symfony\Bundle\MakerBundle\Tests\Maker\MakeTestTest::testExecute@it_makes_PantherTestCase_type#94b78c8c`) |
 | class | flaky (network/port) |
-| status | new |
-| owner | — |
-| board record | — (not picked) |
+| status | triaged |
+| owner | mb-02 fixer |
+| board record | mb-02 |
 | branches | 1.x |
 | first / last seen | 2026-11-04 / 2026-11-04 |
 
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: watch: environmental. chromedriver never listened on 127.0.0.1:9515 (Panther 'Could not connect to chrome after 30 seconds'); runner's preinstalled Chrome, bdi-downloaded driver, no version-mismatch message; only Panther test in the job. Reopen on repeat, especially with a driver version message.
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

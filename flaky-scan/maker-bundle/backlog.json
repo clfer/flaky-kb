@@ -17010,7 +17010,7 @@
   "status": "new"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type#94b78c8c": {
-  "board": "",
+  "board": "mb-02",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -17020,7 +17020,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "watch: environmental. chromedriver never listened on 127.0.0.1:9515 (Panther 'Could not connect to chrome after 30 seconds'); runner's preinstalled Chrome, bdi-downloaded driver, no version-mismatch message; only Panther test in the job. Reopen on repeat, especially with a driver version message.",
   "occurrences": [
    {
     "branch": "1.x",
@@ -17034,13 +17034,13 @@
     "workflow": "ci-linux.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-02 fixer",
   "reason": "network/port",
   "sig": "94b78c8c",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type#cefc7227": {
-  "board": "",
+  "board": "mb-02",
   "classification": "unknown",
   "classification_override": "",
   "component": null,
@@ -17050,7 +17050,7 @@
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "watch: environmental. chromedriver started but Chrome failed to launch (SessionNotCreatedException 'chrome not reachable'); runner's preinstalled Chrome, no version-mismatch message. Reopen on repeat.",
   "occurrences": [
    {
     "branch": "1.x",
@@ -17064,10 +17064,10 @@
     "workflow": "ci-linux.yaml"
    }
   ],
-  "owner": "",
+  "owner": "mb-02 fixer",
   "reason": "single occurrence, no flaky signature",
   "sig": "cefc7227",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type#feffb025": {
   "board": "",

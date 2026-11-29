@@ -7,9 +7,9 @@
 | test | `Symfony\Bundle\MakerBundle\Tests\Maker\MakeTestTest::testExecute@it_makes_PantherTestCase_type` |
 | signature | `cefc7227` (entry id `Symfony\Bundle\MakerBundle\Tests\Maker\MakeTestTest::testExecute@it_makes_PantherTestCase_type#cefc7227`) |
 | class | unknown (single occurrence, no flaky signature) |
-| status | new |
-| owner | — |
-| board record | — (not picked) |
+| status | triaged |
+| owner | mb-02 fixer |
+| board record | mb-02 |
 | branches | 1.x |
 | first / last seen | 2026-09-05 / 2026-09-05 |
 
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: watch: environmental. chromedriver started but Chrome failed to launch (SessionNotCreatedException 'chrome not reachable'); runner's preinstalled Chrome, no version-mismatch message. Reopen on repeat.
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
