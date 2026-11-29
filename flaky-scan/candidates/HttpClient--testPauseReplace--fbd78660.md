@@ -6,17 +6,19 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseReplace` |
 | signature | `fbd78660` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseReplace#fbd78660`) |
-| class | flaky (single occurrence, no flaky signature) |
+| class | flaky (fails intermittently on 3 unrelated commits) |
 | status | triaged |
 | owner | scan |
 | board record | — (not picked) |
 | branches | 7.4 |
-| first / last seen | 2026-11-25 / 2026-11-25 |
+| first / last seen | 2026-09-20 / 2026-11-25 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [35514676448](https://github.com/symfony/symfony/actions/runs/35514676448) | [106088493413](https://github.com/symfony/symfony/actions/runs/35514676448/job/106088493413) | 7.4 | x86 / minimal-exts / lowest-php | 356410f83c | 2026-09-20 | Failed asserting that 7.484782934188843 is equal to 5 or is less than 5. |
+| [36626566571](https://github.com/symfony/symfony/actions/runs/36626566571) | [109604960456](https://github.com/symfony/symfony/actions/runs/36626566571/job/109604960456) | 7.4 | x86 / minimal-exts / lowest-php | 9ef2936e6a | 2026-09-29 | Failed asserting that 5.785944938659668 is equal to 5 or is less than 5. |
 | [45613395660](https://github.com/symfony/symfony/actions/runs/45613395660) | [139202460451](https://github.com/symfony/symfony/actions/runs/45613395660/job/139202460451) | 7.4 | x86 / minimal-exts / lowest-php | 446428ad1d | 2026-11-25 | Failed asserting that 6.082103967666626 is equal to 5 or is less than 5. |
 
 ## Notes, links and fix status

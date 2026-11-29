@@ -1,0 +1,1863 @@
+[
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 100148794302,
+  "lines": [],
+  "log_host": null,
+  "run_id": 33599157369,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 100183417772,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 33610242071,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 100193440288,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
+  ],
+  "log_host": null,
+  "run_id": 33613351519,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 100225230581,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
+  ],
+  "log_host": null,
+  "run_id": 33623341840,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 100258167899,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633402531,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 100258168068,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633402531,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 100258168136,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633402531,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 100258168174,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633402531,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 100258168232,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633402531,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 100258170885,
+  "lines": [
+   "KO src\\Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633402425,
+  "source": "tail",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 100258171634,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633404263,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 100258171812,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer^"
+  ],
+  "log_host": null,
+  "run_id": 33633404263,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 100258171967,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633404263,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 100258172032,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633404263,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 100259152171,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer^"
+  ],
+  "log_host": null,
+  "run_id": 33633702116,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 100259152192,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633702116,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 100259152199,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633702116,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 100259152385,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633702116,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 100259155771,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633703049,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 100259155977,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633703049,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 100259156084,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633703049,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 100259156090,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633703049,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 100259156223,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633703049,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 100259156286,
+  "lines": [
+   "KO src\\Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633702996,
+  "source": "tail",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 100260099562,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985670,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 100260099675,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985670,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 100260099774,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer^"
+  ],
+  "log_host": null,
+  "run_id": 33633985670,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 100260099780,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985670,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 100260099924,
+  "lines": [
+   "KO src\\Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985763,
+  "source": "tail",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 100260100004,
+  "lines": [
+   "KO src\\Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985806,
+  "source": "tail",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 100260100242,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985836,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 100260100603,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985836,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 100260100629,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985836,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 100260100664,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985836,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 100260100693,
+  "lines": [
+   "##[error]KO src/Symfony/Component/JsonStreamer"
+  ],
+  "log_host": null,
+  "run_id": 33633985836,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 101494247514,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 34036067683,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 101690706627,
+  "lines": [
+   "failure: One or more containers failed to start.",
+   "failure: Failed to initialize container localstack/localstack:3.0.2"
+  ],
+  "log_host": null,
+  "run_id": 34105900462,
+  "source": "annotations",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 102620297313,
+  "lines": [],
+  "log_host": null,
+  "run_id": 34397373805,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 102850986947,
+  "lines": [],
+  "log_host": null,
+  "run_id": 34471117058,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 103013022497,
+  "lines": [],
+  "log_host": null,
+  "run_id": 34519455055,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 103709403824,
+  "lines": [
+   "failure: Docker pull failed with exit code 1",
+   "warning: Docker pull failed with exit code 1, back off 7.382 seconds before retry.",
+   "warning: Docker pull failed with exit code 1, back off 4.723 seconds before retry."
+  ],
+  "log_host": null,
+  "run_id": 34751764931,
+  "source": "annotations",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 104024686732,
+  "lines": [],
+  "log_host": null,
+  "run_id": 34858634732,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2)",
+  "job_id": 105686723291,
+  "lines": [],
+  "log_host": null,
+  "run_id": 35371629142,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 106386422592,
+  "lines": [],
+  "log_host": null,
+  "run_id": 35615903560,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 108125654274,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 36151511136,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "Integration (8.2)",
+  "job_id": 108797631661,
+  "lines": [
+   "failure: One or more containers failed to start.",
+   "failure: Failed to initialize container localstack/localstack:3.0.2"
+  ],
+  "log_host": null,
+  "run_id": 36381366290,
+  "source": "annotations",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "Integration (8.2)",
+  "job_id": 109341621854,
+  "lines": [
+   "PHP Fatal error:  Declaration of Symfony\\Component\\Cache\\Traits\\RelayClusterProxy::expireat($key, $timestamp): Relay\\Cluster|bool must be compatible with Relay\\Cluster::expireat(mixed $key, int $timestamp, ?string $mode "
+  ],
+  "log_host": null,
+  "run_id": 36548807843,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "Integration (8.2)",
+  "job_id": 109400196965,
+  "lines": [
+   "PHP Fatal error:  Declaration of Symfony\\Component\\Cache\\Traits\\RelayClusterProxy::expireat($key, $timestamp): Relay\\Cluster|bool must be compatible with Relay\\Cluster::expireat(mixed $key, int $timestamp, ?string $mode "
+  ],
+  "log_host": null,
+  "run_id": 36566678537,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 109446743785,
+  "lines": [
+   "##[error]KO src/Symfony/Bridge/Twig"
+  ],
+  "log_host": null,
+  "run_id": 36580401414,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 109959027496,
+  "lines": [],
+  "log_host": null,
+  "run_id": 36736370043,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 111379809046,
+  "lines": [
+   "##[error]KO src/Symfony/Bridge/Doctrine"
+  ],
+  "log_host": null,
+  "run_id": 37183226105,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 111490731183,
+  "lines": [],
+  "log_host": null,
+  "run_id": 37220858114,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 111495555056,
+  "lines": [],
+  "log_host": null,
+  "run_id": 37222513073,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 115283878694,
+  "lines": [
+   "KO src\\Symfony/Component/Process"
+  ],
+  "log_host": null,
+  "run_id": 38393815047,
+  "source": "tail",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 115284636312,
+  "lines": [
+   "KO src\\Symfony/Component/Routing"
+  ],
+  "log_host": null,
+  "run_id": 38394037308,
+  "source": "tail",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 116410400186,
+  "lines": [
+   "KO src\\Symfony/Component/Process"
+  ],
+  "log_host": null,
+  "run_id": 38731582664,
+  "source": "tail",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 116442655763,
+  "lines": [],
+  "log_host": null,
+  "run_id": 38741084769,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 117630746189,
+  "lines": [
+   "##[error]KO src/Symfony/Bridge/Twig",
+   "Remaining direct deprecation notices (75)"
+  ],
+  "log_host": null,
+  "run_id": 39112273123,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118156167923,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39281381142,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118156732716,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39281576617,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118159504228,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39282548061,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118161706539,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39283173869,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118163808185,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39283747891,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118164322956,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39283892477,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118165345930,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39284184535,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118166077872,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39284383933,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118166454697,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39284487514,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 118178038605,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287343262,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 118178040388,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287343317,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 118178040605,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287343317,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 118178041077,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287343317,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 118179614581,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287706273,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 118179614625,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287706273,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 118179614914,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287706273,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 118179616595,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39287706142,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 118181162962,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39288064281,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 118181163901,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39288064428,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 118181164135,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39288064428,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 118181164753,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/HttpClient/Tests/Fixtures/gc-fu"
+  ],
+  "log_host": null,
+  "run_id": 39288064428,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 118181422682,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288129227,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 118181430072,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288129189,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 118181430615,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288129189,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 118181430891,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288129189,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 118181913393,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288272385,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 118181913500,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288272277,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 118181913613,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288272277,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 118181913814,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39288272277,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 118194132707,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39291821367,
+  "source": "tail",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.6)",
+  "job_id": 118194135688,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39291821708,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4)",
+  "job_id": 118194135702,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39291821708,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.5)",
+  "job_id": 118194135709,
+  "lines": [
+   "PHP Fatal error:  Cannot redeclare function Symfony\\Component\\DependencyInjection\\Kernel\\gc_collect_cycles() (previously declared in /home/runner/work/symfony/symfony/src/Symfony/Component/Cache/Tests/Fixtures/gc-functio"
+  ],
+  "log_host": null,
+  "run_id": 39291821708,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 118504072024,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/SecurityBundle"
+  ],
+  "log_host": null,
+  "run_id": 39385450247,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 119343605446,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39635183679,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 119344222327,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39635355586,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 119348171748,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39636456549,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 120495668125,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle",
+   "Remaining direct deprecation notices (15)"
+  ],
+  "log_host": null,
+  "run_id": 39977451569,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 120645917628,
+  "lines": [
+   "failure: One or more containers failed to start.",
+   "failure: Failed to initialize container localstack/localstack:3.0.2"
+  ],
+  "log_host": null,
+  "run_id": 40021204598,
+  "source": "annotations",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 121175189823,
+  "lines": [
+   "##[error]KO src/Symfony/Bridge/Twig"
+  ],
+  "log_host": null,
+  "run_id": 40195449836,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 122991337582,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Translation"
+  ],
+  "log_host": null,
+  "run_id": 40737911660,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 124954170403,
+  "lines": [
+   "failure: KO src/Symfony/Component/Messenger/Bridge/Redis"
+  ],
+  "log_host": null,
+  "run_id": 41342122858,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2)",
+  "job_id": 127901135718,
+  "lines": [],
+  "log_host": null,
+  "run_id": 42220527048,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2)",
+  "job_id": 127924107982,
+  "lines": [],
+  "log_host": null,
+  "run_id": 42227351991,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.2)",
+  "job_id": 127942293376,
+  "lines": [],
+  "log_host": null,
+  "run_id": 42232691117,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 133211282528,
+  "lines": [
+   "failure: KO src/Symfony/Component/PropertyInfo"
+  ],
+  "log_host": null,
+  "run_id": 43841581912,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 133275772294,
+  "lines": [
+   "failure: KO src/Symfony/Component/PropertyInfo"
+  ],
+  "log_host": null,
+  "run_id": 43860508426,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 137577634853,
+  "lines": [
+   "failure: KO src/Symfony/Component/Mime"
+  ],
+  "log_host": null,
+  "run_id": 45140690317,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 137645679858,
+  "lines": [
+   "failure: KO src/Symfony/Bridge/Monolog",
+   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
+   "failure: KO src/Symfony/Component/ObjectMapper",
+   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
+   "failure: KO src/Symfony/Component/Intl",
+   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
+   "failure: KO src/Symfony/Bridge/PhpUnit",
+   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
+   "failure: KO src/Symfony/Bridge/PsrHttpMessage",
+   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )"
+  ],
+  "log_host": null,
+  "run_id": 45160875577,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 137773400664,
+  "lines": [],
+  "log_host": null,
+  "run_id": 45197965427,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 137864827690,
+  "lines": [],
+  "log_host": null,
+  "run_id": 45223811323,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 137870486799,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 45225423393,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 137870487481,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 45225423393,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 137874599556,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 45226586489,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 137874600304,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 45226586489,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 137933333134,
+  "lines": [],
+  "log_host": null,
+  "run_id": 45243284479,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 138478876342,
+  "lines": [
+   "failure: KO src/Symfony/Component/Cache"
+  ],
+  "log_host": null,
+  "run_id": 45403762373,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 138478877121,
+  "lines": [
+   "failure: KO src/Symfony/Component/Cache"
+  ],
+  "log_host": null,
+  "run_id": 45403762373,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 138479079882,
+  "lines": [
+   "failure: KO src/Symfony/Component/Cache"
+  ],
+  "log_host": null,
+  "run_id": 45403820566,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 138479079984,
+  "lines": [
+   "failure: KO src/Symfony/Component/Cache^"
+  ],
+  "log_host": null,
+  "run_id": 45403820566,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140433795142,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 45977793716,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140434055939,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer^"
+  ],
+  "log_host": null,
+  "run_id": 45977870393,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140465304655,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema",
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 45987069637,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140466577559,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema",
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 45987445863,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140467867802,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema^",
+   "failure: KO src/Symfony/Component/HtmlSanitizer^"
+  ],
+  "log_host": null,
+  "run_id": 45987836762,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140473563440,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema",
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 45989534466,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140514260982,
+  "lines": [],
+  "log_host": null,
+  "run_id": 46001574536,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140521044399,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema",
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46003576641,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140521516267,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema",
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46003717284,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140525124651,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46004789359,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140528411245,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46005769855,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140529709716,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46006154009,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140530840631,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46006491862,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140531294942,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46006626340,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140532078658,
+  "lines": [
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46006858514,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140533461058,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema",
+   "failure: KO src/Symfony/Component/Lock",
+   "failure: KO src/Symfony/Component/HtmlSanitizer"
+  ],
+  "log_host": null,
+  "run_id": 46007262833,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 140533572411,
+  "lines": [],
+  "log_host": null,
+  "run_id": 46007295955,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 140534225433,
+  "lines": [
+   "1) Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAnExpirationShorterThanTheDelayDoesNotReleaseTheMessageEarly",
+   "FAILURES!"
+  ],
+  "log_host": null,
+  "run_id": 46007483567,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140534226338,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema"
+  ],
+  "log_host": null,
+  "run_id": 46007483474,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140534392613,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema^"
+  ],
+  "log_host": null,
+  "run_id": 46007530994,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140542823092,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema"
+  ],
+  "log_host": null,
+  "run_id": 46010013846,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140543487776,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema"
+  ],
+  "log_host": null,
+  "run_id": 46010208522,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140547606727,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema"
+  ],
+  "log_host": null,
+  "run_id": 46011421659,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140550928540,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema"
+  ],
+  "log_host": null,
+  "run_id": 46012396305,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 140554297480,
+  "lines": [
+   "failure: KO src/Symfony/Component/JsonSchema"
+  ],
+  "log_host": null,
+  "run_id": 46013390672,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 141104343003,
+  "lines": [
+   "failure: KO src/Symfony/Component/KeyManagement"
+  ],
+  "log_host": null,
+  "run_id": 46185493905,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 141104572341,
+  "lines": [
+   "failure: KO src/Symfony/Component/KeyManagement"
+  ],
+  "log_host": null,
+  "run_id": 46185567854,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, low-deps)",
+  "job_id": 141431202488,
+  "lines": [
+   "failure: KO src/Symfony/Component/Messenger/Bridge/AmpSql"
+  ],
+  "log_host": null,
+  "run_id": 46289996094,
+  "source": "annotations",
+  "workflow": "unit-tests.yml"
+ }
+]
