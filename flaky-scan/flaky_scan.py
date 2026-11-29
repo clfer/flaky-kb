@@ -290,9 +290,47 @@ def progress(args, line):
         f.write(time.strftime("%H:%M:%S ") + line + "\n")
 
 
+def collect_reruns(args, window, ledger):
+    """Runs that passed only after a re-run (conclusion success, run_attempt > 1): fetch the failed jobs of
+    the earlier attempts. Their runs.jsonl row keeps conclusion "success" = passed on re-run, same commit."""
+    for wf in args.workflows:
+        for event in args.events:
+            out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
+                     "-f", f"event={event}", "-f", "status=success", "-f", f"created={window}",
+                     "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
+            runs = [json.loads(x) for x in out.splitlines() if x.strip()]
+            runs = [r for r in runs if r["head_branch"] not in args.skip_branches
+                    and (not args.branches or r["head_branch"] in args.branches)]
+            print(f"{wf} {event}: {len(runs)} runs green after a re-run in {window}", file=sys.stderr)
+            for r in sorted(runs, key=lambda r: r["id"]):
+                if (r["id"] in ledger or os.path.exists(p(args, "cache", "runs", f"{r['id']}.json"))) and not args.force:
+                    continue
+                got, errors = 0, 0
+                for attempt in range(1, r["run_attempt"]):
+                    throttle()
+                    jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/attempts/{attempt}/jobs?per_page=100",
+                                  "--paginate", "--jq", ".jobs[] | tojson")
+                    for j in (json.loads(x) for x in jobs_out.splitlines() if x.strip()):
+                        if j.get("conclusion") != "failure" or (log_file(args, j["id"]) and not args.refresh):
+                            continue
+                        try:
+                            log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs")
+                        except RuntimeError as e:
+                            print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
+                            errors += 1
+                            continue
+                        save_job(args, r["id"], j["id"], j["name"], log)
+                        got += 1
+                save_run(args, r)
+                progress(args, f"{r['created_at'][:10]} {wf} {r['head_branch']} rerun {r['id']} "
+                               f"(attempt {r['run_attempt']}): {got} logs, {errors} errors")
+
+
 def cmd_collect(args):
     window = f"{args.since}..{args.until}"
     ledger = load_ledger(args)
+    if args.reruns:
+        return collect_reruns(args, window, ledger)
     for wf in args.workflows:
         for event in args.events:
             out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
@@ -1426,6 +1464,8 @@ def main():
     c.add_argument("--refresh", action="store_true", help="re-download logs already cached")
     c.add_argument("--force", action="store_true", help="also re-process runs already in runs.jsonl")
     c.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
+    c.add_argument("--reruns", action="store_true",
+                   help="runs green after a re-run: fetch the failed jobs of their earlier attempts")
     ex = sub.add_parser("extract", help="cache/logs -> cache/extract/<job>.txt (failure context for agents)")
     ex.add_argument("--context", type=int, default=20)
     ex.add_argument("--max-lines", type=int, default=200)
