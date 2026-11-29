@@ -93,6 +93,7 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 
 **3. Who decides what.**
 - **Sessions decide alone:** rule 2 handovers; reviewer subagents and PR prep (Fixer protocol); `send_later` < 55 min for their own waits (CI, sub-sessions: one 1-min reminder); archiving their own read sub-sessions; short "results only" replies; keeping logs out of context; board writes to their own record.
+- **Reports to an idle coordinator:** a fixer whose coordinator has been idle > 55 min or is archived writes its result to its board record only (no `send_message`); the user picks it up or starts a new coordinator.
 - **The user decides / watches:** starting a new coordinator vs waking the old one (table above: last activity time in the session list, context size from the session or its handover); archiving replaced coordinators and finished fixers; approvals (add_repo, environment cards, upstream PRs); `/flaky-kb-board-refresh` runs; any session idle with a large context and no handover (ask it for one, or replace it next time); scheduled tasks that fire into old sessions (there should be none).
 - **Coordinators decide:** the fixer gate and starting fixers (`permission_mode: "auto"`, Fixer protocol brief); they never wake an idle fixer just to ask for status (read the board).
 
@@ -107,13 +108,14 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 - *Coordinator at 320k mid-afternoon* → it hands over now (rule 1, last row), you start the successor.
 
 ### Handover: retarget scheduled tasks (user rule, 2026-11-23)
+- **First choice (2026-11-29):** avoid scheduled tasks that fire into a session (see Session lifecycle). At an idle handover (rule 2) there is no successor yet: list each task (id, name, cron, full prompt) in the handover document and disable it; the successor recreates what it still needs. The mechanics below apply when a successor already exists.
 - **Expected:** when a session hands over, moving its scheduled tasks to the successor is part of the handover. It needs no separate approval.
 - **Mechanics:** `update_trigger` can't change `persistent_session_id`, so recreate each task: `get_trigger` → `create_trigger` (same name, cron, prompt; `persistent_session_id` = successor) → check the new task exists → `delete_trigger` the old one. Losing the old run history is accepted. Fix stale session IDs in the prompt while you're at it.
 - **Order:** start the successor (its brief lists the tasks it inherits) → retarget → tell the coordinator the new session ID → archive the old session.
 - **Who retargets — weigh it each time:**
   - *Predecessor (default):* already knows the task IDs, prompts and reasons; each call is expensive on a large context, but there are few calls.
   - *Successor:* cheap calls, but it must rediscover the tasks (`list_triggers`) from a brief and starts with less context, so it may garble or miss a prompt.
-  - *Dedicated agent whose only job is the retarget:* small, clean context, but one more session to brief. Worth it when the predecessor is past the ~400k handover threshold and has many tasks.
+  - *Dedicated agent whose only job is the retarget:* small, clean context, but one more session to brief. Worth it when the predecessor is past the 300k handover threshold and has many tasks.
 - **If blocked** (e.g. the safety check denies `create_trigger`): message the successor with each task's ID, name, cron and full prompt, so it can recreate it or ask the user. Never archive while a task still points at the old session without the successor knowing.
 
 ## 1. Workflow (one fix at a time)
@@ -145,6 +147,7 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 | 4 Record | `flaky_scan.py annotate` (status, `--board fix-NN`, `--fixed-by` later) + board record + section 6 pattern | — |
 | 5 Review | spawn a reviewer **subagent** (`Agent`, background) with the brief below. `changes-needed` → fix, then a new reviewer subagent. Board `in-review` → `green` / `changes-needed` | — |
 | 6 PR prep | on green: the fixer checks the repo's CONTRIBUTING-CHECKLIST, writes the PR text (section 5), puts the compare link in `draft_link`, sets the board stage. The user opens the PR | — |
+| 7 Idle | waiting on the user or a maintainer: handover per section 0 Session lifecycle rule 2 if context ≥ 100k; the user archives the fixer. Review comments later → a new fixer from the board record and the handover | — |
 | Stop | no mechanism after step 1 → `annotate --status triaged --notes 'watch: …'`, board `on-hold`, no PR. Never tag a test whose cause is unknown | — |
 
 Post the step-2 verdict on the board before writing the fix.
