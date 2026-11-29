@@ -32,16 +32,26 @@ This repository is public, so session IDs, handovers and the user's waiting list
   - **Version check:** `get` the record first and pass its `version` as `if_version`. On a version conflict, re-read and redo the write.
   - **New fix:** create the next `fix-NN` with `set` and fields `num`, `test`, `base`, `session`.
 - **PR links (`draft_link` field, historical name):** symfony/symfony doesn't accept draft PRs, so the user opens a normal PR from the link. sessions can't create upstream PRs (see CONTRIBUTING-CHECKLIST.md). Put the prefilled compare URL in `draft_link`. `pr_url` is only for a real PR. When you set `pr_url`, delete `draft_link` in the same write (`{"__delete__": true}`), or the page keeps showing the "open PR" link.
-- **Stages:** `investigating`, `on-hold`, `fix-proposed`, `in-review`, `changes-needed`, `green`, `draft-pr` (link handed over / PR opened), `ready` (the user only; PR ready for review), `merged`, `rejected`.
+- **Stages:** see "PR stages" below.
 - **Fallback:** if your session has no ArtifactData tool, put the same fields in your `send_message` to the coordinator, which writes them for you.
-- **Status vs. knowledge:** status lives on the board only. This file keeps durable knowledge, and the fix log here is updated when a fix reaches a final state (draft-pr, rejected, merged).
+- **Status vs. knowledge:** status lives on the board only. This file keeps durable knowledge, and the fix log here is updated when a fix reaches a final state (PR opened, rejected, merged).
 - **Refreshing PR stages: `/flaky-kb-board-refresh [owner/repo]`** (user rule, 2026-11-29). Run on demand by the user in a fresh session whose main repo is `clfer/flaky-kb` (the skill lives in `.claude/skills/`; helper `board/pr_status.py`). It reads the open records, gets each PR's state, checks and the activity since the record's `updated_at`, writes only what changed (one batch, `if_version`, `updated_by: "flaky-kb-board-refresh"`) and replies one line per change. It judges only new activity, so keep `updated_at` current on every write. Board stages are no longer polled by scheduled tasks (the daily amphp watcher was disabled and its session archived on 2026-11-29).
 
-- **PR stages (USER RULE, 2026-11-22):**
-  - `created`: the PR exists and is ready for review by Symfony's rules (Symfony refuses draft PRs), but its CI checks are still running.
-  - `ready-for-review`: all PR checks are green.
-  - `draft-pr`: kept only for repositories that accept drafts.
-  - `ready` is retired; use `ready-for-review`.
+- **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** No draft PRs from the links we prepare: either the PR is ready or the user doesn't open it. In order (board colour; *collapsed* = section closed by default):
+  - `investigating` (*collapsed*), `fix-proposed` (*collapsed*), `in-review` (*collapsed*): before an independent review verdict.
+  - `rework` (red): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
+  - `green` (green): fixed, reviewed, ready to open the PR; `draft_link` holds the prefilled compare URL.
+  - `created` (orange): the PR is open, CI checks still running.
+  - `ci-failed` (red): a check failed; check whether it is related to the fix.
+  - `waiting-for-review` (green): all checks green, waiting for maintainers.
+  - `commented` (blue): a human comment, nothing to do on our side.
+  - `commented-action` (orange): a comment the user must act on: validate the suggested action, or tell the fixer what to do.
+  - `requested-change` (red): a formal GitHub review "changes requested"; the user gives the go to apply them, or says what else to do. A plain comment asking for changes is `commented-action`.
+  - `merged` (green, *collapsed*).
+  - `maintainer-hold` (grey, *collapsed*): a maintainer converted the PR back to draft to put it on hold.
+  - `on-hold` (*collapsed*): parked on our side (no mechanism yet, or waiting on something else).
+  - `rejected` (*collapsed*).
+  - Retired: `changes-needed` (now `rework`), `draft-pr`, `ready`, `ready-for-review` (now `waiting-for-review`).
 
 ### One stack per repository (user decision 2026-11-28)
 - **Stacks:** `symfony` (symfony/symfony + amphp side PRs), `ux` (symfony/ux), `maker-bundle` (symfony/maker-bundle). Each has its own coordinator (the user talks to it about that repo; it owns that repo's backlog, fixer gate and waiting list), its fixers (each fixer also reviews through a subagent and prepares its PR; section 1, Fixer protocol; there is no orchestrator since 2026-11-29), and a read-only **CI helper** sourced from the upstream repo (only an upstream-sourced session can read its Actions logs). Sections 1-6 were written for symfony/symfony: in the other stacks, read them with that repo's checklist, branches and test commands.
@@ -146,7 +156,7 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 | 3 Fix | by outcome: **test bug** → fix the test; **product bug** → bug-fix on the lowest branch + regression test; **environment/CI** → reject or CI-config PR. The injected repro passes; the whole component suite is green (section 4) | — |
 | 3b Attribute | `transient(-on-windows)` only when steps 1-2 show an inherent timing margin that can't be made deterministic; rationale + precedent (#66077) in the commit | — |
 | 4 Record | `flaky_scan.py annotate` (status, `--board fix-NN`, `--fixed-by` later) + board record + section 6 pattern | — |
-| 5 Review | spawn a reviewer **subagent** (`Agent`, background) with the brief below. `changes-needed` → fix, then a new reviewer subagent. Board `in-review` → `green` / `changes-needed` | — |
+| 5 Review | spawn a reviewer **subagent** (`Agent`, background) with the brief below. `CHANGES-NEEDED` → fix, then a new reviewer subagent. Board `in-review` → `green` / `rework` | — |
 | 6 PR prep | on green: the fixer checks the repo's CONTRIBUTING-CHECKLIST, writes the PR text (section 5), puts the compare link in `draft_link`, sets the board stage. The user opens the PR | — |
 | 7 Idle | waiting on the user or a maintainer: handover per section 0 Session lifecycle rule 2 if context ≥ 100k; the user archives the fixer. Review comments later → a new fixer from the board record and the handover | — |
 | Stop | no mechanism after step 1 → `annotate --status triaged --notes 'watch: …'`, board `on-hold`, no PR. Never tag a test whose cause is unknown | — |

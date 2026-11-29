@@ -31,16 +31,20 @@ CI checks, reviews, comments and timeline events only come back for repositories
    | `new_pr_url` | `pr_url` = it, `draft_link` = `{"__delete__": true}`, then the stage rules below |
    | `state` `merged` | `stage: merged` |
    | `state` `closed` | `stage: rejected` |
-   | open, `checks` all success (no failure, no pending) | `stage: ready-for-review` |
-   | open, any failure or pending | `stage: created` |
-   | open, `checks` `unknown` or `none` | keep the stage; `created` if the stage was before PR creation (`green`, `draft-pr`, …) |
+   | open, `draft` true and the last `convert_to_draft` is by someone other than the author | `stage: maintainer-hold` |
+   | open, any check failure | `stage: ci-failed` |
+   | open, checks pending (no failure) | `stage: created` |
+   | open, `checks` all success (no failure, no pending) | `stage: waiting-for-review`, unless the stage is `commented`, `commented-action` or `requested-change` and no new activity clears it |
+   | open, `checks` `unknown` or `none` | keep the stage; `created` if the stage was before PR creation (`green`, …) |
    | `state` `none` (no PR yet) | nothing |
 
-   Repositories that accept drafts may keep `draft-pr` while `draft` is true; symfony/* refuses drafts, so report a draft there instead of writing it.
+   A draft by the author (not by a maintainer) is never written as a stage: report it.
    **Judge only from `new`** (activity after the record's `updated_at`, oldest first, comment text included); never re-judge older activity, which the current `summary` already covers. In `new`:
-   - a review `CHANGES_REQUESTED`, or a comment asking for changes → `stage: changes-needed`;
-   - `convert_to_draft` by someone other than the author → keep the stage, summary says who drafted it and why if a comment gives it;
-   - an approval, a question, a review request, a label → keep the stage, summary says who acts next;
+   - a review `CHANGES_REQUESTED` → `stage: requested-change`;
+   - a human comment that asks for a change or a decision from us → `stage: commented-action`;
+   - a human comment that needs nothing from us → `stage: commented` (unless the stage is already `commented-action` or `requested-change`);
+   - `convert_to_draft` by someone other than the author → `stage: maintainer-hold`, summary says who drafted it and why if a comment gives it; `ready_for_review` afterwards → back to the checks rules;
+   - an approval, a review request, a label → keep the stage, summary says who acts next;
    - entries with `author: true` are the user's own: they change the summary only.
    In fallback mode (`new` is `unknown`): if `activity_since` is true, change nothing and list the id under `activity unread` in the reply.
 5. Write all changes in one `ArtifactData` `batch`, each entry with `if_version` = the version you read, and only these fields: `stage`, `summary` (≤ 20 words: PR state and who acts next; don't quote comments), `pr_url` / `draft_link` when rule 1 applies, `updated_at` (ISO UTC now), `updated_by: "flaky-kb-board-refresh"`. Never touch `note` or other fields. On a version conflict, re-read that record once and redo it.
