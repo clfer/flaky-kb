@@ -45215,12 +45215,18 @@
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "3.x": "da12c43d169"
+   },
+   "merged_at": "2026-11-28T20:41:44Z",
+   "pr": 4400
+  },
   "id": "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › closes on Escape and gives the focus back to the trigger without reopening#7a15d8f1",
   "key": "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › closes on Escape and gives the focus back to the trigger without reopening",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "ux-03: already fixed (test-only) by da12c43d (#4400): Tab was pressed before the panel stopped being visibility:hidden (first frame of the viewport visibility transition), so the link could not take the focus (line 284, not the Escape step). Old test fails 3/5 locally without injection; current test 60/60, and 5/5 with a 300 ms transition-delay injected. 4 of 5 failures provably predate it; the #4400 run (9c91279de6) likely ran an earlier push of that PR. Watch for a failure on a commit containing da12c43d.",
   "occurrences": [
    {
     "branch": "3.x",
@@ -45281,7 +45287,7 @@
   "owner": "ux-03",
   "reason": "fails intermittently on 4 unrelated commits",
   "sig": "7a15d8f1",
-  "status": "new"
+  "status": "fixed"
  },
  "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d": {
   "board": "",
