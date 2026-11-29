@@ -8,8 +8,8 @@
 | signature | `baf83871` (entry id `Symfony\UX\LiveComponent\Tests\Integration\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#baf83871`) |
 | class | flaky (fails intermittently on 7 unrelated commits) |
 | status | new |
-| owner | — |
-| board record | — (not picked) |
+| owner | ux-02 |
+| board record | ux-02 |
 | branches | 3.x, feat/twig-component-metadata-cache-followup, toolkit-shadcn-sidebar-nested-landmarks, toolkit-spec-shadcn-drawer |
 | first / last seen | 2026-09-08 / 2026-11-24 |
 

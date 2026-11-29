@@ -13484,7 +13484,7 @@
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#baf83871": {
-  "board": "",
+  "board": "ux-02",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/LiveComponent",
@@ -13574,7 +13574,7 @@
     "workflow": "unit-tests.yaml"
    }
   ],
-  "owner": "",
+  "owner": "ux-02",
   "reason": "fails intermittently on 7 unrelated commits",
   "sig": "baf83871",
   "status": "new"
