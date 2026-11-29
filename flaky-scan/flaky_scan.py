@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import gzip
 import json
 import os
 import re
@@ -223,17 +224,39 @@ def save_run(args, r):
     })
 
 
+def log_file(args, job_id):
+    """Cached log path: cache/logs/<job>.log.gz (full logs) or <job>.log (older plain copies); None if absent."""
+    for ext in (".log.gz", ".log"):
+        path = p(args, "cache", "logs", f"{job_id}{ext}")
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def read_log(args, job_id):
+    path = log_file(args, job_id)
+    if not path:
+        return ""
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
 def save_job(args, run_id, job_id, name, content, original_lines=None):
-    """Store a job log; keep the longest copy if one already exists."""
-    log_path = p(args, "cache", "logs", f"{job_id}.log")
+    """Store a job log (gzip); keep the longest copy if one already exists."""
+    log_path = p(args, "cache", "logs", f"{job_id}.log.gz")
     lines = content.count("\n") + 1
     meta_path = p(args, "cache", "jobs", f"{job_id}.json")
     old = jload(meta_path)
     if old and old.get("log_lines", 0) >= lines:
         return
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
-    with open(log_path, "w", encoding="utf-8") as f:
+    with gzip.open(log_path + ".tmp", "wt", encoding="utf-8") as f:
         f.write(content)
+    os.replace(log_path + ".tmp", log_path)
+    plain = p(args, "cache", "logs", f"{job_id}.log")
+    if os.path.exists(plain):
+        os.remove(plain)
     jdump(meta_path, {
         "id": int(job_id), "run_id": int(run_id), "name": name, "log_lines": lines,
         "truncated": bool(original_lines and original_lines > lines),
@@ -242,6 +265,31 @@ def save_job(args, run_id, job_id, name, content, original_lines=None):
 
 
 # ---------------------------------------------------------------- collect (gh)
+_calls = [0]
+
+
+def throttle(every=25, floor=200):
+    """Every `every` runs, check the core REST quota and sleep until reset when it is low."""
+    _calls[0] += 1
+    if _calls[0] % every:
+        return
+    try:
+        core = json.loads(gh("rate_limit", "--jq", ".resources.core"))
+    except (RuntimeError, ValueError):
+        return
+    if core.get("remaining", floor) < floor:
+        wait = max(0, int(core.get("reset", 0)) - int(time.time())) + 5
+        print(f"rate limit: {core.get('remaining')} left, sleeping {wait}s", file=sys.stderr)
+        time.sleep(wait)
+
+
+def progress(args, line):
+    path = p(args, "cache", "collect-progress.log")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(time.strftime("%H:%M:%S ") + line + "\n")
+
+
 def cmd_collect(args):
     window = f"{args.since}..{args.until}"
     ledger = load_ledger(args)
@@ -253,25 +301,32 @@ def cmd_collect(args):
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
             if args.branches:
                 runs = [r for r in runs if r["head_branch"] in args.branches]
+            runs = [r for r in runs if r["head_branch"] not in args.skip_branches]
             print(f"{wf} {event}: {len(runs)} failed runs in {window}", file=sys.stderr)
             for r in sorted(runs, key=lambda r: r["id"]):
                 if r["id"] in ledger and not args.force:  # already processed (runs.jsonl)
                     continue
-                save_run(args, r)
+                if os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")) and not args.refresh:
+                    continue  # fetched by an interrupted earlier collect; `parse` adds it to runs.jsonl
+                throttle()
                 jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100",
                               "--paginate", "--jq", ".jobs[] | tojson")
+                got, errors = 0, 0
                 for j in (json.loads(x) for x in jobs_out.splitlines() if x.strip()):
                     if j.get("conclusion") != "failure":
                         continue
-                    if os.path.exists(p(args, "cache", "logs", f"{j['id']}.log")) and not args.refresh:
+                    if log_file(args, j["id"]) and not args.refresh:
                         continue
                     try:
                         log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs")
                     except RuntimeError as e:  # logs expired / proxy blocked
-                        print(f"  ! job {j['id']}: {e}", file=sys.stderr)
+                        print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
+                        errors += 1
                         continue
                     save_job(args, r["id"], j["id"], j["name"], log)
-                    print(f"  + {r['id']} {j['name']}", file=sys.stderr)
+                    got += 1
+                save_run(args, r)  # last: marks the run as fetched
+                progress(args, f"{r['created_at'][:10]} {wf} {r['head_branch']} run {r['id']}: {got} logs, {errors} errors")
 
 
 # ---------------------------------------------------------------- ingest (MCP dumps)
@@ -562,8 +617,7 @@ def cmd_parse(args):
         job = jload(meta_path)
         cached_jobs.add(job["id"])
         run = jload(p(args, "cache", "runs", f"{job['run_id']}.json"), {}) or {}
-        with open(p(args, "cache", "logs", f"{job['id']}.log"), encoding="utf-8", errors="replace") as f:
-            failures, lines = parse_log(f.read())
+        failures, lines = parse_log(read_log(args, job["id"]))
         base = {"run_id": job["run_id"], "job_id": job["id"], "job": short_job(job["name"]),
                 "branch": run.get("branch", "?"), "workflow": run.get("workflow", "?"),
                 "event": run.get("event", "?"), "sha": run.get("sha", "?"),
@@ -931,6 +985,33 @@ def fetch_url(url, dest):
     return (r.stdout.strip() or "000"), scrub(r.stderr.strip())[:300]
 
 
+EXTRACT_HIT = re.compile(r"^\d+\) [\w\\]+::|KO src[\\/]|Fatal error|PHP Fatal|Process completed with exit code")
+
+
+def cmd_extract(args):
+    """cache/logs -> cache/extract/<job>.txt: grep_lines() + `--context` lines after each failure header,
+    capped at `--max-lines`. Agents read these, never the full logs."""
+    n = 0
+    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
+        job = jload(meta_path)
+        src, dest = log_file(args, job["id"]), p(args, "cache", "extract", f"{job['id']}.txt")
+        if not src or (os.path.exists(dest) and os.path.getmtime(dest) >= os.path.getmtime(src) and not args.refresh):
+            continue
+        lines = [scrub(clean(x)) for x in read_log(args, job["id"]).splitlines()]
+        keep = set()
+        for i, l in enumerate(lines):
+            if EXTRACT_HIT.search(l):
+                keep.update(range(i, min(len(lines), i + 1 + args.context)))
+        body = [f"{i + 1}: {lines[i][:300]}" for i in sorted(keep)][:args.max_lines]
+        head = [f"# job {job['id']} run {job['run_id']} {job.get('name', '')} ({len(lines)} lines)", "## grep",
+                *grep_lines("\n".join(lines)), "## context"]
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, "w", encoding="utf-8") as f:
+            f.write("\n".join(head + body) + "\n")
+        n += 1
+    print(f"extract: {n} files written to cache/extract", file=sys.stderr)
+
+
 def cmd_resolve(args):
     """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none."""
     recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
@@ -943,8 +1024,9 @@ def cmd_resolve(args):
         row = {"job_id": jid, "run_id": m.get("run_id"), "branch": m.get("branch", "?"),
                "workflow": m.get("workflow", "?"), "job": m.get("job", "?"),
                "source": "none", "lines": [], "log_host": None, "fetch": None}
-        log_path = p(args, "cache", "logs", f"{jid}.log")
-        tail = open(log_path, encoding="utf-8", errors="replace").read() if os.path.exists(log_path) else ""
+        if row["branch"] in args.skip_branches:
+            continue
+        tail = read_log(args, jid)
         if any(re.match(r"^\d+\) Symfony\\|.*KO src|.*Fatal error", l) for l in grep_lines(tail)):
             row.update(source="tail", lines=grep_lines(tail))
         if row["source"] == "none" and not args.no_gh:
@@ -978,6 +1060,7 @@ def cmd_resolve(args):
                 text = open(dest, encoding="utf-8", errors="replace").read()
                 row.update(source="full log", lines=grep_lines(text))
                 save_job(args, row["run_id"] or 0, jid, m.get("job", ""), text)  # longest log wins; `all` re-attributes
+                os.remove(dest)  # kept gzipped in cache/logs
             elif os.path.exists(dest):
                 os.remove(dest)
         if row["source"] == "none":
@@ -1342,6 +1425,11 @@ def main():
     c.add_argument("--branches", nargs="*", default=[], help="only these branches (default: all)")
     c.add_argument("--refresh", action="store_true", help="re-download logs already cached")
     c.add_argument("--force", action="store_true", help="also re-process runs already in runs.jsonl")
+    c.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
+    ex = sub.add_parser("extract", help="cache/logs -> cache/extract/<job>.txt (failure context for agents)")
+    ex.add_argument("--context", type=int, default=20)
+    ex.add_argument("--max-lines", type=int, default=200)
+    ex.add_argument("--refresh", action="store_true")
 
     i = sub.add_parser("ingest-mcp", help="load GitHub MCP JSON dumps into the cache")
     i.add_argument("files", nargs="+", help="files or globs")
@@ -1362,6 +1450,7 @@ def main():
     rs.add_argument("--log-urls", help="JSON {job_id: logs_url} e.g. from MCP get_job_logs return_content=false")
     rs.add_argument("--jobs", nargs="*", type=int, help="extra job ids to resolve")
     rs.add_argument("--no-gh", action="store_true", help="do not call gh (annotations / logs endpoints)")
+    rs.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
     a = sub.add_parser("annotate", help="set manual fields on one backlog entry")
     a.add_argument("match", help="regex selecting exactly one key")
     a.add_argument("--status", choices=STATUSES)
@@ -1395,6 +1484,8 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.dir, exist_ok=True)
     load_repo_config(args)
+    if getattr(args, "skip_branches", "unset") is None:
+        args.skip_branches = (jload(p(args, "scan.json"), {}) or {}).get("out_of_scope_branches", [])
     if args.cmd == "collect":
         scan = jload(p(args, "scan.json"), {}) or {}
         scan.update({"since": min(filter(None, [scan.get("since"), args.since])),
@@ -1404,7 +1495,8 @@ def main():
         jdump(p(args, "scan.json"), scan)
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
-     "backfill": cmd_backfill, "candidates": cmd_candidates, "selftest": cmd_selftest, "all": cmd_all}[args.cmd](args)
+     "backfill": cmd_backfill, "candidates": cmd_candidates, "selftest": cmd_selftest, "all": cmd_all,
+     "extract": cmd_extract}[args.cmd](args)
 
 
 if __name__ == "__main__":
