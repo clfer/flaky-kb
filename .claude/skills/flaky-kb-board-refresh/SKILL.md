@@ -1,10 +1,10 @@
 ---
-name: board-refresh
+name: flaky-kb-board-refresh
 description: Refresh the PR stages on the private "Flaky-test fixes" status board from GitHub. Run on demand by the user in a fresh session. Optional argument - a repository (e.g. symfony/ux) to check only that repo's records.
 user-invocable: true
 ---
 
-# board-refresh
+# flaky-kb-board-refresh
 
 Update the stage and summary of every open board record from its pull request, then print only what changed. Read-only on GitHub. Writes only to `data/flaky/fixes`.
 

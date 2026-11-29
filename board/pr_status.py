@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only PR status for status-board records (used by the board-refresh skill).
+"""Read-only PR status for status-board records (used by the flaky-kb-board-refresh skill).
 
 stdin: JSON array of records, each {"id", "repo", "pr_url"?, "fix_branch"?}.
 stdout: one compact JSON line per record:
