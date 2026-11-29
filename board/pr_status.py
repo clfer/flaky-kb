@@ -90,7 +90,8 @@ def full(repo, num, since):
         return None, err
     state = "merged" if pr.get("merged") else pr["state"]
     author = pr["user"]["login"]
-    pages = {k: gh(f"repos/{repo}/{path}", "-f", "per_page=100")[0] for k, path in {
+    pages = {k: [x for page in (gh(f"repos/{repo}/{path}", "-f", "per_page=100", "--paginate", "--slurp")[0] or [])
+                 for x in page] for k, path in {
         "review": f"pulls/{num}/reviews", "comment": f"issues/{num}/comments",
         "line-comment": f"pulls/{num}/comments", "event": f"issues/{num}/timeline"}.items()}
     new = [row for k, items in pages.items() for row in activity(author, items, k, since)]
