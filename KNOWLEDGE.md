@@ -23,6 +23,8 @@ This repository is public, so session IDs, handovers and the user's waiting list
   - Collect the results with one `send_later` (1 min) and `list_events` (`kinds: ["result"]`), not one wake per sub-session; archive them afterwards.
   - Bot accounts without a `[bot]` suffix exist (`carsonbot`); filter them by name.
 - Board page: a field holding two values breaks its link (fix_branch); one record per PR instead.
+- **Claude Code Remote connector inside artifact pages (tested 2026-11-29, Android, personal account, both `claude.ai/artifact/…` and `claude.ai/code/artifact/…` URLs):** the page loads the connector and `list_triggers` works; `list_sessions` is refused with `blocked_by_policy` and `listTools()` doesn't list it, so in pages the connector exposes only the scheduled-task tools. No session table, idle time, context size or Start button in a page. Re-test with the user's "Connector Load Test" artifact (read-only) before planning session features in a page.
+- **No link starts a cloud session with a prefilled brief:** the documented deep link `claude-cli://open?repo=…&q=…` opens a local terminal session only (code.claude.com/docs/en/deep-links, read 2026-11-29). Paste the brief from the playbook instead.
 - Text claims: keep a root cause "likely" when only an injected repro exists (user decision for #68320, fix #8, sql-common issue).
 
 ### Live status board (single place for fix status)
