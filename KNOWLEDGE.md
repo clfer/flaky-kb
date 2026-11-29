@@ -64,7 +64,9 @@ Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check t
   1. Don't `send_message` to, or fire a scheduled task into, a session idle for more than 55 min unless it must act now. Batch what can wait into the next message that is needed anyway.
   2. **Results only.** Coordinator and fixer replies and reports: verdict, branch, board stage, blocker. At most 5 lines; no recap, no narration, no list of items others own.
   3. **Keep tool output out of the context:** send phpunit, composer, Docker and CI log output to a file, then `tail`/`grep` it. Never read a whole `BACKLOG.md` or `failures.jsonl`.
-  4. Scheduled check-ins still fire into long sessions until a fresh-session check-in is proven to have the repos and the GitHub connector (test pending, 2026-11-29).
+  4. **Scheduled check-ins.** Test on 2026-11-29 (one-shot task, `create_new_session_on_fire`, environment `maker-bundle-fork`): the fresh session had **no repos checked out** (the environment's saved repositories aren't cloned), **no `mcp__github__*` tools** (`create_trigger` refuses `connectors` for this organization) and no `create_trigger`; it had the board (Artifact, ArtifactData), `Agent` and `SendMessage`. Cost of the cold check: $0.29, ~60k context. So:
+     - read-only checks (board, PR state through `gh api -X GET search/issues`) → a fresh session per fire, with a standalone brief;
+     - anything that needs a checkout, a push or the GitHub MCP tools → fire into the owning session, and only within 55 min of its last turn; otherwise wait for the user or the next event.
 
 ### Handover: retarget scheduled tasks (user rule, 2026-11-23)
 - **Expected:** when a session hands over, moving its scheduled tasks to the successor is part of the handover. It needs no separate approval.
