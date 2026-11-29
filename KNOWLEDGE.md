@@ -39,7 +39,7 @@ This repository is public, so session IDs, handovers and the user's waiting list
 
 - **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** No draft PRs from the links we prepare: either the PR is ready or the user doesn't open it. In order (board colour; *collapsed* = section closed by default):
   - `investigating` (*collapsed*), `fix-proposed` (*collapsed*), `in-review` (*collapsed*): before an independent review verdict.
-  - `rework` (red): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
+  - `rework` (orange, *collapsed*): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
   - `green` (green): fixed, reviewed, ready to open the PR; `draft_link` holds the prefilled compare URL.
   - `created` (orange): the PR is open, CI checks still running.
   - `ci-failed` (red): a check failed; check whether it is related to the fix.
