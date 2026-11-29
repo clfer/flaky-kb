@@ -8,8 +8,8 @@
 | signature | `7a15d8f1` (entry id `src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › closes on Escape and gives the focus back to the trigger without reopening#7a15d8f1`) |
 | class | flaky (fails intermittently on 4 unrelated commits) |
 | status | new |
-| owner | — |
-| board record | — (not picked) |
+| owner | ux-03 |
+| board record | ux-03 |
 | branches | 3.x, toolkit-daisyui-card, toolkit-kit-copy-files, toolkit-kits-sync |
 | first / last seen | 2026-11-20 / 2026-11-28 |
 

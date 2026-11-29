@@ -45210,7 +45210,7 @@
   "status": "new"
  },
  "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › closes on Escape and gives the focus back to the trigger without reopening#7a15d8f1": {
-  "board": "",
+  "board": "ux-03",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -45278,7 +45278,7 @@
     "workflow": "app-toolkit.yaml"
    }
   ],
-  "owner": "",
+  "owner": "ux-03",
   "reason": "fails intermittently on 4 unrelated commits",
   "sig": "7a15d8f1",
   "status": "new"
