@@ -627,6 +627,19 @@
   "workflow": "unit-tests.yml"
  },
  {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "unit (8.4, high-deps)",
+  "job_id": 109838954452,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
+  ],
+  "log_host": null,
+  "run_id": 36700625223,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
   "branch": "8.1",
   "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
@@ -671,6 +684,17 @@
   "run_id": 37222513073,
   "source": "full log",
   "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 112885877635,
+  "lines": [],
+  "log_host": null,
+  "run_id": 37648642642,
+  "source": "full log",
+  "workflow": "windows.yml"
  },
  {
   "branch": "8.2",
@@ -1110,6 +1134,17 @@
  },
  {
   "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118194133700,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39291821456,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
   "fetch": null,
   "job": "unit (8.6)",
   "job_id": 118194135688,
@@ -1146,6 +1181,17 @@
   "run_id": 39291821708,
   "source": "tail",
   "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 118206738861,
+  "lines": [],
+  "log_host": null,
+  "run_id": 39295482319,
+  "source": "full log",
+  "workflow": "windows.yml"
  },
  {
   "branch": "8.1",
@@ -1250,6 +1296,19 @@
  {
   "branch": "7.4",
   "fetch": null,
+  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+  "job_id": 124086776321,
+  "lines": [
+   "##[error]KO src/Symfony/Component/Translation"
+  ],
+  "log_host": null,
+  "run_id": 41062885711,
+  "source": "tail",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
   "job": "unit (8.4, high-deps)",
   "job_id": 124954170403,
   "lines": [
@@ -1261,7 +1320,7 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "7.4",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
   "job_id": 127901135718,
@@ -1269,10 +1328,10 @@
   "log_host": null,
   "run_id": 42220527048,
   "source": "full log",
-  "workflow": "unit-tests.yml"
+  "workflow": "?"
  },
  {
-  "branch": "7.4",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
   "job_id": 127924107982,
@@ -1280,10 +1339,10 @@
   "log_host": null,
   "run_id": 42227351991,
   "source": "full log",
-  "workflow": "unit-tests.yml"
+  "workflow": "?"
  },
  {
-  "branch": "7.4",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
   "job_id": 127942293376,
@@ -1291,7 +1350,7 @@
   "log_host": null,
   "run_id": 42232691117,
   "source": "full log",
-  "workflow": "unit-tests.yml"
+  "workflow": "?"
  },
  {
   "branch": "8.2",
@@ -1355,7 +1414,7 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "7.4",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 137773400664,
@@ -1363,10 +1422,10 @@
   "log_host": null,
   "run_id": 45197965427,
   "source": "full log",
-  "workflow": "unit-tests.yml"
+  "workflow": "?"
  },
  {
-  "branch": "8.2",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 137864827690,
@@ -1374,7 +1433,7 @@
   "log_host": null,
   "run_id": 45223811323,
   "source": "full log",
-  "workflow": "unit-tests.yml"
+  "workflow": "?"
  },
  {
   "branch": "7.4",
@@ -1429,7 +1488,7 @@
   "workflow": "windows.yml"
  },
  {
-  "branch": "7.4",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 137933333134,
@@ -1437,7 +1496,46 @@
   "log_host": null,
   "run_id": 45243284479,
   "source": "full log",
-  "workflow": "unit-tests.yml"
+  "workflow": "?"
+ },
+ {
+  "branch": "7.4",
+  "fetch": null,
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 137990281689,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 45259542172,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 137990881807,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 45259709083,
+  "source": "annotations",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": null,
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 138002024439,
+  "lines": [
+   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
+  ],
+  "log_host": null,
+  "run_id": 45259709083,
+  "source": "annotations",
+  "workflow": "windows.yml"
  },
  {
   "branch": "7.4",
@@ -1489,6 +1587,17 @@
   "log_host": null,
   "run_id": 45403820566,
   "source": "annotations",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 138506805138,
+  "lines": [],
+  "log_host": null,
+  "run_id": 45411665499,
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1574,7 +1683,7 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "7.4",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140514260982,
@@ -1582,7 +1691,7 @@
   "log_host": null,
   "run_id": 46001574536,
   "source": "full log",
-  "workflow": "unit-tests.yml"
+  "workflow": "?"
  },
  {
   "branch": "8.2",
@@ -1706,7 +1815,7 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "8.1",
+  "branch": "?",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 140533572411,
@@ -1714,21 +1823,7 @@
   "log_host": null,
   "run_id": 46007295955,
   "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "8.2",
-  "fetch": "gh api ok",
-  "job": "Integration (8.4)",
-  "job_id": 140534225433,
-  "lines": [
-   "1) Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAnExpirationShorterThanTheDelayDoesNotReleaseTheMessageEarly",
-   "FAILURES!"
-  ],
-  "log_host": null,
-  "run_id": 46007483567,
-  "source": "full log",
-  "workflow": "integration-tests.yml"
+  "workflow": "?"
  },
  {
   "branch": "8.2",
@@ -1846,6 +1941,20 @@
   "run_id": 46185567854,
   "source": "annotations",
   "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": null,
+  "job": "Integration (8.4)",
+  "job_id": 141108914353,
+  "lines": [
+   "failure: One or more containers failed to start.",
+   "failure: Failed to initialize container localstack/localstack:3.0.2"
+  ],
+  "log_host": null,
+  "run_id": 46186964064,
+  "source": "annotations",
+  "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",

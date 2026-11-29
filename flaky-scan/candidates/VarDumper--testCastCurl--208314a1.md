@@ -6,17 +6,18 @@
 |---|---|
 | test | `Symfony\Component\VarDumper\Tests\Caster\CurlCasterTest::testCastCurl` |
 | signature | `208314a1` (entry id `Symfony\Component\VarDumper\Tests\Caster\CurlCasterTest::testCastCurl#208314a1`) |
-| class | flaky (fails intermittently on 8 unrelated commits) |
+| class | flaky (fails intermittently on 9 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4, 8.2 |
-| first / last seen | 2026-10-22 / 2026-10-25 |
+| branches | 7.4, 8.1, 8.2 |
+| first / last seen | 2026-10-07 / 2026-10-25 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [37642276848](https://github.com/symfony/symfony/actions/runs/37642276848) | [112864085589](https://github.com/symfony/symfony/actions/runs/37642276848/job/112864085589) | 8.1 | unit (8.6) | f4899d5f87 | 2026-10-07 | Failed asserting that string matches format description. |
 | [39776783998](https://github.com/symfony/symfony/actions/runs/39776783998) | [119817646880](https://github.com/symfony/symfony/actions/runs/39776783998/job/119817646880) | 8.2 | x86 / all extensions / lowest-php | d39f089b5f | 2026-10-22 | Failed asserting that string matches format description. |
 | [39776853038](https://github.com/symfony/symfony/actions/runs/39776853038) | [119817871549](https://github.com/symfony/symfony/actions/runs/39776853038/job/119817871549) | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | c74fc00919 | 2026-10-22 | Failed asserting that string matches format description. |
 | [39809616810](https://github.com/symfony/symfony/actions/runs/39809616810) | [119932009163](https://github.com/symfony/symfony/actions/runs/39809616810/job/119932009163) | 8.2 | unit (8.4, high-deps) | 7198d7aa12 | 2026-10-22 | Failed asserting that string matches format description. |

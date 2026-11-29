@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\Compiler\UnusedTagsPassTest::testMissingKnownTags` |
 | signature | `8ab43fc6` (entry id `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\Compiler\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6`) |
-| class | flaky (fails intermittently on 12 unrelated commits) |
+| class | flaky (fails intermittently on 13 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
@@ -23,6 +23,7 @@
 | [35516314844](https://github.com/symfony/symfony/actions/runs/35516314844) | [106092748066](https://github.com/symfony/symfony/actions/runs/35516314844/job/106092748066) | 8.2 | x86 / minimal-exts / lowest-php | 37ce999982 | 2026-09-20 | Symfony\Component\Finder\Exception\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\HttpKernel\Tests\Fi |
 | [38055890458](https://github.com/symfony/symfony/actions/runs/38055890458) | [114224257026](https://github.com/symfony/symfony/actions/runs/38055890458/job/114224257026) | 8.2 | x86 / minimal-exts / lowest-php | 95d134f48a | 2026-10-10 | Symfony\Component\Finder\Exception\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\HttpKernel\Tests\Fi |
 | [38215713547](https://github.com/symfony/symfony/actions/runs/38215713547) | [114699837114](https://github.com/symfony/symfony/actions/runs/38215713547/job/114699837114) | 8.2 | x86 / minimal-exts / lowest-php | 50c8b43fa2 | 2026-10-12 | Symfony\Component\Finder\Exception\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\HttpKernel\Tests\Fi |
+| [38269216003](https://github.com/symfony/symfony/actions/runs/38269216003) | [114879002675](https://github.com/symfony/symfony/actions/runs/38269216003/job/114879002675) | 8.2 | x86 / minimal-exts / lowest-php | af19922a63 | 2026-10-12 | Symfony\Component\Finder\Exception\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\HttpKernel\Tests\Fi |
 | [38421945235](https://github.com/symfony/symfony/actions/runs/38421945235) | [115381270967](https://github.com/symfony/symfony/actions/runs/38421945235/job/115381270967) | 8.2 | x86 / minimal-exts / lowest-php | 19db846c1c | 2026-10-13 | Symfony\Component\Finder\Exception\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\HttpKernel\Tests\Fi |
 | [38760155219](https://github.com/symfony/symfony/actions/runs/38760155219) | [116508987586](https://github.com/symfony/symfony/actions/runs/38760155219/job/116508987586) | 8.2 | x86 / minimal-exts / lowest-php | bdef1ab87b | 2026-10-15 | Symfony\Component\Finder\Exception\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\HttpKernel\Tests\Fi |
 | [39385688032](https://github.com/symfony/symfony/actions/runs/39385688032) | [118504862483](https://github.com/symfony/symfony/actions/runs/39385688032/job/118504862483) | 8.2 | x86 / minimal-exts / lowest-php | 16958c8443 | 2026-10-20 | Symfony\Component\Finder\Exception\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\HttpKernel\Tests\Fi |

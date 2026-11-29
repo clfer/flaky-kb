@@ -321,6 +321,36 @@
   "sig": "3b267dd1",
   "status": "fixed"
  },
+ "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php#1e9599da": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php#1e9599da",
+  "key": "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php",
+  "kind": "fatal",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-10-04",
+    "event": "push",
+    "excerpt": "Out of memory (allocated 20971520 bytes) (tried to allocate 2439857408 bytes) on line 26",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 111400221025,
+    "run_id": 37189762737,
+    "sha": "7e604d685a",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "1e9599da",
+  "status": "new"
+ },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Routing/AttributeRouteControllerLoader.php#1e9599da": {
   "board": "",
   "classification": "unknown",
@@ -800,6 +830,36 @@
   "sig": "cb1a6f29",
   "status": "new"
  },
+ "FATAL src/Symfony/Component/Routing/Loader/ContainerLoader.php#1e9599da": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "FATAL src/Symfony/Component/Routing/Loader/ContainerLoader.php#1e9599da",
+  "key": "FATAL src/Symfony/Component/Routing/Loader/ContainerLoader.php",
+  "kind": "fatal",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-11-02",
+    "event": "push",
+    "excerpt": "Out of memory (allocated 20971520 bytes) (tried to allocate 1502847248 bytes) on line 21",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 125237193772,
+    "run_id": 41433376989,
+    "sha": "16f2e3e75d",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "1e9599da",
+  "status": "new"
+ },
  "FATAL src/Symfony/Component/Security/Http/Tests/EventListener/IsGrantedAttributeListenerTest.php#aa6a6e6e": {
   "board": "",
   "classification": "flaky",
@@ -874,6 +934,36 @@
   "sig": "aa6a6e6e",
   "status": "new"
  },
+ "FATAL src/Symfony/Component/Validator/Constraints/DateTimeValidator.php#1e9599da": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "FATAL src/Symfony/Component/Validator/Constraints/DateTimeValidator.php#1e9599da",
+  "key": "FATAL src/Symfony/Component/Validator/Constraints/DateTimeValidator.php",
+  "kind": "fatal",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-10-07",
+    "event": "push",
+    "excerpt": "Out of memory (allocated 18874368 bytes) (tried to allocate 1534808320 bytes) on line 22",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 112700194066,
+    "run_id": 37593438567,
+    "sha": "628d77d6fb",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "1e9599da",
+  "status": "new"
+ },
  "FATAL src/Symfony/Component/Validator/Constraints/EmailValidator.php#0b194c5d": {
   "board": "",
   "classification": "real",
@@ -908,7 +998,7 @@
   "board": "",
   "classification": "flaky",
   "classification_override": "",
-  "component": "src/Symfony/Bridge/PhpUnit",
+  "component": "src/Symfony/Contracts",
   "fix_check": {},
   "fixed_by": {},
   "id": "INFRA composer: corrupted (0-byte) dist download#5e03a58d",
@@ -917,6 +1007,17 @@
   "links": [],
   "notes": "CI infra: GitHub zipball returned 0 bytes (psr/event-dispatcher, symfony/property-access, psr/log); composer aborts; not a test, nothing to fix in Symfony",
   "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-09-24",
+    "event": "push",
+    "excerpt": "##[error]'/home/runner/work/symfony/symfony/src/Symfony/Bundle/SecurityBundle/vendor/composer/tmp-c54d81cbc4624a3368709445dd09cdb4.zip' is a corrupted zip archive (0 bytes), try again.",
+    "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+    "job_id": 107621776603,
+    "run_id": 35996249673,
+    "sha": "8889e0f4c6",
+    "workflow": "unit-tests.yml"
+   },
    {
     "branch": "7.4",
     "date": "2026-09-28",
@@ -1401,6 +1502,17 @@
   "occurrences": [
    {
     "branch": "7.4",
+    "date": "2026-09-05",
+    "event": "push",
+    "excerpt": "Message:  Cannot instantiate abstract class",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 101335504010,
+    "run_id": 33977057437,
+    "sha": "9859c0d4cf",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-10-22",
     "event": "push",
     "excerpt": "Message:  Cannot instantiate abstract class",
@@ -1434,9 +1546,39 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails intermittently on 4 unrelated commits",
   "sig": "699513df",
   "status": "fixed"
+ },
+ "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#68f739e9": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#68f739e9",
+  "key": "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest",
+  "kind": "phpunit-error",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-10-15",
+    "event": "push",
+    "excerpt": "Message:  RecursiveDirectoryIterator::__construct(D:\\a\\symfony\\symfony\\src\\Symfony\\Component\\AssetMapper\\Tests\\Fixtures\\.!!AcF\\cache\\test\\Symfony\\Config\\Framework\\HttpClient\\DefaultOptions): The syste",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 116529220909,
+    "run_id": 38765999281,
+    "sha": "b0992a532d",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "68f739e9",
+  "status": "new"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#8e76eb62": {
   "board": "",
@@ -1616,6 +1758,36 @@
   "owner": "",
   "reason": "single occurrence, no flaky signature",
   "sig": "a0178cda",
+  "status": "new"
+ },
+ "Symfony/Bundle/SecurityBundle/Tests/Functional/FormLoginTest#37b9dd8f": {
+  "board": "",
+  "classification": "real",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony/Bundle/SecurityBundle/Tests/Functional/FormLoginTest#37b9dd8f",
+  "key": "Symfony/Bundle/SecurityBundle/Tests/Functional/FormLoginTest",
+  "kind": "deprecation",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.1",
+    "date": "2026-10-06",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Filesystem\\Exception\\IOException: Failed to remove directory \"/tmp/SBFormLoginTest\": rmdir(/tmp/.!!0-U): Directory not empty",
+    "job": "unit (8.4)",
+    "job_id": 112331075950,
+    "run_id": 37481666128,
+    "sha": "7e97f19c25",
+    "workflow": "unit-tests.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "deprecation",
+  "sig": "37b9dd8f",
   "status": "new"
  },
  "Symfony/Component/Finder/Tests/Iterator/DateRangeFilterIteratorTest#b99449d4": {
@@ -7271,6 +7443,17 @@
    },
    {
     "branch": "8.2",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Finder\\Exception\\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\\a\\symfony\\symfony\\src\\Symfony\\Component\\HttpKernel\\Tests\\Fixtures\\var): The system cannot find the ",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114879002675,
+    "run_id": 38269216003,
+    "sha": "af19922a63",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
     "date": "2026-10-13",
     "event": "push",
     "excerpt": "Symfony\\Component\\Finder\\Exception\\AccessDeniedException: RecursiveDirectoryIterator::__construct(D:\\a\\symfony\\symfony\\src\\Symfony\\Component\\HttpKernel\\Tests\\Fixtures\\var): The system cannot find the ",
@@ -7337,7 +7520,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 12 unrelated commits",
+  "reason": "fails intermittently on 13 unrelated commits",
   "sig": "8ab43fc6",
   "status": "new"
  },
@@ -15182,6 +15365,36 @@
   "owner": "",
   "reason": "fails intermittently on 4 unrelated commits",
   "sig": "2eb7fae0",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#5d7ee001": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#5d7ee001",
+  "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-09-14",
+    "event": "push",
+    "excerpt": "TypeError: Symfony\\Component\\Validator\\DependencyInjection\\AddConstraintValidatorsPass::process(): Argument #1 ($container) must be of type Symfony\\Component\\DependencyInjection\\ContainerBuilder, Symf",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 103924761203,
+    "run_id": 34828089557,
+    "sha": "7efdcca46f",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "5d7ee001",
   "status": "new"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#b6438895": {
@@ -31114,6 +31327,36 @@
   "sig": "1b29e800",
   "status": "fixed"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#5d7ee001": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#5d7ee001",
+  "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-09-14",
+    "event": "push",
+    "excerpt": "TypeError: Symfony\\Component\\Validator\\DependencyInjection\\AddConstraintValidatorsPass::process(): Argument #1 ($container) must be of type Symfony\\Component\\DependencyInjection\\ContainerBuilder, Symf",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 103924761203,
+    "run_id": 34828089557,
+    "sha": "7efdcca46f",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "5d7ee001",
+  "status": "new"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#84bfc195": {
   "board": "",
   "classification": "flaky",
@@ -31493,6 +31736,36 @@
   "reason": "fails intermittently on 9 unrelated commits",
   "sig": "1b29e800",
   "status": "fixed"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#5d7ee001": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#5d7ee001",
+  "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-09-14",
+    "event": "push",
+    "excerpt": "TypeError: Symfony\\Component\\Validator\\DependencyInjection\\AddConstraintValidatorsPass::process(): Argument #1 ($container) must be of type Symfony\\Component\\DependencyInjection\\ContainerBuilder, Symf",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 103924761203,
+    "run_id": 34828089557,
+    "sha": "7efdcca46f",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "5d7ee001",
+  "status": "new"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#84bfc195": {
   "board": "",
@@ -59364,6 +59637,17 @@
     "run_id": 34234821523,
     "sha": "61e550003d",
     "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-08",
+    "event": "push",
+    "excerpt": "The request \"POST\" - \"https://symfony.com/\" has been called, but with a different body or different headers.",
+    "job": "unit (8.4, high-deps)",
+    "job_id": 102092991670,
+    "run_id": 34235784112,
+    "sha": "38c48882ba",
+    "workflow": "unit-tests.yml"
    }
   ],
   "owner": "",
@@ -81222,6 +81506,17 @@
    },
    {
     "branch": "7.4",
+    "date": "2026-10-19",
+    "event": "push",
+    "excerpt": "TypeError: Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\{closure}(): Argument #1 ($container) must be of type Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurat",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 118194130179,
+    "run_id": 39291821336,
+    "sha": "63c82000ef",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-11-01",
     "event": "push",
     "excerpt": "TypeError: Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\{closure}(): Argument #1 ($container) must be of type Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurat",
@@ -81255,7 +81550,7 @@
    }
   ],
   "owner": "scan",
-  "reason": "fails intermittently on 9 unrelated commits",
+  "reason": "fails intermittently on 10 unrelated commits",
   "sig": "1b29e800",
   "status": "fixed"
  },
@@ -81353,6 +81648,36 @@
   "owner": "",
   "reason": "fails intermittently on 7 unrelated commits",
   "sig": "5475e4c9",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#5d7ee001": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#5d7ee001",
+  "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-09-14",
+    "event": "push",
+    "excerpt": "TypeError: Symfony\\Component\\Validator\\DependencyInjection\\AddConstraintValidatorsPass::process(): Argument #1 ($container) must be of type Symfony\\Component\\DependencyInjection\\ContainerBuilder, Symf",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 103924761203,
+    "run_id": 34828089557,
+    "sha": "7efdcca46f",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "5d7ee001",
   "status": "new"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#84bfc195": {
@@ -92429,6 +92754,36 @@
   "owner": "",
   "reason": "API break / missing class",
   "sig": "411c83c4",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1",
+  "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-10-15",
+    "event": "push",
+    "excerpt": "UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\\a\\symfony\\symfony\\src\\Symfony\\Bundle\\FrameworkBundle\\Tests\\Command\\CacheClearCommand\\Fixture\\.!!8L1\\var\\cache\\test\\pools\\system\\l7m",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 116529220909,
+    "run_id": 38765999281,
+    "sha": "b0992a532d",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "23ef04f1",
   "status": "new"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#e7320c8c": {
@@ -107680,6 +108035,36 @@
   "sig": "84bfc195",
   "status": "new"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#92959620": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#92959620",
+  "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-11-01",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\DependencyInjection\\Exception\\RuntimeException: Invalid service \"serializer.mapping.cache.symfony\": class \"Symfony\\Component\\Cache\\Adapter\\PhpArrayAdapter\" does not exist.",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 124954170217,
+    "run_id": 41342122905,
+    "sha": "67bffa33ee",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "92959620",
+  "status": "new"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#a5945fc5": {
   "board": "",
   "classification": "unknown",
@@ -108435,6 +108820,36 @@
   "sig": "84bfc195",
   "status": "new"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#92959620": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#92959620",
+  "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-11-01",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\DependencyInjection\\Exception\\RuntimeException: Invalid service \"serializer.mapping.cache.symfony\": class \"Symfony\\Component\\Cache\\Adapter\\PhpArrayAdapter\" does not exist.",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 124954170217,
+    "run_id": 41342122905,
+    "sha": "67bffa33ee",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "92959620",
+  "status": "new"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#a5945fc5": {
   "board": "",
   "classification": "unknown",
@@ -109188,6 +109603,36 @@
   "owner": "",
   "reason": "fails in 4 jobs of the same commit",
   "sig": "84bfc195",
+  "status": "new"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#92959620": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#92959620",
+  "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-11-01",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\DependencyInjection\\Exception\\RuntimeException: Invalid service \"serializer.mapping.cache.symfony\": class \"Symfony\\Component\\Cache\\Adapter\\PhpArrayAdapter\" does not exist.",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 124954170217,
+    "run_id": 41342122905,
+    "sha": "67bffa33ee",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "92959620",
   "status": "new"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#a5945fc5": {
@@ -160151,6 +160596,17 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.2",
+    "date": "2026-10-23",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process \"c:\\php\\php.exe\" exceeded the timeout of 60 seconds.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 120575787332,
+    "run_id": 40000726552,
+    "sha": "281142e637",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "7.4",
     "date": "2026-11-04",
     "event": "push",
@@ -160174,7 +160630,7 @@
    }
   ],
   "owner": "scan",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails intermittently on 5 unrelated commits",
   "sig": "98e27fad",
   "status": "fixed"
  },
@@ -160746,6 +161202,17 @@
   "occurrences": [
    {
     "branch": "7.4",
+    "date": "2026-10-07",
+    "event": "push",
+    "excerpt": "Failed asserting that true is false.",
+    "job": "Integration (8.2)",
+    "job_id": 112885876319,
+    "run_id": 37648642664,
+    "sha": "1eac893f8e",
+    "workflow": "integration-tests.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-10-28",
     "event": "push",
     "excerpt": "Failed asserting that true is false.",
@@ -160768,9 +161235,39 @@
    }
   ],
   "owner": "fix-15",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails intermittently on 3 unrelated commits",
   "sig": "c070a267",
   "status": "fix-proposed"
+ },
+ "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testExpiration#c070a267": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testExpiration#c070a267",
+  "key": "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testExpiration",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-10-13",
+    "event": "push",
+    "excerpt": "Failed asserting that true is false.",
+    "job": "Integration (8.2)",
+    "job_id": 115311654699,
+    "run_id": 38401985181,
+    "sha": "c4eca35d34",
+    "workflow": "integration-tests.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "c070a267",
+  "status": "new"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\PhpArrayAdapterWithFallbackTest::testNumericKeysWorkAfterMemoryLeakPrevention#b927e1c4": {
   "board": "",
@@ -164786,6 +165283,36 @@
   "sig": "972074b4",
   "status": "wontfix"
  },
+ "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate#972074b4": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate#972074b4",
+  "key": "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.3",
+    "date": "2026-11-28",
+    "event": "push",
+    "excerpt": "Failed asserting that two strings are equal.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 140968473506,
+    "run_id": 46141580764,
+    "sha": "4eb6809fc4",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "972074b4",
+  "status": "new"
+ },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#36235685": {
   "board": "",
   "classification": "unknown",
@@ -168177,6 +168704,17 @@
   "occurrences": [
    {
     "branch": "7.4",
+    "date": "2026-10-19",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 118196196312,
+    "run_id": 39291821336,
+    "sha": "63c82000ef",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-10-23",
     "event": "push",
     "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
@@ -168247,6 +168785,28 @@
     "job_id": 111238121131,
     "run_id": 37135165911,
     "sha": "023ad95972",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.1",
+    "date": "2026-10-07",
+    "event": "push",
+    "excerpt": "Failed asserting that 5.143127918243408 is less than 4.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 112702160348,
+    "run_id": 37593439209,
+    "sha": "288fe6add6",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-07",
+    "event": "push",
+    "excerpt": "Failed asserting that 7.093947887420654 is less than 4.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 112889496381,
+    "run_id": 37649699961,
+    "sha": "c1dff4adf1",
     "workflow": "windows.yml"
    },
    {
@@ -168361,7 +168921,7 @@
    }
   ],
   "owner": "scan",
-  "reason": "fails intermittently on 13 unrelated commits",
+  "reason": "fails intermittently on 15 unrelated commits",
   "sig": "2a89d83a",
   "status": "wontfix"
  },
@@ -168453,6 +169013,28 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.1",
+    "date": "2026-09-02",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 100262585305,
+    "run_id": 33634721060,
+    "sha": "03e56bd0a2",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-02",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 100265656726,
+    "run_id": 33635626063,
+    "sha": "96f3479378",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "8.2",
     "date": "2026-09-02",
     "event": "push",
@@ -168508,6 +169090,28 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.2",
+    "date": "2026-09-04",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 101023196376,
+    "run_id": 33872993580,
+    "sha": "a7e9814eec",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-04",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 101024921789,
+    "run_id": 33872993580,
+    "sha": "a7e9814eec",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "8.1",
     "date": "2026-09-06",
     "event": "push",
@@ -168538,6 +169142,17 @@
     "job_id": 102050964553,
     "run_id": 34223202679,
     "sha": "47ddd22d81",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.1",
+    "date": "2026-09-08",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 102097813524,
+    "run_id": 34237186420,
+    "sha": "c07a496d4c",
     "workflow": "windows.yml"
    },
    {
@@ -168970,6 +169585,28 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.2",
+    "date": "2026-09-28",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109098818706,
+    "run_id": 36472752027,
+    "sha": "79308c3f08",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.1",
+    "date": "2026-09-29",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109410818291,
+    "run_id": 36569844523,
+    "sha": "e8b2d6c38d",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "8.1",
     "date": "2026-09-29",
     "event": "push",
@@ -169000,6 +169637,17 @@
     "job_id": 109907622911,
     "run_id": 36721541254,
     "sha": "3bf30ac864",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-30",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109951848204,
+    "run_id": 36733316868,
+    "sha": "2c4011aa7e",
     "workflow": "windows.yml"
    },
    {
@@ -169347,6 +169995,17 @@
     "event": "push",
     "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/head\".",
     "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 100265656726,
+    "run_id": 33635626063,
+    "sha": "96f3479378",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-02",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/head\".",
+    "job": "x86 / minimal-exts / lowest-php",
     "job_id": 100294829393,
     "run_id": 33644268284,
     "sha": "3f96455836",
@@ -169361,6 +170020,17 @@
     "job_id": 100724036287,
     "run_id": 33777882627,
     "sha": "177a6c7577",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-04",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/head\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 101024921789,
+    "run_id": 33872993580,
+    "sha": "a7e9814eec",
     "workflow": "windows.yml"
    },
    {
@@ -169570,6 +170240,17 @@
     "job_id": 108800344908,
     "run_id": 36382283362,
     "sha": "8c4eb689d8",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-28",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/head\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109098818706,
+    "run_id": 36472752027,
+    "sha": "79308c3f08",
     "workflow": "windows.yml"
    },
    {
@@ -169847,6 +170528,17 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.1",
+    "date": "2026-11-01",
+    "event": "push",
+    "excerpt": "Should timeout much faster than the 10s timeout option",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 125001274035,
+    "run_id": 41357719215,
+    "sha": "fae1d75782",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "8.2",
     "date": "2026-11-06",
     "event": "push",
@@ -169870,7 +170562,7 @@
    }
   ],
   "owner": "scan",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails intermittently on 4 unrelated commits",
   "sig": "8f0a617e",
   "status": "fixed"
  },
@@ -170103,6 +170795,17 @@
    },
    {
     "branch": "8.2",
+    "date": "2026-09-28",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109098818706,
+    "run_id": 36472752027,
+    "sha": "79308c3f08",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
     "date": "2026-09-30",
     "event": "push",
     "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
@@ -170177,6 +170880,17 @@
    },
    {
     "branch": "8.2",
+    "date": "2026-09-04",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/timeout-header\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 101001374526,
+    "run_id": 33866151636,
+    "sha": "26ccfad15c",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
     "date": "2026-09-09",
     "event": "push",
     "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/timeout-header\".",
@@ -170212,6 +170926,36 @@
   "owner": "",
   "reason": "timeout",
   "sig": "854d9dfa",
+  "status": "new"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseBeforeTheRequestIsSent#2a89d83a",
+  "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseBeforeTheRequestIsSent",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.2",
+    "date": "2026-10-20",
+    "event": "push",
+    "excerpt": "Failed asserting that 3.8614573 is less than 3.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 118841535098,
+    "run_id": 39484573692,
+    "sha": "7ed3806bc1",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "2a89d83a",
   "status": "new"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
@@ -170290,6 +171034,17 @@
   "links": [],
   "notes": "Rejected: idle timeout on 8057, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
   "occurrences": [
+   {
+    "branch": "8.1",
+    "date": "2026-11-01",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8057/\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 124782311220,
+    "run_id": 41284283013,
+    "sha": "138afedbe3",
+    "workflow": "windows.yml"
+   },
    {
     "branch": "7.4",
     "date": "2026-11-05",
@@ -171737,6 +172492,17 @@
    },
    {
     "branch": "8.2",
+    "date": "2026-09-29",
+    "event": "push",
+    "excerpt": "Failed asserting that false is true.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109410823238,
+    "run_id": 36569845395,
+    "sha": "17b7e6f725",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
     "date": "2026-09-30",
     "event": "push",
     "excerpt": "Failed asserting that false is true.",
@@ -171780,6 +172546,17 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "7.4",
+    "date": "2026-10-02",
+    "event": "push",
+    "excerpt": "Failed asserting that false is true.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 110814565018,
+    "run_id": 36999773283,
+    "sha": "72b80b8163",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "8.2",
     "date": "2026-10-03",
     "event": "push",
@@ -171788,6 +172565,39 @@
     "job_id": 111141213516,
     "run_id": 37101306314,
     "sha": "be05acb5a9",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-10-09",
+    "event": "push",
+    "excerpt": "Failed asserting that false is true.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 113856245258,
+    "run_id": 37941352872,
+    "sha": "cb820f57b3",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Failed asserting that false is true.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114864757098,
+    "run_id": 38264317960,
+    "sha": "312b42c8fb",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Failed asserting that false is true.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114965250066,
+    "run_id": 38295437130,
+    "sha": "e16868ef16",
     "workflow": "windows.yml"
    },
    {
@@ -171833,11 +172643,52 @@
     "run_id": 39131870578,
     "sha": "c4fa443a3d",
     "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-10-19",
+    "event": "push",
+    "excerpt": "Failed asserting that false is true.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 118194129538,
+    "run_id": 39291821336,
+    "sha": "63c82000ef",
+    "workflow": "windows.yml"
    }
   ],
   "owner": "",
   "reason": "filesystem timing",
   "sig": "6a3b58e7",
+  "status": "new"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a",
+  "key": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.2",
+    "date": "2026-10-20",
+    "event": "push",
+    "excerpt": "Failed asserting that 3.4770558 is less than 3.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 118841535098,
+    "run_id": 39484573692,
+    "sha": "7ed3806bc1",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "2a89d83a",
   "status": "new"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
@@ -171877,6 +172728,17 @@
    },
    {
     "branch": "7.4",
+    "date": "2026-10-09",
+    "event": "push",
+    "excerpt": "Failed asserting that 7.433504104614258 is equal to 5 or is less than 5.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 113856245258,
+    "run_id": 37941352872,
+    "sha": "cb820f57b3",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-11-25",
     "event": "push",
     "excerpt": "Failed asserting that 6.082103967666626 is equal to 5 or is less than 5.",
@@ -171888,7 +172750,7 @@
    }
   ],
   "owner": "scan",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails intermittently on 4 unrelated commits",
   "sig": "fbd78660",
   "status": "triaged"
  },
@@ -171946,7 +172808,7 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-12",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "flaky",
   "component": null,
   "fix_check": {},
@@ -171967,10 +172829,21 @@
     "run_id": 46010208736,
     "sha": "148fbd455a",
     "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-11-28",
+    "event": "push",
+    "excerpt": "Failed asserting that 2.22611403465271 is less than 1.0.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 141041222456,
+    "run_id": 46165248133,
+    "sha": "c066cdf1b6",
+    "workflow": "windows.yml"
    }
   ],
   "owner": "fix-12",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "fails intermittently on 2 unrelated commits",
   "sig": "2a89d83a",
   "status": "fix-proposed"
  },
@@ -172029,6 +172902,17 @@
     "job_id": 107649107724,
     "run_id": 36004514457,
     "sha": "fe674505e3",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-09-30",
+    "event": "push",
+    "excerpt": "Failed asserting that two arrays are identical.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109960245210,
+    "run_id": 36736723267,
+    "sha": "61d3e66d26",
     "workflow": "windows.yml"
    }
   ],
@@ -172156,10 +173040,21 @@
     "run_id": 36699882634,
     "sha": "d1659d214d",
     "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-09-30",
+    "event": "push",
+    "excerpt": "Failed asserting that exception of type \"Symfony\\Contracts\\HttpClient\\Exception\\TransportExceptionInterface\" is thrown.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109960245210,
+    "run_id": 36736723267,
+    "sha": "61d3e66d26",
+    "workflow": "windows.yml"
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails intermittently on 5 unrelated commits",
   "sig": "06f63396",
   "status": "new"
  },
@@ -177076,6 +177971,17 @@
    },
    {
     "branch": "7.4",
+    "date": "2026-10-04",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8067/timeout-header\".",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 111399322575,
+    "run_id": 37189762737,
+    "sha": "7e604d685a",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-10-26",
     "event": "push",
     "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"http://localhost:8077/timeout-header\".",
@@ -178421,6 +179327,36 @@
   "sig": "bde16aca",
   "status": "new"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\GuzzleHttpHandlerTest::testDelayOptionPausesResponse#cd2a78aa": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\HttpClient\\Tests\\GuzzleHttpHandlerTest::testDelayOptionPausesResponse#cd2a78aa",
+  "key": "Symfony\\Component\\HttpClient\\Tests\\GuzzleHttpHandlerTest::testDelayOptionPausesResponse",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.2",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Failed asserting that 38.745880126953125 is equal to 40 or is greater than 40.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114875845624,
+    "run_id": 38268256134,
+    "sha": "40021c2f75",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "cd2a78aa",
+  "status": "new"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\Har\\HarFileTest::testStartedDateTimeWithoutTheClockComponent#f5f453c2": {
   "board": "",
   "classification": "real",
@@ -179583,6 +180519,28 @@
     "job_id": 108118282656,
     "run_id": 36149318730,
     "sha": "d5aeac6174",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-29",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png\".",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 109622551023,
+    "run_id": 36631785810,
+    "sha": "6b54093082",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-30",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\HttpClient\\Exception\\TimeoutException: Idle timeout reached for \"https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png\".",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 109811558041,
+    "run_id": 36692133591,
+    "sha": "0bb4dbea83",
     "workflow": "windows.yml"
    }
   ],
@@ -181921,6 +182879,47 @@
   "reason": "single occurrence, no flaky signature",
   "sig": "c28b516e",
   "status": "fixed"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge#9388e36c": {
+  "board": "",
+  "classification": "flaky",
+  "classification_override": "",
+  "component": "src/Symfony/Component/HttpKernel",
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge#9388e36c",
+  "key": "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.2",
+    "date": "2026-09-24",
+    "event": "push",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "unit (8.4, low-deps)",
+    "job_id": 107621778817,
+    "run_id": 35996250359,
+    "sha": "5a7540e064",
+    "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.1",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "unit (8.4)",
+    "job_id": 114972634426,
+    "run_id": 38297685095,
+    "sha": "b1fdb99c6c",
+    "workflow": "unit-tests.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "fails intermittently on 2 unrelated commits",
+  "sig": "9388e36c",
+  "status": "new"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeAndSharedMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "board": "",
@@ -184405,6 +185404,66 @@
   "sig": "4e878e93",
   "status": "new"
  },
+ "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#67fbc46b": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#67fbc46b",
+  "key": "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-09-14",
+    "event": "push",
+    "excerpt": "UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\\a\\symfony\\symfony\\src\\Symfony\\Component\\AssetMapper\\Tests\\Fixtures\\var\\cache\\test\\ContainerU2I8AxL): The system cannot find the pat",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 103924761464,
+    "run_id": 34828089557,
+    "sha": "7efdcca46f",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "67fbc46b",
+  "status": "new"
+ },
+ "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#919219f8": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#919219f8",
+  "key": "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\\a\\symfony\\symfony\\src\\Symfony\\Component\\AssetMapper\\Tests\\Fixtures\\.!!Y4v): The system cannot find the path specifi (code: 3)",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114862497369,
+    "run_id": 38264317960,
+    "sha": "312b42c8fb",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "919219f8",
+  "status": "new"
+ },
  "Symfony\\Component\\Lock\\Tests\\DependencyInjection\\ConfigurationTest::testValidLockConfiguration#8e5b4f69": {
   "board": "",
   "classification": "flaky",
@@ -185481,6 +186540,47 @@
   "owner": "",
   "reason": "fails intermittently on 2 unrelated commits",
   "sig": "0796db64",
+  "status": "new"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#f2a26e13": {
+  "board": "",
+  "classification": "flaky",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#f2a26e13",
+  "key": "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.2",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Failed asserting that false is identical to 'acquired\\n",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114879002675,
+    "run_id": 38269216003,
+    "sha": "af19922a63",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Failed asserting that false is identical to 'acquired\\n",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114889084219,
+    "run_id": 38272246762,
+    "sha": "f723f7a9d1",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "fails intermittently on 2 unrelated commits",
+  "sig": "f2a26e13",
   "status": "new"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
@@ -186685,6 +187785,17 @@
    },
    {
     "branch": "8.2",
+    "date": "2026-09-15",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Messenger\\Exception\\TransportException: Could not set up the AMPHP SQL transport.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 104383550561,
+    "run_id": 34969961841,
+    "sha": "37ea0528ab",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
     "date": "2026-09-28",
     "event": "push",
     "excerpt": "Symfony\\Component\\Messenger\\Exception\\TransportException: Could not set up the AMPHP SQL transport.",
@@ -186990,6 +188101,17 @@
    },
    {
     "branch": "8.2",
+    "date": "2026-10-02",
+    "event": "push",
+    "excerpt": "Failed asserting that two arrays are identical.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 110806958519,
+    "run_id": 36997335490,
+    "sha": "7dca8e0244",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
     "date": "2026-10-03",
     "event": "push",
     "excerpt": "Failed asserting that two arrays are identical.",
@@ -187019,6 +188141,17 @@
     "job_id": 111390379561,
     "run_id": 37186816898,
     "sha": "3a7b92e96c",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-04",
+    "event": "push",
+    "excerpt": "Failed asserting that two arrays are identical.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 111399323581,
+    "run_id": 37189763019,
+    "sha": "3c75ec9ee7",
     "workflow": "windows.yml"
    },
    {
@@ -187214,6 +188347,17 @@
     "job_id": 108804824688,
     "run_id": 36383792463,
     "sha": "c43fb8c07a",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Messenger\\Exception\\TransportException: Could not set up the AMPHP SQL transport.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 114875845624,
+    "run_id": 38268256134,
+    "sha": "40021c2f75",
     "workflow": "windows.yml"
    },
    {
@@ -189296,6 +190440,36 @@
   "sig": "527d83b5",
   "status": "fixed"
  },
+ "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testItCountMessages#ff17c858": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testItCountMessages#ff17c858",
+  "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testItCountMessages",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "7.4",
+    "date": "2026-09-07",
+    "event": "push",
+    "excerpt": "Failed asserting that 0 is identical to 3.",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 101828739011,
+    "run_id": 34149555276,
+    "sha": "f63d29c850",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "ff17c858",
+  "status": "new"
+ },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testLazy#91daeb2f": {
   "board": "",
   "classification": "unknown",
@@ -189562,6 +190736,17 @@
     "job_id": 100971251493,
     "run_id": 33856600332,
     "sha": "e74789520e",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-05",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Messenger\\Exception\\TransportException: Could not acknowledge redis message \"1788624801085-0\".",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 101335504332,
+    "run_id": 33977057571,
+    "sha": "eb29d2a0db",
     "workflow": "windows.yml"
    },
    {
@@ -192459,6 +193644,17 @@
     "run_id": 38256138768,
     "sha": "f8874fe58f",
     "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-12",
+    "event": "push",
+    "excerpt": "Failed asserting that two arrays are identical.",
+    "job": "unit (8.4, low-deps)",
+    "job_id": 114911388399,
+    "run_id": 38278999055,
+    "sha": "f8158d8ae4",
+    "workflow": "unit-tests.yml"
    }
   ],
   "owner": "",
@@ -192745,9 +193941,9 @@
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
-  "component": null,
+  "component": "src/Symfony/Component/Mime",
   "fix_check": {},
   "fixed_by": {},
   "id": "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5",
@@ -192766,10 +193962,21 @@
     "run_id": 33847670487,
     "sha": "9f992bb022",
     "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-11",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Mime\\Exception\\RuntimeException: The command \"'gpg' '--auto-key-locate' 'local' '--armor' '--digest-algo' 'SHA512' '--detach-sign' '--textmode' '--pinentry-mode' 'loopback' '--passph",
+    "job": "unit (8.4, low-deps)",
+    "job_id": 114476627230,
+    "run_id": 38141673446,
+    "sha": "b343e1bda3",
+    "workflow": "unit-tests.yml"
    }
   ],
   "owner": "",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "fails intermittently on 2 unrelated commits",
   "sig": "81f84ab5",
   "status": "new"
  },
@@ -193604,6 +194811,66 @@
   "sig": "9388e36c",
   "status": "new"
  },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12",
+  "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.1",
+    "date": "2026-09-28",
+    "event": "push",
+    "excerpt": "A general timeout is expected.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109095079977,
+    "run_id": 36471640990,
+    "sha": "cddda96912",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "5036ef12",
+  "status": "new"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#ee3ddfce": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#ee3ddfce",
+  "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.1",
+    "date": "2026-10-07",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process \"c:\\php\\php.exe -r \"while (true) {echo 'foo '; usleep(1000);}\"\" exceeded the timeout of 1 seconds.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 112700195873,
+    "run_id": 37593439209,
+    "sha": "288fe6add6",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "ee3ddfce",
+  "status": "new"
+ },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c": {
   "board": "",
   "classification": "flaky",
@@ -193733,9 +195000,31 @@
     "event": "push",
     "excerpt": "Failed asserting that two strings are identical.",
     "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109410823238,
+    "run_id": 36569845395,
+    "sha": "17b7e6f725",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-29",
+    "event": "push",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "x86 / minimal-exts / lowest-php",
     "job_id": 109616643389,
     "run_id": 36630038961,
     "sha": "51a24114cb",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-30",
+    "event": "push",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 109948378098,
+    "run_id": 36733316868,
+    "sha": "2c4011aa7e",
     "workflow": "windows.yml"
    },
    {
@@ -193773,7 +195062,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 14 unrelated commits",
+  "reason": "fails intermittently on 16 unrelated commits",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -193833,6 +195122,17 @@
    },
    {
     "branch": "7.4",
+    "date": "2026-09-04",
+    "event": "push",
+    "excerpt": "Failed asserting that 0.929826021194458 is less than 0.2.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 101023195512,
+    "run_id": 33872993390,
+    "sha": "e533c2c7d7",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-09-10",
     "event": "push",
     "excerpt": "Failed asserting that 0.2020120620727539 is less than 0.2.",
@@ -193844,7 +195144,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails intermittently on 3 unrelated commits",
   "sig": "2a89d83a",
   "status": "new"
  },
@@ -194015,6 +195315,17 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.1",
+    "date": "2026-09-24",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process \"c:\\php\\php.exe D:\\a\\symfony\\symfony\\src\\Symfony\\Component\\Process\\Tests/ErrorProcessInitiator.php -e c:\\php\\php.exe\" exceeded",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 107621779173,
+    "run_id": 35996250580,
+    "sha": "0d1dc503b6",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "8.2",
     "date": "2026-09-25",
     "event": "push",
@@ -194038,8 +195349,38 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails intermittently on 5 unrelated commits",
   "sig": "073c82a5",
+  "status": "new"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c",
+  "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.2",
+    "date": "2026-10-06",
+    "event": "push",
+    "excerpt": "Failed asserting that two strings are identical.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 112476348350,
+    "run_id": 37524029043,
+    "sha": "7a0568ab9a",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "9388e36c",
   "status": "new"
  },
  "Symfony\\Component\\PropertyAccess\\Tests\\PropertyAccessorTest::testGetValueThrowsExceptionIfUninitializedNotNullablePropertyWithGetterOfAnonymousClass#6fa5f149": {
@@ -194652,6 +195993,36 @@
   "owner": "",
   "reason": "single occurrence, no flaky signature",
   "sig": "e7320c8c",
+  "status": "new"
+ },
+ "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports#58675804": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": "src/Symfony/Component/PropertyInfo",
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports#58675804",
+  "key": "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.1",
+    "date": "2026-11-06",
+    "event": "push",
+    "excerpt": "Failed asserting that two objects are equal.",
+    "job": "unit (8.4, high-deps)",
+    "job_id": 128184631395,
+    "run_id": 42302825622,
+    "sha": "4ba61feade",
+    "workflow": "unit-tests.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "58675804",
   "status": "new"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#98f162cf": {
@@ -202373,7 +203744,7 @@
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -202394,10 +203765,21 @@
     "run_id": 39388434118,
     "sha": "fb0d99322d",
     "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-23",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Filesystem\\Exception\\IOException: Failed to create \"C:\\Users\\runneradmin\\AppData\\Local\\Temp\\sf_F8C5.tmp/translations\": mkdir(): No such file or directory",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 120575787332,
+    "run_id": 40000726552,
+    "sha": "281142e637",
+    "workflow": "windows.yml"
    }
   ],
   "owner": "",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "fails intermittently on 2 unrelated commits",
   "sig": "d0f4a6e7",
   "status": "new"
  },
@@ -204227,6 +205609,36 @@
   "sig": "b4bbb21f",
   "status": "new"
  },
+ "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1",
+  "key": "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath",
+  "kind": "test",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "8.2",
+    "date": "2026-09-24",
+    "event": "push",
+    "excerpt": "Symfony\\Component\\Cache\\Exception\\InvalidArgumentException: Cache directory does not exist and cannot be created: \"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp/0\".",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 107799590160,
+    "run_id": 36049008958,
+    "sha": "e5e53f48f9",
+    "workflow": "windows.yml"
+   }
+  ],
+  "owner": "",
+  "reason": "single occurrence, no flaky signature",
+  "sig": "6d0541c1",
+  "status": "new"
+ },
  "Symfony\\Component\\Validator\\Tests\\DependencyInjection\\AttributeMetadataPassTest::testProcessTracksTheFilesOfInspectedClassesAndOfTheirTraits#aa6a5d28": {
   "board": "",
   "classification": "unknown",
@@ -204386,6 +205798,17 @@
   "notes": "",
   "occurrences": [
    {
+    "branch": "8.1",
+    "date": "2026-10-07",
+    "event": "push",
+    "excerpt": "Failed asserting that string matches format description.",
+    "job": "unit (8.6)",
+    "job_id": 112864085589,
+    "run_id": 37642276848,
+    "sha": "f4899d5f87",
+    "workflow": "unit-tests.yml"
+   },
+   {
     "branch": "8.2",
     "date": "2026-10-22",
     "event": "push",
@@ -204475,7 +205898,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 8 unrelated commits",
+  "reason": "fails intermittently on 9 unrelated commits",
   "sig": "208314a1",
   "status": "new"
  },
@@ -206109,6 +207532,39 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.1",
+    "date": "2026-09-29",
+    "event": "push",
+    "excerpt": "Timeout src\\Symfony/Component/Cache",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 109616640376,
+    "run_id": 36630038204,
+    "sha": "e9a64a312b",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-29",
+    "event": "push",
+    "excerpt": "Timeout src\\Symfony/Component/Cache",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 109622551023,
+    "run_id": 36631785810,
+    "sha": "6b54093082",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-30",
+    "event": "push",
+    "excerpt": "Timeout src\\Symfony/Component/Cache",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 109811558041,
+    "run_id": 36692133591,
+    "sha": "0bb4dbea83",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "7.4",
     "date": "2026-10-02",
     "event": "push",
@@ -206389,6 +207845,17 @@
     "run_id": 40021204598,
     "sha": "e5d514501f",
     "workflow": "integration-tests.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-11-28",
+    "event": "push",
+    "excerpt": "Remove container network: github_network_c2ed3bcbb78b4a48aa39fe55e8a29f20 | github_network_c2ed3bcbb78b4a48aa39fe55e8a29f20 | Cleaning up orphan processes",
+    "job": "Integration (8.4)",
+    "job_id": 141108914353,
+    "run_id": 46186964064,
+    "sha": "f7f3f28bc9",
+    "workflow": "integration-tests.yml"
    }
   ],
   "owner": "scan",
@@ -206522,6 +207989,17 @@
     "job_id": 122991337582,
     "run_id": 40737911660,
     "sha": "9c85148b23",
+    "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-10-30",
+    "event": "push",
+    "excerpt": "OK, but there were issues! | Tests: 1222, Assertions: 2880, Deprecations: 9, PHPUnit Deprecations: 15, Skipped: 65. | OK src/Symfony/Component/HttpClient",
+    "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
+    "job_id": 124086776321,
+    "run_id": 41062885711,
+    "sha": "ff2e9ac4ff",
     "workflow": "unit-tests.yml"
    },
    {
@@ -206857,6 +208335,17 @@
     "job_id": 109446743785,
     "run_id": 36580401414,
     "sha": "9583bb9c12",
+    "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-09-30",
+    "event": "push",
+    "excerpt": "OK, but some tests were skipped! | Tests: 1221, Assertions: 2840, Skipped: 44. | OK src/Symfony/Component/HttpClient^",
+    "job": "unit (8.4, high-deps)",
+    "job_id": 109838954452,
+    "run_id": 36700625223,
+    "sha": "eedd54714b",
     "workflow": "unit-tests.yml"
    },
    {
@@ -207353,6 +208842,17 @@
    },
    {
     "branch": "8.2",
+    "date": "2026-11-24",
+    "event": "push",
+    "excerpt": "Reading state information... | E: Unable to locate package zopfli | E: Unable to locate package ffmpeg",
+    "job": "unit (8.4, low-deps)",
+    "job_id": 138506805138,
+    "run_id": 45411665499,
+    "sha": "43eeaca8b8",
+    "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.2",
     "date": "2026-11-28",
     "event": "push",
     "excerpt": "OK, but there were issues! | Tests: 1816, Assertions: 17579, Deprecations: 30, PHPUnit Deprecations: 1, Skipped: 76. | OK src/Symfony/Component/HttpClient",
@@ -207773,6 +209273,17 @@
    },
    {
     "branch": "7.4",
+    "date": "2026-10-07",
+    "event": "push",
+    "excerpt": "Chocolatey installed 0/0 packages.  |  See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log). | Failed to fetch results from V2 feed at 'https://community.chocolatey.org/api/v2/Packa",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 112885877635,
+    "run_id": 37648642642,
+    "sha": "1eac893f8e",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
     "date": "2026-10-15",
     "event": "push",
     "excerpt": "Chocolatey installed 0/0 packages.  |  See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log). | Failed to fetch results from V2 feed at 'https://community.chocolatey.org/api/v2/Packa",
@@ -207882,6 +209393,28 @@
     "workflow": "windows.yml"
    },
    {
+    "branch": "8.2",
+    "date": "2026-10-19",
+    "event": "push",
+    "excerpt": "Chocolatey installed 0/0 packages.  |  See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log). | Failed to fetch results from V2 feed at 'https://community.chocolatey.org/api/v2/Packa",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 118194133700,
+    "run_id": 39291821456,
+    "sha": "dbacd93d6f",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-10-19",
+    "event": "push",
+    "excerpt": "Chocolatey installed 0/0 packages.  |  See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log). | Failed to fetch results from V2 feed at 'https://community.chocolatey.org/api/v2/Packa",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 118206738861,
+    "run_id": 39295482319,
+    "sha": "413f6ea59f",
+    "workflow": "windows.yml"
+   },
+   {
     "branch": "7.4",
     "date": "2026-11-23",
     "event": "push",
@@ -207901,6 +209434,28 @@
     "job_id": 137874600304,
     "run_id": 45226586489,
     "sha": "5d5580a56f",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.1",
+    "date": "2026-11-23",
+    "event": "push",
+    "excerpt": "  The \"https://api.github.com/repos/doctrine/inflector/zipball/ce08f010d8258d4b49e8cade3f244d85c9cf15d0\" file could no   |   t be downloaded (HTTP/2 504 )                                              ",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 137990881807,
+    "run_id": 45259709083,
+    "sha": "66fdb60fb7",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.1",
+    "date": "2026-11-23",
+    "event": "push",
+    "excerpt": "  The \"https://api.github.com/repos/nette/schema/zipball/1f6e0ebcc1a393fdfbfe8ad104d58cc1d3480542\" file could not be d   |   ownloaded (HTTP/2 504 )                                                    ",
+    "job": "x86 / all extensions / lowest-php",
+    "job_id": 138002024439,
+    "run_id": 45259709083,
+    "sha": "66fdb60fb7",
     "workflow": "windows.yml"
    }
   ],
@@ -208041,6 +209596,17 @@
     "job_id": 137874599556,
     "run_id": 45226586489,
     "sha": "5d5580a56f",
+    "workflow": "windows.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-11-23",
+    "event": "push",
+    "excerpt": "  The \"https://api.github.com/repos/sebastianbergmann/complexity/zipball/ee41d384ab1906c68852636b6de493846e13e5a0\" fil   |   e could not be downloaded (HTTP/2 504 )                                    ",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 137990281689,
+    "run_id": 45259542172,
+    "sha": "2c5e00781b",
     "workflow": "windows.yml"
    }
   ],

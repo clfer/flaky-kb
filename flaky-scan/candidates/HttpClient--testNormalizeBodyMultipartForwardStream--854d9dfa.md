@@ -11,7 +11,7 @@
 | owner | — |
 | board record | — (not picked) |
 | branches | 8.2 |
-| first / last seen | 2026-09-02 / 2026-09-25 |
+| first / last seen | 2026-09-02 / 2026-09-30 |
 
 ## Occurrences
 
@@ -21,6 +21,8 @@
 | [33637699369](https://github.com/symfony/symfony/actions/runs/33637699369) | [100272604996](https://github.com/symfony/symfony/actions/runs/33637699369/job/100272604996) | 8.2 | x86 / all extensions / lowest-php | f3509f037a | 2026-09-02 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png". |
 | [34379417904](https://github.com/symfony/symfony/actions/runs/34379417904) | [102560273485](https://github.com/symfony/symfony/actions/runs/34379417904/job/102560273485) | 8.2 | x86 / all extensions / lowest-php | 32f7b0f401 | 2026-09-09 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png". |
 | [36149318730](https://github.com/symfony/symfony/actions/runs/36149318730) | [108118282656](https://github.com/symfony/symfony/actions/runs/36149318730/job/108118282656) | 8.2 | x86 / all extensions / lowest-php | d5aeac6174 | 2026-09-25 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png". |
+| [36631785810](https://github.com/symfony/symfony/actions/runs/36631785810) | [109622551023](https://github.com/symfony/symfony/actions/runs/36631785810/job/109622551023) | 8.2 | x86 / all extensions / lowest-php | 6b54093082 | 2026-09-29 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png". |
+| [36692133591](https://github.com/symfony/symfony/actions/runs/36692133591) | [109811558041](https://github.com/symfony/symfony/actions/runs/36692133591/job/109811558041) | 8.2 | x86 / all extensions / lowest-php | 0bb4dbea83 | 2026-09-30 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png". |
 
 ## Notes, links and fix status
 

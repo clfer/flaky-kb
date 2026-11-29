@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIteratorInputDoesNotWaitForOutput` |
 | signature | `2a89d83a` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 3 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
@@ -18,6 +18,7 @@
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
 | [33864062587](https://github.com/symfony/symfony/actions/runs/33864062587) | [100994771842](https://github.com/symfony/symfony/actions/runs/33864062587/job/100994771842) | 8.2 | x86 / minimal-exts / lowest-php | ea4569ce9f | 2026-09-04 | Failed asserting that 0.20006394386291504 is less than 0.2. |
+| [33872993390](https://github.com/symfony/symfony/actions/runs/33872993390) | [101023195512](https://github.com/symfony/symfony/actions/runs/33872993390/job/101023195512) | 7.4 | x86 / minimal-exts / lowest-php | e533c2c7d7 | 2026-09-04 | Failed asserting that 0.929826021194458 is less than 0.2. |
 | [34519219860](https://github.com/symfony/symfony/actions/runs/34519219860) | [103012237033](https://github.com/symfony/symfony/actions/runs/34519219860/job/103012237033) | 7.4 | x86 / minimal-exts / lowest-php | ba35173b1e | 2026-09-10 | Failed asserting that 0.2020120620727539 is less than 0.2. |
 
 ## Notes, links and fix status

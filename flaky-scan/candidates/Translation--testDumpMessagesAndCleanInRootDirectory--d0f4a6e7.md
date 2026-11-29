@@ -6,18 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory` |
 | signature | `d0f4a6e7` (entry id `Symfony\Component\Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (fails intermittently on 2 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
 | branches | 8.2 |
-| first / last seen | 2026-10-20 / 2026-10-20 |
+| first / last seen | 2026-10-20 / 2026-10-23 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
 | [39388434118](https://github.com/symfony/symfony/actions/runs/39388434118) | [118513842373](https://github.com/symfony/symfony/actions/runs/39388434118/job/118513842373) | 8.2 | x86 / minimal-exts / lowest-php | fb0d99322d | 2026-10-20 | Symfony\Component\Filesystem\Exception\IOException: Failed to create "C:\Users\runneradmin\AppData\Local\Temp\sf_E23F.tmp/translations": mkdir(): No such file o |
+| [40000726552](https://github.com/symfony/symfony/actions/runs/40000726552) | [120575787332](https://github.com/symfony/symfony/actions/runs/40000726552/job/120575787332) | 8.2 | x86 / minimal-exts / lowest-php | 281142e637 | 2026-10-23 | Symfony\Component\Filesystem\Exception\IOException: Failed to create "C:\Users\runneradmin\AppData\Local\Temp\sf_F8C5.tmp/translations": mkdir(): No such file o |
 
 ## Notes, links and fix status
 

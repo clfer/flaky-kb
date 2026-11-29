@@ -6,18 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Mime\Tests\Crypto\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes` |
 | signature | `81f84ab5` (entry id `Symfony\Component\Mime\Tests\Crypto\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (fails intermittently on 2 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
 | branches | 8.2 |
-| first / last seen | 2026-09-04 / 2026-09-04 |
+| first / last seen | 2026-09-04 / 2026-10-11 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
 | [33847670487](https://github.com/symfony/symfony/actions/runs/33847670487) | [100943082970](https://github.com/symfony/symfony/actions/runs/33847670487/job/100943082970) | 8.2 | unit (8.4) | 9f992bb022 | 2026-09-04 | Symfony\Component\Mime\Exception\RuntimeException: The command "'gpg' '--auto-key-locate' 'local' '--armor' '--digest-algo' 'SHA512' '--detach-sign' '--textmode |
+| [38141673446](https://github.com/symfony/symfony/actions/runs/38141673446) | [114476627230](https://github.com/symfony/symfony/actions/runs/38141673446/job/114476627230) | 8.2 | unit (8.4, low-deps) | b343e1bda3 | 2026-10-11 | Symfony\Component\Mime\Exception\RuntimeException: The command "'gpg' '--auto-key-locate' 'local' '--armor' '--digest-algo' 'SHA512' '--detach-sign' '--textmode |
 
 ## Notes, links and fix status
 

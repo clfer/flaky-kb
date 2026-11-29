@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall` |
 | signature | `9388e36c` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c`) |
-| class | flaky (fails intermittently on 14 unrelated commits) |
+| class | flaky (fails intermittently on 16 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
@@ -27,7 +27,9 @@
 | [36381688779](https://github.com/symfony/symfony/actions/runs/36381688779) | [108798584711](https://github.com/symfony/symfony/actions/runs/36381688779/job/108798584711) | 8.2 | x86 / minimal-exts / lowest-php | 7d66574d44 | 2026-09-28 | Failed asserting that two strings are identical. |
 | [36382345148](https://github.com/symfony/symfony/actions/runs/36382345148) | [108800524448](https://github.com/symfony/symfony/actions/runs/36382345148/job/108800524448) | 8.2 | x86 / minimal-exts / lowest-php | 720a5ef021 | 2026-09-28 | Failed asserting that two strings are identical. |
 | [36383456996](https://github.com/symfony/symfony/actions/runs/36383456996) | [108803810878](https://github.com/symfony/symfony/actions/runs/36383456996/job/108803810878) | 8.2 | x86 / minimal-exts / lowest-php | 69cf483fbe | 2026-09-28 | Failed asserting that two strings are identical. |
+| [36569845395](https://github.com/symfony/symfony/actions/runs/36569845395) | [109410823238](https://github.com/symfony/symfony/actions/runs/36569845395/job/109410823238) | 8.2 | x86 / minimal-exts / lowest-php | 17b7e6f725 | 2026-09-29 | Failed asserting that two strings are identical. |
 | [36630038961](https://github.com/symfony/symfony/actions/runs/36630038961) | [109616643389](https://github.com/symfony/symfony/actions/runs/36630038961/job/109616643389) | 8.2 | x86 / minimal-exts / lowest-php | 51a24114cb | 2026-09-29 | Failed asserting that two strings are identical. |
+| [36733316868](https://github.com/symfony/symfony/actions/runs/36733316868) | [109948378098](https://github.com/symfony/symfony/actions/runs/36733316868/job/109948378098) | 8.2 | x86 / minimal-exts / lowest-php | 2c4011aa7e | 2026-09-30 | Failed asserting that two strings are identical. |
 | [36975189304](https://github.com/symfony/symfony/actions/runs/36975189304) | [110737372109](https://github.com/symfony/symfony/actions/runs/36975189304/job/110737372109) | 8.2 | x86 / minimal-exts / lowest-php | 515f227238 | 2026-10-02 | Failed asserting that two strings are identical. |
 | [37036942366](https://github.com/symfony/symfony/actions/runs/37036942366) | [110937362475](https://github.com/symfony/symfony/actions/runs/37036942366/job/110937362475) | 8.2 | x86 / minimal-exts / lowest-php | b024412db9 | 2026-10-02 | Failed asserting that two strings are identical. |
 | [37100669462](https://github.com/symfony/symfony/actions/runs/37100669462) | [111139402654](https://github.com/symfony/symfony/actions/runs/37100669462/job/111139402654) | 8.2 | x86 / minimal-exts / lowest-php | 77b77973f0 | 2026-10-03 | Failed asserting that two strings are identical. |

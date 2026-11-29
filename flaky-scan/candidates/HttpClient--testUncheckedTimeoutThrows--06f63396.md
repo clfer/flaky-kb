@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testUncheckedTimeoutThrows` |
 | signature | `06f63396` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testUncheckedTimeoutThrows#06f63396`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | flaky (fails intermittently on 5 unrelated commits) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
@@ -21,6 +21,7 @@
 | [35976027520](https://github.com/symfony/symfony/actions/runs/35976027520) | [107556598963](https://github.com/symfony/symfony/actions/runs/35976027520/job/107556598963) | 7.4 | x86 / minimal-exts / lowest-php | 2ea4e00d6a | 2026-09-24 | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
 | [36381209393](https://github.com/symfony/symfony/actions/runs/36381209393) | [108797167686](https://github.com/symfony/symfony/actions/runs/36381209393/job/108797167686) | 7.4 | x86 / minimal-exts / lowest-php | ad7c073181 | 2026-09-28 | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
 | [36699882634](https://github.com/symfony/symfony/actions/runs/36699882634) | [109836574387](https://github.com/symfony/symfony/actions/runs/36699882634/job/109836574387) | 8.2 | x86 / minimal-exts / lowest-php | d1659d214d | 2026-09-30 | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
+| [36736723267](https://github.com/symfony/symfony/actions/runs/36736723267) | [109960245210](https://github.com/symfony/symfony/actions/runs/36736723267/job/109960245210) | 7.4 | x86 / minimal-exts / lowest-php | 61d3e66d26 | 2026-09-30 | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
 
 ## Notes, links and fix status
 
