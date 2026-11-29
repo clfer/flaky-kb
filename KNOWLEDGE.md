@@ -76,7 +76,8 @@ Each `send_message` wakes the receiver for a full turn, which re-reads its whole
 
 ### Token cost (user rule, 2026-11-29)
 Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check the live pricing page before relying on the numbers).
-- **What costs:** every turn re-reads the whole context. A cached read costs 0.05× the input price on Opus 5.5. The cache lasts 1 h (5 min when the account is in usage overage); after that, the next turn writes the whole context again at 2×, so a wake after > 1 h idle costs ~40× a cached wake (300k context: ~$2.40 instead of ~$0.06).
+- **What costs:** every turn re-reads the whole context. A cached read costs 0.05× the input price on Opus 5.5. The cache lasts 1 h (5 min when the account is in usage overage); after that, the next turn writes the whole context again at 2×, so a wake after > 1 h idle costs ~40× a cached wake (300k context: ~$2.40 instead of ~$0.06 per model call). A turn makes several model calls, so a cached turn at 215-420k measured $0.3-0.4.
+- **Measured baseline (2026-11-21..29, private artifact "Flaky cost baseline"):** 91 pipeline sessions cost $660 (list-price equivalent): cache writes 56%, cache reads 34%, output 10%. 16 sessions over $10 made 71% of it. In the 8 most expensive, wakes after > 1 h idle rewrote the whole context for ~60% of their cost ($0.5-2.7 per wake at 60-290k, $3-8 at 450-650k). Those wakes came from scheduled tasks firing into a session (two cases: $135, 20% of all spend, for status checks) and from child-session notifications waking an idle parent, more than from the user. Sessions ending ≥ 300k: 15% of sessions, 45% of cost (Opus 5.5 medians $18.74 vs $2.43 at 100-300k). Two scans read raw CI logs into context (282 jobs × 5000 lines; 3 logs of ~400k chars) and grew to 0.7-0.8M.
 - **What barely costs:** a long reply or a repeated sentence (1k output tokens ≈ $0.02). Keep replies short for readability, but count the wakes and the context size first.
 - **Rules:**
   1. Don't `send_message` to, or fire a scheduled task into, a session idle for more than 55 min unless it must act now. Batch what can wait into the next message that is needed anyway.
@@ -86,6 +87,14 @@ Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check t
      - read-only checks (board, PR state through `gh api -X GET search/issues`) → a fresh session per fire, with a standalone brief;
      - board PR stages → `/flaky-kb-board-refresh` on demand (section 0, Live status board), not a scheduled task;
      - anything that needs a checkout, a push or the GitHub MCP tools → fire into the owning session, and only within 55 min of its last turn; otherwise wait for the user or the next event.
+  5. **Child reports wake the parent.** A child session's `send_message` report wakes its parent for a full turn, and so does its automatic completion or failure notification, which the child can't suppress. So:
+     - a child whose parent has been idle > 55 min or is archived sends no report: it writes its result to its board record only; the user picks it up or starts a new parent;
+     - a parent that will wait > 55 min for its children with a context ≥ 100k writes its handover (Session lifecycle rule 2) and is replaced rather than woken: a handover alone doesn't help, since the next notification still rewrites the whole context.
+  6. **Model and effort per role** (from the baseline; claude-api skill effort guidance):
+     - coordinator: Opus 5.5 medium;
+     - fixer and reviewer subagent: Opus 5.5 high (user decision, 2026-11-29: code quality is worth the extra cost; high effort adds thinking and tool calls, and each call re-reads the context);
+     - scan/CI helper: Sonnet 5.5 medium (half Opus's cache rates; its classification is re-checked by fixer and reviewer). Most of its 39% share came from late wakes and raw logs, which rules 1, 3 and 4 remove, so the model saving applies to a smaller remainder;
+     - read sub-sessions and watchers: Haiku 5.5 low (read sub-sessions $0.007-0.017 on Haiku vs $1.17 on Opus; watchers $0.03-2.15 on Haiku vs $19.94 on Opus). Haiku 5.5 costs 5× more above a 100k prompt, so run watchers as a fresh session per fire (rule 4), not as a long-lived session.
 
 ### Session lifecycle (user rule, 2026-11-29)
 Costs behind it (Opus 5.5, "Token cost" above): a wake within 1 h of the last turn re-reads the context at $0.20/MTok; a later wake rewrites it at $8/MTok; a fresh session starts at ~60-80k tokens (measured 2026-11-29: 42-78k before reading anything) plus what it must re-read. Context size: `get_session` with no id → `external_metadata.context_usage.used_tokens`.
@@ -94,7 +103,7 @@ Costs behind it (Opus 5.5, "Token cost" above): a wake within 1 h of the last tu
 
 | situation | do | why |
 |---|---|---|
-| last turn < 55 min ago | continue / wake it | cached: 300k ≈ $0.06 |
+| last turn < 55 min ago | continue / wake it | cached: 300k ≈ $0.06 per call, $0.3-0.4 per turn |
 | idle > 55 min, context < 100k | wake it | rewrite ≤ $0.80, less than a fresh start plus re-reading |
 | idle > 55 min, context ≥ 100k, a handover exists | **new session** from the handover, archive the old one | fresh start ≈ $0.60 vs rewrite $0.80-2.40+ |
 | idle > 55 min, context ≥ 100k, no handover | wake it once, then follow rule 2 at the end of that turn | a handover would need the same rewrite |
@@ -105,7 +114,7 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 
 **3. Who decides what.**
 - **Sessions decide alone:** rule 2 handovers; reviewer subagents and PR prep (Fixer protocol); `send_later` < 55 min for their own waits (CI, sub-sessions: one 1-min reminder); archiving their own read sub-sessions; short "results only" replies; keeping logs out of context; board writes to their own record.
-- **Reports to an idle coordinator:** a fixer whose coordinator has been idle > 55 min or is archived writes its result to its board record only (no `send_message`); the user picks it up or starts a new coordinator.
+- **Reports to an idle parent:** Token cost rule 5.
 - **The user decides / watches:** starting a new coordinator vs waking the old one (table above: last activity time in the session list, context size from the session or its handover); archiving replaced coordinators and finished fixers; approvals (add_repo, environment cards, upstream PRs); `/flaky-kb-board-refresh` runs; any session idle with a large context and no handover (ask it for one, or replace it next time); scheduled tasks that fire into old sessions (there should be none).
 - **Coordinators decide:** the fixer gate and starting fixers (`permission_mode: "auto"`, Fixer protocol brief); they never wake an idle fixer just to ask for status (read the board).
 
