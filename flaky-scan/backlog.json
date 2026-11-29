@@ -5484,7 +5484,7 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDestruct#2a89d83a": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -5505,10 +5505,21 @@
     "run_id": 42108084265,
     "sha": "118b93ef57",
     "workflow": "windows.yml"
+   },
+   {
+    "branch": "8.3",
+    "date": "2026-11-28",
+    "event": "push",
+    "excerpt": "Failed asserting that 4.418838024139404 is less than 4.",
+    "job": "x86 / minimal-exts / lowest-php",
+    "job_id": 141102902128,
+    "run_id": 46185028326,
+    "sha": "bc893308d3",
+    "workflow": "windows.yml"
    }
   ],
   "owner": "scan",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "fails intermittently on 2 unrelated commits",
   "sig": "2a89d83a",
   "status": "wontfix"
  },
@@ -13764,6 +13775,17 @@
     "run_id": 46013390672,
     "sha": "45a03bd5f8",
     "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "7.4",
+    "date": "2026-11-28",
+    "event": "push",
+    "excerpt": "Remaining direct deprecation notices (40)",
+    "job": "unit (8.4, high-deps)",
+    "job_id": 141094118310,
+    "run_id": 46182222754,
+    "sha": "8371c7261a",
+    "workflow": "unit-tests.yml"
    }
   ],
   "owner": "scan",
@@ -13837,6 +13859,39 @@
     "job_id": 138479079882,
     "run_id": 45403820566,
     "sha": "86003d6012",
+    "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-11-28",
+    "event": "push",
+    "excerpt": "OK, but there were issues! | Tests: 1816, Assertions: 17579, Deprecations: 30, PHPUnit Deprecations: 1, Skipped: 76. | OK src/Symfony/Component/HttpClient",
+    "job": "unit (8.4, low-deps)",
+    "job_id": 141104343003,
+    "run_id": 46185493905,
+    "sha": "596954c9bf",
+    "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.3",
+    "date": "2026-11-28",
+    "event": "push",
+    "excerpt": "OK, but some tests were skipped! | Tests: 236, Assertions: 383, Skipped: 14. | OK src/Symfony/Component/Process",
+    "job": "unit (8.4, low-deps)",
+    "job_id": 141104572341,
+    "run_id": 46185567854,
+    "sha": "36c5e17ef7",
+    "workflow": "unit-tests.yml"
+   },
+   {
+    "branch": "8.2",
+    "date": "2026-11-29",
+    "event": "push",
+    "excerpt": "OK, but some tests were skipped! | Tests: 235, Assertions: 383, Skipped: 13. | OK src/Symfony/Component/Process",
+    "job": "unit (8.4, low-deps)",
+    "job_id": 141431202488,
+    "run_id": 46289996094,
+    "sha": "86029175d3",
     "workflow": "unit-tests.yml"
    }
   ],
