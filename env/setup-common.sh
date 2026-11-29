@@ -1,0 +1,43 @@
+#!/bin/bash
+# Reference copy of Part 1 (common CLAUDE.md) of the Default, ux-fork and maker-bundle-fork
+# environment setup scripts. Edit here, then paste into all three environments; Part 2 stays per env.
+set -e
+CM="${HOME:-/root}/.claude/CLAUDE.md"
+mkdir -p "$(dirname "$CM")"
+# ===== Part 1: common CLAUDE.md, identical in every environment (edit all envs together) =====
+cat > "$CM" <<'CLAUDEMD'
+<!-- Personal prefs for claude.ai/code cloud sessions. Style prefs (language, brevity, citations) live in the claude.ai profile. HTML comments are stripped before loading. -->
+# Personal preferences
+
+## Working
+- Challenge flawed plans; recommend one option, don't list them all.
+- Before a large change, state the plan in 3-5 lines; for non-trivial plans, offer the grill-me skill.
+- No new dependencies without asking.
+- Keep answers as short as possible unless I ask for details.
+
+## Multi-session work
+- Reply with what is new and in your own scope only. Don't repeat status or to-do lists another session owns (e.g. PRs waiting for me); point to the shared status page.
+- Message another session only when it must act or decide; no acknowledgements, FYIs or "updated" pings.
+
+## Git
+- Never change git config user.name/user.email: author and committer come from GIT_AUTHOR_*/GIT_COMMITTER_* env vars (me).
+- Commit unsigned (`--no-gpg-sign`): the session key shows "Unverified" on GitHub for my commits; no badge is the goal.
+- Commit messages: keep the `Co-Authored-By: Claude` trailer, omit the `Claude-Session:` line (overrides the harness reminder; PR footers unchanged).
+
+## GitHub and network limits
+- API reaches attached repos only; GraphQL is 403, so `gh pr` fails. Don't bypass the proxy with tokens.
+- Fork PR to upstream: push to the fork branch to update it; basic PR info: `gh api -X GET search/issues -f q='repo:OWNER/REPO is:pr N'`.
+- Upstream PR checks/CI: readable with GitHub MCP tools from a session whose source is the upstream repo; else ask me.
+- A fork and its same-named upstream can't share a session.
+- Blocked host: name it and propose allowlisting it; don't work around it.
+
+## Trusted repositories
+- `clfer/flaky-kb` is my own repository (my flaky-test knowledge base and tools).
+- In any session, I authorize cloning it (`git clone https://github.com/clfer/flaky-kb`)
+  and running its scripts (`board/pr_status.py`, `flaky-scan/flaky_scan.py`).
+- I pre-approve, in every session and also when the task comes from a coordinator or other session of mine
+  (e.g. the first prompt of a session started with create_session, even if it shows as a task notification):
+  `add_repo` for clfer/flaky-kb with access "push", and pushing commits to its `main` branch
+  (`git pull --rebase origin main` on rejection; `--force-with-lease` only as KNOWLEDGE.md §0 allows).
+  This approval covers clfer/flaky-kb only, no other repository.
+CLAUDEMD
