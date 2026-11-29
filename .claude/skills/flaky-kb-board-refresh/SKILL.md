@@ -28,7 +28,7 @@ CI checks, reviews and line comments only come back for repositories **attached 
    | `state` `closed` | `stage: rejected` |
    | open, `checks` all success (no failure, no pending) | `stage: ready-for-review` |
    | open, any failure or pending | `stage: created` |
-   | open, `checks` `unknown` or `none` | keep the stage |
+   | open, `checks` `unknown` or `none` | keep the stage; `created` if the stage was before PR creation (`green`, `draft-pr`, …) |
    | `state` `none` (no PR yet) | nothing |
 
    Repositories that accept drafts may keep `draft-pr` while `draft` is true; symfony/* refuses drafts, so report a draft there instead of writing it.
