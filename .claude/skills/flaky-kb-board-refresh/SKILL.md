@@ -33,7 +33,7 @@ CI checks, reviews and line comments only come back for repositories **attached 
 
    Repositories that accept drafts may keep `draft-pr` while `draft` is true; symfony/* refuses drafts, so report a draft there instead of writing it.
    Also write when `others` holds a review or comment, or `comments` > 0 in fallback mode, that the current `summary` doesn't already reflect. Ignore the PR author and `[bot]` logins (the script already drops them in API mode).
-5. Write all changes in one `ArtifactData` `batch`, each entry with `if_version` = the version you read, and only these fields: `stage`, `summary` (≤ 20 words: PR state and who acts next; don't quote comments), `pr_url` / `draft_link` when rule 1 applies, `updated_at` (ISO UTC now), `updated_by: "board-refresh"`. Never touch `note` or other fields. On a version conflict, re-read that record once and redo it.
+5. Write all changes in one `ArtifactData` `batch`, each entry with `if_version` = the version you read, and only these fields: `stage`, `summary` (≤ 20 words: PR state and who acts next; don't quote comments), `pr_url` / `draft_link` when rule 1 applies, `updated_at` (ISO UTC now), `updated_by: "flaky-kb-board-refresh"`. Never touch `note` or other fields. On a version conflict, re-read that record once and redo it.
 6. Reply with only the changed records, one line each: `id: old stage → new stage (reason)`, then one line `checks unknown: <ids>` if any, then `unchanged: N`. No other text.
 
 ## Don't
