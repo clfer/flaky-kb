@@ -60,7 +60,7 @@ Each `send_message` wakes the receiver for a full turn, which re-reads its whole
 3. **The "waiting on the user" list has one owner: the coordinator.** It keeps it in its own replies (not on the board; `data/flaky/sessions` holds sessions and handovers only). Other sessions mention a pending user item once, when it is new, then never repeat it.
 4. **No double relays.** A child reports to its parent only. The parent forwards to the coordinator only what changes its plans. A fact or rule is sent to a given session by exactly one sender.
 5. **Short user replies, own scope only** (user rule, restated 2026-11-23). Say only what is new and inside your own scope. Don't end replies with a recap of pending user items owned by others; e.g. only the coordinator lists "PRs waiting for you to open" (each board record's `summary` already says who acts next). For everything else, point to the board.
-6. **Long sessions:** past roughly 300k context tokens (user rule, 2026-11-29; was 400k), prefer handing over to a fresh session. KNOWLEDGE.md and the board hold the state, so pending scheduled tasks and child-session IDs go in the board document `data/flaky/sessions/current` before you hand over.
+6. **Long sessions:** hand over per "Session lifecycle" below (300k hard limit, or 100k when going idle). KNOWLEDGE.md and the board hold the state, so pending scheduled tasks and child-session IDs go in the board document `data/flaky/sessions/current` before you hand over.
 
 ### Token cost (user rule, 2026-11-29)
 Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check the live pricing page before relying on the numbers).
@@ -74,6 +74,37 @@ Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check t
      - read-only checks (board, PR state through `gh api -X GET search/issues`) → a fresh session per fire, with a standalone brief;
      - board PR stages → `/flaky-kb-board-refresh` on demand (section 0, Live status board), not a scheduled task;
      - anything that needs a checkout, a push or the GitHub MCP tools → fire into the owning session, and only within 55 min of its last turn; otherwise wait for the user or the next event.
+
+### Session lifecycle (user rule, 2026-11-29)
+Costs behind it (Opus 5.5, "Token cost" above): a wake within 1 h of the last turn re-reads the context at $0.20/MTok; a later wake rewrites it at $8/MTok; a fresh session starts at ~60-80k tokens (measured 2026-11-29: 42-78k before reading anything) plus what it must re-read. Context size: `get_session` with no id → `external_metadata.context_usage.used_tokens`.
+
+**1. Continue, wake or replace a session** (applies to coordinators and fixers):
+
+| situation | do | why |
+|---|---|---|
+| last turn < 55 min ago | continue / wake it | cached: 300k ≈ $0.06 |
+| idle > 55 min, context < 100k | wake it | rewrite ≤ $0.80, less than a fresh start plus re-reading |
+| idle > 55 min, context ≥ 100k, a handover exists | **new session** from the handover, archive the old one | fresh start ≈ $0.60 vs rewrite $0.80-2.40+ |
+| idle > 55 min, context ≥ 100k, no handover | wake it once, then follow rule 2 at the end of that turn | a handover would need the same rewrite |
+| context ≥ 300k, any time | hand over now | every later turn is expensive |
+Never keep a session warm with a handover or a no-op wake every 55 min: both cost every hour, used or not. Exception: a wait under ~3 h that is certain to end in work (CI due) may use one `send_later` < 55 min.
+
+**2. Going idle (the session decides).** When a turn ends waiting on something not due within 55 min (the user, a maintainer, a release) and the context is ≥ 100k, the session's last action is a handover: board document `handover-<YYYY-MM-DD>-<role>` (what's in flight, branches, open questions, next step, scheduled tasks and child sessions), then a one-line reply "handover written: <doc>". It's cheap there: the cache is still warm.
+
+**3. Who decides what.**
+- **Sessions decide alone:** rule 2 handovers; reviewer subagents and PR prep (Fixer protocol); `send_later` < 55 min for their own waits (CI, sub-sessions: one 1-min reminder); archiving their own read sub-sessions; short "results only" replies; keeping logs out of context; board writes to their own record.
+- **The user decides / watches:** starting a new coordinator vs waking the old one (table above: last activity time in the session list, context size from the session or its handover); archiving replaced coordinators and finished fixers; approvals (add_repo, environment cards, upstream PRs); `/flaky-kb-board-refresh` runs; any session idle with a large context and no handover (ask it for one, or replace it next time); scheduled tasks that fire into old sessions (there should be none).
+- **Coordinators decide:** the fixer gate and starting fixers (`permission_mode: "auto"`, Fixer protocol brief); they never wake an idle fixer just to ask for status (read the board).
+
+**4. New-session brief** (user pastes, or a coordinator uses for a fixer): "You are the <stack> <role>. Read flaky-kb KNOWLEDGE.md section 0, the board's `data/flaky/sessions/current` and `handover-<doc>`. Take over its next step; follow section 0 Session lifecycle." The old session is archived only after the new one has read the handover.
+
+**Examples.**
+- *Morning, ux coordinator idle 10 h, 250k, handover written at 23:00* → new ux coordinator with the brief; archive the old one. ≈ $0.60 instead of ≈ $2.
+- *Fixer asked you a question 20 min ago* → answer it in place (cached).
+- *Fixer pushed to its fork and waits ~40 min for CI* → it sets `send_later` 45 min itself; no handover.
+- *PR waits for a maintainer for days* → the fixer writes its handover and you archive it; check with `/flaky-kb-board-refresh`; on a review comment, start a new fixer from the board record and the handover.
+- *symfony coordinator idle 3 h at 90k, you have a question* → wake it (≈ $0.72); if it goes idle again past 100k it writes a handover.
+- *Coordinator at 320k mid-afternoon* → it hands over now (rule 1, last row), you start the successor.
 
 ### Handover: retarget scheduled tasks (user rule, 2026-11-23)
 - **Expected:** when a session hands over, moving its scheduled tasks to the successor is part of the handover. It needs no separate approval.
