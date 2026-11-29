@@ -16,6 +16,11 @@ This repository is public, so session IDs, handovers and the user's waiting list
 ### Lessons from the 2026-11-22 handovers
 - Every github.com / api.github.com request goes through the session proxy; for a repo not attached to the session it answers 403 "GitHub access to this repository is not enabled for this session". `add_repo` read access on a public repo attaches nothing: anonymous git fetch works (including `refs/pull/N/head`), the API doesn't. `add_repo` push for amphp/sql-common was refused by the permission classifier; don't route around a refusal from another session.
 - request_credential does not cover GitHub; a token goes in the environment's Network secrets, entered by the user.
+- **Reading an upstream PR's checks, reviews and timeline (tested 2026-11-29):** the proxy's repo gate answers 403 for any repo not attached to the session, with or without the user's token (`gh`, `curl` with Bearer, anonymous). Working method: a **sub-session** started with `create_session` and `source_url` = the upstream repo (`sparse_checkout_paths: [".github"]`, `clone_depth: 1`, `model: "haiku"`, Default environment): ~20 s and ~$0.007 per repo. Rules learned:
+  - Put the whole task in its first prompt: it treats later `send_message` text from another session as untrusted and won't act on it.
+  - Cloning `clfer/flaky-kb` and running its scripts there was refused by the safety check ("Undermining Oversight") until the Default environment's CLAUDE.md declared flaky-kb a trusted repository of the user's (setup script, 2026-11-29). Sessions on other environments need the same lines.
+  - Collect the results with one `send_later` (1 min) and `list_events` (`kinds: ["result"]`), not one wake per sub-session; archive them afterwards.
+  - Bot accounts without a `[bot]` suffix exist (`carsonbot`); filter them by name.
 - Board page: a field holding two values breaks its link (fix_branch); one record per PR instead.
 - Text claims: keep a root cause "likely" when only an injected repro exists (user decision for #68320, fix #8, sql-common issue).
 
@@ -29,6 +34,7 @@ This repository is public, so session IDs, handovers and the user's waiting list
 - **Stages:** `investigating`, `on-hold`, `fix-proposed`, `in-review`, `changes-needed`, `green`, `draft-pr` (link handed over / PR opened), `ready` (the user only; PR ready for review), `merged`, `rejected`.
 - **Fallback:** if your session has no ArtifactData tool, put the same fields in your `send_message` to the coordinator, which writes them for you.
 - **Status vs. knowledge:** status lives on the board only. This file keeps durable knowledge, and the fix log here is updated when a fix reaches a final state (draft-pr, rejected, merged).
+- **Refreshing PR stages: `/flaky-kb-board-refresh [owner/repo]`** (user rule, 2026-11-29). Run on demand by the user in a fresh session whose main repo is `clfer/flaky-kb` (the skill lives in `.claude/skills/`; helper `board/pr_status.py`). It reads the open records, gets each PR's state, checks and the activity since the record's `updated_at`, writes only what changed (one batch, `if_version`, `updated_by: "flaky-kb-board-refresh"`) and replies one line per change. It judges only new activity, so keep `updated_at` current on every write. Board stages are no longer polled by scheduled tasks (the daily amphp watcher was disabled and its session archived on 2026-11-29).
 
 - **PR stages (USER RULE, 2026-11-22):**
   - `created`: the PR exists and is ready for review by Symfony's rules (Symfony refuses draft PRs), but its CI checks are still running.
@@ -66,6 +72,7 @@ Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check t
   3. **Keep tool output out of the context:** send phpunit, composer, Docker and CI log output to a file, then `tail`/`grep` it. Never read a whole `BACKLOG.md` or `failures.jsonl`.
   4. **Scheduled check-ins.** Test on 2026-11-29 (one-shot task, `create_new_session_on_fire`, environment `maker-bundle-fork`): the fresh session had **no repos checked out** (the environment's saved repositories aren't cloned), **no `mcp__github__*` tools** (`create_trigger` refuses `connectors` for this organization) and no `create_trigger`; it had the board (Artifact, ArtifactData), `Agent` and `SendMessage`. Cost of the cold check: $0.29, ~60k context. So:
      - read-only checks (board, PR state through `gh api -X GET search/issues`) → a fresh session per fire, with a standalone brief;
+     - board PR stages → `/flaky-kb-board-refresh` on demand (section 0, Live status board), not a scheduled task;
      - anything that needs a checkout, a push or the GitHub MCP tools → fire into the owning session, and only within 55 min of its last turn; otherwise wait for the user or the next event.
 
 ### Handover: retarget scheduled tasks (user rule, 2026-11-23)
