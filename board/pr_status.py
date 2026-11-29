@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Read-only PR status for status-board records (used by the flaky-kb-board-refresh skill).
 
-stdin: JSON array of records, each {"id", "repo", "pr_url"?, "fix_branch"?}.
+stdin: JSON array of records, each {"id", "repo", "pr_url"?, "fix_branch"?, "since"?}
+(`since` = the record's `updated_at`; only activity after it is returned).
 stdout: one compact JSON line per record:
   {"id", "pr", "state": open|closed|merged|none, "draft", "head",
-   "checks": {"success": n, "failure": n, "pending": n} | "unknown" | "none",
-   "others": [{"user", "kind", "at", "state"?}], "source": api|search, "error"?}
+   "checks": {"success": n, "failure": n, "pending": n} | "unknown" | "none" | "n/a",
+   "new": [{"at", "user", "kind", "author"?, "state"?, "event"?, "text"?}],
+   "source": api|search, "error"?}
+`new` lists, oldest first, the reviews, comments, line comments and timeline
+events (draft/ready, closed/reopened/merged, review requests, labels, pushes)
+after `since`; `author: true` marks the PR author's own; bots are dropped.
 
-Full API (checks, reviews, comments) works only for repositories attached to
-the session; otherwise it falls back to the search API (state, comment count)
-plus `git ls-remote` (head SHA), and checks are "unknown".
+Full API works only for repositories attached to the session. Otherwise it
+falls back to the search API plus `git ls-remote` (head SHA): checks and
+`new` are "unknown", and `activity_since` tells whether the PR changed after
+`since` (then attach the repo to read what happened).
 Standard library only; needs `gh` and `git`.
 """
 import json
@@ -17,7 +23,6 @@ import re
 import subprocess
 import sys
 
-DONE = {"success", "neutral", "skipped"}
 FAILED = {"failure", "timed_out", "cancelled", "action_required", "startup_failure", "stale"}
 
 
@@ -30,15 +35,31 @@ def gh(path, *args):
     return json.loads(p.stdout or "null"), None
 
 
-def others(pr_author, items, kind):
+EVENTS = {"convert_to_draft", "ready_for_review", "closed", "reopened", "merged",
+          "review_requested", "review_request_removed", "labeled", "unlabeled",
+          "head_ref_force_pushed", "base_ref_changed", "renamed"}
+
+
+def activity(pr_author, items, kind, since):
     out = []
     for it in items or []:
-        user = (it.get("user") or {}).get("login", "")
-        if not user or user == pr_author or user.endswith("[bot]"):
+        user = (it.get("user") or it.get("actor") or {}).get("login", "")
+        at = it.get("submitted_at") or it.get("created_at") or ""
+        if not user or user.endswith("[bot]") or (since and at <= since):
             continue
-        row = {"user": user, "kind": kind, "at": it.get("submitted_at") or it.get("created_at")}
+        row = {"at": at, "user": user, "kind": kind}
+        if user == pr_author:
+            row["author"] = True
+        if kind == "event":
+            if it.get("event") not in EVENTS:
+                continue
+            row["event"] = it["event"]
+            if it.get("label"):
+                row["text"] = it["label"].get("name")
         if it.get("state"):
             row["state"] = it["state"]
+        if it.get("body"):
+            row["text"] = " ".join(it["body"].split())[:300]
         out.append(row)
     return out
 
@@ -63,24 +84,25 @@ def checks(repo, sha):
     return c if sum(c.values()) else "none"
 
 
-def full(repo, num):
+def full(repo, num, since):
     pr, err = gh(f"repos/{repo}/pulls/{num}")
     if err:
         return None, err
     state = "merged" if pr.get("merged") else pr["state"]
     author = pr["user"]["login"]
-    rev, _ = gh(f"repos/{repo}/pulls/{num}/reviews", "-f", "per_page=100")
-    com, _ = gh(f"repos/{repo}/issues/{num}/comments", "-f", "per_page=100")
-    rcom, _ = gh(f"repos/{repo}/pulls/{num}/comments", "-f", "per_page=100")
+    pages = {k: gh(f"repos/{repo}/{path}", "-f", "per_page=100")[0] for k, path in {
+        "review": f"pulls/{num}/reviews", "comment": f"issues/{num}/comments",
+        "line-comment": f"pulls/{num}/comments", "event": f"issues/{num}/timeline"}.items()}
+    new = [row for k, items in pages.items() for row in activity(author, items, k, since)]
     return {
         "state": state, "draft": pr.get("draft", False), "head": pr["head"]["sha"][:10],
         "checks": checks(repo, pr["head"]["sha"]) if state == "open" else "n/a",
-        "others": others(author, rev, "review") + others(author, com, "comment") + others(author, rcom, "line-comment"),
+        "new": sorted(new, key=lambda row: row["at"]),
         "source": "api",
     }, None
 
 
-def fallback(repo, num):
+def fallback(repo, num, since):
     res, err = gh("search/issues", "-f", f"q=repo:{repo} is:pr {num}")
     item = next((i for i in (res or {}).get("items", []) if i.get("number") == num), None)
     if not item:
@@ -91,7 +113,8 @@ def fallback(repo, num):
     return {
         "state": "merged" if merged else item["state"], "draft": item.get("draft", False),
         "head": p.stdout.split()[0][:10] if p.stdout else None,
-        "checks": "unknown", "comments": item.get("comments", 0), "updated": item.get("updated_at"),
+        "checks": "unknown", "new": "unknown", "comments": item.get("comments", 0),
+        "activity_since": bool(since) and (item.get("updated_at") or "") > since,
         "source": "search",
     }
 
@@ -116,8 +139,9 @@ def main():
         else:
             repo, num = m.group(1), int(m.group(2))
             out["pr"] = f"{repo}#{num}"
-            data, err = full(repo, num)
-            out.update(data if data else fallback(repo, num))
+            since = rec.get("since") or ""
+            data, err = full(repo, num, since)
+            out.update(data if data else fallback(repo, num, since))
         print(json.dumps(out, separators=(",", ":")))
 
 
