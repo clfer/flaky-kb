@@ -13494,7 +13494,7 @@
   "key": "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "product bug: createFromFormat() without |/! takes the time of a date-only LiveProp format from the clock; a second boundary between the two hydrations fails. Fix branch fix-livecomponent-hydrator-date-clock (clfer/ux-fork).",
   "occurrences": [
    {
     "branch": "feat/twig-component-metadata-cache-followup",
@@ -13577,7 +13577,7 @@
   "owner": "ux-02",
   "reason": "fails intermittently on 7 unrelated commits",
   "sig": "baf83871",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\Metadata\\LiveComponentMetadataFactoryTest::testReadsTheLivePropsWrittenAtWarmup#2a7fb5d3": {
   "board": "",
