@@ -65,7 +65,8 @@ Each `send_message` wakes the receiver for a full turn, which re-reads its whole
 
 ### Token cost (user rule, 2026-11-29)
 Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check the live pricing page before relying on the numbers).
-- **What costs:** every turn re-reads the whole context. A cached read costs 0.05× the input price on Opus 5.5. The cache lasts 1 h (5 min when the account is in usage overage); after that, the next turn writes the whole context again at 2×, so a wake after > 1 h idle costs ~40× a cached wake (300k context: ~$2.40 instead of ~$0.06).
+- **What costs:** every turn re-reads the whole context. A cached read costs 0.05× the input price on Opus 5.5. The cache lasts 1 h (5 min when the account is in usage overage); after that, the next turn writes the whole context again at 2×, so a wake after > 1 h idle costs ~40× a cached wake (300k context: ~$2.40 instead of ~$0.06 per model call). A turn makes several model calls, so a cached turn at 215-420k measured $0.3-0.4.
+- **Measured baseline (2026-11-21..29, private artifact "Flaky cost baseline"):** 91 pipeline sessions cost $660 (list-price equivalent): cache writes 56%, cache reads 34%, output 10%. 16 sessions over $10 made 71% of it. In the 8 most expensive, wakes after > 1 h idle rewrote the whole context for ~60% of their cost ($0.5-2.7 per wake at 60-290k, $3-8 at 450-650k). Those wakes came from scheduled tasks firing into a session (two cases: $135, 20% of all spend, for status checks) and from child-session notifications waking an idle parent, more than from the user. Sessions ending ≥ 300k: 14% of sessions, 45% of cost (median $18.74 vs $2.43 at 100-300k). Two scans read raw CI logs into context (282 jobs × 5000 lines; 3 logs of ~400k chars) and grew to 0.7-0.8M.
 - **What barely costs:** a long reply or a repeated sentence (1k output tokens ≈ $0.02). Keep replies short for readability, but count the wakes and the context size first.
 - **Rules:**
   1. Don't `send_message` to, or fire a scheduled task into, a session idle for more than 55 min unless it must act now. Batch what can wait into the next message that is needed anyway.
@@ -75,6 +76,8 @@ Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check t
      - read-only checks (board, PR state through `gh api -X GET search/issues`) → a fresh session per fire, with a standalone brief;
      - board PR stages → `/flaky-kb-board-refresh` on demand (section 0, Live status board), not a scheduled task;
      - anything that needs a checkout, a push or the GitHub MCP tools → fire into the owning session, and only within 55 min of its last turn; otherwise wait for the user or the next event.
+  5. **Child reports wake the parent.** A child session's (fixer, reviewer, scan, read sub-session) report or completion notification wakes its parent like a message does. If the parent has been idle > 55 min, the child writes its result to its board record only. A parent that will wait > 55 min for children writes its handover first (Session lifecycle rule 2).
+  6. **Model and effort per role** (proposed from the baseline; claude-api skill effort guidance): coordinator Opus 5.5 medium; fixer and reviewer subagent Opus 5.5 high (a wrong fix or verdict costs more than the thinking); scan/CI helper Sonnet 5.5 medium (39% of spend, almost all cache traffic; its classification is re-checked by fixer and reviewer); read sub-sessions and watchers always Haiku 5.5 low (measured $0.01 per read sub-session; the same jobs on Opus cost $1-20).
 
 ### Session lifecycle (user rule, 2026-11-29)
 Costs behind it (Opus 5.5, "Token cost" above): a wake within 1 h of the last turn re-reads the context at $0.20/MTok; a later wake rewrites it at $8/MTok; a fresh session starts at ~60-80k tokens (measured 2026-11-29: 42-78k before reading anything) plus what it must re-read. Context size: `get_session` with no id → `external_metadata.context_usage.used_tokens`.
@@ -83,7 +86,7 @@ Costs behind it (Opus 5.5, "Token cost" above): a wake within 1 h of the last tu
 
 | situation | do | why |
 |---|---|---|
-| last turn < 55 min ago | continue / wake it | cached: 300k ≈ $0.06 |
+| last turn < 55 min ago | continue / wake it | cached: 300k ≈ $0.06 per call, $0.3-0.4 per turn |
 | idle > 55 min, context < 100k | wake it | rewrite ≤ $0.80, less than a fresh start plus re-reading |
 | idle > 55 min, context ≥ 100k, a handover exists | **new session** from the handover, archive the old one | fresh start ≈ $0.60 vs rewrite $0.80-2.40+ |
 | idle > 55 min, context ≥ 100k, no handover | wake it once, then follow rule 2 at the end of that turn | a handover would need the same rewrite |
