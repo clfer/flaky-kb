@@ -10,15 +10,15 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-10-20 / 2026-10-23 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [39388434118](https://github.com/symfony/symfony/actions/runs/39388434118) | [118513842373](https://github.com/symfony/symfony/actions/runs/39388434118/job/118513842373) | 8.2 | x86 / minimal-exts / lowest-php | fb0d99322d | 2026-10-20 | Symfony\Component\Filesystem\Exception\IOException: Failed to create "C:\Users\runneradmin\AppData\Local\Temp\sf_E23F.tmp/translations": mkdir(): No such file o |
-| [40000726552](https://github.com/symfony/symfony/actions/runs/40000726552) | [120575787332](https://github.com/symfony/symfony/actions/runs/40000726552/job/120575787332) | 8.2 | x86 / minimal-exts / lowest-php | 281142e637 | 2026-10-23 | Symfony\Component\Filesystem\Exception\IOException: Failed to create "C:\Users\runneradmin\AppData\Local\Temp\sf_F8C5.tmp/translations": mkdir(): No such file o |
+| [39388434118](https://github.com/symfony/symfony/actions/runs/39388434118) | [118513842373](https://github.com/symfony/symfony/actions/runs/39388434118/job/118513842373) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Filesystem\Exception\IOException: Failed to create "C:\Users\runneradmin\AppData\Local\Temp\sf_E23F.tmp/translations": mkdir(): No such file o |
+| [40000726552](https://github.com/symfony/symfony/actions/runs/40000726552) | [120575787332](https://github.com/symfony/symfony/actions/runs/40000726552/job/120575787332) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Filesystem\Exception\IOException: Failed to create "C:\Users\runneradmin\AppData\Local\Temp\sf_F8C5.tmp/translations": mkdir(): No such file o |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Translation/Tests/Command/TranslationExtractCommandTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Translation/Tests/Command/TranslationExtractCommandTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Translation/Tests/Command/TranslationExtractCommandTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testDumpMessagesAndCleanInRootDirectory#d0f4a6e7' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

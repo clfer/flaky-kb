@@ -10,14 +10,14 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-10-15 / 2026-10-15 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [38765999281](https://github.com/symfony/symfony/actions/runs/38765999281) | [116529220909](https://github.com/symfony/symfony/actions/runs/38765999281/job/116529220909) | 7.4 | x86 / minimal-exts / lowest-php | b0992a532d | 2026-10-15 | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Bundle\FrameworkBundle\Tests\Command\CacheClearCommand\Fixtur |
+| [38765999281](https://github.com/symfony/symfony/actions/runs/38765999281) | [116529220909](https://github.com/symfony/symfony/actions/runs/38765999281/job/116529220909) | ? | x86 / minimal-exts / lowest-php | ? |  | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Bundle\FrameworkBundle\Tests\Command\CacheClearCommand\Fixtur |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/SecurityBundle/Tests/DependencyInjection/MainConfigurationTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/SecurityBundle/Tests/DependencyInjection/MainConfigurationTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Bundle/SecurityBundle/Tests/DependencyInjection/MainConfigurationTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testExposeSecurityErrorsWithLegacyConfig#23ef04f1' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

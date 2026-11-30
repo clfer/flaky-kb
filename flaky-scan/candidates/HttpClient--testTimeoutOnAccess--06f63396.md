@@ -6,31 +6,31 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testTimeoutOnAccess` |
 | signature | `06f63396` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testTimeoutOnAccess#06f63396`) |
-| class | flaky (fails intermittently on 2 unrelated commits over 18 days) |
-| status | new |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-09-18 / 2026-10-07 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [35375812808](https://github.com/symfony/symfony/actions/runs/35375812808) | [105700107881](https://github.com/symfony/symfony/actions/runs/35375812808/job/105700107881) | 8.2 | x86 / minimal-exts / lowest-php | 6df7f701eb | 2026-09-18 | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
-| [37633450261](https://github.com/symfony/symfony/actions/runs/37633450261) | [112833395469](https://github.com/symfony/symfony/actions/runs/37633450261/job/112833395469) | 8.2 | x86 / minimal-exts / lowest-php | 5ea19926f6 | 2026-10-07 | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
+| [35375812808](https://github.com/symfony/symfony/actions/runs/35375812808) | [105700107881](https://github.com/symfony/symfony/actions/runs/35375812808/job/105700107881) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
+| [37633450261](https://github.com/symfony/symfony/actions/runs/37633450261) | [112833395469](https://github.com/symfony/symfony/actions/runs/37633450261/job/112833395469) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that exception of type "Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface" is thrown. |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Failed asserting that exception of type "…TransportException" is thrown.` in `AsyncDecoratorTraitTest::testMaxDuration` → `transient-on-windows` (fix #12)
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testTimeoutOnAccess#06f63396' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

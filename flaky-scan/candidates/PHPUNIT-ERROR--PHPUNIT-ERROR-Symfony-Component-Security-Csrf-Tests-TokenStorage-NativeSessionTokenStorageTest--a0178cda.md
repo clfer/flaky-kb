@@ -6,18 +6,18 @@
 |---|---|
 | test | `PHPUNIT-ERROR Symfony\Component\Security\Csrf\Tests\TokenStorage\NativeSessionTokenStorageTest` |
 | signature | `a0178cda` (entry id `PHPUNIT-ERROR Symfony\Component\Security\Csrf\Tests\TokenStorage\NativeSessionTokenStorageTest#a0178cda`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-09-28 / 2026-09-28 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [36406677649](https://github.com/symfony/symfony/actions/runs/36406677649) | [108876977373](https://github.com/symfony/symfony/actions/runs/36406677649/job/108876977373) | 7.4 | x86 / minimal-exts / lowest-php | 0c4996e003 | 2026-09-28 | Message:  RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!QCQ\cache\test\ContainerIkGFLU4): The |
+| [36406677649](https://github.com/symfony/symfony/actions/runs/36406677649) | [108876977373](https://github.com/symfony/symfony/actions/runs/36406677649/job/108876977373) | ? | x86 / minimal-exts / lowest-php | ? |  | Message:  RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!QCQ\cache\test\ContainerIkGFLU4): The |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
 - Signature `PHPUNIT-ERROR Symfony\Component\Security\Csrf\Tests\TokenStorage\NativeSessionTokenStorageTest` is not a single test: find the failing test in the run logs first.
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'PHPUNIT\-ERROR\ Symfony\\Component\\Security\\Csrf\\Tests\\TokenStorage\\NativeSessionTokenStorageTest\#a0178cda' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

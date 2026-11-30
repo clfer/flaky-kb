@@ -10,15 +10,15 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.1, 8.2 |
-| first / last seen | 2026-09-24 / 2026-10-12 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [35996250359](https://github.com/symfony/symfony/actions/runs/35996250359) | [107621778817](https://github.com/symfony/symfony/actions/runs/35996250359/job/107621778817) | 8.2 | unit (8.4, low-deps) | 5a7540e064 | 2026-09-24 | Failed asserting that two strings are identical. |
-| [38297685095](https://github.com/symfony/symfony/actions/runs/38297685095) | [114972634426](https://github.com/symfony/symfony/actions/runs/38297685095/job/114972634426) | 8.1 | unit (8.4) | b1fdb99c6c | 2026-10-12 | Failed asserting that two strings are identical. |
+| [35996250359](https://github.com/symfony/symfony/actions/runs/35996250359) | [107621778817](https://github.com/symfony/symfony/actions/runs/35996250359/job/107621778817) | ? | unit (8.4, low-deps) | ? |  | Failed asserting that two strings are identical. |
+| [38297685095](https://github.com/symfony/symfony/actions/runs/38297685095) | [114972634426](https://github.com/symfony/symfony/actions/runs/38297685095/job/114972634426) | ? | unit (8.4) | ? |  | Failed asserting that two strings are identical. |
 
 ## Notes, links and fix status
 
@@ -29,7 +29,7 @@
 
 ## Worker brief
 
-- Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpKernel/Tests/HttpCache/ResponseCacheStrategyTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpKernel/Tests/HttpCache/ResponseCacheStrategyTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpKernel/Tests/HttpCache/ResponseCacheStrategyTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

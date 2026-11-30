@@ -7,28 +7,28 @@
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testNotATimeout` |
 | signature | `854d9dfa` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testNotATimeout#854d9dfa`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.1, 8.2 |
-| first / last seen | 2026-09-02 / 2026-09-14 |
+| branches | 8.1, 8.2, ? |
+| first / last seen |  / 2026-09-04 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [33856600332](https://github.com/symfony/symfony/actions/runs/33856600332) | [100971251617](https://github.com/symfony/symfony/actions/runs/33856600332/job/100971251617) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
+| [34402761888](https://github.com/symfony/symfony/actions/runs/34402761888) | [102638387246](https://github.com/symfony/symfony/actions/runs/34402761888/job/102638387246) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
+| [34748397641](https://github.com/symfony/symfony/actions/runs/34748397641) | [103700429769](https://github.com/symfony/symfony/actions/runs/34748397641/job/103700429769) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
+| [34832120291](https://github.com/symfony/symfony/actions/runs/34832120291) | [103937618242](https://github.com/symfony/symfony/actions/runs/34832120291/job/103937618242) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
 | [33637699369](https://github.com/symfony/symfony/actions/runs/33637699369) | [100272604621](https://github.com/symfony/symfony/actions/runs/33637699369/job/100272604621) | 8.2 | x86 / minimal-exts / lowest-php | f3509f037a | 2026-09-02 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
 | [33780801340](https://github.com/symfony/symfony/actions/runs/33780801340) | [100733683538](https://github.com/symfony/symfony/actions/runs/33780801340/job/100733683538) | 8.2 | x86 / minimal-exts / lowest-php | 68f2352bc9 | 2026-09-03 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
 | [33854694065](https://github.com/symfony/symfony/actions/runs/33854694065) | [100965172291](https://github.com/symfony/symfony/actions/runs/33854694065/job/100965172291) | 8.1 | x86 / minimal-exts / lowest-php | 75ee90662d | 2026-09-04 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
-| [33856600332](https://github.com/symfony/symfony/actions/runs/33856600332) | [100971251617](https://github.com/symfony/symfony/actions/runs/33856600332/job/100971251617) | 8.2 | x86 / minimal-exts / lowest-php | e74789520e | 2026-09-04 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
 | [33866151636](https://github.com/symfony/symfony/actions/runs/33866151636) | [101001374526](https://github.com/symfony/symfony/actions/runs/33866151636/job/101001374526) | 8.2 | x86 / minimal-exts / lowest-php | 26ccfad15c | 2026-09-04 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
-| [34402761888](https://github.com/symfony/symfony/actions/runs/34402761888) | [102638387246](https://github.com/symfony/symfony/actions/runs/34402761888/job/102638387246) | 8.2 | x86 / minimal-exts / lowest-php | 4a4b29d999 | 2026-09-09 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
-| [34748397641](https://github.com/symfony/symfony/actions/runs/34748397641) | [103700429769](https://github.com/symfony/symfony/actions/runs/34748397641/job/103700429769) | 8.2 | x86 / minimal-exts / lowest-php | fb76dc14d5 | 2026-09-13 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
-| [34832120291](https://github.com/symfony/symfony/actions/runs/34832120291) | [103937618242](https://github.com/symfony/symfony/actions/runs/34832120291/job/103937618242) | 8.2 | x86 / minimal-exts / lowest-php | 2b421f77ac | 2026-09-14 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/timeout-header". |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 0.1 s margin); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Idle timeout reached for "http://localhost:80x7/timeout-header"` and `TransportExceptionInterface expected`, Windows on → `transient-on-windows`; `Idle timeout reached for "http://localhost:8057/timeout-body"` in `AmpHttpClientTest::testPauseDuringBodyLongerThanTime → `transient-on-windows` (same family as #66077; 7.4+ #68318, 6.4 fix #11)
@@ -38,5 +38,5 @@
 - Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testNotATimeout#854d9dfa' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

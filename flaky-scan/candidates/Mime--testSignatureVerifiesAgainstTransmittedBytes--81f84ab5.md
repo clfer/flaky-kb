@@ -10,15 +10,15 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-09-04 / 2026-10-11 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [33847670487](https://github.com/symfony/symfony/actions/runs/33847670487) | [100943082970](https://github.com/symfony/symfony/actions/runs/33847670487/job/100943082970) | 8.2 | unit (8.4) | 9f992bb022 | 2026-09-04 | Symfony\Component\Mime\Exception\RuntimeException: The command "'gpg' '--auto-key-locate' 'local' '--armor' '--digest-algo' 'SHA512' '--detach-sign' '--textmode |
-| [38141673446](https://github.com/symfony/symfony/actions/runs/38141673446) | [114476627230](https://github.com/symfony/symfony/actions/runs/38141673446/job/114476627230) | 8.2 | unit (8.4, low-deps) | b343e1bda3 | 2026-10-11 | Symfony\Component\Mime\Exception\RuntimeException: The command "'gpg' '--auto-key-locate' 'local' '--armor' '--digest-algo' 'SHA512' '--detach-sign' '--textmode |
+| [33847670487](https://github.com/symfony/symfony/actions/runs/33847670487) | [100943082970](https://github.com/symfony/symfony/actions/runs/33847670487/job/100943082970) | ? | unit (8.4) | ? |  | Symfony\Component\Mime\Exception\RuntimeException: The command "'gpg' '--auto-key-locate' 'local' '--armor' '--digest-algo' 'SHA512' '--detach-sign' '--textmode |
+| [38141673446](https://github.com/symfony/symfony/actions/runs/38141673446) | [114476627230](https://github.com/symfony/symfony/actions/runs/38141673446/job/114476627230) | ? | unit (8.4, low-deps) | ? |  | Symfony\Component\Mime\Exception\RuntimeException: The command "'gpg' '--auto-key-locate' 'local' '--armor' '--digest-algo' 'SHA512' '--detach-sign' '--textmode |
 
 ## Notes, links and fix status
 
@@ -29,7 +29,7 @@
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Mime/Tests/Crypto/PgpSignerTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Mime/Tests/Crypto/PgpSignerTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Mime/Tests/Crypto/PgpSignerTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

@@ -7,29 +7,29 @@
 | test | `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisExtIntegrationTest::testItCountMessages` |
 | signature | `ff17c858` (entry id `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisExtIntegrationTest::testItCountMessages#ff17c858`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-09-07 / 2026-09-07 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34149555276](https://github.com/symfony/symfony/actions/runs/34149555276) | [101828739011](https://github.com/symfony/symfony/actions/runs/34149555276/job/101828739011) | 7.4 | x86 / all extensions / lowest-php | f63d29c850 | 2026-09-07 | Failed asserting that 0 is identical to 3. |
+| [34149555276](https://github.com/symfony/symfony/actions/runs/34149555276) | [101828739011](https://github.com/symfony/symfony/actions/runs/34149555276/job/101828739011) | ? | x86 / all extensions / lowest-php | ? |  | Failed asserting that 0 is identical to 3. |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: count 0 vs 3 right after 3 adds, 7.4 Windows all-ext, single re-run pass; cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Bridge/Redis/Tests/Transport/RedisExtIntegrationTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Bridge/Redis/Tests/Transport/RedisExtIntegrationTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Messenger/Bridge/Redis/Tests/Transport/RedisExtIntegrationTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testItCountMessages#ff17c858' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

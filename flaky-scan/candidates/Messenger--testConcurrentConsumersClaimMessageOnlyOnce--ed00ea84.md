@@ -7,29 +7,29 @@
 | test | `Symfony\Component\Messenger\Bridge\AmpSql\Tests\Transport\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce` |
 | signature | `ed00ea84` (entry id `Symfony\Component\Messenger\Bridge\AmpSql\Tests\Transport\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84`) |
 | class | flaky (external service / transport race) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-10-18 / 2026-10-18 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [39132354470](https://github.com/symfony/symfony/actions/runs/39132354470) | [117689924972](https://github.com/symfony/symfony/actions/runs/39132354470/job/117689924972) | 8.2 | x86 / minimal-exts / lowest-php | 6437ae81c4 | 2026-10-18 | Symfony\Component\Messenger\Exception\TransportException: Could not set up the AMPHP SQL transport. |
+| [39132354470](https://github.com/symfony/symfony/actions/runs/39132354470) | [117689924972](https://github.com/symfony/symfony/actions/runs/39132354470/job/117689924972) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Messenger\Exception\TransportException: Could not set up the AMPHP SQL transport. |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new pattern amp-sqlite-spawn: Amp SqlConnectionException "Could not start the SQLite child process: Starting the process failed", Windows x86 minimal-exts, before #68211 parallel cap (b78cc10dc); fix: check recurrence after b78cc10dc, else retry/longer start in Connection::setup; gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

@@ -10,16 +10,16 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4, 8.2 |
-| first / last seen | 2026-09-04 / 2026-09-10 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [33864062587](https://github.com/symfony/symfony/actions/runs/33864062587) | [100994771842](https://github.com/symfony/symfony/actions/runs/33864062587/job/100994771842) | 8.2 | x86 / minimal-exts / lowest-php | ea4569ce9f | 2026-09-04 | Failed asserting that 0.20006394386291504 is less than 0.2. |
-| [33872993390](https://github.com/symfony/symfony/actions/runs/33872993390) | [101023195512](https://github.com/symfony/symfony/actions/runs/33872993390/job/101023195512) | 7.4 | x86 / minimal-exts / lowest-php | e533c2c7d7 | 2026-09-04 | Failed asserting that 0.929826021194458 is less than 0.2. |
-| [34519219860](https://github.com/symfony/symfony/actions/runs/34519219860) | [103012237033](https://github.com/symfony/symfony/actions/runs/34519219860/job/103012237033) | 7.4 | x86 / minimal-exts / lowest-php | ba35173b1e | 2026-09-10 | Failed asserting that 0.2020120620727539 is less than 0.2. |
+| [33864062587](https://github.com/symfony/symfony/actions/runs/33864062587) | [100994771842](https://github.com/symfony/symfony/actions/runs/33864062587/job/100994771842) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 0.20006394386291504 is less than 0.2. |
+| [33872993390](https://github.com/symfony/symfony/actions/runs/33872993390) | [101023195512](https://github.com/symfony/symfony/actions/runs/33872993390/job/101023195512) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 0.929826021194458 is less than 0.2. |
+| [34519219860](https://github.com/symfony/symfony/actions/runs/34519219860) | [103012237033](https://github.com/symfony/symfony/actions/runs/34519219860/job/103012237033) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 0.2020120620727539 is less than 0.2. |
 
 ## Notes, links and fix status
 
@@ -30,8 +30,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Process/Tests/ProcessTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testIteratorInputDoesNotWaitForOutput#2a89d83a' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

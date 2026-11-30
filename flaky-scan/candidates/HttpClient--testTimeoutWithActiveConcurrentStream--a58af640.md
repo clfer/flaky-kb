@@ -6,18 +6,18 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testTimeoutWithActiveConcurrentStream` |
 | signature | `a58af640` (entry id `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testTimeoutWithActiveConcurrentStream#a58af640`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-09-23 / 2026-09-23 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [35840186783](https://github.com/symfony/symfony/actions/runs/35840186783) | [107113135908](https://github.com/symfony/symfony/actions/runs/35840186783/job/107113135908) | 7.4 | unit (8.6) | 9322503d40 | 2026-09-23 | Error: curl_setopt(): Attempt to set the CURLOPT_WRITEFUNCTION option from a callback |
+| [35840186783](https://github.com/symfony/symfony/actions/runs/35840186783) | [107113135908](https://github.com/symfony/symfony/actions/runs/35840186783/job/107113135908) | ? | unit (8.6) | ? |  | Error: curl_setopt(): Attempt to set the CURLOPT_WRITEFUNCTION option from a callback |
 
 ## Notes, links and fix status
 
@@ -28,7 +28,7 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/CurlHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/CurlHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/CurlHttpClientTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

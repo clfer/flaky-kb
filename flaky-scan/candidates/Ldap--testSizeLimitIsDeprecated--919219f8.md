@@ -10,14 +10,14 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-10-12 / 2026-10-12 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [38264317960](https://github.com/symfony/symfony/actions/runs/38264317960) | [114862497369](https://github.com/symfony/symfony/actions/runs/38264317960/job/114862497369) | 7.4 | x86 / minimal-exts / lowest-php | 312b42c8fb | 2026-10-12 | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!Y4v): The system cann |
+| [38264317960](https://github.com/symfony/symfony/actions/runs/38264317960) | [114862497369](https://github.com/symfony/symfony/actions/runs/38264317960/job/114862497369) | ? | x86 / minimal-exts / lowest-php | ? |  | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!Y4v): The system cann |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Ldap/Tests/Adapter/AbstractQueryTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Ldap/Tests/Adapter/AbstractQueryTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Ldap/Tests/Adapter/AbstractQueryTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testSizeLimitIsDeprecated#919219f8' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

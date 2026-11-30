@@ -10,14 +10,14 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-11-02 / 2026-11-02 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [41433376989](https://github.com/symfony/symfony/actions/runs/41433376989) | [125237193772](https://github.com/symfony/symfony/actions/runs/41433376989/job/125237193772) | 7.4 | x86 / all extensions / lowest-php | 16f2e3e75d | 2026-11-02 | Out of memory (allocated 20971520 bytes) (tried to allocate 1502847248 bytes) on line 21 |
+| [41433376989](https://github.com/symfony/symfony/actions/runs/41433376989) | [125237193772](https://github.com/symfony/symfony/actions/runs/41433376989/job/125237193772) | ? | x86 / all extensions / lowest-php | ? |  | Out of memory (allocated 20971520 bytes) (tried to allocate 1502847248 bytes) on line 21 |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
 - Signature `FATAL src/Symfony/Component/Routing/Loader/ContainerLoader.php` is not a single test: find the failing test in the run logs first.
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'FATAL\ src/Symfony/Component/Routing/Loader/ContainerLoader\.php\#1e9599da' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

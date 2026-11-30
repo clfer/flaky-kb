@@ -7,16 +7,20 @@
 | test | `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisListableIntegrationTest::testFindReturnsNullForNonExistentMessage` |
 | signature | `77ede551` (entry id `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisListableIntegrationTest::testFindReturnsNullForNonExistentMessage#77ede551`) |
 | class | flaky (fails intermittently on 5 unrelated commits over 44 days) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.1, 8.2 |
-| first / last seen | 2026-09-02 / 2026-10-19 |
+| branches | 8.1, 8.2, ? |
+| first / last seen |  / 2026-10-19 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [39273857305](https://github.com/symfony/symfony/actions/runs/39273857305) | [118132933953](https://github.com/symfony/symfony/actions/runs/39273857305/job/118132933953) | ? | x86 / all extensions / lowest-php | ? |  | RedisException: Redis server went away |
+| [39275556816](https://github.com/symfony/symfony/actions/runs/39275556816) | [118138839101](https://github.com/symfony/symfony/actions/runs/39275556816/job/118138839101) | ? | x86 / all extensions / lowest-php | ? |  | RedisException: Redis server went away |
+| [39277997058](https://github.com/symfony/symfony/actions/runs/39277997058) | [118146920031](https://github.com/symfony/symfony/actions/runs/39277997058/job/118146920031) | ? | x86 / all extensions / lowest-php | ? |  | RedisException: Redis server went away |
+| [39280794367](https://github.com/symfony/symfony/actions/runs/39280794367) | [118154295215](https://github.com/symfony/symfony/actions/runs/39280794367/job/118154295215) | ? | x86 / all extensions / lowest-php | ? |  | RedisException: Redis server went away |
 | [33613351563](https://github.com/symfony/symfony/actions/runs/33613351563) | [100193440293](https://github.com/symfony/symfony/actions/runs/33613351563/job/100193440293) | 8.2 | x86 / all extensions / lowest-php | 9fb98ad38b | 2026-09-02 | RedisException: Redis server went away |
 | [34470212768](https://github.com/symfony/symfony/actions/runs/34470212768) | [102848104975](https://github.com/symfony/symfony/actions/runs/34470212768/job/102848104975) | 8.1 | x86 / all extensions / lowest-php | 33a6242e42 | 2026-09-10 | RedisException: Redis server went away |
 | [34518762678](https://github.com/symfony/symfony/actions/runs/34518762678) | [103010726409](https://github.com/symfony/symfony/actions/runs/34518762678/job/103010726409) | 8.2 | x86 / all extensions / lowest-php | 05467609eb | 2026-09-10 | RedisException: Redis server went away |
@@ -26,23 +30,19 @@
 | [38561607240](https://github.com/symfony/symfony/actions/runs/38561607240) | [115843780148](https://github.com/symfony/symfony/actions/runs/38561607240/job/115843780148) | 8.2 | x86 / all extensions / lowest-php | 169b041b15 | 2026-10-14 | RedisException: Redis server went away |
 | [38856254376](https://github.com/symfony/symfony/actions/runs/38856254376) | [116828269927](https://github.com/symfony/symfony/actions/runs/38856254376/job/116828269927) | 8.2 | x86 / all extensions / lowest-php | db9b692c0f | 2026-10-16 | RedisException: Redis server went away |
 | [38939967836](https://github.com/symfony/symfony/actions/runs/38939967836) | [117104832634](https://github.com/symfony/symfony/actions/runs/38939967836/job/117104832634) | 8.2 | x86 / all extensions / lowest-php | 1715d45cda | 2026-10-16 | RedisException: Redis server went away |
-| [39273857305](https://github.com/symfony/symfony/actions/runs/39273857305) | [118132933953](https://github.com/symfony/symfony/actions/runs/39273857305/job/118132933953) | 8.2 | x86 / all extensions / lowest-php | cb904c777b | 2026-10-19 | RedisException: Redis server went away |
-| [39275556816](https://github.com/symfony/symfony/actions/runs/39275556816) | [118138839101](https://github.com/symfony/symfony/actions/runs/39275556816/job/118138839101) | 8.1 | x86 / all extensions / lowest-php | 0a71563c12 | 2026-10-19 | RedisException: Redis server went away |
-| [39277997058](https://github.com/symfony/symfony/actions/runs/39277997058) | [118146920031](https://github.com/symfony/symfony/actions/runs/39277997058/job/118146920031) | 8.2 | x86 / all extensions / lowest-php | 835c70780a | 2026-10-19 | RedisException: Redis server went away |
 | [39278260102](https://github.com/symfony/symfony/actions/runs/39278260102) | [118147696343](https://github.com/symfony/symfony/actions/runs/39278260102/job/118147696343) | 8.2 | x86 / all extensions / lowest-php | dd3a69a485 | 2026-10-19 | RedisException: Redis server went away |
 | [39279226749](https://github.com/symfony/symfony/actions/runs/39279226749) | [118150311663](https://github.com/symfony/symfony/actions/runs/39279226749/job/118150311663) | 8.2 | x86 / all extensions / lowest-php | f1abf384f0 | 2026-10-19 | RedisException: Redis server went away |
 | [39279747016](https://github.com/symfony/symfony/actions/runs/39279747016) | [118151616603](https://github.com/symfony/symfony/actions/runs/39279747016/job/118151616603) | 8.2 | x86 / all extensions / lowest-php | cb8e4b19d4 | 2026-10-19 | RedisException: Redis server went away |
 | [39280444543](https://github.com/symfony/symfony/actions/runs/39280444543) | [118153396908](https://github.com/symfony/symfony/actions/runs/39280444543/job/118153396908) | 8.2 | x86 / all extensions / lowest-php | 96e6e22911 | 2026-10-19 | RedisException: Redis server went away |
 | [39280527789](https://github.com/symfony/symfony/actions/runs/39280527789) | [118153604017](https://github.com/symfony/symfony/actions/runs/39280527789/job/118153604017) | 8.2 | x86 / all extensions / lowest-php | 502e866dc9 | 2026-10-19 | RedisException: Redis server went away |
 | [39280684031](https://github.com/symfony/symfony/actions/runs/39280684031) | [118154007955](https://github.com/symfony/symfony/actions/runs/39280684031/job/118154007955) | 8.2 | x86 / all extensions / lowest-php | 9e0099569c | 2026-10-19 | RedisException: Redis server went away |
-| [39280794367](https://github.com/symfony/symfony/actions/runs/39280794367) | [118154295215](https://github.com/symfony/symfony/actions/runs/39280794367/job/118154295215) | 8.2 | x86 / all extensions / lowest-php | a8a0cfa9e3 | 2026-10-19 | RedisException: Redis server went away |
 | [39281246589](https://github.com/symfony/symfony/actions/runs/39281246589) | [118155768561](https://github.com/symfony/symfony/actions/runs/39281246589/job/118155768561) | 8.2 | x86 / all extensions / lowest-php | e9d4f327c5 | 2026-10-19 | RedisException: Redis server went away |
 | [39287250496](https://github.com/symfony/symfony/actions/runs/39287250496) | [118177642752](https://github.com/symfony/symfony/actions/runs/39287250496/job/118177642752) | 8.2 | x86 / all extensions / lowest-php | 380280ef4a | 2026-10-19 | RedisException: Redis server went away |
 | [39287343194](https://github.com/symfony/symfony/actions/runs/39287343194) | [118178038978](https://github.com/symfony/symfony/actions/runs/39287343194/job/118178038978) | 8.2 | x86 / all extensions / lowest-php | ed0ecc71a7 | 2026-10-19 | RedisException: Redis server went away |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with "Redis server went away", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
@@ -52,5 +52,5 @@
 - Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Bridge/Redis/Tests/Transport/RedisListableIntegrationTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Messenger/Bridge/Redis/Tests/Transport/RedisListableIntegrationTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testFindReturnsNullForNonExistentMessage#77ede551' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

@@ -6,18 +6,18 @@
 |---|---|
 | test | `Symfony\Component\PropertyInfo\Tests\AbstractPropertyInfoExtractorTest::testGetTypes` |
 | signature | `67fbc46b` (entry id `Symfony\Component\PropertyInfo\Tests\AbstractPropertyInfoExtractorTest::testGetTypes#67fbc46b`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-09-04 / 2026-09-04 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [33861737389](https://github.com/symfony/symfony/actions/runs/33861737389) | [100987492700](https://github.com/symfony/symfony/actions/runs/33861737389/job/100987492700) | 7.4 | x86 / minimal-exts / lowest-php | 7a7cb115db | 2026-09-04 | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\var\cache\test\Container |
+| [33861737389](https://github.com/symfony/symfony/actions/runs/33861737389) | [100987492700](https://github.com/symfony/symfony/actions/runs/33861737389/job/100987492700) | ? | x86 / minimal-exts / lowest-php | ? |  | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\var\cache\test\Container |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/PropertyInfo/Tests/AbstractPropertyInfoExtractorTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/PropertyInfo/Tests/AbstractPropertyInfoExtractorTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/PropertyInfo/Tests/AbstractPropertyInfoExtractorTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testGetTypes#67fbc46b' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

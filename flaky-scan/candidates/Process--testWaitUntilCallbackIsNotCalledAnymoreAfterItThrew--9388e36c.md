@@ -10,14 +10,14 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-10-06 / 2026-10-06 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [37524029043](https://github.com/symfony/symfony/actions/runs/37524029043) | [112476348350](https://github.com/symfony/symfony/actions/runs/37524029043/job/112476348350) | 8.2 | x86 / minimal-exts / lowest-php | 7a0568ab9a | 2026-10-06 | Failed asserting that two strings are identical. |
+| [37524029043](https://github.com/symfony/symfony/actions/runs/37524029043) | [112476348350](https://github.com/symfony/symfony/actions/runs/37524029043/job/112476348350) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two strings are identical. |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Process/Tests/ProcessTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

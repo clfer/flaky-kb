@@ -10,14 +10,14 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-09-14 / 2026-09-14 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34828089557](https://github.com/symfony/symfony/actions/runs/34828089557) | [103924761203](https://github.com/symfony/symfony/actions/runs/34828089557/job/103924761203) | 7.4 | x86 / all extensions / lowest-php | 7efdcca46f | 2026-09-14 | TypeError: Symfony\Component\Validator\DependencyInjection\AddConstraintValidatorsPass::process(): Argument #1 ($container) must be of type Symfony\Component\De |
+| [34828089557](https://github.com/symfony/symfony/actions/runs/34828089557) | [103924761203](https://github.com/symfony/symfony/actions/runs/34828089557/job/103924761203) | ? | x86 / all extensions / lowest-php | ? |  | TypeError: Symfony\Component\Validator\DependencyInjection\AddConstraintValidatorsPass::process(): Argument #1 ($container) must be of type Symfony\Component\De |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/Functional/CachePoolsTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/Functional/CachePoolsTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Bundle/FrameworkBundle/Tests/Functional/CachePoolsTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testRedisCachePools#5d7ee001' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

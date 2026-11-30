@@ -10,14 +10,14 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.1 |
-| first / last seen | 2026-11-06 / 2026-11-06 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [42302825622](https://github.com/symfony/symfony/actions/runs/42302825622) | [128184631395](https://github.com/symfony/symfony/actions/runs/42302825622/job/128184631395) | 8.1 | unit (8.4, high-deps) | 4ba61feade | 2026-11-06 | Failed asserting that two objects are equal. |
+| [42302825622](https://github.com/symfony/symfony/actions/runs/42302825622) | [128184631395](https://github.com/symfony/symfony/actions/runs/42302825622/job/128184631395) | ? | unit (8.4, high-deps) | ? |  | Failed asserting that two objects are equal. |
 
 ## Notes, links and fix status
 
@@ -28,7 +28,7 @@
 
 ## Worker brief
 
-- Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/PropertyInfo/Tests/Extractor/PhpStanExtractorTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/PropertyInfo/Tests/Extractor/PhpStanExtractorTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/PropertyInfo/Tests/Extractor/PhpStanExtractorTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

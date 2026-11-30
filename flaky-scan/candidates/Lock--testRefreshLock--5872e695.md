@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testRefreshLock` |
 | signature | `5872e695` (entry id `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testRefreshLock#5872e695`) |
-| class | flaky (fails intermittently on 2 unrelated commits over 11 days) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-09-16 / 2026-09-28 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [35107904280](https://github.com/symfony/symfony/actions/runs/35107904280) | [104833775651](https://github.com/symfony/symfony/actions/runs/35107904280/job/104833775651) | 8.2 | x86 / all extensions / lowest-php | 4f3b5c4bd0 | 2026-09-16 | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testRefreshLock" lock. |
-| [36383543255](https://github.com/symfony/symfony/actions/runs/36383543255) | [108804072904](https://github.com/symfony/symfony/actions/runs/36383543255/job/108804072904) | 8.2 | x86 / all extensions / lowest-php | 93a532a27b | 2026-09-28 | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testRefreshLock" lock. |
+| [35107904280](https://github.com/symfony/symfony/actions/runs/35107904280) | [104833775651](https://github.com/symfony/symfony/actions/runs/35107904280/job/104833775651) | ? | x86 / all extensions / lowest-php | ? |  | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testRefreshLock" lock. |
+| [36383543255](https://github.com/symfony/symfony/actions/runs/36383543255) | [108804072904](https://github.com/symfony/symfony/actions/runs/36383543255/job/108804072904) | ? | x86 / all extensions / lowest-php | ? |  | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testRefreshLock" lock. |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Lock/Tests/Store/DoctrineDbalStoreTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Lock/Tests/Store/DoctrineDbalStoreTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Lock/Tests/Store/DoctrineDbalStoreTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testRefreshLock#5872e695' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

@@ -7,25 +7,25 @@
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutOnStream` |
 | signature | `263da791` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutOnStream#263da791`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-09-07 / 2026-09-30 |
+| branches | 7.4, ? |
+| first / last seen |  / 2026-09-21 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34125709156](https://github.com/symfony/symfony/actions/runs/34125709156) | [101753768984](https://github.com/symfony/symfony/actions/runs/34125709156/job/101753768984) | 7.4 | x86 / minimal-exts / lowest-php | 665e8b0e80 | 2026-09-07 | Failed asserting that two arrays are identical. |
+| [34125709156](https://github.com/symfony/symfony/actions/runs/34125709156) | [101753768984](https://github.com/symfony/symfony/actions/runs/34125709156/job/101753768984) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
+| [35840186803](https://github.com/symfony/symfony/actions/runs/35840186803) | [107113135292](https://github.com/symfony/symfony/actions/runs/35840186803/job/107113135292) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
+| [36004514457](https://github.com/symfony/symfony/actions/runs/36004514457) | [107649107724](https://github.com/symfony/symfony/actions/runs/36004514457/job/107649107724) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
+| [36736723267](https://github.com/symfony/symfony/actions/runs/36736723267) | [109960245210](https://github.com/symfony/symfony/actions/runs/36736723267/job/109960245210) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
 | [35621683542](https://github.com/symfony/symfony/actions/runs/35621683542) | [106406016791](https://github.com/symfony/symfony/actions/runs/35621683542/job/106406016791) | 7.4 | x86 / minimal-exts / lowest-php | 92b0b08ae3 | 2026-09-21 | Failed asserting that two arrays are identical. |
-| [35840186803](https://github.com/symfony/symfony/actions/runs/35840186803) | [107113135292](https://github.com/symfony/symfony/actions/runs/35840186803/job/107113135292) | 7.4 | x86 / minimal-exts / lowest-php | 9322503d40 | 2026-09-23 | Failed asserting that two arrays are identical. |
-| [36004514457](https://github.com/symfony/symfony/actions/runs/36004514457) | [107649107724](https://github.com/symfony/symfony/actions/runs/36004514457/job/107649107724) | 7.4 | x86 / minimal-exts / lowest-php | fe674505e3 | 2026-09-24 | Failed asserting that two arrays are identical. |
-| [36736723267](https://github.com/symfony/symfony/actions/runs/36736723267) | [109960245210](https://github.com/symfony/symfony/actions/runs/36736723267/job/109960245210) | 7.4 | x86 / minimal-exts / lowest-php | 61d3e66d26 | 2026-09-30 | Failed asserting that two arrays are identical. |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it
@@ -35,5 +35,5 @@
 - Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AsyncDecoratorTraitTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/AsyncDecoratorTraitTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testTimeoutOnStream#263da791' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

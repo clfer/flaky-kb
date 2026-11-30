@@ -7,29 +7,29 @@
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent` |
 | signature | `2a89d83a` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-10-20 / 2026-10-20 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [39484573692](https://github.com/symfony/symfony/actions/runs/39484573692) | [118841535098](https://github.com/symfony/symfony/actions/runs/39484573692/job/118841535098) | 8.2 | x86 / minimal-exts / lowest-php | 7ed3806bc1 | 2026-10-20 | Failed asserting that 3.4770558 is less than 3. |
+| [39484573692](https://github.com/symfony/symfony/actions/runs/39484573692) | [118841535098](https://github.com/symfony/symfony/actions/runs/39484573692/job/118841535098) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 3.4770558 is less than 3. |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timed pauses); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AsyncDecoratorTraitTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AsyncDecoratorTraitTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/AsyncDecoratorTraitTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testPauseBeforeTheRequestIsSent#2a89d83a' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

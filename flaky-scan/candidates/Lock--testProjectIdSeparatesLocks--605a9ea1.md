@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testProjectIdSeparatesLocks` |
 | signature | `605a9ea1` (entry id `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testProjectIdSeparatesLocks#605a9ea1`) |
-| class | flaky (fails intermittently on 2 unrelated commits over 3 days) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-10-03 / 2026-10-06 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [37132791017](https://github.com/symfony/symfony/actions/runs/37132791017) | [111233501829](https://github.com/symfony/symfony/actions/runs/37132791017/job/111233501829) | 8.2 | unit (8.5) | f0fca68507 | 2026-10-03 | Two distinct semaphores should be opened for the same key under different project IDs |
-| [37521652759](https://github.com/symfony/symfony/actions/runs/37521652759) | [112468336659](https://github.com/symfony/symfony/actions/runs/37521652759/job/112468336659) | 8.2 | unit (8.5) | 03922e196e | 2026-10-06 | Two distinct semaphores should be opened for the same key under different project IDs |
+| [37132791017](https://github.com/symfony/symfony/actions/runs/37132791017) | [111233501829](https://github.com/symfony/symfony/actions/runs/37132791017/job/111233501829) | ? | unit (8.5) | ? |  | Two distinct semaphores should be opened for the same key under different project IDs |
+| [37521652759](https://github.com/symfony/symfony/actions/runs/37521652759) | [112468336659](https://github.com/symfony/symfony/actions/runs/37521652759/job/112468336659) | ? | unit (8.5) | ? |  | Two distinct semaphores should be opened for the same key under different project IDs |
 
 ## Notes, links and fix status
 
@@ -29,7 +29,7 @@
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Lock/Tests/Store/SemaphoreStoreTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Lock/Tests/Store/SemaphoreStoreTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Lock/Tests/Store/SemaphoreStoreTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

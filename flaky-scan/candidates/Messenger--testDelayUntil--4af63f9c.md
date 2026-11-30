@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Tests\Stamp\DelayStampTest::testDelayUntil` |
 | signature | `4af63f9c` (entry id `Symfony\Component\Messenger\Tests\Stamp\DelayStampTest::testDelayUntil#4af63f9c`) |
-| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4 |
-| first / last seen | 2026-11-01 / 2026-11-01 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [41293984202](https://github.com/symfony/symfony/actions/runs/41293984202) | [124810863100](https://github.com/symfony/symfony/actions/runs/41293984202/job/124810863100) | 7.4 | x86 / minimal-exts / lowest-php | 7a40fa4373 | 2026-11-01 | Failed asserting that -3570000 is identical to 30000. |
-| [41294025664](https://github.com/symfony/symfony/actions/runs/41294025664) | [124810988042](https://github.com/symfony/symfony/actions/runs/41294025664/job/124810988042) | 7.4 | x86 / minimal-exts / lowest-php | 9d112d4f45 | 2026-11-01 | Failed asserting that -3570000 is identical to 30000. |
+| [41293984202](https://github.com/symfony/symfony/actions/runs/41293984202) | [124810863100](https://github.com/symfony/symfony/actions/runs/41293984202/job/124810863100) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that -3570000 is identical to 30000. |
+| [41294025664](https://github.com/symfony/symfony/actions/runs/41294025664) | [124810988042](https://github.com/symfony/symfony/actions/runs/41294025664/job/124810988042) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that -3570000 is identical to 30000. |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Tests/Stamp/DelayStampTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Tests/Stamp/DelayStampTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Messenger/Tests/Stamp/DelayStampTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testDelayUntil#4af63f9c' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

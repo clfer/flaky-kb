@@ -10,14 +10,14 @@
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-10-12 / 2026-10-12 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [38258091016](https://github.com/symfony/symfony/actions/runs/38258091016) | [114841263320](https://github.com/symfony/symfony/actions/runs/38258091016/job/114841263320) | 8.2 | unit (8.4, low-deps) | 0fb88c43ab | 2026-10-12 | Failed asserting that actual size 0 matches expected size 1. |
+| [38258091016](https://github.com/symfony/symfony/actions/runs/38258091016) | [114841263320](https://github.com/symfony/symfony/actions/runs/38258091016/job/114841263320) | ? | unit (8.4, low-deps) | ? |  | Failed asserting that actual size 0 matches expected size 1. |
 
 ## Notes, links and fix status
 
@@ -28,7 +28,7 @@
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/Functional/SchedulerTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/Functional/SchedulerTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Bundle/FrameworkBundle/Tests/Functional/SchedulerTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

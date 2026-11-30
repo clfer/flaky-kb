@@ -6,31 +6,31 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testTimeoutOnDestruct` |
 | signature | `04e5a358` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testTimeoutOnDestruct#04e5a358`) |
-| class | flaky (fails intermittently on 2 unrelated commits over 6 days) |
-| status | new |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2 |
-| first / last seen | 2026-09-04 / 2026-09-10 |
+| branches | ? |
+| first / last seen |  /  |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [33856600332](https://github.com/symfony/symfony/actions/runs/33856600332) | [100971251617](https://github.com/symfony/symfony/actions/runs/33856600332/job/100971251617) | 8.2 | x86 / minimal-exts / lowest-php | e74789520e | 2026-09-04 | Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface expected |
-| [34519455055](https://github.com/symfony/symfony/actions/runs/34519455055) | [103013022821](https://github.com/symfony/symfony/actions/runs/34519455055/job/103013022821) | 8.2 | x86 / minimal-exts / lowest-php | 8706b02b20 | 2026-09-10 | Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface expected |
+| [33856600332](https://github.com/symfony/symfony/actions/runs/33856600332) | [100971251617](https://github.com/symfony/symfony/actions/runs/33856600332/job/100971251617) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface expected |
+| [34519455055](https://github.com/symfony/symfony/actions/runs/34519455055) | [103013022821](https://github.com/symfony/symfony/actions/runs/34519455055/job/103013022821) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface expected |
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows sibling of testTimeoutOnDestruct (row AsyncDecoratorTrait timeout-on-destruct); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Idle timeout reached for "http://localhost:80x7/timeout-header"` and `TransportExceptionInterface expected`, Windows on → `transient-on-windows`
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testTimeoutOnDestruct#04e5a358' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.
