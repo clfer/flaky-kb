@@ -187809,7 +187809,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84": {
-  "board": "",
+  "board": "fix-29",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -187819,7 +187819,7 @@
   "key": "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath",
   "kind": "test",
   "links": [],
-  "notes": "AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: pass",
+  "notes": "watch (fix-29, 2026-11-30): AmpSql \"Starting the process failed\", KNOWLEDGE fix log #2 cause (b). 6 failures 09-06..10-21, all Windows 8.2 x86 minimal-exts before #68211 (31ddb8e30, 11-16). 0 failures in 273 later Windows 8.2 runs (84 after #68211, 60 after #68320/334ef893c). Not in the transient-on-windows group of #68320 (upstream/8.2 720fad67f). Add it to that group only if it fails again; gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
