@@ -32484,17 +32484,21 @@
   "status": "new"
  },
  "Symfony\\UX\\TwigComponent\\Tests\\Unit\\DataCollector\\TwigComponentDataCollectorTest::testLateCollectWithCollectedData#7a2ef224": {
-  "board": "",
+  "board": "ux-06",
   "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-10-15T21:33:11Z",
+   "pr": 4108
+  },
   "id": "Symfony\\UX\\TwigComponent\\Tests\\Unit\\DataCollector\\TwigComponentDataCollectorTest::testLateCollectWithCollectedData#7a2ef224",
   "key": "Symfony\\UX\\TwigComponent\\Tests\\Unit\\DataCollector\\TwigComponentDataCollectorTest::testLateCollectWithCollectedData",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "already fixed on 3.x by #4108 (usleep(1) between the events, cb495472); failures 2.x only (PHP 8.1), 2.x security-only",
   "occurrences": [
    {
     "branch": "autocomplete/optgroup-selector-escape",
@@ -32519,10 +32523,10 @@
     "workflow": "unit-tests.yaml"
    }
   ],
-  "owner": "",
+  "owner": "ux-06 fixer",
   "reason": "fails on 2 commits within 23 h (breakage or flake?)",
   "sig": "7a2ef224",
-  "status": "new"
+  "status": "wontfix"
  },
  "Symfony\\UX\\Upload\\Tests\\Bundle\\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled#263da791": {
   "board": "",
