@@ -8,8 +8,8 @@
 | signature | `5872e695` (entry id `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testRefreshLock#5872e695`) |
 | class | flaky (fails intermittently on 2 unrelated commits over 11 days) |
 | status | triaged |
-| owner | — |
-| board record | — (not picked) |
+| owner | fix-24 |
+| board record | fix-24 |
 | branches | 8.2 |
 | first / last seen | 2026-09-16 / 2026-09-28 |
 
@@ -22,10 +22,10 @@
 
 ## Notes, links and fix status
 
-- Notes: new pattern lock-expired-on-store: LockExpiredException "Failed to store" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass
+- Notes: watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: `LockExpiredException: Failed to store the "…" lock.` from `checkNotExpired()` after `putOffExpiration()` in `PdoStoreTe → probe with an injected delay in `putOffExpiration()` before changing TTLs
+- KNOWLEDGE.md section 6 pattern: `LockExpiredException: Failed to store the "…" lock.` from `checkNotExpired()` after `putOffExpiration()` in `PdoStoreTe → `testSetExpiration` (10/14): already fixed upstream, test-only, by 6a86df90c (TTL 1 s -> 10 s; 7.4 via e691794aa, 8.2 vi
 
 ## Worker brief
 

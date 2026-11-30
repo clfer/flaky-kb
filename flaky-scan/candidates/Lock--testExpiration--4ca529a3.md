@@ -24,7 +24,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: `Failed asserting that true is false.` on `isHit()` after `sleep(3)` in `CouchbaseCollectionAdapterTest::testDefaultLife → test-only: skip `testDefaultLifeTime` like Memcached/Redis/APCu; `testExpiration` override waits 4 s (fix #15); `LockExpiredException: Failed to store the "…" lock.` from `checkNotExpired()` after `putOffExpiration()` in `PdoStoreTe → probe with an injected delay in `putOffExpiration()` before changing TTLs
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that true is false.` on `isHit()` after `sleep(3)` in `CouchbaseCollectionAdapterTest::testDefaultLife → test-only: skip `testDefaultLifeTime` like Memcached/Redis/APCu; `testExpiration` override waits 4 s (fix #15); `LockExpiredException: Failed to store the "…" lock.` from `checkNotExpired()` after `putOffExpiration()` in `PdoStoreTe → `testSetExpiration` (10/14): already fixed upstream, test-only, by 6a86df90c (TTL 1 s -> 10 s; 7.4 via e691794aa, 8.2 vi
 
 ## Worker brief
 

@@ -161346,17 +161346,23 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets#c070a267": {
-  "board": "",
+  "board": "fix-26",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "8008fa52c"
+   },
+   "merged_at": "2026-10-15T11:56:41Z",
+   "pr": 66991
+  },
   "id": "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets#c070a267",
   "key": "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets",
   "kind": "test",
   "links": [],
-  "notes": "new: isHit() still true after prune in RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets, Integration (8.4) 8.2, 8 runs 09-09..10-14; cause unconfirmed; gate: pass",
+  "notes": "Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua script deleted on the server until the invalidation notice arrived. #66991 (c0e88671a, 'Fix RedisTagAwareAdapter returning invalidated items from Relay's memory') makes the client delete them with Relay; reached 8.2 via 8008fa52c (10-15). All 8 failing SHAs predate it; 0 failures in 375 Integration 8.2 push runs after (8 in 674 before).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -161447,10 +161453,10 @@
     "workflow": "integration-tests.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-26",
   "reason": "fails intermittently on 8 unrelated commits over 34 days",
   "sig": "c070a267",
-  "status": "triaged"
+  "status": "wontfix"
  },
  "Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayClusterProxy#972074b4": {
   "board": "",

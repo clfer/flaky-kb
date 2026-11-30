@@ -24,7 +24,7 @@
 - Notes: WATCH: echo of two escaped args returned empty stdout (7.4 unit 8.2 Linux); no evident mechanism in replacePlaceholders/UnixPipes, no related change since; log (exit code, stderr, concurrent Process failures) needed on a 2nd occurrence
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: Same test + same error failing in one job on ≥ 3 consecutive runs of a branch, no green run in between (e.g. 9 HttpClien → REAL (`series` rule, flaky_scan.py); counting failed tests per job was rejected: a slow runner makes several flaky tests
+- KNOWLEDGE.md section 6 pattern: Same test + same error failing in one job on ≥ 3 consecutive runs of a branch, no green run in between (e.g. 9 HttpClien → REAL (`series` rule, flaky_scan.py); counting failed tests per job was rejected: a slow runner makes several flaky tests; `Failed asserting that two strings are identical.` (`'012'` expected) in `Process\…\ProcessTest::testIncrementalOutputDo → already fixed upstream, test-only, by #66608 (dfe6e3072: limit 30 s; 8.2 via a8d3bad95, 10-04). All 16 failing SHAs pred
 
 ## Worker brief
 
