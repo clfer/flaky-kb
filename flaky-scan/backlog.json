@@ -161350,7 +161350,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "8008fa52c"
@@ -180594,7 +180597,10 @@
   "classification": "unknown",
   "classification_override": "real",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "7.4": "7e608840b",
@@ -186491,7 +186497,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Lock",
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "7.4": "e691794aa",
@@ -186642,7 +186651,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "7.4": "e691794aa",
@@ -190535,7 +190547,10 @@
   "classification": "unknown",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "f2b22d234"
@@ -190733,7 +190748,10 @@
   "classification": "unknown",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "f2b22d234"
@@ -190769,7 +190787,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "f2b22d234"
@@ -192818,7 +192839,10 @@
   "classification": "unknown",
   "classification_override": "flaky",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "7.4": "4158d9717"
@@ -193716,17 +193740,26 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791": {
-  "board": "",
+  "board": "fix-30",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Messenger",
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.2": "d87739986"
+   },
+   "merged_at": "2026-10-13T10:17:51Z",
+   "pr": 66870
+  },
   "id": "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791",
   "key": "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask",
   "kind": "test",
   "links": [],
-  "notes": "new: WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask gets [1,1] not [2,2] (parallel children split the batch), Linux unit 8.2, 6 runs to 10-12; parallel worker fixes landed 11-08..10, check recurrence; gate: pass",
+  "notes": "already fixed upstream by #66870 (055126caf, 8.2 via d87739986, 10-13): Worker re-polls when the buffer is drained, so no idle flush(false) splits the batch across a second boundary (child idle timeout 1 s); all 6 failing SHAs predate it, 0 in 444 unit + 444 windows 8.2 runs after; injected repro fails at f8158d8ae4, passes from d87739986 (fix-30)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -193795,10 +193828,10 @@
     "workflow": "unit-tests.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-30",
   "reason": "passed on re-run (same commit)",
   "sig": "263da791",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\AddressTest::testConstructorWithACommentAfterADomainLiteral#b37eec54": {
   "board": "",
@@ -195014,7 +195047,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "a8d3bad95"
@@ -207513,7 +207549,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Cache",
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "7.4": "65b905628"

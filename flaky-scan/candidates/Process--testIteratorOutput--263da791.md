@@ -24,7 +24,7 @@
 - Notes: single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it
+- KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it; `Failed asserting that two arrays are identical.` (`[1, 1]` instead of `[2, 2]`) in Messenger `WorkerTest::testParallelE → already fixed upstream by #66870 (055126caf, `--stop-when-empty`: the Worker polls again when the buffer is drained, `co
 
 ## Worker brief
 

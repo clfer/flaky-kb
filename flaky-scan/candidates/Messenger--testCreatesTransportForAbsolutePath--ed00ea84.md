@@ -9,7 +9,7 @@
 | class | flaky (passed on re-run (same commit)) |
 | status | triaged |
 | owner | — |
-| board record | — (not picked) |
+| board record | fix-29 |
 | branches | 8.2 |
 | first / last seen | 2026-09-06 / 2026-10-21 |
 
@@ -26,7 +26,7 @@
 
 ## Notes, links and fix status
 
-- Notes: AmpSql "Starting the process failed": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: pass
+- Notes: watch (fix-29, 2026-11-30): AmpSql "Starting the process failed", KNOWLEDGE fix log #2 cause (b). 6 failures 09-06..10-21, all Windows 8.2 x86 minimal-exts before #68211 (31ddb8e30, 11-16). 0 failures in 273 later Windows 8.2 runs (84 after #68211, 60 after #68320/334ef893c). Not in the transient-on-windows group of #68320 (upstream/8.2 720fad67f). Add it to that group only if it fails again; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
