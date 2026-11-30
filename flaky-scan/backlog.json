@@ -146,17 +146,22 @@
   "status": "new"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\HttpKernel\\Tests\\Eve#5a950830": {
-  "board": "",
+  "board": "fix-33",
   "classification": "real",
   "classification_override": "",
   "component": "src/Symfony/Component/HttpKernel",
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "2c4ad211d"
+   },
+   "merged_at": "2026-10-06T15:15:15Z"
+  },
   "id": "FATAL Premature end of PHP process when running Symfony\\Component\\HttpKernel\\Tests\\Eve#5a950830",
   "key": "FATAL Premature end of PHP process when running Symfony\\Component\\HttpKernel\\Tests\\Eve",
   "kind": "fatal",
   "links": [],
-  "notes": "",
+  "notes": "same breakage as the cb1a6f29 FATAL (lint() test double, #66658)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -206,7 +211,7 @@
   "owner": "",
   "reason": "branch breakage: fails in 4 consecutive runs",
   "sig": "5a950830",
-  "status": "new"
+  "status": "fixed"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Security\\Http\\Tests\\#ddc7dfbd": {
   "board": "",
@@ -768,17 +773,22 @@
   "status": "fixed"
  },
  "FATAL src/Symfony/Component/HttpKernel/Tests/EventListener/RateLimitAttributeListenerTest.php#cb1a6f29": {
-  "board": "",
+  "board": "fix-33",
   "classification": "real",
   "classification_override": "",
   "component": "src/Symfony/Component/HttpKernel",
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "2c4ad211d"
+   },
+   "merged_at": "2026-10-06T15:15:15Z"
+  },
   "id": "FATAL src/Symfony/Component/HttpKernel/Tests/EventListener/RateLimitAttributeListenerTest.php#cb1a6f29",
   "key": "FATAL src/Symfony/Component/HttpKernel/Tests/EventListener/RateLimitAttributeListenerTest.php",
   "kind": "fatal",
   "links": [],
-  "notes": "",
+  "notes": "branch breakage, not flaky: lint() test-double signature on low-deps, fixed by #66658 (2c4ad211d, merged 8c4e93de2 2026-10-06 15:15Z); all 4 failing SHAs predate it",
   "occurrences": [
    {
     "branch": "8.2",
@@ -828,7 +838,7 @@
   "owner": "",
   "reason": "branch breakage: fails in 4 consecutive runs",
   "sig": "cb1a6f29",
-  "status": "new"
+  "status": "fixed"
  },
  "FATAL src/Symfony/Component/Routing/Loader/ContainerLoader.php#1e9599da": {
   "board": "",
@@ -182630,17 +182640,22 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858": {
-  "board": "",
+  "board": "fix-33",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "fc375df7f"
+   },
+   "merged_at": "2026-09-13T11:21:15Z"
+  },
   "id": "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858",
   "key": "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls",
   "kind": "test",
   "links": [],
-  "notes": "new: X-RateLimit-Reset differs by 1 s between two calls of one fixed window (8.2, 2 runs 09-08..13); fix: compare with a 1 s delta; gate: pass",
+  "notes": "already fixed upstream, product: fc375df7f (direct push on 8.2, 2026-09-13 11:21Z) \"[RateLimiter] Keep the reset instant stable inside a fixed window\". Pre-fix resetAt() = (int)($now + ceil(windowEnd - $now)) moved by +1 s when $now crossed a second boundary between two calls; both failing SHAs (47ddd22d81, b92f4cbfd5) predate it; formula reproduces the CI values (782 vs 783). Test assertSame is correct now.",
   "occurrences": [
    {
     "branch": "8.2",
@@ -182665,10 +182680,10 @@
     "workflow": "unit-tests.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-33",
   "reason": "fails intermittently on 2 unrelated commits over 4 days",
   "sig": "ff17c858",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
   "board": "fix-25",
