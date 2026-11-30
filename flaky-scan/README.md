@@ -111,6 +111,7 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
 
 ## How to continue the backlog (agent protocol)
 1. **Extend the window:** run `collect` or `ingest-mcp` for the new dates, then `all --repo …`. New occurrences are merged into existing entries; runs already in `runs.jsonl` are skipped. Before triaging a failure by hand, ask `seen` (run, job or first error line).
+   Re-fetching a few job logs for triage (`save_job` + `gh api …/jobs/<id>/logs`, then `extract`/`all`) is safe: `parse` takes the run's branch, sha and date from `runs.jsonl` when `cache/runs/<run>.json` is missing (before 2026-11-30 those records were rewritten with branch `?` and no date).
 2. **Work from `candidates/README.md`.** Each candidate file has the runs table (run and job links), notes, related PRs, the matching KNOWLEDGE.md section 6 pattern, the fix status and a worker brief. The files are generated: change the backlog with `annotate`, then run `all`.
    - **Investigate:** read the test, then search the excerpt and the method name.
    - **Check whether a fix already exists:** open the PRs listed under `links`. Links are *candidates* found by full-text search and some are noise. When a fix merged, check that no occurrence is dated after the merge.

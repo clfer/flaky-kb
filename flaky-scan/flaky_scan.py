@@ -694,10 +694,17 @@ def js_test_key(component, file, title):
 
 def cmd_parse(args):
     out, cached_jobs = [], set()
+    ledger = load_ledger(args)
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
         cached_jobs.add(job["id"])
         run = jload(p(args, "cache", "runs", f"{job['run_id']}.json"), {}) or {}
+        if not run.get("branch") and job["run_id"] in ledger:
+            # A log fetched by hand (save_job only) has no cache/runs file: take the run from runs.jsonl,
+            # or every record of that job would be rewritten with branch "?" and no date.
+            row = ledger[job["run_id"]]
+            run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha")},
+                   "created_at": row.get("date") or "", **{k: v for k, v in run.items() if v}}
         failures, lines = parse_log(read_log(args, job["id"]))
         base = {"run_id": job["run_id"], "job_id": job["id"], "job": short_job(job["name"]),
                 "branch": run.get("branch", "?"), "workflow": run.get("workflow", "?"),
