@@ -9,7 +9,7 @@
 | class | flaky (passed on re-run (same commit)) |
 | status | triaged |
 | owner | — |
-| board record | — (not picked) |
+| board record | fix-27 |
 | branches | 8.2 |
 | first / last seen | 2026-09-02 / 2026-09-30 |
 
@@ -26,7 +26,7 @@
 
 ## Notes, links and fix status
 
-- Notes: new: #[Group(network)] test hits live github.githubassets.com, and the Windows all-extensions job does not exclude the network group; fix: add --exclude-group network to that job; gate: pass
+- Notes: watch (fix-27, on-hold): deterministic by inspection, live-network dependency. Data set "symfony" GETs https://github.githubassets.com/...1f44d.png; #[Group(network)] is not excluded by the Windows x86 all-extensions job (7.4/8.1/8.2, still so on 8.2 720fad67f) nor by Linux unit jobs (only minimal-exts excludes it). Test, provider and exclusions unchanged since the last failure (0bb4dbea83, 09-30). 6/375 Windows 8.2 runs to 09-30, 0/673 after: rate drop is external. No PR: excluding network from that job is a maintainer coverage choice and 2 months without failure gives no case. On repeat: serve the PNG from TestHttpServer (cf. 35bbda97f) or add --exclude-group network to the all-extensions job.
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Idle timeout reached for "http://localhost:80x7/timeout-header"` and `TransportExceptionInterface expected`, Windows on → `transient-on-windows`; `Idle timeout reached for "http://localhost:8057/timeout-body"` in `AmpHttpClientTest::testPauseDuringBodyLongerThanTime → `transient-on-windows` (same family as #66077; 7.4+ #68318, 6.4 fix #11)
