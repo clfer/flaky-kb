@@ -6,17 +6,18 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)#a4325c4d`) |
-| class | flaky (fails intermittently on 19 unrelated commits over 5 days) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 3.x, dependabot/github_actions/github-actions-340ec64fea, dependabot/npm_and_yarn/npm-dev-dependencies-c0c786330b, feat/toolkit-component-dir, feat/toolkit-shadcn-code-block, feat/toolkit-shadcn-trace, fix-component-stack-unbalanced, fix-toolkit-preview-strict-imports, fix/twig-component-flaky-render-time-test, gitignore-vitest, perf/scope-live-component-listeners, sonner-csp-pointer-events, toolkit-shadcn-direction, toolkit-shadcn-message-scroller |
+| branches | 3.x, bump-tooling-dependencies, dependabot/github_actions/github-actions-340ec64fea, dependabot/npm_and_yarn/npm-dev-dependencies-c0c786330b, feat/toolkit-component-dir, feat/toolkit-shadcn-code-block, feat/toolkit-shadcn-trace, fix-component-stack-unbalanced, fix-toolkit-preview-strict-imports, fix/twig-component-flaky-render-time-test, gitignore-vitest, perf/scope-live-component-listeners, sonner-csp-pointer-events, toolkit-shadcn-direction, toolkit-shadcn-message-scroller |
 | first / last seen | 2026-10-13 / 2026-10-18 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [38364548012](https://github.com/symfony/ux/actions/runs/38364548012) | [115186430339](https://github.com/symfony/ux/actions/runs/38364548012/job/115186430339) | bump-tooling-dependencies | browser (8/8) | a41313d3d4 | 2026-10-13 | Error: expect(page).toHaveScreenshot(expected) failed |
 | [38366648076](https://github.com/symfony/ux/actions/runs/38366648076) | [115193258712](https://github.com/symfony/ux/actions/runs/38366648076/job/115193258712) | 3.x | browser (8/8) | 380c3288ba | 2026-10-13 | Error: expect(page).toHaveScreenshot(expected) failed |
 | [38397796245](https://github.com/symfony/ux/actions/runs/38397796245) | [115297359573](https://github.com/symfony/ux/actions/runs/38397796245/job/115297359573) | toolkit-shadcn-direction | browser (8/8) | f24c6af128 | 2026-10-13 | Error: expect(page).toHaveScreenshot(expected) failed |
 | [38461498635](https://github.com/symfony/ux/actions/runs/38461498635) | [115517534133](https://github.com/symfony/ux/actions/runs/38461498635/job/115517534133) | feat/toolkit-component-dir | browser (8/8) | 8f017f3fad | 2026-10-13 | Error: expect(page).toHaveScreenshot(expected) failed |

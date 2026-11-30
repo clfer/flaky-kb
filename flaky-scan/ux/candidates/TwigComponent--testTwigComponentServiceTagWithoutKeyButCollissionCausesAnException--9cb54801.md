@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\TwigComponent\Tests\Integration\ComponentFactoryTest::testTwigComponentServiceTagWithoutKeyButCollissionCausesAnException` |
 | signature | `9cb54801` (entry id `Symfony\UX\TwigComponent\Tests\Integration\ComponentFactoryTest::testTwigComponentServiceTagWithoutKeyButCollissionCausesAnException#9cb54801`) |
-| class | unknown (fails on 3 commits within 24 h (breakage or flake?)) |
+| class | unknown (fails on 3 commits within 8 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

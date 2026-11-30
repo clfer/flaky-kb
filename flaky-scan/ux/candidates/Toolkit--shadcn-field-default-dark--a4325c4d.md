@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark#a4325c4d`) |
-| class | flaky (fails intermittently on 2 unrelated commits over 4 days) |
+| class | flaky (fails intermittently on 2 unrelated commits over 3 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

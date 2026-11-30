@@ -6,17 +6,18 @@
 |---|---|
 | test | `src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover` |
 | signature | `7e61482d` (entry id `src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d`) |
-| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | 3.x, feat_add_shadcn_command |
-| first / last seen | 2026-10-12 / 2026-10-12 |
+| branches | 3.x, feat_add_shadcn_command, fix/toolkit-shadcn-overlay-close |
+| first / last seen | 2026-10-10 / 2026-10-12 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
+| [38042185586](https://github.com/symfony/ux/actions/runs/38042185586) | [114184470145](https://github.com/symfony/ux/actions/runs/38042185586/job/114184470145) | fix/toolkit-shadcn-overlay-close | browser (4/4) | 260ef03fac | 2026-10-10 | Error: expect(locator).toBeHidden() failed |
 | [38223569779](https://github.com/symfony/ux/actions/runs/38223569779) | [114725462509](https://github.com/symfony/ux/actions/runs/38223569779/job/114725462509) | feat_add_shadcn_command | browser (4/4) | bb96626b1b | 2026-10-12 | Error: expect(locator).toBeHidden() failed |
 | [38303507583](https://github.com/symfony/ux/actions/runs/38303507583) | [114991874590](https://github.com/symfony/ux/actions/runs/38303507583/job/114991874590) | 3.x | browser (4/4) | 06ffa84804 | 2026-10-12 | Error: expect(locator).toBeHidden() failed |
 

@@ -666,6 +666,28 @@
     "workflow": "unit-tests.yaml"
    },
    {
+    "branch": "perf/twig-component-embedded-context-copies",
+    "date": "2026-11-16",
+    "event": "pull_request",
+    "excerpt": "##[error]'/home/runner/work/ux/ux/src/Pagination/vendor/composer/tmp-77364c687c393248f80dffdb9052e0a8.zip' is not a valid zip archive, got error code: 35",
+    "job": "php (8.5, 8.1.*)",
+    "job_id": 133136752268,
+    "run_id": 43818494027,
+    "sha": "4ccf72cb0c",
+    "workflow": "unit-tests.yaml"
+   },
+   {
+    "branch": "sa/stimulus-test-stubs",
+    "date": "2026-11-23",
+    "event": "pull_request",
+    "excerpt": "##[error]'/home/runner/work/ux/ux/src/LiveComponent/vendor/composer/tmp-e1ff031eb5bb3f2d675aaa006d086067.zip' is not a valid zip archive, got error code: 35",
+    "job": "php (8.4, 7.4.*)",
+    "job_id": 138059555123,
+    "run_id": 45279372005,
+    "sha": "e5405d5cd2",
+    "workflow": "unit-tests.yaml"
+   },
+   {
     "branch": "toolkit/dependency-version-validation",
     "date": "2026-11-26",
     "event": "pull_request",
@@ -836,6 +858,17 @@
     "job_id": 115150313663,
     "run_id": 38353283128,
     "sha": "416d1cc1cc",
+    "workflow": "unit-tests.yaml"
+   },
+   {
+    "branch": "fix-component-stack-unbalanced",
+    "date": "2026-10-18",
+    "event": "pull_request",
+    "excerpt": "##[error]'/home/runner/work/ux/ux/src/Autocomplete/vendor/composer/tmp-52751591e009bdd549cc222554d0d8ec.zip' is not a zip archive.",
+    "job": "php (8.4, 7.4.*)",
+    "job_id": 117795282323,
+    "run_id": 39168119178,
+    "sha": "23472e991b",
     "workflow": "unit-tests.yaml"
    }
   ],
@@ -1215,6 +1248,17 @@
     "workflow": "app-bundler.yaml"
    },
    {
+    "branch": "toolkit-kit-preview",
+    "date": "2026-09-29",
+    "event": "pull_request",
+    "excerpt": "Error: Could not reach registry.npmjs.org fetch failed",
+    "job": "test (8.1, chrome-latest)",
+    "job_id": 109287181370,
+    "run_id": 36531889130,
+    "sha": "ece982958b",
+    "workflow": "browser-tests.yml"
+   },
+   {
     "branch": "3.x",
     "date": "2026-09-29",
     "event": "push",
@@ -1257,6 +1301,28 @@
     "run_id": 36727535725,
     "sha": "0297127909",
     "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "perf/twig-component-component-stack-lookups",
+    "date": "2026-11-14",
+    "event": "pull_request",
+    "excerpt": "Ti [Error]: Could not reach registry.npmjs.org fetch failed",
+    "job": "test (8.1, chrome-latest)",
+    "job_id": 132436539336,
+    "run_id": 43591332605,
+    "sha": "3d0511746c",
+    "workflow": "browser-tests.yml"
+   },
+   {
+    "branch": "perf/twig-component-metadata-class-map-first",
+    "date": "2026-11-14",
+    "event": "pull_request",
+    "excerpt": "Ti [Error]: Could not reach registry.npmjs.org fetch failed",
+    "job": "browser (5/8)",
+    "job_id": 132436507467,
+    "run_id": 43591338558,
+    "sha": "c879d5d1c8",
+    "workflow": "app-toolkit.yaml"
    }
   ],
   "owner": "",
@@ -1297,6 +1363,17 @@
     "job_id": 122672126694,
     "run_id": 40645148396,
     "sha": "1ee469ae6a",
+    "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "container-build-without-dump-directory",
+    "date": "2026-10-28",
+    "event": "pull_request",
+    "excerpt": "##[error]pnpm runtime set node ^22.18.0 -g exited with code 1",
+    "job": "encore / js-packages",
+    "job_id": 122675183976,
+    "run_id": 40646106955,
+    "sha": "f8efa282aa",
     "workflow": "app-bundler.yaml"
    },
    {
@@ -2676,6 +2753,17 @@
   "links": [],
   "notes": "",
   "occurrences": [
+   {
+    "branch": "ci/void-return-in-tests",
+    "date": "2026-09-07",
+    "event": "pull_request",
+    "excerpt": "/home/runner/work/_temp/68951e94-0e47-4e0c-bded-0cf1963fa736.sh: line 1: symfony: command not found",
+    "job": "test",
+    "job_id": 101778585064,
+    "run_id": 34133380887,
+    "sha": "5a3ae0066d",
+    "workflow": "app-demo-native.yaml"
+   },
    {
     "branch": "stimulus-assetmapper-applications",
     "date": "2026-09-30",
@@ -4830,7 +4918,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 17 unrelated commits over 89 days",
+  "reason": "fails intermittently on 17 unrelated commits over 88 days",
   "sig": "de6e415f",
   "status": "new"
  },
@@ -6288,7 +6376,7 @@
  },
  "Symfony\\UX\\Css\\Tests\\Reference\\ReferenceDumperTest::testPhpStanReadsTheReference#25841491": {
   "board": "",
-  "classification": "real",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Css",
   "fix_check": {},
@@ -6586,6 +6674,17 @@
     "workflow": "unit-tests.yaml"
    },
    {
+    "branch": "twig-prelexer-nested-hash",
+    "date": "2026-11-10",
+    "event": "pull_request",
+    "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process \"'/usr/bin/php8.4' '/home/runner/work/ux/ux/src/Css/tests/Reference/../../vendor/bin/phpstan' 'analyse' '--no-progress' '--err",
+    "job": "php (8.4, lowest)",
+    "job_id": 129703960466,
+    "run_id": 42778882949,
+    "sha": "3c499bacf9",
+    "workflow": "unit-tests.yaml"
+   },
+   {
     "branch": "3.x",
     "date": "2026-11-10",
     "event": "push",
@@ -6631,7 +6730,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in one job (php (8.4, lowest)) on 30 commits: dependency/env break",
+  "reason": "passed on re-run (same commit)",
   "sig": "25841491",
   "status": "new"
  },
@@ -13052,7 +13151,7 @@
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Functional\\Form\\LiveRequestCsrfTest::testReRenderAfterDoubleSubmitDoesNotFailCsrf#02cb1812": {
   "board": "",
-  "classification": "unknown",
+  "classification": "real",
   "classification_override": "",
   "component": "src/LiveComponent",
   "fix_check": {},
@@ -13109,7 +13208,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails on 4 commits within 0 h (breakage or flake?)",
+  "reason": "branch breakage: fails in 3 consecutive runs",
   "sig": "02cb1812",
   "status": "new"
  },
@@ -13575,7 +13674,7 @@
    }
   ],
   "owner": "ux-02",
-  "reason": "fails intermittently on 7 unrelated commits over 77 days",
+  "reason": "fails intermittently on 7 unrelated commits over 76 days",
   "sig": "baf83871",
   "status": "fix-proposed"
  },
@@ -14066,7 +14165,7 @@
    }
   ],
   "owner": "ux-01",
-  "reason": "fails intermittently on 19 unrelated commits over 76 days",
+  "reason": "fails intermittently on 19 unrelated commits over 75 days",
   "sig": "fedfb5a4",
   "status": "fix-proposed"
  },
@@ -14415,7 +14514,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in one job (php (dev, 8.5)) on 30 commits: dependency/env break",
+  "reason": "branch breakage: fails in 22 consecutive runs",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -15903,7 +16002,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 9 jobs of the same commit",
+  "reason": "branch breakage: fails in 7 consecutive runs",
   "sig": "252a862f",
   "status": "new"
  },
@@ -21135,7 +21234,7 @@
  },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\TurboStreamListenRendererTest::testRenderTurboStreamListen#9388e36c": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Turbo",
   "fix_check": {},
@@ -21214,7 +21313,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 5 unrelated commits over 67 days",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -29215,7 +29314,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails on 3 commits within 24 h (breakage or flake?)",
+  "reason": "fails on 3 commits within 8 h (breakage or flake?)",
   "sig": "9cb54801",
   "status": "new"
  },
@@ -32406,7 +32505,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails on 2 commits within 24 h (breakage or flake?)",
+  "reason": "fails on 2 commits within 23 h (breakage or flake?)",
   "sig": "7a2ef224",
   "status": "new"
  },
@@ -34339,6 +34438,17 @@
   "notes": "",
   "occurrences": [
    {
+    "branch": "feat/toolkit-common-sortable",
+    "date": "2026-10-24",
+    "event": "pull_request",
+    "excerpt": "[WebServer] Digest: sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f | [WebServer] Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.64.0-noble | Error: Timed o",
+    "job": "browser (8/8)",
+    "job_id": 120929739531,
+    "run_id": 40113441457,
+    "sha": "b14d7bf853",
+    "workflow": "app-toolkit.yaml"
+   },
+   {
     "branch": "css-mergeable-classes",
     "date": "2026-11-08",
     "event": "pull_request",
@@ -34402,6 +34512,28 @@
     "workflow": "app-bundler.yaml"
    },
    {
+    "branch": "perf/scope-live-component-listeners",
+    "date": "2026-10-16",
+    "event": "pull_request",
+    "excerpt": "    at process.processImmediate (node:internal/timers:484:21) | Entrypoint app [big] 6.15 MiB = runtime.js 13.9 KiB vendors-node_modules_symfony_stimulus-bridge_dist_index_js-node_modules_symfony_ux-r",
+    "job": "encore / js-packages",
+    "job_id": 116834251952,
+    "run_id": 38858185263,
+    "sha": "309e6be43b",
+    "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "perf/live-component-lazy-deterministic-id-reset",
+    "date": "2026-10-16",
+    "event": "pull_request",
+    "excerpt": "    at process.processImmediate (node:internal/timers:484:21) | Entrypoint app [big] 6.15 MiB = runtime.js 13.9 KiB vendors-node_modules_symfony_stimulus-bridge_dist_index_js-node_modules_symfony_ux-r",
+    "job": "encore / js-packages",
+    "job_id": 116834392679,
+    "run_id": 38858232376,
+    "sha": "d4520c9234",
+    "workflow": "app-bundler.yaml"
+   },
+   {
     "branch": "feat/ux-css",
     "date": "2026-10-31",
     "event": "pull_request",
@@ -34441,6 +34573,69 @@
     "run_id": 37791728231,
     "sha": "ba4c6af1c3",
     "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "perf/scope-live-component-listeners",
+    "date": "2026-10-15",
+    "event": "pull_request",
+    "excerpt": "npm error network If you are behind a proxy, please make sure that the | npm error network 'proxy' config is set properly.  See: 'npm help config' | npm error A complete log of this run can be found i",
+    "job": "encore / php-vendor",
+    "job_id": 116657379558,
+    "run_id": 38803233347,
+    "sha": "9e3e1554f9",
+    "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "perf/scope-live-component-listeners",
+    "date": "2026-10-16",
+    "event": "pull_request",
+    "excerpt": "    at process.processImmediate (node:internal/timers:484:21) | Entrypoint app [big] 6.15 MiB = runtime.js 13.9 KiB vendors-node_modules_symfony_stimulus-bridge_dist_index_js-node_modules_symfony_ux-r",
+    "job": "encore / php-vendor",
+    "job_id": 116834252092,
+    "run_id": 38858185263,
+    "sha": "309e6be43b",
+    "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "perf/live-component-lazy-deterministic-id-reset",
+    "date": "2026-10-16",
+    "event": "pull_request",
+    "excerpt": "    at process.processImmediate (node:internal/timers:484:21) | Entrypoint app [big] 6.15 MiB = runtime.js 13.9 KiB vendors-node_modules_symfony_stimulus-bridge_dist_index_js-node_modules_symfony_ux-r",
+    "job": "encore / php-vendor",
+    "job_id": 116834392909,
+    "run_id": 38858232376,
+    "sha": "d4520c9234",
+    "workflow": "app-bundler.yaml"
+   }
+  ],
+  "owner": "",
+  "reason": "failing test not visible in log (re-fetch full log)",
+  "sig": "40b9188f",
+  "status": "new"
+ },
+ "UNATTRIBUTED js#40b9188f": {
+  "board": "",
+  "classification": "unknown",
+  "classification_override": "",
+  "component": null,
+  "fix_check": {},
+  "fixed_by": {},
+  "id": "UNATTRIBUTED js#40b9188f",
+  "key": "UNATTRIBUTED js",
+  "kind": "unattributed",
+  "links": [],
+  "notes": "",
+  "occurrences": [
+   {
+    "branch": "perf/scope-live-component-listeners",
+    "date": "2026-10-23",
+    "event": "pull_request",
+    "excerpt": "[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir: | [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote",
+    "job": "js",
+    "job_id": 120652261478,
+    "run_id": 40023007327,
+    "sha": "e04b7a0665",
+    "workflow": "unit-tests.yaml"
    }
   ],
   "owner": "",
@@ -35211,6 +35406,17 @@
     "run_id": 37791728231,
     "sha": "ba4c6af1c3",
     "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "perf/scope-live-component-listeners",
+    "date": "2026-10-15",
+    "event": "pull_request",
+    "excerpt": "  ] | } | Node.js v22.23.3",
+    "job": "rsbuild / php-vendor",
+    "job_id": 116657380289,
+    "run_id": 38803233347,
+    "sha": "9e3e1554f9",
+    "workflow": "app-bundler.yaml"
    }
   ],
   "owner": "",
@@ -35314,6 +35520,17 @@
     "job_id": 114800174960,
     "run_id": 38246082523,
     "sha": "a298fa124c",
+    "workflow": "browser-tests.yml"
+   },
+   {
+    "branch": "twig-component-faster-attributes",
+    "date": "2026-11-16",
+    "event": "pull_request",
+    "excerpt": " Image dunglas/mercure:v0.23 Pulling  |  Image dunglas/mercure:v0.23 Error unknown: failed to resolve reference \"docker.io/dunglas/mercure:v0.23\": failed to authorize: failed to fetch oauth token: une",
+    "job": "test (7.4, chrome-latest)",
+    "job_id": 133135897534,
+    "run_id": 43818485164,
+    "sha": "3b00de1512",
     "workflow": "browser-tests.yml"
    }
   ],
@@ -35851,6 +36068,17 @@
     "job_id": 113360593918,
     "run_id": 37791728231,
     "sha": "ba4c6af1c3",
+    "workflow": "app-bundler.yaml"
+   },
+   {
+    "branch": "perf/scope-live-component-listeners",
+    "date": "2026-10-15",
+    "event": "pull_request",
+    "excerpt": "[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir: | [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote",
+    "job": "vite / php-vendor",
+    "job_id": 116657380097,
+    "run_id": 38803233347,
+    "sha": "9e3e1554f9",
     "workflow": "app-bundler.yaml"
    }
   ],
@@ -39781,7 +40009,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits over 4 days",
+  "reason": "fails intermittently on 2 unrelated commits over 3 days",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42565,6 +42793,17 @@
   "notes": "",
   "occurrences": [
    {
+    "branch": "fix/toolkit-shadcn-overlay-close",
+    "date": "2026-10-10",
+    "event": "pull_request",
+    "excerpt": "Error: expect(locator).toBeFocused() failed",
+    "job": "browser (4/4)",
+    "job_id": 114184470145,
+    "run_id": 38042185586,
+    "sha": "260ef03fac",
+    "workflow": "app-toolkit.yaml"
+   },
+   {
     "branch": "feat_add_shadcn_command",
     "date": "2026-10-12",
     "event": "pull_request",
@@ -43000,7 +43239,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits over 11 days",
+  "reason": "fails intermittently on 4 unrelated commits over 10 days",
   "sig": "7a15d8f1",
   "status": "new"
  },
@@ -43378,6 +43617,17 @@
   "notes": "",
   "occurrences": [
    {
+    "branch": "bump-tooling-dependencies",
+    "date": "2026-10-13",
+    "event": "pull_request",
+    "excerpt": "Error: expect(page).toHaveScreenshot(expected) failed",
+    "job": "browser (8/8)",
+    "job_id": 115186430339,
+    "run_id": 38364548012,
+    "sha": "a41313d3d4",
+    "workflow": "app-toolkit.yaml"
+   },
+   {
     "branch": "3.x",
     "date": "2026-10-13",
     "event": "push",
@@ -43643,7 +43893,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 19 unrelated commits over 6 days",
+  "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43660,6 +43910,17 @@
   "links": [],
   "notes": "",
   "occurrences": [
+   {
+    "branch": "bump-tooling-dependencies",
+    "date": "2026-10-13",
+    "event": "pull_request",
+    "excerpt": "Error: expect(page).toHaveScreenshot(expected) failed",
+    "job": "browser (8/8)",
+    "job_id": 115186430339,
+    "run_id": 38364548012,
+    "sha": "a41313d3d4",
+    "workflow": "app-toolkit.yaml"
+   },
    {
     "branch": "3.x",
     "date": "2026-10-13",
@@ -43926,7 +44187,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 18 unrelated commits over 6 days",
+  "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44017,6 +44278,17 @@
   "links": [],
   "notes": "",
   "occurrences": [
+   {
+    "branch": "bump-tooling-dependencies",
+    "date": "2026-10-13",
+    "event": "pull_request",
+    "excerpt": "Error: expect(page).toHaveScreenshot(expected) failed",
+    "job": "browser (8/8)",
+    "job_id": 115186430339,
+    "run_id": 38364548012,
+    "sha": "a41313d3d4",
+    "workflow": "app-toolkit.yaml"
+   },
    {
     "branch": "3.x",
     "date": "2026-10-13",
@@ -44272,7 +44544,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 19 unrelated commits over 5 days",
+  "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -45093,7 +45365,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails on 2 commits within 24 h (breakage or flake?)",
+  "reason": "fails on 2 commits within 25 h (breakage or flake?)",
   "sig": "12959bb2",
   "status": "new"
  },
@@ -45294,7 +45566,7 @@
  },
  "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -45305,6 +45577,17 @@
   "links": [],
   "notes": "",
   "occurrences": [
+   {
+    "branch": "fix/toolkit-shadcn-overlay-close",
+    "date": "2026-10-10",
+    "event": "pull_request",
+    "excerpt": "Error: expect(locator).toBeHidden() failed",
+    "job": "browser (4/4)",
+    "job_id": 114184470145,
+    "run_id": 38042185586,
+    "sha": "260ef03fac",
+    "workflow": "app-toolkit.yaml"
+   },
    {
     "branch": "feat_add_shadcn_command",
     "date": "2026-10-12",
@@ -45329,7 +45612,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
+  "reason": "passed on re-run (same commit)",
   "sig": "7e61482d",
   "status": "new"
  },
@@ -45747,6 +46030,17 @@
     "job_id": 116414644266,
     "run_id": 38732847750,
     "sha": "de2256790b",
+    "workflow": "browser-tests.yml"
+   },
+   {
+    "branch": "perf/scope-live-component-listeners",
+    "date": "2026-10-15",
+    "event": "pull_request",
+    "excerpt": "Error: expect(locator).toHaveCount(expected) failed",
+    "job": "test (8.1, chrome-lowest)",
+    "job_id": 116657378921,
+    "run_id": 38803233098,
+    "sha": "9e3e1554f9",
     "workflow": "browser-tests.yml"
    },
    {
@@ -46564,6 +46858,39 @@
     "workflow": "browser-tests.yml"
    },
    {
+    "branch": "perf/translator-icu-parser-code-points",
+    "date": "2026-11-14",
+    "event": "pull_request",
+    "excerpt": "Error: expect(locator).toHaveCount(expected) failed",
+    "job": "test (8.1, firefox-latest)",
+    "job_id": 132536059823,
+    "run_id": 43624038821,
+    "sha": "7bc444d168",
+    "workflow": "browser-tests.yml"
+   },
+   {
+    "branch": "perf/translator-icu-parser-code-points",
+    "date": "2026-11-14",
+    "event": "pull_request",
+    "excerpt": "Error: expect(locator).toHaveCount(expected) failed",
+    "job": "test (8.1, chrome-lowest)",
+    "job_id": 132536059839,
+    "run_id": 43624038821,
+    "sha": "7bc444d168",
+    "workflow": "browser-tests.yml"
+   },
+   {
+    "branch": "perf/translator-icu-parser-code-points",
+    "date": "2026-11-14",
+    "event": "pull_request",
+    "excerpt": "Error: expect(locator).toHaveCount(expected) failed",
+    "job": "test (7.4, chrome-lowest)",
+    "job_id": 132536059852,
+    "run_id": 43624038821,
+    "sha": "7bc444d168",
+    "workflow": "browser-tests.yml"
+   },
+   {
     "branch": "3.x",
     "date": "2026-11-14",
     "event": "push",
@@ -47082,7 +47409,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 93 unrelated commits over 49 days",
+  "reason": "passed on re-run (same commit)",
   "sig": "b860a652",
   "status": "new"
  },

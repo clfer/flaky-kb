@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/interactions.spec.ts › every interactive recipe has an interaction spec` |
 | signature | `12959bb2` (entry id `src/Toolkit/assets/test/browser/interactions.spec.ts › every interactive recipe has an interaction spec#12959bb2`) |
-| class | unknown (fails on 2 commits within 24 h (breakage or flake?)) |
+| class | unknown (fails on 2 commits within 25 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

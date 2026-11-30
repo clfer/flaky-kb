@@ -1,7 +1,7 @@
 {
  "events": [
-  "push",
-  "pull_request"
+  "pull_request",
+  "push"
  ],
  "maintained_branches": [
   "2.x",
@@ -59,7 +59,7 @@
  "repo": "symfony/ux",
  "since": "2026-08-30",
  "source": "mcp",
- "until": "2026-11-28",
+ "until": "2026-11-29",
  "workflows": [
   "app-benchmarks.yaml",
   "app-bundler.yaml",

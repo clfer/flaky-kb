@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\TwigComponent\Tests\Unit\DataCollector\TwigComponentDataCollectorTest::testLateCollectWithCollectedData` |
 | signature | `7a2ef224` (entry id `Symfony\UX\TwigComponent\Tests\Unit\DataCollector\TwigComponentDataCollectorTest::testLateCollectWithCollectedData#7a2ef224`) |
-| class | unknown (fails on 2 commits within 24 h (breakage or flake?)) |
+| class | unknown (fails on 2 commits within 23 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
