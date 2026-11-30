@@ -203938,7 +203938,7 @@
   "status": "new"
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7": {
-  "board": "",
+  "board": "fix-35",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -203948,7 +203948,7 @@
   "key": "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory",
   "kind": "test",
   "links": [],
-  "notes": "new: mkdir under temp dir fails (parent missing) in TranslationExtractCommandTest, Windows x86 8.2, 2 runs; shared temp dir removed by another suite?; gate: pass",
+  "notes": "watch: 2/60 Windows 8.2 runs 10-20..10-23, 0/262 after; not fixed upstream. Likely Windows tempnam() (GetTempFileName: 'sf_' 3-char prefix, 65535 time-seeded names) name reused by a concurrent 'sf*' tempnam after setUp's remove(); no repro on Linux. On a repeat: random dir name instead of tempnam+remove",
   "occurrences": [
    {
     "branch": "8.2",
@@ -203973,7 +203973,7 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-35",
   "reason": "passed on re-run (same commit)",
   "sig": "d0f4a6e7",
   "status": "triaged"
