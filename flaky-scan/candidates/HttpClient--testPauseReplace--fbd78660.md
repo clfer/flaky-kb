@@ -27,7 +27,7 @@
 - Notes: WATCH (desk triage): expected ~0.5 s, bound 5 s, seen 5.8-7.5 s: a >5 s stall, not a margin issue; no evident mechanism. Not covered by #67222/#67246: the 11-25 failure (446428ad1d) contains 847d61bb9 (fix-20 check). A 2nd occurrence near 10 s would mean the 10 s pause was not replaced
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that false is true.` on `assertTrue($chunk->isTimeout())` in `HttpClientTestCase::testPause` (seen as  → already fixed upstream, test-only, by #67222 (847d61bb9: pause 30 s, `hrtime()`; 7.4 via 5f88c569c 2026-10-20, 8.2 via 7
 
 ## Worker brief
 

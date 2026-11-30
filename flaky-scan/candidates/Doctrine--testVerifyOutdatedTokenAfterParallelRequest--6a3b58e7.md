@@ -25,7 +25,7 @@
 - Notes: new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: `Failed asserting that false is true.` on `$cache->isFresh()` after a rebuild (Config, test with real `sleep()`) → test-only: `#[Group('time-sensitive')]` + ClockMock (product behaviour is the safe direction)
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that false is true.` on `assertTrue($chunk->isTimeout())` in `HttpClientTestCase::testPause` (seen as  → already fixed upstream, test-only, by #67222 (847d61bb9: pause 30 s, `hrtime()`; 7.4 via 5f88c569c 2026-10-20, 8.2 via 7; `Failed asserting that false is true.` on `$cache->isFresh()` after a rebuild (Config, test with real `sleep()`) → test-only: `#[Group('time-sensitive')]` + ClockMock (product behaviour is the safe direction)
 
 ## Worker brief
 

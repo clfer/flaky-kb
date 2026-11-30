@@ -59428,17 +59428,25 @@
   "status": "new"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#246cf1eb": {
-  "board": "",
+  "board": "fix-21",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Symfony/Bundle/FrameworkBundle",
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "7.4": "0b01b4b83"
+   },
+   "merged_at": "2026-09-08T14:02:39Z"
+  },
   "id": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#246cf1eb",
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions",
   "kind": "test",
   "links": [],
-  "notes": "POST with X-Test-Header not matched (mocked client), every unit job of one 09-08 merge-up push on 7.4/8.1/8.2, passed on re-run; no recurrence; cause unconfirmed; gate: pass",
+  "notes": "Branch breakage, already fixed upstream (fix-21): #65889 (642d7a8fc, 6.4) changed HttpClientAssertionsTrait matching; merged up as 3bd1c6340 (7.4), c3a32f1a8 (8.1), 61e550003 (8.2) it failed in every job (scoped client records headers as \"Name: value\" lines). Fixed 16 min later by 0b01b4b83 \"Accept both header shapes\" (7.4; 8.1 via abd0ceafe, 8.2 via 5e3cf6d8a). 18/19 failing SHAs predate it; the 19th (38c48882b, 8.2 high-deps only) contains it, likely sibling packages from dev branches lagging. 0 failures after 09-08.",
   "occurrences": [
    {
     "branch": "8.1",
@@ -59653,10 +59661,10 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "246cf1eb",
-  "status": "triaged"
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#5475e4c9": {
-  "board": "",
+  "board": "fix-21",
   "classification": "real",
   "classification_override": "",
   "component": "src/Symfony/Bundle/FrameworkBundle",
@@ -59666,7 +59674,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Branch breakage (fix-21): high-deps only, 7 pushes on 7.4/8.1/8.2 on 09-10 (11:53-13:24) during the FrameworkBundle component split (#65968, a381a3f01); TypeError array_merge() string given = sibling dev packages out of step. 0 failures after 09-10 13:24.",
   "occurrences": [
    {
     "branch": "8.2",
@@ -59749,10 +59757,10 @@
   "owner": "",
   "reason": "branch breakage: fails in 4 consecutive runs",
   "sig": "5475e4c9",
-  "status": "new"
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#84bfc195": {
-  "board": "",
+  "board": "fix-21",
   "classification": "real",
   "classification_override": "",
   "component": "src/Symfony/Bundle/FrameworkBundle",
@@ -59762,7 +59770,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Branch breakage (fix-21): ParseError (unexpected \"->\") in every job of 3 consecutive 8.2 pushes 10-21 18:28-18:37 (a48e3a1d1, ef8308af1, 9b5aeab1b); deterministic code error, gone on the next pushes. 0 failures after 10-21.",
   "occurrences": [
    {
     "branch": "8.2",
@@ -59889,20 +59897,28 @@
   "owner": "",
   "reason": "branch breakage: fails in 3 consecutive runs",
   "sig": "84bfc195",
-  "status": "new"
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#92fbcbcf": {
-  "board": "",
+  "board": "fix-21",
   "classification": "real",
   "classification_override": "",
   "component": "src/Symfony/Bundle/FrameworkBundle",
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.2": "c37df7d28"
+   },
+   "merged_at": "2026-09-02T12:50:14Z"
+  },
   "id": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#92fbcbcf",
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Branch breakage (fix-21): ba4c52765 added translation:update-xliff-sources; FrameworkBundle registered it unconditionally, so low-deps (older symfony/translation) failed on 6 pushes 09-02. Fixed by c37df7d28 (register only when the class exists, 09-02 14:50). 0 failures after.",
   "occurrences": [
    {
     "branch": "8.2",
@@ -59974,7 +59990,7 @@
   "owner": "",
   "reason": "branch breakage: fails in 6 consecutive runs",
   "sig": "92fbcbcf",
-  "status": "new"
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientCanBeOverriddenInWebTestCase#5475e4c9": {
   "board": "",
