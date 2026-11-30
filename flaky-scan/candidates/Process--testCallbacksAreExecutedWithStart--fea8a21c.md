@@ -8,8 +8,8 @@
 | signature | `fea8a21c` (entry id `Symfony\Component\Process\Tests\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c`) |
 | class | flaky (fails intermittently on 2 unrelated commits over 7 days) |
 | status | triaged |
-| owner | — |
-| board record | — (not picked) |
+| owner | fix-32 fixer |
+| board record | fix-32 |
 | branches | 8.2 |
 | first / last seen | 2026-10-07 / 2026-10-15 |
 
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: new: callback never got "foo" before wait() returned (Linux unit 8.4, 8.2, 2 runs); cause unconfirmed; gate: pass
+- Notes: watch: on hold 2026-11-30 (fix-32). No upstream fix after 10-15 touches the read path; 0 failures in 372 later 8.2 unit runs (weak: ~1.1 expected). Only hypothesis: final non-blocking read in updateStatus() after exit returns nothing and close() drops the output; no natural trigger found, no repro. Natural loops 0/14000 (PHP 8.3, CPU load). If it recurs: read the full job log first.
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
