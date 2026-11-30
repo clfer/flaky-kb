@@ -194960,17 +194960,23 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c": {
-  "board": "",
+  "board": "fix-23",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "a8d3bad95"
+   },
+   "merged_at": "2026-10-04T14:41:16Z",
+   "pr": 66608
+  },
   "id": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c",
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall",
   "kind": "test",
   "links": [],
-  "notes": "new: incremental read loop never collects \"012\" within 30 s on Windows x86 8.2, 09-06..10-03 (16 occ.); cause unconfirmed (pipe read on Windows); gate: pass",
+  "notes": "Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loaded Windows runner). Reached 8.2 via a8d3bad95 (10-04). All 16 failing SHAs predate it and still had the 3 s limit (the triage \"30 s\" was the post-fix value); 0 failures in 624 Windows 8.2 push runs 10-04..11-29.",
   "occurrences": [
    {
     "branch": "8.2",
@@ -195149,10 +195155,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-23",
   "reason": "passed on re-run (same commit)",
   "sig": "9388e36c",
-  "status": "triaged"
+  "status": "wontfix"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorEndsAfterWaitUntilTimedOut#1e4a200d": {
   "board": "",
