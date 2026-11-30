@@ -19127,7 +19127,7 @@
  "Symfony\\UX\\Toolkit\\Tests\\Installer\\InstallerTest::testAsksWithTheRewrittenContents#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Toolkit",
   "fix_check": {},
   "fixed_by": {},
@@ -19135,7 +19135,7 @@
   "key": "Symfony\\UX\\Toolkit\\Tests\\Installer\\InstallerTest::testAsksWithTheRewrittenContents",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "toolkit-install-dirs PR only, Windows path separators; caused by the PR",
   "occurrences": [
    {
     "branch": "toolkit-install-dirs",
@@ -19185,12 +19185,12 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Toolkit\\Tests\\Installer\\SubDirectoryInstallationTest::testEveryReferenceResolvesOnceTheKitIsInstalledInSubDirectories#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Toolkit",
   "fix_check": {},
   "fixed_by": {},
@@ -19198,7 +19198,7 @@
   "key": "Symfony\\UX\\Toolkit\\Tests\\Installer\\SubDirectoryInstallationTest::testEveryReferenceResolvesOnceTheKitIsInstalledInSubDirectories",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "toolkit-install-dirs PR only, Windows unresolved references; caused by the PR",
   "occurrences": [
    {
     "branch": "toolkit-install-dirs",
@@ -19248,7 +19248,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Toolkit\\Tests\\Kit\\KitFactoryTest::testShouldRejectKitWithRecipeEscapingItsDirectory#d9863bd5": {
   "board": "",
@@ -39975,7 +39975,7 @@
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark#a4325c4d": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": null,
   "fix_check": {},
   "fixed_by": {},
@@ -39983,7 +39983,7 @@
   "key": "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "screenshot diff on 2 PR branches only (Playwright bump, kit change), no retry evidence; likely PR-caused",
   "occurrences": [
    {
     "branch": "fix/toolkit-shadcn-nova",
@@ -40011,7 +40011,7 @@
   "owner": "",
   "reason": "fails intermittently on 2 unrelated commits over 3 days",
   "sig": "a4325c4d",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default light#a4325c4d": {
   "board": "",
@@ -42784,13 +42784,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "cd46c041"
+   }
+  },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)#7a15d8f1",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)",
   "kind": "retried",
   "links": [],
-  "notes": "",
+  "notes": "focus given while popup still visibility:hidden (section 6 focus-vs-visibility-transition family); fixed upstream #4071 (cd46c041, 2026-10-12); gate: pass",
   "occurrences": [
    {
     "branch": "fix/toolkit-shadcn-overlay-close",
@@ -42818,20 +42825,27 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "7a15d8f1",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)#7a15d8f1": {
   "board": "",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "cd46c041"
+   }
+  },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)#7a15d8f1",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)",
   "kind": "retried",
   "links": [],
-  "notes": "",
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "occurrences": [
    {
     "branch": "3.x",
@@ -42848,7 +42862,7 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "7a15d8f1",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (dark)#06fffb27": {
   "board": "",
@@ -43131,7 +43145,7 @@
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)",
   "kind": "retried",
   "links": [],
-  "notes": "",
+  "notes": "new: screenshot diff passed on Playwright retry, 1 PR-branch occurrence 2026-10-09, none since; cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "fix/toolkit-shadcn-nova",
@@ -43148,7 +43162,7 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "a4325c4d",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (light)#a4325c4d": {
   "board": "",
@@ -43185,13 +43199,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "cd46c041"
+   }
+  },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#7a15d8f1",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "occurrences": [
    {
     "branch": "3.x",
@@ -43241,7 +43262,7 @@
   "owner": "",
   "reason": "fails intermittently on 4 unrelated commits over 10 days",
   "sig": "7a15d8f1",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#a4325c4d": {
   "board": "",
@@ -43608,13 +43629,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "70c016c6"
+   }
+  },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "sub-pixel text antialias screenshot (see light); fixed upstream #4096 (70c016c6); gate: pass",
   "occurrences": [
    {
     "branch": "bump-tooling-dependencies",
@@ -43895,20 +43923,27 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)#a4325c4d": {
   "board": "",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "70c016c6"
+   }
+  },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "sub-pixel text antialias: panel at fractional x (204.156) renders 2 ways, ~118 px diff since Playwright 1.64; fixed upstream #4096 (70c016c6, 2026-10-19), 0 occurrences after; gate: pass",
   "occurrences": [
    {
     "branch": "bump-tooling-dependencies",
@@ -44189,20 +44224,27 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)#a4325c4d": {
   "board": "",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "70c016c6"
+   }
+  },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)",
   "kind": "retried",
   "links": [],
-  "notes": "",
+  "notes": "sub-pixel text antialias screenshot; fixed upstream #4096 (70c016c6); gate: pass",
   "occurrences": [
    {
     "branch": "toolkit-shadcn-direction",
@@ -44263,20 +44305,27 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "a4325c4d",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)#a4325c4d": {
   "board": "",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "70c016c6"
+   }
+  },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "sub-pixel text antialias screenshot; fixed upstream #4096 (70c016c6); gate: pass",
   "occurrences": [
    {
     "branch": "bump-tooling-dependencies",
@@ -44546,7 +44595,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/questionnaire › selects a choice with its shortcut key (dark)#a4325c4d": {
   "board": "",
@@ -45374,13 +45423,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "cd46c041"
+   }
+  },
   "id": "src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup#7a15d8f1",
   "key": "src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup",
   "kind": "retried",
   "links": [],
-  "notes": "",
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "occurrences": [
    {
     "branch": "fix/toolkit-shadcn-nova",
@@ -45397,7 +45453,7 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "7a15d8f1",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › closes on Tab#7a15d8f1": {
   "board": "",
@@ -45434,13 +45490,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "cd46c041"
+   }
+  },
   "id": "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item#7a15d8f1",
   "key": "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "occurrences": [
    {
     "branch": "3.x",
@@ -45479,7 +45542,7 @@
   "owner": "",
   "reason": "fails intermittently on 3 unrelated commits over 12 days",
   "sig": "7a15d8f1",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › closes on Escape and gives the focus back to the trigger without reopening#7a15d8f1": {
   "board": "ux-03",
@@ -45569,13 +45632,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "cd46c041"
+   }
+  },
   "id": "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d",
   "key": "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "fake clock kept running in real time, delay elapsed between assertions on slow runner; fixed upstream #4071 (cd46c041, clock paused); gate: pass",
   "occurrences": [
    {
     "branch": "fix/toolkit-shadcn-overlay-close",
@@ -45614,7 +45684,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "7e61482d",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/kits/shadcn/sidebar/tests/sidebar.spec.ts › shadcn/sidebar › closes the mobile sheet on Escape and gives focus back to the trigger#7e61482d": {
   "board": "",

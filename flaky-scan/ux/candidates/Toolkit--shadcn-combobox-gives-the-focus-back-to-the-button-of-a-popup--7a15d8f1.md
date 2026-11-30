@@ -7,7 +7,7 @@
 | test | `src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup` |
 | signature | `7a15d8f1` (entry id `src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup#7a15d8f1`) |
 | class | flaky (passed on Playwright retry (listed as flaky)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | fix/toolkit-shadcn-nova |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

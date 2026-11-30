@@ -7,7 +7,7 @@
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#a4325c4d`) |
 | class | flaky (passed on Playwright retry (listed as flaky)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | fix/toolkit-shadcn-nova |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: screenshot diff passed on Playwright retry, 1 PR-branch occurrence 2026-10-09, none since; cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

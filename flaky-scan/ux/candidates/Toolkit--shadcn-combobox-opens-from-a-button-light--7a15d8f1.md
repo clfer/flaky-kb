@@ -7,7 +7,7 @@
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)` |
 | signature | `7a15d8f1` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)#7a15d8f1`) |
 | class | flaky (passed on Playwright retry (listed as flaky)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

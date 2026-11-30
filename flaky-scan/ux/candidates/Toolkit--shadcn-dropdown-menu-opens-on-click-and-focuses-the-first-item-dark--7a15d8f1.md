@@ -7,7 +7,7 @@
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)` |
 | signature | `7a15d8f1` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#7a15d8f1`) |
 | class | flaky (fails intermittently on 4 unrelated commits over 10 days) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, fix_comment_parsing |
@@ -24,7 +24,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

@@ -7,7 +7,7 @@
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)` |
 | signature | `7a15d8f1` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)#7a15d8f1`) |
 | class | flaky (passed on Playwright retry (listed as flaky)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | feat_add_shadcn_command, fix/toolkit-shadcn-overlay-close |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: focus given while popup still visibility:hidden (section 6 focus-vs-visibility-transition family); fixed upstream #4071 (cd46c041, 2026-10-12); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

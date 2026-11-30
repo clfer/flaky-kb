@@ -6,8 +6,8 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark#a4325c4d`) |
-| class | flaky (fails intermittently on 2 unrelated commits over 3 days) |
-| status | new |
+| class | unknown (fails intermittently on 2 unrelated commits over 3 days) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | bump-tooling-dependencies, fix/toolkit-shadcn-nova |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: screenshot diff on 2 PR branches only (Playwright bump, kit change), no retry evidence; likely PR-caused
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

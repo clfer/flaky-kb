@@ -7,7 +7,7 @@
 | test | `src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover` |
 | signature | `7e61482d` (entry id `src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, feat_add_shadcn_command, fix/toolkit-shadcn-overlay-close |
@@ -23,7 +23,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: fake clock kept running in real time, delay elapsed between assertions on slow runner; fixed upstream #4071 (cd46c041, clock paused); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

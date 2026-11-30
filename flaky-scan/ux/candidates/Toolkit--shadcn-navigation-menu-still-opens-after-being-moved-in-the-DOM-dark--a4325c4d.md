@@ -7,7 +7,7 @@
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)#a4325c4d`) |
 | class | flaky (passed on Playwright retry (listed as flaky)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, fix-toolkit-preview-strict-imports, toolkit-shadcn-direction, toolkit-shadcn-message-scroller |
@@ -25,7 +25,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: sub-pixel text antialias screenshot; fixed upstream #4096 (70c016c6); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

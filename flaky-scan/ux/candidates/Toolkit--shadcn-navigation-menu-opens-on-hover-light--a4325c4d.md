@@ -7,7 +7,7 @@
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)#a4325c4d`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, bump-tooling-dependencies, dependabot/github_actions/github-actions-340ec64fea, dependabot/npm_and_yarn/npm-dev-dependencies-c0c786330b, feat/toolkit-common-sortable, feat/toolkit-component-dir, feat/toolkit-shadcn-code-block, feat/toolkit-shadcn-trace, fix-component-stack-unbalanced, fix-toolkit-preview-strict-imports, gitignore-vitest, perf/scope-live-component-listeners, sonner-csp-pointer-events, toolkit-shadcn-direction, toolkit-shadcn-message-scroller |
@@ -45,7 +45,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: sub-pixel text antialias: panel at fractional x (204.156) renders 2 ways, ~118 px diff since Playwright 1.64; fixed upstream #4096 (70c016c6, 2026-10-19), 0 occurrences after; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
