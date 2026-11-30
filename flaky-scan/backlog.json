@@ -190531,17 +190531,23 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testLazy#91daeb2f": {
-  "board": "",
+  "board": "fix-28",
   "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "f2b22d234"
+   },
+   "merged_at": "2026-09-11T07:23:58Z",
+   "pr": 65988
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testLazy#91daeb2f",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testLazy",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -190555,10 +190561,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-28",
   "reason": "single occurrence, no flaky signature",
   "sig": "91daeb2f",
-  "status": "new"
+  "status": "wontfix"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testMalformedDelayedMessageDoesNotBlockTheTransport#1a70fb86": {
   "board": "",
@@ -190723,17 +190729,23 @@
   "status": "new"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#3bb70e0d": {
-  "board": "",
+  "board": "fix-28",
   "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "f2b22d234"
+   },
+   "merged_at": "2026-09-11T07:23:58Z",
+   "pr": 65988
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#3bb70e0d",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -190747,23 +190759,29 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-28",
   "reason": "single occurrence, no flaky signature",
   "sig": "3bb70e0d",
-  "status": "new"
+  "status": "wontfix"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#c7581ec4": {
-  "board": "",
+  "board": "fix-28",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "f2b22d234"
+   },
+   "merged_at": "2026-09-11T07:23:58Z",
+   "pr": 65988
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#c7581ec4",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck",
   "kind": "test",
   "links": [],
-  "notes": "new: \"Could not acknowledge redis message\" in testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck, Windows all-ext 8.2, 09-02..09-09; cause unconfirmed; gate: pass",
+  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -190832,10 +190850,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-28",
   "reason": "passed on re-run (same commit)",
   "sig": "c7581ec4",
-  "status": "triaged"
+  "status": "wontfix"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAckDeletesListedMessage#77ede551": {
   "board": "fix-19",
