@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testProjectIdSeparatesLocks` |
 | signature | `605a9ea1` (entry id `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testProjectIdSeparatesLocks#605a9ea1`) |
 | class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: likely SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

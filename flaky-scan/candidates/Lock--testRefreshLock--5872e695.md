@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testRefreshLock` |
 | signature | `5872e695` (entry id `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testRefreshLock#5872e695`) |
 | class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new pattern lock-expired-on-store: LockExpiredException "Failed to store" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

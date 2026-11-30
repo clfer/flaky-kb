@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testExpiration` |
 | signature | `2fa47e92` (entry id `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testExpiration#2fa47e92`) |
 | class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new pattern lock-expired-on-store: LockExpiredException "Failed to store" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Failed asserting that true is false.` on `isHit()` after `sleep(3)` in `CouchbaseCollectionAdapterTest::testDefaultLife → test-only: skip `testDefaultLifeTime` like Memcached/Redis/APCu; `testExpiration` override waits 4 s (fix #15)

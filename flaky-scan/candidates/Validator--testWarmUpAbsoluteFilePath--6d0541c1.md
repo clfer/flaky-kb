@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Validator\Tests\CacheWarmer\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath` |
 | signature | `6d0541c1` (entry id `Symfony\Component\Validator\Tests\CacheWarmer\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

@@ -6,8 +6,8 @@
 |---|---|
 | test | `Symfony\Bridge\Doctrine\Tests\Security\RememberMe\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest` |
 | signature | `6a3b58e7` (entry id `Symfony\Bridge\Doctrine\Tests\Security\RememberMe\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest#6a3b58e7`) |
-| class | flaky (filesystem timing) |
-| status | new |
+| class | unknown (filesystem timing) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: 2 failures in one run (same day, 7.4 Windows all-ext 11-01); no re-run evidence; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Failed asserting that false is true.` on `$cache->isFresh()` after a rebuild (Config, test with real `sleep()`) → test-only: `#[Group('time-sensitive')]` + ClockMock (product behaviour is the safe direction)

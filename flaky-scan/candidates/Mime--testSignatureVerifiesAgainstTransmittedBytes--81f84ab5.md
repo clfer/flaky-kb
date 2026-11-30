@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Mime\Tests\Crypto\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes` |
 | signature | `81f84ab5` (entry id `Symfony\Component\Mime\Tests\Crypto\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: gpg detach-sign "Corrupted protection" in PgpSignerTest, Linux unit 8.4, 2 runs; cause unconfirmed (shared GNUPGHOME?); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

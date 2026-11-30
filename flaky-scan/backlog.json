@@ -945,7 +945,7 @@
   "key": "FATAL src/Symfony/Component/Validator/Constraints/DateTimeValidator.php",
   "kind": "fatal",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext, before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -962,7 +962,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "1e9599da",
-  "status": "new"
+  "status": "triaged"
  },
  "FATAL src/Symfony/Component/Validator/Constraints/EmailValidator.php#0b194c5d": {
   "board": "",
@@ -2927,7 +2927,7 @@
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest#6a3b58e7": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": null,
   "fix_check": {},
   "fixed_by": {},
@@ -2935,7 +2935,7 @@
   "key": "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "2 failures in one run (same day, 7.4 Windows all-ext 11-01); no re-run evidence; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -2963,12 +2963,12 @@
   "owner": "",
   "reason": "filesystem timing",
   "sig": "6a3b58e7",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequestWithASeriesGeneratedByTheHandler#6a3b58e7": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": null,
   "fix_check": {},
   "fixed_by": {},
@@ -2976,7 +2976,7 @@
   "key": "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequestWithASeriesGeneratedByTheHandler",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "2 failures in one run (same day, 7.4 Windows all-ext 11-01); no re-run evidence; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -3004,7 +3004,7 @@
   "owner": "",
   "reason": "filesystem timing",
   "sig": "6a3b58e7",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Validator\\Constraints\\UniqueEntityValidatorTest::testValidateUniquenessWithCustomDoctrineTypeValue#f679476f": {
   "board": "",
@@ -186367,7 +186367,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testExpiration",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -186395,7 +186395,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "2fa47e92",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
   "board": "",
@@ -186408,7 +186408,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -186436,7 +186436,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "5872e695",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration#bcce262e": {
   "board": "",
@@ -186449,7 +186449,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "7.4",
@@ -186499,7 +186499,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "bcce262e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#0796db64": {
   "board": "",
@@ -186553,7 +186553,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -186581,7 +186581,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "f2a26e13",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
   "board": "",
@@ -186594,7 +186594,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -186666,7 +186666,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "bcce262e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\RedisArrayStoreTest::testExpiration#4ca529a3": {
   "board": "",
@@ -186709,7 +186709,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testProjectIdSeparatesLocks",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "likely SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -186737,7 +186737,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "605a9ea1",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#44bdbf60": {
   "board": "",
@@ -186750,7 +186750,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -186789,7 +186789,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "44bdbf60",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#ce8af4fc": {
   "board": "",
@@ -186802,7 +186802,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -186863,7 +186863,7 @@
   "owner": "",
   "reason": "fails in 4 jobs of the same commit",
   "sig": "ce8af4fc",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Mailer\\Bridge\\Cloudflare\\Tests\\Transport\\CloudflareApiTransportTest::testToString#6472241f": {
   "board": "",
@@ -193898,7 +193898,7 @@
   "key": "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -193937,7 +193937,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "04472eea",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "",
@@ -193950,7 +193950,7 @@
   "key": "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: gpg detach-sign \"Corrupted protection\" in PgpSignerTest, Linux unit 8.4, 2 runs; cause unconfirmed (shared GNUPGHOME?); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -193978,7 +193978,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "81f84ab5",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Header\\HeadersTest::testInvalidHeaderNameIsRejected#f74240ef": {
   "board": "",
@@ -194565,7 +194565,7 @@
   "key": "Symfony\\Component\\Mime\\Tests\\Part\\MessagePartTest::testSerialize",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "message date vs clock in MessagePartTest::testSerialize: already fixed upstream by c8c6b2de6 (2026-10-19); gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -194626,7 +194626,7 @@
   "owner": "",
   "reason": "fails in 4 jobs of the same commit",
   "sig": "972074b4",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Notifier\\Bridge\\Mailjet\\Tests\\MailjetTransportFactoryTest::testIncompleteDsnException#b68cb51a": {
   "board": "",
@@ -205620,7 +205620,7 @@
   "key": "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -205637,7 +205637,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "6d0541c1",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Validator\\Tests\\DependencyInjection\\AttributeMetadataPassTest::testProcessTracksTheFilesOfInspectedClassesAndOfTheirTraits#aa6a5d28": {
   "board": "",

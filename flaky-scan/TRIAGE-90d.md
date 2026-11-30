@@ -11,6 +11,7 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | 4 | Messenger (AmpSql, Redis) | 15 | 15 | 0 | 0 |
 | 6 | FrameworkBundle, SecurityBundle | 15 | 12 | 0 | 3 |
 | 7 | Process, Cache, HttpKernel | 15 | 15 | 0 | 0 |
+| 8 | Lock, Mime, Validator, Doctrine bridge | 15 | 13 | 0 | 2 |
 
 ## Gate pass, new pattern (next fix candidates)
 | key | occ. | branches | cause | fix direction |
@@ -27,5 +28,7 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | `TIMEOUT src/Symfony/Component/Cache#56d3c949` | 18 | 7.4, 8.1, 8.2 | the whole Cache suite times out in Windows all-extensions (no test named), to 10-02 | find the hanging test from a full log; check recurrence |
 | `Process\Tests\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c` | 2 | 8.2 | callback never got `foo` before `wait()` returned, Linux unit (8.4); cause unconfirmed | investigate if it recurs |
 | `HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858` | 2 | 8.2 | `X-RateLimit-Reset` differs by 1 s between two calls of one fixed window (09-08..13); test still uses `assertSame` | compare the reset with a 1 s delta |
+| `Lock\Tests\Store\{Pdo,DoctrineDbal}StoreTest::{testSetExpiration,testExpiration,testRefreshLock}` (4 entries) | 2-6 each, 14 total | 7.4, 8.2 | `LockExpiredException: Failed to store` from `checkNotExpired()` after `putOffExpiration()`, mostly Windows all-extensions (one high-deps); needs a stall >= the TTL between `reduceLifetime()` and the check; cause unconfirmed | probe with an injected delay in `putOffExpiration()` before changing the TTLs |
+| `Mime\Tests\Crypto\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5` | 2 | 8.2 | gpg detach-sign `Corrupted protection`, Linux unit (8.4); cause unconfirmed | check for a shared `GNUPGHOME` between tests |
 
-Already fixed upstream (gate pass, no action): AmpSql `testDelayedDelivery` (16b341382, 10-04); Amp first-request idle timeouts (c88591f96, 10-04: amphp/dns PowerShell warm-up); `CachingHttpClientTest` sleep(61) (694c35889, 10-03); `testHttp2WithPriorKnowledge` did not listen on port (#68183); FrameworkBundle opcache class-table corruption (#68270) and RecursiveDirectoryIterator race (no `Fixtures/var` writer left on 8.2); `ResponseCacheStrategyTest` second boundary (22b9348a5, 10-18); Process trivial-child timeouts (#68211).
+Already fixed upstream (gate pass, no action): AmpSql `testDelayedDelivery` (16b341382, 10-04); Amp first-request idle timeouts (c88591f96, 10-04: amphp/dns PowerShell warm-up); `CachingHttpClientTest` sleep(61) (694c35889, 10-03); `testHttp2WithPriorKnowledge` did not listen on port (#68183); FrameworkBundle opcache class-table corruption (#68270) and RecursiveDirectoryIterator race (no `Fixtures/var` writer left on 8.2); `ResponseCacheStrategyTest` second boundary (22b9348a5, 10-18); Process trivial-child timeouts (#68211); `SemaphoreStoreTest` system-wide semaphore count (88a6359ad, 10-19); `MessagePartTest::testSerialize` date (c8c6b2de6, 10-19).
