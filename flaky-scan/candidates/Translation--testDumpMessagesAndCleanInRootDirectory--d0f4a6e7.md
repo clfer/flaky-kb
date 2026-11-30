@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory` |
 | signature | `d0f4a6e7` (entry id `Symfony\Component\Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: mkdir under temp dir fails (parent missing) in TranslationExtractCommandTest, Windows x86 8.2, 2 runs; shared temp dir removed by another suite?; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

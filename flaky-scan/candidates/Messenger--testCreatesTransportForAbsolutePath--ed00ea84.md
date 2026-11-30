@@ -29,7 +29,7 @@
 - Notes: new pattern amp-sqlite-spawn: Amp SqlConnectionException "Could not start the SQLite child process: Starting the process failed", Windows x86 minimal-exts, before #68211 parallel cap (b78cc10dc); fix: check recurrence after b78cc10dc, else retry/longer start in Connection::setup; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `SqlConnectionException: Could not start the SQLite child process: Starting the process failed` (`Could not set up the A → environmental, likely covered by #68211 (b78cc10dc); if it recurs after that, retry the spawn in `Connection::setup()` (
 
 ## Worker brief
 

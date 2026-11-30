@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Messenger\Tests\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask` |
 | signature | `263da791` (entry id `Symfony\Component\Messenger\Tests\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 8.2, ? |
@@ -26,7 +26,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask gets [1,1] not [2,2] (parallel children split the batch), Linux unit 8.2, 6 runs to 10-12; parallel worker fixes landed 11-08..10, check recurrence; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it

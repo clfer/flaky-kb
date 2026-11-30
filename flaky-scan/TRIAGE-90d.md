@@ -12,6 +12,10 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | 6 | FrameworkBundle, SecurityBundle | 15 | 12 | 0 | 3 |
 | 7 | Process, Cache, HttpKernel | 15 | 15 | 0 | 0 |
 | 8 | Lock, Mime, Validator, Doctrine bridge | 15 | 13 | 0 | 2 |
+| 5+9 | Messenger core; Ldap, VarDumper, DI, Routing, BrowserKit, AssetMapper, Console, OptionsResolver, PropertyInfo, Translation | 15 | 14 | 0 | 1 |
+| **total** | | **113** | **103** | **4** | **6** |
+
+KNOWLEDGE.md section 6 rows added (new patterns on >= 2 entries): AmpSql SQLite child spawn, `RedisListableIntegrationTest` went away, Lock `LockExpiredException` on store.
 
 ## Gate pass, new pattern (next fix candidates)
 | key | occ. | branches | cause | fix direction |
@@ -30,5 +34,7 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | `HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858` | 2 | 8.2 | `X-RateLimit-Reset` differs by 1 s between two calls of one fixed window (09-08..13); test still uses `assertSame` | compare the reset with a 1 s delta |
 | `Lock\Tests\Store\{Pdo,DoctrineDbal}StoreTest::{testSetExpiration,testExpiration,testRefreshLock}` (4 entries) | 2-6 each, 14 total | 7.4, 8.2 | `LockExpiredException: Failed to store` from `checkNotExpired()` after `putOffExpiration()`, mostly Windows all-extensions (one high-deps); needs a stall >= the TTL between `reduceLifetime()` and the check; cause unconfirmed | probe with an injected delay in `putOffExpiration()` before changing the TTLs |
 | `Mime\Tests\Crypto\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5` | 2 | 8.2 | gpg detach-sign `Corrupted protection`, Linux unit (8.4); cause unconfirmed | check for a shared `GNUPGHOME` between tests |
+| `Messenger\Tests\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791` | 6 | 8.2 | gets `[1, 1]` instead of `[2, 2]`: the parallel children split the batch, Linux unit jobs to 10-12 | check recurrence after the parallel-worker fixes of 11-08..10, then make the batch assignment deterministic |
+| `Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7` | 2 | 8.2 | `Failed to create` a dir under the temp dir (parent missing), Windows x86; the test dir comes from `tempnam()`, cause unconfirmed | investigate if it recurs |
 
-Already fixed upstream (gate pass, no action): AmpSql `testDelayedDelivery` (16b341382, 10-04); Amp first-request idle timeouts (c88591f96, 10-04: amphp/dns PowerShell warm-up); `CachingHttpClientTest` sleep(61) (694c35889, 10-03); `testHttp2WithPriorKnowledge` did not listen on port (#68183); FrameworkBundle opcache class-table corruption (#68270) and RecursiveDirectoryIterator race (no `Fixtures/var` writer left on 8.2); `ResponseCacheStrategyTest` second boundary (22b9348a5, 10-18); Process trivial-child timeouts (#68211); `SemaphoreStoreTest` system-wide semaphore count (88a6359ad, 10-19); `MessagePartTest::testSerialize` date (c8c6b2de6, 10-19).
+Already fixed upstream (gate pass, no action): AmpSql `testDelayedDelivery` (16b341382, 10-04); Amp first-request idle timeouts (c88591f96, 10-04: amphp/dns PowerShell warm-up); `CachingHttpClientTest` sleep(61) (694c35889, 10-03); `testHttp2WithPriorKnowledge` did not listen on port (#68183); FrameworkBundle opcache class-table corruption (#68270) and RecursiveDirectoryIterator race (no `Fixtures/var` writer left on 8.2); `ResponseCacheStrategyTest` second boundary (22b9348a5, 10-18); Process trivial-child timeouts (#68211); `SemaphoreStoreTest` system-wide semaphore count (88a6359ad, 10-19); `MessagePartTest::testSerialize` date (c8c6b2de6, 10-19); `CurlCasterTest` live HTTP (35bbda97f, 10-25); `FFICasterTest` buffer over-read (5185bff49, 09-25).

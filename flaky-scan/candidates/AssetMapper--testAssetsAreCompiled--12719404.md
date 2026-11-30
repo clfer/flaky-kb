@@ -7,7 +7,7 @@
 | test | `Symfony\Component\AssetMapper\Tests\Command\AssetMapperCompileCommandTest::testAssetsAreCompiled` |
 | signature | `12719404` (entry id `Symfony\Component\AssetMapper\Tests\Command\AssetMapperCompileCommandTest::testAssetsAreCompiled#12719404`) |
 | class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

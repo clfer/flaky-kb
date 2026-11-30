@@ -7,7 +7,7 @@
 | test | `FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php` |
 | signature | `1e9599da` (entry id `FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php#1e9599da`) |
 | class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: opcache class-table corruption, 7.4 x86 all-ext, before c912ac79 (#68270): already fixed in CI; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

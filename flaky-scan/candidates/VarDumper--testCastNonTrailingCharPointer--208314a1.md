@@ -7,7 +7,7 @@
 | test | `Symfony\Component\VarDumper\Tests\Caster\FFICasterTest::testCastNonTrailingCharPointer` |
 | signature | `208314a1` (entry id `Symfony\Component\VarDumper\Tests\Caster\FFICasterTest::testCastNonTrailingCharPointer#208314a1`) |
 | class | flaky (fails intermittently on 2 unrelated commits over 6 days) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 8.1, 8.2, ? |
@@ -28,7 +28,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

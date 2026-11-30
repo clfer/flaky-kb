@@ -590,7 +590,7 @@
   "key": "FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php",
   "kind": "fatal",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext, before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -618,7 +618,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "1e9599da",
-  "status": "new"
+  "status": "triaged"
  },
  "FATAL src/Symfony/Component/DependencyInjection/Loader/FileLoader.php#1e9599da": {
   "board": "",
@@ -841,7 +841,7 @@
   "key": "FATAL src/Symfony/Component/Routing/Loader/ContainerLoader.php",
   "kind": "fatal",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext, before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -858,7 +858,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "1e9599da",
-  "status": "new"
+  "status": "triaged"
  },
  "FATAL src/Symfony/Component/Security/Http/Tests/EventListener/IsGrantedAttributeListenerTest.php#aa6a6e6e": {
   "board": "",
@@ -1561,7 +1561,7 @@
   "key": "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest",
   "kind": "phpunit-error",
   "links": [],
-  "notes": "",
+  "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -1578,7 +1578,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "68f739e9",
-  "status": "new"
+  "status": "triaged"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#8e76eb62": {
   "board": "",
@@ -157672,7 +157672,7 @@
   "key": "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testAssetsAreCompiled",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -157700,7 +157700,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "12719404",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testAssetsAreCompiled#84bfc195": {
   "board": "",
@@ -165294,7 +165294,7 @@
   "key": "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "single run: extra progress redraw in SymfonyStyleTest::testOutputProgressIterate on slow Windows runner (timing-based redraw); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -165311,7 +165311,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "972074b4",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#36235685": {
   "board": "",
@@ -185415,7 +185415,7 @@
   "key": "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -185432,7 +185432,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "67fbc46b",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#919219f8": {
   "board": "",
@@ -185445,7 +185445,7 @@
   "key": "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -185462,7 +185462,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "919219f8",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\DependencyInjection\\ConfigurationTest::testValidLockConfiguration#8e5b4f69": {
   "board": "",
@@ -192358,7 +192358,7 @@
  "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus#263da791": {
   "board": "",
   "classification": "real",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Symfony/Component/Messenger",
   "fix_check": {},
   "fixed_by": {},
@@ -192366,7 +192366,7 @@
   "key": "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "5 runs in 2 days (10-03..04) in unit (8.4, low-deps) 8.2 only: likely breakage during the Messenger batch work; gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -192427,7 +192427,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testFailureOfATransportThatDoesNotSignIsSignedAsUnverifiedByAFailureTransportThatSignsEveryMessage#38295ef2": {
   "board": "",
@@ -193558,7 +193558,7 @@
   "key": "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testDifferentBatchSizesDoNotAcknowledgeMessagesBeforeAllHandlersFinish",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "single run, ack counts [0,2,2] vs [0,0,2] in unit (8.6); gate: fail",
   "occurrences": [
    {
     "branch": "?",
@@ -193575,7 +193575,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791": {
   "board": "",
@@ -193588,7 +193588,7 @@
   "key": "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask gets [1,1] not [2,2] (parallel children split the batch), Linux unit 8.2, 6 runs to 10-12; parallel worker fixes landed 11-08..10, check recurrence; gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -193660,7 +193660,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\AddressTest::testConstructorWithACommentAfterADomainLiteral#b37eec54": {
   "board": "",
@@ -194710,7 +194710,7 @@
   "key": "Symfony\\Component\\OptionsResolver\\Tests\\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -194738,7 +194738,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "048c620e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c": {
   "board": "",
@@ -196006,7 +196006,7 @@
   "key": "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -196023,7 +196023,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "58675804",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#98f162cf": {
   "board": "",
@@ -203753,7 +203753,7 @@
   "key": "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: mkdir under temp dir fails (parent missing) in TranslationExtractCommandTest, Windows x86 8.2, 2 runs; shared temp dir removed by another suite?; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -203781,7 +203781,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "d0f4a6e7",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslationBundleTest::testLocaleSwitcherServiceRegistered#a667ef65": {
   "board": "",
@@ -205795,7 +205795,7 @@
   "key": "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "live http://example.com in CurlCasterTest: already fixed upstream by 35bbda97f (2026-10-25); gate: pass",
   "occurrences": [
    {
     "branch": "8.1",
@@ -205900,7 +205900,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "208314a1",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
   "board": "",
@@ -205913,7 +205913,7 @@
   "key": "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -206007,7 +206007,7 @@
   "owner": "",
   "reason": "fails intermittently on 2 unrelated commits over 6 days",
   "sig": "208314a1",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\ResourceCasterTest::testCastCurlIsDeprecated#23ef04f1": {
   "board": "",

@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Console\Tests\Style\SymfonyStyleTest::testOutputProgressIterate` |
 | signature | `972074b4` (entry id `Symfony\Component\Console\Tests\Style\SymfonyStyleTest::testOutputProgressIterate#972074b4`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: single run: extra progress redraw in SymfonyStyleTest::testOutputProgressIterate on slow Windows runner (timing-based redraw); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Failed asserting that two strings are equal.` in `Console\…\ProcessHelperTest::testVariousProcessRuns` (ERR/OUT data se → already fixed on 6.4+ by 36a715307f (2025-09-25, compares sorted lines); 5.4 needs a backport of it (on hold, 5.4-only)

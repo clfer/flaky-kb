@@ -25,7 +25,7 @@
 - Notes: new pattern lock-expired-on-store: LockExpiredException "Failed to store" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `LockExpiredException: Failed to store the "…" lock.` from `checkNotExpired()` after `putOffExpiration()` in `PdoStoreTe → probe with an injected delay in `putOffExpiration()` before changing TTLs
 
 ## Worker brief
 

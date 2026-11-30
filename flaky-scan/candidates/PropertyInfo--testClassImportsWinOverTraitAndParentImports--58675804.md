@@ -7,7 +7,7 @@
 | test | `Symfony\Component\PropertyInfo\Tests\Extractor\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports` |
 | signature | `58675804` (entry id `Symfony\Component\PropertyInfo\Tests\Extractor\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports#58675804`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

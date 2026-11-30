@@ -7,7 +7,7 @@
 | test | `Symfony\Component\VarDumper\Tests\Caster\CurlCasterTest::testCastCurl` |
 | signature | `208314a1` (entry id `Symfony\Component\VarDumper\Tests\Caster\CurlCasterTest::testCastCurl#208314a1`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 7.4, 8.1, 8.2, ? |
@@ -29,7 +29,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: live http://example.com in CurlCasterTest: already fixed upstream by 35bbda97f (2026-10-25); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

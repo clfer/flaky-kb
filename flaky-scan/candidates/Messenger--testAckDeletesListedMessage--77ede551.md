@@ -39,7 +39,7 @@
 - Notes: new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with "Redis server went away", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `RedisException: Redis server went away` at `tearDown()` `del` in **all 6** `RedisListableIntegrationTest` tests, Window → investigate before fixing; flaky, not a branch breakage (green runs in between)
 
 ## Worker brief
 
