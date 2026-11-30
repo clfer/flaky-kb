@@ -8,8 +8,8 @@
 | signature | `256e1e0f` (entry id `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f`) |
 | class | flaky (fails intermittently on 4 unrelated commits over 23 days) |
 | status | triaged |
-| owner | — |
-| board record | — (not picked) |
+| owner | ux-07 fixer |
+| board record | ux-07 |
 | branches | 3.x, feat/ux-breadcrumb, fix/uuid-id-array-dehydrate, toolkit-spec-shadcn-date-picker |
 | first / last seen | 2026-09-29 / 2026-10-22 |
 
@@ -24,7 +24,7 @@
 
 ## Notes, links and fix status
 
-- Notes: new: after Lyon marker click the popup still shows Paris (map.test.ts:67), 4 commits incl. 3.x, none since 2026-10-22; cause unconfirmed; gate: pass
+- Notes: watch: CI logs (3 chrome-lowest jobs) show the only popup still 'Capital of France×' 5 s after markers.nth(1).click(): Leaflet ignored the click entirely (no preclick, which would close Paris). Not reproduced: 0/80+ on a static harness (Chrome 130 and 146, CPU throttle up to 20x, delayed leaflet.css). Injections ruled out: slow autopan (Playwright waits for a stable marker); big pan on marker focus (Leaflet 1.9 autoPanOnFocus) gives a different failure (click retargeted to the container, Paris closes, count 0). Remaining routes in Leaflet: _isClickDisabled (target inside a popup/control) or _draggableMoved. No upstream fix; PR runs only test affected packages since 6f14354f (10-27), so 'none since 10-22' is weak evidence. Real e2e app not run: deb.debian.org blocked here (PHP 8.4 image). Next failure: keep the Playwright trace/video.
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
