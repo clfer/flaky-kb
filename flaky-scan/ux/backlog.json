@@ -6385,8 +6385,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "b80f89be"
-   }
+    "3.x": "eef64845"
+   },
+   "merged_at": "2026-11-11T10:19:29+01:00",
+   "pr": 4244
   },
   "id": "Symfony\\UX\\Css\\Tests\\Reference\\ReferenceDumperTest::testPhpStanReadsTheReference#25841491",
   "key": "Symfony\\UX\\Css\\Tests\\Reference\\ReferenceDumperTest::testPhpStanReadsTheReference",
@@ -6739,7 +6741,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "25841491",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\UX\\DataTable\\Tests\\DataTableFactoryTest::testAcceptsIterablesQueryBuildersAndQueries#8e2c697b": {
   "board": "",
@@ -38043,8 +38045,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "3882834c"
-   }
+    "3.x": "bf9375fd"
+   },
+   "merged_at": "2026-09-19T09:27:33+02:00",
+   "pr": 3888
   },
   "id": "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#256e1e0f",
   "key": "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map",
@@ -38155,7 +38159,7 @@
   "owner": "",
   "reason": "fails intermittently on 7 unrelated commits over 22 days",
   "sig": "256e1e0f",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "board": "",
@@ -42804,8 +42808,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "cd46c041"
-   }
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
   },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)#7a15d8f1",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)",
@@ -42839,7 +42845,7 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "7a15d8f1",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)#7a15d8f1": {
   "board": "",
@@ -42852,8 +42858,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "cd46c041"
-   }
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
   },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)#7a15d8f1",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)",
@@ -42876,7 +42884,7 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "7a15d8f1",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (dark)#06fffb27": {
   "board": "",
@@ -43219,8 +43227,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "cd46c041"
-   }
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
   },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#7a15d8f1",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)",
@@ -43276,7 +43286,7 @@
   "owner": "",
   "reason": "fails intermittently on 4 unrelated commits over 10 days",
   "sig": "7a15d8f1",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#a4325c4d": {
   "board": "",
@@ -43649,8 +43659,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "70c016c6"
-   }
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
   },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)",
@@ -43937,7 +43949,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)#a4325c4d": {
   "board": "",
@@ -43950,8 +43962,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "70c016c6"
-   }
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
   },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)",
@@ -44238,7 +44252,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)#a4325c4d": {
   "board": "",
@@ -44251,8 +44265,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "70c016c6"
-   }
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
   },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)",
@@ -44319,7 +44335,7 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "a4325c4d",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)#a4325c4d": {
   "board": "",
@@ -44332,8 +44348,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "70c016c6"
-   }
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
   },
   "id": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)#a4325c4d",
   "key": "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)",
@@ -44609,7 +44627,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "a4325c4d",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/questionnaire › selects a choice with its shortcut key (dark)#a4325c4d": {
   "board": "",
@@ -45443,8 +45461,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "cd46c041"
-   }
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
   },
   "id": "src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup#7a15d8f1",
   "key": "src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup",
@@ -45467,7 +45487,7 @@
   "owner": "",
   "reason": "passed on Playwright retry (listed as flaky)",
   "sig": "7a15d8f1",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › closes on Tab#7a15d8f1": {
   "board": "",
@@ -45510,8 +45530,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "cd46c041"
-   }
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
   },
   "id": "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item#7a15d8f1",
   "key": "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item",
@@ -45556,7 +45578,7 @@
   "owner": "",
   "reason": "fails intermittently on 3 unrelated commits over 12 days",
   "sig": "7a15d8f1",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › closes on Escape and gives the focus back to the trigger without reopening#7a15d8f1": {
   "board": "ux-03",
@@ -45652,8 +45674,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "cd46c041"
-   }
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
   },
   "id": "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d",
   "key": "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover",
@@ -45698,7 +45722,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "7e61482d",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Toolkit/kits/shadcn/sidebar/tests/sidebar.spec.ts › shadcn/sidebar › closes the mobile sheet on Escape and gives focus back to the trigger#7e61482d": {
   "board": "",
@@ -46026,8 +46050,10 @@
   },
   "fixed_by": {
    "commits": {
-    "3.x": "c4b69f9c"
-   }
+    "3.x": "894e3eb1"
+   },
+   "merged_at": "2026-11-16T07:40:03+01:00",
+   "pr": 4249
   },
   "id": "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652",
   "key": "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure",
@@ -47502,7 +47528,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "b860a652",
-  "status": "triaged"
+  "status": "fixed"
  },
  "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#d1047658": {
   "board": "",

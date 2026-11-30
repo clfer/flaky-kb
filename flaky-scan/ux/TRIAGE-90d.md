@@ -14,6 +14,9 @@ Gate pass = ≥ 2 occurrences, or passed on re-run / Playwright retry.
 | Icons, Css, DesignTokens, Turbo, Upload | 12 | 4 | 6 | 2 |
 | **total** | **42** | **21** | **15** | **6** |
 
+Status `fixed` (2026-11-30, merge commit on 3.x, no occurrence after it): 13 entries — navigation-menu screenshots ×4 (#4096), focus/timing ×6 (#4071), Css PHPStan (#4244), Google basic map (#3888), Turbo via Mercure (#4249). Turbo proxy stays `triaged` (watch).
+Leaflet info windows: user decision 2026-11-30, wait for a repeat (no fixer).
+
 Real = failure seen on one PR branch only (caused by that PR), or a dependency bump PR (Autocomplete Vitest, dependabot).
 Flaky with gate fail (single occurrence, no re-run): Leaflet `page.goto` 30 s timeouts on 3.x (3 entries), Icons `LockIconsCommandTest` (api.iconify.design idle timeout).
 
