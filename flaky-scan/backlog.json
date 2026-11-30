@@ -194126,7 +194126,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
-  "board": "",
+  "board": "fix-34",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Mime",
@@ -194136,7 +194136,7 @@
   "key": "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes",
   "kind": "test",
   "links": [],
-  "notes": "new: gpg detach-sign \"Corrupted protection\" in PgpSignerTest, Linux unit 8.4, 2 runs; cause unconfirmed (shared GNUPGHOME?); gate: pass",
+  "notes": "watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import+sign repro; 0 failures in 512 later 8.2 unit runs. On recurrence: get full gpg stderr + runner gpg version; see also Mailer testPgpMimeMessageSigningProcess#0e282aff",
   "occurrences": [
    {
     "branch": "8.2",
@@ -194161,7 +194161,7 @@
     "workflow": "unit-tests.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-34",
   "reason": "passed on re-run (same commit)",
   "sig": "81f84ab5",
   "status": "triaged"
