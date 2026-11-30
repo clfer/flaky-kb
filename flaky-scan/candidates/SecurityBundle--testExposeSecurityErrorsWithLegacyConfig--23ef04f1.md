@@ -7,7 +7,7 @@
 | test | `Symfony\Bundle\SecurityBundle\Tests\DependencyInjection\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig` |
 | signature | `23ef04f1` (entry id `Symfony\Bundle\SecurityBundle\Tests\DependencyInjection\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `RecursiveDirectoryIterator::__construct(…\src\Symfony\…\Tests\…\.XXX\d)` (or another dir under `Tests/`) `cannot find t → test-only: write to a unique dir under `sys_get_temp_dir()` (#67790 FrameworkBundle; fix #13 HttpKernel KernelTest; fix 

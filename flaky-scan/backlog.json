@@ -332,7 +332,7 @@
   "key": "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php",
   "kind": "fatal",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -349,7 +349,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "1e9599da",
-  "status": "new"
+  "status": "triaged"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Routing/AttributeRouteControllerLoader.php#1e9599da": {
   "board": "",
@@ -7373,7 +7373,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); dir src/Symfony/Component/HttpKernel/Tests/Fixtures/var, 8.2 to 10-24: check the HttpKernel fix #13 reached 8.2; gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -7522,7 +7522,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "8ab43fc6",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#bff733bf": {
   "board": "",
@@ -14072,7 +14072,7 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testValidationPaths#b779733e": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Symfony/Bundle/FrameworkBundle",
   "fix_check": {},
   "fixed_by": {},
@@ -14080,7 +14080,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testValidationPaths",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -14108,7 +14108,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "b779733e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testValidationPathsUsingCustomBundlePath#556fa81d": {
   "board": "",
@@ -15378,7 +15378,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -15395,7 +15395,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "5d7ee001",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#b6438895": {
   "board": "",
@@ -20629,7 +20629,7 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testValidationPaths#b779733e": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Symfony/Bundle/FrameworkBundle",
   "fix_check": {},
   "fixed_by": {},
@@ -20637,7 +20637,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testValidationPaths",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -20665,7 +20665,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "b779733e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testValidationPathsUsingCustomBundlePath#556fa81d": {
   "board": "",
@@ -31338,7 +31338,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -31355,7 +31355,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "5d7ee001",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#84bfc195": {
   "board": "",
@@ -31748,7 +31748,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -31765,7 +31765,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "5d7ee001",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#84bfc195": {
   "board": "",
@@ -59438,7 +59438,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "POST with X-Test-Header not matched (mocked client), every unit job of one 09-08 merge-up push on 7.4/8.1/8.2, passed on re-run; no recurrence; cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -59653,7 +59653,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "246cf1eb",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#5475e4c9": {
   "board": "",
@@ -61776,7 +61776,7 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses#b779733e": {
   "board": "",
   "classification": "real",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Symfony/Bundle/FrameworkBundle",
   "fix_check": {},
   "fixed_by": {},
@@ -61784,7 +61784,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "warmer wrote 0 files, unit (8.4, high-deps) on 8.1/8.2 same day 10-09: likely dependency breakage; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -61823,7 +61823,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "b779733e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWrite#5475e4c9": {
   "board": "",
@@ -76549,7 +76549,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail",
   "occurrences": [
    {
     "branch": "?",
@@ -76566,7 +76566,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "b779733e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SecretsTest::testCreatingTheDirectoryOfTheVaultsRebuildsTheContainer#84bfc195": {
   "board": "",
@@ -81661,7 +81661,7 @@
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -81678,7 +81678,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "5d7ee001",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#84bfc195": {
   "board": "",
@@ -92767,7 +92767,7 @@
   "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -92784,7 +92784,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "23ef04f1",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#e7320c8c": {
   "board": "",
@@ -108046,7 +108046,7 @@
   "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "PhpArrayAdapter class not found at container build, 7.4 x86 all-ext 11-01: likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -108063,7 +108063,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "92959620",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#a5945fc5": {
   "board": "",
@@ -108831,7 +108831,7 @@
   "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -108848,7 +108848,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "92959620",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#a5945fc5": {
   "board": "",
@@ -109616,7 +109616,7 @@
   "key": "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -109633,7 +109633,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "92959620",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#a5945fc5": {
   "board": "",

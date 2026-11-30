@@ -7,7 +7,7 @@
 | test | `Symfony\Bundle\FrameworkBundle\Tests\Functional\HttpClientTest::testHttpClientAssertions` |
 | signature | `246cf1eb` (entry id `Symfony\Bundle\FrameworkBundle\Tests\Functional\HttpClientTest::testHttpClientAssertions#246cf1eb`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 7.4, 8.1, 8.2, ? |
@@ -39,7 +39,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: POST with X-Test-Header not matched (mocked client), every unit job of one 09-08 merge-up push on 7.4/8.1/8.2, passed on re-run; no recurrence; cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

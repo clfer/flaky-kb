@@ -6,8 +6,8 @@
 |---|---|
 | test | `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\YamlFrameworkExtensionTest::testValidationPaths` |
 | signature | `b779733e` (entry id `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\YamlFrameworkExtensionTest::testValidationPaths#b779733e`) |
-| class | flaky (ordering / leftover state) |
-| status | new |
+| class | unknown (ordering / leftover state) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

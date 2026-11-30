@@ -7,7 +7,7 @@
 | test | `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName` |
 | signature | `5d7ee001` (entry id `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#5d7ee001`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

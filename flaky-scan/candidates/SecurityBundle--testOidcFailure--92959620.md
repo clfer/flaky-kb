@@ -7,7 +7,7 @@
 | test | `Symfony\Bundle\SecurityBundle\Tests\Functional\AccessTokenTest::testOidcFailure` |
 | signature | `92959620` (entry id `Symfony\Bundle\SecurityBundle\Tests\Functional\AccessTokenTest::testOidcFailure#92959620`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: PhpArrayAdapter class not found at container build, 7.4 x86 all-ext 11-01: likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

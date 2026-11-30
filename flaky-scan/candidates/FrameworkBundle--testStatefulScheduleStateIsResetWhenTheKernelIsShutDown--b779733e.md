@@ -7,7 +7,7 @@
 | test | `Symfony\Bundle\FrameworkBundle\Tests\Functional\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown` |
 | signature | `b779733e` (entry id `Symfony\Bundle\FrameworkBundle\Tests\Functional\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown#b779733e`) |
 | class | flaky (ordering / leftover state) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
