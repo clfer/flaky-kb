@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIteratorInputDoesNotWaitForOutput` |
 | signature | `2a89d83a` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -23,7 +23,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (0.2 s write latency); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

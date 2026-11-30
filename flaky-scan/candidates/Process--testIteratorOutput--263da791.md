@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIteratorOutput` |
 | signature | `263da791` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIteratorOutput#263da791`) |
 | class | flaky (ordering / leftover state) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it

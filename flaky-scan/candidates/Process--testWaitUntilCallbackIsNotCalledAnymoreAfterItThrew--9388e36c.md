@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Process\Tests\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew` |
 | signature | `9388e36c` (entry id `Symfony\Component\Process\Tests\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: single run, callback output vs child sleep 0.5 s; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: Same test + same error failing in one job on ≥ 3 consecutive runs of a branch, no green run in between (e.g. 9 HttpClien → REAL (`series` rule, flaky_scan.py); counting failed tests per job was rejected: a slow runner makes several flaky tests

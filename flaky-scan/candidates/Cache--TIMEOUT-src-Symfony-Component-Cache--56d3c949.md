@@ -7,7 +7,7 @@
 | test | `TIMEOUT src/Symfony/Component/Cache` |
 | signature | `56d3c949` (entry id `TIMEOUT src/Symfony/Component/Cache#56d3c949`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 7.4, 8.1, 8.2, ? |
@@ -38,7 +38,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: Cache component times out as a whole in Windows all-ext (no test named), 18 runs 7.4/8.1/8.2 to 10-02; slow runner, cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

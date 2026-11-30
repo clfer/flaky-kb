@@ -7,7 +7,7 @@
 | test | `Symfony\Component\HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls` |
 | signature | `ff17c858` (entry id `Symfony\Component\HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858`) |
 | class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: X-RateLimit-Reset differs by 1 s between two calls of one fixed window (8.2, 2 runs 09-08..13); fix: compare with a 1 s delta; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

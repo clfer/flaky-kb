@@ -161250,7 +161250,7 @@
   "key": "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testExpiration",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Couchbase whole-second expiry (section 6 row, fix #15); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -161267,7 +161267,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "c070a267",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\PhpArrayAdapterWithFallbackTest::testNumericKeysWorkAfterMemoryLeakPrevention#b927e1c4": {
   "board": "",
@@ -161340,7 +161340,7 @@
   "key": "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: isHit() still true after prune in RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets, Integration (8.4) 8.2, 8 runs 09-09..10-14; cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -161434,7 +161434,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "c070a267",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayClusterProxy#972074b4": {
   "board": "",
@@ -182586,7 +182586,7 @@
   "key": "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: X-RateLimit-Reset differs by 1 s between two calls of one fixed window (8.2, 2 runs 09-08..13); fix: compare with a 1 s delta; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -182614,7 +182614,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ff17c858",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
   "board": "",
@@ -182891,7 +182891,7 @@
   "key": "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -182919,7 +182919,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeAndSharedMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "board": "",
@@ -182932,7 +182932,7 @@
   "key": "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeAndSharedMaxAgeUpdatedFromExpiresHeader",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -182971,7 +182971,7 @@
   "owner": "",
   "reason": "fails in 3 jobs of the same commit",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "board": "",
@@ -194751,7 +194751,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testCallbacksAreExecutedWithStart",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: callback never got \"foo\" before wait() returned (Linux unit 8.4, 8.2, 2 runs); cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -194779,7 +194779,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fea8a21c",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testEnvArgument#9388e36c": {
   "board": "",
@@ -194822,7 +194822,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -194839,7 +194839,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "5036ef12",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#ee3ddfce": {
   "board": "",
@@ -194852,7 +194852,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -194869,7 +194869,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "ee3ddfce",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c": {
   "board": "",
@@ -194882,7 +194882,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: incremental read loop never collects \"012\" within 30 s on Windows x86 8.2, 09-06..10-03 (16 occ.); cause unconfirmed (pipe read on Windows); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -195064,7 +195064,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorEndsAfterWaitUntilTimedOut#1e4a200d": {
   "board": "",
@@ -195107,7 +195107,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (0.2 s write latency); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -195146,7 +195146,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "2a89d83a",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput#263da791": {
   "board": "",
@@ -195159,7 +195159,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail",
   "occurrences": [
    {
     "branch": "?",
@@ -195176,7 +195176,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testPreparedCommandMulti#9388e36c": {
   "board": "",
@@ -195249,7 +195249,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -195277,7 +195277,7 @@
   "owner": "",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "2a89d83a",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
   "board": "",
@@ -195290,7 +195290,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -195351,7 +195351,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "073c82a5",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c": {
   "board": "",
@@ -195364,7 +195364,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "single run, callback output vs child sleep 0.5 s; gate: pass",
   "occurrences": [
    {
     "branch": "?",
@@ -195381,7 +195381,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\PropertyAccess\\Tests\\PropertyAccessorTest::testGetValueThrowsExceptionIfUninitializedNotNullablePropertyWithGetterOfAnonymousClass#6fa5f149": {
   "board": "",
@@ -207375,7 +207375,7 @@
   "key": "TIMEOUT src/Symfony/Component/Cache",
   "kind": "timeout",
   "links": [],
-  "notes": "",
+  "notes": "new: Cache component times out as a whole in Windows all-ext (no test named), 18 runs 7.4/8.1/8.2 to 10-02; slow runner, cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -207579,7 +207579,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "56d3c949",
-  "status": "new"
+  "status": "triaged"
  },
  "TIMEOUT src/Symfony/Component/Workflow#56d3c949": {
   "board": "",

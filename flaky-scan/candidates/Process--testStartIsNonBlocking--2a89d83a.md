@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Process\Tests\ProcessTest::testStartIsNonBlocking` |
 | signature | `2a89d83a` (entry id `Symfony\Component\Process\Tests\ProcessTest::testStartIsNonBlocking#2a89d83a`) |
 | class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

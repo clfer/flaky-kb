@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent` |
 | signature | `5036ef12` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | ? |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

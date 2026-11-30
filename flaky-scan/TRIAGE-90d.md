@@ -10,6 +10,7 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | 1-3 | HttpClient | 38 | 34 | 4 | 0 |
 | 4 | Messenger (AmpSql, Redis) | 15 | 15 | 0 | 0 |
 | 6 | FrameworkBundle, SecurityBundle | 15 | 12 | 0 | 3 |
+| 7 | Process, Cache, HttpKernel | 15 | 15 | 0 | 0 |
 
 ## Gate pass, new pattern (next fix candidates)
 | key | occ. | branches | cause | fix direction |
@@ -21,5 +22,10 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | `Messenger\Bridge\Redis\...\RedisListableIntegrationTest::*#77ede551` (6 tests) | 16-22 each | 8.1, 8.2 | all 6 tests of the class fail at `tearDown()` `del` (line 55) with `Redis server went away`, Windows all-extensions only; other Redis suites in the same job pass. Cause unconfirmed | investigate (memurai dropping the connection?) |
 | `Messenger\Bridge\Redis\...\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#c7581ec4` | 6 | 8.2 | `Could not acknowledge redis message`, Windows all-extensions 09-02..09-09; cause unconfirmed | investigate; check for recurrence first |
 | `FrameworkBundle\Tests\Functional\HttpClientTest::testHttpClientAssertions#246cf1eb` | 19 | 7.4, 8.1, 8.2 | POST with `X-Test-Header` not matched (mocked client) in every unit job of one 09-08 merge-up push, passed on re-run; no recurrence since | low priority: investigate only if it recurs |
+| `Process\Tests\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c` | 16 | 8.2 | the read loop never collects `012` within 30 s on Windows x86 (09-06..10-03); cause unconfirmed | check recurrence on 8.2 after 10-03, then probe the Windows pipe read |
+| `Cache\Tests\Adapter\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets#c070a267` | 8 | 8.2 | `isHit()` still true after `prune()`, Integration (8.4), 09-09..10-14; cause unconfirmed | investigate (cluster replication lag?) |
+| `TIMEOUT src/Symfony/Component/Cache#56d3c949` | 18 | 7.4, 8.1, 8.2 | the whole Cache suite times out in Windows all-extensions (no test named), to 10-02 | find the hanging test from a full log; check recurrence |
+| `Process\Tests\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c` | 2 | 8.2 | callback never got `foo` before `wait()` returned, Linux unit (8.4); cause unconfirmed | investigate if it recurs |
+| `HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858` | 2 | 8.2 | `X-RateLimit-Reset` differs by 1 s between two calls of one fixed window (09-08..13); test still uses `assertSame` | compare the reset with a 1 s delta |
 
-Already fixed upstream (gate pass, no action): AmpSql `testDelayedDelivery` (16b341382, 10-04); Amp first-request idle timeouts (c88591f96, 10-04: amphp/dns PowerShell warm-up); `CachingHttpClientTest` sleep(61) (694c35889, 10-03); `testHttp2WithPriorKnowledge` did not listen on port (#68183); FrameworkBundle opcache class-table corruption (#68270) and RecursiveDirectoryIterator race (no `Fixtures/var` writer left on 8.2).
+Already fixed upstream (gate pass, no action): AmpSql `testDelayedDelivery` (16b341382, 10-04); Amp first-request idle timeouts (c88591f96, 10-04: amphp/dns PowerShell warm-up); `CachingHttpClientTest` sleep(61) (694c35889, 10-03); `testHttp2WithPriorKnowledge` did not listen on port (#68183); FrameworkBundle opcache class-table corruption (#68270) and RecursiveDirectoryIterator race (no `Fixtures/var` writer left on 8.2); `ResponseCacheStrategyTest` second boundary (22b9348a5, 10-18); Process trivial-child timeouts (#68211).
