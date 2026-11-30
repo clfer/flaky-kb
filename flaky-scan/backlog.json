@@ -2925,7 +2925,7 @@
   "status": "new"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest#6a3b58e7": {
-  "board": "",
+  "board": "fix-25",
   "classification": "flaky",
   "classification_override": "flaky",
   "component": null,
@@ -2935,7 +2935,7 @@
   "key": "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest",
   "kind": "test",
   "links": [],
-  "notes": "new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; gate: pass",
+  "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "occurrences": [
    {
     "branch": "7.4",
@@ -2960,13 +2960,13 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-25",
   "reason": "filesystem timing",
   "sig": "6a3b58e7",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequestWithASeriesGeneratedByTheHandler#6a3b58e7": {
-  "board": "",
+  "board": "fix-25",
   "classification": "flaky",
   "classification_override": "flaky",
   "component": null,
@@ -2976,7 +2976,7 @@
   "key": "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequestWithASeriesGeneratedByTheHandler",
   "kind": "test",
   "links": [],
-  "notes": "new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; gate: pass",
+  "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "occurrences": [
    {
     "branch": "7.4",
@@ -3001,10 +3001,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-25",
   "reason": "filesystem timing",
   "sig": "6a3b58e7",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Validator\\Constraints\\UniqueEntityValidatorTest::testValidateUniquenessWithCustomDoctrineTypeValue#f679476f": {
   "board": "",
@@ -182651,7 +182651,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
-  "board": "",
+  "board": "fix-25",
   "classification": "unknown",
   "classification_override": "flaky",
   "component": null,
@@ -182661,7 +182661,7 @@
   "key": "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted",
   "kind": "test",
   "links": [],
-  "notes": "new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; gate: pass",
+  "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "occurrences": [
    {
     "branch": "7.4",
@@ -182686,13 +182686,13 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-25",
   "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "9388e36c",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted#9388e36c": {
-  "board": "",
+  "board": "fix-25",
   "classification": "unknown",
   "classification_override": "flaky",
   "component": null,
@@ -182702,7 +182702,7 @@
   "key": "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted",
   "kind": "test",
   "links": [],
-  "notes": "new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; gate: pass",
+  "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "occurrences": [
    {
     "branch": "7.4",
@@ -182727,10 +182727,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-25",
   "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "9388e36c",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\ValidateRequestListenerTest::testListenerThrowsWhenMainRequestHasInconsistentClientIps#f2f98815": {
   "board": "",
@@ -192782,17 +192782,23 @@
   "status": "new"
  },
  "Symfony\\Component\\Messenger\\Tests\\Stamp\\DelayStampTest::testDelayUntil#4af63f9c": {
-  "board": "",
+  "board": "fix-25",
   "classification": "unknown",
   "classification_override": "flaky",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "7.4": "4158d9717"
+   },
+   "merged_at": "2026-11-06T08:53:48Z",
+   "pr": 67895
+  },
   "id": "Symfony\\Component\\Messenger\\Tests\\Stamp\\DelayStampTest::testDelayUntil#4af63f9c",
   "key": "Symfony\\Component\\Messenger\\Tests\\Stamp\\DelayStampTest::testDelayUntil",
   "kind": "test",
   "links": [],
-  "notes": "new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; gate: pass",
+  "notes": "DST fall-back hour (-3570000 vs 30000); already fixed upstream by #67895 (b50d46e1f, @time() + time-sensitive), 7.4 via 4158d9717 (11-06); failing SHAs predate it; old test fails in the DST repro, current passes (fix-25)",
   "occurrences": [
    {
     "branch": "7.4",
@@ -192820,7 +192826,7 @@
   "owner": "",
   "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "4af63f9c",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\Stamp\\DelayStampTest::testDelayUntil#ff17c858": {
   "board": "",
@@ -194655,7 +194661,7 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Mime\\Tests\\Part\\MessagePartTest::testSerialize#972074b4": {
-  "board": "",
+  "board": "fix-25",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Mime",
@@ -194665,7 +194671,7 @@
   "key": "Symfony\\Component\\Mime\\Tests\\Part\\MessagePartTest::testSerialize",
   "kind": "test",
   "links": [],
-  "notes": "new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; earlier failures fixed by c8c6b2de6 (10-19), the 11-01 ones are this DST hour; gate: pass",
+  "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -194723,10 +194729,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-25",
   "reason": "fails intermittently on 5 unrelated commits over 52 days",
   "sig": "972074b4",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Notifier\\Bridge\\Mailjet\\Tests\\MailjetTransportFactoryTest::testIncompleteDsnException#b68cb51a": {
   "board": "",
@@ -199235,7 +199241,7 @@
   "status": "new"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
-  "board": "",
+  "board": "fix-25",
   "classification": "unknown",
   "classification_override": "flaky",
   "component": null,
@@ -199245,7 +199251,7 @@
   "key": "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate",
   "kind": "test",
   "links": [],
-  "notes": "new pattern dst-fallback-hour: Windows jobs use date.timezone=America/Los_Angeles; both failing runs (2026-11-01 09:38 UTC) fell in the repeated 01:00-02:00 PST hour, local times re-parse with the wrong offset (-0700 vs -0800, 1 h diffs); fix: UTC or fixed-offset dates in the test, next risk 2027-03-14 and 2027-11-07; gate: pass",
+  "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "occurrences": [
    {
     "branch": "7.4",
@@ -199270,10 +199276,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-25",
   "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "c070a267",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Semaphore\\Tests\\DependencyInjection\\SemaphoreBundleExtensionTest::testSemaphoreFromARootLevelDsn#a2c407b3": {
   "board": "",
