@@ -6,8 +6,8 @@
 |---|---|
 | test | `Symfony\UX\Upload\Tests\Bundle\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled` |
 | signature | `263da791` (entry id `Symfony\UX\Upload\Tests\Bundle\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled#263da791`) |
-| class | flaky (ordering / leftover state) |
-| status | new |
+| class | unknown (ordering / leftover state) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | sa/ux-upload |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: sa/ux-upload PR only, test not on 3.x
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

@@ -6,8 +6,8 @@
 |---|---|
 | test | `Symfony\UX\Upload\Tests\Storage\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles` |
 | signature | `6a3b58e7` (entry id `Symfony\UX\Upload\Tests\Storage\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles#6a3b58e7`) |
-| class | flaky (filesystem timing) |
-| status | new |
+| class | unknown (filesystem timing) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | sa/ux-upload |
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: sa/ux-upload PR only (Windows), test not on 3.x
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

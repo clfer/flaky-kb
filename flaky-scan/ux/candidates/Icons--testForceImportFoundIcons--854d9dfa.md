@@ -7,7 +7,7 @@
 | test | `Symfony\UX\Icons\Tests\Integration\Command\LockIconsCommandTest::testForceImportFoundIcons` |
 | signature | `854d9dfa` (entry id `Symfony\UX\Icons\Tests\Integration\Command\LockIconsCommandTest::testForceImportFoundIcons#854d9dfa`) |
 | class | flaky (timeout) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: external network: idle timeout on api.iconify.design, 1 occurrence (3.x dev job); gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

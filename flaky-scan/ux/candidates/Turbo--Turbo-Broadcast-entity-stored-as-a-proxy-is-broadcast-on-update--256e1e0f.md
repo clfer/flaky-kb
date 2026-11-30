@@ -7,7 +7,7 @@
 | test | `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update` |
 | signature | `256e1e0f` (entry id `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update#256e1e0f`) |
 | class | flaky (fails intermittently on 4 unrelated commits over 39 days) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, turbo-stream-id-prop, twig-component/prelexer-backslash |
@@ -34,7 +34,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: same frame-render race (2nd submit before the response renders the id); fixed upstream #4249 (race not reproduced there); 3.x last 2026-11-03; 2026-11-26 6/6 jobs on one PR commit = that PR; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

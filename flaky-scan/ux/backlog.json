@@ -6379,13 +6379,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Css",
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "b80f89be"
+   }
+  },
   "id": "Symfony\\UX\\Css\\Tests\\Reference\\ReferenceDumperTest::testPhpStanReadsTheReference#25841491",
   "key": "Symfony\\UX\\Css\\Tests\\Reference\\ReferenceDumperTest::testPhpStanReadsTheReference",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "PHPStan 2.1.39 (prefer-lowest) exceeds the 60 s Process timeout; fixed upstream #4244 (b80f89be, PHPStan >= 2.3), 0 occurrences after; gate: pass",
   "occurrences": [
    {
     "branch": "3.x",
@@ -6732,7 +6739,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "25841491",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\DataTable\\Tests\\DataTableFactoryTest::testAcceptsIterablesQueryBuildersAndQueries#8e2c697b": {
   "board": "",
@@ -8667,7 +8674,7 @@
  "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testNothingOutsideConfigTwigTouchesTwig#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/DesignTokens",
   "fix_check": {},
   "fixed_by": {},
@@ -8675,7 +8682,7 @@
   "key": "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testNothingOutsideConfigTwigTouchesTwig",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "sa/ux-design-tokens PR only; caused by the PR",
   "occurrences": [
    {
     "branch": "sa/ux-design-tokens",
@@ -8703,7 +8710,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testRegistersOnlyConfiguredFilesAsContainerResources#aa6a5d28": {
   "board": "",
@@ -9402,7 +9409,7 @@
   "key": "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\LockIconsCommandTest::testForceImportFoundIcons",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "external network: idle timeout on api.iconify.design, 1 occurrence (3.x dev job); gate: fail",
   "occurrences": [
    {
     "branch": "3.x",
@@ -9419,7 +9426,7 @@
   "owner": "",
   "reason": "timeout",
   "sig": "854d9dfa",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\LockIconsCommandTest::testImportFoundIcons#68361f58": {
   "board": "",
@@ -9514,7 +9521,7 @@
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Icons",
   "fix_check": {},
   "fixed_by": {},
@@ -9522,7 +9529,7 @@
   "key": "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "perf/icons-template-scan-once PR only (Windows order); caused by the PR",
   "occurrences": [
    {
     "branch": "perf/icons-template-scan-once",
@@ -9550,12 +9557,12 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#b779733e": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Icons",
   "fix_check": {},
   "fixed_by": {},
@@ -9563,7 +9570,7 @@
   "key": "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "perf/icons-template-scan-once PR only (Windows dedup); caused by the PR",
   "occurrences": [
    {
     "branch": "perf/icons-template-scan-once",
@@ -9591,7 +9598,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "b779733e",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#ccf814b8": {
   "board": "",
@@ -9637,7 +9644,7 @@
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testChainLoaderDoesNotScanTheSameTemplateTwice#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Icons",
   "fix_check": {},
   "fixed_by": {},
@@ -9645,7 +9652,7 @@
   "key": "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testChainLoaderDoesNotScanTheSameTemplateTwice",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "perf/icons-template-scan-once PR only; caused by the PR",
   "occurrences": [
    {
     "branch": "perf/icons-template-scan-once",
@@ -9673,12 +9680,12 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testFindsIconNamesAndPrefixLessLocalIcons#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Icons",
   "fix_check": {},
   "fixed_by": {},
@@ -9686,7 +9693,7 @@
   "key": "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testFindsIconNamesAndPrefixLessLocalIcons",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "perf/icons-template-scan-once PR only; caused by the PR",
   "occurrences": [
    {
     "branch": "perf/icons-template-scan-once",
@@ -9714,7 +9721,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Image\\Bridge\\Glide\\Tests\\Integration\\BundleInitializationTest::testAConfiguredJpegCandidateIsActuallyNegotiatedNotJustFallenBackTo#9a8d9805": {
   "board": "",
@@ -21164,7 +21171,7 @@
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFromGrantsTheSubscribedTopics#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Turbo",
   "fix_check": {},
   "fixed_by": {},
@@ -21172,7 +21179,7 @@
   "key": "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFromGrantsTheSubscribedTopics",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "turbo-stream-from-subscribe PR only (extra publish grant); caused by the PR",
   "occurrences": [
    {
     "branch": "turbo-stream-from-subscribe",
@@ -21189,7 +21196,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\TurboStreamListenRendererTest::testRenderTurboStreamListen#2d6d53d7": {
   "board": "",
@@ -32512,7 +32519,7 @@
  "Symfony\\UX\\Upload\\Tests\\Bundle\\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Upload",
   "fix_check": {},
   "fixed_by": {},
@@ -32520,7 +32527,7 @@
   "key": "Symfony\\UX\\Upload\\Tests\\Bundle\\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "sa/ux-upload PR only, test not on 3.x",
   "occurrences": [
    {
     "branch": "sa/ux-upload",
@@ -32548,7 +32555,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testApplicationFormThemeCanOverrideOneBlockAndRenderItsParent#b8e65bd1": {
   "board": "",
@@ -33659,7 +33666,7 @@
  "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles#6a3b58e7": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Upload",
   "fix_check": {},
   "fixed_by": {},
@@ -33667,7 +33674,7 @@
   "key": "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "sa/ux-upload PR only (Windows), test not on 3.x",
   "occurrences": [
    {
     "branch": "sa/ux-upload",
@@ -33695,7 +33702,7 @@
   "owner": "",
   "reason": "filesystem timing",
   "sig": "6a3b58e7",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testReadThrowsWhenFileCannotBeOpened#046301c1": {
   "board": "",
@@ -46013,13 +46020,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Turbo/assets",
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "c4b69f9c"
+   }
+  },
   "id": "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652",
   "key": "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: Turbo frame response re-renders the form after the Mercure broadcast, test fills the old form and submits an empty id; fixed upstream #4249 (c4b69f9c, merged 2026-11-16), last 3.x failure 2026-11-15; gate: pass",
   "occurrences": [
    {
     "branch": "feat/ux-css",
@@ -47488,7 +47502,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "b860a652",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#d1047658": {
   "board": "",
@@ -47580,13 +47594,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Turbo/assets",
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "c4b69f9c"
+   }
+  },
   "id": "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update#256e1e0f",
   "key": "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: same frame-render race (2nd submit before the response renders the id); fixed upstream #4249 (race not reproduced there); 3.x last 2026-11-03; 2026-11-26 6/6 jobs on one PR commit = that PR; gate: pass",
   "occurrences": [
    {
     "branch": "3.x",
@@ -47746,7 +47767,7 @@
   "owner": "",
   "reason": "fails intermittently on 4 unrelated commits over 39 days",
   "sig": "256e1e0f",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Upload/assets/test/unit/preview-cache.test.ts › PreviewCache > remove > deletes a cached entry#a5bcb775": {
   "board": "",

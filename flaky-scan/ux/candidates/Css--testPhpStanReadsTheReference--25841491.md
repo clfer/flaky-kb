@@ -7,7 +7,7 @@
 | test | `Symfony\UX\Css\Tests\Reference\ReferenceDumperTest::testPhpStanReadsTheReference` |
 | signature | `25841491` (entry id `Symfony\UX\Css\Tests\Reference\ReferenceDumperTest::testPhpStanReadsTheReference#25841491`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, css-cva, css-mergeable-classes, css-print-without-escape, doctor-rst-benchmark-link, twig-prelexer-nested-hash |
@@ -51,7 +51,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: PHPStan 2.1.39 (prefer-lowest) exceeds the 60 s Process timeout; fixed upstream #4244 (b80f89be, PHPStan >= 2.3), 0 occurrences after; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

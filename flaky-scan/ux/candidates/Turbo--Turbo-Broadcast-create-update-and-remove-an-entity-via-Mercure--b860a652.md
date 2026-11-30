@@ -7,7 +7,7 @@
 | test | `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure` |
 | signature | `b860a652` (entry id `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, css-mergeable-classes, dependabot/github_actions/github-actions-340ec64fea, dependabot/github_actions/github-actions-68ef0e24e3, dependabot/npm_and_yarn/npm-dev-dependencies-12deed23d8, dependabot/npm_and_yarn/npm-dev-dependencies-1dbbb89223, dependabot/npm_and_yarn/npm-dev-dependencies-9a550001e7, doctor-rst-benchmark-link, feat-live-response-skip-render, feat/toolkit-component-dir, feat/toolkit-shadcn-code-block, feat/ux-css, fix-lowest-orm-xsd, fix-toolkit-navigation-menu-screenshots, fix-toolkit-preview-strict-imports, gitignore-vitest, image-ipx, perf/scope-live-component-listeners, perf/translator-icu-parser-code-points, perf/translator-intl-format-cache, perf/translator-plural-parts-cache, perf/translator-strtr-cache-key, perf/twig-component-computed-method-cache, perf/twig-component-embedded-context-copies, perf/twig-component-string-attribute-values, sa/ux-upload, skip_block_stack_backtrace, sync-translations-script, toolkit-fix-flowbite-kit-url, toolkit-shadcn-message-scroller, turbo-ignore-cookie-domain-errors, turbo-stream-from-attributes, turbo-stream-from-subscribe, turbo-stream-id-prop, turbo-stream-refresh-see, twig-component-faster-attributes, twig-component-keep-mergeable-attributes, twig-component-mount-without-accessor, twig-component/dynamic-prop-shorthand |
@@ -153,7 +153,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: Turbo frame response re-renders the form after the Mercure broadcast, test fills the old form and submits an empty id; fixed upstream #4249 (c4b69f9c, merged 2026-11-16), last 3.x failure 2026-11-15; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
