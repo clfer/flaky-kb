@@ -186391,7 +186391,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testExpiration#2fa47e92": {
-  "board": "",
+  "board": "fix-24",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -186401,7 +186401,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testExpiration",
   "kind": "test",
   "links": [],
-  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
+  "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -186426,13 +186426,13 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-24",
   "reason": "fails intermittently on 2 unrelated commits over 18 days",
   "sig": "2fa47e92",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
-  "board": "",
+  "board": "fix-24",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -186442,7 +186442,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock",
   "kind": "test",
   "links": [],
-  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
+  "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -186467,23 +186467,29 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-24",
   "reason": "fails intermittently on 2 unrelated commits over 11 days",
   "sig": "5872e695",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration#bcce262e": {
-  "board": "",
+  "board": "fix-24",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Lock",
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "7.4": "e691794aa",
+    "8.2": "33b979d02"
+   },
+   "merged_at": "2026-10-22T08:40:40Z"
+  },
   "id": "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration#bcce262e",
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testSetExpiration",
   "kind": "test",
   "links": [],
-  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
+  "notes": "already fixed upstream, test-only, by 6a86df90c (10-22: testSetExpiration TTL 1 s -> 10 s); all failing SHAs predate it; 0 in 519 Windows 7.4/8.2 runs after (fix-24)",
   "occurrences": [
    {
     "branch": "7.4",
@@ -186530,10 +186536,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-24",
   "reason": "fails intermittently on 4 unrelated commits over 38 days",
   "sig": "bcce262e",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#0796db64": {
   "board": "",
@@ -186618,17 +186624,23 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
-  "board": "",
+  "board": "fix-24",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "7.4": "e691794aa",
+    "8.2": "33b979d02"
+   },
+   "merged_at": "2026-10-22T08:40:40Z"
+  },
   "id": "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e",
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration",
   "kind": "test",
   "links": [],
-  "notes": "new pattern lock-expired-on-store: LockExpiredException \"Failed to store\" from checkNotExpired() in Pdo/DoctrineDbal store tests (SQLite file), mostly Windows all-ext; needs a stall >= the TTL between reduceLifetime() and checkNotExpired(); cause unconfirmed; gate: pass",
+  "notes": "already fixed upstream, test-only, by 6a86df90c (10-22: testSetExpiration TTL 1 s -> 10 s); all failing SHAs predate it; 0 in 519 Windows 7.4/8.2 runs after (fix-24)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -186697,10 +186709,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-24",
   "reason": "fails intermittently on 6 unrelated commits over 30 days",
   "sig": "bcce262e",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\RedisArrayStoreTest::testExpiration#4ca529a3": {
   "board": "",
