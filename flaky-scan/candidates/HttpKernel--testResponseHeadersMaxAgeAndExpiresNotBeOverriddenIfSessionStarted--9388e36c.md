@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpKernel\Tests\EventListener\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted` |
 | signature | `9388e36c` (entry id `Symfony\Component\HttpKernel\Tests\EventListener\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted#9388e36c`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
@@ -25,7 +25,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: Same test + same error failing in one job on ≥ 3 consecutive runs of a branch, no green run in between (e.g. 9 HttpClien → REAL (`series` rule, flaky_scan.py); counting failed tests per job was rejected: a slow runner makes several flaky tests
 
 ## Worker brief
 

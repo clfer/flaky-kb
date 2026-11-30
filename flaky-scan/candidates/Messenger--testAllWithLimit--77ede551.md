@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisListableIntegrationTest::testAllWithLimit` |
 | signature | `77ede551` (entry id `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisListableIntegrationTest::testAllWithLimit#77ede551`) |
-| class | flaky (fails intermittently on 22 unrelated commits) |
+| class | flaky (fails intermittently on 5 unrelated commits over 44 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Mime\Tests\Part\MessagePartTest::testSerialize` |
 | signature | `972074b4` (entry id `Symfony\Component\Mime\Tests\Part\MessagePartTest::testSerialize#972074b4`) |
-| class | flaky (fails intermittently on 5 unrelated commits) |
+| class | flaky (fails intermittently on 5 unrelated commits over 52 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

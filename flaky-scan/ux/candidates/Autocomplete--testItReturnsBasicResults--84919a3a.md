@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults` |
 | signature | `84919a3a` (entry id `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults#84919a3a`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | unknown (fails on 3 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

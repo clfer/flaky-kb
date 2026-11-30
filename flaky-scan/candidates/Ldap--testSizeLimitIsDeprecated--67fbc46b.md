@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Ldap\Tests\Adapter\AbstractQueryTest::testSizeLimitIsDeprecated` |
 | signature | `67fbc46b` (entry id `Symfony\Component\Ldap\Tests\Adapter\AbstractQueryTest::testSizeLimitIsDeprecated#67fbc46b`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

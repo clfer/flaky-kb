@@ -52,7 +52,9 @@ REPO = DEFAULT_REPO  # overridden by scan.json "repo"
 # The flat phpunit/infra keys are kept for existing scan.json files; a parser sub-block overrides them.
 PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
                   "real_patterns", "flaky_patterns", "test_paths", "component_regex",
-                  "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs")
+                  "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs",
+                  "series_min_runs", "recurrence_min_hours", "maintained_branches_regex")
+DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained branches (7.4, 1.x, 3.x, main)
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
 # Manual fields an agent may edit in backlog.json; never overwritten by `classify`.
@@ -326,9 +328,50 @@ def collect_reruns(args, window, ledger):
                                f"(attempt {r['run_attempt']}): {got} logs, {errors} errors")
 
 
+ALLRUN_FIELDS = ("run_id", "workflow", "event", "branch", "sha", "created_at", "conclusion", "run_attempt")
+
+
+def load_allruns(args):
+    path = p(args, "allruns.jsonl")
+    if not os.path.exists(path):
+        return {}
+    return {r["run_id"]: r for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())}
+
+
+def collect_all_runs(args):
+    """Every completed run of the window, green ones included (no logs) -> allruns.jsonl.
+    Listed 7 days at a time: the runs API returns at most 1000 results per query."""
+    import datetime as dt
+    rows = load_allruns(args)
+    day, last = dt.date.fromisoformat(args.since), dt.date.fromisoformat(args.until)
+    while day <= last:
+        end = min(last, day + dt.timedelta(days=6))
+        for wf in args.workflows:
+            for event in args.events:
+                out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
+                         "-f", "status=completed", "-f", f"created={day}..{end}", "-f", "per_page=100", "--paginate",
+                         "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
+                                 " sha: .head_sha[0:10], created_at, conclusion, run_attempt} | tojson")
+                n = 0
+                for r in (json.loads(x) for x in out.splitlines() if x.strip()):
+                    if r["branch"] in args.skip_branches:
+                        continue
+                    r["workflow"] = os.path.basename(r["workflow"] or wf)
+                    rows[r["run_id"]] = {k: r.get(k) for k in ALLRUN_FIELDS}
+                    n += 1
+                progress(args, f"all-runs {day}..{end} {wf} {event}: {n} runs")
+        day = end + dt.timedelta(days=1)
+    with open(p(args, "allruns.jsonl"), "w", encoding="utf-8") as f:
+        for rid in sorted(rows):
+            f.write(json.dumps(rows[rid], sort_keys=True) + "\n")
+    print(f"all-runs: {len(rows)} runs in allruns.jsonl", file=sys.stderr)
+
+
 def cmd_collect(args):
     window = f"{args.since}..{args.until}"
     ledger = load_ledger(args)
+    if args.all_runs:
+        return collect_all_runs(args)
     if args.reruns:
         return collect_reruns(args, window, ledger)
     for wf in args.workflows:
@@ -734,30 +777,32 @@ def write_ledger(args, recs):
 
 # ---------------------------------------------------------------- classify
 def classify(key, kind, occ, pr_identity="sha", rules=None):
-    """Optional scan.json "parser" settings (defaults keep the symfony/symfony behaviour):
-    - `pr_commit_identity`: "sha" counts every commit; "branch" counts a pull_request branch once, and a
-      failure seen only on one PR branch stays "unknown" (most likely caused by that PR).
+    """Decide flaky / real / unknown / infra for one `key#sig` entry. Same rules for every repository.
+
+    flaky = fails, then passes on the same code. Evidence, strongest first:
+      - a failure in a run that passed after a re-run (same commit): one is enough;
+      - >= 2 failures outside a series, on different commits, >= `recurrence_min_hours` apart.
+    A *series* (`o["_series"]` = its length, set by cmd_classify from allruns.jsonl) is the same key#sig failing
+    in the same job on >= `series_min_runs` consecutive runs of a branch with no green run in between:
+    a branch breakage, never flaky evidence. A failure within 24 h of a series of the same key#sig on another
+    branch belongs to it (upmerge). A non-maintained branch (feature / PR branch, see
+    `maintained_branches_regex`) counts as one commit, and a failure seen on one such branch only stays unknown.
+
+    Optional repository rules (scan.json "parser"):
     - `same_commit_rule`: "any" = real when one commit fails in >= 3 jobs; "majority" = only when more
       than half of the failing commits do (a matrix-wide flake can hit 3 jobs of one commit by chance).
     - `single_job_real_commits` + `single_job_real_jobs` (regex on the job name, e.g. "lowest|dev"): real when
       every occurrence is in one matching job, on >= N commits (a lowest/dev-deps job that breaks on every run
-      is a dependency break). Not for any job: a sharded suite runs each test in one job only."""
+      is a dependency break). Not for any job: a sharded suite runs each test in one job only.
+    `pr_identity` is kept for compatibility; every non-maintained branch now counts once."""
     rules = rules or {}
     text = " ".join([key] + [o["excerpt"] for o in occ])
-    shas = {("pr", o["branch"]) if pr_identity == "branch" and o.get("event") == "pull_request" else o["sha"] for o in occ}
-    per_sha = {}
-    for o in occ:
-        per_sha.setdefault(o["sha"], set()).add(o["job_id"])
-    max_jobs_same_sha = max(len(v) for v in per_sha.values())
-    if rules.get("same_commit_rule") == "majority":
-        wide = sum(1 for v in per_sha.values() if len(v) >= 3)
-        max_jobs_same_sha = max_jobs_same_sha if wide * 2 > len(per_sha) else min(max_jobs_same_sha, 2)
     if kind == "unattributed":
         return "unknown", "failing test not visible in log (re-fetch full log)"
     if kind == "deprecation":
         return "real", "deprecation"
     if kind == "infra":
-        return "flaky", ("CI infrastructure (composer download), not a test" if key.startswith("INFRA composer")
+        return "infra", ("CI infrastructure (composer download), not a test" if key.startswith("INFRA composer")
                          else "CI infrastructure, not a test")
     if kind == "ci-error":  # `##[error]` annotation of a non-test step (static analysis, setup)
         hit = next((why for pat, why in FLAKY_PATTERNS if re.search(pat, text, re.I)), None)
@@ -769,20 +814,45 @@ def classify(key, kind, occ, pr_identity="sha", rules=None):
     for pat, why in REAL_PATTERNS:
         if re.search(pat, text, re.I):
             return "real", why
+    if any(o.get("_rerun") for o in occ):
+        return "flaky", "passed on re-run (same commit)"
+    in_series = [o.get("_t", 0) for o in occ if o.get("_series")]
+    # the same breakage reaches the other branches through upmerges: an isolated failure within 24 h of a
+    # series of the same key#sig (any branch) belongs to that breakage
+    free = [o for o in occ if not o.get("_series")
+            and not any(abs(o.get("_t", 0) - t) <= 86400 for t in in_series)]
+    if not free:
+        return "real", f"branch breakage: fails in {max(o['_series'] for o in occ)} consecutive runs"
+    maintained = re.compile(rules.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
+    ident = lambda o: o["sha"] if maintained.search(o.get("branch") or "") else ("branch", o.get("branch"))
+    per_sha = {}
+    for o in free:
+        per_sha.setdefault(o["sha"], set()).add(o["job_id"])
+    max_jobs_same_sha = max(len(v) for v in per_sha.values())
+    if rules.get("same_commit_rule") == "majority":
+        wide = sum(1 for v in per_sha.values() if len(v) >= 3)
+        max_jobs_same_sha = max_jobs_same_sha if wide * 2 > len(per_sha) else min(max_jobs_same_sha, 2)
     if max_jobs_same_sha >= 3:
         return "real", f"fails in {max_jobs_same_sha} jobs of the same commit"
     n_single = rules.get("single_job_real_commits") or 0
-    jobs = {o["job"] for o in occ}
+    jobs = {o["job"] for o in free}
     if (n_single and len(jobs) == 1 and len(per_sha) >= n_single
-            and re.search(rules.get("single_job_real_jobs") or r"(?!)", occ[0]["job"])):
-        return "real", f"fails in one job ({occ[0]['job']}) on {len(per_sha)} commits: dependency/env break"
-    if pr_identity == "branch" and all(o.get("event") == "pull_request" for o in occ) and len({o["branch"] for o in occ}) == 1:
-        return "unknown", "seen on one PR branch only (likely caused by the PR)"
-    for pat, why in FLAKY_PATTERNS:
-        if re.search(pat, text, re.I):
+            and re.search(rules.get("single_job_real_jobs") or r"(?!)", free[0]["job"])):
+        return "real", f"fails in one job ({free[0]['job']}) on {len(per_sha)} commits: dependency/env break"
+    free_text = " ".join([key] + [o["excerpt"] for o in free])
+    for pat, why in FLAKY_PATTERNS:  # a timing / network signature is flaky evidence on any branch
+        if re.search(pat, free_text, re.I):
             return "flaky", why
-    if len(shas) >= 2:
-        return "flaky", f"fails intermittently on {len(shas)} unrelated commits"
+    branches = {o.get("branch") for o in free}
+    if len(branches) == 1 and not maintained.search(next(iter(branches)) or ""):
+        return "unknown", "seen on one feature/PR branch only (likely caused by that branch)"
+    ids = {ident(o) for o in free}
+    if len(ids) >= 2:
+        times = sorted(o.get("_t", 0) for o in free)
+        hours = (times[-1] - times[0]) / 3600
+        if hours >= (rules.get("recurrence_min_hours") or 48):
+            return "flaky", f"fails intermittently on {len(ids)} unrelated commits over {int(hours // 24)} days"
+        return "unknown", f"fails on {len(ids)} commits within {int(hours)} h (breakage or flake?)"
     return "unknown", "single occurrence, no flaky signature"
 
 
@@ -841,6 +911,95 @@ def fix_check(entry, git, prev_check):
     return check
 
 
+class RunContext:
+    """Per-occurrence facts for classify(), computed on the fly (never stored):
+    _rerun  - the run passed after a re-run (runs.jsonl conclusion "success");
+    _series - length of the run of consecutive failures of this key#sig in this job on this branch
+              (0 if shorter than `series_min_runs`), from allruns.jsonl (green runs included);
+    _t      - run creation time (epoch seconds), for the recurrence gap."""
+
+    def __init__(self, args, recs, scan):
+        import datetime as dt
+        self.min_runs = CFG.get("series_min_runs") or 3
+        ledger = load_ledger(args)
+        allruns = load_allruns(args)
+        self.green_after_rerun = {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
+        self.unsure_jobs = {}  # run_id -> job names stopped by a non-test failure (fatal, timeout, unattributed...)
+        for r in recs:
+            if r["kind"] != "test":
+                self.unsure_jobs.setdefault(r["run_id"], set()).add(r["job"])
+        self.created = {}
+        for rid, r in allruns.items():
+            self.created[rid] = r.get("created_at") or ""
+        for rid in ledger:
+            cached = jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {}
+            self.created.setdefault(rid, cached.get("created_at") or ((ledger[rid].get("date") or "") + "T00:00:00Z"))
+        self.epoch = {}
+        for rid, c in self.created.items():
+            try:
+                self.epoch[rid] = dt.datetime.strptime(c[:19], "%Y-%m-%dT%H:%M:%S").replace(
+                    tzinfo=dt.timezone.utc).timestamp()
+            except ValueError:
+                self.epoch[rid] = 0
+        # sequences of runs per (workflow, branch), oldest first; only pairs listed in allruns.jsonl
+        seq = {}
+        for rid, r in allruns.items():
+            if r.get("conclusion") in ("success", "failure"):
+                seq.setdefault((r["workflow"], r["branch"]), []).append(rid)
+        for rid, r in ledger.items():  # failed runs fetched but missing from the listing
+            if (r.get("workflow"), r.get("branch")) in seq and rid not in allruns:
+                seq[(r["workflow"], r["branch"])].append(rid)
+        self.seq = {k: sorted(set(v), key=lambda x: (self.created.get(x, ""), x)) for k, v in seq.items()}
+        self.pos = {k: {rid: i for i, rid in enumerate(v)} for k, v in self.seq.items()}
+        self.ledger, self.allruns, self._ok = ledger, allruns, {}
+        self.missing = set()
+
+    def ok_prefix(self, pair, job):
+        """prefix[i] = number of runs before i where the tests of `job` ran and the key surely passed: a green run
+        (not a re-run), or a fetched failed run where `job` passed or failed on other tests only. A job stopped by a
+        non-test failure, or a failed run whose logs were not fetched, is neutral."""
+        key = (pair, job)
+        if key not in self._ok:
+            pre, n = [0], 0
+            for rid in self.seq[pair]:
+                concl = (self.allruns.get(rid) or self.ledger.get(rid) or {}).get("conclusion")
+                passed = concl == "success" and rid not in self.green_after_rerun or (
+                    rid in self.ledger and concl != "success" and job not in self.unsure_jobs.get(rid, set()))
+                n += 1 if passed else 0
+                pre.append(n)
+            self._ok[key] = pre
+        return self._ok[key]
+
+    def annotate(self, occurrences):
+        out = [dict(o) for o in occurrences]
+        groups = {}
+        for o in out:
+            o["_rerun"] = o["run_id"] in self.green_after_rerun
+            o["_t"] = self.epoch.get(o["run_id"], 0)
+            o["_series"] = 0
+            groups.setdefault(((o.get("workflow"), o.get("branch")), o.get("job")), []).append(o)
+        for (pair, job), os_ in groups.items():
+            if pair not in self.seq:
+                self.missing.add(pair)
+                continue
+            pos, pre = self.pos[pair], self.ok_prefix(pair, job)
+            os_ = sorted((o for o in os_ if o["run_id"] in pos), key=lambda o: pos[o["run_id"]])
+            run = [os_[0]] if os_ else []
+            for prev, cur in zip(os_, os_[1:]):
+                if pre[pos[cur["run_id"]]] - pre[pos[prev["run_id"]] + 1] == 0 and cur["run_id"] != prev["run_id"]:
+                    run.append(cur)
+                    continue
+                self._close(run)
+                run = [cur]
+            self._close(run)
+        return out
+
+    def _close(self, run):
+        if len({o["run_id"] for o in run}) >= self.min_runs:
+            for o in run:
+                o["_series"] = len({x["run_id"] for x in run})
+
+
 def cmd_classify(args):
     recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
     old = migrate_legacy(jload(p(args, "backlog.json"), {}) or {})
@@ -858,6 +1017,10 @@ def cmd_classify(args):
         sg = r.get("sig") or sig_of(r["kind"], r.get("excerpt", ""))
         groups.setdefault(f"{r['key']}#{sg}", []).append(r)
     parsed_jobs = {r["job_id"] for r in recs}  # current parse is authoritative for these jobs
+    scan = jload(p(args, "scan.json"), {}) or {}
+    if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
+        CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
+    ctx = RunContext(args, recs, scan)
     backlog = {}
     for eid in sorted(set(groups) | set(old)):
         prev = old.get(eid, {})
@@ -877,7 +1040,7 @@ def cmd_classify(args):
         occurrences = [merged[k] for k in sorted(merged)]
         kind = occ[0]["kind"]
         key, sg = eid.rsplit("#", 1)
-        cls, why = classify(key, kind, occurrences, CFG.get("pr_commit_identity", "sha"), CFG)
+        cls, why = classify(key, kind, ctx.annotate(occurrences), CFG.get("pr_commit_identity", "sha"), CFG)
         entry = {
             "id": eid, "key": key, "sig": sg, "kind": kind,
             "component": next((o["component"] for o in occ if o.get("component")), prev.get("component")),
@@ -901,6 +1064,9 @@ def cmd_classify(args):
         k = e.get("classification_override") or e.get("classification")
         c[k] = c.get(k, 0) + 1
     print(f"backlog: {len(backlog)} entries {dict(sorted(c.items()))}", file=sys.stderr)
+    if ctx.missing:
+        print(f"warning: no allruns.jsonl data for {len(ctx.missing)} workflow/branch pairs: series detection off "
+              f"there (run `collect --all-runs`)", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- link (search)
@@ -956,7 +1122,7 @@ def md(s):
 
 def cmd_report(args):
     backlog = jload(p(args, "backlog.json"), {})
-    order = {"flaky": 0, "unknown": 1, "real": 2}
+    order = {"flaky": 0, "unknown": 1, "infra": 2, "real": 3}
     rows = sorted(backlog.values(), key=lambda e: (
         order.get(e.get("classification_override") or e["classification"], 9),
         -len(e["occurrences"]), e["id"]))
@@ -1464,6 +1630,8 @@ def main():
     c.add_argument("--refresh", action="store_true", help="re-download logs already cached")
     c.add_argument("--force", action="store_true", help="also re-process runs already in runs.jsonl")
     c.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
+    c.add_argument("--all-runs", action="store_true",
+                   help="list every completed run, green ones included (no logs) -> allruns.jsonl")
     c.add_argument("--reruns", action="store_true",
                    help="runs green after a re-run: fetch the failed jobs of their earlier attempts")
     ex = sub.add_parser("extract", help="cache/logs -> cache/extract/<job>.txt (failure context for agents)")
@@ -1495,7 +1663,7 @@ def main():
     a.add_argument("match", help="regex selecting exactly one key")
     a.add_argument("--status", choices=STATUSES)
     a.add_argument("--owner")
-    a.add_argument("--override", choices=["", "flaky", "real", "unknown"])
+    a.add_argument("--override", choices=["", "flaky", "real", "unknown", "infra"])
     a.add_argument("--notes")
     a.add_argument("--board", help="board record, e.g. fix-12")
     a.add_argument("--fixed-by", help="upstream PR number that fixed it")

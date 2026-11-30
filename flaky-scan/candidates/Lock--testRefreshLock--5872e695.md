@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testRefreshLock` |
 | signature | `5872e695` (entry id `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testRefreshLock#5872e695`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 11 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

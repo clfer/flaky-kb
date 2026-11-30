@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testExpiration` |
 | signature | `2fa47e92` (entry id `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testExpiration#2fa47e92`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 18 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

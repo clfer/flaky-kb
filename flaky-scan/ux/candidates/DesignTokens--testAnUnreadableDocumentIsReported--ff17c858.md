@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\DesignTokens\Tests\Unit\Command\LintDesignTokensCommandTest::testAnUnreadableDocumentIsReported` |
 | signature | `ff17c858` (entry id `Symfony\UX\DesignTokens\Tests\Unit\Command\LintDesignTokensCommandTest::testAnUnreadableDocumentIsReported#ff17c858`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines` |
 | signature | `8db81b86` (entry id `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | flaky (browser test wait timed out) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

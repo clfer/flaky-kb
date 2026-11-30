@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/promise light` |
 | signature | `79817616` (entry id `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/promise light#79817616`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall` |
 | signature | `9388e36c` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c`) |
-| class | flaky (fails intermittently on 16 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
@@ -39,7 +39,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: Same test + same error failing in one job on ≥ 3 consecutive runs of a branch, no green run in between (e.g. 9 HttpClien → REAL (`series` rule, flaky_scan.py); counting failed tests per job was rejected: a slow runner makes several flaky tests
 
 ## Worker brief
 

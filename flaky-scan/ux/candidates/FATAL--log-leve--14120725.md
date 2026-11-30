@@ -6,7 +6,7 @@
 |---|---|
 | test | `FATAL Declaration of Symfony\UX\DesignTokens\Tests\Fixtures\RecordingLogger::log($leve` |
 | signature | `14120725` (entry id `FATAL Declaration of Symfony\UX\DesignTokens\Tests\Fixtures\RecordingLogger::log($leve#14120725`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Icons\Tests\Integration\Command\LockIconsCommandTest::testImportFoundIcons` |
 | signature | `68361f58` (entry id `Symfony\UX\Icons\Tests\Integration\Command\LockIconsCommandTest::testImportFoundIcons#68361f58`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

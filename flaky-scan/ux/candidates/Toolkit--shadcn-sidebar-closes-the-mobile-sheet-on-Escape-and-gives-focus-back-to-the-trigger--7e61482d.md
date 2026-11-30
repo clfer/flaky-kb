@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/kits/shadcn/sidebar/tests/sidebar.spec.ts › shadcn/sidebar › closes the mobile sheet on Escape and gives focus back to the trigger` |
 | signature | `7e61482d` (entry id `src/Toolkit/kits/shadcn/sidebar/tests/sidebar.spec.ts › shadcn/sidebar › closes the mobile sheet on Escape and gives focus back to the trigger#7e61482d`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

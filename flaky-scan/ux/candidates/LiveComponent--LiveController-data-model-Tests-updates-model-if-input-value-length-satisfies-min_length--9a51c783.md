@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > updates model if input value length satisfies min_length` |
 | signature | `9a51c783` (entry id `src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > updates model if input value length satisfies min_length#9a51c783`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

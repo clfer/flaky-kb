@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent` |
 | signature | `5036ef12` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

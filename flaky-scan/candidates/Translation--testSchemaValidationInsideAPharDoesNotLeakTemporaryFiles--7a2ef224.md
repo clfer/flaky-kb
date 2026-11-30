@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Translation\Tests\Util\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles` |
 | signature | `7a2ef224` (entry id `Symfony\Component\Translation\Tests\Util\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles#7a2ef224`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | unknown (fails on 4 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

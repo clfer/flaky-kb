@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Image\Bridge\Glide\Tests\ServerFactoryTest::testTheDsnCanSelectImagick` |
 | signature | `1f75dfc9` (entry id `Symfony\UX\Image\Bridge\Glide\Tests\ServerFactoryTest::testTheDsnCanSelectImagick#1f75dfc9`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

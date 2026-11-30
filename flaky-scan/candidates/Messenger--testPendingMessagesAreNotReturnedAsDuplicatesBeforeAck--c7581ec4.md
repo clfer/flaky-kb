@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck` |
 | signature | `c7581ec4` (entry id `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#c7581ec4`) |
-| class | flaky (external service / transport race) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

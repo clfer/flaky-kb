@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > waits for the previous request to finish & batches changes` |
 | signature | `19cd512c` (entry id `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > waits for the previous request to finish & batches changes#19cd512c`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

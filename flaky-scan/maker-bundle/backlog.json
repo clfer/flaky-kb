@@ -94,7 +94,7 @@
  },
  "INFRA chocolatey: package source unreachable#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -124,7 +124,7 @@
  },
  "INFRA docker hub: image pull failed (rate limit / timeout)#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -1166,7 +1166,7 @@
    }
   ],
   "owner": "",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -1196,7 +1196,7 @@
    }
   ],
   "owner": "",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -1226,7 +1226,7 @@
    }
   ],
   "owner": "",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -21406,7 +21406,7 @@
    }
   ],
   "owner": "",
-  "reason": "single occurrence, no flaky signature",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "348c6613",
   "status": "new"
  }

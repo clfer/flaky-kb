@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testTimeoutOnInitialize` |
 | signature | `2a89d83a` (entry id `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testTimeoutOnInitialize#2a89d83a`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 4 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)#a4325c4d`) |
-| class | flaky (fails intermittently on 19 unrelated commits) |
+| class | flaky (fails intermittently on 19 unrelated commits over 5 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

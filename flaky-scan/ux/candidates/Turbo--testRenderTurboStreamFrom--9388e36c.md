@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Turbo\Tests\Bridge\Mercure\MercureStreamSourceRendererTest::testRenderTurboStreamFrom` |
 | signature | `9388e36c` (entry id `Symfony\UX\Turbo\Tests\Bridge\Mercure\MercureStreamSourceRendererTest::testRenderTurboStreamFrom#9388e36c`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

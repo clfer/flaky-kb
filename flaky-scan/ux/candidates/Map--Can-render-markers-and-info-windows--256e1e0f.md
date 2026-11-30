@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows` |
 | signature | `256e1e0f` (entry id `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | flaky (fails intermittently on 4 unrelated commits over 23 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

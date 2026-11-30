@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Router\Tests\UxRouterBundleTest::testBootKernel` |
 | signature | `cc204a31` (entry id `Symfony\UX\Router\Tests\UxRouterBundleTest::testBootKernel#cc204a31`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

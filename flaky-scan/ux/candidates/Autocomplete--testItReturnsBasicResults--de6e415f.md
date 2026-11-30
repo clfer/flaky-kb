@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults` |
 | signature | `de6e415f` (entry id `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f`) |
-| class | flaky (fails intermittently on 17 unrelated commits) |
+| class | flaky (fails intermittently on 17 unrelated commits over 89 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

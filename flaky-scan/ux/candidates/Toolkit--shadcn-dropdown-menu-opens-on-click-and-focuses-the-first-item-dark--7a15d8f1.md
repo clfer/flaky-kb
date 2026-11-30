@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)` |
 | signature | `7a15d8f1` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#7a15d8f1`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | flaky (fails intermittently on 4 unrelated commits over 11 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › bootstrap/modal › fills the modal from the trigger that opened it (light)` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › bootstrap/modal › fills the modal from the trigger that opened it (light)#a4325c4d`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

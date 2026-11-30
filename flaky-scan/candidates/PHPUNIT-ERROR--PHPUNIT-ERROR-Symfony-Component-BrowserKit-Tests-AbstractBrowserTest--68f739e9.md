@@ -6,7 +6,7 @@
 |---|---|
 | test | `PHPUNIT-ERROR Symfony\Component\BrowserKit\Tests\AbstractBrowserTest` |
 | signature | `68f739e9` (entry id `PHPUNIT-ERROR Symfony\Component\BrowserKit\Tests\AbstractBrowserTest#68f739e9`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

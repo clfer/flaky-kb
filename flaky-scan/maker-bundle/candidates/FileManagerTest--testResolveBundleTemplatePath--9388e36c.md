@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Bundle\MakerBundle\Tests\FileManagerTest::testResolveBundleTemplatePath` |
 | signature | `9388e36c` (entry id `Symfony\Bundle\MakerBundle\Tests\FileManagerTest::testResolveBundleTemplatePath#9388e36c`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

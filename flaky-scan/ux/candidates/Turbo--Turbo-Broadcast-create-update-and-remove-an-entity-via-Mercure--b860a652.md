@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure` |
 | signature | `b860a652` (entry id `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652`) |
-| class | flaky (fails intermittently on 93 unrelated commits) |
+| class | flaky (fails intermittently on 93 unrelated commits over 49 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

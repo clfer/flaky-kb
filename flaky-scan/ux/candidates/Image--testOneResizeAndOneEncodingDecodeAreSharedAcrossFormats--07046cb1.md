@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Image\Tests\Processor\InterventionImageProcessorTest::testOneResizeAndOneEncodingDecodeAreSharedAcrossFormats` |
 | signature | `07046cb1` (entry id `Symfony\UX\Image\Tests\Processor\InterventionImageProcessorTest::testOneResizeAndOneEncodingDecodeAreSharedAcrossFormats#07046cb1`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

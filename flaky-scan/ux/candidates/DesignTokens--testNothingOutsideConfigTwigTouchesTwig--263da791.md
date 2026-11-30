@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\DesignTokens\Tests\Unit\DependencyInjection\DesignTokensExtensionTest::testNothingOutsideConfigTwigTouchesTwig` |
 | signature | `263da791` (entry id `Symfony\UX\DesignTokens\Tests\Unit\DependencyInjection\DesignTokensExtensionTest::testNothingOutsideConfigTwigTouchesTwig#263da791`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | flaky (ordering / leftover state) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

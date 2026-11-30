@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\GuzzleHttpHandlerTest::testDelayOptionPausesResponse` |
 | signature | `cd2a78aa` (entry id `Symfony\Component\HttpClient\Tests\GuzzleHttpHandlerTest::testDelayOptionPausesResponse#cd2a78aa`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

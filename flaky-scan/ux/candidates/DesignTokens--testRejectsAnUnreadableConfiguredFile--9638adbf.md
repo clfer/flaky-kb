@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\DesignTokens\Tests\Unit\Resolver\ConfiguredTokenResolverTest::testRejectsAnUnreadableConfiguredFile` |
 | signature | `9638adbf` (entry id `Symfony\UX\DesignTokens\Tests\Unit\Resolver\ConfiguredTokenResolverTest::testRejectsAnUnreadableConfiguredFile#9638adbf`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

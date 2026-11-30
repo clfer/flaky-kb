@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutWithActiveConcurrentStream` |
 | signature | `06f63396` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutWithActiveConcurrentStream#06f63396`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | flaky (fails intermittently on 4 unrelated commits over 12 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

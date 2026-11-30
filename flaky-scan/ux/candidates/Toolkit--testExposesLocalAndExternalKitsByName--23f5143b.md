@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Toolkit\Tests\Preview\PreviewWiringTest::testExposesLocalAndExternalKitsByName` |
 | signature | `23f5143b` (entry id `Symfony\UX\Toolkit\Tests\Preview\PreviewWiringTest::testExposesLocalAndExternalKitsByName#23f5143b`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

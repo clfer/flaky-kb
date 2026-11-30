@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\DesignTokens\Tests\Unit\DependencyInjection\DesignTokensExtensionTest::testRegistersOnlyConfiguredFilesAsContainerResources` |
 | signature | `aa6a5d28` (entry id `Symfony\UX\DesignTokens\Tests\Unit\DependencyInjection\DesignTokensExtensionTest::testRegistersOnlyConfiguredFilesAsContainerResources#aa6a5d28`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

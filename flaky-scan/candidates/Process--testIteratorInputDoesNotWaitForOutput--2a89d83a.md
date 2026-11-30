@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testIteratorInputDoesNotWaitForOutput` |
 | signature | `2a89d83a` (entry id `Symfony\Component\Process\Tests\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

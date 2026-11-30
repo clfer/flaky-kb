@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults` |
 | signature | `6bf823f1` (entry id `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

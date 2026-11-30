@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > default min-characters will always load after first load` |
 | signature | `970aa571` (entry id `src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > default min-characters will always load after first load#970aa571`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | flaky (network/port) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

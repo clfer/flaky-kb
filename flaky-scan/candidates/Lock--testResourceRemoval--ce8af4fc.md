@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testResourceRemoval` |
 | signature | `ce8af4fc` (entry id `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testResourceRemoval#ce8af4fc`) |
-| class | flaky (fails intermittently on 5 unrelated commits) |
+| class | flaky (fails intermittently on 5 unrelated commits over 14 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

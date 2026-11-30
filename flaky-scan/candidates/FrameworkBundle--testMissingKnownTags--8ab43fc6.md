@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\Compiler\UnusedTagsPassTest::testMissingKnownTags` |
 | signature | `8ab43fc6` (entry id `Symfony\Bundle\FrameworkBundle\Tests\DependencyInjection\Compiler\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6`) |
-| class | flaky (fails intermittently on 13 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

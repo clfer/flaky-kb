@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testWaitStoppedDeadProcess` |
 | signature | `073c82a5` (entry id `Symfony\Component\Process\Tests\ProcessTest::testWaitStoppedDeadProcess#073c82a5`) |
-| class | flaky (fails intermittently on 5 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

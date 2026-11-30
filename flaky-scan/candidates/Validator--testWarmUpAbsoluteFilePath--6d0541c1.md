@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Validator\Tests\CacheWarmer\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath` |
 | signature | `6d0541c1` (entry id `Symfony\Component\Validator\Tests\CacheWarmer\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

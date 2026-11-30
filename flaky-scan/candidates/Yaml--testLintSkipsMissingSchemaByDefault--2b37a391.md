@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Yaml\Tests\Command\LintCommandTest::testLintSkipsMissingSchemaByDefault` |
 | signature | `2b37a391` (entry id `Symfony\Component\Yaml\Tests\Command\LintCommandTest::testLintSkipsMissingSchemaByDefault#2b37a391`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 5 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

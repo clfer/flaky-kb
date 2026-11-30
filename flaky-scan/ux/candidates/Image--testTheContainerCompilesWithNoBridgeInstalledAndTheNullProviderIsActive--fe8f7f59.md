@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Image\Tests\Integration\BundleInitializationTest::testTheContainerCompilesWithNoBridgeInstalledAndTheNullProviderIsActive` |
 | signature | `fe8f7f59` (entry id `Symfony\UX\Image\Tests\Integration\BundleInitializationTest::testTheContainerCompilesWithNoBridgeInstalledAndTheNullProviderIsActive#fe8f7f59`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

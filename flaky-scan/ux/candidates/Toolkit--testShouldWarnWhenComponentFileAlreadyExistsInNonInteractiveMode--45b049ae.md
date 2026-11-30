@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Toolkit\Tests\Command\InstallCommandTest::testShouldWarnWhenComponentFileAlreadyExistsInNonInteractiveMode` |
 | signature | `45b049ae` (entry id `Symfony\UX\Toolkit\Tests\Command\InstallCommandTest::testShouldWarnWhenComponentFileAlreadyExistsInNonInteractiveMode#45b049ae`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

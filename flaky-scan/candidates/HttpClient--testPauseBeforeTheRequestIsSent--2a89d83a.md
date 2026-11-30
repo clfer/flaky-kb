@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent` |
 | signature | `2a89d83a` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

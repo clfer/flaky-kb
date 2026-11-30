@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Tests\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask` |
 | signature | `263da791` (entry id `Symfony\Component\Messenger\Tests\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791`) |
-| class | flaky (ordering / leftover state) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

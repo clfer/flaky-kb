@@ -6,7 +6,7 @@
 |---|---|
 | test | `App\Tests\Bench\CheckerTest::testAPageRenderingDifferentHtmlFails` |
 | signature | `eaa2f869` (entry id `App\Tests\Bench\CheckerTest::testAPageRenderingDifferentHtmlFails#eaa2f869`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

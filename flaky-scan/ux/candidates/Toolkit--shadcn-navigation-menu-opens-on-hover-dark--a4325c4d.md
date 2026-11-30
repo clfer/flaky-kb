@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)#a4325c4d`) |
-| class | flaky (fails intermittently on 19 unrelated commits) |
+| class | flaky (fails intermittently on 19 unrelated commits over 6 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

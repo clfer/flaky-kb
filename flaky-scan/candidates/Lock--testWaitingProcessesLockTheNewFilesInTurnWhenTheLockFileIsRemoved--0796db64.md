@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved` |
 | signature | `0796db64` (entry id `Symfony\Component\Lock\Tests\Store\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#0796db64`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

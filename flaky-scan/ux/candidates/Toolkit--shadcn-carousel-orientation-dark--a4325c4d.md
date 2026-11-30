@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/orientation dark` |
 | signature | `a4325c4d` (entry id `src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/orientation dark#a4325c4d`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

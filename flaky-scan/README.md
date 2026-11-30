@@ -20,6 +20,7 @@ all [--repo] = parse + classify + report + candidates
 ### Files (commit all of them except `cache/`)
 | file | content |
 |---|---|
+| `allruns.jsonl` | every completed run of the window, green ones included (`collect --all-runs`): `run_id, workflow, event, branch, sha, created_at, conclusion, run_attempt`. Used to detect series (branch breakages). |
 | `runs.jsonl` | run ledger: `run_id, workflow, event, branch, sha, date, conclusion, failed_job_ids, parsed_job_ids, unattributed_job_ids`. `collect`/`ingest-mcp` skip a run listed here unless `--force`. |
 | `failures.jsonl` | one record per (failure, job), with `sig`. Records of jobs whose log isn't in your `cache/` are kept, so an agent without the cache never loses history. |
 | `backlog.json` | entries keyed `key#sig`. Manual fields: `status`, `owner`, `notes`, `classification_override`, `fixed_by {pr, merged_at, commits{branch: sha}}`, `board` (board record, e.g. `fix-12`). Computed: `fix_check {open_branches, regressed_runs}`. |
@@ -125,15 +126,28 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
 4. **Tune the rules, not the output.** The `REAL_PATTERNS` and `FLAKY_PATTERNS` lists sit at the top of the script and the first match wins. After editing them, run `all` and look at the `git diff` of `backlog.json`/`BACKLOG.md` to review the effect.
 5. **Several agents at once:** split the work by `--match` regex or by component, and give each agent its own `--owner`. Commit `backlog.json`, `BACKLOG.md`, `scan.json`, `failures.jsonl`, `runs.jsonl` and `candidates/`. Never commit `cache/`. When there's a conflict, re-run `all`: the merge is order-independent.
 
-## Classification rules (first match wins)
+## Classification rules (first match wins, same for every repository)
+**flaky** = fails, then passes on the same code (the job had to be re-run although the branch is fine).
+
 | result | rule |
 |---|---|
 | unknown | `UNATTRIBUTED` (the failing test isn't visible in the log) |
 | real | PHPUnit deprecation entry; `cannot extend final class`; `is deprecated`; class not found / undefined method |
+| infra | CI infrastructure (`INFRA …` keys: apt, composer download, Docker Hub, npm…): shown apart, not a test |
+| flaky | **passed on re-run**: one failure in a run whose re-run passed on the same commit is enough (`collect --reruns`) |
+| real | **branch breakage**: every occurrence is in a *series*, i.e. the same `key#sig` fails in the same job on ≥ `series_min_runs` (3) consecutive runs of a branch with no green run in between (needs `allruns.jsonl`); an isolated failure within 24 h of such a series on another branch belongs to it (upmerge) |
+| | *rules below only look at occurrences outside a series* |
 | real | the same key fails in ≥ 3 jobs of one commit (breaks across PHP versions/OSes) |
 | flaky | timeout / idle timeout / `Timeout src/…`; localhost port / connection refused; `Could not set up/count/…`; filesystem timing (`false is true`); ordering/leftover state |
-| flaky | fails on ≥ 2 different commits |
-| unknown | anything else (single occurrence, no signature) |
+| unknown | seen on one feature/PR branch only (a branch outside `maintained_branches_regex` counts as one commit) |
+| flaky | fails on ≥ 2 different commits at least `recurrence_min_hours` (48 h) apart |
+| unknown | fails on ≥ 2 commits within 48 h (breakage or flake?); single occurrence, no signature |
+
+Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence_min_hours` (48),
+`maintained_branches_regex` (default `^(main|master|\d+\.(\d+|x))$`; `maintained_branches` at the top level of scan.json also works).
+Data: `collect --all-runs` lists every completed run (green included, no logs) into `allruns.jsonl` (commit it);
+without it for a workflow/branch pair, series detection is off there and `all` prints a warning.
+`collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run.
 
 ## Scan 2026-11-20..27
 Push runs of the 3 workflows on 5.4, 6.4, 7.4, 8.1, 8.2, 8.3: 524 runs, 104 failed, 282 failed-job logs (MCP 5000-line tails); plus 11 failed Windows pull_request runs sampled (all UrlSanitizer). Summary: `SCAN-2026-11-27.md`. Ledger, signatures, fix tracking and `candidates/` were added with this scan; `fixed_by` was back-filled from the notes.

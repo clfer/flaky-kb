@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testGzipBroken` |
 | signature | `bd9eb971` (entry id `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testGzipBroken#bd9eb971`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | unknown (fails on 3 commits within 3 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

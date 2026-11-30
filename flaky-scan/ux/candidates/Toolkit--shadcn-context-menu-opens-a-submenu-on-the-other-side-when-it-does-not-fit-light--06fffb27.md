@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (light)` |
 | signature | `06fffb27` (entry id `src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (light)#06fffb27`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

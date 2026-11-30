@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Upload\Tests\Storage\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles` |
 | signature | `6a3b58e7` (entry id `Symfony\UX\Upload\Tests\Storage\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles#6a3b58e7`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | flaky (filesystem timing) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\AssetMapper\Tests\Command\AssetMapperCompileCommandTest::testAssetsAreCompiled` |
 | signature | `12719404` (entry id `Symfony\Component\AssetMapper\Tests\Command\AssetMapperCompileCommandTest::testAssetsAreCompiled#12719404`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 25 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\VarDumper\Tests\Caster\CurlCasterTest::testCastCurl` |
 | signature | `208314a1` (entry id `Symfony\Component\VarDumper\Tests\Caster\CurlCasterTest::testCastCurl#208314a1`) |
-| class | flaky (fails intermittently on 9 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

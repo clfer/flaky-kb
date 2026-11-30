@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > select the placeholder option tag after render` |
 | signature | `19cd512c` (entry id `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > select the placeholder option tag after render#19cd512c`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

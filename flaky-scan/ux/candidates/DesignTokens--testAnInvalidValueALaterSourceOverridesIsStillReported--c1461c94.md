@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\DesignTokens\Tests\Unit\Command\LintDesignTokensCommandTest::testAnInvalidValueALaterSourceOverridesIsStillReported` |
 | signature | `c1461c94` (entry id `Symfony\UX\DesignTokens\Tests\Unit\Command\LintDesignTokensCommandTest::testAnInvalidValueALaterSourceOverridesIsStillReported#c1461c94`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

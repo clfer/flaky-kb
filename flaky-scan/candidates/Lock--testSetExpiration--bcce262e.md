@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\PdoStoreTest::testSetExpiration` |
 | signature | `bcce262e` (entry id `Symfony\Component\Lock\Tests\Store\PdoStoreTest::testSetExpiration#bcce262e`) |
-| class | flaky (fails intermittently on 6 unrelated commits) |
+| class | flaky (fails intermittently on 6 unrelated commits over 30 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

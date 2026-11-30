@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Console\Tests\Style\SymfonyStyleTest::testOutputProgressIterate` |
 | signature | `972074b4` (entry id `Symfony\Component\Console\Tests\Style\SymfonyStyleTest::testOutputProgressIterate#972074b4`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testCurlClientPersistentStateInitializesHandlesLazily` |
 | signature | `a58af640` (entry id `Symfony\Component\HttpClient\Tests\CurlHttpClientTest::testCurlClientPersistentStateInitializesHandlesLazily#a58af640`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 3 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

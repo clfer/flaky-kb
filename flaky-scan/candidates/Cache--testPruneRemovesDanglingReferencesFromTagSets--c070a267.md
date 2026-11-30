@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Cache\Tests\Adapter\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets` |
 | signature | `c070a267` (entry id `Symfony\Component\Cache\Tests\Adapter\RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReferencesFromTagSets#c070a267`) |
-| class | flaky (fails intermittently on 8 unrelated commits) |
+| class | flaky (fails intermittently on 8 unrelated commits over 34 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

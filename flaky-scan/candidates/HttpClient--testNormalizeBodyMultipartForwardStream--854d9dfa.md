@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream` |
 | signature | `854d9dfa` (entry id `Symfony\Component\HttpClient\Tests\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#854d9dfa`) |
-| class | flaky (timeout) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

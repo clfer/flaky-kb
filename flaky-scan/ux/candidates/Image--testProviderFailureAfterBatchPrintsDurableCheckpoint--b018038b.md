@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Image\Tests\Command\RegenerateVariantsCommandTest::testProviderFailureAfterBatchPrintsDurableCheckpoint` |
 | signature | `b018038b` (entry id `Symfony\UX\Image\Tests\Command\RegenerateVariantsCommandTest::testProviderFailureAfterBatchPrintsDurableCheckpoint#b018038b`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

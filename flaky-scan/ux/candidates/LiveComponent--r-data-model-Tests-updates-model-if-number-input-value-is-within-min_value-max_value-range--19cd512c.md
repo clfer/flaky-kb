@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > updates model if number input value is within min_value/max_value range` |
 | signature | `19cd512c` (entry id `src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > updates model if number input value is within min_value/max_value range#19cd512c`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

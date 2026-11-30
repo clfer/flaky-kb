@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > uses the new value of an unmapped field that was NOT modified even if active` |
 | signature | `da39a3ee` (entry id `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > uses the new value of an unmapped field that was NOT modified even if active#da39a3ee`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\PropertyInfo\Tests\Extractor\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports` |
 | signature | `58675804` (entry id `Symfony\Component\PropertyInfo\Tests\Extractor\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports#58675804`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testCallbacksAreExecutedWithStart` |
 | signature | `fea8a21c` (entry id `Symfony\Component\Process\Tests\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 7 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

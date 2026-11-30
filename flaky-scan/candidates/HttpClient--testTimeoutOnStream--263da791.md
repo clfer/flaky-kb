@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutOnStream` |
 | signature | `263da791` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutOnStream#263da791`) |
-| class | flaky (ordering / leftover state) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

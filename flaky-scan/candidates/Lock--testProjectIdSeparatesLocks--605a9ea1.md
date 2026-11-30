@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testProjectIdSeparatesLocks` |
 | signature | `605a9ea1` (entry id `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testProjectIdSeparatesLocks#605a9ea1`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 3 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

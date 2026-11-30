@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Bridge\AmpSql\Tests\Transport\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath` |
 | signature | `ed00ea84` (entry id `Symfony\Component\Messenger\Bridge\AmpSql\Tests\Transport\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84`) |
-| class | flaky (external service / transport race) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

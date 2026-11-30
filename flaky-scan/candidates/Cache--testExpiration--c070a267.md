@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Cache\Tests\Adapter\CouchbaseCollectionAdapterTest::testExpiration` |
 | signature | `c070a267` (entry id `Symfony\Component\Cache\Tests\Adapter\CouchbaseCollectionAdapterTest::testExpiration#c070a267`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

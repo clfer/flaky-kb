@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > reloads options on focus when resetOnFocus is enabled` |
 | signature | `970aa571` (entry id `src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > reloads options on focus when resetOnFocus is enabled#970aa571`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | flaky (network/port) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

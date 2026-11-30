@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > conserves the value of model field that was modified after a render request` |
 | signature | `9a51c783` (entry id `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > conserves the value of model field that was modified after a render request#9a51c783`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

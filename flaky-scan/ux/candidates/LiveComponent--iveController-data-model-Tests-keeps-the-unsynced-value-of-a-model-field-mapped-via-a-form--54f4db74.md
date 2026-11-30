@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > keeps the unsynced value of a model field mapped via a form` |
 | signature | `54f4db74` (entry id `src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > keeps the unsynced value of a model field mapped via a form#54f4db74`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

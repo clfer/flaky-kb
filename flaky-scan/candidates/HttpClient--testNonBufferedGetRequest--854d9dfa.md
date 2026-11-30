@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testNonBufferedGetRequest` |
 | signature | `854d9dfa` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testNonBufferedGetRequest#854d9dfa`) |
-| class | flaky (timeout) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

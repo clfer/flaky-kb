@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > cancels a re-render if the page is navigating away` |
 | signature | `19cd512c` (entry id `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > cancels a re-render if the page is navigating away#19cd512c`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

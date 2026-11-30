@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory` |
 | signature | `d0f4a6e7` (entry id `Symfony\Component\Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

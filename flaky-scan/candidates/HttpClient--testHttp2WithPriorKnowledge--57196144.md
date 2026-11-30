@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testHttp2WithPriorKnowledge` |
 | signature | `57196144` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testHttp2WithPriorKnowledge#57196144`) |
-| class | flaky (fails intermittently on 5 unrelated commits) |
+| class | flaky (fails intermittently on 5 unrelated commits over 8 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Bundle\FrameworkBundle\Tests\Functional\SluggerLocaleAwareTest::testLocalizedSlugger` |
 | signature | `5d7ee001` (entry id `Symfony\Bundle\FrameworkBundle\Tests\Functional\SluggerLocaleAwareTest::testLocalizedSlugger#5d7ee001`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

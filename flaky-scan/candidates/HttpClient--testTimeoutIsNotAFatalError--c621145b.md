@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutIsNotAFatalError` |
 | signature | `c621145b` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testTimeoutIsNotAFatalError#c621145b`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | flaky (fails intermittently on 3 unrelated commits over 6 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseReplace` |
 | signature | `fbd78660` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testPauseReplace#fbd78660`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | triaged |
 | owner | scan |
 | board record | — (not picked) |

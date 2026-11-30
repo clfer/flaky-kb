@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testUncheckedTimeoutThrows` |
 | signature | `06f63396` (entry id `Symfony\Component\HttpClient\Tests\AsyncDecoratorTraitTest::testUncheckedTimeoutThrows#06f63396`) |
-| class | flaky (fails intermittently on 5 unrelated commits) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

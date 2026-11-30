@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Autocomplete/assets/test/browser/dynamic-form.test.ts › Autocomplete with Dynamic Forms › should not throw "Tom Select already initialized" error when switching between dynamic autocomplete fields` |
 | signature | `e8baf3a0` (entry id `src/Autocomplete/assets/test/browser/dynamic-form.test.ts › Autocomplete with Dynamic Forms › should not throw "Tom Select already initialized" error when switching between dynamic autocomplete fields#e8baf3a0`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

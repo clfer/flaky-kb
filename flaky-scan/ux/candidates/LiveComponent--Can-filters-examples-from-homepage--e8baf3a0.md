@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/browser/live-component.test.ts › Can filters examples from homepage` |
 | signature | `e8baf3a0` (entry id `src/LiveComponent/assets/test/browser/live-component.test.ts › Can filters examples from homepage#e8baf3a0`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testTimeoutOnDestruct` |
 | signature | `04e5a358` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testTimeoutOnDestruct#04e5a358`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 6 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

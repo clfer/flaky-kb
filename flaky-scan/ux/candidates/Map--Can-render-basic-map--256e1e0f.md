@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map` |
 | signature | `256e1e0f` (entry id `src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#256e1e0f`) |
-| class | flaky (fails intermittently on 7 unrelated commits) |
+| class | flaky (fails intermittently on 7 unrelated commits over 22 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

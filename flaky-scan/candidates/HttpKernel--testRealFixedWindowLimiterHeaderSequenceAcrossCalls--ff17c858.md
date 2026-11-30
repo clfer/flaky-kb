@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls` |
 | signature | `ff17c858` (entry id `Symfony\Component\HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 4 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

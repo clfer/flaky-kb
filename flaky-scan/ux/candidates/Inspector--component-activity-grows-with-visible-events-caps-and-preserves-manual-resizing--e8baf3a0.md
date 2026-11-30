@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Inspector/assets/test/browser/activity-drawer.test.js › component activity grows with visible events, caps, and preserves manual resizing` |
 | signature | `e8baf3a0` (entry id `src/Inspector/assets/test/browser/activity-drawer.test.js › component activity grows with visible events, caps, and preserves manual resizing#e8baf3a0`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

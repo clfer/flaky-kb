@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update` |
 | signature | `256e1e0f` (entry id `src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update#256e1e0f`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | flaky (fails intermittently on 4 unrelated commits over 39 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

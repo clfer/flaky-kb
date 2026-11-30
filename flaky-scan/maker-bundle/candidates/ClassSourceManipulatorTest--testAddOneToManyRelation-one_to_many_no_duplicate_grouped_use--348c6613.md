@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Bundle\MakerBundle\Tests\Util\ClassSourceManipulatorTest::testAddOneToManyRelation@one_to_many_no_duplicate_grouped_use` |
 | signature | `348c6613` (entry id `Symfony\Bundle\MakerBundle\Tests\Util\ClassSourceManipulatorTest::testAddOneToManyRelation@one_to_many_no_duplicate_grouped_use#348c6613`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

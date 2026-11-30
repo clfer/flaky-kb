@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Cache\Tests\Adapter\ArrayAdapterTest::testGetValuesWithNamedClosure` |
 | signature | `27ffe96b` (entry id `Symfony\Component\Cache\Tests\Adapter\ArrayAdapterTest::testGetValuesWithNamedClosure#27ffe96b`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

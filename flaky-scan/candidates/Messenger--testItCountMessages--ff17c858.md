@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisExtIntegrationTest::testItCountMessages` |
 | signature | `ff17c858` (entry id `Symfony\Component\Messenger\Bridge\Redis\Tests\Transport\RedisExtIntegrationTest::testItCountMessages#ff17c858`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

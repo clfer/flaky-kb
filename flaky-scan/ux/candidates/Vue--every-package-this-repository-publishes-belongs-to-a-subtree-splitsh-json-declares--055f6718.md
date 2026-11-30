@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Vue/assets/bin/release_packages.test.ts › every package this repository publishes belongs to a subtree splitsh.json declares` |
 | signature | `055f6718` (entry id `src/Vue/assets/bin/release_packages.test.ts › every package this repository publishes belongs to a subtree splitsh.json declares#055f6718`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Bridge\Amqp\Tests\Transport\AmqpExtIntegrationTest::testAnExpirationShorterThanTheDelayDoesNotReleaseTheMessageEarly` |
 | signature | `20df4f91` (entry id `Symfony\Component\Messenger\Bridge\Amqp\Tests\Transport\AmqpExtIntegrationTest::testAnExpirationShorterThanTheDelayDoesNotReleaseTheMessageEarly#20df4f91`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

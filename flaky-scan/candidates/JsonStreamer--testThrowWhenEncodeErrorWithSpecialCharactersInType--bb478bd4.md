@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\JsonStreamer\Tests\JsonStreamWriterTest::testThrowWhenEncodeErrorWithSpecialCharactersInType` |
 | signature | `bb478bd4` (entry id `Symfony\Component\JsonStreamer\Tests\JsonStreamWriterTest::testThrowWhenEncodeErrorWithSpecialCharactersInType#bb478bd4`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 1 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

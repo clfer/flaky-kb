@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/basic.test.ts › LiveController Basic Tests > creates the Component object` |
 | signature | `294bc679` (entry id `src/LiveComponent/assets/test/unit/controller/basic.test.ts › LiveController Basic Tests > creates the Component object#294bc679`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

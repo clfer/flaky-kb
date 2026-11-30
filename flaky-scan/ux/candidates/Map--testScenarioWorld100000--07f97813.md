@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Map\Tests\Cluster\ClusteringPerformanceTest::testScenarioWorld100000` |
 | signature | `07f97813` (entry id `Symfony\UX\Map\Tests\Cluster\ClusteringPerformanceTest::testScenarioWorld100000#07f97813`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

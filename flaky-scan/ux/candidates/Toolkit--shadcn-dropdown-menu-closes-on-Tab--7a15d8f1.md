@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › closes on Tab` |
 | signature | `7a15d8f1` (entry id `src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › closes on Tab#7a15d8f1`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

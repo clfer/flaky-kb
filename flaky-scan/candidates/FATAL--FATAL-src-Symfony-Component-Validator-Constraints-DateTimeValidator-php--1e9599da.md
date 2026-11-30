@@ -6,7 +6,7 @@
 |---|---|
 | test | `FATAL src/Symfony/Component/Validator/Constraints/DateTimeValidator.php` |
 | signature | `1e9599da` (entry id `FATAL src/Symfony/Component/Validator/Constraints/DateTimeValidator.php#1e9599da`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

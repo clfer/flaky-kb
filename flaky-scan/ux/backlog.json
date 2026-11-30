@@ -25,7 +25,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "413d4a77",
   "status": "new"
  },
@@ -55,7 +55,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "eaa2f869",
   "status": "new"
  },
@@ -85,7 +85,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6064804b",
   "status": "new"
  },
@@ -115,13 +115,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "14120725",
   "status": "new"
  },
  "INFRA composer: Windows cache file locked#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": "src/Chartjs",
   "fix_check": {},
@@ -294,7 +294,7 @@
  },
  "INFRA composer: corrupted (0-byte) dist download#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": "src/Icons",
   "fix_check": {},
@@ -621,7 +621,7 @@
  },
  "INFRA composer: corrupted dist download (not a valid zip archive)#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": "src/Dropzone",
   "fix_check": {},
@@ -684,7 +684,7 @@
  },
  "INFRA composer: corrupted dist download (not a zip archive)#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": "src/Icons",
   "fix_check": {},
@@ -846,7 +846,7 @@
  },
  "INFRA docker: Docker Hub pull rate limit#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -1030,7 +1030,7 @@
  },
  "INFRA importmap: jsDelivr CDN error#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -1170,7 +1170,7 @@
  },
  "INFRA npm: registry unreachable or version not yet published#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -1266,7 +1266,7 @@
  },
  "INFRA pnpm: Node.js runtime download failed#5e03a58d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "infra",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -3837,7 +3837,7 @@
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\AutocompleteFormRenderingTest::testFieldsRenderWithStimulusController#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -3916,7 +3916,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -4246,7 +4246,7 @@
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\CustomAutocompleterTest::testItReturnsBasicResults#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -4325,7 +4325,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -4517,13 +4517,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6bf823f1",
   "status": "new"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -4602,7 +4602,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -4830,13 +4830,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 17 unrelated commits",
+  "reason": "fails intermittently on 17 unrelated commits over 89 days",
   "sig": "de6e415f",
   "status": "new"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Integration\\AutocompleteResultsExecutorTest::testItReturnsExtraAttributes#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -4915,7 +4915,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -5245,7 +5245,7 @@
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Integration\\Doctrine\\EntityMetadataTest::testGetAllPropertyNames#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -5324,7 +5324,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -5492,7 +5492,7 @@
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Integration\\Doctrine\\EntitySearchUtilTest::testItCreatesBasicStringSearchQuery#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -5571,7 +5571,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -5739,7 +5739,7 @@
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Integration\\WiringTest::testWiringWithoutForm#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -5818,7 +5818,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -7802,7 +7802,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ff17c858",
   "status": "new"
  },
@@ -8035,7 +8035,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "d9599c89",
   "status": "new"
  },
@@ -8076,7 +8076,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "c1461c94",
   "status": "new"
  },
@@ -8117,7 +8117,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ff17c858",
   "status": "new"
  },
@@ -8158,7 +8158,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ff17c858",
   "status": "new"
  },
@@ -8520,7 +8520,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dc71ff3",
   "status": "new"
  },
@@ -8561,13 +8561,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
  "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testNothingOutsideConfigTwigTouchesTwig#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/DesignTokens",
   "fix_check": {},
@@ -8602,7 +8602,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
@@ -8643,7 +8643,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "aa6a5d28",
   "status": "new"
  },
@@ -8684,7 +8684,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -8725,7 +8725,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -8766,7 +8766,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -8807,7 +8807,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -8848,7 +8848,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -8889,7 +8889,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -8930,7 +8930,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -8971,7 +8971,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -9012,7 +9012,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -9053,7 +9053,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -9094,7 +9094,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "57b00eb3",
   "status": "new"
  },
@@ -9135,7 +9135,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9638adbf",
   "status": "new"
  },
@@ -9176,7 +9176,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -9206,7 +9206,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "be048d93",
   "status": "new"
  },
@@ -9247,7 +9247,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "40bec015",
   "status": "new"
  },
@@ -9288,7 +9288,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "40bec015",
   "status": "new"
  },
@@ -9348,7 +9348,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "68361f58",
   "status": "new"
  },
@@ -9378,7 +9378,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "68361f58",
   "status": "new"
  },
@@ -9408,13 +9408,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "203892b9",
   "status": "new"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Icons",
   "fix_check": {},
@@ -9449,13 +9449,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#b779733e": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Icons",
   "fix_check": {},
@@ -9490,7 +9490,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "b779733e",
   "status": "new"
  },
@@ -9531,13 +9531,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ccf814b8",
   "status": "new"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testChainLoaderDoesNotScanTheSameTemplateTwice#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Icons",
   "fix_check": {},
@@ -9572,13 +9572,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testFindsIconNamesAndPrefixLessLocalIcons#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Icons",
   "fix_check": {},
@@ -9613,7 +9613,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
@@ -9914,7 +9914,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "1f75dfc9",
   "status": "new"
  },
@@ -9944,7 +9944,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "8cd4b489",
   "status": "new"
  },
@@ -9974,7 +9974,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "8cd4b489",
   "status": "new"
  },
@@ -10004,7 +10004,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "8cd4b489",
   "status": "new"
  },
@@ -10034,7 +10034,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b018038b",
   "status": "new"
  },
@@ -10064,7 +10064,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b018038b",
   "status": "new"
  },
@@ -10354,7 +10354,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4e60d11",
   "status": "new"
  },
@@ -10384,7 +10384,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "4454b1b8",
   "status": "new"
  },
@@ -10674,7 +10674,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -10704,7 +10704,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -10734,7 +10734,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -10794,7 +10794,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -10824,7 +10824,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -10854,7 +10854,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "10582768",
   "status": "new"
  },
@@ -10884,7 +10884,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b2e653aa",
   "status": "new"
  },
@@ -10914,7 +10914,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b2e653aa",
   "status": "new"
  },
@@ -10944,7 +10944,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b2e653aa",
   "status": "new"
  },
@@ -10974,7 +10974,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b2e653aa",
   "status": "new"
  },
@@ -11004,7 +11004,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "07046cb1",
   "status": "new"
  },
@@ -11034,7 +11034,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "10582768",
   "status": "new"
  },
@@ -11064,7 +11064,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b2e653aa",
   "status": "new"
  },
@@ -11094,7 +11094,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b2e653aa",
   "status": "new"
  },
@@ -11124,7 +11124,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "c18573bb",
   "status": "new"
  },
@@ -11154,7 +11154,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "c18573bb",
   "status": "new"
  },
@@ -11184,7 +11184,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "10582768",
   "status": "new"
  },
@@ -11214,7 +11214,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11244,7 +11244,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11274,7 +11274,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11304,7 +11304,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11334,7 +11334,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11364,7 +11364,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11394,7 +11394,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11424,7 +11424,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11454,7 +11454,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11484,7 +11484,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11514,7 +11514,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11544,7 +11544,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11574,7 +11574,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11604,7 +11604,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -11634,7 +11634,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -12756,7 +12756,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -12786,7 +12786,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -12816,7 +12816,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -12846,7 +12846,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
@@ -12876,13 +12876,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fe8f7f59",
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Functional\\EventListener\\LiveComponentSubscriberTest::testCanRenderComponentAsHtml#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -12961,13 +12961,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Functional\\Form\\ComponentWithFormTest::testFormValuesRebuildAfterFormChanges#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -13046,13 +13046,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Functional\\Form\\LiveRequestCsrfTest::testReRenderAfterDoubleSubmitDoesNotFailCsrf#02cb1812": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/LiveComponent",
   "fix_check": {},
@@ -13109,13 +13109,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails on 4 commits within 0 h (breakage or flake?)",
   "sig": "02cb1812",
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Functional\\Test\\InteractsWithLiveComponentsTest::testCanRenderInitialData#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -13194,13 +13194,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Functional\\ValidatableComponentTraitTest::testFormValuesRebuildAfterFormChanges#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -13279,13 +13279,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\Hydration\\DoctrineEntityHydrationExtensionTest::testCompositeId#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -13364,7 +13364,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -13400,7 +13400,7 @@
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -13479,7 +13479,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -13575,7 +13575,7 @@
    }
   ],
   "owner": "ux-02",
-  "reason": "fails intermittently on 7 unrelated commits",
+  "reason": "fails intermittently on 7 unrelated commits over 77 days",
   "sig": "baf83871",
   "status": "fix-proposed"
  },
@@ -13633,7 +13633,7 @@
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\Util\\FingerprintCalculatorTest::testFingerprintEqual#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -13712,13 +13712,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Unit\\Form\\ComponentWithFormTest::testFormValues#84919a3a": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet",
   "fix_check": {},
@@ -13797,7 +13797,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 0 h (breakage or flake?)",
   "sig": "84919a3a",
   "status": "new"
  },
@@ -13827,7 +13827,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "07f97813",
   "status": "new"
  },
@@ -14066,7 +14066,7 @@
    }
   ],
   "owner": "ux-01",
-  "reason": "fails intermittently on 19 unrelated commits",
+  "reason": "fails intermittently on 19 unrelated commits over 76 days",
   "sig": "fedfb5a4",
   "status": "fix-proposed"
  },
@@ -15933,7 +15933,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "cc204a31",
   "status": "new"
  },
@@ -16427,7 +16427,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "5ce536c9",
   "status": "new"
  },
@@ -16468,7 +16468,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a3c7688b",
   "status": "new"
  },
@@ -16531,7 +16531,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "45b049ae",
   "status": "new"
  },
@@ -19027,7 +19027,7 @@
  },
  "Symfony\\UX\\Toolkit\\Tests\\Installer\\InstallerTest::testAsksWithTheRewrittenContents#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Toolkit",
   "fix_check": {},
@@ -19084,13 +19084,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
  "Symfony\\UX\\Toolkit\\Tests\\Installer\\SubDirectoryInstallationTest::testEveryReferenceResolvesOnceTheKitIsInstalledInSubDirectories#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Toolkit",
   "fix_check": {},
@@ -19147,7 +19147,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
@@ -19570,7 +19570,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -19611,7 +19611,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6d62bbd3",
   "status": "new"
  },
@@ -19652,7 +19652,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "23f5143b",
   "status": "new"
  },
@@ -19682,7 +19682,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -19723,7 +19723,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "23f5143b",
   "status": "new"
  },
@@ -19753,7 +19753,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -19783,7 +19783,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -19824,7 +19824,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6d62bbd3",
   "status": "new"
  },
@@ -19854,7 +19854,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -19895,7 +19895,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6d62bbd3",
   "status": "new"
  },
@@ -19925,7 +19925,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -20095,7 +20095,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6d62bbd3",
   "status": "new"
  },
@@ -20125,7 +20125,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -20295,7 +20295,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6d62bbd3",
   "status": "new"
  },
@@ -20325,7 +20325,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -20366,7 +20366,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6d62bbd3",
   "status": "new"
  },
@@ -20407,7 +20407,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "23f5143b",
   "status": "new"
  },
@@ -20437,7 +20437,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -20478,7 +20478,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "23f5143b",
   "status": "new"
  },
@@ -20508,7 +20508,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -20538,7 +20538,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "3dd66197",
   "status": "new"
  },
@@ -20579,7 +20579,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6d62bbd3",
   "status": "new"
  },
@@ -20930,7 +20930,7 @@
  },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFrom#2d6d53d7": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Turbo",
   "fix_check": {},
@@ -20965,7 +20965,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "2d6d53d7",
   "status": "new"
  },
@@ -20995,7 +20995,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -21064,7 +21064,7 @@
  },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFromGrantsTheSubscribedTopics#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Turbo",
   "fix_check": {},
@@ -21088,13 +21088,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\TurboStreamListenRendererTest::testRenderTurboStreamListen#2d6d53d7": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Turbo",
   "fix_check": {},
@@ -21129,7 +21129,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "2d6d53d7",
   "status": "new"
  },
@@ -21214,7 +21214,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 5 unrelated commits",
+  "reason": "fails intermittently on 5 unrelated commits over 67 days",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -22924,7 +22924,7 @@
  },
  "Symfony\\UX\\Turbo\\Tests\\Request\\RequestListenerTest::testAddsTurboRequestFormat#2d6d53d7": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Turbo",
   "fix_check": {},
@@ -22959,7 +22959,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "2d6d53d7",
   "status": "new"
  },
@@ -23028,7 +23028,7 @@
  },
  "Symfony\\UX\\Turbo\\Tests\\Request\\TurboFrameRequestFunctionalTest::testIsNotTurboFrameRequestWithoutHeader#2d6d53d7": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Turbo",
   "fix_check": {},
@@ -23063,7 +23063,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "2d6d53d7",
   "status": "new"
  },
@@ -23132,7 +23132,7 @@
  },
  "Symfony\\UX\\Turbo\\Tests\\Request\\TurboFrameRequestFunctionalTest::testIsTurboFrameRequestWithHeader#2d6d53d7": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/Turbo",
   "fix_check": {},
@@ -23167,7 +23167,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "2d6d53d7",
   "status": "new"
  },
@@ -29158,7 +29158,7 @@
  },
  "Symfony\\UX\\TwigComponent\\Tests\\Integration\\ComponentFactoryTest::testTwigComponentServiceTagWithoutKeyButCollissionCausesAnException#9cb54801": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": "src/TwigComponent",
   "fix_check": {},
@@ -29215,7 +29215,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails on 3 commits within 24 h (breakage or flake?)",
   "sig": "9cb54801",
   "status": "new"
  },
@@ -32371,7 +32371,7 @@
  },
  "Symfony\\UX\\TwigComponent\\Tests\\Unit\\DataCollector\\TwigComponentDataCollectorTest::testLateCollectWithCollectedData#7a2ef224": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -32406,13 +32406,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 24 h (breakage or flake?)",
   "sig": "7a2ef224",
   "status": "new"
  },
  "Symfony\\UX\\Upload\\Tests\\Bundle\\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled#263da791": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Upload",
   "fix_check": {},
@@ -32447,7 +32447,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "ordering / leftover state",
   "sig": "263da791",
   "status": "new"
  },
@@ -32477,7 +32477,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -32518,7 +32518,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -32548,7 +32548,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "24ba0b75",
   "status": "new"
  },
@@ -32589,7 +32589,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -32619,7 +32619,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -32660,7 +32660,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -32690,7 +32690,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -32731,7 +32731,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -32761,7 +32761,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -32802,7 +32802,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -32832,7 +32832,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -32873,7 +32873,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -32903,7 +32903,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -32944,7 +32944,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -32974,7 +32974,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33015,7 +33015,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33045,7 +33045,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33086,7 +33086,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33116,7 +33116,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33157,7 +33157,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33187,7 +33187,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33228,7 +33228,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33258,7 +33258,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33299,7 +33299,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33329,7 +33329,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33370,7 +33370,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33400,7 +33400,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33441,7 +33441,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33471,7 +33471,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "b8e65bd1",
   "status": "new"
  },
@@ -33512,7 +33512,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "ee892fdc",
   "status": "new"
  },
@@ -33553,13 +33553,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "66a7b108",
   "status": "new"
  },
  "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles#6a3b58e7": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Upload",
   "fix_check": {},
@@ -33594,7 +33594,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "filesystem timing",
   "sig": "6a3b58e7",
   "status": "new"
  },
@@ -33635,7 +33635,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "046301c1",
   "status": "new"
  },
@@ -33676,7 +33676,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -35970,7 +35970,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "e26cb916",
   "status": "new"
  },
@@ -36151,13 +36151,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "e8baf3a0",
   "status": "new"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element#970aa571": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
@@ -36181,13 +36181,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "network/port",
   "sig": "970aa571",
   "status": "new"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element, even when the user define custom TomSelect plugins#970aa571": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
@@ -36211,13 +36211,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "network/port",
   "sig": "970aa571",
   "status": "new"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on an input element#970aa571": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
@@ -36241,13 +36241,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "network/port",
   "sig": "970aa571",
   "status": "new"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > default min-characters will always load after first load#970aa571": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
@@ -36271,13 +36271,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "network/port",
   "sig": "970aa571",
   "status": "new"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > group related options#970aa571": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
@@ -36301,13 +36301,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "network/port",
   "sig": "970aa571",
   "status": "new"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > loads new pages on scroll#970aa571": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
@@ -36331,13 +36331,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "network/port",
   "sig": "970aa571",
   "status": "new"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > reloads options on focus when resetOnFocus is enabled#970aa571": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
@@ -36361,7 +36361,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "network/port",
   "sig": "970aa571",
   "status": "new"
  },
@@ -36451,7 +36451,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "e8baf3a0",
   "status": "new"
  },
@@ -36481,7 +36481,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "e8baf3a0",
   "status": "new"
  },
@@ -36522,7 +36522,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "294bc679",
   "status": "new"
  },
@@ -36563,7 +36563,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "6541b981",
   "status": "new"
  },
@@ -36604,7 +36604,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36645,7 +36645,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36686,7 +36686,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36727,7 +36727,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36768,7 +36768,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36809,7 +36809,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36850,7 +36850,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36891,7 +36891,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36932,7 +36932,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -36973,7 +36973,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37014,7 +37014,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "54f4db74",
   "status": "new"
  },
@@ -37055,7 +37055,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9a51c783",
   "status": "new"
  },
@@ -37096,7 +37096,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37137,7 +37137,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37178,7 +37178,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37219,7 +37219,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37260,7 +37260,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37301,7 +37301,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37342,7 +37342,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37383,7 +37383,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "da39a3ee",
   "status": "new"
  },
@@ -37424,7 +37424,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "da39a3ee",
   "status": "new"
  },
@@ -37465,7 +37465,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "9a51c783",
   "status": "new"
  },
@@ -37506,7 +37506,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "da39a3ee",
   "status": "new"
  },
@@ -37547,7 +37547,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "da39a3ee",
   "status": "new"
  },
@@ -37588,7 +37588,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37629,7 +37629,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37670,7 +37670,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37711,7 +37711,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "da39a3ee",
   "status": "new"
  },
@@ -37752,7 +37752,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37793,7 +37793,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "19cd512c",
   "status": "new"
  },
@@ -37911,13 +37911,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 7 unrelated commits",
+  "reason": "fails intermittently on 7 unrelated commits over 22 days",
   "sig": "256e1e0f",
   "status": "new"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Google/assets",
   "fix_check": {},
@@ -37941,7 +37941,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "browser test wait timed out",
   "sig": "8db81b86",
   "status": "new"
  },
@@ -38001,7 +38001,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "e8baf3a0",
   "status": "new"
  },
@@ -38124,13 +38124,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails intermittently on 4 unrelated commits over 23 days",
   "sig": "256e1e0f",
   "status": "new"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#8db81b86": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet/assets",
   "fix_check": {},
@@ -38154,13 +38154,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "browser test wait timed out",
   "sig": "8db81b86",
   "status": "new"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86": {
   "board": "",
-  "classification": "unknown",
+  "classification": "flaky",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Leaflet/assets",
   "fix_check": {},
@@ -38184,13 +38184,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "browser test wait timed out",
   "sig": "8db81b86",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38236,13 +38236,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38288,13 +38288,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/comment-box dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38340,13 +38340,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/comment-box light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38392,13 +38392,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/default dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38444,13 +38444,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/default light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38496,13 +38496,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/wysiwyg-editor dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38548,13 +38548,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/wysiwyg-editor light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -38600,7 +38600,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38630,7 +38630,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38660,7 +38660,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38690,7 +38690,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38720,7 +38720,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38750,7 +38750,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38780,7 +38780,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38810,7 +38810,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38840,7 +38840,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38870,7 +38870,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38900,7 +38900,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38930,7 +38930,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38960,7 +38960,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -38990,7 +38990,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39020,7 +39020,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39050,7 +39050,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39080,7 +39080,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39110,7 +39110,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39140,7 +39140,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39170,7 +39170,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39200,7 +39200,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39230,7 +39230,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39260,7 +39260,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39290,7 +39290,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39320,7 +39320,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39350,7 +39350,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39380,7 +39380,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39410,7 +39410,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39440,7 +39440,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39470,7 +39470,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39500,7 +39500,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39530,7 +39530,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39560,7 +39560,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39590,7 +39590,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39620,7 +39620,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39650,7 +39650,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39680,7 +39680,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39710,7 +39710,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39740,7 +39740,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39781,7 +39781,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails intermittently on 2 unrelated commits over 4 days",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -39811,13 +39811,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/textarea dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -39863,13 +39863,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/textarea light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -39915,13 +39915,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/form/default dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -39967,13 +39967,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/form/default light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -40019,7 +40019,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40049,7 +40049,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40079,7 +40079,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40109,7 +40109,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40139,7 +40139,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40169,7 +40169,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40199,7 +40199,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40229,7 +40229,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40259,7 +40259,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40289,7 +40289,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40319,7 +40319,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40349,7 +40349,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40379,7 +40379,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40409,7 +40409,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40439,7 +40439,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40469,7 +40469,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40499,7 +40499,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40529,7 +40529,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40559,7 +40559,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40589,7 +40589,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40619,7 +40619,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40649,7 +40649,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40679,7 +40679,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40709,7 +40709,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40739,7 +40739,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40769,7 +40769,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40799,7 +40799,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40829,7 +40829,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40859,7 +40859,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40889,7 +40889,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40919,7 +40919,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40949,7 +40949,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -40979,7 +40979,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41009,7 +41009,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41039,7 +41039,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41069,7 +41069,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41099,7 +41099,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41129,7 +41129,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41159,7 +41159,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41189,7 +41189,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41219,13 +41219,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/button dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41271,13 +41271,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/button light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41323,13 +41323,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/default dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41375,13 +41375,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/default light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41427,13 +41427,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/disabled dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41479,13 +41479,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/disabled light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41531,13 +41531,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/field dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41583,13 +41583,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/field light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41635,13 +41635,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/invalid dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41687,13 +41687,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/invalid light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41739,13 +41739,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/rtl dark#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41791,13 +41791,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/textarea/rtl light#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -41843,7 +41843,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -41873,7 +41873,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -41903,7 +41903,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -41933,7 +41933,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -41963,7 +41963,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -41993,7 +41993,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42023,7 +42023,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42053,7 +42053,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42083,7 +42083,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42113,7 +42113,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42143,7 +42143,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42173,7 +42173,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42203,7 +42203,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42233,7 +42233,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
@@ -42263,13 +42263,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "79817616",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › bootstrap/modal › fills the modal from the trigger that opened it (dark)#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -42315,13 +42315,13 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › bootstrap/modal › fills the modal from the trigger that opened it (light)#a4325c4d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -42367,7 +42367,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42397,7 +42397,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42427,7 +42427,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42457,7 +42457,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42487,7 +42487,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42517,7 +42517,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42547,7 +42547,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42637,7 +42637,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "06fffb27",
   "status": "new"
  },
@@ -42667,7 +42667,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "06fffb27",
   "status": "new"
  },
@@ -42697,7 +42697,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42727,7 +42727,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42757,7 +42757,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42787,7 +42787,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42817,7 +42817,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42847,7 +42847,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -42877,7 +42877,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "7a15d8f1",
   "status": "new"
  },
@@ -42937,7 +42937,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43000,7 +43000,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails intermittently on 4 unrelated commits over 11 days",
   "sig": "7a15d8f1",
   "status": "new"
  },
@@ -43030,7 +43030,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43060,7 +43060,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43090,7 +43090,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43120,7 +43120,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43180,7 +43180,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43210,7 +43210,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43240,7 +43240,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43270,7 +43270,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43300,7 +43300,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43330,7 +43330,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43360,7 +43360,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43643,7 +43643,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 19 unrelated commits",
+  "reason": "fails intermittently on 19 unrelated commits over 6 days",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -43926,7 +43926,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 18 unrelated commits",
+  "reason": "fails intermittently on 18 unrelated commits over 6 days",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44272,7 +44272,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 19 unrelated commits",
+  "reason": "fails intermittently on 19 unrelated commits over 5 days",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44302,7 +44302,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44332,7 +44332,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44362,7 +44362,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44392,7 +44392,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44422,7 +44422,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44452,7 +44452,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44482,7 +44482,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44512,7 +44512,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44542,7 +44542,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44572,7 +44572,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44602,7 +44602,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44632,7 +44632,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44662,7 +44662,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44692,7 +44692,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44722,7 +44722,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44752,7 +44752,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44782,7 +44782,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44812,7 +44812,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44842,7 +44842,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44872,7 +44872,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44902,7 +44902,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44932,7 +44932,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44962,7 +44962,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -44992,7 +44992,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -45022,7 +45022,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
@@ -45052,13 +45052,13 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a4325c4d",
   "status": "new"
  },
  "src/Toolkit/assets/test/browser/interactions.spec.ts › every interactive recipe has an interaction spec#12959bb2": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -45093,7 +45093,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 24 h (breakage or flake?)",
   "sig": "12959bb2",
   "status": "new"
  },
@@ -45153,7 +45153,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "7a15d8f1",
   "status": "new"
  },
@@ -45205,7 +45205,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 3 unrelated commits",
+  "reason": "fails intermittently on 3 unrelated commits over 12 days",
   "sig": "7a15d8f1",
   "status": "new"
  },
@@ -45214,7 +45214,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "3.x": "da12c43d169"
@@ -45285,13 +45288,13 @@
    }
   ],
   "owner": "ux-03",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails intermittently on 4 unrelated commits over 8 days",
   "sig": "7a15d8f1",
   "status": "fixed"
  },
  "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
@@ -45326,7 +45329,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 2 unrelated commits",
+  "reason": "fails on 2 commits within 0 h (breakage or flake?)",
   "sig": "7e61482d",
   "status": "new"
  },
@@ -45356,7 +45359,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "7e61482d",
   "status": "new"
  },
@@ -47079,7 +47082,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 93 unrelated commits",
+  "reason": "fails intermittently on 93 unrelated commits over 49 days",
   "sig": "b860a652",
   "status": "new"
  },
@@ -47337,7 +47340,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails intermittently on 4 unrelated commits over 39 days",
   "sig": "256e1e0f",
   "status": "new"
  },
@@ -47367,7 +47370,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a5bcb775",
   "status": "new"
  },
@@ -47397,7 +47400,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "a5bcb775",
   "status": "new"
  },
@@ -47427,7 +47430,7 @@
    }
   ],
   "owner": "",
-  "reason": "seen on one PR branch only (likely caused by the PR)",
+  "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "055f6718",
   "status": "new"
  }

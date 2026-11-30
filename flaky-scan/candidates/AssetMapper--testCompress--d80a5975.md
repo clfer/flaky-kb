@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\AssetMapper\Tests\Compressor\ChainCompressorTest::testCompress` |
 | signature | `d80a5975` (entry id `Symfony\Component\AssetMapper\Tests\Compressor\ChainCompressorTest::testCompress#d80a5975`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | unknown (fails on 3 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

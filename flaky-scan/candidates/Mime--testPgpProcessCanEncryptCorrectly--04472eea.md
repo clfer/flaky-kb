@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Mime\Tests\Crypto\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly` |
 | signature | `04472eea` (entry id `Symfony\Component\Mime\Tests\Crypto\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | flaky (fails intermittently on 3 unrelated commits over 27 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testResourceRemoval` |
 | signature | `44bdbf60` (entry id `Symfony\Component\Lock\Tests\Store\SemaphoreStoreTest::testResourceRemoval#44bdbf60`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | flaky (fails intermittently on 3 unrelated commits over 41 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

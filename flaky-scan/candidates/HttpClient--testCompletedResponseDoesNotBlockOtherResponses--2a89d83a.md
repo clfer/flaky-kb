@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses` |
 | signature | `2a89d83a` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | flaky (fails intermittently on 3 unrelated commits over 8 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

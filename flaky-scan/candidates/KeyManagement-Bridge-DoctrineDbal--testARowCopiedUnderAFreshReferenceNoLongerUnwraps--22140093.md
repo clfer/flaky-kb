@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\KeyManagement\Bridge\DoctrineDbal\Tests\DataKeyStoreTest::testARowCopiedUnderAFreshReferenceNoLongerUnwraps` |
 | signature | `22140093` (entry id `Symfony\Component\KeyManagement\Bridge\DoctrineDbal\Tests\DataKeyStoreTest::testARowCopiedUnderAFreshReferenceNoLongerUnwraps#22140093`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 2 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

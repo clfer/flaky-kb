@@ -6,7 +6,7 @@
 |---|---|
 | test | `TIMEOUT src/Symfony/Component/Cache` |
 | signature | `56d3c949` (entry id `TIMEOUT src/Symfony/Component/Cache#56d3c949`) |
-| class | flaky (timeout) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

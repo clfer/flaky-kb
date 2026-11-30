@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Upload/assets/test/unit/preview-cache.test.ts › PreviewCache > retrieve > returns blob URL for cached token` |
 | signature | `a5bcb775` (entry id `src/Upload/assets/test/unit/preview-cache.test.ts › PreviewCache > retrieve > returns blob URL for cached token#a5bcb775`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

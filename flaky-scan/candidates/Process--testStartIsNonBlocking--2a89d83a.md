@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testStartIsNonBlocking` |
 | signature | `2a89d83a` (entry id `Symfony\Component\Process\Tests\ProcessTest::testStartIsNonBlocking#2a89d83a`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 3 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

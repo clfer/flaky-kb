@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > does not render over elements with data-live-ignore` |
 | signature | `da39a3ee` (entry id `src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > does not render over elements with data-live-ignore#da39a3ee`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

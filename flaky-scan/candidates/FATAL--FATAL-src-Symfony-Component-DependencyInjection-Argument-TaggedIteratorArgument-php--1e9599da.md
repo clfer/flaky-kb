@@ -6,7 +6,7 @@
 |---|---|
 | test | `FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php` |
 | signature | `1e9599da` (entry id `FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php#1e9599da`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 12 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

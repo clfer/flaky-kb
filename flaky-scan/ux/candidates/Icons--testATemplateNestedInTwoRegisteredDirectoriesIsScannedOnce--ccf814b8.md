@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Icons\Tests\Unit\Finder\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce` |
 | signature | `ccf814b8` (entry id `Symfony\UX\Icons\Tests\Unit\Finder\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#ccf814b8`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

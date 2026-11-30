@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Bundle\SecurityBundle\Tests\Functional\AccessTokenTest::testOidcFailureWithJweEnforced` |
 | signature | `92959620` (entry id `Symfony\Bundle\SecurityBundle\Tests\Functional\AccessTokenTest::testOidcFailureWithJweEnforced#92959620`) |
-| class | unknown (single occurrence, no flaky signature) |
+| class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\LiveComponent\Tests\Functional\Form\LiveRequestCsrfTest::testReRenderAfterDoubleSubmitDoesNotFailCsrf` |
 | signature | `02cb1812` (entry id `Symfony\UX\LiveComponent\Tests\Functional\Form\LiveRequestCsrfTest::testReRenderAfterDoubleSubmitDoesNotFailCsrf#02cb1812`) |
-| class | flaky (fails intermittently on 4 unrelated commits) |
+| class | unknown (fails on 4 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Autocomplete/assets/test/browser/autocomplete.test.ts › Can display and interact with non-AJAX-based autocomplete field` |
 | signature | `e26cb916` (entry id `src/Autocomplete/assets/test/browser/autocomplete.test.ts › Can display and interact with non-AJAX-based autocomplete field#e26cb916`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

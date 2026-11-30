@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Tests\Stamp\DelayStampTest::testDelayUntil` |
 | signature | `4af63f9c` (entry id `Symfony\Component\Messenger\Tests\Stamp\DelayStampTest::testDelayUntil#4af63f9c`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

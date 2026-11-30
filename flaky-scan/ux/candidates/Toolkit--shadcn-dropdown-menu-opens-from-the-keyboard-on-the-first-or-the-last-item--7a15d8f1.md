@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item` |
 | signature | `7a15d8f1` (entry id `src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item#7a15d8f1`) |
-| class | flaky (fails intermittently on 3 unrelated commits) |
+| class | flaky (fails intermittently on 3 unrelated commits over 12 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

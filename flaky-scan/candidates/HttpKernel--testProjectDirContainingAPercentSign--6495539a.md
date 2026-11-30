@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\HttpKernel\Tests\KernelTest::testProjectDirContainingAPercentSign` |
 | signature | `6495539a` (entry id `Symfony\Component\HttpKernel\Tests\KernelTest::testProjectDirContainingAPercentSign#6495539a`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | unknown (fails on 2 commits within 0 h (breakage or flake?)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

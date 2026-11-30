@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\OptionsResolver\Tests\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption` |
 | signature | `048c620e` (entry id `Symfony\Component\OptionsResolver\Tests\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption#048c620e`) |
-| class | flaky (fails intermittently on 2 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 19 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

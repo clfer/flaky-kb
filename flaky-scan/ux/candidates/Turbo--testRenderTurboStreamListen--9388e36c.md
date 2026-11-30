@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\UX\Turbo\Tests\Bridge\Mercure\TurboStreamListenRendererTest::testRenderTurboStreamListen` |
 | signature | `9388e36c` (entry id `Symfony\UX\Turbo\Tests\Bridge\Mercure\TurboStreamListenRendererTest::testRenderTurboStreamListen#9388e36c`) |
-| class | flaky (fails intermittently on 5 unrelated commits) |
+| class | flaky (fails intermittently on 5 unrelated commits over 67 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

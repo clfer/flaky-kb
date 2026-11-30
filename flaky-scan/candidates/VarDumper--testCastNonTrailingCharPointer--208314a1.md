@@ -6,7 +6,7 @@
 |---|---|
 | test | `Symfony\Component\VarDumper\Tests\Caster\FFICasterTest::testCastNonTrailingCharPointer` |
 | signature | `208314a1` (entry id `Symfony\Component\VarDumper\Tests\Caster\FFICasterTest::testCastNonTrailingCharPointer#208314a1`) |
-| class | flaky (fails intermittently on 8 unrelated commits) |
+| class | flaky (fails intermittently on 2 unrelated commits over 6 days) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |

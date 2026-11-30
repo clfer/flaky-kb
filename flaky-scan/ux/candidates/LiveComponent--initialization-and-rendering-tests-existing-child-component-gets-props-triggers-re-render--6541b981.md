@@ -6,7 +6,7 @@
 |---|---|
 | test | `src/LiveComponent/assets/test/unit/controller/child.test.ts › Component parent -> child initialization and rendering tests > existing child component gets props & triggers re-render` |
 | signature | `6541b981` (entry id `src/LiveComponent/assets/test/unit/controller/child.test.ts › Component parent -> child initialization and rendering tests > existing child component gets props & triggers re-render#6541b981`) |
-| class | unknown (seen on one PR branch only (likely caused by the PR)) |
+| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
