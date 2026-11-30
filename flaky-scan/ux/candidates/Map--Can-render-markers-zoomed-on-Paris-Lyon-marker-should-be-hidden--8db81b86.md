@@ -6,8 +6,8 @@
 |---|---|
 | test | `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden` |
 | signature | `8db81b86` (entry id `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#8db81b86`) |
-| class | flaky (browser test wait timed out) |
-| status | new |
+| class | unknown (browser test wait timed out) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | feat/ux-native-add-historical-location |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: page.goto timeout, one PR branch only
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

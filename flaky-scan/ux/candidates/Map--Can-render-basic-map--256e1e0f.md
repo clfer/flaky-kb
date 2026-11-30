@@ -7,7 +7,7 @@
 | test | `src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map` |
 | signature | `256e1e0f` (entry id `src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#256e1e0f`) |
 | class | flaky (fails intermittently on 7 unrelated commits over 22 days) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, backport-release-sh-2.x, sa/ux-image, security/pin-doctor-rst-image, security/remove-extract-zip, ux-inspector |
@@ -29,7 +29,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: external Google Maps response: test expected the "Oops" error text, empty on firefox; fixed upstream #3888 (3882834c, accepts any Google outcome); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

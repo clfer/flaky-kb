@@ -7,7 +7,7 @@
 | test | `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows` |
 | signature | `256e1e0f` (entry id `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f`) |
 | class | flaky (fails intermittently on 4 unrelated commits over 23 days) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, feat/ux-breadcrumb, fix/uuid-id-array-dehydrate, toolkit-spec-shadcn-date-picker |
@@ -24,7 +24,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: after Lyon marker click the popup still shows Paris (map.test.ts:67), 4 commits incl. 3.x, none since 2026-10-22; cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

@@ -38030,13 +38030,20 @@
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Map/src/Bridge/Google/assets",
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "3.x": "3882834c"
+   }
+  },
   "id": "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#256e1e0f",
   "key": "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "external Google Maps response: test expected the \"Oops\" error text, empty on firefox; fixed upstream #3888 (3882834c, accepts any Google outcome); gate: pass",
   "occurrences": [
    {
     "branch": "3.x",
@@ -38141,12 +38148,12 @@
   "owner": "",
   "reason": "fails intermittently on 7 unrelated commits over 22 days",
   "sig": "256e1e0f",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Map/src/Bridge/Google/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -38154,7 +38161,7 @@
   "key": "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "page.goto 30 s timeout, one PR branch only",
   "occurrences": [
    {
     "branch": "toolkit-spec-bootstrap-tooltip",
@@ -38171,7 +38178,7 @@
   "owner": "",
   "reason": "browser test wait timed out",
   "sig": "8db81b86",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "board": "",
@@ -38184,7 +38191,7 @@
   "key": "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail",
   "occurrences": [
    {
     "branch": "3.x",
@@ -38201,7 +38208,7 @@
   "owner": "",
   "reason": "browser test wait timed out",
   "sig": "8db81b86",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#e8baf3a0": {
   "board": "",
@@ -38244,7 +38251,7 @@
   "key": "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail",
   "occurrences": [
    {
     "branch": "3.x",
@@ -38261,7 +38268,7 @@
   "owner": "",
   "reason": "browser test wait timed out",
   "sig": "8db81b86",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and fit bounds to marker#8db81b86": {
   "board": "",
@@ -38274,7 +38281,7 @@
   "key": "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and fit bounds to marker",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail",
   "occurrences": [
    {
     "branch": "3.x",
@@ -38291,7 +38298,7 @@
   "owner": "",
   "reason": "browser test wait timed out",
   "sig": "8db81b86",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f": {
   "board": "",
@@ -38304,7 +38311,7 @@
   "key": "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: after Lyon marker click the popup still shows Paris (map.test.ts:67), 4 commits incl. 3.x, none since 2026-10-22; cause unconfirmed; gate: pass",
   "occurrences": [
    {
     "branch": "toolkit-spec-shadcn-date-picker",
@@ -38354,12 +38361,12 @@
   "owner": "",
   "reason": "fails intermittently on 4 unrelated commits over 23 days",
   "sig": "256e1e0f",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#8db81b86": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Map/src/Bridge/Leaflet/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -38367,7 +38374,7 @@
   "key": "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "page.goto timeout, one PR branch only",
   "occurrences": [
    {
     "branch": "feat/ux-native-add-historical-location",
@@ -38384,12 +38391,12 @@
   "owner": "",
   "reason": "browser test wait timed out",
   "sig": "8db81b86",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": "src/Map/src/Bridge/Leaflet/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -38397,7 +38404,7 @@
   "key": "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "page.goto timeout, one PR branch only",
   "occurrences": [
    {
     "branch": "perf/twig-component-blockstack-caller",
@@ -38414,7 +38421,7 @@
   "owner": "",
   "reason": "browser test wait timed out",
   "sig": "8db81b86",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input dark#a4325c4d": {
   "board": "",

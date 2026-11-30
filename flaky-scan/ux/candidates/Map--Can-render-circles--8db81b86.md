@@ -7,7 +7,7 @@
 | test | `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles` |
 | signature | `8db81b86` (entry id `src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles#8db81b86`) |
 | class | flaky (browser test wait timed out) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: page.goto 30 s timeout, single 3.x job; gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
