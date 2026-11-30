@@ -4705,7 +4705,7 @@
   "key": "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "new: query=bar returns 2 results instead of 1 (FieldAutocompleterTest.php:43), 19 occurrences, 15 branches incl. 3.x, any PHP/OS job, 2026-08-31..11-28; mechanism not found; gate: pass",
   "occurrences": [
    {
     "branch": "calendar-link-3813-clock",
@@ -4920,7 +4920,7 @@
   "owner": "",
   "reason": "fails intermittently on 17 unrelated commits over 88 days",
   "sig": "de6e415f",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Integration\\AutocompleteResultsExecutorTest::testItReturnsExtraAttributes#84919a3a": {
   "board": "",
@@ -36386,7 +36386,7 @@
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element#970aa571": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -36394,7 +36394,7 @@
   "key": "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "occurrences": [
    {
     "branch": "dependabot/npm_and_yarn/npm-dev-dependencies-8b28b541e4",
@@ -36411,12 +36411,12 @@
   "owner": "",
   "reason": "network/port",
   "sig": "970aa571",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element, even when the user define custom TomSelect plugins#970aa571": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -36424,7 +36424,7 @@
   "key": "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element, even when the user define custom TomSelect plugins",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "occurrences": [
    {
     "branch": "dependabot/npm_and_yarn/npm-dev-dependencies-8b28b541e4",
@@ -36441,12 +36441,12 @@
   "owner": "",
   "reason": "network/port",
   "sig": "970aa571",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on an input element#970aa571": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -36454,7 +36454,7 @@
   "key": "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on an input element",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "occurrences": [
    {
     "branch": "dependabot/npm_and_yarn/npm-dev-dependencies-8b28b541e4",
@@ -36471,12 +36471,12 @@
   "owner": "",
   "reason": "network/port",
   "sig": "970aa571",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > default min-characters will always load after first load#970aa571": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -36484,7 +36484,7 @@
   "key": "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > default min-characters will always load after first load",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "occurrences": [
    {
     "branch": "dependabot/npm_and_yarn/npm-dev-dependencies-8b28b541e4",
@@ -36501,12 +36501,12 @@
   "owner": "",
   "reason": "network/port",
   "sig": "970aa571",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > group related options#970aa571": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -36514,7 +36514,7 @@
   "key": "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > group related options",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "occurrences": [
    {
     "branch": "dependabot/npm_and_yarn/npm-dev-dependencies-8b28b541e4",
@@ -36531,12 +36531,12 @@
   "owner": "",
   "reason": "network/port",
   "sig": "970aa571",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > loads new pages on scroll#970aa571": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -36544,7 +36544,7 @@
   "key": "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > loads new pages on scroll",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "occurrences": [
    {
     "branch": "dependabot/npm_and_yarn/npm-dev-dependencies-8b28b541e4",
@@ -36561,12 +36561,12 @@
   "owner": "",
   "reason": "network/port",
   "sig": "970aa571",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > reloads options on focus when resetOnFocus is enabled#970aa571": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "real",
   "component": "src/Autocomplete/assets",
   "fix_check": {},
   "fixed_by": {},
@@ -36574,7 +36574,7 @@
   "key": "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > reloads options on focus when resetOnFocus is enabled",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "occurrences": [
    {
     "branch": "dependabot/npm_and_yarn/npm-dev-dependencies-8b28b541e4",
@@ -36591,7 +36591,7 @@
   "owner": "",
   "reason": "network/port",
   "sig": "970aa571",
-  "status": "new"
+  "status": "triaged"
  },
  "src/Chartjs/assets/test/browser/chartjs.test.ts › Can display a line chart without options#e8baf3a0": {
   "board": "",

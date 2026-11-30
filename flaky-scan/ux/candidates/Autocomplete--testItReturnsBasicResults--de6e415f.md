@@ -7,7 +7,7 @@
 | test | `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults` |
 | signature | `de6e415f` (entry id `Symfony\UX\Autocomplete\Tests\Functional\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f`) |
 | class | flaky (fails intermittently on 17 unrelated commits over 88 days) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 3.x, LiveComponent/handle-paths-with-double-slash-in-LiveUrlSubscriber, calendar-link-3813-clock, confirmable-actions, conflict-asset-mapper-8.2, feat/router-component, feat/toolkit-shadcn-calendar, fix-3704-nullsafe-props, fix-props-null-value, icon-extractor, live-component/live-url-routing-exceptions, sa/live-idiomorph-upgrade, sa/live-response-remove, sa/ux-upload, security/remove-extract-zip |
@@ -39,7 +39,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: new: query=bar returns 2 results instead of 1 (FieldAutocompleterTest.php:43), 19 occurrences, 15 branches incl. 3.x, any PHP/OS job, 2026-08-31..11-28; mechanism not found; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
