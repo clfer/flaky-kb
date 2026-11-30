@@ -172379,17 +172379,26 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPause#6a3b58e7": {
-  "board": "",
+  "board": "fix-20",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "7.4": "5f88c569c"
+   },
+   "merged_at": "2026-10-20T08:26:09Z",
+   "pr": 67222
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPause#6a3b58e7",
   "key": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPause",
   "kind": "test",
   "links": [],
-  "notes": "new: assertTrue(isTimeout()) in HttpClientTestCase::testPause gets a non-timeout chunk; still fails after 694c35889 (7.4 to 10-19), Windows x86; fix: skip/allow non-timeout chunks before the timeout one; gate: pass",
+  "notes": "Already fixed upstream (fix-20): #67222 (847d61bb9, pause 1 s -> 30 s, hrtime) on 7.4 via 5f88c569c (10-20), 8.2 via 7ed3806bc. None of the 24 failing SHAs contains it; 0 failures after. (694c35889 in the old note is an unrelated CachingHttpClient commit.)",
   "occurrences": [
    {
     "branch": "8.2",
@@ -172659,20 +172668,29 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "6a3b58e7",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
-  "board": "",
+  "board": "fix-20",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "7.4": "6cb52daed"
+   },
+   "merged_at": "2026-10-21T05:28:04Z",
+   "pr": 67246
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent#2a89d83a",
   "key": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseBeforeTheRequestIsSent",
   "kind": "test",
   "links": [],
-  "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timed pauses); gate: pass",
+  "notes": "Already fixed upstream (fix-20): #67246 (90dce12ed, 10-20); the only failure (8.2 7ed3806bc1) predates it.",
   "occurrences": [
    {
     "branch": "8.2",
@@ -172689,7 +172707,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "2a89d83a",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "",
@@ -172702,7 +172720,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace",
   "kind": "test",
   "links": [],
-  "notes": "WATCH (desk triage): expected ~0.5 s, bound 5 s, seen 6.08 s: a >5 s stall, not a margin issue; NativeResponse pause replace (pause_handler line 82) works; no evident mechanism. A 2nd occurrence near 10 s would mean the 10 s pause was not replaced",
+  "notes": "WATCH (desk triage): expected ~0.5 s, bound 5 s, seen 5.8-7.5 s: a >5 s stall, not a margin issue; no evident mechanism. Not covered by #67222/#67246: the 11-25 failure (446428ad1d) contains 847d61bb9 (fix-20 check). A 2nd occurrence near 10 s would mean the 10 s pause was not replaced",
   "occurrences": [
    {
     "branch": "7.4",
