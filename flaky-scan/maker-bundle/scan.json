@@ -1,27 +1,24 @@
 {
- "repo": "symfony/maker-bundle",
- "source": "mcp",
- "since": "2026-05-28",
- "until": "2026-11-29",
  "events": [
   "pull_request",
   "push",
   "schedule"
  ],
- "workflows": [
-  "ci-linux.yaml",
-  "ci-windows.yaml",
-  "ci-static-analysis.yaml"
- ],
- "out_of_scope_branches": [],
  "note": "Pass 3 (2026-11-29): 2026-11-28..29, 51 completed runs of ci-linux, ci-windows and ci-static-analysis (45 pull_request, 6 schedule, 0 push), 0 failed: nothing parsed. Pass 2 (2026-11-28): window extended back to 2026-05-28. Listed 1128 completed runs of ci-linux, ci-windows and ci-static-analysis (push, pull_request, schedule) between 2026-05-28 and 2026-10-28: 426 failed. GitHub keeps job logs ~90 days, so every run before ~2026-08-30 answers 410 Gone (MCP get_job_logs): their failures are not parsed. Those 367 runs are mostly the daily 1.x schedule red streaks (ci-linux 2026-05-28..08-28, ci-windows ..08-20, ci-static-analysis ..08-13; the PRs of that period share the broken base). Parsed: all 59 failed runs 2026-08-31..10-28 that still have logs (195 failed-job logs, MCP 5000-line tails; 4 tails cut the log head but every job was attributed). Pass 1 (2026-10-29..11-28): Window extended to 30 days (14 days 2026-11-14..28: 89 runs, 3 failed). 30 days, 5 workflows: 415 completed runs, 30 failed. Logs parsed for the 17 failed runs of ci-linux, ci-windows and ci-static-analysis (MCP 5000-line tails). Not parsed: 13 failed fabbot.yml (CS) runs, all on 4 PR branches (code-style checks, the tail holds only cleanup); 0 failed ci-docs runs.",
+ "out_of_scope_branches": [],
  "parser": {
+  "ci_errors": true,
+  "component_regex": "^Symfony\\\\Bundle\\\\MakerBundle\\\\Tests\\\\(?:\\w+\\\\)*(\\w+)::",
   "data_set_in_key": true,
+  "flaky_patterns": [
+   [
+    "exceeded the timeout of \\d+ seconds",
+    "process timeout (generated app command)"
+   ]
+  ],
   "ignore_key_prefixes": [
    "App\\"
   ],
-  "nested_excerpt": "Error while running the PHPUnit tests *in* the project",
-  "ci_errors": true,
   "infra": [
    [
     "sqlite not installed\\. The package was not found|Unable to connect to source 'https://community\\.chocolatey\\.org",
@@ -32,18 +29,21 @@
     "INFRA docker hub: image pull failed (rate limit / timeout)"
    ]
   ],
-  "flaky_patterns": [
-   [
-    "exceeded the timeout of \\d+ seconds",
-    "process timeout (generated app command)"
-   ]
-  ],
+  "nested_excerpt": "Error while running the PHPUnit tests *in* the project",
   "test_paths": [
    [
     "Symfony\\Bundle\\MakerBundle\\Tests\\",
     "tests/"
    ]
-  ],
-  "component_regex": "^Symfony\\\\Bundle\\\\MakerBundle\\\\Tests\\\\(?:\\w+\\\\)*(\\w+)::"
- }
+  ]
+ },
+ "repo": "symfony/maker-bundle",
+ "since": "2026-05-28",
+ "source": "mcp",
+ "until": "2026-11-29",
+ "workflows": [
+  "ci-linux.yaml",
+  "ci-static-analysis.yaml",
+  "ci-windows.yaml"
+ ]
 }

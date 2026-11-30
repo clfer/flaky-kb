@@ -7920,7 +7920,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 16 jobs of the same commit",
+  "reason": "branch breakage: fails in 9 consecutive runs",
   "sig": "32fb7cd9",
   "status": "new"
  },
@@ -8475,7 +8475,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 16 jobs of the same commit",
+  "reason": "branch breakage: fails in 9 consecutive runs",
   "sig": "0cafa84a",
   "status": "new"
  },
@@ -9594,7 +9594,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 24 jobs of the same commit",
+  "reason": "branch breakage: fails in 10 consecutive runs",
   "sig": "c124bb37",
   "status": "new"
  },
@@ -20478,7 +20478,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 12 jobs of the same commit",
+  "reason": "branch breakage: fails in 14 consecutive runs",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -20695,7 +20695,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 12 jobs of the same commit",
+  "reason": "branch breakage: fails in 14 consecutive runs",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -20912,7 +20912,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 12 jobs of the same commit",
+  "reason": "branch breakage: fails in 14 consecutive runs",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -21129,7 +21129,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 12 jobs of the same commit",
+  "reason": "branch breakage: fails in 14 consecutive runs",
   "sig": "9388e36c",
   "status": "new"
  },
@@ -21346,7 +21346,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails in 12 jobs of the same commit",
+  "reason": "branch breakage: fails in 14 consecutive runs",
   "sig": "9388e36c",
   "status": "new"
  },
