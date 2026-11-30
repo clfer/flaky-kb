@@ -6,22 +6,22 @@
 |---|---|
 | test | `Symfony\Component\Messenger\Tests\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus` |
 | signature | `263da791` (entry id `Symfony\Component\Messenger\Tests\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus#263da791`) |
-| class | unknown (fails in 3 jobs of the same commit) |
+| class | unknown (ordering / leftover state) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2, ? |
-| first / last seen |  / 2026-10-03 |
+| branches | 8.2 |
+| first / last seen | 2026-10-03 / 2026-10-04 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [37183517918](https://github.com/symfony/symfony/actions/runs/37183517918) | [111380658386](https://github.com/symfony/symfony/actions/runs/37183517918/job/111380658386) | ? | unit (8.4, low-deps) | ? |  | Failed asserting that two arrays are identical. |
-| [37186816831](https://github.com/symfony/symfony/actions/runs/37186816831) | [111390379485](https://github.com/symfony/symfony/actions/runs/37186816831/job/111390379485) | ? | unit (8.4, low-deps) | ? |  | Failed asserting that two arrays are identical. |
-| [37189762989](https://github.com/symfony/symfony/actions/runs/37189762989) | [111399323596](https://github.com/symfony/symfony/actions/runs/37189762989/job/111399323596) | ? | unit (8.4, low-deps) | ? |  | Failed asserting that two arrays are identical. |
 | [37109230403](https://github.com/symfony/symfony/actions/runs/37109230403) | [111163747148](https://github.com/symfony/symfony/actions/runs/37109230403/job/111163747148) | 8.2 | unit (8.4, low-deps) | ed4c60b1ca | 2026-10-03 | Failed asserting that two arrays are identical. |
 | [37149199937](https://github.com/symfony/symfony/actions/runs/37149199937) | [111279289727](https://github.com/symfony/symfony/actions/runs/37149199937/job/111279289727) | 8.2 | unit (8.4, low-deps) | c9cb1b7ed0 | 2026-10-03 | Failed asserting that two arrays are identical. |
+| [37183517918](https://github.com/symfony/symfony/actions/runs/37183517918) | [111380658386](https://github.com/symfony/symfony/actions/runs/37183517918/job/111380658386) | 8.2 | unit (8.4, low-deps) | c9ceaf924e | 2026-10-04 | Failed asserting that two arrays are identical. |
+| [37186816831](https://github.com/symfony/symfony/actions/runs/37186816831) | [111390379485](https://github.com/symfony/symfony/actions/runs/37186816831/job/111390379485) | 8.2 | unit (8.4, low-deps) | 3a7b92e96c | 2026-10-04 | Failed asserting that two arrays are identical. |
+| [37189762989](https://github.com/symfony/symfony/actions/runs/37189762989) | [111399323596](https://github.com/symfony/symfony/actions/runs/37189762989/job/111399323596) | 8.2 | unit (8.4, low-deps) | 3c75ec9ee7 | 2026-10-04 | Failed asserting that two arrays are identical. |
 
 ## Notes, links and fix status
 

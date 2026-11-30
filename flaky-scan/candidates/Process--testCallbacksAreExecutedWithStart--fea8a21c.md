@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testCallbacksAreExecutedWithStart` |
 | signature | `fea8a21c` (entry id `Symfony\Component\Process\Tests\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | flaky (fails intermittently on 2 unrelated commits over 7 days) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-10-07 / 2026-10-15 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [37632373501](https://github.com/symfony/symfony/actions/runs/37632373501) | [112829664380](https://github.com/symfony/symfony/actions/runs/37632373501/job/112829664380) | ? | unit (8.4) | ? |  | Failed asserting that null is identical to 'foo\n |
-| [38711902704](https://github.com/symfony/symfony/actions/runs/38711902704) | [116345052762](https://github.com/symfony/symfony/actions/runs/38711902704/job/116345052762) | ? | unit (8.4) | ? |  | Failed asserting that null is identical to 'foo\n |
+| [37632373501](https://github.com/symfony/symfony/actions/runs/37632373501) | [112829664380](https://github.com/symfony/symfony/actions/runs/37632373501/job/112829664380) | 8.2 | unit (8.4) | 1de136d877 | 2026-10-07 | Failed asserting that null is identical to 'foo\n |
+| [38711902704](https://github.com/symfony/symfony/actions/runs/38711902704) | [116345052762](https://github.com/symfony/symfony/actions/runs/38711902704/job/116345052762) | 8.2 | unit (8.4) | 1bbd9f6a67 | 2026-10-15 | Failed asserting that null is identical to 'foo\n |
 
 ## Notes, links and fix status
 
@@ -29,7 +29,7 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Process/Tests/ProcessTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

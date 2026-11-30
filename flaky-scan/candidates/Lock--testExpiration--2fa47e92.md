@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testExpiration` |
 | signature | `2fa47e92` (entry id `Symfony\Component\Lock\Tests\Store\DoctrineDbalStoreTest::testExpiration#2fa47e92`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | flaky (fails intermittently on 2 unrelated commits over 18 days) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-09-11 / 2026-09-30 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34615175816](https://github.com/symfony/symfony/actions/runs/34615175816) | [103315181519](https://github.com/symfony/symfony/actions/runs/34615175816/job/103315181519) | ? | x86 / all extensions / lowest-php | ? |  | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testExpiration" lock. |
-| [36695819296](https://github.com/symfony/symfony/actions/runs/36695819296) | [109823407340](https://github.com/symfony/symfony/actions/runs/36695819296/job/109823407340) | ? | x86 / all extensions / lowest-php | ? |  | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testExpiration" lock. |
+| [34615175816](https://github.com/symfony/symfony/actions/runs/34615175816) | [103315181519](https://github.com/symfony/symfony/actions/runs/34615175816/job/103315181519) | 8.2 | x86 / all extensions / lowest-php | 53a762a08c | 2026-09-11 | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testExpiration" lock. |
+| [36695819296](https://github.com/symfony/symfony/actions/runs/36695819296) | [109823407340](https://github.com/symfony/symfony/actions/runs/36695819296/job/109823407340) | 8.2 | x86 / all extensions / lowest-php | 616a19c75a | 2026-09-30 | Symfony\Component\Lock\Exception\LockExpiredException: Failed to store the "Symfony\Component\Lock\Tests\Store\ExpiringStoreTestTrait::testExpiration" lock. |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Lock/Tests/Store/DoctrineDbalStoreTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Lock/Tests/Store/DoctrineDbalStoreTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Lock/Tests/Store/DoctrineDbalStoreTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testExpiration#2fa47e92' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

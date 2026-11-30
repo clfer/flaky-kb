@@ -10,14 +10,14 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.1 |
+| first / last seen | 2026-10-07 / 2026-10-07 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [37593439209](https://github.com/symfony/symfony/actions/runs/37593439209) | [112700195873](https://github.com/symfony/symfony/actions/runs/37593439209/job/112700195873) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe -r "while (true) {echo 'foo '; usleep(1000);}"" exceeded the timeout o |
+| [37593439209](https://github.com/symfony/symfony/actions/runs/37593439209) | [112700195873](https://github.com/symfony/symfony/actions/runs/37593439209/job/112700195873) | 8.1 | x86 / minimal-exts / lowest-php | 288fe6add6 | 2026-10-07 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe -r "while (true) {echo 'foo '; usleep(1000);}"" exceeded the timeout o |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Process/Tests/ProcessTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testIdleTimeoutNotExceededWhenOutputIsSent#ee3ddfce' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

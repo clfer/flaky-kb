@@ -6,18 +6,18 @@
 |---|---|
 | test | `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testMaxConnectDurationPreservesAsync` |
 | signature | `55c4d9ee` (entry id `Symfony\Component\HttpClient\Tests\AmpHttpClientTest::testMaxConnectDurationPreservesAsync#55c4d9ee`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | unknown (single occurrence, no flaky signature) |
 | status | new |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-09-16 / 2026-09-16 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [35110398692](https://github.com/symfony/symfony/actions/runs/35110398692) | [104842301158](https://github.com/symfony/symfony/actions/runs/35110398692/job/104842301158) | ? | x86 / minimal-exts / lowest-php | ? |  | Requests should be processed concurrently |
+| [35110398692](https://github.com/symfony/symfony/actions/runs/35110398692) | [104842301158](https://github.com/symfony/symfony/actions/runs/35110398692/job/104842301158) | 8.2 | x86 / minimal-exts / lowest-php | c33231f5cd | 2026-09-16 | Requests should be processed concurrently |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testMaxConnectDurationPreservesAsync#55c4d9ee' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

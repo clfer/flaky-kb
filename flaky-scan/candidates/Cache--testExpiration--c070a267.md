@@ -10,14 +10,14 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 7.4 |
+| first / last seen | 2026-10-13 / 2026-10-13 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [38401985181](https://github.com/symfony/symfony/actions/runs/38401985181) | [115311654699](https://github.com/symfony/symfony/actions/runs/38401985181/job/115311654699) | ? | Integration (8.2) | ? |  | Failed asserting that true is false. |
+| [38401985181](https://github.com/symfony/symfony/actions/runs/38401985181) | [115311654699](https://github.com/symfony/symfony/actions/runs/38401985181/job/115311654699) | 7.4 | Integration (8.2) | c4eca35d34 | 2026-10-13 | Failed asserting that true is false. |
 
 ## Notes, links and fix status
 
@@ -28,7 +28,7 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Cache/Tests/Adapter/CouchbaseCollectionAdapterTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Cache/Tests/Adapter/CouchbaseCollectionAdapterTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Cache/Tests/Adapter/CouchbaseCollectionAdapterTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

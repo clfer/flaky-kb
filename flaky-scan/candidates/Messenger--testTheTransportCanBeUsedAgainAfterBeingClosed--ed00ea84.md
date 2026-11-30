@@ -10,26 +10,26 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-10-22 / 2026-10-22 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [39853275974](https://github.com/symfony/symfony/actions/runs/39853275974) | [120084813108](https://github.com/symfony/symfony/actions/runs/39853275974/job/120084813108) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Messenger\Exception\TransportException: Could not set up the AMPHP SQL transport. |
+| [39853275974](https://github.com/symfony/symfony/actions/runs/39853275974) | [120084813108](https://github.com/symfony/symfony/actions/runs/39853275974/job/120084813108) | 8.2 | x86 / minimal-exts / lowest-php | ce50778646 | 2026-10-22 | Symfony\Component\Messenger\Exception\TransportException: Could not set up the AMPHP SQL transport. |
 
 ## Notes, links and fix status
 
-- Notes: new pattern amp-sqlite-spawn: Amp SqlConnectionException "Could not start the SQLite child process: Starting the process failed", Windows x86 minimal-exts, before #68211 parallel cap (b78cc10dc); fix: check recurrence after b78cc10dc, else retry/longer start in Connection::setup; gate: fail
+- Notes: AmpSql "Starting the process failed": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: `SqlConnectionException: Could not start the SQLite child process: Starting the process failed` (`Could not set up the A → environmental, likely covered by #68211 (b78cc10dc); if it recurs after that, retry the spawn in `Connection::setup()` (
+- KNOWLEDGE.md section 6 pattern: none matched
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportFactoryTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportFactoryTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportFactoryTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testTheTransportCanBeUsedAgainAfterBeingClosed#ed00ea84' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

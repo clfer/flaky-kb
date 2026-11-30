@@ -6,19 +6,19 @@
 |---|---|
 | test | `FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php` |
 | signature | `1e9599da` (entry id `FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php#1e9599da`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | flaky (fails intermittently on 2 unrelated commits over 12 days) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 7.4 |
+| first / last seen | 2026-09-15 / 2026-09-28 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34935116862](https://github.com/symfony/symfony/actions/runs/34935116862) | [104271259082](https://github.com/symfony/symfony/actions/runs/34935116862/job/104271259082) | ? | x86 / all extensions / lowest-php | ? |  | Out of memory (allocated 18874368 bytes) (tried to allocate 2599944192 bytes) on line 50 |
-| [36381561408](https://github.com/symfony/symfony/actions/runs/36381561408) | [108798202011](https://github.com/symfony/symfony/actions/runs/36381561408/job/108798202011) | ? | x86 / all extensions / lowest-php | ? |  | Out of memory (allocated 18874368 bytes) (tried to allocate 1390673920 bytes) on line 50 |
+| [34935116862](https://github.com/symfony/symfony/actions/runs/34935116862) | [104271259082](https://github.com/symfony/symfony/actions/runs/34935116862/job/104271259082) | 7.4 | x86 / all extensions / lowest-php | 543d0afef5 | 2026-09-15 | Out of memory (allocated 18874368 bytes) (tried to allocate 2599944192 bytes) on line 50 |
+| [36381561408](https://github.com/symfony/symfony/actions/runs/36381561408) | [108798202011](https://github.com/symfony/symfony/actions/runs/36381561408/job/108798202011) | 7.4 | x86 / all extensions / lowest-php | f25ca4f833 | 2026-09-28 | Out of memory (allocated 18874368 bytes) (tried to allocate 1390673920 bytes) on line 50 |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
 - Signature `FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php` is not a single test: find the failing test in the run logs first.
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'FATAL\ src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument\.php\#1e9599da' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

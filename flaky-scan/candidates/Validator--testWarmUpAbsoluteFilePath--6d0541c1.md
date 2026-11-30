@@ -10,14 +10,14 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-09-24 / 2026-09-24 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [36049008958](https://github.com/symfony/symfony/actions/runs/36049008958) | [107799590160](https://github.com/symfony/symfony/actions/runs/36049008958/job/107799590160) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Cache\Exception\InvalidArgumentException: Cache directory does not exist and cannot be created: "C:\Users\RUNNER~1\AppData\Local\Temp/0". |
+| [36049008958](https://github.com/symfony/symfony/actions/runs/36049008958) | [107799590160](https://github.com/symfony/symfony/actions/runs/36049008958/job/107799590160) | 8.2 | x86 / minimal-exts / lowest-php | e5e53f48f9 | 2026-09-24 | Symfony\Component\Cache\Exception\InvalidArgumentException: Cache directory does not exist and cannot be created: "C:\Users\RUNNER~1\AppData\Local\Temp/0". |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Validator/Tests/CacheWarmer/ValidatorCacheWarmerTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Validator/Tests/CacheWarmer/ValidatorCacheWarmerTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Validator/Tests/CacheWarmer/ValidatorCacheWarmerTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testWarmUpAbsoluteFilePath#6d0541c1' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\Process\Tests\ProcessTest::testStartIsNonBlocking` |
 | signature | `2a89d83a` (entry id `Symfony\Component\Process\Tests\ProcessTest::testStartIsNonBlocking#2a89d83a`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | flaky (fails intermittently on 2 unrelated commits over 3 days) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 7.4, 8.2 |
+| first / last seen | 2026-09-24 / 2026-09-28 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [36001763311](https://github.com/symfony/symfony/actions/runs/36001763311) | [107641857066](https://github.com/symfony/symfony/actions/runs/36001763311/job/107641857066) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 0.5982310771942139 is less than 0.4. |
-| [36383306809](https://github.com/symfony/symfony/actions/runs/36383306809) | [108803354314](https://github.com/symfony/symfony/actions/runs/36383306809/job/108803354314) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 0.4731419086456299 is less than 0.4. |
+| [36001763311](https://github.com/symfony/symfony/actions/runs/36001763311) | [107641857066](https://github.com/symfony/symfony/actions/runs/36001763311/job/107641857066) | 7.4 | x86 / minimal-exts / lowest-php | d1fd3a22df | 2026-09-24 | Failed asserting that 0.5982310771942139 is less than 0.4. |
+| [36383306809](https://github.com/symfony/symfony/actions/runs/36383306809) | [108803354314](https://github.com/symfony/symfony/actions/runs/36383306809/job/108803354314) | 8.2 | x86 / minimal-exts / lowest-php | 0ffd5b3d22 | 2026-09-28 | Failed asserting that 0.4731419086456299 is less than 0.4. |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Process/Tests/ProcessTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testStartIsNonBlocking#2a89d83a' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

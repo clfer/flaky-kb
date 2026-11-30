@@ -16,7 +16,16 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | late | Validator (`ValidationBundleTest::testMappingPaths`, entered the scope after a re-classification) | 1 | 0 | 0 | 1 |
 | **total** | | **114** | **103** | **4** | **7** |
 
-KNOWLEDGE.md section 6 rows added (new patterns on >= 2 entries): AmpSql SQLite child spawn, `RedisListableIntegrationTest` went away, Lock `LockExpiredException` on store.
+KNOWLEDGE.md section 6 rows added (new patterns on >= 2 entries): DST fall-back hour, `RedisListableIntegrationTest` went away, Lock `LockExpiredException` on store (the AmpSql spawn row was dropped: it is fix log #2).
+
+## Recurrence check (2026-11-30, scan extended to 2026-11-30)
+- Upstream fixes cited below: **0 failures after the fix** for 192982a39, c88591f96, 16b341382, 694c35889 (CachingHttpClient), 22b9348a5, 88a6359ad, 35bbda97f, 5185bff49, #68211, #68270, #68183 (ancestry checked with `git merge-base --is-ancestor`, date when the SHA is unknown).
+- Exception: `MessagePartTest::testSerialize` failed twice on 7.4 after c8c6b2de6, on 2026-11-01. Cause: the DST fall-back hour (next section), not the old bug.
+- **None of the candidates below failed after 2026-11-01** (last failures 09-09..11-01). Their priority depends on whether they fail again; `AsyncDecoratorTraitTest::testPause` stopped after 10-19.
+- AmpSql `Starting the process failed` is fix log #2 in KNOWLEDGE.md section 7 (cause (b), #68320 grouped some AmpSql tests `transient-on-windows` on 8.2 on 11-23). `testCreatesTransportForAbsolutePath` is not in that group; last failure 10-22.
+
+### New pattern: DST fall-back hour (gate pass, 7 entries)
+`DoctrineTokenProviderTest` (2 tests), `SessionListenerTest` (2), `DelayStampTest::testDelayUntil#4af63f9c`, `PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate`, `MessagePartTest::testSerialize`: 2 occurrences each, all in the same two 7.4 Windows runs at 2026-11-01 09:38 UTC. The Windows jobs set `date.timezone=America/Los_Angeles` (`.github/workflows/windows.yml` lines 55 and 172), and 09:38 UTC is inside the repeated 01:00-02:00 PST hour. Evidence: `-0700` expected vs `-0800` (MessagePart), `09:51:02 GMT` vs `08:51:02 GMT` (SessionListener). Fix direction: UTC or fixed-offset dates in these tests; next risky windows are 2027-03-14 and 2027-11-07 (US DST changes).
 
 ## Gate pass, new pattern (next fix candidates)
 | key | occ. | branches | cause | fix direction |
@@ -24,7 +33,7 @@ KNOWLEDGE.md section 6 rows added (new patterns on >= 2 entries): AmpSql SQLite 
 | `HttpClient\Tests\AsyncDecoratorTraitTest::testPause#6a3b58e7` | 24 | 7.4, 8.2 | `assertTrue($chunk->isTimeout())` in `HttpClientTestCase::testPause` gets a non-timeout chunk on Windows x86; still fails after 694c35889 (7.4, 10-18/19) | let the loop skip non-timeout chunks before the timeout one, or group `transient-on-windows` |
 | `HttpClient\Tests\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a` | 3 | 7.4, 8.2 | wall-clock `assertLessThan(0.5)` on Windows x86, still after the 10-04 Windows fixes (to 11-01) | `transient-on-windows` group or a wider bound |
 | `HttpClient\Tests\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#854d9dfa` | 6 | 8.2 | `#[Group('network')]` test hits a live URL; the Windows all-extensions job does not pass `--exclude-group network` | add `--exclude-group network` to that job |
-| `Messenger\Bridge\AmpSql\...\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84` (+2 single-occurrence siblings) | 6 | 8.2 | `Could not start the SQLite child process: Starting the process failed` (amphp), Windows x86 minimal-exts 09-06..10-22, i.e. before the #68211 parallelism cap | check for recurrence after b78cc10dc; else retry the spawn in `Connection::setup()` |
+| `Messenger\Bridge\AmpSql\...\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84` (+2 single-occurrence siblings) | 6 | 8.2 | `Could not start the SQLite child process: Starting the process failed` (amphp), Windows x86 minimal-exts 09-06..10-22, i.e. before the #68211 parallelism cap | known: fix log #2 (#68320 grouped sibling tests `transient-on-windows` on 8.2); add this test to that group if it fails again |
 | `Messenger\Bridge\Redis\...\RedisListableIntegrationTest::*#77ede551` (6 tests) | 16-22 each | 8.1, 8.2 | all 6 tests of the class fail at `tearDown()` `del` (line 55) with `Redis server went away`, Windows all-extensions only; other Redis suites in the same job pass. Cause unconfirmed | investigate (memurai dropping the connection?) |
 | `Messenger\Bridge\Redis\...\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#c7581ec4` | 6 | 8.2 | `Could not acknowledge redis message`, Windows all-extensions 09-02..09-09; cause unconfirmed | investigate; check for recurrence first |
 | `FrameworkBundle\Tests\Functional\HttpClientTest::testHttpClientAssertions#246cf1eb` | 19 | 7.4, 8.1, 8.2 | POST with `X-Test-Header` not matched (mocked client) in every unit job of one 09-08 merge-up push, passed on re-run; no recurrence since | low priority: investigate only if it recurs |

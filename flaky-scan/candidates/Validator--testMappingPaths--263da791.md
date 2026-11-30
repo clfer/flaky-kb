@@ -6,20 +6,20 @@
 |---|---|
 | test | `Symfony\Component\Validator\Tests\ValidationBundleTest::testMappingPaths` |
 | signature | `263da791` (entry id `Symfony\Component\Validator\Tests\ValidationBundleTest::testMappingPaths#263da791`) |
-| class | unknown (ordering / leftover state) |
+| class | unknown (branch breakage: fails in 4 consecutive runs) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2, ? |
-| first / last seen |  / 2026-09-10 |
+| branches | 8.2 |
+| first / last seen | 2026-09-09 / 2026-09-10 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34402761888](https://github.com/symfony/symfony/actions/runs/34402761888) | [102638387246](https://github.com/symfony/symfony/actions/runs/34402761888/job/102638387246) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
 | [34402375329](https://github.com/symfony/symfony/actions/runs/34402375329) | [102637113945](https://github.com/symfony/symfony/actions/runs/34402375329/job/102637113945) | 8.2 | x86 / minimal-exts / lowest-php | b4fdf11306 | 2026-09-09 | Failed asserting that two arrays are identical. |
 | [34402580541](https://github.com/symfony/symfony/actions/runs/34402580541) | [102637792750](https://github.com/symfony/symfony/actions/runs/34402580541/job/102637792750) | 8.2 | x86 / minimal-exts / lowest-php | de0e30b015 | 2026-09-09 | Failed asserting that two arrays are identical. |
+| [34402761888](https://github.com/symfony/symfony/actions/runs/34402761888) | [102638387246](https://github.com/symfony/symfony/actions/runs/34402761888/job/102638387246) | 8.2 | x86 / minimal-exts / lowest-php | 4a4b29d999 | 2026-09-09 | Failed asserting that two arrays are identical. |
 | [34441056790](https://github.com/symfony/symfony/actions/runs/34441056790) | [102756004444](https://github.com/symfony/symfony/actions/runs/34441056790/job/102756004444) | 8.2 | x86 / minimal-exts / lowest-php | 5f81dd1d26 | 2026-09-10 | Failed asserting that two arrays are identical. |
 
 ## Notes, links and fix status
@@ -34,5 +34,5 @@
 - Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Validator/Tests/ValidationBundleTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Validator/Tests/ValidationBundleTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testMappingPaths#263da791' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

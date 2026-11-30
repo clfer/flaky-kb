@@ -10,15 +10,15 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-10-21 / 2026-10-21 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [39635355586](https://github.com/symfony/symfony/actions/runs/39635355586) | [119344221944](https://github.com/symfony/symfony/actions/runs/39635355586/job/119344221944) | ? | unit (8.4, low-deps) | ? |  | Failed asserting that actual size 10 matches expected size 11. |
-| [39636456549](https://github.com/symfony/symfony/actions/runs/39636456549) | [119348172193](https://github.com/symfony/symfony/actions/runs/39636456549/job/119348172193) | ? | unit (8.4, low-deps) | ? |  | Failed asserting that actual size 10 matches expected size 11. |
+| [39635355586](https://github.com/symfony/symfony/actions/runs/39635355586) | [119344221944](https://github.com/symfony/symfony/actions/runs/39635355586/job/119344221944) | 8.2 | unit (8.4, low-deps) | ef8308af14 | 2026-10-21 | Failed asserting that actual size 10 matches expected size 11. |
+| [39636456549](https://github.com/symfony/symfony/actions/runs/39636456549) | [119348172193](https://github.com/symfony/symfony/actions/runs/39636456549/job/119348172193) | 8.2 | unit (8.4, low-deps) | 9b5aeab1b5 | 2026-10-21 | Failed asserting that actual size 10 matches expected size 11. |
 
 ## Notes, links and fix status
 
@@ -29,7 +29,7 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/YamlFrameworkExtensionTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/YamlFrameworkExtensionTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/YamlFrameworkExtensionTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

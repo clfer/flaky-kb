@@ -6,20 +6,20 @@
 |---|---|
 | test | `Symfony\Bundle\FrameworkBundle\Tests\Functional\JsonStreamerTest::testWarmupStreamableClasses` |
 | signature | `b779733e` (entry id `Symfony\Bundle\FrameworkBundle\Tests\Functional\JsonStreamerTest::testWarmupStreamableClasses#b779733e`) |
-| class | unknown (fails in 3 jobs of the same commit) |
+| class | unknown (ordering / leftover state) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.1, 8.2 |
+| first / last seen | 2026-10-09 / 2026-10-09 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [37952475888](https://github.com/symfony/symfony/actions/runs/37952475888) | [113894511255](https://github.com/symfony/symfony/actions/runs/37952475888/job/113894511255) | ? | unit (8.4, high-deps) | ? |  | Failed asserting that actual size 0 matches expected size 2. |
-| [37953483117](https://github.com/symfony/symfony/actions/runs/37953483117) | [113897979787](https://github.com/symfony/symfony/actions/runs/37953483117/job/113897979787) | ? | unit (8.4, high-deps) | ? |  | Failed asserting that actual size 0 matches expected size 2. |
-| [37957080025](https://github.com/symfony/symfony/actions/runs/37957080025) | [113910205923](https://github.com/symfony/symfony/actions/runs/37957080025/job/113910205923) | ? | unit (8.4, high-deps) | ? |  | Failed asserting that actual size 0 matches expected size 2. |
+| [37952475888](https://github.com/symfony/symfony/actions/runs/37952475888) | [113894511255](https://github.com/symfony/symfony/actions/runs/37952475888/job/113894511255) | 8.2 | unit (8.4, high-deps) | b7413465e4 | 2026-10-09 | Failed asserting that actual size 0 matches expected size 2. |
+| [37953483117](https://github.com/symfony/symfony/actions/runs/37953483117) | [113897979787](https://github.com/symfony/symfony/actions/runs/37953483117/job/113897979787) | 8.2 | unit (8.4, high-deps) | e42875f202 | 2026-10-09 | Failed asserting that actual size 0 matches expected size 2. |
+| [37957080025](https://github.com/symfony/symfony/actions/runs/37957080025) | [113910205923](https://github.com/symfony/symfony/actions/runs/37957080025/job/113910205923) | 8.1 | unit (8.4, high-deps) | f8b2ffc910 | 2026-10-09 | Failed asserting that actual size 0 matches expected size 2. |
 
 ## Notes, links and fix status
 
@@ -30,7 +30,7 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/Functional/JsonStreamerTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Bundle/FrameworkBundle/Tests/Functional/JsonStreamerTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Bundle/FrameworkBundle/Tests/Functional/JsonStreamerTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

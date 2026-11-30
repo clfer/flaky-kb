@@ -10,21 +10,21 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4, 8.1, 8.2, ? |
-| first / last seen |  / 2026-10-25 |
+| branches | 7.4, 8.1, 8.2 |
+| first / last seen | 2026-10-07 / 2026-10-25 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [40192098588](https://github.com/symfony/symfony/actions/runs/40192098588) | [121165065277](https://github.com/symfony/symfony/actions/runs/40192098588/job/121165065277) | ? | unit (8.5) | ? |  | Failed asserting that string matches format description. |
-| [40192129201](https://github.com/symfony/symfony/actions/runs/40192129201) | [121165161818](https://github.com/symfony/symfony/actions/runs/40192129201/job/121165161818) | ? | unit (8.7) | ? |  | Failed asserting that string matches format description. |
-| [40196152408](https://github.com/symfony/symfony/actions/runs/40196152408) | [121177297434](https://github.com/symfony/symfony/actions/runs/40196152408/job/121177297434) | ? | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | ? |  | Failed asserting that string matches format description. |
 | [37642276848](https://github.com/symfony/symfony/actions/runs/37642276848) | [112864085589](https://github.com/symfony/symfony/actions/runs/37642276848/job/112864085589) | 8.1 | unit (8.6) | f4899d5f87 | 2026-10-07 | Failed asserting that string matches format description. |
 | [39776783998](https://github.com/symfony/symfony/actions/runs/39776783998) | [119817646880](https://github.com/symfony/symfony/actions/runs/39776783998/job/119817646880) | 8.2 | x86 / all extensions / lowest-php | d39f089b5f | 2026-10-22 | Failed asserting that string matches format description. |
 | [39776853038](https://github.com/symfony/symfony/actions/runs/39776853038) | [119817871549](https://github.com/symfony/symfony/actions/runs/39776853038/job/119817871549) | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | c74fc00919 | 2026-10-22 | Failed asserting that string matches format description. |
 | [39809616810](https://github.com/symfony/symfony/actions/runs/39809616810) | [119932009163](https://github.com/symfony/symfony/actions/runs/39809616810/job/119932009163) | 8.2 | unit (8.4, high-deps) | 7198d7aa12 | 2026-10-22 | Failed asserting that string matches format description. |
 | [40073161502](https://github.com/symfony/symfony/actions/runs/40073161502) | [120810779998](https://github.com/symfony/symfony/actions/runs/40073161502/job/120810779998) | 8.2 | unit (8.4, high-deps) | c5988df7f8 | 2026-10-24 | Failed asserting that string matches format description. |
+| [40192098588](https://github.com/symfony/symfony/actions/runs/40192098588) | [121165065277](https://github.com/symfony/symfony/actions/runs/40192098588/job/121165065277) | 7.4 | unit (8.5) | 8efe1ad021 | 2026-10-25 | Failed asserting that string matches format description. |
+| [40192129201](https://github.com/symfony/symfony/actions/runs/40192129201) | [121165161818](https://github.com/symfony/symfony/actions/runs/40192129201/job/121165161818) | 7.4 | unit (8.7) | 89990c2a41 | 2026-10-25 | Failed asserting that string matches format description. |
+| [40196152408](https://github.com/symfony/symfony/actions/runs/40196152408) | [121177297434](https://github.com/symfony/symfony/actions/runs/40196152408/job/121177297434) | 7.4 | unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd) | e0d8c23e81 | 2026-10-25 | Failed asserting that string matches format description. |
 | [40222738907](https://github.com/symfony/symfony/actions/runs/40222738907) | [121257632660](https://github.com/symfony/symfony/actions/runs/40222738907/job/121257632660) | 8.2 | unit (8.4) | 1990e11a32 | 2026-10-25 | Failed asserting that string matches format description. |
 
 ## Notes, links and fix status

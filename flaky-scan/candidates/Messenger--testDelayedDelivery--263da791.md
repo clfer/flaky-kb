@@ -10,17 +10,13 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2, ? |
-| first / last seen |  / 2026-10-04 |
+| branches | 8.2 |
+| first / last seen | 2026-09-29 / 2026-10-04 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [36699882634](https://github.com/symfony/symfony/actions/runs/36699882634) | [109836574387](https://github.com/symfony/symfony/actions/runs/36699882634/job/109836574387) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
-| [37186816898](https://github.com/symfony/symfony/actions/runs/37186816898) | [111390379561](https://github.com/symfony/symfony/actions/runs/37186816898/job/111390379561) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
-| [37189763019](https://github.com/symfony/symfony/actions/runs/37189763019) | [111399323581](https://github.com/symfony/symfony/actions/runs/37189763019/job/111399323581) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
-| [37208465535](https://github.com/symfony/symfony/actions/runs/37208465535) | [111454545026](https://github.com/symfony/symfony/actions/runs/37208465535/job/111454545026) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that two arrays are identical. |
 | [36630038919](https://github.com/symfony/symfony/actions/runs/36630038919) | [109616643473](https://github.com/symfony/symfony/actions/runs/36630038919/job/109616643473) | 8.2 | unit (8.5) | 51a24114cb | 2026-09-29 | Failed asserting that two arrays are identical. |
 | [36630038919](https://github.com/symfony/symfony/actions/runs/36630038919) | [109616643799](https://github.com/symfony/symfony/actions/runs/36630038919/job/109616643799) | 8.2 | unit (8.6) | 51a24114cb | 2026-09-29 | Failed asserting that two arrays are identical. |
 | [36630038919](https://github.com/symfony/symfony/actions/runs/36630038919) | [109616643855](https://github.com/symfony/symfony/actions/runs/36630038919/job/109616643855) | 8.2 | unit (8.4) | 51a24114cb | 2026-09-29 | Failed asserting that two arrays are identical. |
@@ -33,10 +29,14 @@
 | [36677018617](https://github.com/symfony/symfony/actions/runs/36677018617) | [109764065945](https://github.com/symfony/symfony/actions/runs/36677018617/job/109764065945) | 8.2 | x86 / minimal-exts / lowest-php | 4732193bea | 2026-09-30 | Failed asserting that two arrays are identical. |
 | [36677674989](https://github.com/symfony/symfony/actions/runs/36677674989) | [109766101433](https://github.com/symfony/symfony/actions/runs/36677674989/job/109766101433) | 8.2 | x86 / minimal-exts / lowest-php | 977b90ba6b | 2026-09-30 | Failed asserting that two arrays are identical. |
 | [36695819296](https://github.com/symfony/symfony/actions/runs/36695819296) | [109823407167](https://github.com/symfony/symfony/actions/runs/36695819296/job/109823407167) | 8.2 | x86 / minimal-exts / lowest-php | 616a19c75a | 2026-09-30 | Failed asserting that two arrays are identical. |
+| [36699882634](https://github.com/symfony/symfony/actions/runs/36699882634) | [109836574387](https://github.com/symfony/symfony/actions/runs/36699882634/job/109836574387) | 8.2 | x86 / minimal-exts / lowest-php | d1659d214d | 2026-09-30 | Failed asserting that two arrays are identical. |
 | [36836233673](https://github.com/symfony/symfony/actions/runs/36836233673) | [110284196799](https://github.com/symfony/symfony/actions/runs/36836233673/job/110284196799) | 8.2 | x86 / minimal-exts / lowest-php | 63f320c2d3 | 2026-10-01 | Failed asserting that two arrays are identical. |
 | [36997335490](https://github.com/symfony/symfony/actions/runs/36997335490) | [110806958519](https://github.com/symfony/symfony/actions/runs/36997335490/job/110806958519) | 8.2 | x86 / minimal-exts / lowest-php | 7dca8e0244 | 2026-10-02 | Failed asserting that two arrays are identical. |
 | [37101508920](https://github.com/symfony/symfony/actions/runs/37101508920) | [111141797019](https://github.com/symfony/symfony/actions/runs/37101508920/job/111141797019) | 8.2 | x86 / minimal-exts / lowest-php | e9a0f11179 | 2026-10-03 | Failed asserting that two arrays are identical. |
 | [37135165911](https://github.com/symfony/symfony/actions/runs/37135165911) | [111238121131](https://github.com/symfony/symfony/actions/runs/37135165911/job/111238121131) | 8.2 | x86 / minimal-exts / lowest-php | 023ad95972 | 2026-10-03 | Failed asserting that two arrays are identical. |
+| [37186816898](https://github.com/symfony/symfony/actions/runs/37186816898) | [111390379561](https://github.com/symfony/symfony/actions/runs/37186816898/job/111390379561) | 8.2 | x86 / minimal-exts / lowest-php | 3a7b92e96c | 2026-10-04 | Failed asserting that two arrays are identical. |
+| [37189763019](https://github.com/symfony/symfony/actions/runs/37189763019) | [111399323581](https://github.com/symfony/symfony/actions/runs/37189763019/job/111399323581) | 8.2 | x86 / minimal-exts / lowest-php | 3c75ec9ee7 | 2026-10-04 | Failed asserting that two arrays are identical. |
+| [37208465535](https://github.com/symfony/symfony/actions/runs/37208465535) | [111454545026](https://github.com/symfony/symfony/actions/runs/37208465535/job/111454545026) | 8.2 | x86 / minimal-exts / lowest-php | b5512573dc | 2026-10-04 | Failed asserting that two arrays are identical. |
 | [37210744436](https://github.com/symfony/symfony/actions/runs/37210744436) | [111461248760](https://github.com/symfony/symfony/actions/runs/37210744436/job/111461248760) | 8.2 | x86 / minimal-exts / lowest-php | f8bb5b82da | 2026-10-04 | Failed asserting that two arrays are identical. |
 
 ## Notes, links and fix status

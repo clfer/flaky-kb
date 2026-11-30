@@ -10,18 +10,18 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.2, ? |
-| first / last seen |  / 2026-09-23 |
+| branches | 8.1, 8.2 |
+| first / last seen | 2026-09-13 / 2026-09-30 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34777794522](https://github.com/symfony/symfony/actions/runs/34777794522) | [103778982781](https://github.com/symfony/symfony/actions/runs/34777794522/job/103778982781) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
-| [35996250580](https://github.com/symfony/symfony/actions/runs/35996250580) | [107621779173](https://github.com/symfony/symfony/actions/runs/35996250580/job/107621779173) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
-| [36128563676](https://github.com/symfony/symfony/actions/runs/36128563676) | [108050265418](https://github.com/symfony/symfony/actions/runs/36128563676/job/108050265418) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
-| [36685297524](https://github.com/symfony/symfony/actions/runs/36685297524) | [109789653143](https://github.com/symfony/symfony/actions/runs/36685297524/job/109789653143) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
+| [34777794522](https://github.com/symfony/symfony/actions/runs/34777794522) | [103778982781](https://github.com/symfony/symfony/actions/runs/34777794522/job/103778982781) | 8.2 | x86 / minimal-exts / lowest-php | 10ed838ff0 | 2026-09-13 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
 | [35918941855](https://github.com/symfony/symfony/actions/runs/35918941855) | [107377606960](https://github.com/symfony/symfony/actions/runs/35918941855/job/107377606960) | 8.2 | x86 / minimal-exts / lowest-php | af69f61973 | 2026-09-23 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
+| [35996250580](https://github.com/symfony/symfony/actions/runs/35996250580) | [107621779173](https://github.com/symfony/symfony/actions/runs/35996250580/job/107621779173) | 8.1 | x86 / minimal-exts / lowest-php | 0d1dc503b6 | 2026-09-24 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
+| [36128563676](https://github.com/symfony/symfony/actions/runs/36128563676) | [108050265418](https://github.com/symfony/symfony/actions/runs/36128563676/job/108050265418) | 8.2 | x86 / minimal-exts / lowest-php | dc4925938e | 2026-09-25 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
+| [36685297524](https://github.com/symfony/symfony/actions/runs/36685297524) | [109789653143](https://github.com/symfony/symfony/actions/runs/36685297524/job/109789653143) | 8.2 | x86 / minimal-exts / lowest-php | a6d7e8477f | 2026-09-30 | Symfony\Component\Process\Exception\ProcessTimedOutException: The process "c:\php\php.exe D:\a\symfony\symfony\src\Symfony\Component\Process\Tests/ErrorProcessI |
 
 ## Notes, links and fix status
 
@@ -32,8 +32,8 @@
 
 ## Worker brief
 
-- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Process/Tests/ProcessTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Process/Tests/ProcessTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testWaitStoppedDeadProcess#073c82a5' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

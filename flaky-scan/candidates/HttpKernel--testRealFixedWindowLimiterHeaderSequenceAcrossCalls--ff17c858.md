@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls` |
 | signature | `ff17c858` (entry id `Symfony\Component\HttpKernel\Tests\EventListener\RateLimitAttributeListenerTest::testRealFixedWindowLimiterHeaderSequenceAcrossCalls#ff17c858`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | flaky (fails intermittently on 2 unrelated commits over 4 days) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-09-08 / 2026-09-13 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34223202679](https://github.com/symfony/symfony/actions/runs/34223202679) | [102050964553](https://github.com/symfony/symfony/actions/runs/34223202679/job/102050964553) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 1788868694 is identical to 1788868693. |
-| [34753576496](https://github.com/symfony/symfony/actions/runs/34753576496) | [103714065753](https://github.com/symfony/symfony/actions/runs/34753576496/job/103714065753) | ? | unit (8.4) | ? |  | Failed asserting that 1789297783 is identical to 1789297782. |
+| [34223202679](https://github.com/symfony/symfony/actions/runs/34223202679) | [102050964553](https://github.com/symfony/symfony/actions/runs/34223202679/job/102050964553) | 8.2 | x86 / minimal-exts / lowest-php | 47ddd22d81 | 2026-09-08 | Failed asserting that 1788868694 is identical to 1788868693. |
+| [34753576496](https://github.com/symfony/symfony/actions/runs/34753576496) | [103714065753](https://github.com/symfony/symfony/actions/runs/34753576496/job/103714065753) | 8.2 | unit (8.4) | b92f4cbfd5 | 2026-09-13 | Failed asserting that 1789297783 is identical to 1789297782. |
 
 ## Notes, links and fix status
 
@@ -29,7 +29,7 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpKernel/Tests/EventListener/RateLimitAttributeListenerTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpKernel/Tests/EventListener/RateLimitAttributeListenerTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpKernel/Tests/EventListener/RateLimitAttributeListenerTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).

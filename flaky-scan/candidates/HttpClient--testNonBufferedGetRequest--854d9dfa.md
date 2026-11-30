@@ -10,22 +10,22 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 8.1, 8.2, ? |
-| first / last seen |  / 2026-09-18 |
+| branches | 8.1, 8.2 |
+| first / last seen | 2026-09-02 / 2026-09-30 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34378855448](https://github.com/symfony/symfony/actions/runs/34378855448) | [102558406963](https://github.com/symfony/symfony/actions/runs/34378855448/job/102558406963) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
-| [34599388554](https://github.com/symfony/symfony/actions/runs/34599388554) | [103262711540](https://github.com/symfony/symfony/actions/runs/34599388554/job/103262711540) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
-| [35769551901](https://github.com/symfony/symfony/actions/runs/35769551901) | [106887504348](https://github.com/symfony/symfony/actions/runs/35769551901/job/106887504348) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
-| [36186664054](https://github.com/symfony/symfony/actions/runs/36186664054) | [108241536939](https://github.com/symfony/symfony/actions/runs/36186664054/job/108241536939) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
-| [36472752027](https://github.com/symfony/symfony/actions/runs/36472752027) | [109098818706](https://github.com/symfony/symfony/actions/runs/36472752027/job/109098818706) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
-| [36785110591](https://github.com/symfony/symfony/actions/runs/36785110591) | [110124539526](https://github.com/symfony/symfony/actions/runs/36785110591/job/110124539526) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
 | [33595687099](https://github.com/symfony/symfony/actions/runs/33595687099) | [100138549078](https://github.com/symfony/symfony/actions/runs/33595687099/job/100138549078) | 8.2 | x86 / minimal-exts / lowest-php | 5605faf699 | 2026-09-02 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
 | [33777882627](https://github.com/symfony/symfony/actions/runs/33777882627) | [100724036287](https://github.com/symfony/symfony/actions/runs/33777882627/job/100724036287) | 8.1 | x86 / minimal-exts / lowest-php | 177a6c7577 | 2026-09-03 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
+| [34378855448](https://github.com/symfony/symfony/actions/runs/34378855448) | [102558406963](https://github.com/symfony/symfony/actions/runs/34378855448/job/102558406963) | 8.2 | x86 / minimal-exts / lowest-php | e8f7c6e523 | 2026-09-09 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
+| [34599388554](https://github.com/symfony/symfony/actions/runs/34599388554) | [103262711540](https://github.com/symfony/symfony/actions/runs/34599388554/job/103262711540) | 8.2 | x86 / minimal-exts / lowest-php | 084d243bd6 | 2026-09-11 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
 | [35371629408](https://github.com/symfony/symfony/actions/runs/35371629408) | [105686719332](https://github.com/symfony/symfony/actions/runs/35371629408/job/105686719332) | 8.2 | x86 / minimal-exts / lowest-php | 61ba2d7b0b | 2026-09-18 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
+| [35769551901](https://github.com/symfony/symfony/actions/runs/35769551901) | [106887504348](https://github.com/symfony/symfony/actions/runs/35769551901/job/106887504348) | 8.2 | x86 / minimal-exts / lowest-php | fe413d9319 | 2026-09-22 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
+| [36186664054](https://github.com/symfony/symfony/actions/runs/36186664054) | [108241536939](https://github.com/symfony/symfony/actions/runs/36186664054/job/108241536939) | 8.2 | x86 / minimal-exts / lowest-php | 515b83e09c | 2026-09-25 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
+| [36472752027](https://github.com/symfony/symfony/actions/runs/36472752027) | [109098818706](https://github.com/symfony/symfony/actions/runs/36472752027/job/109098818706) | 8.2 | x86 / minimal-exts / lowest-php | 79308c3f08 | 2026-09-28 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
+| [36785110591](https://github.com/symfony/symfony/actions/runs/36785110591) | [110124539526](https://github.com/symfony/symfony/actions/runs/36785110591/job/110124539526) | 8.2 | x86 / minimal-exts / lowest-php | 7384daaf16 | 2026-09-30 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8057/". |
 
 ## Notes, links and fix status
 
@@ -39,5 +39,5 @@
 - Base branch to try: **8.1** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testNonBufferedGetRequest#854d9dfa' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

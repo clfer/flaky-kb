@@ -10,17 +10,16 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | 7.4, 8.1, 8.2, ? |
-| first / last seen |  / 2026-09-08 |
+| branches | 7.4, 8.1, 8.2 |
+| first / last seen | 2026-09-08 / 2026-09-08 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [34234821029](https://github.com/symfony/symfony/actions/runs/34234821029) | [102089702167](https://github.com/symfony/symfony/actions/runs/34234821029/job/102089702167) | ? | x86 / minimal-exts / lowest-php | ? |  | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
-| [34234821044](https://github.com/symfony/symfony/actions/runs/34234821044) | [102089702243](https://github.com/symfony/symfony/actions/runs/34234821044/job/102089702243) | ? | unit (8.4) | ? |  | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
-| [34234821044](https://github.com/symfony/symfony/actions/runs/34234821044) | [102089702332](https://github.com/symfony/symfony/actions/runs/34234821044/job/102089702332) | ? | unit (8.5) | ? |  | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
-| [34234821482](https://github.com/symfony/symfony/actions/runs/34234821482) | [102089704229](https://github.com/symfony/symfony/actions/runs/34234821482/job/102089704229) | ? | x86 / minimal-exts / lowest-php | ? |  | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
+| [34234821029](https://github.com/symfony/symfony/actions/runs/34234821029) | [102089702167](https://github.com/symfony/symfony/actions/runs/34234821029/job/102089702167) | 8.1 | x86 / minimal-exts / lowest-php | c3a32f1a8b | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
+| [34234821044](https://github.com/symfony/symfony/actions/runs/34234821044) | [102089702243](https://github.com/symfony/symfony/actions/runs/34234821044/job/102089702243) | 8.1 | unit (8.4) | c3a32f1a8b | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
+| [34234821044](https://github.com/symfony/symfony/actions/runs/34234821044) | [102089702332](https://github.com/symfony/symfony/actions/runs/34234821044/job/102089702332) | 8.1 | unit (8.5) | c3a32f1a8b | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821044](https://github.com/symfony/symfony/actions/runs/34234821044) | [102089702393](https://github.com/symfony/symfony/actions/runs/34234821044/job/102089702393) | 8.1 | unit (8.6) | c3a32f1a8b | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821044](https://github.com/symfony/symfony/actions/runs/34234821044) | [102089702471](https://github.com/symfony/symfony/actions/runs/34234821044/job/102089702471) | 8.1 | unit (8.4, high-deps) | c3a32f1a8b | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821367](https://github.com/symfony/symfony/actions/runs/34234821367) | [102089703288](https://github.com/symfony/symfony/actions/runs/34234821367/job/102089703288) | 7.4 | x86 / minimal-exts / lowest-php | 3bd1c6340c | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
@@ -30,6 +29,7 @@
 | [34234821446](https://github.com/symfony/symfony/actions/runs/34234821446) | [102089703534](https://github.com/symfony/symfony/actions/runs/34234821446/job/102089703534) | 7.4 | unit (8.5) | 3bd1c6340c | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821446](https://github.com/symfony/symfony/actions/runs/34234821446) | [102089703620](https://github.com/symfony/symfony/actions/runs/34234821446/job/102089703620) | 7.4 | unit (8.4, high-deps) | 3bd1c6340c | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821446](https://github.com/symfony/symfony/actions/runs/34234821446) | [102089703699](https://github.com/symfony/symfony/actions/runs/34234821446/job/102089703699) | 7.4 | unit (8.4) | 3bd1c6340c | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
+| [34234821482](https://github.com/symfony/symfony/actions/runs/34234821482) | [102089704229](https://github.com/symfony/symfony/actions/runs/34234821482/job/102089704229) | 8.2 | x86 / minimal-exts / lowest-php | 61e550003d | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821523](https://github.com/symfony/symfony/actions/runs/34234821523) | [102089703700](https://github.com/symfony/symfony/actions/runs/34234821523/job/102089703700) | 8.2 | unit (8.4) | 61e550003d | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821523](https://github.com/symfony/symfony/actions/runs/34234821523) | [102089703902](https://github.com/symfony/symfony/actions/runs/34234821523/job/102089703902) | 8.2 | unit (8.4, low-deps) | 61e550003d | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |
 | [34234821523](https://github.com/symfony/symfony/actions/runs/34234821523) | [102089703908](https://github.com/symfony/symfony/actions/runs/34234821523/job/102089703908) | 8.2 | unit (8.5) | 61e550003d | 2026-09-08 | The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers. |

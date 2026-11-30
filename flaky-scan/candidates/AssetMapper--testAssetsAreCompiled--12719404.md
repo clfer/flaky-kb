@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\AssetMapper\Tests\Command\AssetMapperCompileCommandTest::testAssetsAreCompiled` |
 | signature | `12719404` (entry id `Symfony\Component\AssetMapper\Tests\Command\AssetMapperCompileCommandTest::testAssetsAreCompiled#12719404`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | flaky (fails intermittently on 2 unrelated commits over 25 days) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 7.4 |
+| first / last seen | 2026-09-04 / 2026-09-30 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [33861737389](https://github.com/symfony/symfony/actions/runs/33861737389) | [100987492700](https://github.com/symfony/symfony/actions/runs/33861737389/job/100987492700) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Filesystem\Exception\IOException: Failed to remove directory "D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures/var": rmdi |
-| [36676215793](https://github.com/symfony/symfony/actions/runs/36676215793) | [109761646848](https://github.com/symfony/symfony/actions/runs/36676215793/job/109761646848) | ? | x86 / minimal-exts / lowest-php | ? |  | Symfony\Component\Filesystem\Exception\IOException: Failed to remove directory "D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures/var": rmdi |
+| [33861737389](https://github.com/symfony/symfony/actions/runs/33861737389) | [100987492700](https://github.com/symfony/symfony/actions/runs/33861737389/job/100987492700) | 7.4 | x86 / minimal-exts / lowest-php | 7a7cb115db | 2026-09-04 | Symfony\Component\Filesystem\Exception\IOException: Failed to remove directory "D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures/var": rmdi |
+| [36676215793](https://github.com/symfony/symfony/actions/runs/36676215793) | [109761646848](https://github.com/symfony/symfony/actions/runs/36676215793/job/109761646848) | 7.4 | x86 / minimal-exts / lowest-php | 722eb742ad | 2026-09-30 | Symfony\Component\Filesystem\Exception\IOException: Failed to remove directory "D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures/var": rmdi |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/AssetMapper/Tests/Command/AssetMapperCompileCommandTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/AssetMapper/Tests/Command/AssetMapperCompileCommandTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/AssetMapper/Tests/Command/AssetMapperCompileCommandTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testAssetsAreCompiled#12719404' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

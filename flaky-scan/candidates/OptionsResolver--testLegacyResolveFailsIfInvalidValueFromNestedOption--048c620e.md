@@ -6,19 +6,19 @@
 |---|---|
 | test | `Symfony\Component\OptionsResolver\Tests\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption` |
 | signature | `048c620e` (entry id `Symfony\Component\OptionsResolver\Tests\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption#048c620e`) |
-| class | unknown (seen on one feature/PR branch only (likely caused by that branch)) |
+| class | flaky (fails intermittently on 2 unrelated commits over 19 days) |
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 7.4 |
+| first / last seen | 2026-09-22 / 2026-10-11 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [35771510962](https://github.com/symfony/symfony/actions/runs/35771510962) | [106894092281](https://github.com/symfony/symfony/actions/runs/35771510962/job/106894092281) | ? | x86 / minimal-exts / lowest-php | ? |  | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!wga\cache\test\Contai |
-| [38171157169](https://github.com/symfony/symfony/actions/runs/38171157169) | [114563867845](https://github.com/symfony/symfony/actions/runs/38171157169/job/114563867845) | ? | x86 / minimal-exts / lowest-php | ? |  | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!ELR\cache\test\Contai |
+| [35771510962](https://github.com/symfony/symfony/actions/runs/35771510962) | [106894092281](https://github.com/symfony/symfony/actions/runs/35771510962/job/106894092281) | 7.4 | x86 / minimal-exts / lowest-php | c85e23c5af | 2026-09-22 | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!wga\cache\test\Contai |
+| [38171157169](https://github.com/symfony/symfony/actions/runs/38171157169) | [114563867845](https://github.com/symfony/symfony/actions/runs/38171157169/job/114563867845) | 7.4 | x86 / minimal-exts / lowest-php | e7549e6ef8 | 2026-10-11 | UnexpectedValueException: RecursiveDirectoryIterator::__construct(D:\a\symfony\symfony\src\Symfony\Component\AssetMapper\Tests\Fixtures\.!!ELR\cache\test\Contai |
 
 ## Notes, links and fix status
 
@@ -29,8 +29,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/OptionsResolver/Tests/OptionsResolverTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/OptionsResolver/Tests/OptionsResolverTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/OptionsResolver/Tests/OptionsResolverTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testLegacyResolveFailsIfInvalidValueFromNestedOption#048c620e' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

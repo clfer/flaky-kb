@@ -10,14 +10,14 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-10-12 / 2026-10-12 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [38268256134](https://github.com/symfony/symfony/actions/runs/38268256134) | [114875845624](https://github.com/symfony/symfony/actions/runs/38268256134/job/114875845624) | ? | x86 / minimal-exts / lowest-php | ? |  | Failed asserting that 38.745880126953125 is equal to 40 or is greater than 40. |
+| [38268256134](https://github.com/symfony/symfony/actions/runs/38268256134) | [114875845624](https://github.com/symfony/symfony/actions/runs/38268256134/job/114875845624) | 8.2 | x86 / minimal-exts / lowest-php | 40021c2f75 | 2026-10-12 | Failed asserting that 38.745880126953125 is equal to 40 or is greater than 40. |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/GuzzleHttpHandlerTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/GuzzleHttpHandlerTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/GuzzleHttpHandlerTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testDelayOptionPausesResponse#cd2a78aa' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

@@ -10,14 +10,14 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 7.4 |
+| first / last seen | 2026-11-01 / 2026-11-01 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [41294025664](https://github.com/symfony/symfony/actions/runs/41294025664) | [124810988172](https://github.com/symfony/symfony/actions/runs/41294025664/job/124810988172) | ? | x86 / all extensions / lowest-php | ? |  | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8077/timeout-header". |
+| [41294025664](https://github.com/symfony/symfony/actions/runs/41294025664) | [124810988172](https://github.com/symfony/symfony/actions/runs/41294025664/job/124810988172) | 7.4 | x86 / all extensions / lowest-php | 9d112d4f45 | 2026-11-01 | Symfony\Component\HttpClient\Exception\TimeoutException: Idle timeout reached for "http://localhost:8077/timeout-header". |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/CurlHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/HttpClient/Tests/CurlHttpClientTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/HttpClient/Tests/CurlHttpClientTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'testTimeoutOnInitialize#854d9dfa' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

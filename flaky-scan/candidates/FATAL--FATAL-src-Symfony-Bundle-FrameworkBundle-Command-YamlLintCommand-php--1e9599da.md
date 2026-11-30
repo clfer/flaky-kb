@@ -10,14 +10,14 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 7.4 |
+| first / last seen | 2026-10-04 / 2026-10-04 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [37189762737](https://github.com/symfony/symfony/actions/runs/37189762737) | [111400221025](https://github.com/symfony/symfony/actions/runs/37189762737/job/111400221025) | ? | x86 / all extensions / lowest-php | ? |  | Out of memory (allocated 20971520 bytes) (tried to allocate 2439857408 bytes) on line 26 |
+| [37189762737](https://github.com/symfony/symfony/actions/runs/37189762737) | [111400221025](https://github.com/symfony/symfony/actions/runs/37189762737/job/111400221025) | 7.4 | x86 / all extensions / lowest-php | 7e604d685a | 2026-10-04 | Out of memory (allocated 20971520 bytes) (tried to allocate 2439857408 bytes) on line 26 |
 
 ## Notes, links and fix status
 
@@ -28,8 +28,8 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **7.4** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:<test file>` (KNOWLEDGE.md section 1 step 3).
 - Signature `FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php` is not a single test: find the failing test in the run logs first.
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
-- Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
+- Repro: Windows only: KNOWLEDGE.md section 2b (fork Actions repro). Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
 - Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate 'FATAL\ src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand\.php\#1e9599da' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, and the board record is updated.

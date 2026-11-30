@@ -10,14 +10,14 @@
 | status | triaged |
 | owner | — |
 | board record | — (not picked) |
-| branches | ? |
-| first / last seen |  /  |
+| branches | 8.2 |
+| first / last seen | 2026-11-01 / 2026-11-01 |
 
 ## Occurrences
 
 | run | job | branch | job name | sha | date | excerpt |
 |---|---|---|---|---|---|---|
-| [41290323100](https://github.com/symfony/symfony/actions/runs/41290323100) | [124800039874](https://github.com/symfony/symfony/actions/runs/41290323100/job/124800039874) | ? | unit (8.6) | ? |  | Failed asserting that two arrays are identical. |
+| [41290323100](https://github.com/symfony/symfony/actions/runs/41290323100) | [124800039874](https://github.com/symfony/symfony/actions/runs/41290323100/job/124800039874) | 8.2 | unit (8.6) | 99828386f8 | 2026-11-01 | Failed asserting that two arrays are identical. |
 
 ## Notes, links and fix status
 
@@ -28,7 +28,7 @@
 
 ## Worker brief
 
-- Base branch to try: **?** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Tests/WorkerTest.php` (KNOWLEDGE.md section 1 step 3).
+- Base branch to try: **8.2** (lowest branch with an occurrence); first check lower maintained branches with `git show upstream/<branch>:src/Symfony/Component/Messenger/Tests/WorkerTest.php` (KNOWLEDGE.md section 1 step 3).
 - Test: `src/Symfony/Component/Messenger/Tests/WorkerTest.php`
 - Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).
 - Repro: Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).
