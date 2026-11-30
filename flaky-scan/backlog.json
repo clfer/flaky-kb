@@ -207453,17 +207453,23 @@
   "status": "wontfix"
  },
  "TIMEOUT src/Symfony/Component/Cache#56d3c949": {
-  "board": "",
+  "board": "fix-22",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Cache",
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "7.4": "65b905628"
+   },
+   "merged_at": "2026-10-04T14:40:36Z",
+   "pr": 66609
+  },
   "id": "TIMEOUT src/Symfony/Component/Cache#56d3c949",
   "key": "TIMEOUT src/Symfony/Component/Cache",
   "kind": "timeout",
   "links": [],
-  "notes": "new: Cache component times out as a whole in Windows all-ext (no test named), 18 runs 7.4/8.1/8.2 to 10-02; slow runner, cause unconfirmed; gate: pass",
+  "notes": "Already fixed upstream (fix-22): #66609 (255a7f7b7, testNumericKeysWorkAfterMemoryLeakPrevention saved 1001 items = 1001 SQLite transactions, >1 min on Windows, suite killed for printing nothing; now saves 1). Reached 7.4/8.1/8.2 via 65b905628 (10-04). All 18 failing SHAs predate it; 0 Cache timeouts in ~1200 Windows push runs 10-03..11-30.",
   "occurrences": [
    {
     "branch": "8.2",
@@ -207664,10 +207670,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony fixer fix-22",
   "reason": "passed on re-run (same commit)",
   "sig": "56d3c949",
-  "status": "triaged"
+  "status": "fixed"
  },
  "TIMEOUT src/Symfony/Component/Workflow#56d3c949": {
   "board": "",
