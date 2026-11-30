@@ -4695,17 +4695,23 @@
   "status": "new"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f": {
-  "board": "",
+  "board": "ux-05",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete",
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "3.x": "ed97b93b7ee"
+   },
+   "merged_at": "2026-09-16T19:36:26Z",
+   "pr": 3881
+  },
   "id": "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f",
   "key": "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults",
   "kind": "test",
   "links": [],
-  "notes": "new: query=bar returns 2 results instead of 1 (FieldAutocompleterTest.php:43), 19 occurrences, 15 branches incl. 3.x, any PHP/OS job, 2026-08-31..11-28; mechanism not found; gate: pass",
+  "notes": "already fixed on 3.x by #3881 (ed97b93b, 2026-09-16): CategoryFactory default code = lowercased Faker name, searched with LIKE %bar% (e.g. \"barton\"), so the \"foo and baz\" row matched. 16 failures predate it; the 3 later ones (09-25, 10-09, 11-28) ran PHP 8.3/8.1 jobs, i.e. 2.x-based PRs (3.x matrix is 8.4/8.5 only); old test still on 2.x (security-only, out of scope). Failing line 43 = old file layout in all 19.",
   "occurrences": [
    {
     "branch": "calendar-link-3813-clock",
@@ -4917,10 +4923,10 @@
     "workflow": "unit-tests.yaml"
    }
   ],
-  "owner": "",
+  "owner": "ux-05 fixer",
   "reason": "fails intermittently on 17 unrelated commits over 88 days",
   "sig": "de6e415f",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Integration\\AutocompleteResultsExecutorTest::testItReturnsExtraAttributes#84919a3a": {
   "board": "",
