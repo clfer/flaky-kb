@@ -190778,17 +190778,26 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAckDeletesListedMessage#77ede551": {
-  "board": "",
+  "board": "fix-19",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.1": "2e07b375a"
+   },
+   "merged_at": "2026-10-19T15:14:36Z",
+   "pr": 67177
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAckDeletesListedMessage#77ede551",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAckDeletesListedMessage",
   "kind": "test",
   "links": [],
-  "notes": "new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with \"Redis server went away\", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass",
+  "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -190967,23 +190976,32 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony-fixer-fix-19",
   "reason": "fails intermittently on 3 unrelated commits over 2 days",
   "sig": "77ede551",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAllReturnsAllMessages#77ede551": {
-  "board": "",
+  "board": "fix-19",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.1": "2e07b375a"
+   },
+   "merged_at": "2026-10-19T15:14:36Z",
+   "pr": 67177
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAllReturnsAllMessages#77ede551",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAllReturnsAllMessages",
   "kind": "test",
   "links": [],
-  "notes": "new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with \"Redis server went away\", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass",
+  "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -191228,23 +191246,32 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony-fixer-fix-19",
   "reason": "fails intermittently on 5 unrelated commits over 44 days",
   "sig": "77ede551",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAllWithLimit#77ede551": {
-  "board": "",
+  "board": "fix-19",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.1": "2e07b375a"
+   },
+   "merged_at": "2026-10-19T15:14:36Z",
+   "pr": 67177
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAllWithLimit#77ede551",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAllWithLimit",
   "kind": "test",
   "links": [],
-  "notes": "new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with \"Redis server went away\", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass",
+  "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -191489,23 +191516,32 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony-fixer-fix-19",
   "reason": "fails intermittently on 5 unrelated commits over 44 days",
   "sig": "77ede551",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testFindReturnsMessageById#77ede551": {
-  "board": "",
+  "board": "fix-19",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.1": "2e07b375a"
+   },
+   "merged_at": "2026-10-19T15:14:36Z",
+   "pr": 67177
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testFindReturnsMessageById#77ede551",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testFindReturnsMessageById",
   "kind": "test",
   "links": [],
-  "notes": "new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with \"Redis server went away\", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass",
+  "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -191750,23 +191786,32 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony-fixer-fix-19",
   "reason": "fails intermittently on 5 unrelated commits over 44 days",
   "sig": "77ede551",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testFindReturnsNullForNonExistentMessage#77ede551": {
-  "board": "",
+  "board": "fix-19",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.1": "2e07b375a"
+   },
+   "merged_at": "2026-10-19T15:14:36Z",
+   "pr": 67177
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testFindReturnsNullForNonExistentMessage#77ede551",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testFindReturnsNullForNonExistentMessage",
   "kind": "test",
   "links": [],
-  "notes": "new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with \"Redis server went away\", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass",
+  "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -192011,23 +192056,32 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony-fixer-fix-19",
   "reason": "fails intermittently on 5 unrelated commits over 44 days",
   "sig": "77ede551",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testRejectDeletesListedMessage#77ede551": {
-  "board": "",
+  "board": "fix-19",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
-  "fixed_by": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
+  "fixed_by": {
+   "commits": {
+    "8.1": "2e07b375a"
+   },
+   "merged_at": "2026-10-19T15:14:36Z",
+   "pr": 67177
+  },
   "id": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testRejectDeletesListedMessage#77ede551",
   "key": "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testRejectDeletesListedMessage",
   "kind": "test",
   "links": [],
-  "notes": "new pattern redis-listable-went-away: all 6 tests of the class fail at tearDown del (line 55) with \"Redis server went away\", only Windows all-ext 8.1/8.2, other Redis tests pass; cause unconfirmed (connection dropped by memurai?); fix: investigate; gate: pass",
+  "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -192206,10 +192260,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "symfony-fixer-fix-19",
   "reason": "fails intermittently on 3 unrelated commits over 2 days",
   "sig": "77ede551",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisReceiverTest::testItRejectsAStreamEntryThatIsNotAMessengerEnvelope#8131baff": {
   "board": "",
