@@ -205672,7 +205672,7 @@
  "Symfony\\Component\\Validator\\Tests\\ValidationBundleTest::testMappingPaths#263da791": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "unknown",
   "component": null,
   "fix_check": {},
   "fixed_by": {},
@@ -205680,7 +205680,7 @@
   "key": "Symfony\\Component\\Validator\\Tests\\ValidationBundleTest::testMappingPaths",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "arrays differ, 4 runs 09-09..10 on 8.2 Windows x86 only: likely a short breakage (appeared in scope after a re-classification); gate: pass",
   "occurrences": [
    {
     "branch": "8.2",
@@ -205730,7 +205730,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Validator\\Tests\\ValidationBundleTest::testMappingPathsContainingAPercentSign#172ebde5": {
   "board": "",

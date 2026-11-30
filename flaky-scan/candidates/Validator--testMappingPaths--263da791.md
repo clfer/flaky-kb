@@ -6,8 +6,8 @@
 |---|---|
 | test | `Symfony\Component\Validator\Tests\ValidationBundleTest::testMappingPaths` |
 | signature | `263da791` (entry id `Symfony\Component\Validator\Tests\ValidationBundleTest::testMappingPaths#263da791`) |
-| class | flaky (ordering / leftover state) |
-| status | new |
+| class | unknown (ordering / leftover state) |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | 8.2, ? |
@@ -24,7 +24,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: arrays differ, 4 runs 09-09..10 on 8.2 Windows x86 only: likely a short breakage (appeared in scope after a re-classification); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it

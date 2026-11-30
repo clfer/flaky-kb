@@ -13,7 +13,8 @@ Gate pass = >= 2 occurrences, or passed on re-run (same commit). Notes: `annotat
 | 7 | Process, Cache, HttpKernel | 15 | 15 | 0 | 0 |
 | 8 | Lock, Mime, Validator, Doctrine bridge | 15 | 13 | 0 | 2 |
 | 5+9 | Messenger core; Ldap, VarDumper, DI, Routing, BrowserKit, AssetMapper, Console, OptionsResolver, PropertyInfo, Translation | 15 | 14 | 0 | 1 |
-| **total** | | **113** | **103** | **4** | **6** |
+| late | Validator (`ValidationBundleTest::testMappingPaths`, entered the scope after a re-classification) | 1 | 0 | 0 | 1 |
+| **total** | | **114** | **103** | **4** | **7** |
 
 KNOWLEDGE.md section 6 rows added (new patterns on >= 2 entries): AmpSql SQLite child spawn, `RedisListableIntegrationTest` went away, Lock `LockExpiredException` on store.
 
