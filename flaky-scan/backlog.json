@@ -168663,7 +168663,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a": {
-  "board": "",
+  "board": "fix-31",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -168673,7 +168673,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses",
   "kind": "test",
   "links": [],
-  "notes": "transient-on-windows: wall-clock 0.5 s bound in testCompletedResponseDoesNotBlockOtherResponses, still after 10-04 fixes (7.4, 8.2 to 11-01); fix: group transient-on-windows or wider bound; gate: pass",
+  "notes": "Rejected (fix-31): Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16). All 3 failing SHAs (fc3749e217, 82b9aaa6fc, cae8cabeb8) lack #68211/#68183/#68198; durations 4.9/3.0/0.66 s (above the 2 s idle timeout twice: process starved, not the ~1 s late-report bug of 5c46d307e). Test unchanged since 10-18. 0 failures in ~416 later Windows 7.4/8.1/8.2 runs (11-02..11-28), 0 in ~219 after 11-16. Watch: a repeat after b78cc10dc reopens it.",
   "occurrences": [
    {
     "branch": "7.4",
@@ -168709,10 +168709,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-31 fixer",
   "reason": "fails intermittently on 3 unrelated commits over 8 days",
   "sig": "2a89d83a",
-  "status": "triaged"
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#854d9dfa": {
   "board": "",
