@@ -1,0 +1,37 @@
+{
+ "events": [
+  "pull_request",
+  "push",
+  "schedule"
+ ],
+ "maintained_branches": [
+  "main"
+ ],
+ "note": "First scan, window 2026-11-10..2026-12-01.",
+ "out_of_scope_branches": [],
+ "parser": {
+  "ci_errors": true,
+  "component_regex": "^Symfony\\\\AI\\\\(?:Platform\\\\Bridge\\\\|Agent\\\\Bridge\\\\|Store\\\\Bridge\\\\)?(\\w+)\\\\(?:(?:\\w+\\\\)*)Tests\\\\",
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "test_paths": [
+   [
+    "Symfony\\AI\\Platform\\Bridge\\",
+    "src/platform/src/Bridge/"
+   ],
+   [
+    "Symfony\\AI\\",
+    "src/"
+   ]
+  ]
+ },
+ "repo": "symfony/ai",
+ "since": "2026-11-10",
+ "source": "gh",
+ "until": "2026-12-01",
+ "workflows": [
+  "ci.yaml",
+  "tests-high-volume.yaml",
+  "tests.yaml"
+ ]
+}

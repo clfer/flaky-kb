@@ -1,0 +1,52 @@
+[
+ {
+  "branch": "fix/serializer-describer-without-serializer",
+  "fetch": null,
+  "job": "Integration / Examples / PHP 8.5",
+  "job_id": 129972013930,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42856667205,
+  "source": "annotations",
+  "workflow": "tests.yaml"
+ },
+ {
+  "branch": "fix/serializer-describer-without-serializer",
+  "fetch": null,
+  "job": "Integration / Examples / PHP 8.2 / Symfony 7.4.*",
+  "job_id": 129972013939,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42856667205,
+  "source": "annotations",
+  "workflow": "tests.yaml"
+ },
+ {
+  "branch": "sf-json-schema-prototype",
+  "fetch": null,
+  "job": "Integration / Demo",
+  "job_id": 130911763301,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 43136120819,
+  "source": "annotations",
+  "workflow": "tests.yaml"
+ },
+ {
+  "branch": "eve/mate-profiler-triage-mcp",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Demo (no-dev)",
+  "job_id": 136536150839,
+  "lines": [],
+  "log_host": null,
+  "run_id": 44807623932,
+  "source": "full log",
+  "workflow": "ci.yaml"
+ }
+]
