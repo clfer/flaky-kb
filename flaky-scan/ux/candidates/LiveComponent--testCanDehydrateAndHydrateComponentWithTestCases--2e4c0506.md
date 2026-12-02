@@ -24,7 +24,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `After another round of (de)hydration, things still match` in symfony/ux `LiveComponentHydratorTest::testCanDehydrateAnd → ` fills the unparsed time of day from the clock (seconds; microseconds 0). The test hydrates twice and compares with `as
 
 ## Worker brief
 

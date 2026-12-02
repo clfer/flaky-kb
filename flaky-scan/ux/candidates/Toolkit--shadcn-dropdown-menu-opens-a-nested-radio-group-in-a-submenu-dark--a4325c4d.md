@@ -24,7 +24,7 @@
 - Notes: new: screenshot diff passed on Playwright retry, 1 PR-branch occurrence 2026-10-09, none since; cause unconfirmed; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `toHaveScreenshot` fails with a small diff (~118 px, ratio 0.01) on both attempts, passes on a job re-run, in symfony/ux → already fixed upstream, product: #4096 (70c016c6, 2026-10-19) rounds the panel edge to a whole pixel. Lesson: an intermi
 
 ## Worker brief
 

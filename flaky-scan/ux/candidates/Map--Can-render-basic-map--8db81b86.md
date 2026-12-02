@@ -24,7 +24,7 @@
 - Notes: page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: Live external service in a test: Map Google `Can render basic map` expected Google's "Oops! Something went wrong." text  → make the assertion accept every outcome of the service (#3888), or mock it (`MockHttpClient`)
 
 ## Worker brief
 

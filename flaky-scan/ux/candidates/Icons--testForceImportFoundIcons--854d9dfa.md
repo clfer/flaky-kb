@@ -24,7 +24,7 @@
 - Notes: external network: idle timeout on api.iconify.design, 1 occurrence (3.x dev job); gate: fail
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Idle timeout reached for "http://localhost:80x7/timeout-header"` and `TransportExceptionInterface expected`, Windows on → `transient-on-windows`; `Idle timeout reached for "http://localhost:8057/timeout-body"` in `AmpHttpClientTest::testPauseDuringBodyLongerThanTime → `transient-on-windows` (same family as #66077; 7.4+ #68318, 6.4 fix #11); `TimeoutException: Idle timeout reached for "https://github.githubassets.com/…/1f44d.png"` in HttpClient `HttpClientTrai → on hold, no PR (fix-27): excluding `network` there is a maintainer coverage choice and 2 months without failure gives no; Live external service in a test: Map Google `Can render basic map` expected Google's "Oops! Something went wrong." text  → make the assertion accept every outcome of the service (#3888), or mock it (`MockHttpClient`)
 
 ## Worker brief
 

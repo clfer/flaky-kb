@@ -157,7 +157,7 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 8. **Update** this file (fix log, new patterns) and record the outcome with `python3 flaky-scan/flaky_scan.py annotate '<key>' --status fix-proposed --notes '...'`, then run `report`. Commit and push `main` in `clfer/flaky-kb`.
 
 ### Fixer protocol (user-approved 2026-11-27)
-**Gate:** start a fixer only for a candidate (`flaky-scan/candidates/`) with ≥ 2 occurrences, or 1 occurrence plus a known section-6 pattern or a sibling fix. Others wait for a repeat.
+**Gate:** start a fixer only for a candidate (`flaky-scan/candidates/`) with ≥ 2 occurrences, or 1 occurrence plus a known section-6 pattern or a sibling fix. Others wait for a repeat. One-offs older than 30 days with no pattern, sibling or annotation are listed under "Waiting for a repeat" at the end of `candidates/README.md` (scan.json `stale_single_days`, user decision 2026-12-02): don't pick them; a second occurrence brings them back.
 
 | step | done when | budget |
 |---|---|---|

@@ -168,3 +168,5 @@ Open leads:
 
 ## Starting a fixer from a candidate
 Only for candidates with ≥ 2 occurrences, or 1 occurrence plus a known KNOWLEDGE.md section 6 pattern or sibling fix. The fixer follows the "Fixer protocol" in KNOWLEDGE.md section 1 and records results with `annotate`; it never edits the generated candidate files.
+
+`scan.json` `stale_single_days` (default 0 = off; 30 in the root and `ux/`): `candidates/README.md` moves out of the ranked table every entry with one in-scope, dated occurrence older than that many days before `until`, no section 6 match, no other entry for the same test (any signature), no entry with the same signature that is fixed, fix-proposed or seen twice, and status `new` without owner, board, notes or override. Its file is still written; nothing is closed, so a second occurrence puts it back. Optional `stale_single_note` adds a caveat to that section. Signatures depend on the message, so a repeat with another message is a new entry: the same-test rule keeps both visible.

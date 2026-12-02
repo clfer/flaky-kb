@@ -59,6 +59,8 @@
  "repo": "symfony/ux",
  "since": "2026-08-30",
  "source": "mcp",
+ "stale_single_days": 30,
+ "stale_single_note": "ux caveat: most of these are pull_request occurrences, and ux pass 2 fetched logs only for the first and last failed PR run per branch and workflow, so some are one-offs by sampling.",
  "until": "2026-11-29",
  "workflows": [
   "app-benchmarks.yaml",

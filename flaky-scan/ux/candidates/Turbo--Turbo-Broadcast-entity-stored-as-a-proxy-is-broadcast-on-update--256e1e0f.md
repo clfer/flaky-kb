@@ -37,7 +37,7 @@
 - Notes: new: same frame-render race (2nd submit before the response renders the id); fixed upstream #4249 (race not reproduced there); 3.x last 2026-11-03; 2026-11-26 6/6 jobs on one PR commit = that PR; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `expect(locator).toHaveCount/toContainText failed` in symfony/ux Turbo `turbo.test.ts` › Turbo Broadcast (via Mercure: 1 → already fixed upstream, test-only: #4249 (c4b69f9c, merged 2026-11-16), `submitFrameForm()` waits for `turbo:frame-rende
 
 ## Worker brief
 
