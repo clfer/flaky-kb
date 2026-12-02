@@ -947135,7 +947135,7 @@
   "status": "new"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseReplace#fbd78660": {
-  "board": "",
+  "board": "fix-38",
   "classification": "unknown",
   "classification_override": "",
   "component": null,
@@ -947145,7 +947145,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseReplace",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
   "occurrences": [
    {
     "base": "8.3",
@@ -947160,10 +947160,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-38 fixer",
   "reason": "seen on one feature/PR branch only (likely caused by that branch)",
   "sig": "fbd78660",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
   "board": "",
@@ -950965,7 +950965,7 @@
   "status": "new"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
-  "board": "",
+  "board": "fix-38",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -950975,7 +950975,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
   "occurrences": [
    {
     "base": "7.4",
@@ -951074,10 +951074,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-38 fixer",
   "reason": "passed on re-run (same commit)",
   "sig": "fbd78660",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutIsNotAFatalError#c621145b": {
   "board": "",

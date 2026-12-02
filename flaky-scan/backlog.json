@@ -172745,7 +172745,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
-  "board": "",
+  "board": "fix-38",
   "classification": "flaky",
   "classification_override": "flaky",
   "component": null,
@@ -172755,7 +172755,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace",
   "kind": "test",
   "links": [],
-  "notes": "WATCH (desk triage): expected ~0.5 s, bound 5 s, seen 5.8-7.5 s: a >5 s stall, not a margin issue; no evident mechanism. Not covered by #67222/#67246: the 11-25 failure (446428ad1d) contains 847d61bb9 (fix-20 check). A 2nd occurrence near 10 s would mean the 10 s pause was not replaced",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222). Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
   "occurrences": [
    {
     "branch": "7.4",
@@ -172802,10 +172802,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "scan",
+  "owner": "fix-38 fixer",
   "reason": "passed on re-run (same commit)",
   "sig": "fbd78660",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutIsNotAFatalError#c621145b": {
   "board": "",
