@@ -1114213,7 +1114213,7 @@
   "status": "new"
  },
  "Symfony\\Component\\Uid\\Tests\\Factory\\UuidFactoryTest::testCreateTimed#ecfb8bba": {
-  "board": "",
+  "board": "fix-37",
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Symfony/Component/Uid",
@@ -1114223,7 +1114223,7 @@
   "key": "Symfony\\Component\\Uid\\Tests\\Factory\\UuidFactoryTest::testCreateTimed",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "test bug: line 73 assertNotSame('a984', clock_seq) vs polyfill-uuid random clock_seq (1/16384); fix branch fix-uid-create-timed-clock-seq (7.4): two draws must not both be 'a984'; repro repro/uid-clock-seq",
   "occurrences": [
    {
     "base": "8.2",
@@ -1114262,10 +1114262,10 @@
     "workflow": "unit-tests.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-37 fixer",
   "reason": "passed on re-run (same commit)",
   "sig": "ecfb8bba",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Uid\\Tests\\UidBundleTest::testTheControllerArgumentResolverIsRegistered#6deab2b2": {
   "board": "",
