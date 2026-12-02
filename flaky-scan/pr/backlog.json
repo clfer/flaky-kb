@@ -3591,15 +3591,19 @@
  "FATAL src/Symfony/Component/Config/Resource/SelfCheckingResourceInterface.php#1f6f12b0": {
   "board": "",
   "classification": "flaky",
-  "classification_override": "",
+  "classification_override": "infra",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-19T10:02:00Z",
+   "pr": 68270
+  },
   "id": "FATAL src/Symfony/Component/Config/Resource/SelfCheckingResourceInterface.php#1f6f12b0",
   "key": "FATAL src/Symfony/Component/Config/Resource/SelfCheckingResourceInterface.php",
   "kind": "fatal",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern), same 7.4 Windows all-extensions lowest-php job; 3 hits 09-27..11-09, all before #68270 (11-19); skipped",
   "occurrences": [
    {
     "base": "7.4",
@@ -3641,7 +3645,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "1f6f12b0",
-  "status": "new"
+  "status": "fixed"
  },
  "FATAL src/Symfony/Component/DependencyInjection/Argument/ServiceLocatorArgument.php#8c9c95e8": {
   "board": "",
@@ -1040319,7 +1040323,7 @@
   "status": "new"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84": {
-  "board": "",
+  "board": "fix-29",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -1040329,7 +1040333,7 @@
   "key": "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: PR repeats 10-11..11-01 all predate #68211 (11-16); fix-29 watch decision unchanged",
   "occurrences": [
    {
     "base": "8.2",
@@ -1040674,7 +1040678,7 @@
   "key": "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testTheTransportCanBeUsedAgainAfterBeingClosed",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -1040729,7 +1040733,7 @@
   "key": "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -1040796,7 +1040800,7 @@
   "key": "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: already fixed upstream by 16b341382 (2026-10-04); last PR occurrence 10-04; skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -1041378,7 +1041382,7 @@
   "owner": "",
   "reason": "ordering / leftover state",
   "sig": "263da791",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testKeepaliveExtendsClaim#263da791": {
   "board": "",
@@ -1041508,7 +1041512,7 @@
   "key": "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped",
   "occurrences": [
    {
     "base": "8.2",

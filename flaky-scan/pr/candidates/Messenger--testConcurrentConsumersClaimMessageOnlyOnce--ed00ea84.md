@@ -24,7 +24,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

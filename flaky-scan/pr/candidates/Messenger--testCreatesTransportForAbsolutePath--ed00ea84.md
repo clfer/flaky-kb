@@ -9,7 +9,7 @@
 | class | flaky (passed on re-run (same commit)) |
 | status | new |
 | owner | — |
-| board record | — (not picked) |
+| board record | fix-29 |
 | branches | Amoifr:feat-65947-kernel-close, GromNaN:GromNaN/lock-local-release, HypeMC:as-closure-service, Spomky:security-dpop-resource-server, andreybolonin:domcrawler-field-lookup-performance, fabpot:tui-bottom-tabs, kbond:form-login-re-authentication, kbond:security/user-checker-on-refresh, lyrixx:workflow-new-definition, nicolas-grekas:asset-mapper-dev-cache, nicolas-grekas:cache-redis-prune-stale-error, nicolas-grekas:cache-shutdown, nicolas-grekas:kms-aws-http-client, nicolas-grekas:mime-dates-clock, nicolas-grekas:oauth2-scope-attribute-changelog, nicolas-grekas:yaml-block-scalar-tags, nikophil:messenger-interop-serializer, tomsommer:feature/security-functions-in-controller-expressions, wouterj:messenger-queue-bindings |
 | first / last seen | 2026-09-06 / 2026-11-01 |
 
@@ -40,7 +40,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: coordinator 2026-12-02: PR repeats 10-11..11-01 all predate #68211 (11-16); fix-29 watch decision unchanged
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched
