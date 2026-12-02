@@ -24,7 +24,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: Same message in `FragmentHandlerTest::testRender` (`Expectation for …FragmentRendererInterface::render() failed` on PHPU → test-only: also ignore `REQUEST_TIME` (fix #10, 6.4)
 
 ## Worker brief
 

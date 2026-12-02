@@ -68,7 +68,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Timeout src\Symfony/Component/Cache` (whole suite killed, no test named), Windows `x86 / all extensions / lowest-php`,  → already fixed upstream, test-only, by #66609 (255a7f7b7: save 1 item, read 1001; 7.4/8.1/8.2 via 65b905628, 10-04). All 
 
 ## Worker brief
 

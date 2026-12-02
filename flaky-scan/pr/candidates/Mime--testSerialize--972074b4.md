@@ -26,7 +26,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that two strings are equal.` in `Console\…\ProcessHelperTest::testVariousProcessRuns` (ERR/OUT data se → already fixed on 6.4+ by 36a715307f (2025-09-25, compares sorted lines); 5.4 needs a backport of it (on hold, 5.4-only)
 
 ## Worker brief
 

@@ -26,7 +26,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `TransportException: Could not acknowledge redis message "…"` in Messenger `RedisExtIntegrationTest::testPendingMessages → already fixed upstream, test-only, by #65988 (54e2b2d9f: delete own keys, `uniqid()` keys; 8.2 via f2b22d234, 09-11 14:5
 
 ## Worker brief
 

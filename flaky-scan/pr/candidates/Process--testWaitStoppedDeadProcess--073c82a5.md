@@ -30,7 +30,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `ProcessTimedOutException: The process "…" exceeded the timeout of 60 seconds.` for a trivial child (`php -r "echo 42;"` → environmental, fixed in CI by #68211 (b78cc10dc, 2026-11-16: `SYMFONY_PHPUNIT_MAX_PARALLEL=12`); Mailer test also got a ; `ProcessTimedOutException: The process "php bin/console make:…" exceeded the timeout of 30 seconds.` in maker-bundle `te → test-only: `addExtraDependencies('<pkg>')` so composer runs at app build (no timeout). symfony/scheduler needs symfony/m
 
 ## Worker brief
 

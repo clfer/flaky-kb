@@ -45,7 +45,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `RuntimeException: Script "<x>/server.php" did not listen on port N.` (no "after X.Xs" suffix) from `TestSocketServer::s → environmental, already fixed upstream by #68183 (5d5160565, wait 30 s, message now says "after X.Xs"; 8.2 via a1c117f00,; `Failed asserting that N is equal to 5 or is less than 5.` (N = 5.1-7.5) in `HttpClientTestCase::testPauseReplace`, seen → **Dropped (user, 2026-12-02): explanation and resolution not good enough for a PR; unfixed.** Proposed: test-only, as #6; `Failed asserting that two strings are identical.` (`'<1>'` expected, `'<1><2>'` actual, first `fread`) in `HttpClientTe → test-only: `fread($stream, 3)`, the assertions then hold whatever the chunk boundaries (fix-39, 8.2). The sibling `testB
 
 ## Worker brief
 

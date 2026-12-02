@@ -24,7 +24,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `RecursiveDirectoryIterator::__construct(…\src\Symfony\…\Tests\…\.XXX\d)` (or another dir under `Tests/`) `cannot find t → test-only: write to a unique dir under `sys_get_temp_dir()` (#67790 FrameworkBundle; fix #13 HttpKernel KernelTest; fix 
 
 ## Worker brief
 

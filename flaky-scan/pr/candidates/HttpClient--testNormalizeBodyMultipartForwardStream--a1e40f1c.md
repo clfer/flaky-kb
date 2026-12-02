@@ -25,7 +25,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `TimeoutException: Idle timeout reached for "https://github.githubassets.com/…/1f44d.png"` in HttpClient `HttpClientTrai → on hold, no PR (fix-27): excluding `network` there is a maintainer coverage choice and 2 months without failure gives no
 
 ## Worker brief
 

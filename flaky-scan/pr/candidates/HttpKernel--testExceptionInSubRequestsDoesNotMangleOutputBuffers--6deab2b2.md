@@ -25,7 +25,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Expectation failed for method name is "handle"` + `… is accepted by specified callback` in `InlineFragmentRendererTest` → test-only: ignore `REQUEST_TIME` like `REQUEST_TIME_FLOAT` (fix #5)
 
 ## Worker brief
 
