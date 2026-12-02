@@ -168461,17 +168461,23 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c": {
-  "board": "",
+  "board": "fix-39",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "23e0129ed0"
+   },
+   "merged_at": "2026-10-30T07:48:38Z",
+   "pr": 67637
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c",
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData",
   "kind": "test",
   "links": [],
-  "notes": "new: truncated chunked body hash (Amp backpressure), Windows x86 8.2 10-26..28; cause unconfirmed; gate: pass",
+  "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -168499,20 +168505,26 @@
   "owner": "",
   "reason": "fails intermittently on 2 unrelated commits over 2 days",
   "sig": "9388e36c",
-  "status": "triaged"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadResponseData#9388e36c": {
-  "board": "",
+  "board": "fix-39",
   "classification": "unknown",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "23e0129ed0"
+   },
+   "merged_at": "2026-10-30T07:48:38Z",
+   "pr": 67637
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadResponseData#9388e36c",
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadResponseData",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
   "occurrences": [
    {
     "branch": "8.2",
@@ -168529,7 +168541,7 @@
   "owner": "",
   "reason": "single occurrence, no flaky signature",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureWhileOtherFibersRun#263da791": {
   "board": "",

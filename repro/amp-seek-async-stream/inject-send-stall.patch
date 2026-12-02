@@ -1,0 +1,12 @@
+diff --git a/src/Symfony/Component/HttpClient/Internal/AmpListener.php b/src/Symfony/Component/HttpClient/Internal/AmpListener.php
+index e9b0c20d5b2..a41c76a36c7 100644
+--- a/src/Symfony/Component/HttpClient/Internal/AmpListener.php
++++ b/src/Symfony/Component/HttpClient/Internal/AmpListener.php
+@@ -139,6 +139,7 @@ class AmpListener implements EventListener
+ 
+     public function requestBodyEnd(Request $request, Stream $stream): void
+     {
++        if ($d = getenv('INJECT_SEND_STALL_US')) { \usleep((int) $d); }
+         ($this->onProgress)();
+     }
+ 

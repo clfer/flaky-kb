@@ -28,7 +28,7 @@
 - Notes: transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it; `Failed asserting that two arrays are identical.` (`[1, 1]` instead of `[2, 2]`) in Messenger `WorkerTest::testParallelE → already fixed upstream by #66870 (055126caf, `--stop-when-empty`: the Worker polls again when the buffer is drained, `co
+- KNOWLEDGE.md section 6 pattern: Amp `handlesActivity`/`openHandles` not empty after cancel/close (`two arrays are identical`, `actual size 1 matches exp → fixed upstream by #68198; check the failing SHA against the upmerge that brought it; `Failed asserting that two arrays are identical.` (`[1, 1]` instead of `[2, 2]`) in Messenger `WorkerTest::testParallelE → already fixed upstream by #66870 (055126caf, `--stop-when-empty`: the Worker polls again when the buffer is drained, `co; `Failed asserting that N is equal to 5 or is less than 5.` (N = 5.1-7.5) in `HttpClientTestCase::testPauseReplace`, seen → **Dropped (user, 2026-12-02): explanation and resolution not good enough for a PR; unfixed.** Proposed: test-only, as #6
 
 ## Worker brief
 

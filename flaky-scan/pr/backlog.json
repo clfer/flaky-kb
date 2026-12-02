@@ -942288,17 +942288,23 @@
   "status": "new"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c": {
-  "board": "",
+  "board": "fix-39",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "23e0129ed0"
+   },
+   "merged_at": "2026-10-30T07:48:38Z",
+   "pr": 67637
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c",
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
   "occurrences": [
    {
     "base": "8.3",
@@ -942364,20 +942370,26 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadResponseData#9388e36c": {
-  "board": "",
+  "board": "fix-39",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {
+    "8.2": "23e0129ed0"
+   },
+   "merged_at": "2026-10-30T07:48:38Z",
+   "pr": 67637
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadResponseData#9388e36c",
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadResponseData",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
   "occurrences": [
    {
     "base": "8.3",
@@ -942443,7 +942455,7 @@
   "owner": "",
   "reason": "fails intermittently on 5 unrelated commits over 5 days",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#854d9dfa": {
   "board": "",
@@ -947219,7 +947231,7 @@
   "status": "new"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
-  "board": "",
+  "board": "fix-39",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -947229,7 +947241,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "Actual '<1><2>' at the first fread: a client stall >= 0.5 s after sending the request (server sleeps 0.5 s between <1> and <2>) delivers both in one read. Injected usleep in AmpListener::requestBodyEnd(): 0.48 s pass, 0.52 s fail (repro/amp-seek-async-stream). Test-only fix on 8.2: fread($stream, 3) (branch fix-amp-seek-async-stream-chunks).",
   "occurrences": [
    {
     "base": "8.2",
@@ -947328,10 +947340,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "",
+  "owner": "fix-39 fixer",
   "reason": "fails intermittently on 5 unrelated commits over 30 days",
   "sig": "9388e36c",
-  "status": "new"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutIsNotAFatalError#5a9aede9": {
   "board": "",

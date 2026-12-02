@@ -7,7 +7,7 @@
 | test | `Symfony\Component\Lock\Tests\Store\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved` |
 | signature | `96a8ca66` (entry id `Symfony\Component\Lock\Tests\Store\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved#96a8ca66`) |
 | class | flaky (passed on re-run (same commit)) |
-| status | new |
+| status | triaged |
 | owner | — |
 | board record | — (not picked) |
 | branches | nicolas-grekas:oidc-test-cek-size |
@@ -21,7 +21,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: coordinator 2026-12-02: 1 PR hit (11-09, re-run pass), sibling InTurn #f2a26e13 cause unconfirmed; gate not met, watch
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: none matched

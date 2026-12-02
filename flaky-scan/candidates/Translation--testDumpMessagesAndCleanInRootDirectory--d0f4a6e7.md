@@ -8,8 +8,8 @@
 | signature | `d0f4a6e7` (entry id `Symfony\Component\Translation\Tests\Command\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7`) |
 | class | flaky (passed on re-run (same commit)) |
 | status | triaged |
-| owner | — |
-| board record | — (not picked) |
+| owner | symfony fixer fix-35 |
+| board record | fix-35 |
 | branches | 8.2 |
 | first / last seen | 2026-10-20 / 2026-10-23 |
 
@@ -22,10 +22,10 @@
 
 ## Notes, links and fix status
 
-- Notes: new: mkdir under temp dir fails (parent missing) in TranslationExtractCommandTest, Windows x86 8.2, 2 runs; shared temp dir removed by another suite?; gate: pass
+- Notes: watch: 2/60 Windows 8.2 runs 10-20..10-23, 0/262 after; not fixed upstream. Likely Windows tempnam() (GetTempFileName: 'sf_' 3-char prefix, 65535 time-seeded names) name reused by a concurrent 'sf*' tempnam after setUp's remove(); no repro on Linux. On a repeat: random dir name instead of tempnam+remove
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `IOException: Failed to create "C:\…\Temp\sf_XXXX.tmp/translations": mkdir(): No such file or directory` in Translation  → on hold, no PR (fix-35). On a repeat: a random dir name (`sys_get_temp_dir().'/sf_translation_'.bin2hex(random_bytes(8))
 
 ## Worker brief
 
