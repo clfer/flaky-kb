@@ -306085,17 +306085,20 @@
   "status": "new"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6": {
-  "board": "",
+  "board": "fix-13",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {},
+   "pr": 68497
+  },
   "id": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6",
   "key": "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: HttpKernel Tests/Fixtures/var removal race, fix-13 (#68497; 8.x merge-up pending getVarDir() fix); last PR hit 10-23; skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -306365,7 +306368,7 @@
   "owner": "",
   "reason": "fails intermittently on 22 unrelated commits over 49 days",
   "sig": "8ab43fc6",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#bff733bf": {
   "board": "",
@@ -942843,12 +942846,15 @@
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {},
+   "pr": 68211
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testConditionalBuffering#854d9dfa",
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testConditionalBuffering",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: idle timeout #854d9dfa covered by #68211 (fix-36 step 0); 2 PR hits <= 09-30; skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -942878,7 +942884,7 @@
   "owner": "",
   "reason": "timeout",
   "sig": "854d9dfa",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCrossOriginRedirectsCanBeDisabled#ff17c858": {
   "board": "",
@@ -978937,17 +978943,21 @@
   "status": "new"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
-  "board": "",
+  "board": "fix-16",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
   "fix_check": {},
-  "fixed_by": {},
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-28T15:16:00Z",
+   "pr": 68514
+  },
   "id": "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a",
   "key": "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: Windows timeout race, covered by fix-01 (#68316) and fix-16 (#68514); last PR hit 10-02; skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -979013,7 +979023,7 @@
   "owner": "",
   "reason": "fails intermittently on 5 unrelated commits over 22 days",
   "sig": "2a89d83a",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "board": "",
@@ -1036635,7 +1036645,7 @@
   "key": "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: 1 PR hit (11-09, re-run pass), sibling InTurn #f2a26e13 cause unconfirmed; gate not met, watch",
   "occurrences": [
    {
     "base": "8.2",
@@ -1036653,7 +1036663,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "96a8ca66",
-  "status": "new"
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#f2a26e13": {
   "board": "",
@@ -1071547,7 +1071557,7 @@
   "key": "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: already transient-on-windows upstream (push note); last PR hit 09-21; skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -1071649,7 +1071659,7 @@
   "owner": "",
   "reason": "fails intermittently on 8 unrelated commits over 16 days",
   "sig": "2a89d83a",
-  "status": "new"
+  "status": "wontfix"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput#263da791": {
   "board": "",
@@ -1118615,7 +1118625,7 @@
   "key": "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl",
   "kind": "test",
   "links": [],
-  "notes": "",
+  "notes": "coordinator 2026-12-02: live example.com, fixed upstream by 35bbda97f (2026-10-25); last PR hit 10-26 (head predates); skipped",
   "occurrences": [
    {
     "base": "8.2",
@@ -1118741,7 +1118751,7 @@
   "owner": "",
   "reason": "passed on re-run (same commit)",
   "sig": "208314a1",
-  "status": "new"
+  "status": "fixed"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
   "board": "",
