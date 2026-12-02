@@ -212,12 +212,59 @@ def run_url(run_id):
     return f"https://github.com/{REPO}/actions/runs/{run_id}"
 
 
+def run_branch(r):
+    """Branch recorded for a run. A pull_request run's head_branch is the contributor's branch, which can be
+    named like a maintained branch (`7.4`) in a fork: record it as `<head owner>:<head_branch>` (the PR head
+    label, never matched by `maintained_branches_regex`, unique per fork). Push runs keep head_branch."""
+    b = r.get("head_branch", r.get("branch", "")) or ""
+    if r.get("event") != "pull_request" or ":" in b:
+        return b
+    owner = ((r.get("head_repository") or {}).get("owner") or {}).get("login") or r.get("head_owner")
+    return f"{owner}:{b}" if owner else b
+
+
+def pr_base(args, label, created_at=""):
+    """Base branch of the PR whose head label is `label` (`owner:branch`), via `pulls?head=` (fork PR runs
+    have an empty `pull_requests`). Cached in cache/prs/. When the label was reused, the latest PR opened
+    before the run wins. None when unknown."""
+    if ":" not in (label or ""):
+        return None
+    path = p(args, "cache", "prs", re.sub(r"[^\w.-]", "_", label) + ".json")
+    prs = jload(path)
+    if prs is None:
+        try:
+            out = gh("-X", "GET", f"repos/{REPO}/pulls", "-f", "state=all", "-f", f"head={label}",
+                     "-f", "per_page=100", "--jq", ".[] | {number, base: .base.ref, created_at} | tojson")
+            prs = sorted((json.loads(x) for x in out.splitlines() if x.strip()), key=lambda x: x["created_at"])
+        except RuntimeError as e:
+            print(f"  ! pr base {label}: {scrub(str(e))[:200]}", file=sys.stderr)
+            return None
+        jdump(path, prs)
+    before = [x for x in prs if not created_at or x["created_at"] <= created_at] or prs
+    return before[-1]["base"] if before else None
+
+
+def skip_run(args, r):
+    """Out of scope: a push run on a skipped branch, or a pull_request run whose PR targets one."""
+    if r.get("event") == "pull_request":
+        return r.get("base") in args.skip_branches if r.get("base") else False
+    return r.get("head_branch", r.get("branch")) in args.skip_branches
+
+
+def add_base(args, r):
+    if r.get("event") == "pull_request":
+        r["base"] = pr_base(args, run_branch(r), r.get("created_at", ""))
+    return r
+
+
 def save_run(args, r):
+    extra = {"base": r["base"]} if r.get("base") else {}
     jdump(p(args, "cache", "runs", f"{r['id']}.json"), {
+        **extra,
         "id": r["id"],
         "workflow": os.path.basename(r.get("path") or r.get("workflow") or r.get("name", "")),
         "name": r.get("name", ""),
-        "branch": r.get("head_branch", r.get("branch", "")),
+        "branch": run_branch(r),
         "event": r.get("event", ""),
         "sha": (r.get("head_sha") or r.get("sha") or "")[:10],
         "created_at": r.get("created_at", ""),
@@ -301,8 +348,8 @@ def collect_reruns(args, window, ledger):
                      "-f", f"event={event}", "-f", "status=success", "-f", f"created={window}",
                      "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
-            runs = [r for r in runs if r["head_branch"] not in args.skip_branches
-                    and (not args.branches or r["head_branch"] in args.branches)]
+            runs = [add_base(args, r) for r in runs if not args.branches or r["head_branch"] in args.branches]
+            runs = [r for r in runs if not skip_run(args, r)]
             print(f"{wf} {event}: {len(runs)} runs green after a re-run in {window}", file=sys.stderr)
             for r in sorted(runs, key=lambda r: r["id"]):
                 if (r["id"] in ledger or os.path.exists(p(args, "cache", "runs", f"{r['id']}.json"))) and not args.force:
@@ -324,11 +371,12 @@ def collect_reruns(args, window, ledger):
                         save_job(args, r["id"], j["id"], j["name"], log)
                         got += 1
                 save_run(args, r)
-                progress(args, f"{r['created_at'][:10]} {wf} {r['head_branch']} rerun {r['id']} "
+                progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} rerun {r['id']} "
                                f"(attempt {r['run_attempt']}): {got} logs, {errors} errors")
 
 
 ALLRUN_FIELDS = ("run_id", "workflow", "event", "branch", "sha", "created_at", "conclusion", "run_attempt")
+# + "base" (PR base branch) on pull_request rows only
 
 
 def load_allruns(args):
@@ -351,13 +399,18 @@ def collect_all_runs(args):
                 out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
                          "-f", "status=completed", "-f", f"created={day}..{end}", "-f", "per_page=100", "--paginate",
                          "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
-                                 " sha: .head_sha[0:10], created_at, conclusion, run_attempt} | tojson")
+                                 " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
+                                 " head_owner: .head_repository.owner.login} | tojson")
                 n = 0
                 for r in (json.loads(x) for x in out.splitlines() if x.strip()):
-                    if r["branch"] in args.skip_branches:
+                    add_base(args, r)
+                    if skip_run(args, r):
                         continue
+                    r["branch"] = run_branch(r)
                     r["workflow"] = os.path.basename(r["workflow"] or wf)
                     rows[r["run_id"]] = {k: r.get(k) for k in ALLRUN_FIELDS}
+                    if r.get("base"):
+                        rows[r["run_id"]]["base"] = r["base"]
                     n += 1
                 progress(args, f"all-runs {day}..{end} {wf} {event}: {n} runs")
         day = end + dt.timedelta(days=1)
@@ -382,7 +435,7 @@ def cmd_collect(args):
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
             if args.branches:
                 runs = [r for r in runs if r["head_branch"] in args.branches]
-            runs = [r for r in runs if r["head_branch"] not in args.skip_branches]
+            runs = [r for r in (add_base(args, r) for r in runs) if not skip_run(args, r)]
             print(f"{wf} {event}: {len(runs)} failed runs in {window}", file=sys.stderr)
             for r in sorted(runs, key=lambda r: r["id"]):
                 if r["id"] in ledger and not args.force:  # already processed (runs.jsonl)
@@ -407,7 +460,7 @@ def cmd_collect(args):
                     save_job(args, r["id"], j["id"], j["name"], log)
                     got += 1
                 save_run(args, r)  # last: marks the run as fetched
-                progress(args, f"{r['created_at'][:10]} {wf} {r['head_branch']} run {r['id']}: {got} logs, {errors} errors")
+                progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} run {r['id']}: {got} logs, {errors} errors")
 
 
 # ---------------------------------------------------------------- ingest (MCP dumps)
@@ -703,13 +756,15 @@ def cmd_parse(args):
             # A log fetched by hand (save_job only) has no cache/runs file: take the run from runs.jsonl,
             # or every record of that job would be rewritten with branch "?" and no date.
             row = ledger[job["run_id"]]
-            run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha")},
+            run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha", "base") if row.get(k)},
                    "created_at": row.get("date") or "", **{k: v for k, v in run.items() if v}}
         failures, lines = parse_log(read_log(args, job["id"]))
         base = {"run_id": job["run_id"], "job_id": job["id"], "job": short_job(job["name"]),
                 "branch": run.get("branch", "?"), "workflow": run.get("workflow", "?"),
                 "event": run.get("event", "?"), "sha": run.get("sha", "?"),
                 "date": (run.get("created_at") or "")[:10]}
+        if run.get("base"):
+            base["base"] = run["base"]
         if not failures:
             end = next((k for k, l in enumerate(lines) if "Process completed with exit code" in l), len(lines))
             tail = [l for l in lines[:end] if l.strip() and not l.startswith("##[")][-3:]
@@ -764,7 +819,9 @@ def write_ledger(args, recs):
         cached = jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {}
         rec = first.get(rid, {})
         e = runs.get(rid, {"failed": set(), "parsed": set(), "unattributed": set()})
+        pr_base_ = cached.get("base") or old.get("base") or rec.get("base")
         rows.append({
+            **({"base": pr_base_} if pr_base_ else {}),
             "run_id": rid,
             "workflow": cached.get("workflow") or old.get("workflow") or rec.get("workflow", "?"),
             "event": cached.get("event") or old.get("event") or rec.get("event", "?"),
@@ -907,9 +964,9 @@ def fix_check(entry, git, prev_check):
         return {}
     open_b, regressed = set(), set()
     for o in entry["occurrences"]:
-        relevant = [c for b, c in sorted(commits.items()) if branch_version(b) <= branch_version(o["branch"])]
+        relevant = [c for b, c in sorted(commits.items()) if branch_version(b) <= branch_version(o.get("base") or o["branch"])]
         if not relevant:
-            open_b.add(o["branch"])
+            open_b.add(o.get("base") or o["branch"])
         elif git and all(git.is_ancestor(c, o["sha"]) for c in relevant):
             # contains every recorded fix commit: a regression (record a re-fix with --fix-commit to close it)
             regressed.add(o["run_id"])
@@ -1043,7 +1100,7 @@ def cmd_classify(args):
         merged = {(o["run_id"], o["job_id"]): o for o in kept}
         for o in occ:
             merged[(o["run_id"], o["job_id"])] = {k: o[k] for k in
-                ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt")}
+                ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt", "base") if k in o}
         occurrences = [merged[k] for k in sorted(merged)]
         kind = occ[0]["kind"]
         key, sg = eid.rsplit("#", 1)
@@ -1467,7 +1524,7 @@ def candidate_scopes(e, out_of_scope=()):
     cls = e.get("classification_override") or e["classification"]
     if cls not in ("flaky", "unknown") or e["kind"] in ("infra", "unattributed", "setup"):
         return []
-    occ = [o for o in e["occurrences"] if o["branch"] not in out_of_scope]
+    occ = [o for o in e["occurrences"] if (o.get("base") or o["branch"]) not in out_of_scope]
     if not occ:
         return []
     if e.get("status", "new") in OPEN_STATUSES:

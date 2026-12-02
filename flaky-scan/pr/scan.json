@@ -1,0 +1,23 @@
+{
+ "events": [
+  "pull_request"
+ ],
+ "note": "symfony/symfony pull_request runs. PR runs are recorded with branch `<fork owner>:<head branch>` (never a maintained branch) and `base` = the PR base branch (pulls?head=); out_of_scope_branches apply to `base`.",
+ "out_of_scope_branches": [
+  "5.4",
+  "6.4"
+ ],
+ "parser": {
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority"
+ },
+ "repo": "symfony/symfony",
+ "since": "2026-09-03",
+ "source": "gh",
+ "until": "2026-12-01",
+ "workflows": [
+  "integration-tests.yml",
+  "unit-tests.yml",
+  "windows.yml"
+ ]
+}
