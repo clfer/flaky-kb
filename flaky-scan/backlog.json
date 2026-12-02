@@ -168673,7 +168673,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a": {
-  "board": "fix-31",
+  "board": "fix-36",
   "classification": "flaky",
   "classification_override": "",
   "component": null,
@@ -168683,7 +168683,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses",
   "kind": "test",
   "links": [],
-  "notes": "Rejected (fix-31): Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16). All 3 failing SHAs (fc3749e217, 82b9aaa6fc, cae8cabeb8) lack #68211/#68183/#68198; durations 4.9/3.0/0.66 s (above the 2 s idle timeout twice: process starved, not the ~1 s late-report bug of 5c46d307e). Test unchanged since 10-18. 0 failures in ~416 later Windows 7.4/8.1/8.2 runs (11-02..11-28), 0 in ~219 after 11-16. Watch: a repeat after b78cc10dc reopens it.",
+  "notes": "Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lookup blocks the loop (1-8.7 s, 2 s idle timeout never fires). Injected 0.6/3 s sync stall in resolve(localhost) fails with the CI message; resolve option on the test client keeps it out (branch fix-amp-not-delayed-tests-dns, 7.4). Recurred after #68211 (7.4 PR runs 11-27/28).",
   "occurrences": [
    {
     "branch": "7.4",
@@ -168719,10 +168719,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "fix-31 fixer",
+  "owner": "fix-36 fixer",
   "reason": "fails intermittently on 3 unrelated commits over 8 days",
   "sig": "2a89d83a",
-  "status": "wontfix"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#854d9dfa": {
   "board": "",
@@ -168961,7 +168961,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed#2a89d83a": {
-  "board": "",
+  "board": "fix-36",
   "classification": "unknown",
   "classification_override": "flaky",
   "component": null,
@@ -168971,7 +168971,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed",
   "kind": "test",
   "links": [],
-  "notes": "WATCH (desk triage): regression test of 5c46d307ed (V5 select up to 1 s late), which is in the failing sha 1db22af14e; 2.65 s exceeds that 1 s bug, so a runner stall or connect delay, not evident. Do not tag (would hide the regression). 2nd occurrence in 0.5-1.5 s -> look at AmpResponseV5::select; >2 s -> environment",
+  "notes": "Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lookup blocks the loop (1-8.7 s, 2 s idle timeout never fires). Injected 0.6/3 s sync stall in resolve(localhost) fails with the CI message; resolve option on the test client keeps it out (branch fix-amp-not-delayed-tests-dns, 7.4). Recurred after #68211 (7.4 PR runs 11-27/28).",
   "occurrences": [
    {
     "branch": "7.4",
@@ -168985,10 +168985,10 @@
     "workflow": "windows.yml"
    }
   ],
-  "owner": "scan",
+  "owner": "fix-36 fixer",
   "reason": "single occurrence, no flaky signature",
   "sig": "2a89d83a",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testGetRequest#854d9dfa": {
   "board": "",
