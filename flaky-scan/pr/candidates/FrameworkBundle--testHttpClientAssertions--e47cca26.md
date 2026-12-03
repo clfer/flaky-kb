@@ -24,7 +24,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `The request "POST" - "https://symfony.com/" has been called, but with a different body or different headers.` in Framew → REAL, already fixed upstream by 0b01b4b83 (7.4, 16 min later). Lesson: a burst failing in *every* job of one push → find
 
 ## Worker brief
 

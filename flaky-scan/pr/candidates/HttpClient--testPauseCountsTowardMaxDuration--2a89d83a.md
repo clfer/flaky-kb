@@ -24,7 +24,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that false is true.` on `assertTrue($chunk->isTimeout())` in `HttpClientTestCase::testPause` (seen as  → already fixed upstream, test-only, by #67222 (847d61bb9: pause 30 s, `hrtime()`; 7.4 via 5f88c569c 2026-10-20, 8.2 via 7; `Failed asserting that N is equal to 5 or is less than 5.` (N = 5.1-7.5) in `HttpClientTestCase::testPauseReplace`, seen → **Dropped (user, 2026-12-02): explanation and resolution not good enough for a PR; unfixed.** Proposed: test-only, as #6
 
 ## Worker brief
 

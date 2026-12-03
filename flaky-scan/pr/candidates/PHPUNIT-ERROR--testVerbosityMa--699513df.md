@@ -28,7 +28,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Fatal error: Out of memory (allocated ~20 MB) (tried to allocate >1 GB) … on line N` where line N is a `class … extends → environmental, fixed in CI by #68270 (c912ac79, 2026-11-19: drops `opcache.enable_cli=1`). Check `git merge-base --is-an
 
 ## Worker brief
 

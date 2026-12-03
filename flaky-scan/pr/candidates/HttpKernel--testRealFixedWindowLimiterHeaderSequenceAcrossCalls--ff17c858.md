@@ -27,7 +27,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that N+1 is identical to N.` on `X-RateLimit-Reset` in HttpKernel `RateLimitAttributeListenerTest::tes → already fixed upstream, product, by fc375df7f (direct push on 8.2, 2026-09-13 11:21Z: reset = window end); both failing 
 
 ## Worker brief
 

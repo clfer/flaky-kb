@@ -49,7 +49,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that true is false.` on `isHit()` after `sleep(3)` in `CouchbaseCollectionAdapterTest::testDefaultLife → test-only: skip `testDefaultLifeTime` like Memcached/Redis/APCu; `testExpiration` override waits 4 s (fix #15); `Failed asserting that true is false.` in Cache `RedisTagAwareRelayClusterAdapterTest::testPruneRemovesDanglingReference → already fixed upstream, product: #66991 (c0e88671a: with Relay the client deletes the tagged items itself; 8.2 via 8008f
 
 ## Worker brief
 

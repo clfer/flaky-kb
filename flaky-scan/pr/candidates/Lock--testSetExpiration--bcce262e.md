@@ -28,7 +28,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `LockExpiredException: Failed to store the "…" lock.` from `checkNotExpired()` after `putOffExpiration()` in `PdoStoreTe → `testSetExpiration` (10/14): already fixed upstream, test-only, by 6a86df90c (TTL 1 s -> 10 s; 7.4 via e691794aa, 8.2 vi
 
 ## Worker brief
 

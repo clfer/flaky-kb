@@ -30,7 +30,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Idle timeout reached for "http://localhost:80x7/timeout-header"` and `TransportExceptionInterface expected`, Windows on → `transient-on-windows`; `Idle timeout reached for "http://localhost:8057/timeout-body"` in `AmpHttpClientTest::testPauseDuringBodyLongerThanTime → `transient-on-windows` (same family as #66077; 7.4+ #68318, 6.4 fix #11); `TimeoutException: Idle timeout reached for "https://github.githubassets.com/…/1f44d.png"` in HttpClient `HttpClientTrai → on hold, no PR (fix-27): excluding `network` there is a maintainer coverage choice and 2 months without failure gives no
 
 ## Worker brief
 

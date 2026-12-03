@@ -947241,7 +947241,7 @@
   "key": "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream",
   "kind": "test",
   "links": [],
-  "notes": "Actual '<1><2>' at the first fread: a client stall >= 0.5 s after sending the request (server sleeps 0.5 s between <1> and <2>) delivers both in one read. Injected usleep in AmpListener::requestBodyEnd(): 0.48 s pass, 0.52 s fail (repro/amp-seek-async-stream). Test-only fix on 8.2: fread($stream, 3) (branch fix-amp-seek-async-stream-chunks).",
+  "notes": "Mechanism confirmed (client stall >= 0.5 s merges <1><2>; repro/amp-seek-async-stream). fread($stream, 3) fix withdrawn: drops the distinct-chunks check (user review 2026-12-03). On hold, fix-39.",
   "occurrences": [
    {
     "base": "8.2",
@@ -947343,7 +947343,7 @@
   "owner": "fix-39 fixer",
   "reason": "fails intermittently on 5 unrelated commits over 30 days",
   "sig": "9388e36c",
-  "status": "fix-proposed"
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutIsNotAFatalError#5a9aede9": {
   "board": "",

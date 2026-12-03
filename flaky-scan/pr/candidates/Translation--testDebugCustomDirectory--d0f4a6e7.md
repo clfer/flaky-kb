@@ -24,7 +24,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `IOException: Failed to create "C:\…\Temp\sf_XXXX.tmp/translations": mkdir(): No such file or directory` in Translation  → on hold, no PR (fix-35). On a repeat: a random dir name (`sys_get_temp_dir().'/sf_translation_'.bin2hex(random_bytes(8))
 
 ## Worker brief
 

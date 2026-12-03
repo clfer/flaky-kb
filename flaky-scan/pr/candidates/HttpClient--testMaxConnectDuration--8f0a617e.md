@@ -36,7 +36,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that N is equal to 5 or is less than 5.` (N = 5.1-7.5) in `HttpClientTestCase::testPauseReplace`, seen → **Dropped (user, 2026-12-02): explanation and resolution not good enough for a PR; unfixed.** Proposed: test-only, as #6; `Failed asserting that two strings are identical.` (`'<1>'` expected, `'<1><2>'` actual, first `fread`) in `HttpClientTe → **No fix yet (fix-39 on hold).** `fread($stream, 3)` (reviewed GREEN) was withdrawn after the user's review: it drops th
 
 ## Worker brief
 

@@ -25,7 +25,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that exception of type "…TransportException" is thrown.` in `AsyncDecoratorTraitTest::testMaxDuration` → `transient-on-windows` (fix #12); `Failed asserting that N is equal to 5 or is less than 5.` (N = 5.1-7.5) in `HttpClientTestCase::testPauseReplace`, seen → **Dropped (user, 2026-12-02): explanation and resolution not good enough for a PR; unfixed.** Proposed: test-only, as #6
 
 ## Worker brief
 

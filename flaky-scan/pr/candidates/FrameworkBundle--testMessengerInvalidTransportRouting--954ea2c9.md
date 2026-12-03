@@ -25,7 +25,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `Failed asserting that exception of type "…TransportException" is thrown.` in `AsyncDecoratorTraitTest::testMaxDuration` → `transient-on-windows` (fix #12)
 
 ## Worker brief
 

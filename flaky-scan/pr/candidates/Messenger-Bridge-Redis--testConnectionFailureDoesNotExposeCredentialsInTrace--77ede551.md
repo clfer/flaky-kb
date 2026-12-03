@@ -26,7 +26,7 @@
 - Notes: —
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: none matched
+- KNOWLEDGE.md section 6 pattern: `RedisException: Redis server went away` at `tearDown()` `del` in **all 6** `RedisListableIntegrationTest` tests, Window → already fixed upstream, test-only, by #67177 (b38bc908c: guard on `$this->connection`; 8.1 via 2e07b375a 2026-10-19 15:1
 
 ## Worker brief
 
