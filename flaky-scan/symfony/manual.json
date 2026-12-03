@@ -180,7 +180,33 @@
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); dir src/Symfony/Component/HttpKernel/Tests/Fixtures/var, 8.2 to 10-24: check the HttpKernel fix #13 reached 8.2; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\ConfigurationTest::testMailerSmimeEncrypterCipherAsConstantName#17fe69cd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T10:02:52Z",
+   "pr": 68270
+  },
+  "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
+  "owner": "scan",
+  "status": "fixed"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\ConfigurationTest::testMailerSmimeEncrypterCipherAsConstantName#b6438895": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T10:02:52Z",
+   "pr": 68270
+  },
+  "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
+  "owner": "scan",
+  "status": "fixed"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\ConfigurationTest::testMailerSmimeEncrypterCipherAsConstantValue#17fe69cd": {
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {
@@ -230,6 +256,19 @@
   "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#17fe69cd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T10:02:52Z",
+   "pr": 68270
+  },
+  "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
+  "owner": "scan",
+  "status": "fixed"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#1b29e800": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -271,6 +310,19 @@
   "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#17fe69cd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T10:02:52Z",
+   "pr": 68270
+  },
+  "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
+  "owner": "scan",
+  "status": "fixed"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#1b29e800": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -302,6 +354,19 @@
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#fbfafa6f": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T10:02:52Z",
+   "pr": 68270
+  },
+  "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
+  "owner": "scan",
+  "status": "fixed"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#17fe69cd": {
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {
@@ -398,6 +463,19 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown#b779733e": {
   "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail",
   "status": "triaged"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#17fe69cd": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff7"
+   },
+   "merged_at": "2026-11-19T10:02:52Z",
+   "pr": 68270
+  },
+  "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
+  "owner": "scan",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#1b29e800": {
   "classification_override": "flaky",

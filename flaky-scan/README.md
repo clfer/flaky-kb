@@ -151,11 +151,12 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
 | | *rules below only look at occurrences outside a series* |
 | real | the same key fails in ≥ 3 jobs of one commit (breaks across PHP versions/OSes) |
 | flaky | timeout / idle timeout / `Timeout src/…`; localhost port / connection refused; `Could not set up/count/…`; filesystem timing (`false is true`); ordering/leftover state |
+| real | **commit-wide breakage** (only for entries the rules below would leave unknown, and never for one with an owner, board or notes): every occurrence is in a job where ≥ `mass_failure_min_tests` (5; 0 = off) test methods (data sets folded) of ≥ 2 test classes failed with the same signature |
 | unknown | seen on one feature/PR branch only (a branch outside `maintained_branches_regex` counts as one commit) |
 | flaky | fails on ≥ 2 different commits at least `recurrence_min_hours` (48 h) apart |
 | unknown | fails on ≥ 2 commits within 48 h (breakage or flake?); single occurrence, no signature |
 
-Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence_min_hours` (48),
+Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence_min_hours` (48), `mass_failure_min_tests` (5),
 `maintained_branches_regex` (default `^(main|master|\d+\.(\d+|x))$`; `maintained_branches` at the top level of scan.json also works).
 Data: `collect --all-runs` lists every completed run (green included, no logs) into `allruns.jsonl` (commit it);
 without it for a workflow/branch pair, series detection is off there and `all` prints a warning.

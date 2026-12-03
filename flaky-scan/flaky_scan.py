@@ -52,13 +52,14 @@ REPO = DEFAULT_REPO  # overridden by scan.json "repo"
 #   infra                infra: extra [regex, label] rules
 #   real_patterns / flaky_patterns   classify: extra [regex, label] rules, appended to the built-in lists
 #   pr_commit_identity / same_commit_rule / single_job_real_commits / single_job_real_jobs   classify (see classify)
+#   mass_failure_min_tests   classify: default 5, 0 = off (see classify)
 #   test_paths           candidates: [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
 #   component_regex      candidates: regex on the key whose group 1 names the component in candidate file names
 # The flat phpunit/infra keys are kept for existing scan.json files; a parser sub-block overrides them.
 PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
                   "real_patterns", "flaky_patterns", "test_paths", "component_regex",
                   "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs",
-                  "series_min_runs", "recurrence_min_hours", "maintained_branches_regex")
+                  "series_min_runs", "recurrence_min_hours", "maintained_branches_regex", "mass_failure_min_tests")
 DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained branches (7.4, 1.x, 3.x, main)
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
@@ -893,7 +894,23 @@ def write_ledger(args, recs):
 
 
 # ---------------------------------------------------------------- classify
-def classify(key, kind, occ, pr_identity="sha", rules=None):
+def mass_reason(free, rules, manual=None):
+    """Reason string when every occurrence is part of a commit-wide breakage, else None. An occurrence is part of one
+    when its job failed, with the same signature, in >= `mass_failure_min_tests` distinct test methods (data sets
+    folded) of >= 2 test classes (`_mass` = (methods, classes), set by RunContext.annotate). Only decides entries that
+    would otherwise stay unknown, and never an entry with an owner, board or notes (a fixer may be working on it)."""
+    n = rules.get("mass_failure_min_tests")
+    n = 5 if n is None else n
+    manual = manual or {}
+    if not n or not free or any(manual.get(f) for f in ("owner", "board", "notes")):
+        return None
+    if all(o.get("_mass", (0, 0))[0] >= n and o["_mass"][1] >= 2 for o in free):
+        low = min(o["_mass"][0] for o in free)
+        return f"commit-wide breakage: >= {low} tests of >= 2 classes fail with the same error in the same job"
+    return None
+
+
+def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     """Decide flaky / real / unknown / infra for one `key#sig` entry. Same rules for every repository.
 
     flaky = fails, then passes on the same code. Evidence, strongest first:
@@ -911,6 +928,9 @@ def classify(key, kind, occ, pr_identity="sha", rules=None):
     - `single_job_real_commits` + `single_job_real_jobs` (regex on the job name, e.g. "lowest|dev"): real when
       every occurrence is in one matching job, on >= N commits (a lowest/dev-deps job that breaks on every run
       is a dependency break). Not for any job: a sharded suite runs each test in one job only.
+    - `mass_failure_min_tests` (default 5, 0 = off): an entry that would end as unknown is real when every
+      occurrence is in a job where that many test methods of >= 2 classes failed with the same signature
+      (see mass_reason). `manual` = the entry's manual.json fields (owner/board/notes block that rule).
     `pr_identity` is kept for compatibility; every non-maintained branch now counts once."""
     rules = rules or {}
     text = " ".join([key] + [o["excerpt"] for o in occ])
@@ -960,17 +980,18 @@ def classify(key, kind, occ, pr_identity="sha", rules=None):
     for pat, why in FLAKY_PATTERNS:  # a timing / network signature is flaky evidence on any branch
         if re.search(pat, free_text, re.I):
             return "flaky", why
+    mass = mass_reason(free, rules, manual)  # decides only what would otherwise stay unknown
     branches = {o.get("branch") for o in free}
     if len(branches) == 1 and not maintained.search(next(iter(branches)) or ""):
-        return "unknown", "seen on one feature/PR branch only (likely caused by that branch)"
+        return ("real", mass) if mass else ("unknown", "seen on one feature/PR branch only (likely caused by that branch)")
     ids = {ident(o) for o in free}
     if len(ids) >= 2:
         times = sorted(o.get("_t", 0) for o in free)
         hours = (times[-1] - times[0]) / 3600
         if hours >= (rules.get("recurrence_min_hours") or 48):
             return "flaky", f"fails intermittently on {len(ids)} unrelated commits over {int(hours // 24)} days"
-        return "unknown", f"fails on {len(ids)} commits within {int(hours)} h (breakage or flake?)"
-    return "unknown", "single occurrence, no flaky signature"
+        return ("real", mass) if mass else ("unknown", f"fails on {len(ids)} commits within {int(hours)} h (breakage or flake?)")
+    return ("real", mass) if mass else ("unknown", "single occurrence, no flaky signature")
 
 
 def migrate_legacy(old):
@@ -1028,6 +1049,19 @@ def fix_check(entry, git, prev_check):
     return check
 
 
+def method_of(key):
+    """Test method of a key, data set folded (`Class::m@set` -> `Class::m`); other keys are returned unchanged."""
+    if "::" in key:
+        c, m = key.split("::", 1)
+        return f"{c}::{m.split('@', 1)[0]}"
+    return key
+
+
+def class_of(key):
+    """Test class (PHPUnit) or spec file (`<package>/<file> › ...`) of a key; other keys are their own class."""
+    return key.split("::", 1)[0] if "::" in key else key.split(" › ", 1)[0]
+
+
 class RunContext:
     """Per-occurrence facts for classify(), computed on the fly (never stored):
     _rerun  - the run passed after a re-run (runs.jsonl conclusion "success");
@@ -1070,6 +1104,15 @@ class RunContext:
         self.pos = {k: {rid: i for i, rid in enumerate(v)} for k, v in self.seq.items()}
         self.ledger, self.allruns, self._ok = ledger, allruns, {}
         self.missing = set()
+        # commit-wide breakage: (job_id, sig) -> distinct test methods (data sets folded) and test classes
+        meth, klass = {}, {}
+        for r in recs:
+            if r["kind"] in ("unattributed", "infra"):
+                continue
+            jk = (r["job_id"], r.get("sig") or sig_of(r["kind"], r.get("excerpt", "")))
+            meth.setdefault(jk, set()).add(method_of(r["key"]))
+            klass.setdefault(jk, set()).add(class_of(r["key"]))
+        self.mass = {jk: (len(meth[jk]), len(klass[jk])) for jk in meth}
 
     def ok_prefix(self, pair, job):
         """prefix[i] = number of runs before i where the tests of `job` ran and the key surely passed: a green run
@@ -1087,10 +1130,11 @@ class RunContext:
             self._ok[key] = pre
         return self._ok[key]
 
-    def annotate(self, occurrences):
+    def annotate(self, occurrences, sig=None):
         out = [dict(o) for o in occurrences]
         groups = {}
         for o in out:
+            o["_mass"] = self.mass.get((o["job_id"], sig), (0, 0))
             o["_rerun"] = o["run_id"] in self.green_after_rerun
             o["_t"] = self.epoch.get(o["run_id"], 0)
             o["_series"] = 0
@@ -1162,7 +1206,7 @@ def cmd_classify(args):
         occurrences = [merged[k] for k in sorted(merged)]
         kind = occ[0]["kind"]
         key, sg = eid.rsplit("#", 1)
-        cls, why = classify(key, kind, ctx.annotate(occurrences), CFG.get("pr_commit_identity", "sha"), CFG)
+        cls, why = classify(key, kind, ctx.annotate(occurrences, sg), CFG.get("pr_commit_identity", "sha"), CFG, m)
         entry = {
             "id": eid, "key": key, "sig": sg, "kind": kind,
             "component": next((o["component"] for o in occ if o.get("component")), None),
@@ -1922,6 +1966,24 @@ def cmd_selftest(args):
     if got != ["old"] or off:
         failed.append("waiting_for_repeat")
         print(f"FAIL waiting_for_repeat: expected ['old'] and [] (off), got {got} and {off}", file=sys.stderr)
+    # mass_failure_min_tests: commit-wide breakage decides only would-be-unknown entries
+    def mo(sha, job, mass, t=0):
+        return {"run_id": job, "job_id": job, "job": "Unit", "branch": "8.2", "sha": sha, "excerpt": "boom",
+                "_mass": mass, "_t": t, "_series": 0, "_rerun": False}
+    mass_cases = {
+        "mass": (classify("A::t", "test", [mo("s1", 1, (5, 2))]), "real"),
+        "one class": (classify("A::t", "test", [mo("s1", 1, (9, 1))]), "unknown"),
+        "below": (classify("A::t", "test", [mo("s1", 1, (4, 2))]), "unknown"),
+        "not every occurrence": (classify("A::t", "test", [mo("s1", 1, (5, 2)), mo("s2", 2, (1, 1), 3600)]), "unknown"),
+        "recurrence stays flaky": (classify("A::t", "test", [mo("s1", 1, (5, 2)), mo("s2", 2, (5, 2), 3 * 86400)]), "flaky"),
+        "owned": (classify("A::t", "test", [mo("s1", 1, (5, 2))], manual={"owner": "x"}), "unknown"),
+        "off": (classify("A::t", "test", [mo("s1", 1, (5, 2))], rules={"mass_failure_min_tests": 0}), "unknown"),
+    }
+    cases = dict(cases, mass_failure=None)
+    bad = {k: got[0] for k, (got, exp) in mass_cases.items() if got[0] != exp}
+    if bad:
+        failed.append("mass_failure")
+        print(f"FAIL mass_failure: {bad}", file=sys.stderr)
     # rebuild-check on a small fixture: identical, then one occurrence that exists only in out/backlog.json
     import tempfile
     with tempfile.TemporaryDirectory() as fx:
