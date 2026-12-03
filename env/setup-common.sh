@@ -28,7 +28,9 @@ cat > "$CM" <<'CLAUDEMD'
 ## GitHub and network limits
 - API reaches attached repos only; GraphQL is 403, so `gh pr` fails. Don't bypass the proxy with tokens.
 - Fork PR to upstream: push to the fork branch to update it; basic PR info: `gh api -X GET search/issues -f q='repo:OWNER/REPO is:pr N'`.
-- Upstream PR checks, reviews, comments: readable from any session with the GitHub connector (`mcp__github__pull_request_read`), not gated by the proxy. Upstream CI job logs: a session whose source is the upstream repo; else ask me.
+- Upstream PR checks, reviews, comments: readable from any session with the GitHub connector
+  (`mcp__github__pull_request_read`), not gated by the proxy.
+- Upstream CI job logs: a session whose source is the upstream repo; else ask me.
 - A fork and its same-named upstream can't share a session.
 - Blocked host: name it and propose allowlisting it; don't work around it.
 
