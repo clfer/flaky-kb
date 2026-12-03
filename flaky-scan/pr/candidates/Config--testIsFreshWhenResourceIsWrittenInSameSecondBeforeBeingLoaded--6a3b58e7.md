@@ -7,9 +7,9 @@
 | test | `Symfony\Component\Config\Tests\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded` |
 | signature | `6a3b58e7` (entry id `Symfony\Component\Config\Tests\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7`) |
 | class | flaky (filesystem timing) |
-| status | new |
-| owner | — |
-| board record | — (not picked) |
+| status | triaged |
+| owner | symfony fixer fix-40 |
+| board record | fix-40 |
 | branches | cestercian:fix-68555-importmap-no-esm-extra-files, nicolas-grekas:backers-sfcasts-82 |
 | first / last seen | 2026-11-27 / 2026-11-29 |
 
@@ -22,7 +22,7 @@
 
 ## Notes, links and fix status
 
-- Notes: —
+- Notes: Claimed by fix-40 fixer (2026-12-03). Test exists on 8.2 only.
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
 - KNOWLEDGE.md section 6 pattern: `Failed asserting that false is true.` on `assertTrue($chunk->isTimeout())` in `HttpClientTestCase::testPause` (seen as  → already fixed upstream, test-only, by #67222 (847d61bb9: pause 30 s, `hrtime()`; 7.4 via 5f88c569c 2026-10-20, 8.2 via 7; `Failed asserting that false is true.` on `$cache->isFresh()` after a rebuild (Config, test with real `sleep()`) → test-only: `#[Group('time-sensitive')]` + ClockMock (product behaviour is the safe direction)
