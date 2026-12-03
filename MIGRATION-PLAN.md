@@ -4,9 +4,13 @@ Target (agreed by the user 2026-12-03): inputs + `manual.json` committed; derive
 candidates/) in git-ignored `<dir>/out/`; root scan moved to `flaky-scan/symfony/`; `--dir` required; long
 investigation notes in `repro/<slug>/README.md`; §6 rows keep 3 cells, shorter text + link.
 
-**Status (2026-12-03):** phases 0a, 0b, 0c, 1, 2, 3 and 4 done on `main` (one commit each, independent review GREEN).
-Phase 4 shards not needed: after dropping `raw`, pr/failures.jsonl is 38 MB (< 80 MB). Open user decision: item 2.6
-(`--filter=blob:none` clone line).
+**Status: CLOSED (2026-12-03).** Every phase is on `main`, one commit each, independent review GREEN: 0a 76d1eb2,
+0b a95cad8, 0c 3949742, 1 b61a8cd, 2 a7e7df6, 3 2e46943, 4 d2e44df; item 2.6 (`--filter=blob:none` clone line) 2e9a946.
+Phase 2.4 done: `classify` reads no previous backlog (no backlog.json import left). Phase 4 shards not needed: after
+dropping `raw`, pr/failures.jsonl is 38 MB (< 80 MB). The open decisions below were settled by the user (gates and
+the phase-2 pause handled at the time; clone line adopted). Ongoing rules now live in KNOWLEDGE.md: §6 row format and
+"shorten a long row only when you next edit it" (§6 intro), `repro/<slug>/README.md` notes (§1 step 8), ownership (§0).
+Kept as history; do not reopen: new layout work starts a new plan.
 
 ## Rules for every phase
 - One phase step = one commit on `main`, built from a fresh `origin/main`, reviewed by an independent subagent.
@@ -75,6 +79,6 @@ Drop `raw` (8.2 of pr's 47 MB; update selftest expected files). Monthly shards o
   CI-helper scan output → committed by the session that started the helper; `fix-NN` records and `ci-failed` checks →
   stack coordinator; §7 fix log + `annotate --fixed-by`/`backfill` after a merge → coordinator, after the board refresh.
 
-## Decisions still to ask the user (not blocking phase 0a/0b)
+## Decisions asked of the user (settled; history)
 - 0c and phase 2 gates: who confirms for ux and maker-bundle (their coordinators, if running), and the pause for phase 2.
 - `--filter=blob:none` in the clone line of their CLAUDE.md.
