@@ -4,7 +4,6 @@
   "excerpt": "mercure Error toomanyrequests: You have reached your unauthenticated pull rate limit. www.docker.com",
   "key": "INFRA docker: Docker Hub pull rate limit",
   "kind": "infra",
-  "raw": " mercure Error toomanyrequests: You have reached your unauthenticated pull rate limit. https://www.docker.com/increase-rate-limit",
   "section": "infra"
  },
  {
@@ -12,7 +11,6 @@
   "excerpt": "##[error]rename(C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.org/provider-psr~log.json89ad231ad7.tmp,C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.",
   "key": "INFRA composer: Windows cache file locked",
   "kind": "infra",
-  "raw": "##[error]rename(C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.org/provider-psr~log.json89ad231ad7.tmp,C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.",
   "section": "infra"
  }
 ]

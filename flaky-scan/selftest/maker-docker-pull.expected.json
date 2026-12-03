@@ -4,7 +4,6 @@
   "excerpt": "Error response from daemon: toomanyrequests: You have reached your unauthenticated pull rate limit. www.docker.com",
   "key": "INFRA docker hub: image pull failed (rate limit / timeout)",
   "kind": "infra",
-  "raw": "Error response from daemon: toomanyrequests: You have reached your unauthenticated pull rate limit. https://www.docker.com/increase-rate-limit",
   "section": "infra"
  }
 ]

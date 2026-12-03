@@ -4,7 +4,6 @@
   "excerpt": "nested: App\\Tests\\Controller\\SweetFoodControllerTest::testIndex: Failed asserting that the Response is successful.",
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeCrudTest::testExecute@crud_basic",
   "kind": "test",
-  "raw": "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeCrudTest::testExecute with data set \"crud_basic\"",
   "section": "failure"
  }
 ]

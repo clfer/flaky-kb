@@ -4,7 +4,6 @@
   "excerpt": "Unable to connect to source 'community.chocolatey.org'",
   "key": "INFRA chocolatey: package source unreachable",
   "kind": "infra",
-  "raw": "Unable to connect to source 'https://community.chocolatey.org/api/v2/'",
   "section": "infra"
  }
 ]

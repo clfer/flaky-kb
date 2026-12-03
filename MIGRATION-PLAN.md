@@ -4,6 +4,10 @@ Target (agreed by the user 2026-12-03): inputs + `manual.json` committed; derive
 candidates/) in git-ignored `<dir>/out/`; root scan moved to `flaky-scan/symfony/`; `--dir` required; long
 investigation notes in `repro/<slug>/README.md`; §6 rows keep 3 cells, shorter text + link.
 
+**Status (2026-12-03):** phases 0a, 0b, 0c, 1, 2, 3 and 4 done on `main` (one commit each, independent review GREEN).
+Phase 4 shards not needed: after dropping `raw`, pr/failures.jsonl is 38 MB (< 80 MB). Open user decision: item 2.6
+(`--filter=blob:none` clone line).
+
 ## Rules for every phase
 - One phase step = one commit on `main`, built from a fresh `origin/main`, reviewed by an independent subagent.
 - Gate: the coordinator of every stack whose files the commit touches says no fixer is mid-push

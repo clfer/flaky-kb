@@ -4,7 +4,6 @@
   "excerpt": "AssertionError: expected 'foo' to be 'bar'",
   "key": "src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model > updates the model on input",
   "kind": "test",
-  "raw": "FAIL  test/unit/controller/model.test.ts > LiveController data-model > updates the model on input",
   "section": "vitest"
  }
 ]

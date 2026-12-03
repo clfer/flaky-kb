@@ -4,7 +4,6 @@
   "excerpt": "##[error]Your requirements could not be resolved to an installable set of packages.",
   "key": "STEP composer: requirements could not be resolved",
   "kind": "setup",
-  "raw": "##[error]Your requirements could not be resolved to an installable set of packages.",
   "section": "setup"
  }
 ]

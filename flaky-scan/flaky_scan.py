@@ -609,7 +609,7 @@ def parse_phpunit(lines, comps, opts):
                 key = re.sub(r"^.*?/vendor/", "vendor/", subject.replace("\\", "/"))
                 key = re.sub(r"^.*?/src/Symfony/", "src/Symfony/", key)
                 kind = "deprecation"
-            out.append((i, {"key": key, "kind": kind, "section": section, "raw": subject[:200],
+            out.append((i, {"key": key, "kind": kind, "section": section,
                             "excerpt": detail[:200], "component": component}))
             continue
         m = FATAL.search(line)
@@ -617,7 +617,7 @@ def parse_phpunit(lines, comps, opts):
             msg = re.sub(r" in [A-Z]:\\\S+| in /\S+", "", m.group(1)).strip()
             src = re.search(r"src[\\/]Symfony[\\/][\w\\/]+\.php", m.group(1))
             key = "FATAL " + (src.group(0).replace("\\", "/") if src else msg[:80])
-            out.append((i, {"key": key, "kind": "fatal", "section": "fatal", "raw": line[:200],
+            out.append((i, {"key": key, "kind": "fatal", "section": "fatal",
                             "excerpt": msg[:200], "component": component}))
             continue
         if INFRA.search(line):  # owned by parse_infra (kept here so such a line is not read as a PHPUnit line)
@@ -629,14 +629,14 @@ def parse_phpunit(lines, comps, opts):
             meth = next((re.search(r"build(?:DataProviderTestSuite)?\(.*?'(test\w*)", x) for x in lines[i + 1:i + 40]
                          if re.search(r"build(?:DataProviderTestSuite)?\(.*?'(test\w*)", x)), None)
             key = "PHPUNIT-ERROR " + (obj.group(1) if obj else "?") + (f"::{meth.group(1)}" if meth else "")
-            out.append((i, {"key": key, "kind": "phpunit-error", "section": "phpunit-error", "raw": line[:200],
+            out.append((i, {"key": key, "kind": "phpunit-error", "section": "phpunit-error",
                             "excerpt": msg[:200], "component": component}))
             continue
         m = TIMEOUT_COMPONENT.match(line)
         if m:
             comp = m.group(1).replace("\\", "/")
             out.append((i, {"key": f"TIMEOUT {comp}", "kind": "timeout", "section": "timeout",
-                            "raw": line[:200], "excerpt": line[:200], "component": comp}))
+                            "excerpt": line[:200], "component": comp}))
     return out
 
 
@@ -652,7 +652,7 @@ def parse_playwright(lines, comps, opts):
             key = js_test_key(comps[i], m["file"], m["title"])
             detail = next((x.strip() for x in lines[i + 1:i + 12] if PW_ERROR.match(x)), "")
             if not any(r["key"] == key for _, r in out):
-                out.append((i, {"key": key, "kind": "test", "section": "playwright", "raw": line.strip()[:200],
+                out.append((i, {"key": key, "kind": "test", "section": "playwright",
                                 "excerpt": detail[:200], "component": comps[i]}))
             continue
         m = PW_SUMMARY.match(line)
@@ -679,7 +679,7 @@ def parse_vitest(lines, comps, opts):
             key = js_test_key(comps[i], m["file"], m["title"])
             detail = next((x.strip() for x in lines[i + 1:i + 12] if VITEST_ERROR.match(x)), "")
             if not any(r["key"] == key for _, r in out):
-                out.append((i, {"key": key, "kind": "test", "section": "vitest", "raw": line.strip()[:200],
+                out.append((i, {"key": key, "kind": "test", "section": "vitest",
                                 "excerpt": detail[:200], "component": comps[i]}))
     return out
 
@@ -691,7 +691,7 @@ def parse_step(lines, comps, opts):
         if STEP.search(line):
             key = next(k for pat, k in STEP_KEYS if re.search(pat, line))
             if not any(r["key"] == key for _, r in out):
-                out.append((i, {"key": key, "kind": "setup", "section": "setup", "raw": line[:200],
+                out.append((i, {"key": key, "kind": "setup", "section": "setup",
                                 "excerpt": scrub(line.strip())[:200], "component": comps[i]}))
     return out
 
@@ -703,7 +703,7 @@ def parse_infra(lines, comps, opts):
         if INFRA.search(line) and not SECTION.match(line):
             key = next(k for pat, k in INFRA_KEYS if re.search(pat, line))
             if not any(r["key"] == key for _, r in out):
-                out.append((i, {"key": key, "kind": "infra", "section": "infra", "raw": line[:200],
+                out.append((i, {"key": key, "kind": "infra", "section": "infra",
                                 "excerpt": scrub(line.strip())[:200], "component": comps[i]}))
     return out
 
@@ -717,7 +717,7 @@ def parse_ci_error(lines, comps, opts):
             msg = re.sub(r"\s+", " ", m.group(1)).strip()
             if not any(r["excerpt"] == msg[:200] for _, r in out):
                 out.append((i, {"key": "CI-ERROR " + msg[:100], "kind": "ci-error", "section": "ci-error",
-                                "raw": line[:200], "excerpt": msg[:200], "component": comps[-1] if comps else None}))
+                                "excerpt": msg[:200], "component": comps[-1] if comps else None}))
     return out
 
 
@@ -820,7 +820,7 @@ def cmd_parse(args):
             reason = "log head truncated" if job.get("truncated") else "no numbered failure in log"
             hint = next((l for l in reversed(lines) if re.search(r"Remaining (direct|indirect) deprecation|Unsilenced", l)), "")
             failures = [{"key": f"UNATTRIBUTED {base['job']}", "kind": "unattributed", "section": reason,
-                         "raw": "", "excerpt": (hint or " | ".join(tail))[:200], "component": None}]
+                         "excerpt": (hint or " | ".join(tail))[:200], "component": None}]
         seen = set()
         for f_ in failures:
             ident = (f_["key"], f_["kind"])
@@ -843,6 +843,7 @@ def cmd_parse(args):
     out = [r for r in out if r["kind"] != "unattributed" or r["job_id"] not in attributed]
     for r in out:
         r["sig"] = sig_of(r["kind"], r.get("excerpt", ""))
+        r.pop("raw", None)  # the matched log line; dropped 2026-12-03 (unused, 8 of pr's 47 MB)
     out.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
     with open(old_path, "w", encoding="utf-8") as f:
         for r in out:
@@ -1927,7 +1928,7 @@ def cmd_selftest(args):
         def rec(job, key, excerpt):
             return {"run_id": job // 10, "job_id": job, "job": "Unit (8.4)", "branch": "7.4", "workflow": "unit-tests.yml",
                     "event": "push", "sha": f"sha{job // 10}", "date": "2026-11-0" + str(job % 9 + 1), "key": key,
-                    "kind": "test", "section": "failure", "raw": "", "excerpt": excerpt, "component": "src/X"}
+                    "kind": "test", "section": "failure", "excerpt": excerpt, "component": "src/X"}
         with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
             for r in (rec(11, "A::t", "Idle timeout reached"), rec(21, "A::t", "Idle timeout reached"), rec(31, "B::t", "boom")):
                 f.write(json.dumps(r) + "\n")

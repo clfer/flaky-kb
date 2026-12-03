@@ -4,7 +4,6 @@
   "excerpt": "Error: expect(locator).toHaveCount(expected) failed",
   "key": "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure",
   "kind": "test",
-  "raw": "1) [chrome-latest] › test/browser/turbo.test.ts:104:1 › Turbo Broadcast — create, update and remove an entity via Mercure",
   "section": "playwright"
  },
  {
@@ -12,7 +11,6 @@
   "excerpt": "TimeoutError: page.click: Timeout 5000ms exceeded.",
   "key": "src/Turbo/assets/test/browser/turbo.test.ts › Can navigate with Turbo Drive without full page reload",
   "kind": "retried",
-  "raw": "2) [chrome-latest] › test/browser/turbo.test.ts:26:1 › Can navigate with Turbo Drive without full page reload",
   "section": "playwright"
  }
 ]

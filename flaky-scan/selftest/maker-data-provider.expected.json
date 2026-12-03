@@ -4,7 +4,6 @@
   "excerpt": "Symfony\\Component\\Process\\Exception\\ProcessTimedOutException: The process exceeded the timeout of 60 seconds.",
   "key": "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\TemplateLinterTest::testLint",
   "kind": "test",
-  "raw": "Error",
   "section": "error"
  }
 ]
