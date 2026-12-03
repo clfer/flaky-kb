@@ -1345,7 +1345,7 @@ def cmd_extract(args):
 
 
 def cmd_resolve(args):
-    """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none."""
+    """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none (--full-logs: full log always)."""
     recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
     meta_by_job = {r["job_id"]: r for r in recs}
     jobs = sorted({r["job_id"] for r in recs if r["kind"] == "unattributed"} | set(args.jobs or []))
@@ -1370,7 +1370,7 @@ def cmd_resolve(args):
                     row.update(source="annotations", lines=msgs)
             except RuntimeError as e:
                 row["annotations_error"] = scrub(str(e))[:200]
-        if row["source"] == "none":
+        if row["source"] == "none" or (args.full_logs and row["source"] in ("tail", "annotations")):
             dest = p(args, "cache", "full", f"{jid}.log")
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             url, ok = urls.get(str(jid)), False
@@ -2104,6 +2104,9 @@ def main():
     rs.add_argument("--log-urls", help="JSON {job_id: logs_url} e.g. from MCP get_job_logs return_content=false")
     rs.add_argument("--jobs", nargs="*", type=int, help="extra job ids to resolve")
     rs.add_argument("--no-gh", action="store_true", help="do not call gh (annotations / logs endpoints)")
+    rs.add_argument("--full-logs", action="store_true",
+                    help="also fetch the full log when the tail or annotations named the failure: `all` can only "
+                         "attribute a job to a test from a log in cache/")
     rs.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
     a = sub.add_parser("annotate", help="set manual fields on one backlog entry")
     a.add_argument("match", help="regex selecting exactly one key")
