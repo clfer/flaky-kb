@@ -3100,12 +3100,26 @@
   "status": "wontfix"
  },
  "UNATTRIBUTED unit (8.5)#40b9188f": {
-  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "d4ad88ac33f"
+   },
+   "merged_at": "2026-10-19",
+   "pr": 67194
+  },
+  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.",
+  "status": "fixed"
  },
  "UNATTRIBUTED unit (8.6)#40b9188f": {
-  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "d4ad88ac33f"
+   },
+   "merged_at": "2026-10-19",
+   "pr": 67194
+  },
+  "notes": "2026-12-03: resolve: 6 jobs (8.1/8.2 branches, ids 1002581*-1002601*) only annotation 'KO src/Symfony/Component/JsonStreamer' (no test named); 6 jobs (118178*-118194*) PHP Fatal 'Cannot redeclare function ...Kernel\\gc_collect_cycles()' (real code fatal in test run, not attributable by parse)\n2026-12-03: triage: gc_collect_cycles() mock redeclared (HttpClient/Cache fixtures) in the 12 jobs of 2026-10-19; failing SHAs ed0ecc71a7, dbacd93d6f precede #67194 (function_exists guard, in 8.2 HEAD). already-fixed, no PR.",
+  "status": "fixed"
  },
  "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {
   "notes": "not resolved (no full logs): tails show infra (apt ppa.launchpadcontent.net / packages.microsoft.com fetch errors, GitHub zipball downloads, container network) or the failing test is outside the 5000-line tail (mostly the UrlSanitizer/Impersonate bursts)",
