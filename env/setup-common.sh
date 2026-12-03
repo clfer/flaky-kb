@@ -14,6 +14,7 @@ cat > "$CM" <<'CLAUDEMD'
 - Before a large change, state the plan in 3-5 lines; for non-trivial plans, offer the grill-me skill.
 - No new dependencies without asking.
 - Keep answers as short as possible unless I ask for details.
+- `no-verif` in my message: I verified that fact myself. Take it as given; don't re-check it (no API calls, board reads or log fetches to confirm it).
 
 ## Multi-session work
 - Reply with what is new and in your own scope only. Don't repeat status or to-do lists another session owns (e.g. PRs waiting for me); point to the shared status page.
