@@ -15,9 +15,10 @@ investigation notes in `repro/<slug>/README.md`; §6 rows keep 3 cells, shorter 
 **0a (first commit: read-only, no output change).** `rebuild-check --dir X`: copy failures/runs/allruns.jsonl,
 scan.json (and manual.json once it exists) into an empty temp dir; run parse (no cache) + classify, without `--repo`
 and without a previous backlog; compare backlog.json byte for byte with the committed one; print the differing ids.
-`link`, `backfill`, `--repo` never run in it. Selftest cases: rebuild-check on a small fixture; parse carry-over (below,
+`link`, `backfill`, `--repo` never run in it. Until phase 1, the comparison leaves out MANUAL_FIELDS, `links` and `fix_check`
+(not rebuildable without manual.json); phase 1 switches it to a full byte-for-byte compare. Selftest cases: rebuild-check on a small fixture; parse carry-over (below,
 expected to fail until 0b lands → add it with 0b). Expected today: identical in pr, ux, ai, maker-bundle; root differs
-(10 occurrences, 4 entries) and pr differs by the pending reclassification only after 0c.
+(10 occurrences in 5 entries, plus `component` carried over from backlog.json in 3; measured: 8 entries) and pr differs by the pending reclassification only after 0c.
 **0b (root only, symfony gate).** Parse uses only the old failures.jsonl (no backlog.json read at :785): for a job,
 drop an UNATTRIBUTED record when the same job has attributed records. Restore the 10 root occurrences as failures.jsonl
 records built from each occurrence + the entry's kind and component (`section: "restored"`). Root rebuild-check identical.

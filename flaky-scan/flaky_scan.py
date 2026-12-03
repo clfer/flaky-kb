@@ -17,6 +17,7 @@ Pipeline (each step reads/writes files under --dir, so any agent can resume):
   seen         "run already classified? / error already seen? / already fixed?" lookups
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   all          parse + classify + report + candidates
+  rebuild-check  backlog.json rebuilt from failures/runs/allruns.jsonl + scan.json alone (temp dir) == committed?
 
 Determinism: no wall-clock in outputs, every list is sorted, the time window is
 an explicit --since/--until, and network results are cached on disk, so the same
@@ -1683,6 +1684,46 @@ def cmd_all(args):
     cmd_candidates(args)
 
 
+# ---------------------------------------------------------------- rebuild-check
+REBUILD_INPUTS = ("failures.jsonl", "runs.jsonl", "allruns.jsonl", "scan.json", "manual.json")
+# Not rebuildable from the inputs until manual.json holds them (migration phase 1): left out of the comparison.
+REBUILD_SKIP = MANUAL_FIELDS + ("links", "fix_check")
+
+
+def rebuild_diff(src):
+    """Rebuild backlog.json of state directory `src` from its inputs only, in an empty temp dir: parse (no cache)
+    + classify, no previous backlog, no --repo. Return the ids whose derived fields differ from src/backlog.json."""
+    import shutil
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in REBUILD_INPUTS:
+            if os.path.exists(os.path.join(src, name)):
+                shutil.copy(os.path.join(src, name), tmp)
+        ns = argparse.Namespace(dir=tmp, repo=None)
+        cmd_parse(ns)
+        cmd_classify(ns)
+        new = jload(os.path.join(tmp, "backlog.json"), {}) or {}
+    old = jload(os.path.join(src, "backlog.json"), {}) or {}
+
+    def derived(e):
+        return json.dumps({k: v for k, v in e.items() if k not in REBUILD_SKIP} if e else None,
+                          indent=1, sort_keys=True, ensure_ascii=False)
+    return sorted(i for i in set(old) | set(new) if derived(old.get(i)) != derived(new.get(i)))
+
+
+def cmd_rebuild_check(args):
+    """Is backlog.json rebuildable from failures/runs/allruns.jsonl + scan.json alone? Prints the differing ids."""
+    missing = [n for n in ("scan.json", "failures.jsonl", "backlog.json") if not os.path.exists(p(args, n))]
+    if missing:
+        raise SystemExit(f"rebuild-check {args.dir}: missing {', '.join(missing)}")
+    ids = rebuild_diff(os.path.abspath(args.dir))
+    for i in ids:
+        print(i)
+    print(f"rebuild-check {args.dir}: {'identical' if not ids else f'{len(ids)} entries differ'}", file=sys.stderr)
+    if ids:
+        raise SystemExit(1)
+
+
 # ---------------------------------------------------------------- selftest
 def cmd_selftest(args):
     """Parse selftest/<case>.log with the "parser" block of the state directory named in selftest/cases.json
@@ -1722,6 +1763,32 @@ def cmd_selftest(args):
     if got != ["old"] or off:
         failed.append("waiting_for_repeat")
         print(f"FAIL waiting_for_repeat: expected ['old'] and [] (off), got {got} and {off}", file=sys.stderr)
+    # rebuild-check on a small fixture: identical, then one occurrence that exists only in backlog.json
+    import tempfile
+    with tempfile.TemporaryDirectory() as fx:
+        def rec(job, key, excerpt):
+            return {"run_id": job // 10, "job_id": job, "job": "Unit (8.4)", "branch": "7.4", "workflow": "unit-tests.yml",
+                    "event": "push", "sha": f"sha{job // 10}", "date": "2026-11-0" + str(job % 9 + 1), "key": key,
+                    "kind": "test", "section": "failure", "raw": "", "excerpt": excerpt, "component": "src/X"}
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            for r in (rec(11, "A::t", "Idle timeout reached"), rec(21, "A::t", "Idle timeout reached"), rec(31, "B::t", "boom")):
+                f.write(json.dumps(r) + "\n")
+        jdump(os.path.join(fx, "scan.json"), {})
+        ns = argparse.Namespace(dir=fx, repo=None)
+        cmd_parse(ns)
+        cmd_classify(ns)
+        bl = jload(os.path.join(fx, "backlog.json"))
+        same = rebuild_diff(fx)
+        bid = next(i for i in bl if i.startswith("B::t#"))
+        bl[bid]["notes"] = "manual fields are not compared"
+        bl[bid]["occurrences"].append(dict(bl[bid]["occurrences"][0], job_id=41, run_id=4))
+        jdump(os.path.join(fx, "backlog.json"), bl)
+        diff = rebuild_diff(fx)
+    apply_parser_config({})
+    cases = dict(cases, rebuild_check=None)
+    if same or diff != [bid]:
+        failed.append("rebuild_check")
+        print(f"FAIL rebuild_check: expected [] and [{bid}], got {same} and {diff}", file=sys.stderr)
     print(f"selftest: {len(cases) - len(failed)}/{len(cases)} passed" + (" (expected files rewritten)" if args.update else ""),
           file=sys.stderr)
     if failed:
@@ -1822,6 +1889,7 @@ def main():
     bf.add_argument("--refresh", action="store_true")
     cd = sub.add_parser("candidates", help="write candidates/*.md for open flaky/unknown entries")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
+    sub.add_parser("rebuild-check", help="rebuild backlog.json from the inputs alone in a temp dir; print differing ids")
     st = sub.add_parser("selftest", help="parse selftest/*.log and compare with the expected records")
     st.add_argument("--update", action="store_true", help="rewrite selftest/*.expected.json")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
@@ -1843,6 +1911,7 @@ def main():
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
      "backfill": cmd_backfill, "candidates": cmd_candidates, "selftest": cmd_selftest, "all": cmd_all,
+     "rebuild-check": cmd_rebuild_check,
      "extract": cmd_extract}[args.cmd](args)
 
 

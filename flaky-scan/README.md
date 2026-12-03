@@ -90,6 +90,8 @@ Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--r
 
 **`python3 flaky_scan.py selftest`**: parses `selftest/<case>.log` with the parser block of the state directory named in `selftest/cases.json` and compares with `<case>.expected.json` (`--update` rewrites them). Cases cover the maker-bundle rules (skipped sections, nested run + `App\` prefix, invalid data provider, ci_error vs infra), Playwright with a retried test, Vitest, step over infra. Run it, plus `all` on every state directory with an empty `git diff`, after any parser change.
 
+**`python3 flaky_scan.py --dir X rebuild-check`**: copies X's failures/runs/allruns.jsonl and scan.json into an empty temp dir, runs parse (no cache) + classify with no previous backlog and no `--repo`, and prints the ids whose derived fields differ from X/backlog.json (manual fields, `links` and `fix_check` are not compared yet; see MIGRATION-PLAN.md). Exit 1 when any differ.
+
 ## Quick start
 
 ### A. Agent with `gh` and full API access (normal laptop / CI)
