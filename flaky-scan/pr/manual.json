@@ -118,5 +118,69 @@
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl#208314a1": {
   "notes": "coordinator 2026-12-02: live example.com, fixed upstream by 35bbda97f (2026-10-25); last PR hit 10-26 (head predates); skipped",
   "status": "fixed"
+ },
+ "UNATTRIBUTED Integration (8.1)#40b9188f": {
+  "notes": "2026-12-03: apt 503 on security.ubuntu.com (infra); no test attributable",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED Integration (8.2)#40b9188f": {
+  "notes": "2026-12-03: PHP fatals + TypeInfo StringTypeResolver failure, mixed PRs; not attributable to a test",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED Integration (8.4)#40b9188f": {
+  "notes": "2026-12-03: mostly docker/kmip container + apt infra; rest PR fatals (Cannot redeclare); no test attributable",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED unit (8.1)#40b9188f": {
+  "notes": "2026-12-03: single PR: PHP fatal Declaration of ... must be compatible (own breakage)",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED unit (8.2)#40b9188f": {
+  "notes": "2026-12-03: PR own breakage: PHP parse error/fatals, one branch each",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED unit (8.2, low-deps)#40b9188f": {
+  "notes": "2026-12-03: only deprecation-notice summary left, failing test not in log",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)#40b9188f": {
+  "notes": "2026-12-03: git clone of symfony/form failed (infra) or OK-with-issues summary; not attributable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED unit (8.3)#40b9188f": {
+  "notes": "2026-12-03: jq parse error / GH API step failure (infra)",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED unit (8.4)#40b9188f": {
+  "notes": "2026-12-03: PR own breakage: PHP parse error and Cannot redeclare function (gc_collect_cycles) fatals; plus some apt/api.github.com infra",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED unit (8.4, high-deps)#40b9188f": {
+  "notes": "2026-12-03: apt 503 (zopfli etc.) and api.github.com download infra failures",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED unit (8.4, low-deps)#40b9188f": {
+  "notes": "2026-12-03: KO <component> annotations / OK-but-issues runs with no test name; not attributable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED unit (8.5)#40b9188f": {
+  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED unit (8.6)#40b9188f": {
+  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED unit (8.7)#40b9188f": {
+  "notes": "2026-12-03: phpunit script fatal (\"phpunit(N): require\", Script done) or KO <component> only; not attributable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED x86 / all extensions / lowest-php#40b9188f": {
+  "notes": "2026-12-03: Windows runner: chocolatey install / runner infra failures",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED x86 / minimal-exts / lowest-php#40b9188f": {
+  "notes": "2026-12-03: Windows x86 OK-but-issues / KO only, test name not in log",
+  "status": "triaged"
  }
 }
