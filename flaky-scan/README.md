@@ -7,12 +7,12 @@ directory, so any agent (or a human) can pick up where the last one stopped.
 ```
 collect / ingest-mcp ──► cache/{runs,jobs,logs}/       raw data (git-ignored, ~13 MB for 2 weeks); skips runs in runs.jsonl
 parse                ──► failures.jsonl + runs.jsonl   one line per (failure, job) with its error `sig`; one line per processed run
-classify [--repo]    ──► backlog.json                  one entry per `key#sig`, + manual fields; --repo checks fixes against an upstream clone
-link                 ──► backlog.json .links           related issues/PRs (search cached in cache/search)
+classify [--repo]    ──► backlog.json + manual.json    one entry per `key#sig` from failures.jsonl, + manual fields from manual.json; --repo checks fixes
+link                 ──► backlog.json + manual.json links  related issues/PRs (search cached in cache/search)
 report               ──► BACKLOG.md                    ranked table: flaky › unknown › real, by occurrences
 candidates           ──► candidates/*.md + README.md   one brief per open flaky/unknown entry (generated; never edit)
-annotate             ──► backlog.json manual fields    status / owner / notes / classification_override / fixed_by / board
-backfill --repo      ──► backlog.json fixed_by         from "fixed by #NNNN" notes (merge commit found with git log)
+annotate             ──► manual.json + backlog.json    status / owner / notes (`--notes` replaces, `--append-notes` adds a dated line) / classification_override / fixed_by / board
+backfill --repo      ──► manual.json + backlog.json fixed_by         from "fixed by #NNNN" notes (merge commit found with git log)
 seen                 ──► stdout                        run already classified? error already seen? already fixed?
 all [--repo] = parse + classify + report + candidates
 ```
@@ -52,7 +52,7 @@ everything is sorted, the time window is explicit, and network answers are cache
 `classify` is incremental:
 - occurrences from older windows are kept;
 - a re-parse is authoritative for the jobs it covers;
-- the manual fields (`status`, `owner`, `notes`, `classification_override`, `fixed_by`, `board`) are never overwritten, except that `classify --repo` sets `status` to `regressed` when an occurrence contains the fix.
+- the manual fields (`status`, `owner`, `notes`, `classification_override`, `fixed_by`, `board`, plus `links` and `fix_check.regressed_runs`) live in `manual.json` (entry id → non-default fields) and are never overwritten, except that `classify --repo` sets `status` to `regressed` when an occurrence contains the fix. `classify` reads no previous backlog: if backlog.json holds manual fields that differ from manual.json (edited by a script older than manual.json), it imports them, backlog.json winning, and prints each difference.
 
 ## Other repositories (`--dir <repo>/`)
 Each repository has its own state directory next to the script, e.g. `maker-bundle/` (symfony/maker-bundle): same files, run with `python3 flaky_scan.py --dir maker-bundle …`.
@@ -90,7 +90,7 @@ Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--r
 
 **`python3 flaky_scan.py selftest`**: parses `selftest/<case>.log` with the parser block of the state directory named in `selftest/cases.json` and compares with `<case>.expected.json` (`--update` rewrites them). Cases cover the maker-bundle rules (skipped sections, nested run + `App\` prefix, invalid data provider, ci_error vs infra), Playwright with a retried test, Vitest, step over infra. Run it, plus `all` on every state directory with an empty `git diff`, after any parser change.
 
-**`python3 flaky_scan.py --dir X rebuild-check`**: copies X's failures/runs/allruns.jsonl and scan.json into an empty temp dir, runs parse (no cache) + classify with no previous backlog and no `--repo`, and prints the ids whose derived fields differ from X/backlog.json (manual fields, `links` and `fix_check` are not compared yet; see MIGRATION-PLAN.md). Exit 1 when any differ.
+**`python3 flaky_scan.py --dir X rebuild-check`**: copies X's failures/runs/allruns.jsonl, scan.json and manual.json into an empty temp dir, runs parse (no cache) + classify with no previous backlog and no `--repo`, and prints the ids whose entry differs from X/backlog.json (full compare, manual.json included), plus `manual.json: <id>` for a manual.json id with no failures.jsonl record. Exit 1 when any differ.
 
 ## Quick start
 

@@ -1,0 +1,18 @@
+{
+ "Symfony\\AI\\Agent\\Tests\\Toolbox\\AmpToolExecutorTest::testItSettlesSiblingCallsBeforePropagatingTheToolboxException#263da791": {
+  "classification_override": "unknown",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+ },
+ "Symfony\\AI\\Platform\\Tests\\Contract\\JsonSchema\\Describer\\MethodDescriberTest::testDescribeProperty#263da791": {
+  "classification_override": "unknown",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+ },
+ "Symfony\\AI\\Platform\\Tests\\Contract\\JsonSchema\\Describer\\PropertyInfoDescriberTest::testDescribeDescription#263da791": {
+  "classification_override": "unknown",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+ },
+ "Symfony\\AI\\Platform\\Tests\\StructuredOutput\\ResponseFormatFactoryTest::testCreate#263da791": {
+  "classification_override": "unknown",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+ }
+}

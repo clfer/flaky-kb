@@ -1,0 +1,122 @@
+{
+ "FATAL src/Symfony/Component/Config/Resource/SelfCheckingResourceInterface.php#1f6f12b0": {
+  "classification_override": "infra",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-19T10:02:00Z",
+   "pr": 68270
+  },
+  "notes": "coordinator 2026-12-02: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern), same 7.4 Windows all-extensions lowest-php job; 3 hits 09-27..11-09, all before #68270 (11-19); skipped",
+  "status": "fixed"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6": {
+  "board": "fix-13",
+  "fixed_by": {
+   "commits": {},
+   "pr": 68497
+  },
+  "notes": "coordinator 2026-12-02: HttpKernel Tests/Fixtures/var removal race, fix-13 (#68497; 8.x merge-up pending getVarDir() fix); last PR hit 10-23; skipped",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
+  "board": "fix-40",
+  "notes": "fix-40: same mechanism as fix #3 (time() read after dumpFile() set the meta mtime; 1 s over-backdating). Test-only: #[Group(time-sensitive)] on 8.2, branch fix-config-same-second-before-load. Deterministic repro: repro/config-same-second-before-load.",
+  "owner": "symfony fixer fix-40",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c": {
+  "board": "fix-39",
+  "fixed_by": {
+   "commits": {
+    "8.2": "23e0129ed0"
+   },
+   "merged_at": "2026-10-30T07:48:38Z",
+   "pr": 67637
+  },
+  "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadResponseData#9388e36c": {
+  "board": "fix-39",
+  "fixed_by": {
+   "commits": {
+    "8.2": "23e0129ed0"
+   },
+   "merged_at": "2026-10-30T07:48:38Z",
+   "pr": 67637
+  },
+  "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testConditionalBuffering#854d9dfa": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68211
+  },
+  "notes": "coordinator 2026-12-02: idle timeout #854d9dfa covered by #68211 (fix-36 step 0); 2 PR hits <= 09-30; skipped",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseReplace#fbd78660": {
+  "board": "fix-38",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
+  "owner": "fix-38 fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
+  "board": "fix-39",
+  "notes": "Client stall >= 0.5 s merges <1><2> in one read (repro/amp-seek-async-stream: 0.48 s pass, 0.52 s fail). Test-only fix on 8.2: fread($stream, 3) (branch fix-amp-seek-async-stream-chunks), green; drops only the incidental seek-laziness check (stated in the PR).",
+  "owner": "fix-39 fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
+  "board": "fix-38",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
+  "owner": "fix-38 fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
+  "board": "fix-16",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-28T15:16:00Z",
+   "pr": 68514
+  },
+  "notes": "coordinator 2026-12-02: Windows timeout race, covered by fix-01 (#68316) and fix-16 (#68514); last PR hit 10-02; skipped",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved#96a8ca66": {
+  "notes": "coordinator 2026-12-02: 1 PR hit (11-09, re-run pass), sibling InTurn #f2a26e13 cause unconfirmed; gate not met, watch",
+  "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84": {
+  "board": "fix-29",
+  "notes": "coordinator 2026-12-02: PR repeats 10-11..11-01 all predate #68211 (11-16); fix-29 watch decision unchanged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testTheTransportCanBeUsedAgainAfterBeingClosed#ed00ea84": {
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery#263da791": {
+  "notes": "coordinator 2026-12-02: already fixed upstream by 16b341382 (2026-10-04); last PR occurrence 10-04; skipped",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent#ed00ea84": {
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a": {
+  "notes": "coordinator 2026-12-02: already transient-on-windows upstream (push note); last PR hit 09-21; skipped",
+  "status": "wontfix"
+ },
+ "Symfony\\Component\\Uid\\Tests\\Factory\\UuidFactoryTest::testCreateTimed#ecfb8bba": {
+  "board": "fix-37",
+  "notes": "test bug: line 73 assertNotSame('a984', clock_seq) vs polyfill-uuid random clock_seq (1/16384); fix branch fix-uid-create-timed-clock-seq (7.4): two draws must not both be 'a984'; repro repro/uid-clock-seq",
+  "owner": "fix-37 fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl#208314a1": {
+  "notes": "coordinator 2026-12-02: live example.com, fixed upstream by 35bbda97f (2026-10-25); last PR hit 10-26 (head predates); skipped",
+  "status": "fixed"
+ }
+}

@@ -10,7 +10,8 @@ Pipeline (each step reads/writes files under --dir, so any agent can resume):
   ingest-mcp   GitHub MCP JSON dumps -> same cache             (for agents that only have MCP tools)
   parse        cache/logs -> failures.jsonl + runs.jsonl       (pure, offline; keeps records of jobs not in cache;
                                                                never reads backlog.json)
-  classify     failures.jsonl -> backlog.json                  (offline; keeps manual fields; --repo checks fixes)
+  classify     failures.jsonl + manual.json -> backlog.json + manual.json   (offline; --repo checks fixes;
+               manual fields edited in backlog.json by an older script are imported and printed)
   link         backlog.json + `gh api search/issues` -> backlog.json links (cached in cache/search)
   report       backlog.json -> BACKLOG.md                      (pure, offline)
   resolve      UNATTRIBUTED jobs: tail -> annotations -> full log -> none (RESOLVE.md)
@@ -59,9 +60,13 @@ PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_e
 DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained branches (7.4, 1.x, 3.x, main)
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
-# Manual fields an agent may edit in backlog.json; never overwritten by `classify`.
+# Manual fields (set with annotate/link/backfill; stored in manual.json and copied into backlog.json by classify).
 MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_by", "board")
 MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
+# manual.json (one object per entry id, defaults left out): MANUAL_FIELDS + search links + fix_check.regressed_runs
+# (regressed runs need an upstream clone to recompute; open_branches is recomputed by every classify).
+MANUAL_KEYS = MANUAL_FIELDS + ("links",)
+MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": []}
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
 OPEN_STATUSES = ("new", "triaged", "regressed")
 # kinds whose excerpt is noise (log tails, timings): one signature per key
@@ -1069,40 +1074,64 @@ class RunContext:
                 o["_series"] = len({x["run_id"] for x in run})
 
 
+def manual_of(e):
+    """The manual part of a backlog entry, as stored in manual.json: only fields that differ from their default."""
+    m = {f: e[f] for f in MANUAL_KEYS if f in e and e[f] != MANUAL_KEY_DEFAULTS.get(f, "")}
+    regressed = (e.get("fix_check") or {}).get("regressed_runs")
+    if regressed:
+        m["regressed_runs"] = regressed
+    return m
+
+
+def save_manual(args, backlog):
+    """Write the manual fields of every backlog entry to manual.json (entries that only manual.json knows are kept)."""
+    manual = jload(p(args, "manual.json"), {}) or {}
+    for eid, e in backlog.items():
+        m = manual_of(e)
+        if m:
+            manual[eid] = m
+        else:
+            manual.pop(eid, None)
+    jdump(p(args, "manual.json"), manual)
+
+
+def import_backlog_edits(args, manual):
+    """Manual fields edited in backlog.json by a script older than manual.json win: copy them into `manual`
+    and print each difference. Returns the number of entries imported."""
+    n = 0
+    for eid, e in sorted((migrate_legacy(jload(p(args, "backlog.json"), {}) or {})).items()):
+        m = manual_of(e)
+        if m != manual.get(eid, {}):
+            print(f"import from backlog.json: {eid}: {json.dumps(manual.get(eid, {}), sort_keys=True, ensure_ascii=False)}"
+                  f" -> {json.dumps(m, sort_keys=True, ensure_ascii=False)}", file=sys.stderr)
+            if m:
+                manual[eid] = m
+            else:
+                manual.pop(eid, None)
+            n += 1
+    return n
+
+
 def cmd_classify(args):
+    """failures.jsonl + manual.json -> backlog.json (+ manual.json). No previous backlog is read, except to import
+    manual edits that a script older than manual.json made in backlog.json."""
     recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
-    old = migrate_legacy(jload(p(args, "backlog.json"), {}) or {})
+    manual = jload(p(args, "manual.json"), {}) or {}
+    import_backlog_edits(args, manual)
     git = Git(args.repo) if getattr(args, "repo", None) else None
-    # a shorter (tail-only) log must not downgrade a job the backlog already attributes to a test:
-    # drop its UNATTRIBUTED record and keep the old occurrences of that job
-    attributed = {o["job_id"] for e in old.values() if e["kind"] != "unattributed" for o in e.get("occurrences", [])}
-    kinds_by_job = {}
-    for r in recs:
-        kinds_by_job.setdefault(r["job_id"], set()).add(r["kind"])
-    downgraded = {j for j, k in kinds_by_job.items() if k == {"unattributed"} and j in attributed}
-    recs = [r for r in recs if r["job_id"] not in downgraded]
     groups = {}
     for r in recs:
         sg = r.get("sig") or sig_of(r["kind"], r.get("excerpt", ""))
         groups.setdefault(f"{r['key']}#{sg}", []).append(r)
-    parsed_jobs = {r["job_id"] for r in recs}  # current parse is authoritative for these jobs
     scan = jload(p(args, "scan.json"), {}) or {}
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     ctx = RunContext(args, recs, scan)
     backlog = {}
-    for eid in sorted(set(groups) | set(old)):
-        prev = old.get(eid, {})
-        kept = [o for o in prev.get("occurrences", []) if o["job_id"] not in parsed_jobs]
-        occ = groups.get(eid)
-        if not occ:
-            # history from older windows / other caches is append-only; drop entries that a
-            # re-parse made obsolete unless a human/agent already annotated them
-            if kept or any(prev.get(f) not in (None, "", "new", {}) for f in MANUAL_FIELDS):
-                backlog[eid] = {**prev, "occurrences": kept}
-            continue
-        # merge occurrences with those already known (older scans / other agents)
-        merged = {(o["run_id"], o["job_id"]): o for o in kept}
+    for eid in sorted(groups):
+        occ = groups[eid]
+        m = manual.get(eid, {})
+        merged = {}
         for o in occ:
             merged[(o["run_id"], o["job_id"])] = {k: o[k] for k in
                 ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt", "base") if k in o}
@@ -1112,21 +1141,22 @@ def cmd_classify(args):
         cls, why = classify(key, kind, ctx.annotate(occurrences), CFG.get("pr_commit_identity", "sha"), CFG)
         entry = {
             "id": eid, "key": key, "sig": sg, "kind": kind,
-            "component": next((o["component"] for o in occ if o.get("component")), prev.get("component")),
+            "component": next((o["component"] for o in occ if o.get("component")), None),
             "classification": cls, "reason": why,
             "occurrences": occurrences,
-            "links": prev.get("links", []),
-            "fix_check": prev.get("fix_check", {}),
+            "links": m.get("links", []),
         }
         for f in MANUAL_FIELDS:
-            entry[f] = prev.get(f, MANUAL_DEFAULTS.get(f, ""))
+            entry[f] = m.get(f, MANUAL_DEFAULTS.get(f, ""))
+        entry["fix_check"] = fix_check(entry, git, {"regressed_runs": m.get("regressed_runs", [])})
+        if entry["fix_check"].get("regressed_runs"):
+            entry["status"] = "regressed"
         backlog[eid] = entry
-    for e in backlog.values():
-        e.setdefault("fixed_by", {})
-        e.setdefault("board", "")
-        e["fix_check"] = fix_check(e, git, e.get("fix_check") or {})
-        if e["fix_check"].get("regressed_runs"):
-            e["status"] = "regressed"
+    orphans = sorted(set(manual) - set(backlog))
+    if orphans:
+        print(f"warning: {len(orphans)} manual.json ids have no failures.jsonl record (kept in manual.json): "
+              f"{', '.join(orphans[:5])}", file=sys.stderr)
+    save_manual(args, backlog)
     jdump(p(args, "backlog.json"), backlog)
     c = {}
     for e in backlog.values():
@@ -1182,6 +1212,7 @@ def cmd_link(args):
         backlog[key]["links"] = [links[n] for n in sorted(links, reverse=True)][:6]
         print(f"{key}: {len(links)} links", file=sys.stderr)
     jdump(p(args, "backlog.json"), backlog)
+    save_manual(args, backlog)
 
 
 # ---------------------------------------------------------------- report
@@ -1374,6 +1405,10 @@ def cmd_annotate(args):
         e["classification_override"] = args.override
     if args.notes is not None:
         e["notes"] = args.notes
+    if args.append_notes:
+        import datetime as dt
+        line = f"{dt.datetime.now(dt.timezone.utc).date().isoformat()}: {args.append_notes}"
+        e["notes"] = f"{e['notes']}\n{line}" if e.get("notes") else line
     if args.board is not None:
         e["board"] = args.board
     if args.fixed_by is not None or args.fix_commit:
@@ -1389,6 +1424,7 @@ def cmd_annotate(args):
         fb["commits"] = commits
         e["fixed_by"] = fb
     jdump(p(args, "backlog.json"), backlog)
+    save_manual(args, backlog)
     print(f"{hits[0]}: status={e['status']} override={e['classification_override'] or '-'}"
           f"{' fixed_by=#' + str(e['fixed_by']['pr']) if (e.get('fixed_by') or {}).get('pr') else ''}", file=sys.stderr)
 
@@ -1468,6 +1504,7 @@ def cmd_backfill(args):
         e["fixed_by"] = {"pr": pr, "merged_at": date, "commits": {b: sha}}
         print(f"{eid}: fixed_by #{pr} {b}={sha}", file=sys.stderr)
     jdump(p(args, "backlog.json"), backlog)
+    save_manual(args, backlog)
 
 
 # ---------------------------------------------------------------- candidates
@@ -1753,13 +1790,12 @@ def cmd_all(args):
 
 # ---------------------------------------------------------------- rebuild-check
 REBUILD_INPUTS = ("failures.jsonl", "runs.jsonl", "allruns.jsonl", "scan.json", "manual.json")
-# Not rebuildable from the inputs until manual.json holds them (migration phase 1): left out of the comparison.
-REBUILD_SKIP = MANUAL_FIELDS + ("links", "fix_check")
 
 
 def rebuild_diff(src):
     """Rebuild backlog.json of state directory `src` from its inputs only, in an empty temp dir: parse (no cache)
-    + classify, no previous backlog, no --repo. Return the ids whose derived fields differ from src/backlog.json."""
+    + classify, no previous backlog, no --repo. Return the ids that differ from src/backlog.json, plus
+    "manual.json: <id>" for each manual.json id with no failures.jsonl record."""
     import shutil
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -1771,16 +1807,17 @@ def rebuild_diff(src):
         cmd_classify(ns)
         new = jload(os.path.join(tmp, "backlog.json"), {}) or {}
     old = jload(os.path.join(src, "backlog.json"), {}) or {}
+    manual = jload(os.path.join(src, "manual.json"), {}) or {}
 
-    def derived(e):
-        return json.dumps({k: v for k, v in e.items() if k not in REBUILD_SKIP} if e else None,
-                          indent=1, sort_keys=True, ensure_ascii=False)
-    return sorted(i for i in set(old) | set(new) if derived(old.get(i)) != derived(new.get(i)))
+    def dump(e):
+        return json.dumps(e, indent=1, sort_keys=True, ensure_ascii=False)
+    return (sorted(i for i in set(old) | set(new) if dump(old.get(i)) != dump(new.get(i)))
+            + [f"manual.json: {i}" for i in sorted(set(manual) - set(new))])
 
 
 def cmd_rebuild_check(args):
     """Is backlog.json rebuildable from failures/runs/allruns.jsonl + scan.json alone? Prints the differing ids."""
-    missing = [n for n in ("scan.json", "failures.jsonl", "backlog.json") if not os.path.exists(p(args, n))]
+    missing = [n for n in ("scan.json", "failures.jsonl", "backlog.json", "manual.json") if not os.path.exists(p(args, n))]
     if missing:
         raise SystemExit(f"rebuild-check {args.dir}: missing {', '.join(missing)}")
     ids = rebuild_diff(os.path.abspath(args.dir))
@@ -1866,6 +1903,35 @@ def cmd_selftest(args):
         cmd_parse(ns)
         carried = sorted((r["job_id"], r["key"]) for r in
                          (json.loads(l) for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8")))
+    # manual.json: annotate -> manual.json -> classify without backlog.json; a backlog.json-only edit is imported
+    with tempfile.TemporaryDirectory() as fx:
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            for r in (rec(11, "A::t", "boom"), rec(21, "B::t", "boom")):
+                f.write(json.dumps(r) + "\n")
+        jdump(os.path.join(fx, "scan.json"), {})
+        ns = argparse.Namespace(dir=fx, repo=None)
+        cmd_parse(ns)
+        cmd_classify(ns)
+        aid, bid = sorted(jload(os.path.join(fx, "backlog.json")))
+        cmd_annotate(argparse.Namespace(dir=fx, match="^A::t#", status="triaged", owner=None, override=None, notes="n1",
+                                        append_notes="n2", board="fix-1", fixed_by=None, merged_at=None, fix_commit=None,
+                                        all_sigs=False))
+        saved = jload(os.path.join(fx, "manual.json"))
+        os.remove(os.path.join(fx, "backlog.json"))
+        cmd_classify(ns)
+        a_ = jload(os.path.join(fx, "backlog.json"))[aid]
+        round_trip = (sorted(saved) == [aid] and a_["status"] == "triaged" and a_["board"] == "fix-1"
+                      and a_["notes"].startswith("n1\n") and a_["notes"].endswith(": n2"))
+        bl = jload(os.path.join(fx, "backlog.json"))
+        bl[bid]["owner"] = "old script"
+        jdump(os.path.join(fx, "backlog.json"), bl)
+        cmd_classify(ns)
+        imported = (jload(os.path.join(fx, "manual.json")).get(bid) == {"owner": "old script"}
+                    and jload(os.path.join(fx, "backlog.json"))[bid]["owner"] == "old script")
+    cases = dict(cases, manual_json=None)
+    if not (round_trip and imported):
+        failed.append("manual_json")
+        print(f"FAIL manual_json: round trip {round_trip}, backlog.json import {imported}", file=sys.stderr)
     apply_parser_config({})
     want = [(51, "C::t"), (61, "UNATTRIBUTED Unit (8.4)"), (71, "D::t")]
     cases = dict(cases, rebuild_check=None, parse_carry_over=None)
@@ -1979,7 +2045,8 @@ def main():
     a.add_argument("--status", choices=STATUSES)
     a.add_argument("--owner")
     a.add_argument("--override", choices=["", "flaky", "real", "unknown", "infra"])
-    a.add_argument("--notes")
+    a.add_argument("--notes", help="replace the notes")
+    a.add_argument("--append-notes", help="add a line '<UTC date>: <text>' to the notes")
     a.add_argument("--board", help="board record, e.g. fix-12")
     a.add_argument("--fixed-by", help="upstream PR number that fixed it")
     a.add_argument("--merged-at", help="merge date of that PR (ISO 8601)")

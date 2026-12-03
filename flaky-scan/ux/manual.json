@@ -1,0 +1,334 @@
+{
+ "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f": {
+  "board": "ux-05",
+  "fixed_by": {
+   "commits": {
+    "3.x": "ed97b93b7ee"
+   },
+   "merged_at": "2026-09-16T19:36:26Z",
+   "pr": 3881
+  },
+  "notes": "already fixed on 3.x by #3881 (ed97b93b, 2026-09-16): CategoryFactory default code = lowercased Faker name, searched with LIKE %bar% (e.g. \"barton\"), so the \"foo and baz\" row matched. 16 failures predate it; the 3 later ones (09-25, 10-09, 11-28) ran PHP 8.3/8.1 jobs, i.e. 2.x-based PRs (3.x matrix is 8.4/8.5 only); old test still on 2.x (security-only, out of scope). Failing line 43 = old file layout in all 19.",
+  "owner": "ux-05 fixer",
+  "status": "fixed"
+ },
+ "Symfony\\UX\\Css\\Tests\\Reference\\ReferenceDumperTest::testPhpStanReadsTheReference#25841491": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "eef64845"
+   },
+   "merged_at": "2026-11-11T10:19:29+01:00",
+   "pr": 4244
+  },
+  "notes": "PHPStan 2.1.39 (prefer-lowest) exceeds the 60 s Process timeout; fixed upstream #4244 (b80f89be, PHPStan >= 2.3), 0 occurrences after; gate: pass",
+  "status": "fixed"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testNothingOutsideConfigTwigTouchesTwig#263da791": {
+  "classification_override": "real",
+  "notes": "sa/ux-design-tokens PR only; caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\LockIconsCommandTest::testForceImportFoundIcons#854d9dfa": {
+  "notes": "external network: idle timeout on api.iconify.design, 1 occurrence (3.x dev job); gate: fail",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#263da791": {
+  "classification_override": "real",
+  "notes": "perf/icons-template-scan-once PR only (Windows order); caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#b779733e": {
+  "classification_override": "real",
+  "notes": "perf/icons-template-scan-once PR only (Windows dedup); caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testChainLoaderDoesNotScanTheSameTemplateTwice#263da791": {
+  "classification_override": "real",
+  "notes": "perf/icons-template-scan-once PR only; caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testFindsIconNamesAndPrefixLessLocalIcons#263da791": {
+  "classification_override": "real",
+  "notes": "perf/icons-template-scan-once PR only; caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#baf83871": {
+  "board": "ux-02",
+  "notes": "product bug: createFromFormat() without |/! takes the time of a date-only LiveProp format from the clock; a second boundary between the two hydrations fails. Fix branch fix-livecomponent-hydrator-date-clock (clfer/ux-fork).",
+  "owner": "ux-02",
+  "status": "fix-proposed"
+ },
+ "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#fedfb5a4": {
+  "board": "ux-01",
+  "notes": "product bug: Grid cell key ($gridX << 16) | $gridY collides in PHP hash buckets (low bits = gridY), ~12x slower at zoom 8; branch fix-map-grid-clustering-cell-key (clfer/ux-fork)",
+  "owner": "ux-01",
+  "status": "fix-proposed"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Installer\\InstallerTest::testAsksWithTheRewrittenContents#263da791": {
+  "classification_override": "real",
+  "notes": "toolkit-install-dirs PR only, Windows path separators; caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Installer\\SubDirectoryInstallationTest::testEveryReferenceResolvesOnceTheKitIsInstalledInSubDirectories#263da791": {
+  "classification_override": "real",
+  "notes": "toolkit-install-dirs PR only, Windows unresolved references; caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFromGrantsTheSubscribedTopics#263da791": {
+  "classification_override": "real",
+  "notes": "turbo-stream-from-subscribe PR only (extra publish grant); caused by the PR",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\TwigComponent\\Tests\\Unit\\DataCollector\\TwigComponentDataCollectorTest::testLateCollectWithCollectedData#7a2ef224": {
+  "board": "ux-06",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-10-15T21:33:11Z",
+   "pr": 4108
+  },
+  "notes": "already fixed on 3.x by #4108 (usleep(1) between the events, cb495472); failures 2.x only (PHP 8.1), 2.x security-only",
+  "owner": "ux-06 fixer",
+  "status": "wontfix"
+ },
+ "Symfony\\UX\\Upload\\Tests\\Bundle\\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled#263da791": {
+  "classification_override": "unknown",
+  "notes": "sa/ux-upload PR only, test not on 3.x",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles#6a3b58e7": {
+  "classification_override": "unknown",
+  "notes": "sa/ux-upload PR only (Windows), test not on 3.x",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element#970aa571": {
+  "classification_override": "real",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element, even when the user define custom TomSelect plugins#970aa571": {
+  "classification_override": "real",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on an input element#970aa571": {
+  "classification_override": "real",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > default min-characters will always load after first load#970aa571": {
+  "classification_override": "real",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > group related options#970aa571": {
+  "classification_override": "real",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > loads new pages on scroll#970aa571": {
+  "classification_override": "real",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > reloads options on focus when resetOnFocus is enabled#970aa571": {
+  "classification_override": "real",
+  "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#256e1e0f": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "bf9375fd"
+   },
+   "merged_at": "2026-09-19T09:27:33+02:00",
+   "pr": 3888
+  },
+  "notes": "external Google Maps response: test expected the \"Oops\" error text, empty on firefox; fixed upstream #3888 (3882834c, accepts any Google outcome); gate: pass",
+  "status": "fixed"
+ },
+ "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
+  "classification_override": "unknown",
+  "notes": "page.goto 30 s timeout, one PR branch only",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
+  "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles#8db81b86": {
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and fit bounds to marker#8db81b86": {
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f": {
+  "board": "ux-07",
+  "notes": "watch: CI logs (3 chrome-lowest jobs) show the only popup still 'Capital of France×' 5 s after markers.nth(1).click(): Leaflet ignored the click entirely (no preclick, which would close Paris). Not reproduced: 0/80+ on a static harness and 0/160 on the real e2e app (PHP 8.4 Docker, prod assets; Chrome 130 = chrome-lowest; CPU throttle up to 20x; 8 workers on saturated cores). Injections ruled out: slow autopan (Playwright waits for a stable marker); big pan on marker focus (Leaflet 1.9 autoPanOnFocus) gives a different failure (click retargeted to the container, Paris closes, count 0). Remaining Leaflet routes: _isClickDisabled (target inside a popup/control) or _draggableMoved. No upstream fix; PR runs only test affected packages since 6f14354f (10-27), so 'none since 10-22' is weak evidence. Next failure: keep the Playwright trace/video.",
+  "owner": "ux-07 fixer",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#8db81b86": {
+  "classification_override": "unknown",
+  "notes": "page.goto timeout, one PR branch only",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86": {
+  "classification_override": "unknown",
+  "notes": "page.goto timeout, one PR branch only",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark#a4325c4d": {
+  "classification_override": "unknown",
+  "notes": "screenshot diff on 2 PR branches only (Playwright bump, kit change), no retry evidence; likely PR-caused",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)#7a15d8f1": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
+  },
+  "notes": "focus given while popup still visibility:hidden (section 6 focus-vs-visibility-transition family); fixed upstream #4071 (cd46c041, 2026-10-12); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (light)#7a15d8f1": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
+  },
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#a4325c4d": {
+  "notes": "new: screenshot diff passed on Playwright retry, 1 PR-branch occurrence 2026-10-09, none since; cause unconfirmed; gate: pass",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#7a15d8f1": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
+  },
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)#a4325c4d": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
+  },
+  "notes": "sub-pixel text antialias screenshot (see light); fixed upstream #4096 (70c016c6); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (light)#a4325c4d": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
+  },
+  "notes": "sub-pixel text antialias: panel at fractional x (204.156) renders 2 ways, ~118 px diff since Playwright 1.64; fixed upstream #4096 (70c016c6, 2026-10-19), 0 occurrences after; gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (dark)#a4325c4d": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
+  },
+  "notes": "sub-pixel text antialias screenshot; fixed upstream #4096 (70c016c6); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › still opens after being moved in the DOM (light)#a4325c4d": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "1afc7c44"
+   },
+   "merged_at": "2026-10-19T09:17:41+02:00",
+   "pr": 4096
+  },
+  "notes": "sub-pixel text antialias screenshot; fixed upstream #4096 (70c016c6); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup#7a15d8f1": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
+  },
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item#7a15d8f1": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
+  },
+  "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
+  "status": "fixed"
+ },
+ "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › closes on Escape and gives the focus back to the trigger without reopening#7a15d8f1": {
+  "board": "ux-03",
+  "fixed_by": {
+   "commits": {
+    "3.x": "da12c43d169"
+   },
+   "merged_at": "2026-11-28T20:41:44Z",
+   "pr": 4400
+  },
+  "notes": "ux-03: already fixed (test-only) by da12c43d (#4400): Tab was pressed before the panel stopped being visibility:hidden (first frame of the viewport visibility transition), so the link could not take the focus (line 284, not the Escape step). Old test fails 3/5 locally without injection; current test 60/60, and 5/5 with a 300 ms transition-delay injected. 4 of 5 failures provably predate it; the #4400 run (9c91279de6) likely ran an earlier push of that PR. Watch for a failure on a commit containing da12c43d.",
+  "owner": "ux-03",
+  "status": "fixed"
+ },
+ "src/Toolkit/kits/shadcn/navigation-menu/tests/navigation-menu.spec.ts › shadcn/navigation-menu › waits for the open delay before opening on hover#7e61482d": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "2da39997"
+   },
+   "merged_at": "2026-10-12T23:29:28+02:00",
+   "pr": 4071
+  },
+  "notes": "fake clock kept running in real time, delay elapsed between assertions on slow runner; fixed upstream #4071 (cd46c041, clock paused); gate: pass",
+  "status": "fixed"
+ },
+ "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "894e3eb1"
+   },
+   "merged_at": "2026-11-16T07:40:03+01:00",
+   "pr": 4249
+  },
+  "notes": "new: Turbo frame response re-renders the form after the Mercure broadcast, test fills the old form and submits an empty id; fixed upstream #4249 (c4b69f9c, merged 2026-11-16), last 3.x failure 2026-11-15; gate: pass",
+  "status": "fixed"
+ },
+ "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — entity stored as a proxy is broadcast on update#256e1e0f": {
+  "fixed_by": {
+   "commits": {
+    "3.x": "c4b69f9c"
+   }
+  },
+  "notes": "new: same frame-render race (2nd submit before the response renders the id); fixed upstream #4249 (race not reproduced there); 3.x last 2026-11-03; 2026-11-26 6/6 jobs on one PR commit = that PR; gate: pass",
+  "status": "triaged"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_non_interactively#dcedfc4c": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_select_empty#6258af3a": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_with_transport_name_non_interactively#e7d7b700": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type#94b78c8c": {
+  "board": "mb-02",
+  "notes": "watch: environmental. chromedriver never listened on 127.0.0.1:9515 (Panther 'Could not connect to chrome after 30 seconds'); runner's preinstalled Chrome, bdi-downloaded driver, no version-mismatch message; only Panther test in the job. Reopen on repeat, especially with a driver version message.",
+  "owner": "mb-02 fixer",
+  "status": "triaged"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeTestTest::testExecute@it_makes_PantherTestCase_type#cefc7227": {
+  "board": "mb-02",
+  "notes": "watch: environmental. chromedriver started but Chrome failed to launch (SessionNotCreatedException 'chrome not reachable'); runner's preinstalled Chrome, no version-mismatch message. Reopen on repeat.",
+  "owner": "mb-02 fixer",
+  "status": "triaged"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_non_interactively#a8a327f5": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_not_final#87da1d65": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_expression_language_injection#87da1d65": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_multiple_matchers#87da1d65": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_makes_webhook_with_single_matcher#87da1d65": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_rejects_an_invalid_webhook_name_non_interactively#63eaee65": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\Security\\MakeCustomAuthenticatorTest::testExecute@generates_custom_authenticator#7d424470": {
+  "board": "mb-01",
+  "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
+  "owner": "mb-01-fixer",
+  "status": "fix-proposed"
+ }
+}
