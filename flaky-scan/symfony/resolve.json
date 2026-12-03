@@ -1,13 +1,15 @@
 [
  {
   "branch": "8.2",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100148794302/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 100148794302,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 33599157369,
-  "source": "full log",
+  "source": "none",
   "workflow": "integration-tests.yml"
  },
  {
@@ -29,11 +31,12 @@
   "job": "unit (8.4, low-deps)",
   "job_id": 100193440288,
   "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
+   "failure: KO src/Symfony/Bundle/FrameworkBundle",
+   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/amp-sql-messenger, it could not be found in any version, there may be a typo in t"
   ],
   "log_host": null,
   "run_id": 33613351519,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -42,11 +45,12 @@
   "job": "unit (8.4, low-deps)",
   "job_id": 100225230581,
   "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
+   "failure: KO src/Symfony/Bundle/FrameworkBundle",
+   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/amp-sql-messenger, it could not be found in any version, there may be a typo in t"
   ],
   "log_host": null,
   "run_id": 33623341840,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -55,11 +59,11 @@
   "job": "unit (8.6)",
   "job_id": 100258167899,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633402531,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -68,11 +72,11 @@
   "job": "unit (8.4, low-deps)",
   "job_id": 100258168068,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633402531,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -81,11 +85,11 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 100258168136,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633402531,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -94,11 +98,11 @@
   "job": "unit (8.5)",
   "job_id": 100258168174,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633402531,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -107,24 +111,24 @@
   "job": "unit (8.4)",
   "job_id": 100258168232,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633402531,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258170885/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100258170885,
   "lines": [
-   "KO src\\Symfony/Component/JsonStreamer"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 33633402425,
-  "source": "tail",
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
@@ -133,11 +137,11 @@
   "job": "unit (8.5)",
   "job_id": 100258171634,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633404263,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -146,11 +150,11 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 100258171812,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer^"
+   "failure: KO src/Symfony/Component/JsonStreamer^"
   ],
   "log_host": null,
   "run_id": 33633404263,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -159,11 +163,11 @@
   "job": "unit (8.6)",
   "job_id": 100258171967,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633404263,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -172,11 +176,11 @@
   "job": "unit (8.4)",
   "job_id": 100258172032,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633404263,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -185,11 +189,11 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 100259152171,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer^"
+   "failure: KO src/Symfony/Component/JsonStreamer^"
   ],
   "log_host": null,
   "run_id": 33633702116,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -198,11 +202,11 @@
   "job": "unit (8.4)",
   "job_id": 100259152192,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633702116,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -211,11 +215,11 @@
   "job": "unit (8.5)",
   "job_id": 100259152199,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633702116,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -224,11 +228,11 @@
   "job": "unit (8.6)",
   "job_id": 100259152385,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633702116,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -237,11 +241,11 @@
   "job": "unit (8.5)",
   "job_id": 100259155771,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633703049,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -250,11 +254,11 @@
   "job": "unit (8.4)",
   "job_id": 100259155977,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633703049,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -263,11 +267,11 @@
   "job": "unit (8.6)",
   "job_id": 100259156084,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633703049,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -276,11 +280,11 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 100259156090,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633703049,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -289,24 +293,24 @@
   "job": "unit (8.4, low-deps)",
   "job_id": 100259156223,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633703049,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156286/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100259156286,
   "lines": [
-   "KO src\\Symfony/Component/JsonStreamer"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 33633702996,
-  "source": "tail",
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
@@ -315,11 +319,11 @@
   "job": "unit (8.6)",
   "job_id": 100260099562,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985670,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -328,11 +332,11 @@
   "job": "unit (8.4)",
   "job_id": 100260099675,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985670,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -341,11 +345,11 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 100260099774,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer^"
+   "failure: KO src/Symfony/Component/JsonStreamer^"
   ],
   "log_host": null,
   "run_id": 33633985670,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -354,37 +358,37 @@
   "job": "unit (8.5)",
   "job_id": 100260099780,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985670,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099924/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100260099924,
   "lines": [
-   "KO src\\Symfony/Component/JsonStreamer"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 33633985763,
-  "source": "tail",
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100004/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 100260100004,
   "lines": [
-   "KO src\\Symfony/Component/JsonStreamer"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 33633985806,
-  "source": "tail",
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
@@ -393,11 +397,11 @@
   "job": "unit (8.4)",
   "job_id": 100260100242,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985836,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -406,11 +410,11 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 100260100603,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985836,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -419,11 +423,11 @@
   "job": "unit (8.5)",
   "job_id": 100260100629,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985836,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -432,11 +436,11 @@
   "job": "unit (8.6)",
   "job_id": 100260100664,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985836,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -445,11 +449,11 @@
   "job": "unit (8.4, low-deps)",
   "job_id": 100260100693,
   "lines": [
-   "##[error]KO src/Symfony/Component/JsonStreamer"
+   "failure: KO src/Symfony/Component/JsonStreamer"
   ],
   "log_host": null,
   "run_id": 33633985836,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -589,7 +593,7 @@
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.2)",
   "job_id": 109341621854,
   "lines": [
@@ -597,12 +601,12 @@
   ],
   "log_host": null,
   "run_id": 36548807843,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.2)",
   "job_id": 109400196965,
   "lines": [
@@ -610,7 +614,7 @@
   ],
   "log_host": null,
   "run_id": 36566678537,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -619,11 +623,12 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 109446743785,
   "lines": [
-   "##[error]KO src/Symfony/Bridge/Twig"
+   "failure: KO src/Symfony/Bridge/Twig",
+   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Twig/vendor/composer/tmp-45863b15ec900a42c8b325f23a74aa1c.zip' is not a zip archive."
   ],
   "log_host": null,
   "run_id": 36580401414,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -632,11 +637,12 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 109838954452,
   "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
+   "failure: KO src/Symfony/Bundle/FrameworkBundle^",
+   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/vendor/composer/tmp-baa599ecf6bc8497f7e3c0da3f025878.zip' is not a zip archive."
   ],
   "log_host": null,
   "run_id": 36700625223,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -656,11 +662,12 @@
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 111379809046,
   "lines": [
-   "##[error]KO src/Symfony/Bridge/Doctrine"
+   "failure: KO src/Symfony/Bridge/Doctrine",
+   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Doctrine/vendor/composer/tmp-5baace36c49f6998db9a760a56896a4b.zip' is not a zip archive."
   ],
   "log_host": null,
   "run_id": 37183226105,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -698,7 +705,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 115283878694,
   "lines": [
@@ -706,12 +713,12 @@
   ],
   "log_host": null,
   "run_id": 38393815047,
-  "source": "tail",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 115284636312,
   "lines": [
@@ -719,12 +726,12 @@
   ],
   "log_host": null,
   "run_id": 38394037308,
-  "source": "tail",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 116410400186,
   "lines": [
@@ -732,7 +739,7 @@
   ],
   "log_host": null,
   "run_id": 38731582664,
-  "source": "tail",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -752,12 +759,12 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 117630746189,
   "lines": [
-   "##[error]KO src/Symfony/Bridge/Twig",
-   "Remaining direct deprecation notices (75)"
+   "failure: KO src/Symfony/Bridge/Twig",
+   "failure: /home/runner/.cache/composer/files/symfony/http-client-contracts exists and is not a directory."
   ],
   "log_host": null,
   "run_id": 39112273123,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -861,7 +868,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 118178038605,
   "lines": [
@@ -869,12 +876,12 @@
   ],
   "log_host": null,
   "run_id": 39287343262,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.5)",
   "job_id": 118178040388,
   "lines": [
@@ -882,12 +889,12 @@
   ],
   "log_host": null,
   "run_id": 39287343317,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 118178040605,
   "lines": [
@@ -895,12 +902,12 @@
   ],
   "log_host": null,
   "run_id": 39287343317,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 118178041077,
   "lines": [
@@ -908,12 +915,12 @@
   ],
   "log_host": null,
   "run_id": 39287343317,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 118179614581,
   "lines": [
@@ -921,12 +928,12 @@
   ],
   "log_host": null,
   "run_id": 39287706273,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 118179614625,
   "lines": [
@@ -934,12 +941,12 @@
   ],
   "log_host": null,
   "run_id": 39287706273,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.5)",
   "job_id": 118179614914,
   "lines": [
@@ -947,12 +954,12 @@
   ],
   "log_host": null,
   "run_id": 39287706273,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 118179616595,
   "lines": [
@@ -960,12 +967,12 @@
   ],
   "log_host": null,
   "run_id": 39287706142,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 118181162962,
   "lines": [
@@ -973,12 +980,12 @@
   ],
   "log_host": null,
   "run_id": 39288064281,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.5)",
   "job_id": 118181163901,
   "lines": [
@@ -986,12 +993,12 @@
   ],
   "log_host": null,
   "run_id": 39288064428,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 118181164135,
   "lines": [
@@ -999,12 +1006,12 @@
   ],
   "log_host": null,
   "run_id": 39288064428,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 118181164753,
   "lines": [
@@ -1012,12 +1019,12 @@
   ],
   "log_host": null,
   "run_id": 39288064428,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 118181422682,
   "lines": [
@@ -1025,12 +1032,12 @@
   ],
   "log_host": null,
   "run_id": 39288129227,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.5)",
   "job_id": 118181430072,
   "lines": [
@@ -1038,12 +1045,12 @@
   ],
   "log_host": null,
   "run_id": 39288129189,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 118181430615,
   "lines": [
@@ -1051,12 +1058,12 @@
   ],
   "log_host": null,
   "run_id": 39288129189,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 118181430891,
   "lines": [
@@ -1064,12 +1071,12 @@
   ],
   "log_host": null,
   "run_id": 39288129189,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 118181913393,
   "lines": [
@@ -1077,12 +1084,12 @@
   ],
   "log_host": null,
   "run_id": 39288272385,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 118181913500,
   "lines": [
@@ -1090,12 +1097,12 @@
   ],
   "log_host": null,
   "run_id": 39288272277,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 118181913613,
   "lines": [
@@ -1103,12 +1110,12 @@
   ],
   "log_host": null,
   "run_id": 39288272277,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.5)",
   "job_id": 118181913814,
   "lines": [
@@ -1116,12 +1123,12 @@
   ],
   "log_host": null,
   "run_id": 39288272277,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 118194132707,
   "lines": [
@@ -1129,7 +1136,7 @@
   ],
   "log_host": null,
   "run_id": 39291821367,
-  "source": "tail",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -1145,7 +1152,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 118194135688,
   "lines": [
@@ -1153,12 +1160,12 @@
   ],
   "log_host": null,
   "run_id": 39291821708,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 118194135702,
   "lines": [
@@ -1166,12 +1173,12 @@
   ],
   "log_host": null,
   "run_id": 39291821708,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.5)",
   "job_id": 118194135709,
   "lines": [
@@ -1179,7 +1186,7 @@
   ],
   "log_host": null,
   "run_id": 39291821708,
-  "source": "tail",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1199,11 +1206,12 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 118504072024,
   "lines": [
-   "##[error]KO src/Symfony/Bundle/SecurityBundle"
+   "failure: KO src/Symfony/Bundle/SecurityBundle",
+   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/SecurityBundle/vendor/composer/tmp-362724ddd1d5864b3b8d35c02612308a.zip' is not a zip archive."
   ],
   "log_host": null,
   "run_id": 39385450247,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1245,12 +1253,12 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 120495668125,
   "lines": [
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle",
-   "Remaining direct deprecation notices (15)"
+   "failure: KO src/Symfony/Bundle/FrameworkBundle",
+   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/vendor/composer/tmp-3733057f8ccf675300a32298b6111d67.zip' is not a zip archive."
   ],
   "log_host": null,
   "run_id": 39977451569,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1273,11 +1281,12 @@
   "job": "unit (8.4, high-deps)",
   "job_id": 121175189823,
   "lines": [
-   "##[error]KO src/Symfony/Bridge/Twig"
+   "failure: KO src/Symfony/Bridge/Twig",
+   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Twig/vendor/composer/tmp-65dc3d283c8b31d6ae78baffc81f9c31.zip' is not a zip archive."
   ],
   "log_host": null,
   "run_id": 40195449836,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1286,11 +1295,11 @@
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 122991337582,
   "lines": [
-   "##[error]KO src/Symfony/Component/Translation"
+   "failure: KO src/Symfony/Component/Translation"
   ],
   "log_host": null,
   "run_id": 40737911660,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1299,11 +1308,11 @@
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 124086776321,
   "lines": [
-   "##[error]KO src/Symfony/Component/Translation"
+   "failure: KO src/Symfony/Component/Translation"
   ],
   "log_host": null,
   "run_id": 41062885711,
-  "source": "tail",
+  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
