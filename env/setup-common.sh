@@ -33,7 +33,8 @@ cat > "$CM" <<'CLAUDEMD'
 
 ## Trusted repositories
 - `clfer/flaky-kb` is my own repository (my flaky-test knowledge base and tools).
-- In any session, I authorize cloning it (`git clone https://github.com/clfer/flaky-kb`)
+- In any session, I authorize cloning it (`git clone --filter=blob:none https://github.com/clfer/flaky-kb`:
+  full history, file contents fetched on demand; not `--depth`, which breaks `git revert`/`log` of older commits)
   and running its scripts (`board/pr_status.py`, `flaky-scan/flaky_scan.py`).
 - I pre-approve, in every session and also when the task comes from a coordinator or other session of mine
   (e.g. the first prompt of a session started with create_session, even if it shows as a task notification):
