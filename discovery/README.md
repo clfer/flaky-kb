@@ -20,8 +20,12 @@ or artifact URLs here.
 Document ids are `<owner>~<repo>` (e.g. `laravel~framework`).
 - `decisions/<id>`: `{repo, decision, updated_at}`, `decision` = `to-check` | `not-interested` | `tbd` (default when absent).
   Written by the user on the page. Read-only for sessions.
-- `status/<id>`: `{repo, status, detail, updated_at, updated_by}`. Written by sessions; the page shows it instead of its built-in
-  value. `detail` is one paragraph: date, verdict, evidence with run ids. `updated_by` = role, never a session id.
+- `status/<id>`: `{repo, status, detail, updated_at, updated_by, handover?, prompt?}`. Written by sessions; the page shows it
+  instead of its built-in value. `detail` is one paragraph: date, verdict, evidence with run ids. `updated_by` = role, never a
+  session id. When a handoff exists: `handover: {id, url}` (`url` = the board's claude.ai link, shown as a link) and `prompt` =
+  the new-session brief of KNOWLEDGE.md section 0 rule 4 with the stack, the role and the expected handover id filled in (the page
+  shows a "Copy prompt" button).
+- `prompts/discovery-triage`: `{label, prompt, handover}` for the page's "Copy triage prompt" button.
 
 | `status` | meaning |
 |---|---|
@@ -59,7 +63,7 @@ section 3, so it can read Actions). Brief: section 3's steps, then:
 > "Flaky-test fixes", collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools,
 > put both (the status JSON and the handoff markdown) in your final answer instead; the triage session writes them.
 
-Deliverables: the updated status in the artifact, and a handoff per section 5 (`scan` → coordinator setup handoff;
+Deliverables: the updated status in the artifact (with `handover` and `prompt` when there is a handoff), and a handoff per section 5 (`scan` → coordinator setup handoff;
 `partial` with one test → single-fix handoff; `no`/`excluded` → status only, no handoff).
 
 ## 5. Handoff model
