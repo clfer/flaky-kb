@@ -9,6 +9,21 @@
   "notes": "coordinator 2026-12-02: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern), same 7.4 Windows all-extensions lowest-php job; 3 hits 09-27..11-09, all before #68270 (11-19); skipped",
   "status": "fixed"
  },
+ "Symfony\\Bridge\\Twig\\Tests\\Extension\\HttpFoundationExtensionTest::testSignUrl#5dd6fe88": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bridge\\Twig\\Tests\\Extension\\HttpFoundationExtensionTest::testSignUrlRequiresAUriSigner#56b6f698": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bridge\\Twig\\Tests\\Extension\\HttpFoundationExtensionTest::testSignUrlRequiresAnAbsoluteUrl#b60e472c": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6": {
   "board": "fix-13",
   "fixed_by": {
@@ -18,11 +33,283 @@
   "notes": "coordinator 2026-12-02: HttpKernel Tests/Fixtures/var removal race, fix-13 (#68497; 8.x merge-up pending getVarDir() fix); last PR hit 10-23; skipped",
   "status": "fixed"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testMessengerRedispatchAndServiceCallMessagesRequireSignature#eb32efd2": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 4 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testRateLimiterAnchorAtRequiresMonthlyOrYearlyInterval#6abd586c": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testRateLimiterAnchorAtRequiresMonthlyOrYearlyInterval#e2611f2e": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testRateLimiterBuilderThrowsWhenLockIsNotConfigured#33422f3b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testRateLimiterBuilderThrowsWhenLockIsNotConfigured#72cff7ff": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testSecretsDecryptionEnvVarWithInvalidCharacters#7c838b78": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testTheSectionPoolsAreRegisteredAlongsideTheirSection#c070a267": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testWebhookSignatureFormatNeedsANewEnoughComponent#33422f3b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#2eb7fae0": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 4 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testSecretsDecryptionEnvVarWithInvalidCharacters#7c838b78": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testTheSectionPoolsAreRegisteredAlongsideTheirSection#c070a267": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testWebhookSignatureFormatNeedsANewEnoughComponent#33422f3b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ApiAttributesTest::testErrorIsServedAsProblemDocument#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 22 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ConfigDebugCommandTest::testDumpThrowsExceptionWhenDefaultConfigFallbackIsImpossible#198a2e7d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ConfigDebugCommandTest::testDumpThrowsExceptionWhenDefaultConfigFallbackIsImpossible#4c55c62c": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\ContainerDebugCommandTest::testDescribeServiceWithEnvClosureArguments#f1a21a8d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 25 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testRead#d9ad2347": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses#d9ad2347": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWrite#d9ad2347": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\MessengerTest::testAssertQueuedMessageCountRejectsAnUnknownMessageClass#7fe7bdf2": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\MessengerTest::testGetMessengerTransportRequiresAConfiguredTransport#c32c005a": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\MessengerTest::testGetMessengerTransportRequiresAnInMemoryTransport#c32c005a": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\RoutingConditionServiceTest::testDeprecatedAttributeStillTagsTheService#ff17c858": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\TypeInfoTest::testComponent#d9ad2347": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\UidTest::testArgumentValueResolverDisabled#b1e6e399": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\UidTest::testArgumentValueResolverEnabled#b1e6e399": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\Security\\Factory\\OidcLoginFactoryTest::testAllowsHttpProviderUriForLocalDevelopment#df6bfa2f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testNoTokenExtractorsConfiguredShouldFail#8e1efbe4": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testNoTokenExtractorsConfiguredShouldFail#a9fa9cb1": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testNoTokenHandlerConfiguredShouldFail#8e1efbe4": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testNoTokenHandlerConfiguredShouldFail#a9fa9cb1": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#5b473cfc": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#5b473cfc": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#5b473cfc": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\LoginLinkAuthenticationTest::testUsedLoginLinksAreForgottenWhenTheKernelIsShutDown#331d70a5": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 6 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testStartRouteRedirectsToTheProvider#59185595": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsNotRenewedWithoutTheOption#59185595": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsRenewedOnALazyFirewall#59185595": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsRenewedOnTheNextRequest#59185595": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheUserIsLoggedOutOnALazyFirewallWhenTheProviderRejectsTheRefreshToken#59185595": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheUserIsLoggedOutWhenTheProviderRejectsTheRefreshToken#59185595": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityRoutingIntegrationTest::testInvalidIpsInAccessControl#198a2e7d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\AssetMapper\\Tests\\Factory\\CachedMappedAssetFactoryTest::testAssetCacheFreshnessIsNotMemoizedInDebugMode#9388e36c": {
+  "classification_override": "real",
+  "fixed_by": {
+   "commits": {
+    "6.4": "54339961ce9"
+   },
+   "merged_at": "2026-11-10T02:05:35+01:00",
+   "pr": 68056
+  },
+  "notes": "2026-12-03 triage: as on push: deterministic in high-deps (test backdated the cache file but not its meta file, since #67960); fixed by #68056 (14a3de636, 2026-11-10 00:40Z); all 4 failing SHAs predate it; no recurrence after",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Cache\\Tests\\Adapter\\ArrayAdapterTest::testGetValuesWithNamedClosure#27ffe96b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
   "board": "fix-40",
   "notes": "fix-40: same mechanism as fix #3 (time() read after dumpFile() set the meta mtime; 1 s over-backdating). Test-only: #[Group(time-sensitive)] on 8.2, branch fix-config-same-second-before-load. Deterministic repro: repro/config-same-second-before-load.",
   "owner": "symfony fixer fix-40",
   "status": "fix-proposed"
+ },
+ "Symfony\\Component\\Config\\Tests\\Resource\\FileResourceTest::testIsFreshComparesContentWhenModifiedInSameSecondAsLoaded#428cefb5": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 22 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Config\\Tests\\Resource\\FileResourceTest::testIsFreshWhenModifiedInSameSecondAfterBeingLoaded#85e519b5": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 22 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Console\\Tests\\ApplicationTest::testNestedApplicationLeavesTheExitToTheOuterApplication#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\DependencyInjection\\Tests\\CrossCheckTest::testYamlCrossCheck#9e8f98f3": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 20 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\ButtonTest::testSetParentOnSubmittedButton#c640f119": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\EmptyDataGuessingTest::testAnEmptyPropertyPathIsRejectedByThePropertyPathItself#38bd3a1f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\Extension\\HttpFoundation\\HttpFoundationRequestHandlerTest::testRequestShouldBeInstanceOfRequest#3032dda6": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\Extension\\HttpFoundation\\HttpFoundationRequestHandlerTest::testRequestShouldNotBeNull#3032dda6": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\NativeRequestHandlerTest::testRequestShouldBeNull#3032dda6": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c": {
   "board": "fix-39",
@@ -62,6 +349,11 @@
   "owner": "fix-38 fixer",
   "status": "fix-proposed"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
+  "classification_override": "flaky",
+  "notes": "2026-12-03 triage: AmpHttpClient test server \"did not listen on port\" on Windows x86 (2 PR branches, 11-14..15); likely the start-up timeout family of fix-17 (#68183, #68211); watch",
+  "status": "triaged"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
   "board": "fix-39",
   "notes": "Client stall >= 0.5 s merges <1><2> in one read (repro/amp-seek-async-stream: 0.48 s pass, 0.52 s fail). Test-only fix on 8.2: fread($stream, 3) (branch fix-amp-seek-async-stream-chunks), green; drops only the incidental seek-laziness check (stated in the PR).",
@@ -84,9 +376,129 @@
   "notes": "coordinator 2026-12-02: Windows timeout race, covered by fix-01 (#68316) and fix-16 (#68514); last PR hit 10-02; skipped",
   "status": "fixed"
  },
+ "Symfony\\Component\\HttpFoundation\\Tests\\InputBagTest::testFilterArrayWithNullOnFailure#a8d28965": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpFoundation\\Tests\\ParameterBagTest::testFilterArrayWithNullOnFailure#a8d28965": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\CacheWarmer\\SerializeControllerResultCacheWarmerTest::testWarmUpResolvesTheReturnTypeOfTheControllersWhoseResultIsStreamedWithoutMapping#58675804": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RateLimitValueResolverTest::testRejectedRequestNeverCallsTheController#b632611e": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\LockAttributeListenerTest::testKernelRejectsAConcurrentRequestBeforeResolvingItsArguments#61eee106": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
+  "classification_override": "flaky",
+  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted#9388e36c": {
+  "classification_override": "flaky",
+  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\ValidateRequestListenerTest::testListenerThrowsWhenMainRequestHasInconsistentClientIps#f2f98815": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\SubRequestHandlerTest::testUntrustedHeadersAreRemoved#c070a267": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\HttpKernelTest::testHandleWhenNoControllerIsFound#fa5cdbf4": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\HttpKernelTest::testInconsistentClientIpsOnMainRequests#c78546d4": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamerBundleTest::testNothingIsRegisteredWhenDisabled#aa5c903b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamerBundleTest::testTheDefaultOptionsAreForwarded#aa5c903b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamerBundleTest::testTheStreamReaderUsesTheAutoconfiguredTransformers#aa5c903b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamerBundleTest::testTheStreamWriterUsesTheAutoconfiguredTransformers#aa5c903b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamerBundleTest::testTheStreamableClassesAreWarmedUp#aa5c903b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamerBundleTest::testTypeInfoIsReportedAsRequired#aa5c903b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\KeyManagement\\Bridge\\DoctrineDbal\\Tests\\DataKeyStoreTest::testARowCopiedUnderAFreshReferenceNoLongerUnwraps#22140093": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\KeyManagement\\Tests\\DependencyInjection\\KeyManagementBundleExtensionTest::testDoctrineDbalTypesEncryptWithTheDefaultClientWithoutAStore#6424c77f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\KeyManagement\\Tests\\DependencyInjection\\KeyManagementBundleExtensionTest::testDoctrineDbalTypesWithoutAStoreNorADefaultClientAreRefused#05435ecf": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Lock\\Tests\\DependencyInjection\\LockBundleExtensionTest::testLockFromARootLevelDsn#a2c407b3": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved#96a8ca66": {
   "notes": "coordinator 2026-12-02: 1 PR hit (11-09, re-run pass), sibling InTurn #f2a26e13 cause unconfirmed; gate not met, watch",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Mailer\\Bridge\\Cloudflare\\Tests\\Transport\\CloudflareApiTransportTest::testToString#6472241f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Mailer\\Tests\\MailerTest::testSendingRawMessages#f99740cb": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Mailer\\Tests\\Transport\\AbstractTransportTest::testNotRenderedTemplatedEmail#f99740cb": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84": {
   "board": "fix-29",
@@ -105,9 +517,90 @@
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent#ed00ea84": {
   "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped"
  },
+ "Symfony\\Component\\Messenger\\Bridge\\Beanstalkd\\Tests\\Transport\\BeanstalkdSenderTest::testTubeStampIsKeptByAnOutbox#85c87808": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 4 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\ConnectionTest::testConnectionFailureDoesNotExposeCredentialsInTrace#77ede551": {
+  "classification_override": "real",
+  "fixed_by": {
+   "commits": {
+    "7.4": "431c4e122"
+   },
+   "merged_at": "2026-11-01T22:02:43+01:00",
+   "pr": 67767
+  },
+  "notes": "2026-12-03 triage: as on push: Real break: test added 11-01 by 53cacc731; phpredis getLastError() throws after failed connect; fixed by #67767 (b1c64ae3e), on 7.4 via 431c4e122 (11-01 23:26); failing SHAs predate it; no recurrence",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisReceiverTest::testItRejectsAStreamEntryThatIsNotAMessengerEnvelope#8131baff": {
+  "classification_override": "real",
+  "fixed_by": {
+   "commits": {
+    "7.4": "431c4e122"
+   },
+   "merged_at": "2026-11-01T21:35:39+01:00",
+   "pr": 67758
+  },
+  "notes": "2026-12-03 triage: as on push: Real break: test added 11-01 by 230e6f4ad (#67754) used PhpSerializer, broke with high-deps messenger; fixed by #67758 (5cd796c0e, serializer mock), on 7.4 via 431c4e122; failing SHAs predate it; no recurrence",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testClaimThatCannotBeRetrievedIsRetriedThenSentToTheFailureTransport#13d47fa0": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\MessengerBundleTest::testAMissingDeduplicationLockFactoryIsReported#d04adec2": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\Stamp\\DelayStampTest::testDelayUntil#4af63f9c": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "4158d9717"
+   },
+   "merged_at": "2026-11-06T08:53:48Z",
+   "pr": 67895
+  },
+  "notes": "2026-12-03 triage: as on push: DST fall-back hour (-3570000 vs 30000); already fixed upstream by #67895 (b50d46e1f, @time() + time-sensitive), 7.4 via 4158d9717 (11-06); failing SHAs predate it; old test fails in the DST repro, current passes (fix-25)",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\Transport\\Serialization\\SerializerTest::testDecodingFailsWithAStampHeaderThatIsNotAStamp#a192b1f7": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a": {
   "notes": "coordinator 2026-12-02: already transient-on-windows upstream (push note); last PR hit 09-21; skipped",
   "status": "wontfix"
+ },
+ "Symfony\\Component\\Scheduler\\Tests\\Trigger\\PeriodicalTriggerTest::testRelativeDatesAreResolvedWithTheClock#331d70a5": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 13 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
+  "classification_override": "flaky",
+  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
+  "status": "fix-proposed"
+ },
+ "Symfony\\Component\\Semaphore\\Tests\\DependencyInjection\\SemaphoreBundleExtensionTest::testSemaphoreFromARootLevelDsn#a2c407b3": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Serializer\\Tests\\DependencyInjection\\SerializerPassTest::testNamedSerializerMimeMessageNormalizersDoNotShareState#629eefbd": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 4 consecutive runs)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Translation\\Tests\\Util\\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles#7a2ef224": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Uid\\Tests\\Factory\\UuidFactoryTest::testCreateTimed#ecfb8bba": {
   "board": "fix-37",
@@ -118,6 +611,76 @@
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl#208314a1": {
   "notes": "coordinator 2026-12-02: live example.com, fixed upstream by 35bbda97f (2026-10-25); last PR hit 10-26 (head predates); skipped",
   "status": "fixed"
+ },
+ "Symfony\\Component\\Webhook\\Tests\\WebhookBundleTest::testIncomingWebhooksReachTheirConsumer#25dfcbeb": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Webhook\\Tests\\WebhookBundleTest::testNothingIsRegisteredWhenDisabled#25dfcbeb": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Webhook\\Tests\\WebhookBundleTest::testWebhooksAreSentWithSignedHeaders#25dfcbeb": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#00bf89f3": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#20f14ff3": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2b37a391": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#50fc1b1e": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#5d1e6f10": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#97839e26": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#98530c00": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#aab8f763": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#c459b38f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#ede0505c": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#f7ee040d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
  },
  "UNATTRIBUTED Integration (8.1)#40b9188f": {
   "notes": "2026-12-03: apt 503 on security.ubuntu.com (infra); no test attributable",

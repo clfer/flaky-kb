@@ -14,5 +14,25 @@
  "Symfony\\AI\\Platform\\Tests\\StructuredOutput\\ResponseFormatFactoryTest::testCreate#263da791": {
   "classification_override": "unknown",
   "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+ },
+ "UNATTRIBUTED Integration / Demo#40b9188f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: resolve found only notices in the annotations (1 full log, nothing extracted); each job is on its own PR branch, once: caused by that PR, not a candidate",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Integration / Examples / PHP 8.2 / Symfony 7.4.*#40b9188f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: resolve found only notices in the annotations (1 full log, nothing extracted); each job is on its own PR branch, once: caused by that PR, not a candidate",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Integration / Examples / PHP 8.5#40b9188f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: resolve found only notices in the annotations (1 full log, nothing extracted); each job is on its own PR branch, once: caused by that PR, not a candidate",
+  "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests / Integration / Demo (no-dev)#40b9188f": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: resolve found only notices in the annotations (1 full log, nothing extracted); each job is on its own PR branch, once: caused by that PR, not a candidate",
+  "status": "not-flaky"
  }
 }

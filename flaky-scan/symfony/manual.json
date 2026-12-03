@@ -251,6 +251,11 @@
   "owner": "scan",
   "status": "not-flaky"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testTranslatorDefaultPathContainingAPercentSign#aa6a5d28": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testValidationPaths#b779733e": {
   "classification_override": "unknown",
   "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
@@ -303,6 +308,11 @@
   "classification_override": "real",
   "notes": "real — 2026-11-25 security release merge (07:11Z, all branches); deterministic on every job of the same commits; green on the next pushes; not flaky",
   "owner": "scan",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testTranslatorDefaultPathContainingAPercentSign#aa6a5d28": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testValidationPaths#b779733e": {
@@ -669,6 +679,11 @@
   "owner": "scan",
   "status": "fixed"
  },
+ "Symfony\\Component\\AssetMapper\\Tests\\Compressor\\ChainCompressorTest::testCompress#d80a5975": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\AssetMapper\\Tests\\Factory\\CachedMappedAssetFactoryTest::testAssetCacheFreshnessIsNotMemoizedInDebugMode#9388e36c": {
   "classification_override": "real",
   "fixed_by": {
@@ -724,6 +739,11 @@
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
+ },
+ "Symfony\\Component\\Cache\\Tests\\Adapter\\ArrayAdapterTest::testGetValuesWithNamedClosure#27ffe96b": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\ChainAdapterLazyGhostTest::testGetItem#8464a1bf": {
   "fixed_by": {
@@ -1219,6 +1239,21 @@
   "notes": "series: PHP 8.6 curl change, unit (8.6) 3 branches 2026-09-23; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testGzipBroken#bd9eb971": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testNoPrivateNetworkWithResolveAndRedirect#152a7cc0": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testOnProgressError#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPause#6a3b58e7": {
   "notes": "single Curl testPause timing on Windows all-ext; gate: fail",
   "status": "triaged"
@@ -1349,6 +1384,11 @@
   "classification_override": "real",
   "notes": "real — 2026-11-25 security release merge (07:11Z, all branches); deterministic on every job of the same commits; green on the next pushes; not flaky",
   "owner": "scan",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\Response\\TransportResponseTraitTest::testDecompressionBombIsRejected#152a7cc0": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\CacheWarmer\\CacheWarmerAggregateTest::testWarmupReadsTheDeprecationLogWithoutInstantiatingObjects#f05ef4b9": {
@@ -1554,6 +1594,11 @@
   "owner": "scan",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testProjectDirContainingAPercentSign#6495539a": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted#1a70fb86": {
   "classification_override": "real",
   "fixed_by": {
@@ -1574,6 +1619,16 @@
    }
   ],
   "notes": "analyst 11-27: REJECT, real and fixed: PropertyInfoBundle does not register the PHPStan extractor when phpstan/phpdoc-parser is only a dev dependency (component installed alone, high-deps), so the generic Envelope-of.string definition is missing. Fixed by #68484 (2d64381a22, 8.2, 2026-11-27); failing sha ae0a0c11d2 predates it.",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamWriterTest::testThrowWhenEncodeErrorWithSpecialCharactersInType#bb478bd4": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\KeyManagement\\Bridge\\DoctrineDbal\\Tests\\DataKeyStoreTest::testARowCopiedUnderAFreshReferenceNoLongerUnwraps#22140093": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky; likely: also on 6 PR branches 10-26..27 only",
   "status": "not-flaky"
  },
  "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#67fbc46b": {
@@ -1621,6 +1676,11 @@
   "notes": "already fixed upstream, test-only, by 6a86df90c (10-22: testSetExpiration TTL 1 s -> 10 s); all failing SHAs predate it; 0 in 519 Windows 7.4/8.2 runs after (fix-24)",
   "owner": "fix-24",
   "status": "fixed"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#0796db64": {
+  "classification_override": "flaky",
+  "notes": "2026-12-03 triage: likely the FlockStoreRemoveOnReleaseTest process-timing family (siblings #f2a26e13 triaged, #96a8ca66 watch); 2 commits on 8.2 the same day; watch",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#f2a26e13": {
   "notes": "FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass",
@@ -2995,6 +3055,11 @@
   "owner": "symfony fixer fix-35",
   "status": "triaged"
  },
+ "Symfony\\Component\\Translation\\Tests\\Util\\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles#7a2ef224": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
   "notes": "single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass",
   "status": "triaged"
@@ -3011,6 +3076,26 @@
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
   "notes": "FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#1ce74cb1": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2b37a391": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#50fc1b1e": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#b02d6bdd": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
+  "status": "not-flaky"
  },
  "TIMEOUT src/Symfony/Bridge/Doctrine#56d3c949": {
   "links": [

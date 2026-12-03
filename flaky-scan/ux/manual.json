@@ -79,6 +79,11 @@
   "notes": "turbo-stream-from-subscribe PR only (extra publish grant); caused by the PR",
   "status": "triaged"
  },
+ "Symfony\\UX\\TwigComponent\\Tests\\Integration\\ComponentFactoryTest::testTwigComponentServiceTagWithoutKeyButCollissionCausesAnException#9cb54801": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
  "Symfony\\UX\\TwigComponent\\Tests\\Unit\\DataCollector\\TwigComponentDataCollectorTest::testLateCollectWithCollectedData#7a2ef224": {
   "board": "ux-06",
   "fixed_by": {
@@ -331,10 +336,70 @@
   "notes": "page.goto timeout, one PR branch only",
   "status": "triaged"
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/comment-box dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/comment-box light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/wysiwyg-editor dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/wysiwyg-editor light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark#a4325c4d": {
   "classification_override": "unknown",
   "notes": "screenshot diff on 2 PR branches only (Playwright bump, kit change), no retry evidence; likely PR-caused",
   "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/textarea dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/textarea light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/form/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/form/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)#7a15d8f1": {
   "fixed_by": {
@@ -416,6 +481,11 @@
   },
   "notes": "sub-pixel text antialias screenshot; fixed upstream #4096 (70c016c6); gate: pass",
   "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/interactions.spec.ts › every interactive recipe has an interaction spec#12959bb2": {
+  "classification_override": "real",
+  "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
+  "status": "not-flaky"
  },
  "src/Toolkit/kits/shadcn/combobox/tests/combobox.spec.ts › shadcn/combobox › gives the focus back to the button of a popup#7a15d8f1": {
   "fixed_by": {
