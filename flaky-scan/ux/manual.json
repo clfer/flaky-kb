@@ -100,6 +100,158 @@
   "notes": "sa/ux-upload PR only (Windows), test not on 3.x",
   "status": "triaged"
  },
+ "UNATTRIBUTED Lint bootstrap#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED Lint common#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED Lint flowbite-4#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED Lint shadcn#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED UX Upload PHP E2E#40b9188f": {
+  "notes": "2026-12-03: resolve: full log gone (gh logs HTTP 410), no annotations; unattributable",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED browser (1/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (2/4)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (2/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (3/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (4/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (5/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (6/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (7/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED browser (8/8)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED encore / js-packages#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED encore / php-vendor#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED js#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED php (8.4, 7.4.*)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED php (8.4, 7.4.*, windows-latest)#40b9188f": {
+  "notes": "2026-12-03: resolve: Windows composer install failures (codeload write / rename), infra\n2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable\n2026-12-03: resolve: Windows composer install failures (codeload write / rename), infra",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED php (8.4, 8.1.*)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED php (8.4, lowest)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED php (8.4, stable)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED php (8.5, 8.1.*)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED php (8.5, 8.1.*, windows-latest)#40b9188f": {
+  "notes": "2026-12-03: resolve: Windows composer install failures (codeload write / rename), infra\n2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable\n2026-12-03: resolve: Windows composer install failures (codeload write / rename), infra",
+  "status": "wontfix"
+ },
+ "UNATTRIBUTED php (8.5, stable)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED php (dev, 8.5)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED rsbuild / js-packages#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED rsbuild / php-vendor#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED smoke#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED test (7.4, chrome-latest)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED test (7.4, chrome-lowest)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED test (7.4, firefox-latest)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED test (8.0)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED test (8.1, chrome-latest)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED test (8.1, chrome-lowest)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED test (8.1, firefox-latest)#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED vite / js-packages#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
+ "UNATTRIBUTED vite / php-vendor#40b9188f": {
+  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
+  "status": "triaged"
+ },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element#970aa571": {
   "classification_override": "real",
   "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",

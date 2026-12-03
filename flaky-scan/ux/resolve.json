@@ -1,0 +1,1726 @@
+[
+ {
+  "branch": "sa/ux-upload",
+  "fetch": "gh api repos/symfony/ux/actions/jobs/99317830388/logs failed: gh: Server Error (HTTP 410)",
+  "job": "UX Upload PHP E2E",
+  "job_id": 99317830388,
+  "lines": [
+   "unattributed (log truncated)"
+  ],
+  "log_host": null,
+  "run_id": 33334121019,
+  "source": "none",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "dependabot/github_actions/github-actions-45ec9c34e0",
+  "fetch": null,
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 101307154135,
+  "lines": [
+   "warning: command pnpm store prune exits with code 127"
+  ],
+  "log_host": null,
+  "run_id": 33966386882,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-image",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 101331044323,
+  "lines": [
+   "failure: KO Image/src/Bridge/Glide"
+  ],
+  "log_host": null,
+  "run_id": 33975366611,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 102109211363,
+  "lines": [
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
+  "log_host": null,
+  "run_id": 34240527382,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-calendar",
+  "fetch": null,
+  "job": "php (8.4, 7.4.*, windows-latest)",
+  "job_id": 102528883659,
+  "lines": [
+   "failure: KO Toolkit"
+  ],
+  "log_host": null,
+  "run_id": 34370118239,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-calendar",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 102528883935,
+  "lines": [
+   "failure: KO Toolkit"
+  ],
+  "log_host": null,
+  "run_id": 34370118239,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "ux-disclose",
+  "fetch": null,
+  "job": "php (8.4, lowest)",
+  "job_id": 102832166709,
+  "lines": [
+   "failure: KO Disclose"
+  ],
+  "log_host": null,
+  "run_id": 34465243245,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "ux-disclose",
+  "fetch": null,
+  "job": "test (8.1, chrome-lowest)",
+  "job_id": 102832167960,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-bc900d95513"
+  ],
+  "log_host": null,
+  "run_id": 34465243323,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-disclose",
+  "fetch": null,
+  "job": "test (7.4, chrome-latest)",
+  "job_id": 102832168075,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-bc900d95513"
+  ],
+  "log_host": null,
+  "run_id": 34465243323,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-disclose",
+  "fetch": null,
+  "job": "test (8.1, chrome-latest)",
+  "job_id": 102832168100,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-bc900d95513"
+  ],
+  "log_host": null,
+  "run_id": 34465243323,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-disclose",
+  "fetch": null,
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 102832168238,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-bc900d95513"
+  ],
+  "log_host": null,
+  "run_id": 34465243323,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-disclose",
+  "fetch": null,
+  "job": "test (8.1, firefox-latest)",
+  "job_id": 102832168276,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-bc900d95513"
+  ],
+  "log_host": null,
+  "run_id": 34465243323,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-disclose",
+  "fetch": null,
+  "job": "test (7.4, firefox-latest)",
+  "job_id": 102832168431,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-bc900d95513"
+  ],
+  "log_host": null,
+  "run_id": 34465243323,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-inspector",
+  "fetch": null,
+  "job": "test (7.4, chrome-latest)",
+  "job_id": 103610815956,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
+  "log_host": null,
+  "run_id": 34715098175,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-inspector",
+  "fetch": null,
+  "job": "test (8.1, firefox-latest)",
+  "job_id": 103610816065,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
+  "log_host": null,
+  "run_id": 34715098175,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-inspector",
+  "fetch": null,
+  "job": "test (7.4, firefox-latest)",
+  "job_id": 103610816090,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
+  "log_host": null,
+  "run_id": 34715098175,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-inspector",
+  "fetch": null,
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 103610816094,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
+  "log_host": null,
+  "run_id": 34715098175,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-inspector",
+  "fetch": null,
+  "job": "test (8.1, chrome-lowest)",
+  "job_id": 103610816100,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
+  "log_host": null,
+  "run_id": 34715098175,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "ux-inspector",
+  "fetch": null,
+  "job": "test (8.1, chrome-latest)",
+  "job_id": 103610816171,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-14812a7685506570d44129dfed0a780d218253a53cdb74dec19cd30dcca82c97-94983e47fb40a38c5454372d25b9596d7d1d5cc21e68bf7f3e4860350c21d6de-a6912dbbac3",
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded."
+  ],
+  "log_host": null,
+  "run_id": 34715098175,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "feat/toolkit-component-dir",
+  "fetch": null,
+  "job": "test (7.4, firefox-latest)",
+  "job_id": 106066156121,
+  "lines": [
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 35506132294,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "feat/baseline-tooling",
+  "fetch": null,
+  "job": "php (8.4, stable)",
+  "job_id": 106737553759,
+  "lines": [
+   "failure: KO Map/src/Bridge/Google",
+   "failure: \"/home/runner/work/ux/ux/src/Map/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 35725348470,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "ux-image",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*)",
+  "job_id": 107389801868,
+  "lines": [
+   "failure: KO Image/src/Bridge/Glide",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 35922553014,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "ux-image",
+  "fetch": null,
+  "job": "php (8.5, stable)",
+  "job_id": 107389801929,
+  "lines": [
+   "failure: KO Image/src/Bridge/Glide",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 35922553014,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "ux-image",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 107389802007,
+  "lines": [
+   "failure: KO Image/src/Bridge/Glide"
+  ],
+  "log_host": null,
+  "run_id": 35922553014,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "ux-image",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 107389802116,
+  "lines": [
+   "failure: KO Image/src/Bridge/Glide",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 35922553014,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "agents-skills-refresh",
+  "fetch": null,
+  "job": "php (8.4, stable)",
+  "job_id": 107840330414,
+  "lines": [
+   "failure: KO Turbo",
+   "failure: \"/home/runner/work/ux/ux/src/TwigComponent/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36061214433,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "backport-release-sh-2.x",
+  "fetch": null,
+  "job": "test (8.0)",
+  "job_id": 108237793353,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-bc6226b7c07625d94db0aeb5fe45d9d4c879bbaf220f226ed3ae32ee12d5393c, another job may be creating this cache.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36185516242,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "harden-npm-release-2.x",
+  "fetch": null,
+  "job": "test (8.0)",
+  "job_id": 108245234015,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-bc6226b7c07625d94db0aeb5fe45d9d4c879bbaf220f226ed3ae32ee12d5393c, another job may be creating this cache.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36187759459,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "conflict-asset-mapper-8.2",
+  "fetch": null,
+  "job": "test (8.0)",
+  "job_id": 108252935450,
+  "lines": [
+   "warning: Failed to save: Unable to reserve cache with key pnpm-cache-Linux-x64-bc6226b7c07625d94db0aeb5fe45d9d4c879bbaf220f226ed3ae32ee12d5393c, another job may be creating this cache.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36190111730,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "feat-request-should-send",
+  "fetch": null,
+  "job": "php (8.5, stable)",
+  "job_id": 108444016789,
+  "lines": [
+   "failure: KO Map/src/Bridge/Google",
+   "failure: \"/home/runner/work/ux/ux/src/Map/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36256446324,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "vite / js-packages",
+  "job_id": 108564026020,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36299362145,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "rsbuild / js-packages",
+  "job_id": 108564026051,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36299362145,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "encore / js-packages",
+  "job_id": 108564026074,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36299362145,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (8.5, stable)",
+  "job_id": 108564026387,
+  "lines": [
+   "failure: KO Css",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36299362143,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 108564026398,
+  "lines": [
+   "failure: KO Css",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36299362143,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 108564026416,
+  "lines": [
+   "failure: KO Css"
+  ],
+  "log_host": null,
+  "run_id": 36299362143,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*)",
+  "job_id": 108564026435,
+  "lines": [
+   "failure: KO Css",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36299362143,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "?",
+  "fetch": null,
+  "job": "smoke",
+  "job_id": 109284287073,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36530951752,
+  "source": "annotations",
+  "workflow": "?"
+ },
+ {
+  "branch": "?",
+  "fetch": null,
+  "job": "smoke",
+  "job_id": 109330581051,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36545436051,
+  "source": "annotations",
+  "workflow": "?"
+ },
+ {
+  "branch": "toolkit-shadcn-slider-track-focus",
+  "fetch": null,
+  "job": "test (8.1, chrome-lowest)",
+  "job_id": 109552131453,
+  "lines": [
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36611016859,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "toolkit-spec-bootstrap-modal",
+  "fetch": null,
+  "job": "php (8.4, 7.4.*, windows-latest)",
+  "job_id": 109552368363,
+  "lines": [
+   "failure: KO Turbo",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Turbo/vendor/composer/tmp-9f81b1e4e6890bff9c5cb6be4880a184.zip: Failed to open stream: Permission denied"
+  ],
+  "log_host": null,
+  "run_id": 36611085434,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "toolkit-spec-bootstrap-modal",
+  "fetch": null,
+  "job": "php (8.4, lowest)",
+  "job_id": 109552368507,
+  "lines": [
+   "failure: KO React",
+   "failure: \"/home/runner/work/ux/ux/src/StimulusBundle/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36611085434,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "toolkit-spec-bootstrap-navs-tabs",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 109552402490,
+  "lines": [
+   "failure: KO Chartjs",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Chartjs/vendor/composer/tmp-e47f2b4899d39496dc8a67cd67453360.zip: Failed to open stream: Permission denied"
+  ],
+  "log_host": null,
+  "run_id": 36611095246,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "toolkit-spec-common-tooltip",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 109552537623,
+  "lines": [
+   "failure: KO Image",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Image/vendor/composer/tmp-71b81f2564c1349f749a73bd4ce5586e.zip: Failed to open stream: Permission denied",
+   "failure: KO Cropperjs",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Cropperjs/vendor/composer/tmp-ac84eb9e8dbd53b40ac099f4b0a9b0c4.zip: Failed to open stream: Permission denied",
+   "warning: Back off 29.822 seconds before retry.",
+   "warning: Failed to download action 'codeload.github.com'. Error: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected"
+  ],
+  "log_host": null,
+  "run_id": 36611134045,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "toolkit-spec-shadcn-dialog",
+  "fetch": null,
+  "job": "php (8.4, 7.4.*, windows-latest)",
+  "job_id": 109552746904,
+  "lines": [
+   "failure: KO Turbo",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Turbo/vendor/composer/tmp-d22df354f12d99c10557f1f304924f5f.zip: Failed to open stream: Permission denied",
+   "failure: KO Image",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Image/vendor/composer/tmp-30d2233a464845c85f600b38a4f060fc.zip: Failed to open stream: Permission denied"
+  ],
+  "log_host": null,
+  "run_id": 36611195322,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "toolkit-spec-shadcn-hover-card",
+  "fetch": null,
+  "job": "php (8.4, 7.4.*, windows-latest)",
+  "job_id": 109552809594,
+  "lines": [
+   "failure: KO Chartjs",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Chartjs/vendor/composer/tmp-ed0adde24765dfa89eaac42401f1c708.zip: Failed to open stream: Permission denied"
+  ],
+  "log_host": null,
+  "run_id": 36611212988,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "toolkit-spec-shadcn-questionnaire",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 109552888809,
+  "lines": [
+   "failure: KO Dropzone",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Dropzone/vendor/composer/tmp-1b6c5e8d71c41c71914ad80388d3c4c0.zip: Failed to open stream: Permission denied",
+   "failure: KO Autocomplete",
+   "failure: The \"codeload.github.com\" file could not be written to D:\\a\\ux\\ux\\src\\Autocomplete/vendor/composer/tmp-f79ba1e9566aa861e516364d19a8cbc5.zip: Failed to open stream: Permission denied"
+  ],
+  "log_host": null,
+  "run_id": 36611235987,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 109575640830,
+  "lines": [
+   "failure: KO Pagination",
+   "failure: \"/home/runner/work/ux/ux/src/LiveComponent/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36617933541,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "toolkit-shadcn-alert-dialog-reconnect",
+  "fetch": null,
+  "job": "browser (2/4)",
+  "job_id": 110385697079,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36867243835,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "php (8.4, stable)",
+  "job_id": 110587702843,
+  "lines": [
+   "failure: KO Pagination",
+   "failure: \"/home/runner/work/ux/ux/src/LiveComponent/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 36927308597,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint shadcn",
+  "job_id": 111635904133,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37270369785,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint common",
+  "job_id": 111635904136,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37270369785,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint bootstrap",
+  "job_id": 111635904138,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37270369785,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint flowbite-4",
+  "job_id": 111635904220,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37270369785,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint common",
+  "job_id": 111638241404,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37271146496,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint bootstrap",
+  "job_id": 111638241422,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37271146496,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint flowbite-4",
+  "job_id": 111638241450,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37271146496,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "feat/toolkit-shadcn-toast",
+  "fetch": null,
+  "job": "Lint shadcn",
+  "job_id": 111638241462,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37271146496,
+  "source": "annotations",
+  "workflow": "toolkit-lint-kits.yaml"
+ },
+ {
+  "branch": "perf/twig-component-embedded-parent-template",
+  "fetch": null,
+  "job": "php (8.4, lowest)",
+  "job_id": 112530434954,
+  "lines": [
+   "failure: KO Notify",
+   "failure: copy(/home/runner/.cache/composer/files/symfony/dependency-injection/d44025a4f72cf4bb50bd823b6a2b20a1e00ddccd.zip): Failed to open stream: No such file or directory",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37539896096,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "encore / js-packages",
+  "job_id": 113360593836,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728231,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "vite / php-vendor",
+  "job_id": 113360593918,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728231,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "encore / php-vendor",
+  "job_id": 113360594153,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728231,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "rsbuild / js-packages",
+  "job_id": 113360594177,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728231,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "vite / js-packages",
+  "job_id": 113360594185,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728231,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "rsbuild / php-vendor",
+  "job_id": 113360594319,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728231,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "test (8.1, chrome-lowest)",
+  "job_id": 113360604799,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728533,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "test (8.1, chrome-latest)",
+  "job_id": 113360605242,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728533,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "test (7.4, chrome-latest)",
+  "job_id": 113360605323,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728533,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "test (7.4, firefox-latest)",
+  "job_id": 113360605353,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728533,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 113360605432,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728533,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "claude/mercurebundle-0-6-support-bbeb01",
+  "fetch": null,
+  "job": "test (8.1, firefox-latest)",
+  "job_id": 113360605475,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37791728533,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "feat/router-component",
+  "fetch": null,
+  "job": "php (8.4, stable)",
+  "job_id": 113762404589,
+  "lines": [
+   "failure: KO Router",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37913009590,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/router-component",
+  "fetch": null,
+  "job": "php (8.5, stable)",
+  "job_id": 113762404853,
+  "lines": [
+   "failure: KO Router",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37913009590,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/router-component",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 113762404880,
+  "lines": [
+   "failure: KO Router",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 37913009590,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "icons-javascript",
+  "fetch": null,
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 114800174577,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38246082523,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "icons-javascript",
+  "fetch": null,
+  "job": "test (8.1, chrome-latest)",
+  "job_id": 114800174740,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38246082523,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "icons-javascript",
+  "fetch": null,
+  "job": "test (7.4, firefox-latest)",
+  "job_id": 114800174743,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38246082523,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "icons-javascript",
+  "fetch": null,
+  "job": "test (8.1, chrome-lowest)",
+  "job_id": 114800174846,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38246082523,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "icons-javascript",
+  "fetch": null,
+  "job": "test (8.1, firefox-latest)",
+  "job_id": 114800174914,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38246082523,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "icons-javascript",
+  "fetch": null,
+  "job": "test (7.4, chrome-latest)",
+  "job_id": 114800174960,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38246082523,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "browser (2/4)",
+  "job_id": 114814658836,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38250330197,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (8.4, 7.4.*, windows-latest)",
+  "job_id": 114814659040,
+  "lines": [
+   "failure: KO Toolkit"
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*)",
+  "job_id": 114814659060,
+  "lines": [
+   "failure: KO Toolkit",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 114814659140,
+  "lines": [
+   "failure: KO Toolkit"
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (8.4, 7.4.*)",
+  "job_id": 114814659172,
+  "lines": [
+   "failure: KO Toolkit",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (8.4, stable)",
+  "job_id": 114814659195,
+  "lines": [
+   "failure: KO Toolkit",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (8.5, stable)",
+  "job_id": 114814659231,
+  "lines": [
+   "failure: KO Toolkit",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 114814659272,
+  "lines": [
+   "failure: KO Toolkit",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-newline-after-closing-tag",
+  "fetch": null,
+  "job": "php (8.4, 8.1.*)",
+  "job_id": 114814659322,
+  "lines": [
+   "failure: KO Toolkit",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38250330226,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "php (8.4, lowest)",
+  "job_id": 115194792252,
+  "lines": [
+   "failure: KO Turbo",
+   "failure: \"/home/runner/work/ux/ux/src/TwigComponent/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38367117912,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "test (8.1, firefox-latest)",
+  "job_id": 116302248943,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38698975115,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "perf/live-component-doctrine-hydration-manager",
+  "fetch": null,
+  "job": "test (8.1, chrome-lowest)",
+  "job_id": 116657358279,
+  "lines": [
+   "warning: Error: Unable to locate executable file: pnpm. Please verify either the file path exists or the file can be found within a directory specified by the PATH environment variable. Also check the file mode to verify",
+   "failure: TypeError: terminated",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38803227306,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "perf/scope-live-component-listeners",
+  "fetch": null,
+  "job": "encore / php-vendor",
+  "job_id": 116657379558,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38803233347,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "perf/scope-live-component-listeners",
+  "fetch": null,
+  "job": "vite / php-vendor",
+  "job_id": 116657380097,
+  "lines": [
+   "failure: TypeError: terminated",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38803233347,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "perf/scope-live-component-listeners",
+  "fetch": null,
+  "job": "rsbuild / php-vendor",
+  "job_id": 116657380289,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38803233347,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "perf/scope-live-component-listeners",
+  "fetch": null,
+  "job": "encore / js-packages",
+  "job_id": 116834251952,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38858185263,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "perf/scope-live-component-listeners",
+  "fetch": null,
+  "job": "encore / php-vendor",
+  "job_id": 116834252092,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38858185263,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "perf/live-component-lazy-deterministic-id-reset",
+  "fetch": null,
+  "job": "encore / js-packages",
+  "job_id": 116834392679,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38858232376,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "perf/live-component-lazy-deterministic-id-reset",
+  "fetch": null,
+  "job": "encore / php-vendor",
+  "job_id": 116834392909,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 38858232376,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "pagination-uid-cursor",
+  "fetch": null,
+  "job": "php (8.4, stable)",
+  "job_id": 118131808439,
+  "lines": [
+   "failure: KO Pagination",
+   "failure: \"/home/runner/work/ux/ux/src/LiveComponent/composer.json\" does not contain valid JSON Parse error on line 1:  ^ Expected one of: 'STRING', 'NUMBER', 'NULL', 'TRUE', 'FALSE', '{', '['",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 39273539428,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "perf/scope-live-component-listeners",
+  "fetch": null,
+  "job": "js",
+  "job_id": 120652261478,
+  "lines": [
+   "failure: TypeError: terminated",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 40023007327,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/toolkit-common-sortable",
+  "fetch": null,
+  "job": "browser (8/8)",
+  "job_id": 120929739531,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 40113441457,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "move-tooling-dev-dependencies-to-root",
+  "fetch": null,
+  "job": "test (7.4, chrome-lowest)",
+  "job_id": 122143006199,
+  "lines": [
+   "warning: No files were found with the provided path: apps/e2e/var/log/. No artifacts will be uploaded.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 40490501977,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "rsbuild / js-packages",
+  "job_id": 124567422691,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 41211544711,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "encore / js-packages",
+  "job_id": 124567422755,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 41211544711,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "vite / js-packages",
+  "job_id": 124567422788,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 41211544711,
+  "source": "annotations",
+  "workflow": "app-bundler.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (8.5, stable)",
+  "job_id": 124567455977,
+  "lines": [
+   "failure: KO Css",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 41211544726,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*, windows-latest)",
+  "job_id": 124567455989,
+  "lines": [
+   "failure: KO Css"
+  ],
+  "log_host": null,
+  "run_id": 41211544726,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (8.5, 8.1.*)",
+  "job_id": 124567456051,
+  "lines": [
+   "failure: KO Css",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 41211544726,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "feat/ux-css",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 124567456128,
+  "lines": [
+   "failure: KO Css",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 41211544726,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "sync-translations-script",
+  "fetch": null,
+  "job": "php (8.4, 8.1.*)",
+  "job_id": 127996739563,
+  "lines": [
+   "failure: KO Autocomplete",
+   "failure: '/home/runner/work/ux/ux/src/Autocomplete/vendor/composer/tmp-34dd643570fba2de06c06601f1e3857d.zip' is a corrupted zip archive (0 bytes), try again.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42248415137,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (2/8)",
+  "job_id": 128684015910,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (7/8)",
+  "job_id": 128684016123,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (1/8)",
+  "job_id": 128684016143,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (5/8)",
+  "job_id": 128684016161,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (3/8)",
+  "job_id": 128684016190,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (4/8)",
+  "job_id": 128684016203,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (6/8)",
+  "job_id": 128684016233,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "css-mergeable-classes",
+  "fetch": null,
+  "job": "browser (8/8)",
+  "job_id": 128684016267,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42465523107,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "browser (8/8)",
+  "job_id": 129033606477,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 42579175318,
+  "source": "annotations",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 132597778630,
+  "lines": [
+   "failure: KO Autocomplete",
+   "failure: '/home/runner/work/ux/ux/src/Autocomplete/vendor/composer/tmp-c46fa03c7b0a4318db821aa18b1e0d24.zip' is a corrupted zip archive (0 bytes), try again.",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 43644045165,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "php (8.5, stable)",
+  "job_id": 132622594907,
+  "lines": [
+   "failure: KO Autocomplete",
+   "failure: '/home/runner/work/ux/ux/src/Autocomplete/vendor/composer/tmp-a23b7cc799694b3afdf0287e7ec46498.zip' is not a valid zip archive, got error code: 35",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 43652084233,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "twig-component-mount-without-accessor",
+  "fetch": null,
+  "job": "test (7.4, firefox-latest)",
+  "job_id": 132960919783,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 43762716251,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "twig-component-faster-attributes",
+  "fetch": null,
+  "job": "test (7.4, chrome-latest)",
+  "job_id": 133135897534,
+  "lines": [
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 43818485164,
+  "source": "annotations",
+  "workflow": "browser-tests.yml"
+ },
+ {
+  "branch": "sa/ux-upload",
+  "fetch": null,
+  "job": "php (8.4, 7.4.*, windows-latest)",
+  "job_id": 133153217005,
+  "lines": [
+   "failure: KO Autocomplete",
+   "failure: rename(C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.org/provider-phpunit~php-invoker.json960f4c73ff.tmp,C:/Users/runneradmin/AppData/Local/Composer/repo/https---repo.packagist.org/prov"
+  ],
+  "log_host": null,
+  "run_id": 43823932124,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": null,
+  "job": "php (dev, 8.5)",
+  "job_id": 133628680702,
+  "lines": [
+   "failure: KO Autocomplete",
+   "failure: '/home/runner/work/ux/ux/src/Autocomplete/vendor/composer/tmp-b73377fde1d491d2844cb64a1d48b1ff.zip' is not a valid zip archive, got error code: 35",
+   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
+  ],
+  "log_host": null,
+  "run_id": 43961141930,
+  "source": "annotations",
+  "workflow": "unit-tests.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": "gh api ok",
+  "job": "browser (3/8)",
+  "job_id": 136170502307,
+  "lines": [],
+  "log_host": null,
+  "run_id": 44701432397,
+  "source": "full log",
+  "workflow": "app-toolkit.yaml"
+ }
+]
