@@ -42,4 +42,6 @@ cat > "$CM" <<'CLAUDEMD'
   `add_repo` for clfer/flaky-kb with access "push", and pushing commits to its `main` branch
   (`git pull --rebase origin main` on rejection; `--force-with-lease` only as KNOWLEDGE.md §0 allows).
   This approval covers clfer/flaky-kb only, no other repository.
+- In a clfer/flaky-kb checkout, work on `main`: run `git checkout -B main origin/main` first, even if the session
+  started on a generated `claude/*` branch, and never push that `claude/*` branch.
 CLAUDEMD
