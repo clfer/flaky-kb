@@ -14,15 +14,18 @@ or artifact URLs here.
 - Contributors = distinct commit-author emails on the default branch, bots excluded, from a commits-only clone
   (`git clone --bare --filter=tree:0`; `git log --format=%aE | sort -fu`). People with several emails count more than once;
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
-- The artifact shows the top 25 by stars and the top 25 by contributors (39 repos).
+- The artifact lists the top 25 by stars and the top 25 by contributors (39 repos) plus symfony/ux, symfony/maker-bundle and
+  api-platform/core, on one page: one collapsible group per status (tracked, worth a scan, partial, to check, tbd, checked: no,
+  not scannable, not interested), each sorted by stars.
 
 ## 2. Artifact data (db of "PHPUnit repos to scan")
 Document ids are `<owner>~<repo>` (e.g. `laravel~framework`).
 - `decisions/<id>`: `{repo, decision, updated_at}`, `decision` = `to-check` | `not-interested` | `tbd` (default when absent).
-  Written by the user on the page. Read-only for sessions.
+  Written by the user on the page. Read-only for sessions. Only an `unchecked` repo shows it: the page groups it under "to check",
+  "not interested" or "tbd".
 - `status/<id>`: `{repo, status, detail, updated_at, updated_by, handover?, prompt?}`. Written by sessions; the page shows it
   instead of its built-in value. `detail` is one paragraph: date, verdict, evidence with run ids. `updated_by` = role, never a
-  session id. When a handoff exists: `handover: {id, url}` (`url` = the board's claude.ai link, shown as a link) and `prompt` =
+  session id. When a handoff exists: `handover: {id, url}` (`url` = the board's claude.ai link; the page links to `<url>#<id>`) and `prompt` =
   the new-session brief of KNOWLEDGE.md section 0 rule 4 with the stack, the role and the expected handover id filled in (the page
   shows a "Copy prompt" button).
 - `prompts/discovery-triage`: `{label, prompt, handover}` for the page's "Copy triage prompt" button.
@@ -34,7 +37,7 @@ Document ids are `<owner>~<repo>` (e.g. `laravel~framework`).
 | `partial` | some evidence, too thin for a stack: one fix (single-fix handoff) or more log reading needed |
 | `no` | failures are infrastructure or deterministic |
 | `excluded` | not scannable: skeleton, the test tool itself, rewritten history, CI outside GitHub Actions |
-| `unchecked` | no check yet (the page then shows the user's decision buttons) |
+| `unchecked` | no check yet: the page groups it by the user's decision, with a button to move it |
 
 ## 3. The 90-day check (read-only, ~$0.03 per repo)
 `create_session` with `source_url` = the upstream repo, `sparse_checkout_paths: [".github"]`, `clone_depth: 1`,
