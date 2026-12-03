@@ -4,26 +4,28 @@
 Other repositories use their own state directory (--dir) whose scan.json sets "repo" and,
 optionally, a "parser" block (see PARSER_OPTIONS); without them the symfony/symfony behaviour is unchanged.
 
-Pipeline (each step reads/writes files under --dir, so any agent can resume):
+Pipeline (each step reads/writes files under --dir, so any agent can resume; derived files go to the
+git-ignored <dir>/out/, inputs and manual.json are committed):
 
   collect      gh API  -> cache/runs, cache/jobs, cache/logs   (needs `gh` with repo read access)
   ingest-mcp   GitHub MCP JSON dumps -> same cache             (for agents that only have MCP tools)
   parse        cache/logs -> failures.jsonl + runs.jsonl       (pure, offline; keeps records of jobs not in cache;
-                                                               never reads backlog.json)
-  classify     failures.jsonl + manual.json -> backlog.json + manual.json   (offline; --repo checks fixes;
-               manual fields edited in backlog.json by an older script are imported and printed)
-  link         backlog.json + `gh api search/issues` -> backlog.json links (cached in cache/search)
-  report       backlog.json -> BACKLOG.md                      (pure, offline)
+                                                               never reads the backlog)
+  classify     failures.jsonl + manual.json -> out/backlog.json + out/STAMP   (offline; --repo checks fixes)
+  link         `gh api search/issues` -> manual.json links (cached in cache/search)
+  report       out/backlog.json -> out/BACKLOG.md              (pure, offline)
   resolve      UNATTRIBUTED jobs: tail -> annotations -> full log -> none (RESOLVE.md)
-  candidates   backlog.json -> candidates/*.md + candidates/README.md (one brief per open flaky candidate)
+  candidates   out/backlog.json -> out/candidates/*.md + README.md (one brief per open flaky candidate)
+  annotate     manual fields -> manual.json (+ out/backlog.json)
   seen         "run already classified? / error already seen? / already fixed?" lookups
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   all          parse + classify + report + candidates
-  rebuild-check  backlog.json rebuilt from failures/runs/allruns.jsonl + scan.json alone (temp dir) == committed?
+  rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
+Readers of out/backlog.json re-classify first when out/STAMP (hash of the inputs + this script) is stale.
 
 Determinism: no wall-clock in outputs, every list is sorted, the time window is
 an explicit --since/--until, and network results are cached on disk, so the same
-cache always produces byte-identical failures.jsonl / backlog.json / BACKLOG.md.
+cache always produces byte-identical failures.jsonl and out/ files.
 Stdlib only (Python >= 3.9).
 """
 from __future__ import annotations
@@ -133,6 +135,46 @@ RETRIED_REASON = "passed on Playwright retry (listed as flaky)"
 # ---------------------------------------------------------------- helpers
 def p(args, *parts):
     return os.path.join(args.dir, *parts)
+
+
+def outp(args, *parts):
+    """Derived files (backlog.json, BACKLOG.md, candidates/): git-ignored <dir>/out/, rebuilt from the inputs."""
+    return p(args, "out", *parts)
+
+
+STAMP_INPUTS = ("failures.jsonl", "runs.jsonl", "allruns.jsonl", "scan.json", "manual.json")
+LEGACY_DERIVED = ("backlog.json", "BACKLOG.md", "candidates")
+
+
+def inputs_hash(args):
+    """sha1 of the inputs of out/backlog.json and of this script (a code change can change the classification)."""
+    import hashlib
+    h = hashlib.sha1()
+    for path in [p(args, n) for n in STAMP_INPUTS] + [os.path.abspath(__file__)]:
+        h.update(os.path.basename(path).encode() + b"\0")
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                h.update(f.read())
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def write_stamp(args):
+    os.makedirs(outp(args), exist_ok=True)
+    with open(outp(args, "STAMP"), "w", encoding="utf-8") as f:
+        f.write(inputs_hash(args) + "\n")
+
+
+def ensure_out(args):
+    """Re-classify when out/backlog.json is missing or older than the inputs (STAMP differs)."""
+    try:
+        with open(outp(args, "STAMP"), encoding="utf-8") as f:
+            fresh = f.read().strip() == inputs_hash(args) and os.path.exists(outp(args, "backlog.json"))
+    except OSError:
+        fresh = False
+    if not fresh:
+        print("out/ is missing or older than the inputs: running classify first", file=sys.stderr)
+        cmd_classify(argparse.Namespace(**{**vars(args), "repo": None}))
 
 
 def jdump(path, data):
@@ -1095,29 +1137,10 @@ def save_manual(args, backlog):
     jdump(p(args, "manual.json"), manual)
 
 
-def import_backlog_edits(args, manual):
-    """Manual fields edited in backlog.json by a script older than manual.json win: copy them into `manual`
-    and print each difference. Returns the number of entries imported."""
-    n = 0
-    for eid, e in sorted((migrate_legacy(jload(p(args, "backlog.json"), {}) or {})).items()):
-        m = manual_of(e)
-        if m != manual.get(eid, {}):
-            print(f"import from backlog.json: {eid}: {json.dumps(manual.get(eid, {}), sort_keys=True, ensure_ascii=False)}"
-                  f" -> {json.dumps(m, sort_keys=True, ensure_ascii=False)}", file=sys.stderr)
-            if m:
-                manual[eid] = m
-            else:
-                manual.pop(eid, None)
-            n += 1
-    return n
-
-
 def cmd_classify(args):
-    """failures.jsonl + manual.json -> backlog.json (+ manual.json). No previous backlog is read, except to import
-    manual edits that a script older than manual.json made in backlog.json."""
+    """failures.jsonl + manual.json -> out/backlog.json (+ manual.json: regressed status). No previous backlog is read."""
     recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
     manual = jload(p(args, "manual.json"), {}) or {}
-    import_backlog_edits(args, manual)
     git = Git(args.repo) if getattr(args, "repo", None) else None
     groups = {}
     for r in recs:
@@ -1157,7 +1180,8 @@ def cmd_classify(args):
         print(f"warning: {len(orphans)} manual.json ids have no failures.jsonl record (kept in manual.json): "
               f"{', '.join(orphans[:5])}", file=sys.stderr)
     save_manual(args, backlog)
-    jdump(p(args, "backlog.json"), backlog)
+    jdump(outp(args, "backlog.json"), backlog)
+    write_stamp(args)
     c = {}
     for e in backlog.values():
         k = e.get("classification_override") or e.get("classification")
@@ -1185,7 +1209,8 @@ def search_terms(entry):
 
 
 def cmd_link(args):
-    backlog = jload(p(args, "backlog.json"), {})
+    ensure_out(args)
+    backlog = jload(outp(args, "backlog.json"), {})
     todo = [k for k, e in sorted(backlog.items())
             if (e.get("classification_override") or e.get("classification")) in args.classes
             and (args.refresh or not e.get("links"))
@@ -1211,8 +1236,9 @@ def cmd_link(args):
                                            "matched": term}
         backlog[key]["links"] = [links[n] for n in sorted(links, reverse=True)][:6]
         print(f"{key}: {len(links)} links", file=sys.stderr)
-    jdump(p(args, "backlog.json"), backlog)
+    jdump(outp(args, "backlog.json"), backlog)
     save_manual(args, backlog)
+    write_stamp(args)
 
 
 # ---------------------------------------------------------------- report
@@ -1221,7 +1247,8 @@ def md(s):
 
 
 def cmd_report(args):
-    backlog = jload(p(args, "backlog.json"), {})
+    ensure_out(args)
+    backlog = jload(outp(args, "backlog.json"), {})
     order = {"flaky": 0, "unknown": 1, "infra": 2, "real": 3}
     rows = sorted(backlog.values(), key=lambda e: (
         order.get(e.get("classification_override") or e["classification"], 9),
@@ -1230,7 +1257,7 @@ def cmd_report(args):
     out = [f"# Flaky test backlog — {REPO}", "",
            f"Window: {meta.get('since', '?')} → {meta.get('until', '?')} · workflows: "
            f"{', '.join(meta.get('workflows', WORKFLOWS))} · events: {', '.join(meta.get('events', ['push']))}",
-           "", "Generated by `flaky_scan.py report` from `backlog.json` (do not edit this file; edit backlog.json manual fields).",
+           "", "Generated by `flaky_scan.py report` from `out/backlog.json` (do not edit this file; set manual fields with `annotate`).",
            "", "| # | test / signature | sig | class | why | occ | branches | jobs | first excerpt | runs | links | status |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, e in enumerate(rows, 1):
@@ -1250,9 +1277,9 @@ def cmd_report(args):
             " ".join(f"#{l['number']}{'(PR)' if l['pr'] else ''}" for l in e.get("links", [])[:4]) or "—",
             md(e.get("status", "new")) + md(fixed) + (f" — {md(e['notes'])}" if e.get("notes") else ""),
         ))
-    with open(p(args, "BACKLOG.md"), "w", encoding="utf-8") as f:
+    with open(outp(args, "BACKLOG.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    print(f"wrote {p(args, 'BACKLOG.md')} ({len(rows)} rows)", file=sys.stderr)
+    print(f"wrote {outp(args, 'BACKLOG.md')} ({len(rows)} rows)", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- resolve (truncated logs)
@@ -1387,7 +1414,8 @@ def cmd_resolve(args):
 
 
 def cmd_annotate(args):
-    backlog = jload(p(args, "backlog.json"), {})
+    ensure_out(args)
+    backlog = jload(outp(args, "backlog.json"), {})
     hits = [k for k in sorted(backlog) if re.search(args.match, k)]
     if len(hits) > 1 and args.all_sigs:
         for h in hits:
@@ -1423,8 +1451,9 @@ def cmd_annotate(args):
             commits[b] = sha[:11]
         fb["commits"] = commits
         e["fixed_by"] = fb
-    jdump(p(args, "backlog.json"), backlog)
+    jdump(outp(args, "backlog.json"), backlog)
     save_manual(args, backlog)
+    write_stamp(args)
     print(f"{hits[0]}: status={e['status']} override={e['classification_override'] or '-'}"
           f"{' fixed_by=#' + str(e['fixed_by']['pr']) if (e.get('fixed_by') or {}).get('pr') else ''}", file=sys.stderr)
 
@@ -1442,7 +1471,8 @@ def entry_line(e):
 
 def cmd_seen(args):
     """Answer: run already classified? / error already seen? / already fixed?"""
-    backlog = jload(p(args, "backlog.json"), {}) or {}
+    ensure_out(args)
+    backlog = jload(outp(args, "backlog.json"), {}) or {}
     ledger = load_ledger(args)
     if args.run:
         r = ledger.get(args.run)
@@ -1475,7 +1505,8 @@ FIX_NOTE = re.compile(r"(?:[Ff]ixed (?:in CI )?by|merged on \S+ by) #(\d+)")
 def cmd_backfill(args):
     """Fill fixed_by {pr, merged_at, commits{branch: sha}} from "fixed by #NNNN" notes, using the
     merge commit found with `git log --first-parent --grep` on the lowest branch of an upstream clone."""
-    backlog = jload(p(args, "backlog.json"), {}) or {}
+    ensure_out(args)
+    backlog = jload(outp(args, "backlog.json"), {}) or {}
     branches = sorted({o["branch"] for e in backlog.values() for o in e["occurrences"]} | set(args.branches),
                       key=lambda b: (branch_version(b), b))
     found = {}
@@ -1503,8 +1534,9 @@ def cmd_backfill(args):
         b, sha, date = found[pr]
         e["fixed_by"] = {"pr": pr, "merged_at": date, "commits": {b: sha}}
         print(f"{eid}: fixed_by #{pr} {b}={sha}", file=sys.stderr)
-    jdump(p(args, "backlog.json"), backlog)
+    jdump(outp(args, "backlog.json"), backlog)
     save_manual(args, backlog)
+    write_stamp(args)
 
 
 # ---------------------------------------------------------------- candidates
@@ -1670,13 +1702,14 @@ def single_branch_noise(items, green_after_rerun, min_branches):
 
 
 def cmd_candidates(args):
-    backlog = jload(p(args, "backlog.json"), {}) or {}
+    ensure_out(args)
+    backlog = jload(outp(args, "backlog.json"), {}) or {}
     kb = kb_patterns(args.kb or default_kb())
     scan = jload(p(args, "scan.json"), {}) or {}
     out_of_scope = tuple(scan.get("out_of_scope_branches", []))
     days = int(scan.get("stale_single_days") or 0)
     waiting = waiting_for_repeat(backlog, out_of_scope, kb, days, scan.get("until") or "")
-    outdir = p(args, "candidates")
+    outdir = outp(args, "candidates")
     os.makedirs(outdir, exist_ok=True)
     written, index = set(), []
     items = []
@@ -1703,7 +1736,7 @@ def cmd_candidates(args):
         tp = test_path(e["key"])
         lines = [
             f"# {e['key']}", "",
-            "<!-- generated by flaky_scan.py candidates; do not edit: change backlog.json with `annotate` -->", "",
+            "<!-- generated by flaky_scan.py candidates; do not edit: set manual fields with `annotate` (manual.json) -->", "",
             "| field | value |", "|---|---|",
             f"| test | `{md(e['key'])}` |",
             f"| signature | `{e['sig']}` (entry id `{md(eid)}`) |",
@@ -1756,7 +1789,7 @@ def cmd_candidates(args):
            + (f" Out-of-scope branches (scan.json): {', '.join(out_of_scope)}." if out_of_scope else "")
            + (f" Not listed, no file: {len(noise)} entries whose test class + signature failed on fewer than {min_br} "
               "branches and never in a run that passed on re-run (scan.json `candidate_min_branches`; on PR runs, "
-              "the PR's own bugs). See BACKLOG.md for them." if noise else ""), "",
+              "the PR's own bugs). See ../BACKLOG.md for them." if noise else ""), "",
            "| file | test | sig | class | status | branches | occ | last seen | board |", "|---|---|---|---|---|---|---|---|---|"]
     def row(fname, e, cls, branches, occ, _):
         return (f"| [{fname}]({fname}) | `{md(e['key'].split(chr(92))[-1])}` | {e['sig']} | {cls} | {e.get('status', 'new')} "
@@ -1794,7 +1827,7 @@ REBUILD_INPUTS = ("failures.jsonl", "runs.jsonl", "allruns.jsonl", "scan.json", 
 
 def rebuild_diff(src):
     """Rebuild backlog.json of state directory `src` from its inputs only, in an empty temp dir: parse (no cache)
-    + classify, no previous backlog, no --repo. Return the ids that differ from src/backlog.json, plus
+    + classify, no --repo. Return the ids that differ from src/out/backlog.json, plus
     "manual.json: <id>" for each manual.json id with no failures.jsonl record."""
     import shutil
     import tempfile
@@ -1805,8 +1838,8 @@ def rebuild_diff(src):
         ns = argparse.Namespace(dir=tmp, repo=None)
         cmd_parse(ns)
         cmd_classify(ns)
-        new = jload(os.path.join(tmp, "backlog.json"), {}) or {}
-    old = jload(os.path.join(src, "backlog.json"), {}) or {}
+        new = jload(os.path.join(tmp, "out", "backlog.json"), {}) or {}
+    old = jload(os.path.join(src, "out", "backlog.json"), {}) or {}
     manual = jload(os.path.join(src, "manual.json"), {}) or {}
 
     def dump(e):
@@ -1816,10 +1849,11 @@ def rebuild_diff(src):
 
 
 def cmd_rebuild_check(args):
-    """Is backlog.json rebuildable from failures/runs/allruns.jsonl + scan.json alone? Prints the differing ids."""
-    missing = [n for n in ("scan.json", "failures.jsonl", "backlog.json", "manual.json") if not os.path.exists(p(args, n))]
+    """Is out/backlog.json what failures/runs/allruns.jsonl + scan.json + manual.json alone give? Prints differing ids."""
+    missing = [n for n in ("scan.json", "failures.jsonl", "manual.json") if not os.path.exists(p(args, n))]
     if missing:
         raise SystemExit(f"rebuild-check {args.dir}: missing {', '.join(missing)}")
+    ensure_out(args)
     ids = rebuild_diff(os.path.abspath(args.dir))
     for i in ids:
         print(i)
@@ -1867,7 +1901,7 @@ def cmd_selftest(args):
     if got != ["old"] or off:
         failed.append("waiting_for_repeat")
         print(f"FAIL waiting_for_repeat: expected ['old'] and [] (off), got {got} and {off}", file=sys.stderr)
-    # rebuild-check on a small fixture: identical, then one occurrence that exists only in backlog.json
+    # rebuild-check on a small fixture: identical, then one occurrence that exists only in out/backlog.json
     import tempfile
     with tempfile.TemporaryDirectory() as fx:
         def rec(job, key, excerpt):
@@ -1881,12 +1915,11 @@ def cmd_selftest(args):
         ns = argparse.Namespace(dir=fx, repo=None)
         cmd_parse(ns)
         cmd_classify(ns)
-        bl = jload(os.path.join(fx, "backlog.json"))
+        bl = jload(os.path.join(fx, "out", "backlog.json"))
         same = rebuild_diff(fx)
         bid = next(i for i in bl if i.startswith("B::t#"))
-        bl[bid]["notes"] = "manual fields are not compared"
         bl[bid]["occurrences"].append(dict(bl[bid]["occurrences"][0], job_id=41, run_id=4))
-        jdump(os.path.join(fx, "backlog.json"), bl)
+        jdump(os.path.join(fx, "out", "backlog.json"), bl)
         diff = rebuild_diff(fx)
         # parse carry-over, from failures.jsonl only: job 51 has an attributed record, so its UNATTRIBUTED one goes;
         # cached job 71 now parses as UNATTRIBUTED only (tail log), so its old attributed record stays;
@@ -1903,7 +1936,7 @@ def cmd_selftest(args):
         cmd_parse(ns)
         carried = sorted((r["job_id"], r["key"]) for r in
                          (json.loads(l) for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8")))
-    # manual.json: annotate -> manual.json -> classify without backlog.json; a backlog.json-only edit is imported
+    # manual.json: annotate -> manual.json -> classify without out/
     with tempfile.TemporaryDirectory() as fx:
         with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
             for r in (rec(11, "A::t", "boom"), rec(21, "B::t", "boom")):
@@ -1911,27 +1944,30 @@ def cmd_selftest(args):
         jdump(os.path.join(fx, "scan.json"), {})
         ns = argparse.Namespace(dir=fx, repo=None)
         cmd_parse(ns)
-        cmd_classify(ns)
-        aid, bid = sorted(jload(os.path.join(fx, "backlog.json")))
         cmd_annotate(argparse.Namespace(dir=fx, match="^A::t#", status="triaged", owner=None, override=None, notes="n1",
                                         append_notes="n2", board="fix-1", fixed_by=None, merged_at=None, fix_commit=None,
-                                        all_sigs=False))
+                                        all_sigs=False))  # out/ missing: annotate classifies first
+        aid = next(i for i in jload(os.path.join(fx, "out", "backlog.json")) if i.startswith("A::t#"))
         saved = jload(os.path.join(fx, "manual.json"))
-        os.remove(os.path.join(fx, "backlog.json"))
+        import shutil
+        shutil.rmtree(os.path.join(fx, "out"))
         cmd_classify(ns)
-        a_ = jload(os.path.join(fx, "backlog.json"))[aid]
+        a_ = jload(os.path.join(fx, "out", "backlog.json"))[aid]
         round_trip = (sorted(saved) == [aid] and a_["status"] == "triaged" and a_["board"] == "fix-1"
                       and a_["notes"].startswith("n1\n") and a_["notes"].endswith(": n2"))
-        bl = jload(os.path.join(fx, "backlog.json"))
-        bl[bid]["owner"] = "old script"
-        jdump(os.path.join(fx, "backlog.json"), bl)
-        cmd_classify(ns)
-        imported = (jload(os.path.join(fx, "manual.json")).get(bid) == {"owner": "old script"}
-                    and jload(os.path.join(fx, "backlog.json"))[bid]["owner"] == "old script")
-    cases = dict(cases, manual_json=None)
+        # a changed input makes out/ stale: the next reader re-classifies
+        jdump(os.path.join(fx, "manual.json"), {**saved, aid: {**saved[aid], "owner": "me"}})
+        ensure_out(ns)
+        imported = jload(os.path.join(fx, "out", "backlog.json"))[aid]["owner"] == "me"
+    cases = dict(cases, manual_json=None, untracked_derived=None)
+    r = subprocess.run(["git", "-C", here, "ls-files"], capture_output=True, text=True)
+    tracked = [f for f in r.stdout.splitlines() if re.search(r"(^|/)(out/|backlog\.json$|BACKLOG\.md$|candidates/)", f)]
+    if tracked:
+        failed.append("untracked_derived")
+        print(f"FAIL untracked_derived: git tracks derived files, e.g. {tracked[:3]}", file=sys.stderr)
     if not (round_trip and imported):
         failed.append("manual_json")
-        print(f"FAIL manual_json: round trip {round_trip}, backlog.json import {imported}", file=sys.stderr)
+        print(f"FAIL manual_json: round trip {round_trip}, stale out/ re-classified {imported}", file=sys.stderr)
     apply_parser_config({})
     want = [(51, "C::t"), (61, "UNATTRIBUTED Unit (8.4)"), (71, "D::t")]
     cases = dict(cases, rebuild_check=None, parse_carry_over=None)
@@ -1999,7 +2035,7 @@ def apply_parser_config(block):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", default=os.path.dirname(os.path.abspath(__file__)), help="state directory")
+    ap.add_argument("--dir", help="state directory holding scan.json (e.g. flaky-scan/symfony); required except for selftest")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     c = sub.add_parser("collect", help="fetch failed runs/jobs/logs with gh")
@@ -2073,7 +2109,17 @@ def main():
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
 
     args = ap.parse_args()
-    os.makedirs(args.dir, exist_ok=True)
+    if args.cmd == "selftest":
+        return cmd_selftest(args)
+    if not args.dir or not os.path.isfile(p(args, "scan.json")):
+        ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
+                 f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")
+    legacy = [n for n in LEGACY_DERIVED if os.path.exists(p(args, n))]
+    if legacy:
+        sys.exit(f"{args.dir}: legacy derived files {', '.join(legacy)} (now in out/, git-ignored). Fix: "
+                 f"git rm -r --cached --ignore-unmatch {' '.join(p(args, n) for n in legacy)} && rm -r "
+                 f"{' '.join(p(args, n) for n in legacy)}; manual fields live in manual.json: if you edited them in "
+                 f"backlog.json, re-run `annotate`.")
     load_repo_config(args)
     if getattr(args, "skip_branches", "unset") is None:
         args.skip_branches = (jload(p(args, "scan.json"), {}) or {}).get("out_of_scope_branches", [])

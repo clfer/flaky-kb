@@ -1,7 +1,7 @@
 # Symfony PR checklist (for flaky-test fixes)
 
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
-Last verified: 2026-11-27 (orchestrator, fix #10 PR prep).
+Last verified: 2026-11-27 (symfony coordinator, then called orchestrator; fix #10 PR prep).
 
 | Rule | Source |
 |---|---|

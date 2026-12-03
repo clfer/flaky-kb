@@ -5,7 +5,7 @@
  "maker-infra-not-ci-error": "maker-bundle",
  "maker-nested": "maker-bundle",
  "maker-skipped": "maker-bundle",
- "phpunit-symfony": ".",
+ "phpunit-symfony": "symfony",
  "ux-infra-config": "ux",
  "ux-phpunit": "ux",
  "ux-playwright": "ux",

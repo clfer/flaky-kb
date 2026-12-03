@@ -1,3 +1,9 @@
 cache/
 *.tmp
 __pycache__/
+# derived files: rebuilt from the inputs into <dir>/out/ (never commit them; old paths listed so a
+# rebase conflict resolved with `git add` can't re-track them)
+out/
+backlog.json
+BACKLOG.md
+candidates/
