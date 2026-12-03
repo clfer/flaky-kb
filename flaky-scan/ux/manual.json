@@ -173,17 +173,9 @@
   "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
   "status": "triaged"
  },
- "UNATTRIBUTED php (8.4, 7.4.*)#40b9188f": {
-  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
-  "status": "triaged"
- },
  "UNATTRIBUTED php (8.4, 7.4.*, windows-latest)#40b9188f": {
   "notes": "2026-12-03: resolve: Windows composer install failures (codeload write / rename), infra\n2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable\n2026-12-03: resolve: Windows composer install failures (codeload write / rename), infra",
   "status": "wontfix"
- },
- "UNATTRIBUTED php (8.4, 8.1.*)#40b9188f": {
-  "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
-  "status": "triaged"
  },
  "UNATTRIBUTED php (8.4, lowest)#40b9188f": {
   "notes": "2026-12-03: resolve: annotations name only step \"KO <pkg>\" / cache warnings, no test; full log not retrievable",
