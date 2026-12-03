@@ -1,4 +1,5 @@
 {
+ "candidate_min_branches": 2,
  "events": [
   "pull_request",
   "push"

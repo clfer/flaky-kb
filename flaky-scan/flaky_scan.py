@@ -1735,11 +1735,12 @@ def candidate_fnames(items):
     return out, shared
 
 
-def single_branch_noise(items, green_after_rerun, min_branches):
+def single_branch_noise(items, green_after_rerun, min_branches, maintained=None):
     """(entry id, scope) pairs not written as candidates (scan.json candidate_min_branches; 0 = off): the test class
     + signature group (the entry alone for a key without `::`) failed on fewer than `min_branches` distinct branches
-    (for PR runs, `<owner>:<head branch>`) and never in a run that passed on re-run, and the entry is not annotated
-    (status new, no owner, board, notes or override). On PR runs these are the PR's own bugs."""
+    (for PR runs, `<owner>:<head branch>`), never on a maintained branch (`maintained`, a compiled regex), and never
+    in a run that passed on re-run, and the entry is not annotated (status new, no owner, board, notes or override).
+    These are the bugs of the feature / PR branch."""
     if not min_branches:
         return set()
     def group(eid, e):
@@ -1748,8 +1749,8 @@ def single_branch_noise(items, green_after_rerun, min_branches):
     for eid, e, scope, occ, meth in items:
         g = group(eid, e)
         branches.setdefault(g, set()).update(o["branch"] for o in occ)
-        if any(o["run_id"] in green_after_rerun for o in occ):
-            rerun.add(g)
+        if any(o["run_id"] in green_after_rerun or maintained and maintained.search(o["branch"] or "") for o in occ):
+            rerun.add(g)  # a re-run pass or a maintained branch keeps the group
     return {(eid, scope) for eid, e, scope, occ, meth in items
             if len(branches[group(eid, e)]) < min_branches and group(eid, e) not in rerun
             and e.get("status", "new") == "new"
@@ -1778,7 +1779,11 @@ def cmd_candidates(args):
                     else re.sub(r"\W+", "-", e["key"]).strip("-"))
             items.append((eid, e, scope, occ, meth))
     min_br = int(scan.get("candidate_min_branches") or 0)
-    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"}, min_br)
+    maintained = re.compile(CFG.get("maintained_branches_regex") or (
+        "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
+        else DEFAULT_MAINTAINED))
+    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
+                                min_br, maintained)
     items = [x for x in items if (x[0], x[2]) not in noise]
     fnames, shared = candidate_fnames(items)
     for eid, e, scope, occ, meth in items:
@@ -2085,8 +2090,8 @@ def cmd_selftest(args):
     its = [it_("a", "N\\ATest::t1", "s", ["x:p"]), it_("b", "N\\ATest::t2", "s", ["x:p"]),
            it_("c", "N\\BTest::t1", "s", ["x:p"]), it_("d", "N\\BTest::t2", "s", ["y:q"]),
            it_("e", "N\\CTest::t1", "s", ["x:p"], rid=9), it_("f", "N\\DTest::t1", "s", ["x:p"], owner="me"),
-           it_("g", "FATAL boom", "s", ["x:p"])]
-    got = sorted(k[0] for k in single_branch_noise(its, {9}, 2))
+           it_("g", "FATAL boom", "s", ["x:p"]), it_("h", "N\\ETest::t1", "s", ["3.x"])]
+    got = sorted(k[0] for k in single_branch_noise(its, {9}, 2, re.compile(DEFAULT_MAINTAINED)))
     cases = dict(cases, single_branch_noise=None)
     if got != ["a", "b", "g"] or single_branch_noise(its, {9}, 0):
         failed.append("single_branch_noise")
