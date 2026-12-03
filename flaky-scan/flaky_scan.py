@@ -1541,13 +1541,14 @@ def cmd_backfill(args):
 
 # ---------------------------------------------------------------- candidates
 def kb_patterns(path):
-    """Rows of KNOWLEDGE.md section 6: (first cell, literal fragments to look for)."""
+    """Rows of KNOWLEDGE.md section 6: (first cell, second cell, third cell, literal fragments to look for, line)."""
     if not os.path.exists(path):
         return []
     text = open(path, encoding="utf-8").read()
     m = re.search(r"^## 6\. .*?$(.*?)(?=^## )", text, re.M | re.S)
     rows = []
-    for line in (m.group(1).splitlines() if m else []):
+    first = text[:m.start(1)].count("\n") + 1 if m else 0
+    for n, line in enumerate(m.group(1).splitlines() if m else [], first):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) < 3 or cells[0] in ("Signature", "") or set(cells[0]) <= set("-"):
             continue
@@ -1556,8 +1557,17 @@ def kb_patterns(path):
             f_ = re.split(r"[\"(]", f_)[0].strip()
             if len(f_) >= 10:
                 frags.append(f_)
-        rows.append((cells[0], cells[1], cells[2], frags))
+        rows.append((cells[0], cells[1], cells[2], frags, n))
     return rows
+
+
+def repro_notes(repro_dir):
+    """[(path relative to the KB root, text)] of every repro/<slug>/README.md (long investigation notes)."""
+    out_ = []
+    for path in sorted(glob.glob(os.path.join(repro_dir, "*", "README.md"))):
+        with open(path, encoding="utf-8") as f:
+            out_.append((os.path.relpath(path, os.path.dirname(repro_dir)).replace(os.sep, "/"), f.read()))
+    return out_
 
 
 def short_component(e):
@@ -1704,7 +1714,9 @@ def single_branch_noise(items, green_after_rerun, min_branches):
 def cmd_candidates(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
-    kb = kb_patterns(args.kb or default_kb())
+    kb_path = os.path.abspath(args.kb or default_kb())
+    kb = kb_patterns(kb_path)
+    notes = repro_notes(os.path.join(os.path.dirname(kb_path), "repro"))
     scan = jload(p(args, "scan.json"), {}) or {}
     out_of_scope = tuple(scan.get("out_of_scope_branches", []))
     days = int(scan.get("stale_single_days") or 0)
@@ -1765,8 +1777,16 @@ def cmd_candidates(args):
             lines.append(f"- REGRESSED after the fix in runs {', '.join(map(str, chk['regressed_runs']))}.")
         if not fb.get("pr"):
             lines.append("- No upstream fix recorded.")
+        kb_rel = os.path.relpath(kb_path, outdir).replace(os.sep, "/")
         lines.append("- KNOWLEDGE.md section 6 pattern: " + (
-            "; ".join(f"{md(r[0][:120])} → {md(r[2][:120])}" for r in kb_hits) if kb_hits else "none matched"))
+            "; ".join(f"[line {r[4]}]({kb_rel}) (`{md(r[3][0][:60]) if r[3] else '?'}`)" for r in kb_hits)
+            if kb_hits else "none matched"))
+        cls_short = e["key"].split("::")[0].split("\\")[-1] if "::" in e["key"] else None
+        note_hits = [n_ for n_, text_ in notes if (cls_short and f"{cls_short}::{meth}" in text_) or (e.get("board") and re.search(
+            r"\b" + re.escape(e["board"].replace("fix-", "")) + r"\b", text_.split("\n", 1)[0]))]
+        lines.append("- Investigation notes: " + (", ".join(
+            f"[{n_}]({os.path.relpath(os.path.join(os.path.dirname(kb_path), n_), outdir).replace(os.sep, '/')})"
+            for n_ in note_hits) if note_hits else "none (write one from `repro/TEMPLATE.md` when you investigate)"))
         lines += ["", "## Worker brief", "",
                   f"- Base branch to try: **{branches[0]}** (lowest branch with an occurrence); first check lower maintained "
                   f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (KNOWLEDGE.md section 1 step 3).",
@@ -1959,7 +1979,15 @@ def cmd_selftest(args):
         jdump(os.path.join(fx, "manual.json"), {**saved, aid: {**saved[aid], "owner": "me"}})
         ensure_out(ns)
         imported = jload(os.path.join(fx, "out", "backlog.json"))[aid]["owner"] == "me"
-    cases = dict(cases, manual_json=None, untracked_derived=None)
+    # kb_patterns: section 6 rows carry their line number (the candidate brief links the row, it no longer pastes it)
+    with tempfile.TemporaryDirectory() as fx:
+        with open(os.path.join(fx, "KB.md"), "w", encoding="utf-8") as f:
+            f.write("# KB\n## 6. Patterns\n| Signature | a | b |\n|---|---|---|\n| `Idle timeout reached for x` | y | z |\n## 7. Log\n")
+        kb_rows = kb_patterns(os.path.join(fx, "KB.md"))
+    if [(r[3], r[4]) for r in kb_rows] != [(["Idle timeout reached for x"], 5)]:
+        failed.append("kb_patterns")
+        print(f"FAIL kb_patterns: got {kb_rows}", file=sys.stderr)
+    cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None)
     r = subprocess.run(["git", "-C", here, "ls-files"], capture_output=True, text=True)
     tracked = [f for f in r.stdout.splitlines() if re.search(r"(^|/)(out/|backlog\.json$|BACKLOG\.md$|candidates/)", f)]
     if tracked:
