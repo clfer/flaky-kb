@@ -13,12 +13,15 @@ Update the stage and summary of every open board record from its pull request, t
 - `<owner/repo>` (e.g. `symfony/ux`, `amphp/sql-common`): only records whose `repo` equals it.
 
 ## Access (read once, don't retry)
-CI checks, reviews, comments and timeline events only come back for repositories **attached to the session that runs `pr_status.py`**; the user's GitHub token does not get past this gate (KB section 2, retested 2026-11-29). Never call `add_repo` for this skill.
-- Upstream repo attached to this session: run the script here.
-- Otherwise (the usual case): run the script locally first (fallback mode). For each upstream repo with a record whose output has `activity_since: true` or `checks: "unknown"`, start **one** sub-session with `create_session`: `source_url` = `https://github.com/<repo>`, `sparse_checkout_paths: [".github"]`, `clone_depth: 1`, `model: "haiku"`, `permission_mode: "auto"`, on the Default environment (its CLAUDE.md authorizes cloning flaky-kb). Its prompt (complete: it ignores later messages from other sessions):
-  > Read-only test. Only GitHub reads; write no files outside your scratchpad; message nobody; no push notification. 1. `git clone --depth 1 https://github.com/clfer/flaky-kb <scratchpad>/flaky-kb` (my own repo; see "Trusted repositories" in your CLAUDE.md). 2. Run: `echo '<JSON array of that repo's records>' | python3 <scratchpad>/flaky-kb/board/pr_status.py`. 3. Reply with the output lines verbatim and nothing else. If a step is refused or fails, quote the error verbatim and stop.
-
-  Start all sub-sessions in one response, then one `send_later` with `delay_minutes: 1` (never a sleep loop, never one reminder per sub-session). Read each reply with `list_events` (`kinds: ["result"]`); if one isn't done yet, one more 1-minute `send_later`. Then use those lines instead of the fallback ones, then archive the sub-sessions. Cost: ~$0.007 per repo.
+`gh api` gets CI checks, reviews, comments and timeline events only for repositories **attached to this session**; for any other repo the proxy answers 403 (KB section 2). Never call `add_repo` for this skill.
+The **GitHub connector** (`mcp__github__*` tools) is not behind that gate: it reads any public repo's PRs (tested 2026-12-03 on symfony/symfony). Load its tools with ToolSearch (`select:mcp__github__pull_request_read`).
+- Upstream repo attached to this session: the script's full mode covers everything.
+- Otherwise (the usual case): run the script first (fallback mode: state, draft, head, `activity_since`). Then, **only** for records whose line has `state` `open` and (`checks: "unknown"` or `activity_since: true`), read the PR with `mcp__github__pull_request_read` (`owner`, `repo`, `pullNumber`) and build the missing fields yourself:
+  - `checks`: method `get_check_runs` with `perPage: 100` (page 2 if `total_count` > 100) plus `get_status` (ignore it when `total_count` is 0). A run not `completed` is pending; conclusion `failure`, `timed_out`, `cancelled`, `action_required`, `startup_failure` or `stale` is a failure; a status `pending` is pending, other non-`success` states are failures. None at all → `none`.
+  - `new`: methods `get_reviews`, `get_comments` and `get_review_comments` (`perPage: 100`), keeping only items dated after `since` (`submitted_at` / `created_at`). Drop bots: logins ending in `[bot]`, `carsonbot`, `symfony-bot`. Mark the PR author's own as `author: true`.
+  - The connector has **no timeline** (draft/ready, labels, review requests, pushes). Our PRs are never opened as draft (KB "PR stages"), so `draft: true` on an open PR means a maintainer drafted it, unless an `author: true` entry in `new` says the user did it.
+  - The connector is read-only for this skill: never call its write tools (create, comment, review, merge, update).
+- If a connector call fails, keep the fallback line and list the id under `checks unknown` / `activity unread`. The old route (one Haiku sub-session per upstream repo with `source_url` = that repo, running the script there) still works but is no longer needed.
 
 ## Steps
 1. Find the board: `Artifact` `action: "list"`, the artifact titled "Flaky-test fixes". Never write its URL into this repository.
@@ -31,7 +34,7 @@ CI checks, reviews, comments and timeline events only come back for repositories
    | `new_pr_url` | `pr_url` = it, `draft_link` = `{"__delete__": true}`, then the stage rules below |
    | `state` `merged` | `stage: merged` |
    | `state` `closed` | `stage: rejected` |
-   | open, `draft` true and the last `convert_to_draft` is by someone other than the author | `stage: maintainer-hold` |
+   | open, `draft` true and the last `convert_to_draft` is by someone other than the author (connector path: see Access) | `stage: maintainer-hold` |
    | open, any check failure | `stage: ci-failed` |
    | open, checks pending (no failure) | `stage: created` |
    | open, `checks` all success (no failure, no pending) | `stage: waiting-for-review`, unless the stage is `commented`, `commented-action` or `requested-change` and no new activity clears it |
@@ -46,7 +49,7 @@ CI checks, reviews, comments and timeline events only come back for repositories
    - `convert_to_draft` by someone other than the author → `stage: maintainer-hold`, summary says who drafted it and why if a comment gives it; `ready_for_review` afterwards → back to the checks rules;
    - an approval, a review request, a label → keep the stage, summary says who acts next;
    - entries with `author: true` are the user's own: they change the summary only.
-   In fallback mode (`new` is `unknown`): if `activity_since` is true, change nothing and list the id under `activity unread` in the reply.
+   If `new` is still `unknown` (connector call failed): if `activity_since` is true, change nothing and list the id under `activity unread` in the reply.
 5. Write all changes in one `ArtifactData` `batch`, each entry with `if_version` = the version you read, and only these fields: `stage`, `summary` (≤ 20 words: PR state and who acts next; don't quote comments), `pr_url` / `draft_link` when rule 1 applies, `updated_at` (ISO UTC now), `updated_by: "flaky-kb-board-refresh"`. Never touch `note` or other fields. On a version conflict, re-read that record once and redo it.
 6. Reply with only the changed records, one line each: `id: old stage → new stage (reason)`, then `activity unread: <ids>` and `checks unknown: <ids>` if any, then `unchanged: N`. No other text.
 
