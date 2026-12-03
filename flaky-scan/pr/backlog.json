@@ -833841,7 +833841,7 @@
   "key": "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded",
   "kind": "test",
   "links": [],
-  "notes": "Claimed by fix-40 fixer (2026-12-03). Test exists on 8.2 only.",
+  "notes": "fix-40: same mechanism as fix #3 (time() read after dumpFile() set the meta mtime; 1 s over-backdating). Test-only: #[Group(time-sensitive)] on 8.2, branch fix-config-same-second-before-load. Deterministic repro: repro/config-same-second-before-load.",
   "occurrences": [
    {
     "base": "8.2",
@@ -833871,7 +833871,7 @@
   "owner": "symfony fixer fix-40",
   "reason": "filesystem timing",
   "sig": "6a3b58e7",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Config\\Tests\\Resource\\DirectoryResourceTest::testIsFreshModifyDirectoryInSameSecond#16002fba": {
   "board": "",
