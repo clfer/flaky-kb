@@ -150,7 +150,10 @@
   "classification": "real",
   "classification_override": "",
   "component": "src/Symfony/Component/HttpKernel",
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "2c4ad211d"
@@ -777,7 +780,10 @@
   "classification": "real",
   "classification_override": "",
   "component": "src/Symfony/Component/HttpKernel",
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "2c4ad211d"
@@ -160256,7 +160262,7 @@
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Factory\\CachedMappedAssetFactoryTest::testAssetCacheFreshnessIsNotMemoizedInDebugMode#9388e36c": {
   "board": "",
-  "classification": "flaky",
+  "classification": "unknown",
   "classification_override": "real",
   "component": "src/Symfony/Component/AssetMapper",
   "fix_check": {
@@ -160331,7 +160337,7 @@
    }
   ],
   "owner": "",
-  "reason": "fails intermittently on 4 unrelated commits",
+  "reason": "fails on 4 commits within 0 h (breakage or flake?)",
   "sig": "9388e36c",
   "status": "fixed"
  },
@@ -168465,7 +168471,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "23e0129ed0"
@@ -168512,7 +168521,10 @@
   "classification": "unknown",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "23e0129ed0"
@@ -182656,7 +182668,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": null,
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "8.2": "fc375df7f"

@@ -8,7 +8,8 @@ Pipeline (each step reads/writes files under --dir, so any agent can resume):
 
   collect      gh API  -> cache/runs, cache/jobs, cache/logs   (needs `gh` with repo read access)
   ingest-mcp   GitHub MCP JSON dumps -> same cache             (for agents that only have MCP tools)
-  parse        cache/logs -> failures.jsonl + runs.jsonl       (pure, offline; keeps records of jobs not in cache)
+  parse        cache/logs -> failures.jsonl + runs.jsonl       (pure, offline; keeps records of jobs not in cache;
+                                                               never reads backlog.json)
   classify     failures.jsonl -> backlog.json                  (offline; keeps manual fields; --repo checks fixes)
   link         backlog.json + `gh api search/issues` -> backlog.json links (cached in cache/search)
   report       backlog.json -> BACKLOG.md                      (pure, offline)
@@ -780,16 +781,19 @@ def cmd_parse(args):
                 continue
             seen.add(ident)
             out.append({**base, **f_})
-    # records of jobs whose log is not in this cache (older scans, other agents) are kept
+    # records of jobs whose log is not in this cache (older scans, other agents) are kept, and so are the
+    # attributed records of a cached job that now parses as UNATTRIBUTED only (a shorter, tail-only log)
     old_path = p(args, "failures.jsonl")
     if os.path.exists(old_path):
-        # ...unless backlog.json already attributes that job to another key (a later `resolve`)
-        known = {}
-        for e in (jload(p(args, "backlog.json"), {}) or {}).values():
-            for o in e.get("occurrences", []):
-                known.setdefault(o["job_id"], set()).add(e["key"])
-        out += [r for r in (json.loads(l) for l in open(old_path, encoding="utf-8") if l.strip())
-                if r["job_id"] not in cached_jobs and r["key"] in known.get(r["job_id"], {r["key"]})]
+        old = [json.loads(l) for l in open(old_path, encoding="utf-8") if l.strip()]
+        new_kinds = {}
+        for r in out:
+            new_kinds.setdefault(r["job_id"], set()).add(r["kind"])
+        out += [r for r in old if r["job_id"] not in cached_jobs
+                or (new_kinds.get(r["job_id"]) == {"unattributed"} and r["kind"] != "unattributed")]
+    # a job with attributed records (e.g. found later by `resolve`) drops its UNATTRIBUTED record
+    attributed = {r["job_id"] for r in out if r["kind"] != "unattributed"}
+    out = [r for r in out if r["kind"] != "unattributed" or r["job_id"] not in attributed]
     for r in out:
         r["sig"] = sig_of(r["kind"], r.get("excerpt", ""))
     out.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
@@ -1784,8 +1788,27 @@ def cmd_selftest(args):
         bl[bid]["occurrences"].append(dict(bl[bid]["occurrences"][0], job_id=41, run_id=4))
         jdump(os.path.join(fx, "backlog.json"), bl)
         diff = rebuild_diff(fx)
+        # parse carry-over, from failures.jsonl only: job 51 has an attributed record, so its UNATTRIBUTED one goes;
+        # cached job 71 now parses as UNATTRIBUTED only (tail log), so its old attributed record stays;
+        # job 61 keeps its UNATTRIBUTED record although backlog.json names a test for it (backlog.json is not read)
+        un = dict(rec(51, "UNATTRIBUTED Unit (8.4)", "x"), kind="unattributed")
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            for r in (rec(51, "C::t", "boom"), un, dict(un, job_id=61, run_id=6), rec(71, "D::t", "boom")):
+                f.write(json.dumps(r) + "\n")
+        jdump(os.path.join(fx, "backlog.json"), {"E::t#x": {"key": "E::t", "occurrences": [{"job_id": 61}]}})
+        jdump(os.path.join(fx, "cache", "jobs", "71.json"), {"id": 71, "run_id": 7, "name": "Unit (8.4)"})
+        os.makedirs(os.path.join(fx, "cache", "logs"))
+        with open(os.path.join(fx, "cache", "logs", "71.log"), "w", encoding="utf-8") as f:
+            f.write("tail only\n")
+        cmd_parse(ns)
+        carried = sorted((r["job_id"], r["key"]) for r in
+                         (json.loads(l) for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8")))
     apply_parser_config({})
-    cases = dict(cases, rebuild_check=None)
+    want = [(51, "C::t"), (61, "UNATTRIBUTED Unit (8.4)"), (71, "D::t")]
+    cases = dict(cases, rebuild_check=None, parse_carry_over=None)
+    if carried != want:
+        failed.append("parse_carry_over")
+        print(f"FAIL parse_carry_over: expected {want}, got {carried}", file=sys.stderr)
     if same or diff != [bid]:
         failed.append("rebuild_check")
         print(f"FAIL rebuild_check: expected [] and [{bid}], got {same} and {diff}", file=sys.stderr)
