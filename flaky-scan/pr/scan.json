@@ -1,4 +1,5 @@
 {
+ "candidate_min_branches": 2,
  "events": [
   "pull_request"
  ],
@@ -9,6 +10,12 @@
  ],
  "parser": {
   "pr_commit_identity": "branch",
+  "real_patterns": [
+   [
+    "ListenerIntrospectionInterface\" not found",
+    "contracts/bundle version mismatch on 3 PR branches (pr/SCAN-2026-12-02.md, Noise)"
+   ]
+  ],
   "same_commit_rule": "majority"
  },
  "repo": "symfony/symfony",

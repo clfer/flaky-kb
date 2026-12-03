@@ -4699,7 +4699,10 @@
   "classification": "flaky",
   "classification_override": "",
   "component": "src/Autocomplete",
-  "fix_check": {},
+  "fix_check": {
+   "open_branches": [],
+   "regressed_runs": []
+  },
   "fixed_by": {
    "commits": {
     "3.x": "ed97b93b7ee"

@@ -25,7 +25,7 @@
 - Notes: transient-on-windows sibling of testTimeoutOnDestruct (row AsyncDecoratorTrait timeout-on-destruct); gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: `Idle timeout reached for "http://localhost:80x7/timeout-header"` and `TransportExceptionInterface expected`, Windows on → `transient-on-windows`; `Failed asserting that N is equal to 5 or is less than 5.` (N = 5.1-7.5) in `HttpClientTestCase::testPauseReplace`, seen → **Dropped (user, 2026-12-02): explanation and resolution not good enough for a PR; unfixed.** Proposed: test-only, as #6; `Failed asserting that two strings are identical.` (`'<1>'` expected, `'<1><2>'` actual, first `fread`) in `HttpClientTe → test-only: `fread($stream, 3)`, the assertions then hold whatever the chunk boundaries (fix-39, 8.2). The sibling `testB
+- KNOWLEDGE.md section 6 pattern: `Idle timeout reached for "http://localhost:80x7/timeout-header"` and `TransportExceptionInterface expected`, Windows on → `transient-on-windows`; `Failed asserting that N is equal to 5 or is less than 5.` (N = 5.1-7.5) in `HttpClientTestCase::testPauseReplace`, seen → **Dropped (user, 2026-12-02): explanation and resolution not good enough for a PR; unfixed.** Proposed: test-only, as #6; `Failed asserting that two strings are identical.` (`'<1>'` expected, `'<1><2>'` actual, first `fread`) in `HttpClientTe → test-only: `fread($stream, 3)` (fix-39, 8.2). PHP stream reads don't guarantee chunk boundaries, so `'<1><2>'` is not a 
 
 ## Worker brief
 

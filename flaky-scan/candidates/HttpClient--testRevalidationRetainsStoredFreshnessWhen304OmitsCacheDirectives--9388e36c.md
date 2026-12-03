@@ -26,7 +26,7 @@
 - Notes: sleep(61) freshness vs max-age=60 on Linux; already fixed upstream by 694c35889 (2026-10-03), no occurrence after; gate: pass
 - Related issues/PRs (full-text search, may be noise): —
 - No upstream fix recorded.
-- KNOWLEDGE.md section 6 pattern: Same test + same error failing in one job on ≥ 3 consecutive runs of a branch, no green run in between (e.g. 9 HttpClien → REAL (`series` rule, flaky_scan.py); counting failed tests per job was rejected: a slow runner makes several flaky tests; `Failed asserting that two strings are identical.` (`'012'` expected) in `Process\…\ProcessTest::testIncrementalOutputDo → already fixed upstream, test-only, by #66608 (dfe6e3072: limit 30 s; 8.2 via a8d3bad95, 10-04). All 16 failing SHAs pred; `Failed asserting that two strings are identical.` (`'<1>'` expected, `'<1><2>'` actual, first `fread`) in `HttpClientTe → test-only: `fread($stream, 3)`, the assertions then hold whatever the chunk boundaries (fix-39, 8.2). The sibling `testB
+- KNOWLEDGE.md section 6 pattern: Same test + same error failing in one job on ≥ 3 consecutive runs of a branch, no green run in between (e.g. 9 HttpClien → REAL (`series` rule, flaky_scan.py); counting failed tests per job was rejected: a slow runner makes several flaky tests; `Failed asserting that two strings are identical.` (`'012'` expected) in `Process\…\ProcessTest::testIncrementalOutputDo → already fixed upstream, test-only, by #66608 (dfe6e3072: limit 30 s; 8.2 via a8d3bad95, 10-04). All 16 failing SHAs pred; `Failed asserting that two strings are identical.` (`'<1>'` expected, `'<1><2>'` actual, first `fread`) in `HttpClientTe → test-only: `fread($stream, 3)` (fix-39, 8.2). PHP stream reads don't guarantee chunk boundaries, so `'<1><2>'` is not a 
 
 ## Worker brief
 
