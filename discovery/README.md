@@ -95,8 +95,8 @@ environment `<stack>-fork`.
 1. **Fork check.** `list_repos` with query `<stack>-fork`. Found when an entry has `full_name` exactly `clfer/<stack>-fork`,
    `fork: true` and `can_push: true`. Then `add_repo` it with access "push" (pre-approved in the setup script's CLAUDE.md,
    "Trusted repositories"), clone it, and check its parent: `gh api repos/clfer/<stack>-fork --jq '.parent.full_name'` must
-   print `<owner>/<repo>`. A different parent: stop and tell the user (e.g. `clfer/laravel-fork`, pushed 2026-11-25, predates
-   the laravel stack: check it before use).
+   print `<owner>/<repo>`. A different parent: stop and tell the user (e.g. on 2026-12-04 `clfer/laravel-fork` was a fork of
+   `laravel/laravel`, not `laravel/framework`).
 2. **No fork: give the link and stop.** Never fork or create a repository from the session. Reply, values filled in:
    > Fork needed: open https://github.com/<owner>/<repo>/fork, Owner `clfer`, Repository name `<stack>-fork`, keep "Copy the
    > `<default branch>` branch only" checked, then "Create fork". Tell me when it's done.
