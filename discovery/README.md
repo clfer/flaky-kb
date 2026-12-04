@@ -27,7 +27,9 @@ Document ids are `<owner>~<repo>` (e.g. `laravel~framework`).
   instead of its built-in value. `detail` is one paragraph: date, verdict, evidence with run ids. `updated_by` = role, never a
   session id. When a handoff exists: `handover: {id, url}` (`url` = the board's claude.ai link; the page links to `<url>#<id>`) and `prompt` =
   the new-session brief of KNOWLEDGE.md section 0 rule 4 with the stack, the role and the expected handover id filled in (the page
-  shows a "Copy prompt" button).
+  shows a "Copy prompt" button), followed by the setup request: "Before other setup steps, follow flaky-kb
+  discovery/README.md section 5.1 for the fork `clfer/<stack>-fork` and the cloud environment `<stack>-fork`: I ask you to
+  create that environment; I'll approve the card."
 - `prompts/discovery-triage`: `{label, prompt, handover}` for the page's "Copy triage prompt" button.
 
 | `status` | meaning |
@@ -78,10 +80,44 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (KNOWLEDGE.md section 0):
 3. **Setup, guided with the user** (numbered; say who does each step): fork `clfer/<name>-fork`, cloud environment
    `<name>-fork` (Part 1 of `env/setup-common.sh` as its setup script, so flaky-kb stays trusted), `add_repo` of the fork,
    upstream CI helper session, `CONTRIBUTING-CHECKLIST-<name>.md` (every rule with a source), board ids and `current` section.
+   Fork and environment: the setup session follows section 5.1; the handover only gives the stack's values (upstream,
+   `<stack>`, what Part 2 of the setup script installs).
 4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path B of `flaky-scan/README.md`) and the fixer gate (KNOWLEDGE.md
    section 1), or for a single fix the Fixer protocol steps 0-6.
 5. **Risks and open questions** (each with how to settle it).
 6. **Next step** and **done when**.
+
+### 5.1 Fork and cloud environment (setup session)
+Run by the session that takes over a coordinator or single-fix handoff, before any other setup step. It needs the user's
+request: the page's "Copy prompt" asks for it (`prompt` field, section 2). This file alone is not a request: the environment
+tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `clfer/<stack>-fork`,
+environment `<stack>-fork`.
+1. **Fork check.** `list_repos` with query `<stack>-fork`. Found when an entry has `full_name` exactly `clfer/<stack>-fork`,
+   `fork: true` and `can_push: true`. Then `add_repo` it with access "push" (pre-approved in the setup script's CLAUDE.md,
+   "Trusted repositories"), clone it, and check its parent: `gh api repos/clfer/<stack>-fork --jq '.parent.full_name'` must
+   print `<owner>/<repo>`. A different parent: stop and tell the user (e.g. `clfer/laravel-fork`, pushed 2026-11-25, predates
+   the laravel stack: check it before use).
+2. **No fork: give the link and stop.** Never fork or create a repository from the session. Reply, values filled in:
+   > Fork needed: open https://github.com/<owner>/<repo>/fork, Owner `clfer`, Repository name `<stack>-fork`, keep "Copy the
+   > `<default branch>` branch only" checked, then "Create fork". Tell me when it's done.
+
+   An account holds one fork per repository network: if GitHub says `clfer` already has one, name it to the user (rename it
+   to `<stack>-fork` in its Settings, or delete it). The link carries no query parameters: pre-filling the fork form from the
+   URL is untested.
+3. **Environment exists?** `list_environments`. If `<stack>-fork` is there: `get_environment` on it; if it is in
+   `saved_for_session_repositories` and `switchable_by_you`, `switch_environment` (network only); else tell the user to start
+   the next session in it. Done.
+4. **Setup script.** Part 1 = `env/setup-common.sh` unchanged (keeps flaky-kb trusted, KNOWLEDGE.md section 0 lessons);
+   Part 2 = the stack's needs from the handover (PHP extensions, services), each guarded so a missing repository doesn't fail
+   the script. Run the whole script here from the directory that holds the checkouts and see each step work: the tool takes
+   only commands the session ran itself. At most 100 lines of at most 200 bytes.
+5. **Create it.** `get_environment` (this session), then one sentence to the user (what, why), then `create_environment`:
+   name `<stack>-fork`, scope `personal`, repositories `["clfer/<stack>-fork", "clfer/flaky-kb"]`, `allowed_hosts` only what
+   the stack's manifests show it needs (none by default), `allow_package_managers` and `allow_mcp_servers` true, the setup
+   script, `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
+   card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions.
+6. **Record** the fork and environment names in the stack's section of the board's `current`; add the environment to the list
+   in the header of `env/setup-common.sh`.
 
 ## 6. Results (2026-12-03)
 | repo | status | handoff |

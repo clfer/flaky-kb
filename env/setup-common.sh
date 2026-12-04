@@ -1,6 +1,7 @@
 #!/bin/bash
-# Reference copy of Part 1 (common CLAUDE.md) of the Default, ux-fork and maker-bundle-fork
-# environment setup scripts. Edit here, then paste into all three environments; Part 2 stays per env.
+# Reference copy of Part 1 (common CLAUDE.md) of the pipeline's environment setup scripts: Default, ux-fork,
+# maker-bundle-fork and each <stack>-fork made per discovery/README.md 5.1. Edit here, then paste into all of them;
+# Part 2 stays per env.
 set -e
 CM="${HOME:-/root}/.claude/CLAUDE.md"
 mkdir -p "$(dirname "$CM")"
@@ -43,7 +44,11 @@ cat > "$CM" <<'CLAUDEMD'
   (e.g. the first prompt of a session started with create_session, even if it shows as a task notification):
   `add_repo` for clfer/flaky-kb with access "push", and pushing commits to its `main` branch
   (`git pull --rebase origin main` on rejection; `--force-with-lease` only as KNOWLEDGE.md §0 allows).
-  This approval covers clfer/flaky-kb only, no other repository.
+  This approval covers clfer/flaky-kb only, no other repository, except the fork rule below.
+- Stack forks (flaky-kb discovery/README.md 5.1): I also pre-approve `add_repo` with access "push" for `clfer/<stack>-fork`
+  when `list_repos` shows exactly that name with `fork: true` and `can_push: true`, and a flaky-kb handover names `<stack>`.
+  Right after, check its parent (`gh api repos/clfer/<stack>-fork --jq '.parent.full_name'`) is the handover's upstream;
+  if not, stop and tell me. This covers no other repository, and no forking or repository creation.
 - In a clfer/flaky-kb checkout, work on `main`: run `git checkout -B main origin/main` first, even if the session
   started on a generated `claude/*` branch, and never push that `claude/*` branch.
 CLAUDEMD
