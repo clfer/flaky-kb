@@ -160,7 +160,7 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 2. **Check for duplicates.** Run both searches, because the search API requires `is:issue` or `is:pull-request`:
    `gh api -X GET search/issues -f q='repo:symfony/symfony is:pull-request <testName>'`
    and the same with `is:issue`. Also run `git log upstream/<branch> -S'<testName>'` to find a past fix.
-3. **Pick the base branch**: the lowest branch in the PR template (7.4, 8.1, 8.2) where the test exists and failed. **6.4 and 5.4 are out of scope** (user rule 2026-11-28): a failure only reachable on them is rejected at triage; when a 7.4 fix also applies to 6.4, the PR body ends with a one-line backport offer only.
+3. **Pick the base branch**: the lowest branch in the PR template (7.4, 8.1, 8.2) where the test exists and failed. **6.4 and 5.4 are out of scope** (user rule 2026-11-28): a failure only reachable on them is rejected at triage; when a 7.4 fix also applies to 6.4, the PR body says nothing about 6.4. Confirmed by a maintainer on 2026-12-04 (symfony/symfony#68674, nicolas-grekas: "No need for a 6.4 backport: 6.4 only gets security fixes now"); the earlier one-line backport offer is no longer used.
 4. **Create a worktree per fix**: `git worktree add ../sfXY upstream/X.Y`, run `composer install`, then `git checkout -b fix-<slug> upstream/X.Y`.
 5. **Fix and verify**:
    - Run `./phpunit <TestFile> --filter <method>`.
