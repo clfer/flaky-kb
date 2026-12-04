@@ -35,6 +35,12 @@
    "phpunit",
    "step",
    "infra"
+  ],
+  "test_paths": [
+   [
+    "Illuminate\\Tests\\",
+    "tests/"
+   ]
   ]
  },
  "repo": "laravel/framework",
