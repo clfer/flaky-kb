@@ -51,7 +51,12 @@ The **GitHub connector** (`mcp__github__*` tools) is not behind that gate: it re
    - entries with `author: true` are the user's own: they change the summary only.
    If `new` is still `unknown` (connector call failed): if `activity_since` is true, change nothing and list the id under `activity unread` in the reply.
 5. Write all changes in one `ArtifactData` `batch`, each entry with `if_version` = the version you read, and only these fields: `stage`, `summary` (≤ 20 words: PR state and who acts next; don't quote comments), `pr_url` / `draft_link` when rule 1 applies, `updated_at` (ISO UTC now), `updated_by: "flaky-kb-board-refresh"`. Never touch `note` or other fields. On a version conflict, re-read that record once and redo it.
-6. **Repo drift check (read-only, no argument given only).** `db_list` `data/flaky/repos` and `data/flaky/sessions`. List a repo as stale when: its `status` is `scan` or `partial` and no handover has its `stack`; it has a `fork` but `status` is not `tracked` or `partial`; or a `## <stack>` section of `current` names its fork while `fork` is empty. Never write these documents (KNOWLEDGE.md section 0, "One board, one owner per field").
+6. **Repo drift check (read-only, only when no argument is given).** One `ArtifactData` `list` of `data/flaky/repos` and one `query` of `data/flaky/sessions` with `order_by` `id` desc, both with `out_dir` set to the scratchpad; read only the fields named here, never handover `text`. Stale when:
+   - `status` `unchecked` and `decision` `to-check`, and no `discovery` handover is newer than the repo's `decision_at` (nobody has been asked to check it);
+   - `status` `scan` or `partial` and no handover has its `stack`;
+   - `fork` set and `status` not `tracked` or `partial`;
+   - `stack` set, and a handover of that stack is newer than the repo's `updated_at` by more than 2 days (its `detail` probably lags).
+   Never write these documents (KNOWLEDGE.md section 0, "One board, one owner per field"): name them in the reply; the owner fixes them.
 7. Reply with only the changed records, one line each: `id: old stage → new stage (reason)`, then `activity unread: <ids>` and `checks unknown: <ids>` if any, then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
 
 ## Don't

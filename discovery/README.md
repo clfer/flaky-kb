@@ -16,8 +16,8 @@ write to it.
   (`git clone --bare --filter=tree:0`; `git log --format=%aE | sort -fu`). People with several emails count more than once;
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors (39 repos) plus symfony/ux,
-  symfony/maker-bundle and api-platform/core: one collapsible group per status (tracked, worth a scan, partial, to check, tbd, checked: no,
-  not scannable, not interested), each sorted by stars.
+  symfony/maker-bundle and api-platform/core: status counts (tracked, worth a scan, partial, to check, tbd, checked: no, not
+  scannable, not interested), then one table sorted by status and stars; the last three statuses are behind a toggle.
 
 ## 2. Board data (`data/flaky/repos`)
 One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
