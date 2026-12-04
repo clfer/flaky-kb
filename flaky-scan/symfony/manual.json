@@ -3082,17 +3082,23 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncrypting#6b41b967": {
   "board": "fix-34",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
+  "owner": "fixer-fix-34",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#0c347085": {
   "board": "fix-34",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
+  "owner": "fixer-fix-34",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#6b41b967": {
   "board": "fix-34",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
+  "owner": "fixer-fix-34",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "notes": "ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
@@ -3100,8 +3106,8 @@
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "fix-34",
-  "notes": "watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import+sign repro; 0 failures in 512 later 8.2 unit runs. On recurrence: get full gpg stderr + runner gpg version; see also Mailer testPgpMimeMessageSigningProcess#0e282aff",
-  "owner": "symfony fixer fix-34",
+  "notes": "watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import+sign repro; 0 failures in 512 later 8.2 unit runs. On recurrence: get full gpg stderr + runner gpg version; see also Mailer testPgpMimeMessageSigningProcess#0e282aff\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
+  "owner": "fixer-fix-34",
   "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Part\\AbstractPartTest::testUnserializeCallsWakeupOfMultipartSubclasses#99d93a60": {
