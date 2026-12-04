@@ -1,1 +1,10 @@
-{}
+{
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsResponseWhenHeadersExceedDeadline#7bbd312f": {
+  "board": "gz-01",
+  "owner": "guzzle fixer gz-01"
+ },
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsStreamedResponseWhenHeadersExceedDeadline#7bbd312f": {
+  "board": "gz-01",
+  "owner": "guzzle fixer gz-01"
+ }
+}
