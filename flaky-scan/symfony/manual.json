@@ -3141,14 +3141,16 @@
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c": {
   "board": "fix-32",
-  "notes": "watch: on hold 2026-11-30 (fix-32). No upstream fix after 10-15 touches the read path; 0 failures in 372 later 8.2 unit runs (weak: ~1.1 expected). Only hypothesis: final non-blocking read in updateStatus() after exit returns nothing and close() drops the output; no natural trigger found, no repro. Natural loops 0/14000 (PHP 8.3, CPU load). If it recurs: read the full job log first.",
+  "notes": "watch: on hold 2026-11-30 (fix-32). No upstream fix after 10-15 touches the read path; 0 failures in 372 later 8.2 unit runs (weak: ~1.1 expected). Only hypothesis: final non-blocking read in updateStatus() after exit returns nothing and close() drops the output; no natural trigger found, no repro. Natural loops 0/14000 (PHP 8.3, CPU load). If it recurs: read the full job log first.\n2026-12-04: re-opened 2026-12-04 with 6 single hits on other ProcessTest methods (pr: testEnvVarNamesWithEqualsSigns, testMustRun, testPTYCommand, testZeroAsOutput, testStderrNotMixedWithStdout; symfony: testEnvArgument), same symptom; still no natural trigger, on hold. See board fix-32.",
   "owner": "fix-32 fixer",
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testEnvArgument#9388e36c": {
   "board": "fix-32",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)"
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)\n2026-12-04: watch (fix-32, on hold 2026-12-04): same family as testCallbacksAreExecutedWithStart. Full diff: actual empty output, only failure in its job. Child exited 0 with its write done (testMustRun passed mustRun(); dash exits 1 on EPIPE), so the parent lost data already in the pipe. Only silent-drop path: UnixPipes::readAndWrite() stream_select() false (pipes reset, then close()). Proved trigger: pipe fd >= 1024 (FD_SETSIZE) gives the exact symptom, but the suite peaks at 12 fds; 0/303 whole-suite runs under CPU load, no select failure. Next repeat: add it to the group; a PR needs a natural trigger.",
+  "owner": "fix-32 fixer",
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12": {
   "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass",
