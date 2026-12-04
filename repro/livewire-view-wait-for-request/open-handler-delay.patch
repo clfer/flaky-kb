@@ -1,0 +1,12 @@
+diff --git a/src/Controllers/OpenHandlerController.php b/src/Controllers/OpenHandlerController.php
+index 6d3feaf..23887fb 100644
+--- a/src/Controllers/OpenHandlerController.php
++++ b/src/Controllers/OpenHandlerController.php
+@@ -17,6 +17,7 @@ class OpenHandlerController
+ {
+     public function handle(OpenHandlerRequest $request, LaravelDebugbar $debugbar, OpenHandler $openHandler): Response|JsonResponse
+     {
++        if (getenv('DBG_REPRO_DELAY_MS')) { usleep((int) getenv('DBG_REPRO_DELAY_MS') * 1000); } // REPRO ONLY
+         if ($request->validated('op') !== 'get' && !$debugbar->isStorageOpen($request)) {
+             return new JsonResponse([
+                 [

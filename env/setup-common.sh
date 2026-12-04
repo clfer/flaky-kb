@@ -1,6 +1,7 @@
 #!/bin/bash
 # Reference copy of Part 1 (common CLAUDE.md) of the pipeline's environment setup scripts: Default, ux-fork,
-# maker-bundle-fork, framework-fork (laravel), guzzle-fork, PhpSpreadsheet-fork, livewire-fork and each <repo>-fork made per discovery/README.md 5.1. Edit here, then paste into all of them;
+# maker-bundle-fork, framework-fork (laravel), guzzle-fork, PhpSpreadsheet-fork, livewire-fork, laravel-debugbar-fork
+# and each <repo>-fork made per discovery/README.md 5.1. Edit here, then paste into all of them;
 # Part 2 stays per env.
 set -e
 CM="${HOME:-/root}/.claude/CLAUDE.md"
