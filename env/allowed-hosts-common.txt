@@ -1,6 +1,6 @@
-# Reference network allowlist (allowed hosts) for every environment listed in the header of env/setup-common.sh
+# Reference network allowlist (allowed hosts) for every environment with an env/<env>.sh file
 # and each new <repo>-fork made per discovery/README.md 5.1. Edit here, then apply to all of them.
-# Per-environment extras stay per env and are written in that stack's CONTRIBUTING-CHECKLIST-<name>.md.
+# Per-environment extras stay per env, in the "# hosts" line of env/<env>.sh.
 # Source: the user's guzzle-fork environment list on 2026-12-04, chosen by the user as the default.
 # - create_environment/update_environment refuse wildcard hosts: the user adds *.blob.core.windows.net in Settings.
 # - update_environment takes at most 20 hosts per call.

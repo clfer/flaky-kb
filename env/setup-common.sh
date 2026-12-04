@@ -1,8 +1,7 @@
 #!/bin/bash
-# Reference copy of Part 1 (common CLAUDE.md) of the pipeline's environment setup scripts: Default, ux-fork,
-# maker-bundle-fork, framework-fork (laravel), guzzle-fork, PhpSpreadsheet-fork, livewire-fork, laravel-debugbar-fork
-# and each <repo>-fork made per discovery/README.md 5.1. Edit here, then paste into all of them;
-# Part 2 stays per env. Network allowlist: env/allowed-hosts-common.txt (same rule: edit there, apply to all).
+# Reference copy of Part 1 (common CLAUDE.md) of the pipeline's environment setup scripts: one per env/<env>.sh
+# (the registry of environments, with each env's Part 2, extra hosts and variable names). Edit here, then paste into
+# all of them. Part 1 ends at the first CLAUDEMD line; Part 2 follows it. Network allowlist: env/allowed-hosts-common.txt.
 set -e
 CM="${HOME:-/root}/.claude/CLAUDE.md"
 mkdir -p "$(dirname "$CM")"

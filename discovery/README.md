@@ -97,7 +97,7 @@ Run by the session that takes over a coordinator or single-fix handoff, before a
 request: the board's "Copy prompt" asks for it while the repo has no `fork` (section 2). This file alone is not a request: the environment
 tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `clfer/<repo>-fork`,
 environment `<repo>-fork`: the upstream's repository name, not the stack or owner (user rule, 2026-12-04; e.g. laravel stack
-→ `clfer/framework-fork`; existing: `symfony-fork`, `ux-fork`, `maker-bundle-fork`, `composer-fork`). These names win over a
+→ `clfer/framework-fork`; existing: one `env/<env>.sh` each). These names win over a
 handover's. Collision (that name exists with another parent): the user picks the name, e.g. `<owner>-<repo>-fork`.
 1. **Fork check.** `list_repos` with query `<repo>-fork`. Found when an entry has `full_name` exactly `clfer/<repo>-fork`,
    `fork: true` and `can_push: true`. Then `add_repo` it with access "push" (pre-approved in the setup script's CLAUDE.md,
@@ -120,15 +120,16 @@ handover's. Collision (that name exists with another parent): the user picks the
    only commands the session ran itself. At most 100 lines of at most 200 bytes.
 5. **Create it.** `get_environment` (this session), then one sentence to the user (what, why), then `create_environment`:
    name `<repo>-fork`, scope `personal`, repositories `["clfer/<repo>-fork", "clfer/flaky-kb"]`, `allowed_hosts` = the exact hosts
-   of `env/allowed-hosts-common.txt` plus what the stack's manifests show it needs (at most 20), `allow_package_managers` and `allow_mcp_servers` true, the setup
+   of `env/allowed-hosts-common.txt` plus what the stack's manifests show it needs (at most 20 per call: with more than 3
+   extras, create with the first 3, then add the rest with `update_environment`), `allow_package_managers` and `allow_mcp_servers` true, the setup
    script, `set_environment_variables` with the user's git identity (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
    `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`; values in `CONTRIBUTING-CHECKLIST.md`, user rule 2026-12-04), `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
    card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions. Approved: ask the
    user to add the wildcard hosts of that file (`*.blob.core.windows.net`) in Settings; the tools refuse wildcards.
 6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`), and
    `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); add the environment to the list
-   in the header of `env/setup-common.sh`; write the stack's extra hosts (beyond `env/allowed-hosts-common.txt`) in its
-   `CONTRIBUTING-CHECKLIST-<name>.md`.
+   as `env/<repo>-fork.sh` (format: KNOWLEDGE.md section 0, "Per-environment file": extra hosts with reasons, variable
+   names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 
 ## 6. Results (2026-12-03)
 | repo | status | handoff |
