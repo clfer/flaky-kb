@@ -28,7 +28,7 @@ Document ids are `<owner>~<repo>` (e.g. `laravel~framework`).
   session id. When a handoff exists: `handover: {id, url}` (`url` = the board's claude.ai link; the page links to `<url>#<id>`) and `prompt` =
   the new-session brief of KNOWLEDGE.md section 0 rule 4 with the stack, the role and the expected handover id filled in (the page
   shows a "Copy prompt" button), followed by the setup request: "Before other setup steps, follow flaky-kb
-  discovery/README.md section 5.1 for the fork `clfer/<stack>-fork` and the cloud environment `<stack>-fork`: I ask you to
+  discovery/README.md section 5.1 for the fork `clfer/<repo>-fork` and the cloud environment `<repo>-fork`: I ask you to
   create that environment; I'll approve the card."
 - `prompts/discovery-triage`: `{label, prompt, handover}` for the page's "Copy triage prompt" button.
 
@@ -77,8 +77,8 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (KNOWLEDGE.md section 0):
 `stack`, `role`, `updated_at`, `updated_by` (role, not session id). `text` sections, in order:
 1. **Verdict and decision**: status, who decided what and when.
 2. **Evidence**: window, source, totals, each candidate with run ids and error line; what was NOT looked at; verified or not.
-3. **Setup, guided with the user** (numbered; say who does each step): fork `clfer/<name>-fork`, cloud environment
-   `<name>-fork` (Part 1 of `env/setup-common.sh` as its setup script, so flaky-kb stays trusted), `add_repo` of the fork,
+3. **Setup, guided with the user** (numbered; say who does each step): fork `clfer/<repo>-fork`, cloud environment
+   `<repo>-fork` (Part 1 of `env/setup-common.sh` as its setup script, so flaky-kb stays trusted), `add_repo` of the fork,
    upstream CI helper session, `CONTRIBUTING-CHECKLIST-<name>.md` (every rule with a source), board ids and `current` section.
    Fork and environment: the setup session follows section 5.1; the handover only gives the stack's values (upstream,
    `<stack>`, what Part 2 of the setup script installs).
@@ -90,21 +90,23 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (KNOWLEDGE.md section 0):
 ### 5.1 Fork and cloud environment (setup session)
 Run by the session that takes over a coordinator or single-fix handoff, before any other setup step. It needs the user's
 request: the page's "Copy prompt" asks for it (`prompt` field, section 2). This file alone is not a request: the environment
-tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `clfer/<stack>-fork`,
-environment `<stack>-fork`.
-1. **Fork check.** `list_repos` with query `<stack>-fork`. Found when an entry has `full_name` exactly `clfer/<stack>-fork`,
+tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `clfer/<repo>-fork`,
+environment `<repo>-fork`: the upstream's repository name, not the stack or owner (user rule, 2026-12-04; e.g. laravel stack
+→ `clfer/framework-fork`; existing: `symfony-fork`, `ux-fork`, `maker-bundle-fork`, `composer-fork`). These names win over a
+handover's. Collision (that name exists with another parent): the user picks the name, e.g. `<owner>-<repo>-fork`.
+1. **Fork check.** `list_repos` with query `<repo>-fork`. Found when an entry has `full_name` exactly `clfer/<repo>-fork`,
    `fork: true` and `can_push: true`. Then `add_repo` it with access "push" (pre-approved in the setup script's CLAUDE.md,
-   "Trusted repositories"), clone it, and check its parent: `gh api repos/clfer/<stack>-fork --jq '.parent.full_name'` must
+   "Trusted repositories"), clone it, and check its parent: `gh api repos/clfer/<repo>-fork --jq '.parent.full_name'` must
    print `<owner>/<repo>`. A different parent: stop and tell the user (e.g. on 2026-12-04 `clfer/laravel-fork` was a fork of
-   `laravel/laravel`, not `laravel/framework`).
+   `laravel/laravel`; the laravel stack uses `clfer/framework-fork`). Names compare case-insensitively.
 2. **No fork: give the link and stop.** Never fork or create a repository from the session. Reply, values filled in:
-   > Fork needed: open https://github.com/<owner>/<repo>/fork, Owner `clfer`, Repository name `<stack>-fork`, keep "Copy the
+   > Fork needed: open https://github.com/<owner>/<repo>/fork, Owner `clfer`, Repository name `<repo>-fork`, keep "Copy the
    > `<default branch>` branch only" checked, then "Create fork". Tell me when it's done.
 
    An account holds one fork per repository network: if GitHub says `clfer` already has one, name it to the user (rename it
-   to `<stack>-fork` in its Settings, or delete it). The link carries no query parameters: pre-filling the fork form from the
+   to `<repo>-fork` in its Settings, or delete it). The link carries no query parameters: pre-filling the fork form from the
    URL is untested.
-3. **Environment exists?** `list_environments`. If `<stack>-fork` is there: `get_environment` on it; if it is in
+3. **Environment exists?** `list_environments`. If `<repo>-fork` is there: `get_environment` on it; if it is in
    `saved_for_session_repositories` and `switchable_by_you`, `switch_environment` (network only); else tell the user to start
    the next session in it. Done.
 4. **Setup script.** Part 1 = `env/setup-common.sh` unchanged (keeps flaky-kb trusted, KNOWLEDGE.md section 0 lessons);
@@ -112,11 +114,11 @@ environment `<stack>-fork`.
    the script. Run the whole script here from the directory that holds the checkouts and see each step work: the tool takes
    only commands the session ran itself. At most 100 lines of at most 200 bytes.
 5. **Create it.** `get_environment` (this session), then one sentence to the user (what, why), then `create_environment`:
-   name `<stack>-fork`, scope `personal`, repositories `["clfer/<stack>-fork", "clfer/flaky-kb"]`, `allowed_hosts` only what
+   name `<repo>-fork`, scope `personal`, repositories `["clfer/<repo>-fork", "clfer/flaky-kb"]`, `allowed_hosts` only what
    the stack's manifests show it needs (none by default), `allow_package_managers` and `allow_mcp_servers` true, the setup
    script, `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
    card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions.
-6. **Record** the fork and environment names in the stack's section of the board's `current`; add the environment to the list
+6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`); add the environment to the list
    in the header of `env/setup-common.sh`.
 
 ## 6. Results (2026-12-03)
