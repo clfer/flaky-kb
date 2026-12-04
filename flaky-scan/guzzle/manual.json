@@ -1,10 +1,14 @@
 {
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
-  "owner": "guzzle fixer gz-01"
+  "notes": "2026-12-04: test bug: drip-timeout-headers ends its header block 0.8 s after receipt = the 0.8 s deadline; overrun only ms (node ticks can fire ~1 ms early). Repro: 99 ms ticks 10/10. Fix branch fix-stream-header-deadline-overrun-margin (1.2 s raw-parts header block). 7.17 has no such test.",
+  "owner": "guzzle fixer gz-01",
+  "status": "fix-proposed"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsStreamedResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
-  "owner": "guzzle fixer gz-01"
+  "notes": "2026-12-04: test bug: drip-timeout-headers ends its header block 0.8 s after receipt = the 0.8 s deadline; overrun only ms (node ticks can fire ~1 ms early). Repro: 99 ms ticks 10/10. Fix branch fix-stream-header-deadline-overrun-margin (1.2 s raw-parts header block). 7.17 has no such test.",
+  "owner": "guzzle fixer gz-01",
+  "status": "fix-proposed"
  }
 }
