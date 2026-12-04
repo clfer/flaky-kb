@@ -1128,6 +1128,16 @@
   "notes": "Couchbase whole-second expiry (section 6 row, fix #15); gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\Cache\\Tests\\Adapter\\PhpArrayAdapterWithFallbackTest::testNumericKeysWorkAfterMemoryLeakPrevention#b927e1c4": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-02",
+   "pr": 67778
+  },
+  "notes": "2026-12-04: symfony coordinator: %TEMP%/.!!<rand> vanished = old Filesystem::remove() race, fixed by #67778 (8.2 e6396e820, 11-02); hit predates it (fix-35 step 0)",
+  "status": "fixed"
+ },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisAdapterTest::testCreateHostConnection#bce70f00": {
   "classification_override": "flaky",
   "notes": "Windows 5.4: Redis connection refused (service not ready); runner/infra, rejected in the 2026-11-27 scan",
@@ -1211,6 +1221,26 @@
   "classification_override": "flaky",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testMakePathRelative#b927e1c4": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-02",
+   "pr": 67778
+  },
+  "notes": "2026-12-04: symfony coordinator: %TEMP%/.!!<rand> vanished = old Filesystem::remove() race, fixed by #67778 (8.2 e6396e820, 11-02); hit predates it (fix-35 step 0)",
+  "status": "fixed"
+ },
+ "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testMkdirCreatesDirectoriesFails#f4e42630": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "merged_at": "2026-11-02",
+   "pr": 67778
+  },
+  "notes": "2026-12-04: symfony coordinator: %TEMP%/.!!<rand> vanished = old Filesystem::remove() race, fixed by #67778 (8.2 e6396e820, 11-02); hit predates it (fix-35 step 0)",
+  "status": "fixed"
  },
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testRemoveRestoresDirectoryWhenNestedRemovalFails#9388e36c": {
   "classification_override": "real",
