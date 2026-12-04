@@ -3,6 +3,8 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-11-28 (maker-bundle coordinator), against upstream `1.x` at 713997f (`clfer/maker-bundle-fork` `1.x` is identical).
 
+Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable names are in `env/maker-bundle-fork.sh` (KNOWLEDGE.md section 0).
+
 ## Upstream rules
 
 | Rule | Source |

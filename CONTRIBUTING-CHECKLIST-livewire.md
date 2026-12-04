@@ -3,6 +3,8 @@
 Each rule names its source. Paths are in `livewire/livewire` on branch `4.x` (fork `clfer/livewire-fork` at upstream `e8ffabe`, 2026-12-01). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (livewire coordinator, stack setup).
 
+Cloud environment: `livewire-fork`; its Part 2, extra hosts and variable names are in `env/livewire-fork.sh` (KNOWLEDGE.md section 0).
+
 ## Branches
 | Rule | Source |
 |---|---|

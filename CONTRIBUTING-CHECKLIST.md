@@ -3,6 +3,8 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-11-27 (symfony coordinator, then called orchestrator; fix #10 PR prep).
 
+Cloud environment: `symfony-fork`; its Part 2, extra hosts and variable names are in `env/symfony-fork.sh` (KNOWLEDGE.md section 0).
+
 | Rule | Source |
 |---|---|
 | Body = upstream template table (Branch, Bug fix?, New feature?, Deprecations?, Issues `Fix #…` or `-`, License MIT), and replace the HTML comment with the explanation. | `.github/PULL_REQUEST_TEMPLATE.md` on the base branch |

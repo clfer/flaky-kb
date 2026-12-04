@@ -3,6 +3,8 @@
 Each rule names its source. Paths are in `guzzle/guzzle` on `8.6` (tip `d55f64a`, 2026-12-01; fork `clfer/guzzle-fork`). PR numbers are guzzle/guzzle PRs, read with the GitHub connector on 2026-12-04. **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (guzzle coordinator v1, stack setup).
 
+Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are in `env/guzzle-fork.sh` (KNOWLEDGE.md section 0).
+
 ## Branches
 | Rule | Source |
 |---|---|

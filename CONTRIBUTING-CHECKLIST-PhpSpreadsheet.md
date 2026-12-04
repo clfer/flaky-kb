@@ -3,6 +3,8 @@
 Each rule names its source. Paths are in `PHPOffice/PhpSpreadsheet` on `master` (tip `136fb89`, 2026-12-01; fork `clfer/PhpSpreadsheet-fork`). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (phpspreadsheet coordinator v1, stack setup).
 
+Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable names are in `env/PhpSpreadsheet-fork.sh` (KNOWLEDGE.md section 0).
+
 ## Branches
 | Rule | Source |
 |---|---|
@@ -24,7 +26,7 @@ Last verified: 2026-12-04 (phpspreadsheet coordinator v1, stack setup).
 ## Building and testing locally
 | Rule | Source |
 |---|---|
-| Install: the `PhpSpreadsheet-fork` environment's setup script runs `composer install --prefer-source` without `phpstan/*` (GitHub zip downloads are 403 behind the session proxy). By hand: same script, Part 2. | `env/setup-common.sh` header; environment setup script |
+| Install: the `PhpSpreadsheet-fork` environment's setup script runs `composer install --prefer-source` without `phpstan/*` (GitHub zip downloads are 403 behind the session proxy). By hand: same script, Part 2. | `env/PhpSpreadsheet-fork.sh` (Part 2) |
 | Run: `vendor/bin/phpunit --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings`; narrow with the test file and `--filter`. | `.github/workflows/main.yml` job `test` |
 | CI matrix: Linux PHP 8.2-8.6 (+ nightly experimental) with locales `language-pack-fr`, `language-pack-de`, `de_DE@euro`; Windows (`windowsci`) PHP 8.5, 8.6 (+ nightly); coverage job PHP 8.4. Some locale tests need those locales installed. | `.github/workflows/main.yml` jobs `test`, `windowsci`, `coverage` |
 | Network tests: `WebServiceTest` (https cases) and `URLImageTest` skip when `SKIP_URL_IMAGE_TEST=1`; the session proxy may block their hosts, so a local "pass" can be a skip: check `--display-skipped`. | `tests/PhpSpreadsheetTests/Calculation/Functions/Web/WebServiceTest.php:34`; `tests/PhpSpreadsheetTests/Reader/Xlsx/URLImageTest.php:24` |

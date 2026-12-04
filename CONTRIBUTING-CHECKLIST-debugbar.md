@@ -3,6 +3,8 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (dbg-01 fixer), against upstream `master` at 749dc18.
 
+Cloud environment: `laravel-debugbar-fork`; its Part 2, extra hosts and variable names are in `env/laravel-debugbar-fork.sh` (KNOWLEDGE.md section 0).
+
 ## Upstream rules
 
 | Rule | Source |

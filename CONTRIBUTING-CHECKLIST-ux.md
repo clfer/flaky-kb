@@ -3,6 +3,8 @@
 Each rule names its source. Paths are in `symfony/ux` on branch `3.x` (upstream tip `e12c89b`, 2026-11-28). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-11-28 (ux coordinator, stack setup).
 
+Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in `env/ux-fork.sh` (KNOWLEDGE.md section 0).
+
 ## Branches
 | Rule | Source |
 |---|---|

@@ -3,6 +3,8 @@
 Each rule names its source. Paths are in `laravel/framework` on branch `13.x` (fork `clfer/framework-fork`), docs from `laravel/docs` branch `13.x` (tip `dbb3ba7`, 2026-12-01; read from GitHub because `laravel.com` is blocked by the session proxy). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (laravel coordinator v2, stack setup).
 
+Cloud environment: `framework-fork`; its Part 2, extra hosts and variable names are in `env/framework-fork.sh` (KNOWLEDGE.md section 0).
+
 ## Branches
 | Rule | Source |
 |---|---|
