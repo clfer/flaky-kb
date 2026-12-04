@@ -1,23 +1,58 @@
 {
  "candidate_min_branches": 2,
- "events": ["push", "pull_request"],
- "maintained_branches": ["8.6", "7.17", "8.7", "9.0"],
- "note": "guzzle/guzzle first scan (guzzle coordinator v1 setup, 2026-12-04): workflow ci.yml (Static analysis runs no tests), window 2026-09-05..2026-12-04, path B (CI helper, MCP 5000-line tails). README: 8.6 latest, 7.17 maintenance; 8.7 and 9.0 are the next branches (8.6 merged up). Already fixed upstream: CurlMultiHandlerTest::testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking (#3994, 2026-10-25); StreamHandlerTest header-deadline tests had their timeout raised by #3815 (2026-07-09) and still fail after it (discovery check 2026-12-03).",
- "out_of_scope_branches": ["8.5", "8.4", "8.3", "8.2", "8.1", "8.0", "7.16", "7.15", "6.5"],
+ "events": [
+  "pull_request",
+  "push"
+ ],
+ "maintained_branches": [
+  "8.6",
+  "7.17",
+  "8.7",
+  "9.0"
+ ],
+ "note": "guzzle/guzzle first scan (guzzle coordinator v1 setup, 2026-12-04): workflow ci.yml (Static analysis runs no tests), window 2026-09-05..2026-12-04, path A (CI helper v2, gh api from a guzzle/guzzle-sourced session, full logs; collect --workflows ci.yml). README: 8.6 latest, 7.17 maintenance; 8.7 and 9.0 are the next branches (8.6 merged up). Already fixed upstream: CurlMultiHandlerTest::testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking (#3994, 2026-10-25); StreamHandlerTest header-deadline tests had their timeout raised by #3815 (2026-07-09) and still fail after it (discovery check 2026-12-03).",
+ "out_of_scope_branches": [
+  "8.5",
+  "8.4",
+  "8.3",
+  "8.2",
+  "8.1",
+  "8.0",
+  "7.16",
+  "7.15",
+  "6.5"
+ ],
  "parser": {
-  "parsers": ["phpunit", "step", "infra"],
-  "data_set_in_key": true,
   "ci_errors": true,
-  "pr_commit_identity": "branch",
-  "same_commit_rule": "majority",
+  "data_set_in_key": true,
   "infra": [
-   ["Unable to contact node\\.js server", "INFRA test server: node.js test server not reachable at bootstrap (Windows)"]
-  ]
+   [
+    "Unable to contact node\\.js server",
+    "INFRA test server: node.js test server not reachable at bootstrap (Windows)"
+   ],
+   [
+    "Error in bootstrap script",
+    "INFRA PHPUnit bootstrap script crash (branch-local breakage, not CI infra: see SCAN)"
+   ],
+   [
+    "exit code -1073741502",
+    "INFRA Windows php process died at startup (exit -1073741502, STATUS_DLL_INIT_FAILED)"
+   ]
+  ],
+  "parsers": [
+   "phpunit",
+   "step",
+   "infra"
+  ],
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority"
  },
  "repo": "guzzle/guzzle",
  "since": "2026-09-05",
- "source": "mcp",
+ "source": "gh",
  "stale_single_days": 30,
  "until": "2026-12-04",
- "workflows": ["ci.yml"]
+ "workflows": [
+  "ci.yml"
+ ]
 }
