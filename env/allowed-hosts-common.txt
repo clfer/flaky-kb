@@ -1,0 +1,28 @@
+# Reference network allowlist (allowed hosts) for every environment listed in the header of env/setup-common.sh
+# and each new <repo>-fork made per discovery/README.md 5.1. Edit here, then apply to all of them.
+# Per-environment extras stay per env and are written in that stack's CONTRIBUTING-CHECKLIST-<name>.md.
+# Source: the user's guzzle-fork environment list on 2026-12-04, chosen by the user as the default.
+# - create_environment/update_environment refuse wildcard hosts: the user adds *.blob.core.windows.net in Settings.
+# - update_environment takes at most 20 hosts per call.
+# - codeload.github.com does not open archives of repositories not attached to the session: the 403 there is
+#   GitHub's per-session repository gate, not the host allowlist (tested 2026-12-04 from guzzle-fork: CONNECT
+#   succeeds, then 403 "GitHub access to this repository is not enabled for this session").
+# One host per line; lines starting with # are comments.
+codeload.github.com
+github.com
+api.github.com
+docs.github.com
+gist.githubusercontent.com
+api.githubcopilot.com
+repo.packagist.org
+getcomposer.org
+www.php.net
+symfony.com
+deb.debian.org
+api.launchpad.net
+ppa.launchpadcontent.net
+developer.mozilla.org
+docs.docker.com
+www.rfc-editor.org
+datatracker.ietf.org
+*.blob.core.windows.net
