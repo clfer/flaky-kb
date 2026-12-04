@@ -1,7 +1,7 @@
 # Discovery: which other PHPUnit repos to scan
 
 Finding new repositories for the flaky-test pipeline (user request, 2026-12-03). Status of each candidate lives on the private
-board **"Flaky-test fixes"** (KNOWLEDGE.md section 0), section "PHPUnit repos to scan", collection `data/flaky/repos`, next to the
+board **"Flaky-test fixes"** (KNOWLEDGE.md section 0), tab "Repos", collection `data/flaky/repos`, next to the
 fix records and the handovers: one source of truth (user decision 2026-12-04). This file holds the method, the briefs and the
 handoff model; never write session ids or artifact URLs here. The older artifact "PHPUnit repos to scan" is retired: don't
 write to it.
@@ -16,8 +16,9 @@ write to it.
   (`git clone --bare --filter=tree:0`; `git log --format=%aE | sort -fu`). People with several emails count more than once;
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors (39 repos) plus symfony/ux,
-  symfony/maker-bundle and api-platform/core: status counts (tracked, worth a scan, partial, to check, tbd, checked: no, not
-  scannable, not interested), then one table sorted by status and stars; the last three statuses are behind a toggle.
+  symfony/maker-bundle and api-platform/core: a status strip as table of contents, then one collapsible table per
+  status, sorted by stars: tbd first (shown only when not empty), then tracked, worth a scan, partial, to check (open), then
+  checked: no, not scannable, not interested (collapsed). Rows stack as cards on a phone.
 
 ## 2. Board data (`data/flaky/repos`)
 One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
