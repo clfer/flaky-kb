@@ -59,6 +59,8 @@ Document ids are `<owner>~<repo>` (e.g. `laravel~framework`).
 Lessons (2026-12-03): step 3 (failed-then-passed re-runs) is what separates real flakes from red CI; push-only sampling
 missed it for doctrine/orm. A 150-line tail often names no test (cakephp: 12 of 15): say so instead of concluding "no".
 The checks ran on Haiku and were not re-verified: a setup session re-checks the run ids it relies on first.
+PHPUnit's "Warnings output" section lists tests too: count only "Errors output" and "Failures output" (PHP-CS-Fixer,
+2026-12-04: about 70 "failures" in one push run were recurring warnings).
 
 ## 4. Analyst (one per `to-check` repo)
 Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
@@ -128,3 +130,4 @@ handover's. Collision (that name exists with another parent): the user picks the
 | laravel/framework | scan | `laravel-coordinator` |
 | cakephp/cakephp | partial (user: run a full scan) | `cakephp-coordinator` |
 | composer/composer | partial (single fix) | `composer-fixer-cmp-01` |
+| PHP-CS-Fixer/PHP-CS-Fixer | no (2026-12-04, after reading all failed ci PR logs; watch FixCommandTest::testIntersectionPathMode) | none |
