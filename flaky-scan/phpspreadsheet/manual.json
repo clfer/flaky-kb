@@ -1,0 +1,98 @@
+{
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testLiTag#9388e36c": {
+  "links": [
+   {
+    "date": "2026-10-14",
+    "matched": "testLiTag",
+    "number": 5054,
+    "pr": true,
+    "state": "closed",
+    "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testSTag#ff17c858": {
+  "links": [
+   {
+    "date": "2026-10-14",
+    "matched": "testSTag",
+    "number": 5054,
+    "pr": true,
+    "state": "closed",
+    "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@0#9388e36c": {
+  "links": [
+   {
+    "date": "2026-10-14",
+    "matched": "testUtf8EncodingSupport@0",
+    "number": 5054,
+    "pr": true,
+    "state": "closed",
+    "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@2#9388e36c": {
+  "links": [
+   {
+    "date": "2026-10-14",
+    "matched": "testUtf8EncodingSupport@2",
+    "number": 5054,
+    "pr": true,
+    "state": "closed",
+    "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@4#9388e36c": {
+  "links": [
+   {
+    "date": "2026-10-14",
+    "matched": "testUtf8EncodingSupport@4",
+    "number": 5054,
+    "pr": true,
+    "state": "closed",
+    "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlLibxmlTest::testLoadInvalidString#2ac5aa14": {
+  "links": [
+   {
+    "date": "2023-04-13",
+    "matched": "testLoadInvalidString",
+    "number": 3523,
+    "pr": true,
+    "state": "closed",
+    "title": "PhpUnit 10 Compatibility Part 1"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlPhpunit10Test::testBadHtml#70ef8986": {
+  "links": [
+   {
+    "date": "2023-04-13",
+    "matched": "testBadHtml",
+    "number": 3523,
+    "pr": true,
+    "state": "closed",
+    "title": "PhpUnit 10 Compatibility Part 1"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlPhpunit10Test::testLoadInvalidString#70ef8986": {
+  "links": [
+   {
+    "date": "2023-04-13",
+    "matched": "testLoadInvalidString",
+    "number": 3523,
+    "pr": true,
+    "state": "closed",
+    "title": "PhpUnit 10 Compatibility Part 1"
+   }
+  ]
+ }
+}
