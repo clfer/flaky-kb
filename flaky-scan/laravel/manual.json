@@ -1,10 +1,28 @@
 {
  "Illuminate\\Tests\\Integration\\Console\\CommandSchedulingTest::testExecutionOrder#69da7be3": {
   "board": "lv-01",
-  "owner": "laravel fixer lv-01"
+  "fixed_by": {
+   "commits": {
+    "13.x": "b8547eb4"
+   },
+   "merged_at": "2026-09-28T17:50:08Z",
+   "pr": 61768
+  },
+  "notes": "2026-12-04: 2026-12-04: triage lv-01: already fixed upstream by #61768 (b8547eb4, 2026-09-28 17:50Z: tearDown restore of artisan retried 5 s, ErrorException caught). All 6 failing SHAs predate it (merge-base); 0 occurrences in 534 tests.yml push runs after it (6 in 184 before). Discovery failed-then-passed runs 43219165302/45099791883/45177377346 (Nov, not push) not checked: upstream logs gated.",
+  "owner": "laravel fixer lv-01",
+  "status": "fixed"
  },
  "Illuminate\\Tests\\Integration\\Console\\CommandSchedulingTest::testExecutionOrder@Background#69da7be3": {
   "board": "lv-01",
-  "owner": "laravel fixer lv-01"
+  "fixed_by": {
+   "commits": {
+    "13.x": "b8547eb4"
+   },
+   "merged_at": "2026-09-28T17:50:08Z",
+   "pr": 61768
+  },
+  "notes": "2026-12-04: 2026-12-04: triage lv-01: already fixed upstream by #61768 (b8547eb4, 2026-09-28 17:50Z: tearDown restore of artisan retried 5 s, ErrorException caught). All 6 failing SHAs predate it (merge-base); 0 occurrences in 534 tests.yml push runs after it (6 in 184 before). Discovery failed-then-passed runs 43219165302/45099791883/45177377346 (Nov, not push) not checked: upstream logs gated.",
+  "owner": "laravel fixer lv-01",
+  "status": "fixed"
  }
 }
