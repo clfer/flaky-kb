@@ -13,12 +13,12 @@ Last verified: 2026-12-04 (laravel coordinator v2, stack setup).
 ## PR text and commit
 | Rule | Source |
 |---|---|
-| **The PR description must be written entirely by the contributor; PRs with AI-generated descriptions are closed.** Mass-opened AI-generated PRs are closed and the account may be blocked. So the prefilled compare link carries the title only, plus the fixer's notes in the board record for the user to rewrite; the user writes the body. Open question to the user: whether a small, reviewed test fix is acceptable to submit at all under this policy, and at what pace. | `contributions.md` "AI-Generated Contributions" |
+| **The PR description must be written entirely by the contributor; PRs with AI-generated descriptions are closed.** Mass-opened AI-generated PRs are closed and the account may be blocked. So the prefilled compare link carries the title only, plus the fixer's notes in the board record for the user to rewrite; the user writes the body. User decision 2026-12-04: go, the user writes each body; open few PRs, at a slow pace. | `contributions.md` "AI-Generated Contributions" |
 | Title prefix: target branch in brackets, e.g. `[13.x] Fix flaky …` (precedent: #62188 `[9.x] Fix flaky faker locale test`, #62443 `[13.x] Speed up slow tests`). | merged PRs, `search/issues` 2026-12-04 |
 | Body: descriptive title, thorough description, tests; describe the benefit and why nothing existing breaks. A PR without these is closed. Drop the `<!-- -->` template comment. | `.github/PULL_REQUEST_TEMPLATE.md`; `contributions.md` "Bug Reports" |
 | Ready for review only, never draft: drafts are not reviewed and are closed after a few days. | `contributions.md` "Bug Reports" |
 | Code style: PSR-2/PSR-4; StyleCI fixes style after merge, so no style-only churn. `pint.json` is in the repo for local checks. | `contributions.md` "Coding Style", "StyleCI"; `pint.json` |
-| `Co-Authored-By: Claude` trailer: not forbidden by the docs, but the AI policy above makes it a user decision (open question, 2026-12-04). Until decided, ask before the first PR. | `contributions.md` "AI-Generated Contributions"; user's general trailer rule |
+| **No `Co-Authored-By: Claude` trailer** and no `Claude-Session:` line in laravel commits (overrides the user's general trailer rule). | user decision 2026-12-04, given the AI policy above |
 | Change only what the fix needs. | `contributions.md` "AI-Generated Contributions" (review burden); KNOWLEDGE.md section 5 |
 
 ## Building and testing locally
@@ -28,11 +28,11 @@ Last verified: 2026-12-04 (laravel coordinator v2, stack setup).
 | CI matrix: PHP 8.3-8.5 × PHPUnit 11.5/12.5/13.0 × prefer-lowest/prefer-stable, on `ubuntu-26.04` and `windows-2025`; experimental PHP 8.6 + PHPUnit 13.3. Install: `composer update --<stability> --prefer-dist --with="phpunit/phpunit:~<v>"`. | `.github/workflows/tests.yml` lines 24-84, 104-145 |
 | Run: `vendor/bin/phpunit --display-deprecation --fail-on-deprecation --no-coverage` (Linux prefer-stable); Windows: `vendor/bin/phpunit --no-coverage`. Narrow with `--filter`, then the class's file. | `.github/workflows/tests.yml` lines 84, 145 |
 | Linux tests use services (Memcached 1.6, MySQL 9.7, Redis 7.0, DynamoDB local): start them with Docker (`dockerd &`, KNOWLEDGE.md section 2) or `docker-compose.yml`. Other suites: `databases.yml`, `queues.yml`, `redis.yml`, `facades.yml`, `static-analysis.yml`. | `.github/workflows/tests.yml` lines 28-50; `docker-compose.yml` (same four services) |
-| Windows-only flakes (e.g. `CommandSchedulingTest`): reproduce on the fork's Windows runners (KNOWLEDGE.md section 2b); needs Actions enabled on `clfer/framework-fork`. | KNOWLEDGE.md section 2b |
+| Windows-only flakes (e.g. `CommandSchedulingTest`): reproduce on the fork's Windows runners (KNOWLEDGE.md section 2b); Actions are enabled on `clfer/framework-fork` (user, 2026-12-04). | KNOWLEDGE.md section 2b |
 
 ## User rules (from CONTRIBUTING-CHECKLIST.md, apply to every stack)
 | Rule | Source |
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/13.x..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| No `Claude-Session:` line. | user decision 2026-11-21 |
+| No `Claude-Session:` line; no `Co-Authored-By` either (see above). | user decisions 2026-11-21, 2026-12-04 |
 | The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/laravel/framework/compare/13.x...clfer:framework-fork:<branch>?expand=1&title=…` (no `body`, see the AI rule above). | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
