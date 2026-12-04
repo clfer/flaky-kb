@@ -1,9 +1,10 @@
 # Discovery: which other PHPUnit repos to scan
 
-Finding new repositories for the flaky-test pipeline (user request, 2026-12-03). Status of each candidate lives in the private
-artifact **"PHPUnit repos to scan"** (find it with the artifact tools: `list_artifacts` query `PHPUnit repos to scan`); handoffs live
-on the private board (KNOWLEDGE.md section 0). This file holds the method, the briefs and the handoff model; never write session ids
-or artifact URLs here.
+Finding new repositories for the flaky-test pipeline (user request, 2026-12-03). Status of each candidate lives on the private
+board **"Flaky-test fixes"** (KNOWLEDGE.md section 0), section "PHPUnit repos to scan", collection `data/flaky/repos`, next to the
+fix records and the handovers: one source of truth (user decision 2026-12-04). This file holds the method, the briefs and the
+handoff model; never write session ids or artifact URLs here. The older artifact "PHPUnit repos to scan" is retired: don't
+write to it.
 
 ## 1. Candidate pool (snapshot 2026-12-03)
 - Top 500 Packagist dependents by downloads of `phpunit/phpunit` and of `symfony/phpunit-bridge`
@@ -14,23 +15,24 @@ or artifact URLs here.
 - Contributors = distinct commit-author emails on the default branch, bots excluded, from a commits-only clone
   (`git clone --bare --filter=tree:0`; `git log --format=%aE | sort -fu`). People with several emails count more than once;
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
-- The artifact lists the top 25 by stars and the top 25 by contributors (39 repos) plus symfony/ux, symfony/maker-bundle and
-  api-platform/core, on one page: one collapsible group per status (tracked, worth a scan, partial, to check, tbd, checked: no,
+- The board's repo section lists the top 25 by stars and the top 25 by contributors (39 repos) plus symfony/ux,
+  symfony/maker-bundle and api-platform/core: one collapsible group per status (tracked, worth a scan, partial, to check, tbd, checked: no,
   not scannable, not interested), each sorted by stars.
 
-## 2. Artifact data (db of "PHPUnit repos to scan")
-Document ids are `<owner>~<repo>` (e.g. `laravel~framework`).
-- `decisions/<id>`: `{repo, decision, updated_at}`, `decision` = `to-check` | `not-interested` | `tbd` (default when absent).
-  Written by the user on the page. Read-only for sessions. Only an `unchecked` repo shows it: the page groups it under "to check",
-  "not interested" or "tbd".
-- `status/<id>`: `{repo, status, detail, updated_at, updated_by, handover?, prompt?}`. Written by sessions; the page shows it
-  instead of its built-in value. `detail` is one paragraph: date, verdict, evidence with run ids. `updated_by` = role, never a
-  session id. When a handoff exists: `handover: {id, url}` (`url` = the board's claude.ai link; the page links to `<url>#<id>`) and `prompt` =
-  the new-session brief of KNOWLEDGE.md section 0 rule 4 with the stack, the role and the expected handover id filled in (the page
-  shows a "Copy prompt" button), followed by the setup request: "Before other setup steps, follow flaky-kb
-  discovery/README.md section 5.1 for the fork `clfer/<repo>-fork` and the cloud environment `<repo>-fork`: I ask you to
-  create that environment; I'll approve the card."
-- `prompts/discovery-triage`: `{label, prompt, handover}` for the page's "Copy triage prompt" button.
+## 2. Board data (`data/flaky/repos`)
+One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
+`{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, detail, stack?, fork?, decision?, decision_at?, updated_at, updated_by}`.
+- **Sessions write** `status`, `detail`, `stack`, `fork`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
+  `db_get`; never `set` an existing document, it would drop the user's decision). `detail` is one paragraph: date, verdict,
+  evidence with run ids. `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
+  first handover); `fork` = `clfer/<repo>-fork` once it exists (section 5.1).
+- **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
+  sessions. Only an `unchecked` repo shows it.
+- **Nothing else is stored.** The page computes, from `data/flaky/sessions` and `data/flaky/fixes`: the latest handover of the
+  repo's `stack` (newest `coordinator` one, else the newest of any role) and its link; the "Copy prompt" text (KNOWLEDGE.md section 0
+  rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); the count of fix records
+  whose `repo` matches; the triage prompt (latest `discovery` handover). So no session updates links or prompts.
+- New repo (outside the snapshot): `set` it once with the static fields and `status: unchecked`.
 
 | `status` | meaning |
 |---|---|
@@ -65,12 +67,12 @@ PHPUnit's "Warnings output" section lists tests too: count only "Errors output" 
 ## 4. Analyst (one per `to-check` repo)
 Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
 section 3, so it can read Actions). Brief: section 3's steps, then:
-> Write your verdict as the `status/<owner>~<repo>` document of the artifact "PHPUnit repos to scan" (fields in flaky-kb
-> `discovery/README.md` section 2; `db_get` first, `ifVersion` when it exists) and a handoff on the private board
-> "Flaky-test fixes", collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools,
-> put both (the status JSON and the handoff markdown) in your final answer instead; the triage session writes them.
+> On the private board "Flaky-test fixes", `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
+> `ifVersion`; fields `status`, `detail`, `stack`, `updated_at`, `updated_by` per flaky-kb `discovery/README.md` section 2) and
+> write a handoff in collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools, put
+> both (the status fields and the handoff markdown) in your final answer instead; the triage session writes them.
 
-Deliverables: the updated status in the artifact (with `handover` and `prompt` when there is a handoff), and a handoff per section 5 (`scan` → coordinator setup handoff;
+Deliverables: the updated repo document on the board (with `stack` when there is a handoff), and a handoff per section 5 (`scan` → coordinator setup handoff;
 `partial` with one test → single-fix handoff; `no`/`excluded` → status only, no handoff).
 
 ## 5. Handoff model
@@ -91,7 +93,7 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (KNOWLEDGE.md section 0):
 
 ### 5.1 Fork and cloud environment (setup session)
 Run by the session that takes over a coordinator or single-fix handoff, before any other setup step. It needs the user's
-request: the page's "Copy prompt" asks for it (`prompt` field, section 2). This file alone is not a request: the environment
+request: the board's "Copy prompt" asks for it while the repo has no `fork` (section 2). This file alone is not a request: the environment
 tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `clfer/<repo>-fork`,
 environment `<repo>-fork`: the upstream's repository name, not the stack or owner (user rule, 2026-12-04; e.g. laravel stack
 → `clfer/framework-fork`; existing: `symfony-fork`, `ux-fork`, `maker-bundle-fork`, `composer-fork`). These names win over a
@@ -121,7 +123,8 @@ handover's. Collision (that name exists with another parent): the user picks the
    script, `set_environment_variables` with the user's git identity (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
    `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`; values in `CONTRIBUTING-CHECKLIST.md`, user rule 2026-12-04), `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
    card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions.
-6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`); add the environment to the list
+6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`), and
+   `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); add the environment to the list
    in the header of `env/setup-common.sh`.
 
 ## 6. Results (2026-12-03)
