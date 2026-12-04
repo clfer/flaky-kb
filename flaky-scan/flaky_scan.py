@@ -1896,6 +1896,36 @@ def cmd_candidates(args):
           file=sys.stderr)
 
 
+def cmd_pipe(args):
+    """out/backlog.json -> stdout JSON: the board's pipe counts for this state dir (the repo's Fixes column).
+    Counted among the entries `candidates` lists (same scopes, single-branch noise and waiting-for-repeat filters),
+    with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
+    ensure_out(args)
+    backlog = jload(outp(args, "backlog.json"), {}) or {}
+    scan = jload(p(args, "scan.json"), {}) or {}
+    out_of_scope = tuple(scan.get("out_of_scope_branches", []))
+    kb = kb_patterns(os.path.abspath(args.kb or default_kb()))
+    waiting = waiting_for_repeat(backlog, out_of_scope, kb, int(scan.get("stale_single_days") or 0), scan.get("until") or "")
+    items = [(eid, e, scope, occ, None) for eid, e in sorted(backlog.items()) for scope, occ in candidate_scopes(e, out_of_scope)]
+    maintained = re.compile(CFG.get("maintained_branches_regex") or (
+        "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
+        else DEFAULT_MAINTAINED))
+    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
+                                int(scan.get("candidate_min_branches") or 0), maintained)
+    listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise and not (eid in waiting and not scope)}
+    n = {"to_classify": 0, "candidates": 0}
+    for eid in listed:
+        e = backlog[eid]
+        cls, status = e.get("classification_override") or e["classification"], e.get("status", "new")
+        if e.get("board"):
+            continue
+        if cls == "unknown" and status == "new":
+            n["to_classify"] += 1
+        elif cls == "flaky" and status in ("new", "regressed"):
+            n["candidates"] += 1
+    print(json.dumps({**n, "until": scan.get("until") or ""}, sort_keys=True))
+
+
 def cmd_all(args):
     cmd_parse(args)
     cmd_classify(args)
@@ -2210,6 +2240,8 @@ def main():
     bf.add_argument("--remote", default="origin")
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--refresh", action="store_true")
+    pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates) as JSON")
+    pp.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
     cd = sub.add_parser("candidates", help="write candidates/*.md for open flaky/unknown entries")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
     sub.add_parser("rebuild-check", help="rebuild backlog.json from the inputs alone in a temp dir; print differing ids")
@@ -2243,7 +2275,7 @@ def main():
         jdump(p(args, "scan.json"), scan)
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
-     "backfill": cmd_backfill, "candidates": cmd_candidates, "selftest": cmd_selftest, "all": cmd_all,
+     "backfill": cmd_backfill, "candidates": cmd_candidates, "pipe": cmd_pipe, "selftest": cmd_selftest, "all": cmd_all,
      "rebuild-check": cmd_rebuild_check,
      "extract": cmd_extract}[args.cmd](args)
 

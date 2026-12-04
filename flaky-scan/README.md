@@ -11,6 +11,7 @@ classify [--repo]    ──► out/backlog.json + manual.json    one entry per `
 link                 ──► manual.json + out/ links  related issues/PRs (search cached in cache/search)
 report               ──► out/BACKLOG.md                ranked table: flaky › unknown › real, by occurrences
 candidates           ──► out/candidates/*.md + README.md   one brief per open flaky/unknown entry (generated; never edit)
+pipe                 ──► stdout JSON                   board pipe counts: to_classify (unknown, status new) and candidates (flaky, new/regressed), among the listed candidates with no board record
 annotate             ──► manual.json + out/backlog.json    status / owner / notes (`--notes` replaces, `--append-notes` adds a dated line) / classification_override / fixed_by / board
 backfill --repo      ──► manual.json + out/ fixed_by         from "fixed by #NNNN" notes (merge commit found with git log)
 seen                 ──► stdout                        run already classified? error already seen? already fixed?

@@ -22,10 +22,10 @@ write to it.
 
 ## 2. Board data (`data/flaky/repos`)
 One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
-`{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, detail, stack?, fork?, decision?, decision_at?, updated_at, updated_by}`.
-- **Sessions write** `status`, `detail`, `stack`, `fork`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
+`{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, detail, stack?, fork?, pipe?, decision?, decision_at?, updated_at, updated_by}`.
+- **Sessions write** `status`, `detail`, `stack`, `fork`, `pipe`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
   `db_get`; never `set` an existing document, it would drop the user's decision). `detail` is one paragraph: date, verdict,
-  evidence with run ids. `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
+  evidence with run ids. `pipe` = `{to_classify, candidates, at}` from `flaky_scan.py --dir <dir> pipe` (KNOWLEDGE.md section 0). `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
   first handover); `fork` = `clfer/<repo>-fork` once it exists (section 5.1).
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
   sessions. Only an `unchecked` repo shows it.
