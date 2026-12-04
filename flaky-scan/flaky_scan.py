@@ -407,8 +407,13 @@ def collect_reruns(args, window, ledger):
                 got, errors = 0, 0
                 for attempt in range(1, r["run_attempt"]):
                     throttle()
-                    jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/attempts/{attempt}/jobs?per_page=100",
-                                  "--paginate", "--jq", ".jobs[] | tojson")
+                    try:
+                        jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/attempts/{attempt}/jobs?per_page=100",
+                                      "--paginate", "--jq", ".jobs[] | tojson")
+                    except RuntimeError as e:  # jobs endpoint failing on every retry: skip this attempt
+                        print(f"  ! run {r['id']} attempt {attempt}: jobs not listed, skipped: {scrub(str(e))[:200]}", file=sys.stderr)
+                        errors += 1
+                        continue
                     for j in (json.loads(x) for x in jobs_out.splitlines() if x.strip()):
                         if j.get("conclusion") != "failure" or (log_file(args, j["id"]) and not args.refresh):
                             continue
@@ -493,8 +498,12 @@ def cmd_collect(args):
                 if os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")) and not args.refresh:
                     continue  # fetched by an interrupted earlier collect; `parse` adds it to runs.jsonl
                 throttle()
-                jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100",
-                              "--paginate", "--jq", ".jobs[] | tojson")
+                try:
+                    jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100",
+                                  "--paginate", "--jq", ".jobs[] | tojson")
+                except RuntimeError as e:  # e.g. a run whose jobs endpoint answers 502 on every retry: skip it
+                    print(f"  ! run {r['id']} {wf}: jobs not listed, skipped: {scrub(str(e))[:200]}", file=sys.stderr)
+                    continue
                 got, errors = 0, 0
                 for j in (json.loads(x) for x in jobs_out.splitlines() if x.strip()):
                     if j.get("conclusion") != "failure":
