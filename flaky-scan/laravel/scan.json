@@ -1,17 +1,40 @@
 {
  "candidate_min_branches": 2,
- "events": ["push", "schedule"],
- "maintained_branches": ["13.x", "master"],
+ "events": [
+  "push",
+  "schedule"
+ ],
+ "maintained_branches": [
+  "13.x",
+  "master"
+ ],
  "note": "laravel/framework first scan (laravel coordinator v2 setup, 2026-12-04): push + schedule runs, window 2026-09-04..2026-12-04, path B (CI helper, MCP 5000-line tails). 12.x is security-only since 2026-08-13 (laravel/docs releases.md). PR runs later.",
- "out_of_scope_branches": ["12.x", "11.x", "10.x"],
+ "out_of_scope_branches": [
+  "12.x",
+  "11.x",
+  "10.x"
+ ],
  "parser": {
-  "parsers": ["phpunit", "step", "infra"],
-  "data_set_in_key": true,
   "ci_errors": true,
+  "data_set_in_key": true,
   "infra": [
-   ["Could not connect to Redis at 127\\.0\\.0\\.1:700\\d: Connection refused", "INFRA redis cluster: nodes not ready (CI setup race)"],
-   ["Permission denied \\(publickey\\)|libssl\\.so\\.1\\.1", "INFRA split: subtree split SSH/libssl failure"],
-   ["toomanyrequests: You have reached your unauthenticated pull rate limit", "INFRA docker: Docker Hub pull rate limit"]
+   [
+    "Could not connect to Redis at 127\\.0\\.0\\.1:700\\d: Connection refused",
+    "INFRA redis cluster: nodes not ready (CI setup race)"
+   ],
+   [
+    "Permission denied \\(publickey\\)|libssl\\.so\\.1\\.1",
+    "INFRA split: subtree split SSH/libssl failure"
+   ],
+   [
+    "toomanyrequests: You have reached your unauthenticated pull rate limit",
+    "INFRA docker: Docker Hub pull rate limit"
+   ]
+  ],
+  "parsers": [
+   "phpunit",
+   "step",
+   "infra"
   ]
  },
  "repo": "laravel/framework",
@@ -19,5 +42,15 @@
  "source": "mcp",
  "stale_single_days": 30,
  "until": "2026-12-04",
- "workflows": ["tests.yml", "databases.yml", "queues.yml", "redis.yml", "facades.yml", "static-analysis.yml"]
+ "workflows": [
+  "databases.yml",
+  "facades.yml",
+  "integration-tests.yml",
+  "queues.yml",
+  "redis.yml",
+  "static-analysis.yml",
+  "tests.yml",
+  "unit-tests.yml",
+  "windows.yml"
+ ]
 }
