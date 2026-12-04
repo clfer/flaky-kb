@@ -122,7 +122,16 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Command\\TranslationExtractCommandCompletionTest::testComplete#b927e1c4": {
   "board": "fix-35",
-  "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+  "fixed_by": {
+   "commits": {
+    "8.1": "bc79e1c34",
+    "8.2": "e6396e820"
+   },
+   "merged_at": "2026-11-02T09:15:21+01:00",
+   "pr": 67778
+  },
+  "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: product race in Filesystem::remove(): before #67778 it renamed a dir to .!<3 chars> (2 random bytes, 65536 names) and first deleted any existing dir of that name, i.e. another process's in-flight removal in the shared %TEMP%; that process's FilesystemIterator then hit a vanished path. Already fixed upstream by #67778 (0519801c2: mkdir-reserved tmp dir, never deletes an existing one; 8.1 via bc79e1c34, 8.2 via e6396e820, 11-02). All 3 failing runs (09-08..10-16) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
@@ -969,12 +978,30 @@
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testCopyDoesNotOverrideExistingFileByDefault#b927e1c4": {
   "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+  "fixed_by": {
+   "commits": {
+    "8.1": "bc79e1c34",
+    "8.2": "e6396e820"
+   },
+   "merged_at": "2026-11-02T09:15:21+01:00",
+   "pr": 67778
+  },
+  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: product race in Filesystem::remove(): before #67778 it renamed a dir to .!<3 chars> (2 random bytes, 65536 names) and first deleted any existing dir of that name, i.e. another process's in-flight removal in the shared %TEMP%; that process's FilesystemIterator then hit a vanished path. Already fixed upstream by #67778 (0519801c2: mkdir-reserved tmp dir, never deletes an existing one; 8.1 via bc79e1c34, 8.2 via e6396e820, 11-02). All 3 failing runs (09-08..10-16) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testReadLinkCanonicalizePath#b927e1c4": {
   "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+  "fixed_by": {
+   "commits": {
+    "8.1": "bc79e1c34",
+    "8.2": "e6396e820"
+   },
+   "merged_at": "2026-11-02T09:15:21+01:00",
+   "pr": 67778
+  },
+  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: product race in Filesystem::remove(): before #67778 it renamed a dir to .!<3 chars> (2 random bytes, 65536 names) and first deleted any existing dir of that name, i.e. another process's in-flight removal in the shared %TEMP%; that process's FilesystemIterator then hit a vanished path. Already fixed upstream by #67778 (0519801c2: mkdir-reserved tmp dir, never deletes an existing one; 8.1 via bc79e1c34, 8.2 via e6396e820, 11-02). All 3 failing runs (09-08..10-16) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Finder\\Tests\\FinderOpenBasedirTest::testIgnoreVCSIgnoredWithOpenBasedir#40753d97": {
   "classification_override": "infra",
@@ -2928,7 +2955,15 @@
  },
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
   "board": "fix-35",
-  "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+  "fixed_by": {
+   "commits": {
+    "8.2": "0d2ad72a4"
+   },
+   "merged_at": "2026-11-28T17:27:03+01:00",
+   "pr": 68520
+  },
+  "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: Serializer and Validator component CacheWarmer tests shared Temp/0 and Temp/1 across parallel Windows suites; already fixed upstream, test-only, by #68520 (3e4be0021: per-file sf_<component>_<hash> dirs; 8.2 via 0d2ad72a4 11-28). All 10 failing runs (09-11..10-15) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Serializer\\Tests\\DependencyInjection\\SerializerPassTest::testNamedSerializerMimeMessageNormalizersDoNotShareState#629eefbd": {
   "classification_override": "real",
@@ -2971,17 +3006,41 @@
  "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testDifferentTranslatorsForSameLocaleDoNotOverwriteEachOthersCache#1ee75020": {
   "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+  "fixed_by": {
+   "commits": {
+    "8.2": "f0eb8d04e"
+   },
+   "merged_at": "2026-10-30T14:44:10+01:00",
+   "pr": 67664
+  },
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: already fixed upstream, test-only, by #67664 (ce32647a7: TranslatorCacheTest and FrameworkBundle TranslatorTest both used /tmp/sf_translation; 8.2 via f0eb8d04e 10-30). Both failing runs (10-14, 10-22) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testGeneratedCacheFilesAreOnlyBelongRequestedLocales#1ee75020": {
   "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+  "fixed_by": {
+   "commits": {
+    "8.2": "f0eb8d04e"
+   },
+   "merged_at": "2026-10-30T14:44:10+01:00",
+   "pr": 67664
+  },
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: already fixed upstream, test-only, by #67664 (ce32647a7: TranslatorCacheTest and FrameworkBundle TranslatorTest both used /tmp/sf_translation; 8.2 via f0eb8d04e 10-30). Both failing runs (10-14, 10-22) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testThatACacheIsUsed#1ee75020": {
   "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+  "fixed_by": {
+   "commits": {
+    "8.2": "f0eb8d04e"
+   },
+   "merged_at": "2026-10-30T14:44:10+01:00",
+   "pr": 67664
+  },
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)\n2026-12-04: fix-35: already fixed upstream, test-only, by #67664 (ce32647a7: TranslatorCacheTest and FrameworkBundle TranslatorTest both used /tmp/sf_translation; 8.2 via f0eb8d04e 10-30). Both failing runs (10-14, 10-22) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Translation\\Tests\\Util\\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles#7a2ef224": {
   "classification_override": "real",
@@ -2995,8 +3054,16 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass",
-  "status": "triaged"
+  "board": "fix-35",
+  "fixed_by": {
+   "commits": {
+    "8.2": "0d2ad72a4"
+   },
+   "merged_at": "2026-11-28T17:27:03+01:00",
+   "pr": 68520
+  },
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass\n2026-12-04: fix-35: Serializer and Validator component CacheWarmer tests shared Temp/0 and Temp/1 across parallel Windows suites; already fixed upstream, test-only, by #68520 (3e4be0021: per-file sf_<component>_<hash> dirs; 8.2 via 0d2ad72a4 11-28). All 10 failing runs (09-11..10-15) predate it.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Validator\\Tests\\Constraints\\WhenWithoutExpressionLanguageTest::testClosureDoesNotRequireExpressionLanguage#40753d97": {
   "classification_override": "infra",

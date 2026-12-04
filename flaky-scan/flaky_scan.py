@@ -1669,7 +1669,7 @@ def candidate_scopes(e, out_of_scope=()):
         return [("", occ)]
     opn = [b for b in (e.get("fix_check") or {}).get("open_branches") or [] if b not in out_of_scope]
     if opn:
-        return [("--open-" + "-".join(opn), [o for o in occ if o["branch"] in opn])]
+        return [("--open-" + "-".join(opn), [o for o in occ if (o.get("base") or o["branch"]) in opn])]
     return []
 
 
