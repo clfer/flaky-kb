@@ -108,8 +108,8 @@ python3 flaky_scan.py --dir symfony all
 ```
 `collect` downloads the **full** job logs, so the `UNATTRIBUTED` rows usually go away.
 
-### B. Agent with only the GitHub MCP tools (e.g. Claude Code cloud sessions)
-`gh api` can't reach the log blob storage there, and MCP logs are capped at 5000 lines.
+### B. Agent with only the GitHub MCP tools
+Not the default in Claude Code cloud sessions: a session sourced from (or attached to) the repo has full `gh api` access to runs and job logs and no MCP Actions tools, so it uses **A** (KNOWLEDGE.md section 2, "CI helper", 2026-12-04). Use B only when the MCP Actions tools exist and `gh api` can't reach the repo. MCP logs are capped at 5000 lines.
 1. `mcp__github__actions_list` `list_workflow_runs`: use `resource_id=<workflow>.yml`, `event=push`, `status=completed`, `perPage=100`.
 2. Take each failed run id and call `mcp__github__get_job_logs` with `run_id=<id>`, `failed_only=true`, `return_content=true` and `tail_lines=5000`.
 3. The harness saves oversized results to `…/tool-results/*.txt`. Feed those files in as they are:

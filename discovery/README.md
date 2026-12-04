@@ -84,7 +84,7 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (KNOWLEDGE.md section 0):
    upstream CI helper session, `CONTRIBUTING-CHECKLIST-<name>.md` (every rule with a source), board ids and `current` section.
    Fork and environment: the setup session follows section 5.1; the handover only gives the stack's values (upstream,
    `<stack>`, what Part 2 of the setup script installs).
-4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path B of `flaky-scan/README.md`) and the fixer gate (KNOWLEDGE.md
+4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path A of `flaky-scan/README.md` in the CI helper session, KNOWLEDGE.md section 2) and the fixer gate (KNOWLEDGE.md
    section 1), or for a single fix the Fixer protocol steps 0-6.
 5. **Risks and open questions** (each with how to settle it).
 6. **Next step** and **done when**.
