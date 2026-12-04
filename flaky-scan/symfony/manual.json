@@ -3080,16 +3080,19 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncrypting#6b41b967": {
+  "board": "fix-34",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#0c347085": {
+  "board": "fix-34",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#6b41b967": {
+  "board": "fix-34",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "notes": "ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
@@ -3137,8 +3140,9 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testEnvArgument#9388e36c": {
+  "board": "fix-32",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12": {
   "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass",

@@ -120,6 +120,10 @@
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
   "status": "not-flaky"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Command\\TranslationExtractCommandCompletionTest::testComplete#b927e1c4": {
+  "board": "fix-35",
+  "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
   "status": "triaged"
@@ -963,12 +967,14 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testCopyDoesNotOverrideExistingFileByDefault#b927e1c4": {
+  "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4"
+  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testReadLinkCanonicalizePath#b927e1c4": {
+  "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4"
+  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Finder\\Tests\\FinderOpenBasedirTest::testIgnoreVCSIgnoredWithOpenBasedir#40753d97": {
   "classification_override": "infra",
@@ -1893,6 +1899,10 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed; already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suit",
   "status": "fixed"
  },
+ "Symfony\\Component\\Mailer\\Tests\\EventListener\\PgpMimeSignAndEncryptListenerTest::testMessageIsSignedBeforeBeingEncrypted#81f84ab5": {
+  "board": "fix-34",
+  "notes": "2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
+ },
  "Symfony\\Component\\Mailer\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsNotPartOfSchemeToPackageMap#40753d97": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
@@ -2601,24 +2611,31 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncrypting#6b41b967": {
+  "board": "fix-34",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#6b41b967": {
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+  "board": "fix-34",
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#6b41b967": {
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+  "board": "fix-34",
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "fix-34",
   "classification_override": "flaky",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged fix-34; watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSigningWithoutPublicKey#81f84ab5": {
+  "board": "fix-34",
+  "notes": "2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Mime\\Tests\\Part\\MessagePartTest::testSerialize#972074b4": {
   "board": "fix-25",
@@ -2661,8 +2678,9 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testEnvVarNamesWithEqualsSigns#9388e36c": {
+  "board": "fix-32",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutput#9388e36c": {
   "classification_override": "infra",
@@ -2690,8 +2708,9 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testMustRun#972074b4": {
+  "board": "fix-32",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testNonBlockingNorClearingIteratorOutput#263da791": {
   "classification_override": "infra",
@@ -2699,8 +2718,9 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testPTYCommand#972074b4": {
+  "board": "fix-32",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testPreparedCommandMulti#9388e36c": {
   "classification_override": "unknown",
@@ -2726,6 +2746,10 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testStderrNotMixedWithStdout#9388e36c": {
+  "board": "fix-32",
+  "notes": "2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)"
+ },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "status": "triaged"
@@ -2736,8 +2760,9 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testZeroAsOutput#9388e36c": {
+  "board": "fix-32",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#048c620e": {
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
@@ -2901,6 +2926,10 @@
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 3 consecutive runs)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
+  "board": "fix-35",
+  "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+ },
  "Symfony\\Component\\Serializer\\Tests\\DependencyInjection\\SerializerPassTest::testNamedSerializerMimeMessageNormalizersDoNotShareState#629eefbd": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 4 consecutive runs)",
@@ -2911,16 +2940,23 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandCompletionTest::testComplete#d0f4a6e7": {
+  "board": "fix-35",
+  "notes": "2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
+ },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpReverseSortedMessagesAndClean#d0f4a6e7": {
+  "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testRemoveNoFillTranslationsMethod#d0f4a6e7": {
-  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate"
+  "board": "fix-35",
+  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testWriteMessagesInRootDirectory#d0f4a6e7": {
+  "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Translation\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsNotPartOfSchemeToPackageMap#40753d97": {
   "classification_override": "infra",
@@ -2933,16 +2969,19 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testDifferentTranslatorsForSameLocaleDoNotOverwriteEachOthersCache#1ee75020": {
+  "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35"
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testGeneratedCacheFilesAreOnlyBelongRequestedLocales#1ee75020": {
+  "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35"
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testThatACacheIsUsed#1ee75020": {
+  "board": "fix-35",
   "classification_override": "flaky",
-  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35"
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35\n2026-12-04: symfony coordinator: fix-35 reopened for this group (fixer started)"
  },
  "Symfony\\Component\\Translation\\Tests\\Util\\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles#7a2ef224": {
   "classification_override": "real",
