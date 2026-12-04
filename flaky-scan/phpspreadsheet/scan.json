@@ -1,0 +1,20 @@
+{
+ "candidate_min_branches": 2,
+ "events": ["push", "pull_request", "merge_group"],
+ "maintained_branches": ["master"],
+ "note": "PHPOffice/PhpSpreadsheet first scan (phpspreadsheet coordinator v1 setup, 2026-12-04): workflow main.yml (id 2939073; benchmark and Pages have no tests), window 2026-09-05..2026-12-04, path B (CI helper, MCP 5000-line tails). Most failures are PR runs (discovery check 2026-12-03: 49 of 61 failed runs). Release branches get security patches only (CONTRIBUTING.md).",
+ "out_of_scope_branches": ["3.10.x", "2.4.x", "2.1.x", "1.30.x"],
+ "parser": {
+  "parsers": ["phpunit", "step", "infra"],
+  "data_set_in_key": true,
+  "ci_errors": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority"
+ },
+ "repo": "PHPOffice/PhpSpreadsheet",
+ "since": "2026-09-05",
+ "source": "mcp",
+ "stale_single_days": 30,
+ "until": "2026-12-04",
+ "workflows": ["main.yml"]
+}
