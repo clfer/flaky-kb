@@ -95,6 +95,16 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Bridge\\Twig\\Tests\\Command\\DebugCommandTest::testDebugTemplateNameWithExplicitLoaders#b018038b": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: Windows '\\r\\n' output on 2 PRs that change the Twig debug command (fix-twig-debug-decorated-loader, escape-command-outputs-68193)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bridge\\Twig\\Tests\\Command\\DebugCommandTest::testPathsTextWithMarkup#b018038b": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: Windows '\\r\\n' output on 2 PRs that change the Twig debug command (fix-twig-debug-decorated-loader, escape-command-outputs-68193)",
+  "status": "not-flaky"
+ },
  "Symfony\\Bridge\\Twig\\Tests\\Extension\\HttpFoundationExtensionTest::testSignUrl#5dd6fe88": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 14 consecutive runs)",
@@ -443,6 +453,11 @@
   "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
   "status": "not-flaky"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\Compiler\\AddSessionDomainConstraintPassTest::testSessionAutoSecure#01b8bf9e": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: high-deps dependency breakage 2026-09-09..13 (8 PR branches on 7.4/8.1/8.2, every high-deps run of that window; same runs as FormLoginTest 'framework.lock handled by lock extension')",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1": {
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
@@ -526,6 +541,25 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\ExpressionLanguageProviderTest::testTheSecurityFunctionsAreAvailableInControllerExpressions#8dfc9ed4": {
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: current_user() missing on 2 PRs that add security expression functions",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\ExpressionLanguageProviderTest::testTheSecurityFunctionsAreEvaluatedInTheValidatorExpressionLanguage#8dfc9ed4": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: current_user() missing on 2 PRs that add security expression functions",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\ExpressionLanguageProviderTest::testTheSecurityFunctionsAreRegisteredOnTheControllerExpressionLanguage#8dfc9ed4": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: current_user() missing on 2 PRs that add security expression functions",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\FormLoginTest::testLoginThrottling#f28e5f47": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: high-deps dependency breakage 2026-09-09..13 ('framework.lock' handled by an unregistered lock extension), same runs as AddSessionDomainConstraintPassTest",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\LoginLinkAuthenticationTest::testUsedLoginLinksAreForgottenWhenTheKernelIsShutDown#331d70a5": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 6 consecutive runs)",
@@ -580,6 +614,14 @@
   "classification_override": "flaky",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testEventIsDispatched#12719404": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68518
+  },
+  "notes": "2026-12-04: symfony coordinator classify: fix-18 (#68518 merged): AssetMapper tests wrote/removed fixtures under src/; hits 09-28..11-17 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Compressor\\ChainCompressorTest::testCompress#790586c9": {
   "fixed_by": {
@@ -895,6 +937,11 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testLocalizedConfirmation#ff17c858": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: the PR adds localized confirmation prompts",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\DependencyInjection\\Tests\\CrossCheckTest::testYamlCrossCheck#9e8f98f3": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same key#sig real on push (branch breakage: fails in 20 consecutive runs)",
@@ -914,6 +961,14 @@
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testCopyDoesNotOverrideExistingFileByDefault#b927e1c4": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4"
+ },
+ "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testReadLinkCanonicalizePath#b927e1c4": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: Windows shared temp dir: FilesystemIterator on %TEMP%/.!!<rand> renamed/removed by Filesystem::remove() of a parallel suite (fix-13 mechanism, outside src/); group with TranslationExtractCommandCompletionTest #b927e1c4"
  },
  "Symfony\\Component\\Finder\\Tests\\FinderOpenBasedirTest::testIgnoreVCSIgnoredWithOpenBasedir#40753d97": {
   "classification_override": "infra",
@@ -1193,6 +1248,11 @@
   },
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-20; Already fixed upstream (fix-20): #67222 (847d61bb9, pause 1 s -> 30 s, hrtime) on 7.4 via 5f88c569c (10-20), 8.2 via 7ed3806bc. None of the 24 failing SHAs contains it; 0 failures after. (694c35889 in",
   "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseCountsTowardMaxDuration#2a89d83a": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: HttpClient Windows duration-bound family (fix-36 PR #68672); watch",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
@@ -1648,6 +1708,10 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeUpdatedFromExpiresHeader#9388e36c": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate"
+ },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\SubRequestHandlerTest::testUntrustedHeadersAreRemoved#c070a267": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
@@ -1661,6 +1725,45 @@
  "Symfony\\Component\\HttpKernel\\Tests\\HttpKernelTest::testInconsistentClientIpsOnMainRequests#c78546d4": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testGeneratesTheExpectedSchema#0ba423ed": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testGeneratesTheExpectedSchema#972074b4": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testParametersBecomeTheProperties#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testRefinedPhpDocTypesAreDescribed#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testSequentiallyWithValidAndNestedCompoundConstraints#8df3bc79": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testSerializedPathLimitedToGroupsFollowsTheConfiguredGroups#2889cfac": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testSerializedPathNestsThePropertyInObjects#0ba423ed": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testValidationGroupsSelectConstraintsAndSuffixTheDefinitionName#9388e36c": {
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: JsonSchema component under development on its PR branches (json-schema-component, jsonschema-normalizer, type-info-extras); not on push",
   "status": "not-flaky"
  },
  "Symfony\\Component\\JsonStreamer\\Tests\\JsonStreamerBundleTest::testNothingIsRegisteredWhenDisabled#aa5c903b": {
@@ -2497,9 +2600,19 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed fix-30; already fixed upstream by #66870 (055126caf, 8.2 via d87739986, 10-13): Worker re-polls when the buffer is drained, so no idle flush(false) splits the batch across a second boundary (child idle timeou",
   "status": "fixed"
  },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncrypting#6b41b967": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+ },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#6b41b967": {
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
+ },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#6b41b967": {
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "fix-34",
@@ -2542,6 +2655,15 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testDisableInputGivesTheNullDeviceAsStandardInput#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-04: symfony coordinator classify: PR-caused: the PR (feature-57863-disable-input) changes disableInput",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testEnvVarNamesWithEqualsSigns#9388e36c": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
+ },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutput#9388e36c": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
@@ -2567,10 +2689,18 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail",
   "status": "triaged"
  },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testMustRun#972074b4": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
+ },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testNonBlockingNorClearingIteratorOutput#263da791": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testPTYCommand#972074b4": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testPreparedCommandMulti#9388e36c": {
   "classification_override": "unknown",
@@ -2604,6 +2734,10 @@
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testZeroAsOutput#9388e36c": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#048c620e": {
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
@@ -2749,6 +2883,14 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Security\\Http\\Tests\\Authentication\\DefaultAuthenticationFailureHandlerTest::testFailurePathCanBeOverwritten#58675804": {
+  "notes": "2026-12-04: symfony coordinator classify: 2 single hits (09-06 7.4 Linux, 09-18 8.2 Windows) on unrelated PRs, no mechanism found from the message; none since; watch",
+  "status": "triaged"
+ },
+ "Symfony\\Component\\Security\\Http\\Tests\\Authentication\\DefaultAuthenticationFailureHandlerTest::testFailurePathParameterCanBeOverwritten#58675804": {
+  "notes": "2026-12-04: symfony coordinator classify: 2 single hits (09-06 7.4 Linux, 09-18 8.2 Windows) on unrelated PRs, no mechanism found from the message; none since; watch",
+  "status": "triaged"
+ },
  "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
   "classification_override": "flaky",
   "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
@@ -2769,6 +2911,17 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpReverseSortedMessagesAndClean#d0f4a6e7": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate"
+ },
+ "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testRemoveNoFillTranslationsMethod#d0f4a6e7": {
+  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate"
+ },
+ "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testWriteMessagesInRootDirectory#d0f4a6e7": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: fix-35 family (Windows tempnam 'sf_XXXX.tmp' reuse): recurrences on PR runs after fix-35's verdict window; group candidate"
+ },
  "Symfony\\Component\\Translation\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsNotPartOfSchemeToPackageMap#40753d97": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
@@ -2778,6 +2931,18 @@
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testDifferentTranslatorsForSameLocaleDoNotOverwriteEachOthersCache#1ee75020": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35"
+ },
+ "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testGeneratedCacheFilesAreOnlyBelongRequestedLocales#1ee75020": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35"
+ },
+ "Symfony\\Component\\Translation\\Tests\\TranslatorCacheTest::testThatACacheIsUsed#1ee75020": {
+  "classification_override": "flaky",
+  "notes": "2026-12-04: symfony coordinator classify: Linux: rmdir(/tmp/sf_translation) fails, fixed dir name shared by parallel test processes; 2 unrelated PRs (10-14, 10-22); group candidate with fix-35"
  },
  "Symfony\\Component\\Translation\\Tests\\Util\\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles#7a2ef224": {
   "classification_override": "real",
