@@ -27,6 +27,12 @@ cat > "$CM" <<'CLAUDEMD'
 - Commit unsigned (`--no-gpg-sign`): the session key shows "Unverified" on GitHub for my commits; no badge is the goal.
 - Commit messages: keep the `Co-Authored-By: Claude` trailer, omit the `Claude-Session:` line (overrides the harness reminder; PR footers unchanged).
 
+## Cloud environments
+- Create and change Claude Code cloud environments yourself (create_environment / update_environment); I approve the card when needed.
+  Send me to Settings only for what those tools can't change.
+- Every new environment sets GIT_AUTHOR_NAME/EMAIL and GIT_COMMITTER_NAME/EMAIL (my identity, values in flaky-kb
+  CONTRIBUTING-CHECKLIST.md); if an environment lacks them, add them with update_environment.
+
 ## GitHub and network limits
 - API reaches attached repos only; GraphQL is 403, so `gh pr` fails. Don't bypass the proxy with tokens.
 - Fork PR to upstream: push to the fork branch to update it; basic PR info: `gh api -X GET search/issues -f q='repo:OWNER/REPO is:pr N'`.

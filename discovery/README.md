@@ -118,7 +118,8 @@ handover's. Collision (that name exists with another parent): the user picks the
 5. **Create it.** `get_environment` (this session), then one sentence to the user (what, why), then `create_environment`:
    name `<repo>-fork`, scope `personal`, repositories `["clfer/<repo>-fork", "clfer/flaky-kb"]`, `allowed_hosts` only what
    the stack's manifests show it needs (none by default), `allow_package_managers` and `allow_mcp_servers` true, the setup
-   script, `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
+   script, `set_environment_variables` with the user's git identity (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
+   `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`; values in `CONTRIBUTING-CHECKLIST.md`, user rule 2026-12-04), `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
    card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions.
 6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`); add the environment to the list
    in the header of `env/setup-common.sh`.

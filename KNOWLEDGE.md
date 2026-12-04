@@ -72,6 +72,7 @@ This repository is public, so session IDs, handovers and the user's waiting list
 
 ### Starting sessions
 - **USER RULE:** every new session (create_session) starts with `permission_mode: "auto"`, unless the user explicitly asks for another mode.
+- **Cloud environments (user rule, 2026-12-04):** every creation or change of a Claude Code cloud environment goes through a call from the session (`create_environment`, `update_environment`); the user approves the card when needed. Send the user to Settings only for what those tools can't change. Every new environment sets `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL` (values in `CONTRIBUTING-CHECKLIST.md`); an environment found without them gets them in an `update_environment` call. Also in Part 1 of `env/setup-common.sh` ("Cloud environments").
 
 ### Communication budget (user rule, 2026-11-22)
 Each `send_message` wakes the receiver for a full turn, which re-reads its whole context: hundreds of thousands of tokens on a long session. A repeated sentence costs almost nothing; an extra wake-up costs a lot.
