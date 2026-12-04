@@ -1721,7 +1721,10 @@ def candidate_fnames(items):
     import hashlib
 
     def clean(x):
-        return re.sub(r"[^\w.\-]+", "-", x) + ".md"
+        x = re.sub(r"[^\w.\-]+", "-", x)
+        if len(x) > 150:  # file name limit (255 bytes): long test names keep a prefix + a hash of the whole name
+            x = x[:120] + "-" + hashlib.sha1(x.encode()).hexdigest()[:8]
+        return x + ".md"
     base = {(eid, scope): clean(f"{short_component(e)}--{meth}--{e['sig']}{scope}") for eid, e, scope, occ, meth in items}
     count = {}
     for n in base.values():

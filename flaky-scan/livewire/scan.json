@@ -1,0 +1,40 @@
+{
+ "candidate_min_branches": 2,
+ "events": [
+  "pull_request",
+  "push"
+ ],
+ "note": "livewire/livewire, 2026-09-04..2026-12-03. Workflows that ran tests in the window: test-prs.yml, test-4.x.yml, test-main.yml, test-3.x.yml (test.yml: 0 runs).",
+ "out_of_scope_branches": [],
+ "parser": {
+  "ci_errors": true,
+  "infra": [
+   [
+    "Unable to download artifact\\(s\\): Failed to ListArtifacts",
+    "INFRA actions: artifact download 403"
+   ],
+   [
+    "codeload\\.github\\.com/orchestral/canvas",
+    "INFRA composer: orchestral/canvas zip download failed"
+   ]
+  ],
+  "parsers": [
+   "phpunit",
+   "step",
+   "infra",
+   "ci_error"
+  ],
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority"
+ },
+ "repo": "livewire/livewire",
+ "since": "2026-09-04",
+ "source": "gh",
+ "until": "2026-12-03",
+ "workflows": [
+  "test-3.x.yml",
+  "test-4.x.yml",
+  "test-main.yml",
+  "test-prs.yml"
+ ]
+}
