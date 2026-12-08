@@ -875,8 +875,8 @@
    "merged_at": "2026-10-15T11:56:41Z",
    "pr": 66991
   },
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-26; Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua sc",
-  "status": "wontfix"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-26; Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua sc\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
+  "status": "fixed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\TagAwareAdapterTest::testGetReportsFailedSaves#3887aac1": {
   "classification_override": "real",
@@ -2497,8 +2497,8 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/wontfix fix-28; already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in ",
-  "status": "wontfix"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/wontfix fix-28; already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in \n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#c7581ec4": {
   "board": "fix-28",
@@ -2509,8 +2509,8 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-28; already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in ",
-  "status": "wontfix"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-28; already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in \n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAckDeletesListedMessage#77ede551": {
   "board": "fix-19",
@@ -2748,8 +2748,8 @@
    "merged_at": "2026-10-04T14:41:16Z",
    "pr": 66608
   },
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-23; Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loade",
-  "status": "wontfix"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-23; Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loade\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a": {
   "notes": "coordinator 2026-12-02: already transient-on-windows upstream (push note); last PR hit 09-21; skipped",

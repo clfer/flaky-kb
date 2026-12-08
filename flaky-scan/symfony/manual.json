@@ -43,6 +43,7 @@
   "status": "triaged"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Routing/AttributeRouteControllerLoader.php#1e9599da": {
+  "board": "fix-06",
   "classification_override": "flaky",
   "fixed_by": {
    "commits": {
@@ -1153,9 +1154,9 @@
    "merged_at": "2026-10-15T11:56:41Z",
    "pr": 66991
   },
-  "notes": "Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua script deleted on the server until the invalidation notice arrived. #66991 (c0e88671a, 'Fix RedisTagAwareAdapter returning invalidated items from Relay's memory') makes the client delete them with Relay; reached 8.2 via 8008fa52c (10-15). All 8 failing SHAs predate it; 0 failures in 375 Integration 8.2 push runs after (8 in 674 before).",
+  "notes": "Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua script deleted on the server until the invalidation notice arrived. #66991 (c0e88671a, 'Fix RedisTagAwareAdapter returning invalidated items from Relay's memory') makes the client delete them with Relay; reached 8.2 via 8008fa52c (10-15). All 8 failing SHAs predate it; 0 failures in 375 Integration 8.2 push runs after (8 in 674 before).\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-26",
-  "status": "wontfix"
+  "status": "fixed"
  },
  "Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayClusterProxy#972074b4": {
   "notes": "real: every PHP job of 2 commits 2026-11-24 (7.4, 8.2); relay proxy signature drift; not reproduced later",
@@ -2916,9 +2917,9 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
-  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)",
+  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-28",
-  "status": "wontfix"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#3bb70e0d": {
   "board": "fix-28",
@@ -2929,9 +2930,9 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
-  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)",
+  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-28",
-  "status": "wontfix"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck#c7581ec4": {
   "board": "fix-28",
@@ -2942,9 +2943,9 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
-  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)",
+  "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-28",
-  "status": "wontfix"
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisListableIntegrationTest::testAckDeletesListedMessage#77ede551": {
   "board": "fix-19",
@@ -3199,9 +3200,9 @@
    "merged_at": "2026-10-04T14:41:16Z",
    "pr": 66608
   },
-  "notes": "Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loaded Windows runner). Reached 8.2 via a8d3bad95 (10-04). All 16 failing SHAs predate it and still had the 3 s limit (the triage \"30 s\" was the post-fix value); 0 failures in 624 Windows 8.2 push runs 10-04..11-29.",
+  "notes": "Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loaded Windows runner). Reached 8.2 via a8d3bad95 (10-04). All 16 failing SHAs predate it and still had the 3 s limit (the triage \"30 s\" was the post-fix value); 0 failures in 624 Windows 8.2 push runs 10-04..11-29.\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-23",
-  "status": "wontfix"
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorEndsAfterWaitUntilTimedOut#1e4a200d": {
   "classification_override": "flaky",
