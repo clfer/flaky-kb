@@ -33,7 +33,7 @@ Session IDs, handovers and the user's waiting list are **not** kept in git. They
   - Collect the results with one `send_later` (1 min) and `list_events` (`kinds: ["result"]`), not one wake per sub-session; archive them afterwards.
   - Bot accounts without a `[bot]` suffix exist (`carsonbot`); filter them by name.
 - Board page: a field holding two values breaks its link (fix_branch); one record per PR instead.
-- Text claims: keep a root cause "likely" when only an injected repro exists (user decision for #68320, fix #8, sql-common issue).
+- Text claims: keep a root cause "likely" when only an injected repro exists (user decision; the cases: `KNOWLEDGE.md` "This analysis", "Examples of PROTOCOL.md rules").
 
 ### Live status board (single place for fix status)
 - The board (see section 0 for how to find it). One record per fix: `data/flaky/fixes/fix-NN` (`fix` stands for the stack's record-id prefix, `KNOWLEDGE.md` "This analysis").
@@ -56,7 +56,7 @@ Session IDs, handovers and the user's waiting list are **not** kept in git. They
   A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechanism, evidence, fix idea, board record), created with `flaky_scan.py --dir flaky-scan/<dir> cause`; a flaky entry joins it with `annotate --cause` (`flaky-scan/README.md`, "Causes"). A card shows the summed failures of its members, which the fixer gate counts (section 1).
   Page code and republishing the three files: see "Candidates tab data" below.
 
-- **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** No draft PRs from the links we prepare: either the PR is ready or the user doesn't open it. In order (board colour; *collapsed* = section closed by default):
+- **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** Whether a PR opened from our links may be a draft: `KNOWLEDGE.md` section 5. In order (board colour; *collapsed* = section closed by default):
   - `investigating` (*collapsed*), `fix-proposed` (*collapsed*), `in-review` (*collapsed*): before an independent review verdict.
   - `rework` (orange, *collapsed*): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
   - `green` (green): fixed, reviewed, ready to open the PR; `draft_link` holds the prefilled compare URL.
@@ -67,11 +67,11 @@ Session IDs, handovers and the user's waiting list are **not** kept in git. They
   - `commented-action` (orange): a comment the user must act on: validate the suggested action, or tell the fixer what to do.
   - `requested-change` (red): a formal GitHub review "changes requested"; the user gives the go to apply them, or says what else to do. A plain comment asking for changes is `commented-action`.
   - `merged` (dim purple, *collapsed*).
-  - `already-fixed` (dim purple like `merged`, *collapsed*; user rule, 2026-12-08): step 0 Triage found the failures predate an upstream fix (or one by another contributor); no PR. Final. Fixes 6, 9, 17, 19, 20, 22, 23, 24, 26, 28, 30, 33, `lv-01`, `ux-03`, `ux-05`, `ux-06`. A 6.4/5.4-only leftover the user chose not to backport stays `rejected` (fix 14).
+  - `already-fixed` (dim purple like `merged`, *collapsed*; user rule, 2026-12-08): step 0 Triage found the failures predate an upstream fix (or one by another contributor); no PR. Final. A failure left only on a branch the user chose not to fix stays `rejected`. Examples: `KNOWLEDGE.md` "This analysis".
   - `maintainer-hold` (grey, *collapsed*): a maintainer converted the PR back to draft to put it on hold.
   - `on-hold` (*collapsed*): parked on our side (no mechanism yet, or waiting on something else).
   - `rejected` (*collapsed*).
-  - `dropped` (grey, *collapsed*; user rule, 2026-12-02): the user decided not to open the PR because the explanation or the resolution isn't good enough. Final; the fix branch is kept. Fixes 12 and 38.
+  - `dropped` (grey, *collapsed*; user rule, 2026-12-02): the user decided not to open the PR because the explanation or the resolution isn't good enough. Final; the fix branch is kept. Examples: `KNOWLEDGE.md` "This analysis".
   - Retired: `changes-needed` (now `rework`), `draft-pr`, `ready`, `ready-for-review` (now `waiting-for-review`).
 
 ### Candidates tab data
@@ -112,7 +112,7 @@ The Candidates tab is page code in this repository plus three file datasets atta
   - **Who updates a repo document:** the session that changes the repo's state, in the same step as its handover or board write. Discovery analyst or triage: `status`, `detail`, `stack` (verdict). Setup session: `fork` (discovery 5.1 step 6), then `status: tracked` once the coordinator section exists. The stack's coordinator, or its single fixer: `detail` when a scan lands or a fix reaches a final state; `pipe` (`{to_classify, candidates, at}`, the first two numbers of the Repos tab's Fixes column; user rule 2026-12-04) after each scan, triage or new board record: `python3 flaky-scan/flaky_scan.py --dir <dir> pipe` prints it (`at` = its `until`; a repo scanned in several state dirs sums them, `KNOWLEDGE.md` "This analysis"). A single-fix repo keeps `status: partial`; its `detail` gives the fix's final state. A stack the user closes gets `status: no` and a `detail` that says when and why. The user: `decision` only, on the page.
   - Several writers share one repo document, unlike fix records ("update only your own record" below): each writes only its own fields, always with `update` and `ifVersion`, never `set`.
   - **Backstop:** `/flaky-kb-board-refresh` also lists repo documents that look stale (read-only); the owner above fixes them.
-- **Log retention: a rolling 90-day window is fine (user decision 2026-12-04).** GitHub job logs expire after about 90 days (`410 Gone` on older runs: `flaky-scan/maker-bundle/SCAN-2026-11-28.md`, `flaky-scan/pr/SCAN-2026-12-02.md`). Nothing critical is lost: flakiness costs frustration and time, not data, and each stack's KB starts from the point where we can. So don't raise expiry as a concern, don't hurry a scan to beat it, and don't try to recover expired logs. Scan what is still there, write the real window in the `SCAN-*.md` (e.g. "older logs expired"), and move on.
+- **Log retention: a rolling 90-day window is fine (user decision 2026-12-04).** GitHub job logs expire after about 90 days (`410 Gone` on older runs; the analysis's `SCAN-*.md` notes record where it hit, `KNOWLEDGE.md` "This analysis"). Nothing critical is lost: flakiness costs frustration and time, not data, and each stack's KB starts from the point where we can. So don't raise expiry as a concern, don't hurry a scan to beat it, and don't try to recover expired logs. Scan what is still there, write the real window in the `SCAN-*.md` (e.g. "older logs expired"), and move on.
 - **Cross-stack rule:** stacks never message each other. Shared facts (KB lessons, `flaky_scan.py` changes) go through the analysis repository's `main` only (`pull --rebase` on a rejected push). A lesson that matters to every stack goes in `KNOWLEDGE.md` sections 2/6b, one that holds for any target in `PATTERNS.md`, not in a message.
 - **Approvals:** the user approves `add_repo` in each new session itself; an approval relayed from another session isn't enough (2026-11-28). Standing exceptions the user granted: `KNOWLEDGE.md` "This analysis".
 
@@ -230,7 +230,7 @@ Never keep a session warm with a handover or a no-op wake every 55 min: both cos
 | 1 Mechanism | written hypothesis (file:line, timing window or shared state) | ~1 h |
 | 2 Deterministic repro | an injected change at the suspected point (delay, clock shift, leftover state, test order) fails the test with the CI message; without it the test passes (`PATTERNS.md` section 2). Natural loops (`KNOWLEDGE.md` section 2b) only confirm; 0/N proves nothing | ~2 h |
 | 3 Fix | by outcome: **test bug** → fix the test; **product bug** → bug-fix on the lowest branch + regression test; **environment/CI** → reject or CI-config PR. The injected repro passes; the whole component suite is green (`KNOWLEDGE.md` section 4). **The intent is kept:** a mutation check (break the product behaviour the test guards: the fixed test must still fail) is run and recorded in the board `note`; every removed, weakened or moved assertion is listed there and in the commit message, with what is no longer checked | — |
-| 3b Attribute | `transient(-on-windows)` only when steps 1-2 show an inherent timing margin that can't be made deterministic; rationale + precedent (symfony: #66077, `KNOWLEDGE.md` section 3) in the commit | — |
+| 3b Attribute | `transient(-on-windows)` only when steps 1-2 show an inherent timing margin that can't be made deterministic; rationale + the target's precedent (`KNOWLEDGE.md` section 3) in the commit | — |
 | 4 Record | `flaky_scan.py --dir <dir> annotate` (status, `--board <id>`, `--append-notes`, never `--notes`, which replaces the triage notes; `--fixed-by` at step 8; commit `manual.json`) + board record + pattern row (Workflow step 8) | — |
 | 5 Review | spawn a reviewer **subagent** (`Agent`, background) with the brief below; a local session starts a reviewer session instead ("Reviewer in a local session" below). `CHANGES-NEEDED` → fix, then a new reviewer. `INCOMPLETE` (local reviewer only) → board stays `in-review`; remove the blocker it names, then a new reviewer. Board `in-review` → `green` / `rework` | — |
 | 6 PR prep | on green, and only then: the fixer checks the repo's CONTRIBUTING-CHECKLIST, writes the PR text (`KNOWLEDGE.md` section 5) and publishes the review page (`REVIEW-ARTIFACT.md`); then one board write: stage `green`, `draft_link` (the compare link), `review_url` with `review_read: owner`, `description`, and `push_cmd` when the user pushes (Workflow step 7). The user opens the PR | — |
