@@ -17,6 +17,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Scan data:** `flaky-scan/symfony/` (push runs), `flaky-scan/pr/` and `flaky-scan/ai/` (symfony PR runs, symfony/ai), `flaky-scan/ux/`, `flaky-scan/maker-bundle/`. `flaky-scan/symfony/cache/` holds the old root cache. Ownership (user decision 2026-12-03): `pr/` and `ai/` → symfony coordinator. `pipe` for symfony/symfony sums `symfony` and `pr`.
 - **Forks and checklists:** `clfer/ux-fork`, `clfer/maker-bundle-fork` (the `-fork` suffix avoids the same-name checkout clash with the upstream). PR rules: `CONTRIBUTING-CHECKLIST.md` (symfony), `CONTRIBUTING-CHECKLIST-ux.md`, `CONTRIBUTING-CHECKLIST-maker-bundle.md`, `CONTRIBUTING-CHECKLIST-composer.md`, `CONTRIBUTING-CHECKLIST-livewire.md` (each written and verified by its stack's coordinator, or by the cmp fixer for composer, every rule with a source). The symfony fork is `clfer/symfony-fork` (named `clfer/symfony` until 2026-11-27).
 - **Record ids:** `fix-NN` (symfony), `ux-NN`, `mb-NN`, and those of the stack setups below.
+- **Examples of PROTOCOL.md rules** (moved from it on 2026-12-09): stage `already-fixed`: fixes 6, 9, 17, 19, 20, 22, 23, 24, 26, 28, 30, 33, `lv-01`, `ux-03`, `ux-05`, `ux-06`; a 6.4/5.4-only leftover the user chose not to backport stays `rejected` (fix 14). Stage `dropped`: fixes 12 and 38. A root cause stays "likely" with only an injected repro: user decision for #68320, fix #8 and the sql-common issue. Log retention (`410 Gone`): `flaky-scan/maker-bundle/SCAN-2026-11-28.md`, `flaky-scan/pr/SCAN-2026-12-02.md`. Transient-group precedent: symfony #66077 (section 3).
 - **Environments (user decision, 2026-12-04):** analysis-wide work (coordinator, discovery, board, cross-stack) in environment `flaky-kb`, the symfony stack in `symfony-fork`, other stacks in their `<repo>-fork`.
 - **Analysis checkout (`<kb>`):** this repository, `clfer/flaky-kb`, checked out as `flaky-kb` next to the fork clones (cloud: `<cwd>/flaky-kb`), so `<kb>` is `../flaky-kb` from a fork clone or worktree. Environments list it in their repositories (`discovery/README.md` section 5.1).
 - **Fork account and defaults:** forks live under `clfer` (`clfer/<repo>-fork`). A board record without `repo` targets `symfony/symfony`; without `fork_repo` its fix-branch link uses `clfer/<name>` (defaults of `board/index.html`).
@@ -109,6 +110,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Timeouts:** always wrap long runs in `timeout <secs>` and use `--debug` to find the test that hangs.
 
 ## 5. PR rules and text
+- **No draft PRs (user rule, 2026-11-29):** from the links we prepare, either the PR is ready or the user doesn't open it (`PROTOCOL.md` section 0, PR stages); symfony/symfony doesn't accept draft PRs.
 See `CONTRIBUTING-CHECKLIST.md` (rules with sources and a last-verified date; re-check each one before every PR). Body files and compare URLs are produced by the PR session.
 
 ## 6. Classification patterns learned
