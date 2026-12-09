@@ -8,6 +8,7 @@
 #   git diff --name-only method/main HEAD -- $(grep -v '^#' METHOD-PATHS)
 
 METHOD-PATHS
+PROTOCOL.md
 LOCAL.md
 MIGRATION-PLAN.md
 .claude/agents/flaky-reviewer.md
