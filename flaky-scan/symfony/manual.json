@@ -8,6 +8,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -39,6 +40,7 @@
   "status": "fixed"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php#1e9599da": {
+  "links_searched": "2026-12-09",
   "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -52,6 +54,7 @@
    "merged_at": "2026-11-19T11:02:52+01:00",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "environmental: opcache class-table corruption on PHP 8.2.0 x86 (line 24 = class declaration); already fixed in CI by #68270 (c912ac79, 2026-11-19), failing sha ee58092627 predates it; fix-06 rejected",
   "status": "fixed"
  },
@@ -458,10 +461,12 @@
   "status": "fixed"
  },
  "FATAL src/Symfony/Component/Routing/Loader/ContainerLoader.php#1e9599da": {
+  "links_searched": "2026-12-09",
   "notes": "opcache class-table corruption, 7.4 x86 all-ext, before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
  "FATAL src/Symfony/Component/Validator/Constraints/DateTimeValidator.php#1e9599da": {
+  "links_searched": "2026-12-09",
   "notes": "opcache class-table corruption, 7.4 x86 all-ext, before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -497,6 +502,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -576,14 +582,22 @@
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequestWithASeriesGeneratedByTheHandler#6a3b58e7": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsAListOfTheScalarsWrappedIntoAListByAcceptAndWrap#263da791": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheDocumentedShapesOfRetriedHttpCodes#efbe664c": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6": {
   "links": [
@@ -638,6 +652,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -651,6 +666,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -664,6 +680,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -677,6 +694,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -690,6 +708,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -701,6 +720,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -763,6 +783,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -776,11 +797,13 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#5d7ee001": {
+  "links_searched": "2026-12-09",
   "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -793,6 +816,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -804,6 +828,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -1269,10 +1294,12 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses#b779733e": {
   "classification_override": "unknown",
+  "links_searched": "2026-12-09",
   "notes": "warmer wrote 0 files, unit (8.4, high-deps) on 8.1/8.2 same day 10-09: likely dependency breakage; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown#b779733e": {
+  "links_searched": "2026-12-09",
   "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail",
   "status": "triaged"
  },
@@ -1285,6 +1312,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -1298,11 +1326,13 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#5d7ee001": {
+  "links_searched": "2026-12-09",
   "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -1315,6 +1345,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -1326,6 +1357,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -1336,6 +1368,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -1348,6 +1381,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -1359,11 +1393,13 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1": {
+  "links_searched": "2026-12-09",
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#e7320c8c": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
@@ -1374,6 +1410,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -1384,10 +1421,12 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#92959620": {
+  "links_searched": "2026-12-09",
   "notes": "PhpArrayAdapter class not found at container build, 7.4 x86 all-ext 11-01: likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -1398,6 +1437,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -1410,6 +1450,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -1421,6 +1462,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -1431,10 +1473,12 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#92959620": {
+  "links_searched": "2026-12-09",
   "notes": "likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -1445,6 +1489,7 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -1457,6 +1502,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -1675,28 +1721,43 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testStartRouteRedirectsToTheProvider#59185595": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsNotRenewedWithoutTheOption#59185595": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsRenewedOnALazyFirewall#59185595": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsRenewedOnTheNextRequest#59185595": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheUserIsLoggedOutOnALazyFirewallWhenTheProviderRejectsTheRefreshToken#59185595": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheUserIsLoggedOutWhenTheProviderRejectsTheRefreshToken#59185595": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
   "status": "triaged"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\PreAuthenticatedTest::testSessionAloneDoesNotAuthenticate#ff17c858": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityRoutingIntegrationTest::testInvalidIpsInAccessControl#8ae4179f": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Impersonate\\ImpersonateUrlGeneratorTest::testExitPathsEncodeTheHostThatBrowsersReadInTheCurrentUri#9388e36c": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Impersonate\\ImpersonateUrlGeneratorTest::testExitUrlsAreBuiltFromTheCurrentUri#a0cef53e": {
   "classification_override": "real",
@@ -1718,6 +1779,7 @@
  },
  "Symfony\\Bundle\\TwigBundle\\Tests\\DependencyInjection\\TwigExtensionTest::testLoadFullXmlConfiguration#23e34c8a": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
@@ -1729,6 +1791,7 @@
    },
    "pr": 67790
   },
+  "links_searched": "2026-12-09",
   "notes": "vanished path is FrameworkBundle Tests/Command/CacheClearCommand/Fixtures, fixed by #67790 (96f87c286c6); failing sha ffd90172ac (11-01) predates it",
   "owner": "scan",
   "status": "fixed"
@@ -1753,6 +1816,7 @@
    "commits": {},
    "pr": 68518
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: fix-18 (#68518 merged): AssetMapper tests wrote/removed fixtures under src/; hits 09-28..11-17 predate it",
   "status": "fixed"
  },
@@ -1772,6 +1836,7 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
@@ -1786,6 +1851,7 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
@@ -1800,6 +1866,7 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
@@ -1811,6 +1878,7 @@
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Compressor\\ZstandardCompressorTest::testCompress#7bc1d71d": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: single Windows process timeout of zstd -19; watch",
   "status": "triaged"
  },
@@ -2135,6 +2203,7 @@
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisAdapterTest::testCreateHostConnection#bce70f00": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "Windows 5.4: Redis connection refused (service not ready); runner/infra, rejected in the 2026-11-27 scan",
   "owner": "scan",
   "status": "wontfix"
@@ -2210,6 +2279,7 @@
  },
  "Symfony\\Component\\Config\\Tests\\Builder\\GeneratedConfigTest::testLegacyConfig#23ef04f1": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
@@ -2239,6 +2309,9 @@
     "title": "[Config] Fix ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded on slow runne"
    }
   ]
+ },
+ "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsNotFreshWhenResourceIsModifiedInSameSecondAfterBeingLoaded#c070a267": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Console\\Tests\\Helper\\ProcessHelperTest::testVariousProcessRuns#3709182f": {
   "classification_override": "flaky",
@@ -2287,8 +2360,12 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate#972074b4": {
+  "links_searched": "2026-12-09",
   "notes": "single run: extra progress redraw in SymfonyStyleTest::testOutputProgressIterate on slow Windows runner (timing-based redraw); gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\CssSelector\\Tests\\XPath\\TranslatorTest::testTranslateLongChain#2a89d83a": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#36235685": {
   "classification_override": "flaky",
@@ -2462,6 +2539,7 @@
    "merged_at": "2026-10-30T07:48:38Z",
    "pr": 67637
   },
+  "links_searched": "2026-12-09",
   "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
   "status": "fixed"
  },
@@ -2474,8 +2552,12 @@
    "merged_at": "2026-10-30T07:48:38Z",
    "pr": 67637
   },
+  "links_searched": "2026-12-09",
   "notes": "Already fixed upstream by #67637 (no usleep for non-curl clients; 8.2 via 23e0129ed0, 10-30). All push and PR SHAs 10-24..10-29 predate it; one PR hit after it (11-12, run 43194723708, hash mismatch), 0 in ~100 8.2/8.3 Windows PR runs since: watch only (fix-39).",
   "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#854d9dfa": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureWhileOtherFibersRun#263da791": {
   "fixed_by": {
@@ -2689,6 +2771,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHttp2WithPriorKnowledge#57196144": {
+  "links_searched": "2026-12-09",
   "notes": "server.php did not listen on port: already fixed upstream by #68183 (2026-11-16); gate: pass",
   "status": "triaged"
  },
@@ -2880,11 +2963,13 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
+  "links_searched": "2026-12-09",
   "notes": "Rejected: idle timeout on 8057, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
   "owner": "scan",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
   "status": "triaged"
  },
@@ -3303,6 +3388,7 @@
    "merged_at": "2026-11-16",
    "pr": 68183
   },
+  "links_searched": "2026-12-09",
   "notes": "Already fixed upstream (fix #17): all 4 failing SHAs (8.2, 11-03..11-13) predate #68183 (5d5160565, TestSocketServer start-up wait 10 s -> 30 s, on 8.2 via a1c117f00 2026-11-16) and #68211 (b78cc10dc, Windows parallel cap). The CI message lacks the \"after X.Xs\" suffix #68183 added, so it came from the old 10 s code. No occurrence since. Test exists on 8.2 only.",
   "owner": "fix-17",
   "status": "fixed"
@@ -3320,6 +3406,9 @@
   ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testDestruct#2a89d83a": {
   "links": [
@@ -3482,6 +3571,7 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222). Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
   "owner": "fix-38 fixer",
   "status": "fix-proposed"
@@ -3971,6 +4061,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\GuzzleHttpHandlerTest::testDelayOptionPausesResponse#cd2a78aa": {
+  "links_searched": "2026-12-09",
   "notes": "Guzzle delay measured 38.7 ms vs >= 40 ms for 50 ms delay; fix: tolerance or hrtime; gate: pass",
   "status": "triaged"
  },
@@ -4040,6 +4131,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryWithDnsIssue#9388e36c": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: single hit 10-10; watch",
   "status": "triaged"
  },
@@ -4053,6 +4145,7 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
@@ -4095,6 +4188,7 @@
  },
  "Symfony\\Component\\HttpKernel\\Tests\\DependencyInjection\\AddAnnotatedClassesToCachePassTest::testExpandClasses#020980f4": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
@@ -4171,6 +4265,7 @@
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
@@ -4178,6 +4273,7 @@
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted#9388e36c": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
@@ -4253,28 +4349,34 @@
    "merged_at": "2026-11-23T08:55:00Z",
    "pr": 68321
   },
+  "links_searched": "2026-12-09",
   "notes": "covered by #68321: the shared getKernelExpectingRequest() helper now ignores REQUEST_TIME (6.4 line 408); failing sha 3444d67843 (11-05) predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge#9388e36c": {
+  "links_searched": "2026-12-09",
   "notes": "second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeAndSharedMaxAgeUpdatedFromExpiresHeader#9388e36c": {
+  "links_searched": "2026-12-09",
   "notes": "second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMinimumSharedMaxAgeWins#9388e36c": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testResponseIsExpirableButNotValidateableWhenMainResponseCombinesExpirationAndValidation#9388e36c": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\SubRequestHandlerTest::testUntrustedHeadersAreRemoved#c070a267": {
@@ -4326,6 +4428,9 @@
   "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testStaleContainerIsReusedWhenAConcurrentProcessAlreadyRebuiltIt#e50c8f47": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted#1a70fb86": {
   "classification_override": "real",
   "fixed_by": {
@@ -4358,6 +4463,12 @@
   "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky; likely: also on 6 PR branches 10-26..27 only",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\KeyManagement\\Tests\\DataCollector\\KeyManagementDataCollectorTest::testWhatIsHeldIsBoundedByTheCallSitesAndTheKeys#13c9a0da": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#8288f286": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#05bff734": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -4365,20 +4476,30 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#4e878e93": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: single hit 10-10 with a garbage parameter name (memory corruption?); sibling #05bff734 is the x86 opcache case; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#67fbc46b": {
+  "links_searched": "2026-12-09",
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#919219f8": {
+  "links_searched": "2026-12-09",
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDsnConstructor#18d60d28": {
   "links": [
@@ -4392,6 +4513,9 @@
    }
   ]
  },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testExistsOnKeyClone#18d60d28": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testResourcesDifferingOnlyByCase#18d60d28": {
   "links": [
    {
@@ -4404,6 +4528,12 @@
    }
   ]
  },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testStoresAreStateless#18d60d28": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testStringifiedFetches#18d60d28": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testCreatesTableInTransaction#fcda587b": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -4413,6 +4543,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -4693,6 +4824,9 @@
   "owner": "scan",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Mailer\\Tests\\EventListener\\PgpMimeSignedMessageListenerTest::testPgpMimeMessageSigningProcess#0e282aff": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Mailer\\Tests\\Event\\MessageEventsTest::testMessageLeftInTheQueueIsStillReported#6deab2b2": {
   "classification_override": "real",
   "notes": "real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
@@ -4767,6 +4901,7 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84": {
   "board": "fix-29",
+  "links_searched": "2026-12-09",
   "notes": "watch (fix-29, 2026-11-30): AmpSql \"Starting the process failed\", KNOWLEDGE fix log #2 cause (b). 6 failures 09-06..10-21, all Windows 8.2 x86 minimal-exts before #68211 (31ddb8e30, 11-16). 0 failures in 273 later Windows 8.2 runs (84 after #68211, 60 after #68320/334ef893c). Not in the transient-on-windows group of #68320 (upstream/8.2 720fad67f). Add it to that group only if it fails again; gate: pass",
   "status": "triaged"
  },
@@ -4823,6 +4958,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
+  "links_searched": "2026-12-09",
   "notes": "AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail",
   "status": "triaged"
  },
@@ -4841,6 +4977,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testKeepaliveExtendsClaim#263da791": {
+  "links_searched": "2026-12-09",
   "notes": "claim (redeliver 4 s) expired on slow Windows run; no occurrence after 2026-09-15, current test leaves 2 s slack; gate: pass",
   "status": "triaged"
  },
@@ -4859,6 +4996,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingReadsTheMessagesBatchByBatch#263da791": {
+  "links_searched": "2026-12-09",
   "notes": "single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail",
   "status": "triaged"
  },
@@ -4886,6 +5024,7 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testAnExpirationShorterThanTheDelayDoesNotReleaseTheMessageEarly#20df4f91": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: single timing-range hit (run 46007483567); watch",
   "status": "triaged"
  },
@@ -4898,6 +5037,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -4911,6 +5051,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -4924,6 +5065,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -4968,6 +5110,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -4981,6 +5124,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -4994,6 +5138,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5007,6 +5152,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5020,6 +5166,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5033,6 +5180,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5046,6 +5194,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5059,6 +5208,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5072,6 +5222,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5098,6 +5249,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5111,6 +5263,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5124,6 +5277,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5137,6 +5291,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5150,6 +5305,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5163,6 +5319,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5199,6 +5356,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5212,6 +5370,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5225,6 +5384,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5238,6 +5398,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5251,6 +5412,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5264,6 +5426,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5277,6 +5440,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5290,6 +5454,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5326,6 +5491,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5339,6 +5505,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5383,6 +5550,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5419,6 +5587,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5432,6 +5601,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5445,6 +5615,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5458,6 +5629,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5471,6 +5643,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5484,6 +5657,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5497,6 +5671,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5510,6 +5685,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5523,6 +5699,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5536,6 +5713,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5549,6 +5727,7 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -5562,11 +5741,13 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links_searched": "2026-12-09",
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisExtIntegrationTest::testItCountMessages#ff17c858": {
+  "links_searched": "2026-12-09",
   "notes": "count 0 vs 3 right after 3 adds, 7.4 Windows all-ext, single re-run pass; cause unconfirmed; gate: pass",
   "status": "triaged"
  },
@@ -5672,6 +5853,7 @@
    "merged_at": "2026-10-19T15:14:36Z",
    "pr": 67177
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "owner": "symfony-fixer-fix-19",
   "status": "fixed"
@@ -5685,6 +5867,7 @@
    "merged_at": "2026-10-19T15:14:36Z",
    "pr": 67177
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "owner": "symfony-fixer-fix-19",
   "status": "fixed"
@@ -5698,6 +5881,7 @@
    "merged_at": "2026-10-19T15:14:36Z",
    "pr": 67177
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "owner": "symfony-fixer-fix-19",
   "status": "fixed"
@@ -5711,6 +5895,7 @@
    "merged_at": "2026-10-19T15:14:36Z",
    "pr": 67177
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "owner": "symfony-fixer-fix-19",
   "status": "fixed"
@@ -5724,6 +5909,7 @@
    "merged_at": "2026-10-19T15:14:36Z",
    "pr": 67177
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "owner": "symfony-fixer-fix-19",
   "status": "fixed"
@@ -5737,6 +5923,7 @@
    "merged_at": "2026-10-19T15:14:36Z",
    "pr": 67177
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream by #67177 (b38bc908c, 8.1 via 2e07b375a 10-19 15:14Z, 8.2 via dbacd93d6 17:04Z): setUp marked the test skipped when connecting to memurai failed, but tearDown guarded on $this->redis (always set) and called del on the unconnected client -> \"Redis server went away\". Now guarded on $this->connection. All 22 failing SHAs predate it; 0 occurrences after (scan to 11-30).",
   "owner": "symfony-fixer-fix-19",
   "status": "fixed"
@@ -5768,8 +5955,15 @@
  },
  "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus#263da791": {
   "classification_override": "unknown",
+  "links_searched": "2026-12-09",
   "notes": "5 runs in 2 days (10-03..04) in unit (8.4, low-deps) 8.2 only: likely breakage during the Messenger batch work; gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testFailureOfATransportThatDoesNotSignIsSignedAsUnverifiedByAFailureTransportThatSignsEveryMessage#38295ef2": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\OutboxIntegrationTest::testARetryFromTheTargetDoesNotGoThroughTheOutbox#0902621e": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Messenger\\Tests\\Stamp\\DelayStampTest::testDelayUntil#4af63f9c": {
   "board": "fix-25",
@@ -5834,6 +6028,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testDifferentBatchSizesDoNotAcknowledgeMessagesBeforeAllHandlersFinish#263da791": {
+  "links_searched": "2026-12-09",
   "notes": "single run, ack counts [0,2,2] vs [0,0,2] in unit (8.6); gate: fail",
   "status": "triaged"
  },
@@ -5849,6 +6044,12 @@
    }
   ]
  },
+ "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testFlushMultipleBatchOnStop#ff17c858": {
+  "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testGcCollectCyclesIsCalledOnIdleWorker#996886fe": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791": {
   "board": "fix-30",
   "fixed_by": {
@@ -5858,6 +6059,7 @@
    "merged_at": "2026-10-13T10:17:51Z",
    "pr": 66870
   },
+  "links_searched": "2026-12-09",
   "notes": "already fixed upstream by #66870 (055126caf, 8.2 via d87739986, 10-13): Worker re-polls when the buffer is drained, so no idle flush(false) splits the batch across a second boundary (child idle timeout 1 s); all 6 failing SHAs predate it, 0 in 444 unit + 444 windows 8.2 runs after; injected repro fails at f8158d8ae4, passes from d87739986 (fix-30)",
   "owner": "symfony fixer fix-30",
   "status": "fixed"
@@ -5874,9 +6076,13 @@
   "owner": "scan",
   "status": "fixed"
  },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testBccRecipientKeyIdIsHiddenWhenTheMessageWasSignedFirst#0e282aff": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncrypting#6b41b967": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
   "owner": "fixer-fix-34",
   "status": "triaged"
@@ -5884,6 +6090,7 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#0c347085": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
   "owner": "fixer-fix-34",
   "status": "triaged"
@@ -5891,16 +6098,22 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#6b41b967": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
   "owner": "fixer-fix-34",
   "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
+  "links_searched": "2026-12-09",
   "notes": "ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#0e282aff": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "fix-34",
+  "links_searched": "2026-12-09",
   "notes": "watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import+sign repro; 0 failures in 512 later 8.2 unit runs. On recurrence: get full gpg stderr + runner gpg version; see also Mailer testPgpMimeMessageSigningProcess#0e282aff\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
   "owner": "fixer-fix-34",
   "status": "triaged"
@@ -5986,11 +6199,13 @@
  },
  "Symfony\\Component\\Notifier\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsPartOfSchemeToPackageMap#7cca2ed5": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "Windows 6.4: child php \"Can't initialize heap: [0x000001e7]\"; runner memory, same as kernel-loop.phpt; not a test bug",
   "owner": "scan",
   "status": "wontfix"
  },
  "Symfony\\Component\\OptionsResolver\\Tests\\OptionsResolverTest::testLegacyResolveFailsIfInvalidValueFromNestedOption#048c620e": {
+  "links_searched": "2026-12-09",
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
  },
@@ -6013,6 +6228,7 @@
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testEnvArgument#9388e36c": {
   "board": "fix-32",
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: ProcessTest lost/truncated output family (fix-32 on hold, 'no failure since 10-15'; hypothesis: close() drops buffered output): single hits on 5 tests, latest 12-01, are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-32 reopened for this group (fixer started)\n2026-12-04: watch (fix-32, on hold 2026-12-04): same family as testCallbacksAreExecutedWithStart. Full diff: actual empty output, only failure in its job. Child exited 0 with its write done (testMustRun passed mustRun(); dash exits 1 on EPIPE), so the parent lost data already in the pipe. Only silent-drop path: UnixPipes::readAndWrite() stream_select() false (pipes reset, then close()). Proved trigger: pipe fd >= 1024 (FD_SETSIZE) gives the exact symptom, but the suite peaks at 12 fds; 0/303 whole-suite runs under CPU load, no select failure. Next repeat: add it to the group; a PR needs a natural trigger.",
   "owner": "fix-32 fixer",
   "status": "triaged"
@@ -6158,6 +6374,7 @@
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorEndsAfterWaitUntilTimedOut#1e4a200d": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: also 3 PR branches 11-13..11-23 (pr dir): Windows x86, sleep(5) process exceeds 0.5 s timeout path; candidate"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a": {
@@ -6197,9 +6414,13 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testPreparedCommandMulti#9388e36c": {
+  "links_searched": "2026-12-09",
   "notes": "WATCH: echo of two escaped args returned empty stdout (7.4 unit 8.2 Linux); no evident mechanism in replacePlaceholders/UnixPipes, no related change since; log (exit code, stderr, concurrent Process failures) needed on a 2nd occurrence",
   "owner": "scan",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testSetStreamAsInput#9f59d95f": {
+  "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking#2a89d83a": {
   "links": [
@@ -6393,6 +6614,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeOfTheLastTokensTellsTheLatestRetryAfter#6a3b58e7": {
+  "links_searched": "2026-12-09",
   "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch",
   "owner": "scan",
   "status": "triaged"
@@ -6402,6 +6624,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Scheduler\\Tests\\Command\\DebugCommandTest::testExecuteWithSchedule#d636a3db": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch",
   "status": "triaged"
  },
@@ -6686,13 +6909,18 @@
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
  },
+ "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Serializer\\Tests\\DependencyInjection\\AttributeMetadataPassTest::testProcessTracksTheFilesOfInspectedClassesAndOfTheirTraits#aa6a5d28": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Serializer\\Tests\\SerializerBundleTest::testSerializerMappingFilesAreTrackedWhenCacheIsUsed#aa6a5d28": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch",
   "status": "triaged"
  },
@@ -6734,15 +6962,18 @@
  },
  "Symfony\\Component\\TypeInfo\\Tests\\TypeFactoryTest::testCannotCreateIterableList#048c620e": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
+  "links_searched": "2026-12-09",
   "notes": "single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Validator\\Tests\\DependencyInjection\\AttributeMetadataPassTest::testProcessTracksTheFilesOfInspectedClassesAndOfTheirTraits#aa6a5d28": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch",
   "status": "triaged"
  },
@@ -6762,6 +6993,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl#208314a1": {
+  "links_searched": "2026-12-09",
   "notes": "live http://example.com in CurlCasterTest: already fixed upstream by 35bbda97f (2026-10-25); gate: pass",
   "status": "triaged"
  },
@@ -6834,7 +7066,11 @@
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
+ "Symfony\\Component\\WebLink\\Tests\\HttpHeaderParserTest::testParseTimeGrowsLinearly#2a89d83a": {
+  "links_searched": "2026-12-09"
+ },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#0d17f098": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
@@ -6844,6 +7080,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2032aa11": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
@@ -6853,30 +7090,37 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2b977c68": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2d9c55f0": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#327243bf": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#41928f4d": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#42bdd059": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#48e7d8af": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#49f49a7b": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
@@ -6886,42 +7130,52 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#561481cd": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#588412e5": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#5d1e6f10": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#79000b1e": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#82735f8b": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#8dbbe537": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#95fa8bf1": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#97839e26": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#a8ca4ec9": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#ac46d794": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
@@ -6931,26 +7185,32 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#c4a5f060": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#d7be6b33": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#d7d5c13a": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#d86d9de5": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#e34728ed": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#e5efd4cf": {
+  "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
   "status": "triaged"
  },
