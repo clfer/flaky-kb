@@ -22,7 +22,7 @@ fixed the same race in `DebugbarBrowserTest` with `a1cbd48` "Add waitForText for
 From the fork checkout (cloud environment `laravel-debugbar-fork`; dependencies per its setup script, then
 `vendor/bin/dusk-updater detect --auto-update`):
 
-    git apply ../flaky-kb/repro/livewire-view-wait-for-request/open-handler-delay.patch
+    git apply ../flaky-kb-clfer/repro/livewire-view-wait-for-request/open-handler-delay.patch
     DBG_REPRO_DELAY_MS=1000 vendor/bin/phpunit --filter testLivewireCollectsView tests/LivewireBrowserTest.php
     git checkout src/Controllers/OpenHandlerController.php
 
