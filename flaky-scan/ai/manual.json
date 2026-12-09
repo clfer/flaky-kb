@@ -1,19 +1,151 @@
 {
  "Symfony\\AI\\Agent\\Tests\\Toolbox\\AmpToolExecutorTest::testItSettlesSiblingCallsBeforePropagatingTheToolboxException#263da791": {
-  "classification_override": "unknown",
-  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+  "classification_override": "real",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: PR feat/amp-tool-executor: lowest-deps job resolves an amphp/amp without Amp\\Future\\awaitAll / Revolt EventLoop::createSuspension (Error in the same job, job 131618692828); deterministic constraint too low in the PR's composer.json, not timing."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#042f0c9a": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ]
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#4eed93af": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch fix/issue-2976-inmemory-hybrid-score changes hybrid RRF scores; replay fixture hybrid-rrf.out not re-recorded (deterministic output diff in job 134036980933)."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#89aa3d0d": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch store-text-split-no-trailing-repeat changes the indexer requests; cassette index-documents.json body no longer matches (job 131524052831), deterministic."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#b8baa852": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch mistral-remaining-tokens now parses the remaining-tokens header; fixture still expects 400000 vs 399917 (job 130788325143), PR must re-record."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#c0fa3ce7": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch examples-print-cache-token-split adds Cache creation/read token rows to the output; fixture cohere/toolcall.out not re-recorded (job 135256272549)."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#c5837758": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch options-abstraction changes the outgoing request body; cassette azure/chat-llama.json signature mismatch (job 132945777550), deterministic."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#e55c55cf": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch generic-reasoning-before-toolcall changes request #3 body; cassette ovh/toolcall-stream.json mismatch (job 147004552886), deterministic."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#e73564ee": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch feature/execution-cancellation-reason appends 'Reason: ...' to the cancel message; fixture not re-recorded (job 132254158474)."
+ },
+ "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#f0ce3cda": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExampleReplaysDeterministically",
+    "number": 3069,
+    "pr": true,
+    "state": "open",
+    "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: PR branch fix/combined-store-result-ranks changes the RRF rank score (0.028446 -> 0.032018) in query-expansion output; fixture not re-recorded (job 147632235302)."
  },
  "Symfony\\AI\\Platform\\Tests\\Contract\\JsonSchema\\Describer\\MethodDescriberTest::testDescribeProperty#263da791": {
-  "classification_override": "unknown",
-  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+  "classification_override": "real",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: PR param-description-docblock-parser: on lowest deps (property-info 7.3.9 / type-info 7.3.8) the wrapped description is duplicated ('...second line to wrap onto a second line'); deterministic dependency-version behaviour of the PR's new code (job 135182669909); both tests fail together."
  },
  "Symfony\\AI\\Platform\\Tests\\Contract\\JsonSchema\\Describer\\PropertyInfoDescriberTest::testDescribeDescription#263da791": {
-  "classification_override": "unknown",
-  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+  "classification_override": "real",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: same job and cause as MethodDescriberTest::testDescribeProperty: PR param-description-docblock-parser vs lowest property-info (job 135182669909)."
  },
  "Symfony\\AI\\Platform\\Tests\\StructuredOutput\\ResponseFormatFactoryTest::testCreate#263da791": {
-  "classification_override": "unknown",
-  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here"
+  "classification_override": "real",
+  "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: PR sf-json-schema-prototype: lowest deps resolve symfony/json-schema v8.2.0-BETA1 / property-info 7.4.3 which drop the property description (job 130911763341); deterministic version mismatch of the PR's prototype."
+ },
+ "Symfony\\AI\\Store\\Bridge\\Sqlite\\Tests\\VecStoreIntegrationTest::testFindDocumentWithAnIdThatIsNotAUuid#d6d94822": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: new test of open PR #2982 (symfony/ai) not listed in the #[Depends] of testRemoveDocuments, so under executionOrder=random testDropStore can run first ('no such table test_vectors'); PR head abc67c5587 adds the missing Depends. Not on main, own bug of the PR."
+ },
+ "UNATTRIBUTED Code Quality / PHPStan / Demo#40b9188f": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: PR Gumbraise:cursor-platform: 2 commits (fe848985cc, 1f907674b3) both fail at cache:clear 'Call to undefined method Config ArrayNode::getPrototype()' with the lowest-deps downgrade (error-handler 8.2.0 -> 8.1.10); deterministic, PR code vs old Config."
  },
  "UNATTRIBUTED Integration / Demo#40b9188f": {
   "classification_override": "real",
@@ -34,5 +166,9 @@
   "classification_override": "real",
   "notes": "2026-12-03 triage: resolve found only notices in the annotations (1 full log, nothing extracted); each job is on its own PR branch, once: caused by that PR, not a candidate",
   "status": "not-flaky"
+ },
+ "UNATTRIBUTED Tests / Integration / Demo#40b9188f": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: same as PHPStan / Demo: ArrayNode::getPrototype() undefined in cache:clear, 2 commits of PR Gumbraise:cursor-platform fail identically (jobs 147085558597, 148398068279)."
  }
 }
