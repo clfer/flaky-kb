@@ -1462,8 +1462,9 @@ def search_terms(entry):
         word = next((w for w in re.findall(r"[A-Za-z]{4,}", entry["occurrences"][0]["excerpt"])
                      if w.lower() not in ("class", "fatal", "error", "cannot")), "")
         return [f"{base} {word}".strip()]
-    if key.startswith("TIMEOUT "):  # component names are too generic; search CI timeouts on Windows
-        return [f'"{key.split("/")[-1]}" timeout windows']
+    if key.startswith("TIMEOUT "):  # component names are too generic; search CI timeouts (on Windows when only there)
+        windows = all("windows" in o.get("workflow", "") for o in entry.get("occurrences", [])) and entry.get("occurrences")
+        return [f'"{key.split("/")[-1]}" timeout' + (" windows" if windows else "")]
     return []  # UNATTRIBUTED: nothing to search until the full log is fetched
 
 
@@ -2145,10 +2146,13 @@ def cmd_candidates(args):
                    f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (PROTOCOL.md section 1 step 3)."),
                   f"- Test: `{tp}`" if tp else f"- Signature `{md(e['key'])}` is not a single test: find the failing test in the run logs first.",
                   "- Duplicates: search merged PRs and issues by method name (PROTOCOL.md section 1 step 2).",
+                  "- Intent first: write what the test must catch before the mechanism (PROTOCOL.md section 1, step 0b).",
                   "- Repro: " + ("Windows only: KNOWLEDGE.md section 2b (fork Actions repro). " if windows_only else "")
-                  + "Inject the delay at the suspected point rather than looping (PATTERNS.md section 2).",
-                  "- Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate "
-                  f"'{(re.escape(e['key'].split('::')[0].split(chr(92))[-1] + '::') if (eid, scope) in shared else '') + meth + '#' + e['sig'] if '::' in e['key'] else re.escape(eid)}' --status fix-proposed|wontfix --owner <you> --notes ... [--board fix-NN]` is committed, "
+                  + "Inject the delay, clock shift or leftover state at the suspected point rather than looping "
+                  "(PATTERNS.md section 2).",
+                  "- Done when: the reviewer answered GREEN and the push is done or handed over (cloud: the session pushes "
+                  "the fix branch; local: the user pushes it), or the entry is rejected; `flaky_scan.py annotate "
+                  f"'{(re.escape(e['key'].split('::')[0].split(chr(92))[-1] + '::') if (eid, scope) in shared else '') + meth + '#' + e['sig'] if '::' in e['key'] else re.escape(eid)}' --status fix-proposed|wontfix --owner <you> --append-notes ... [--board <id>]` is committed (`manual.json`), "
                   "and the board record is updated."]
         with open(os.path.join(outdir, fname), "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
