@@ -55,6 +55,58 @@
   "notes": "environmental: opcache class-table corruption on PHP 8.2.0 x86 (line 24 = class declaration); already fixed in CI by #68270 (c912ac79, 2026-11-19), failing sha ee58092627 predates it; fix-06 rejected",
   "status": "fixed"
  },
+ "FATAL src/Symfony/Bundle/SecurityBundle/Tests/Functional/SecurityTest.php#ae7e52c7": {
+  "links": [
+   {
+    "date": "2026-11-30",
+    "matched": "SecurityTest Symfony",
+    "number": 68586,
+    "pr": true,
+    "state": "closed",
+    "title": "[SecurityBundle] Fix resetting services when the token storage is replaced"
+   },
+   {
+    "date": "2026-11-30",
+    "matched": "SecurityTest Symfony",
+    "number": 68583,
+    "pr": false,
+    "state": "closed",
+    "title": "[SecurityBundle] Security Bundle references removed method from TokenInterface"
+   },
+   {
+    "date": "2026-05-23",
+    "matched": "SecurityTest Symfony",
+    "number": 64338,
+    "pr": true,
+    "state": "closed",
+    "title": "[SecurityBundle] Fix Security::login() across firewalls"
+   },
+   {
+    "date": "2026-05-03",
+    "matched": "SecurityTest Symfony",
+    "number": 64112,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Improve KernelBrowser::loginUser() error when the user is not serializable"
+   },
+   {
+    "date": "2025-08-25",
+    "matched": "SecurityTest Symfony",
+    "number": 61516,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][HttpKernel] Add `SerializeResponse` attribute for automatic (JSON) response serialization"
+   },
+   {
+    "date": "2025-01-17",
+    "matched": "SecurityTest Symfony",
+    "number": 59539,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Don't invalidate the user when the password was not stored in the session"
+   }
+  ]
+ },
  "FATAL src/Symfony/Component/Cache/Adapter/ArrayAdapter.php#1e9599da": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -62,10 +114,86 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-12-09",
+    "matched": "ArrayAdapter memory",
+    "number": 69132,
+    "pr": true,
+    "state": "open",
+    "title": "[RateLimiter] Reuse completed refill cycles in token buckets"
+   },
+   {
+    "date": "2026-12-09",
+    "matched": "ArrayAdapter memory",
+    "number": 69131,
+    "pr": true,
+    "state": "open",
+    "title": "[RateLimiter] Jump directly to the active UTC monthly window"
+   },
+   {
+    "date": "2026-12-09",
+    "matched": "ArrayAdapter memory",
+    "number": 69129,
+    "pr": true,
+    "state": "open",
+    "title": "[RateLimiter] Reuse calendar window time zones for the same anchor"
+   },
+   {
+    "date": "2026-12-09",
+    "matched": "ArrayAdapter memory",
+    "number": 69128,
+    "pr": true,
+    "state": "open",
+    "title": "[RateLimiter] Return fixed-window consumption results directly"
+   },
+   {
+    "date": "2026-12-09",
+    "matched": "ArrayAdapter memory",
+    "number": 69125,
+    "pr": true,
+    "state": "open",
+    "title": "[RateLimiter] Skip weighting an empty previous sliding window"
+   },
+   {
+    "date": "2026-10-23",
+    "matched": "ArrayAdapter memory",
+    "number": 67369,
+    "pr": false,
+    "state": "closed",
+    "title": "[Scheduler] Stateful MessageGenerator skips a due cron occurrence when checkpoint time is after heap due (warm heap)"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
  "FATAL src/Symfony/Component/DependencyInjection/Argument/TaggedIteratorArgument.php#1e9599da": {
+  "links": [
+   {
+    "date": "2026-10-22",
+    "matched": "TaggedIteratorArgument memory",
+    "number": 67327,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Rely on stable sorting for the initial priority order"
+   },
+   {
+    "date": "2026-09-10",
+    "matched": "TaggedIteratorArgument memory",
+    "number": 65986,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Deep-clone only the mutable parts of a prototype definition"
+   },
+   {
+    "date": "2018-11-13",
+    "matched": "TaggedIteratorArgument memory",
+    "number": 29203,
+    "pr": false,
+    "state": "closed",
+    "title": "[RFC] Simplify wiring of service locators"
+   }
+  ],
   "notes": "opcache class-table corruption, 7.4 x86 all-ext, before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -76,6 +204,56 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-09-10",
+    "matched": "FileLoader memory",
+    "number": 65986,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Deep-clone only the mutable parts of a prototype definition"
+   },
+   {
+    "date": "2026-09-10",
+    "matched": "FileLoader memory",
+    "number": 65973,
+    "pr": false,
+    "state": "closed",
+    "title": "[DependencyInjection] registerClasses() deep-clones the prototype unconditionally since 8.1, +60% memory usage on large "
+   },
+   {
+    "date": "2023-06-20",
+    "matched": "FileLoader memory",
+    "number": 50713,
+    "pr": false,
+    "state": "closed",
+    "title": "Symfony\\Config\\Security\\ProviderConfig broken during cache:clear"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "FileLoader memory",
+    "number": 43701,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpKernel] Simplifying Bundle/Extension config definition"
+   },
+   {
+    "date": "2021-03-27",
+    "matched": "FileLoader memory",
+    "number": 40600,
+    "pr": true,
+    "state": "closed",
+    "title": "[Config][DependencyInjection] Add configuration builder for writing PHP config"
+   },
+   {
+    "date": "2018-04-01",
+    "matched": "FileLoader memory",
+    "number": 26736,
+    "pr": false,
+    "state": "closed",
+    "title": "Autowiring is very slow for large excluded directories"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -88,6 +266,56 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-06-17",
+    "matched": "EnvPlaceholderParameterBag Possible",
+    "number": 64642,
+    "pr": false,
+    "state": "closed",
+    "title": "[DependencyInjection] False-positive \"Environment variables are never used\" exception masks autowiring errors in unused "
+   },
+   {
+    "date": "2026-03-13",
+    "matched": "EnvPlaceholderParameterBag Possible",
+    "number": 63654,
+    "pr": false,
+    "state": "closed",
+    "title": "[DependencyInjection] EnvPlaceholderParameterBag - Digits not allowed"
+   },
+   {
+    "date": "2023-08-31",
+    "matched": "EnvPlaceholderParameterBag Possible",
+    "number": 51526,
+    "pr": false,
+    "state": "closed",
+    "title": "[DependencyInjection] Unable to override EnvPlaceholderParameterBag"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "EnvPlaceholderParameterBag Possible",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2022-03-10",
+    "matched": "EnvPlaceholderParameterBag Possible",
+    "number": 45707,
+    "pr": false,
+    "state": "closed",
+    "title": "[DependencyInjection] ParameterBag signature changed in a patch version"
+   },
+   {
+    "date": "2019-10-02",
+    "matched": "EnvPlaceholderParameterBag Possible",
+    "number": 33806,
+    "pr": false,
+    "state": "closed",
+    "title": "Allow non word characters in env variable names"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -101,6 +329,56 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "EventDispatcherInterface Symfony",
+    "number": 66133,
+    "pr": true,
+    "state": "closed",
+    "title": "[Contracts][EventDispatcher] Add ListenerIntrospectionInterface"
+   },
+   {
+    "date": "2026-09-16",
+    "matched": "EventDispatcherInterface Symfony",
+    "number": 66132,
+    "pr": true,
+    "state": "closed",
+    "title": "[Notifier] Fix the event dispatcher type of the FakeChat transports"
+   },
+   {
+    "date": "2026-09-16",
+    "matched": "EventDispatcherInterface Symfony",
+    "number": 66131,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Deprecate the EventDispatcherInterface autowiring alias"
+   },
+   {
+    "date": "2026-09-15",
+    "matched": "EventDispatcherInterface Symfony",
+    "number": 66119,
+    "pr": true,
+    "state": "closed",
+    "title": "[Scheduler][Security] Stop mutating the event dispatcher at runtime"
+   },
+   {
+    "date": "2026-09-15",
+    "matched": "EventDispatcherInterface Symfony",
+    "number": 66118,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Fix the type declared for the event dispatcher"
+   },
+   {
+    "date": "2026-09-08",
+    "matched": "EventDispatcherInterface Symfony",
+    "number": 65902,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Add retry and failure transport support to the sync transport"
+   }
+  ],
   "notes": "opcache class-table corruption on PHP 8.2.0 x86 (\"cannot implement  - it is not an interface\", empty name), 7.4 all-extensions; fixed in CI by #68270; failing sha 78b7c7987c predates it",
   "owner": "scan",
   "status": "fixed"
@@ -114,6 +392,56 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-12-09",
+    "matched": "Bundle Symfony",
+    "number": 69072,
+    "pr": false,
+    "state": "open",
+    "title": "[Console] Reconsider distribution of the legacy third-party hiddeninput.exe binary"
+   },
+   {
+    "date": "2026-12-09",
+    "matched": "Bundle Symfony",
+    "number": 69070,
+    "pr": false,
+    "state": "open",
+    "title": "[DependencyInjection] Don't generate config/schema.json when the app has no YAML config"
+   },
+   {
+    "date": "2026-12-07",
+    "matched": "Bundle Symfony",
+    "number": 68938,
+    "pr": true,
+    "state": "open",
+    "title": "[TwigBridge][TwigBundle] Add `now()` and `today()` functions backed by the Clock component"
+   },
+   {
+    "date": "2026-12-07",
+    "matched": "Bundle Symfony",
+    "number": 68932,
+    "pr": false,
+    "state": "open",
+    "title": "[TwigBridge] Add `now()` and `today()` Twig functions backed by the Clock component"
+   },
+   {
+    "date": "2026-12-03",
+    "matched": "Bundle Symfony",
+    "number": 68685,
+    "pr": true,
+    "state": "open",
+    "title": "[KeyManagement] Add XWingKms, a post-quantum hybrid local backend"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "Bundle Symfony",
+    "number": 68671,
+    "pr": true,
+    "state": "open",
+    "title": "[RemoteEvent] Allow multiple consumers per remote event type"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -231,6 +559,16 @@
  "Symfony\\Bridge\\Doctrine\\Tests\\Security\\RememberMe\\DoctrineTokenProviderTest::testVerifyOutdatedTokenAfterParallelRequest#6a3b58e7": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-11-30",
+    "matched": "testVerifyOutdatedTokenAfterParallelRequest",
+    "number": 68590,
+    "pr": true,
+    "state": "closed",
+    "title": "[DoctrineBridge][HttpKernel][Mime][Security] Fix the session Expires header and date tests during the repeated hour of a"
+   }
+  ],
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
@@ -248,16 +586,46 @@
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#8ab43fc6": {
+  "links": [
+   {
+    "date": "2026-10-25",
+    "matched": "testMissingKnownTags",
+    "number": 67483,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip directories that vanish while UnusedTagsPassTest scans the source tree"
+   }
+  ],
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); dir src/Symfony/Component/HttpKernel/Tests/Fixtures/var, 8.2 to 10-24: check the HttpKernel fix #13 reached 8.2; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#bff733bf": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-25",
+    "matched": "testMissingKnownTags",
+    "number": 67483,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip directories that vanish while UnusedTagsPassTest scans the source tree"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\UnusedTagsPassTest::testMissingKnownTags#fa059686": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-25",
+    "matched": "testMissingKnownTags",
+    "number": 67483,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip directories that vanish while UnusedTagsPassTest scans the source tree"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
@@ -349,6 +717,40 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testValidationPaths#b779733e": {
   "classification_override": "unknown",
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "testValidationPaths",
+    "number": 66138,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer][Validator] Skip mapping files for the classes they do not map"
+   },
+   {
+    "date": "2026-09-09",
+    "matched": "testValidationPaths",
+    "number": 65956,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][Validator] Add ValidationBundle"
+   },
+   {
+    "date": "2012-02-09",
+    "matched": "testValidationPaths",
+    "number": 3303,
+    "pr": false,
+    "state": "closed",
+    "title": "test suite failures on Windows"
+   },
+   {
+    "date": "2011-04-22",
+    "matched": "testValidationPaths",
+    "number": 625,
+    "pr": true,
+    "state": "closed",
+    "title": "[Windows] fixing tests"
+   }
+  ],
   "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
   "status": "triaged"
  },
@@ -407,6 +809,16 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testTranslatorDefaultPathContainingAPercentSign#aa6a5d28": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-09-11",
+    "matched": "testTranslatorDefaultPathContainingAPercentSign",
+    "number": 66003,
+    "pr": true,
+    "state": "closed",
+    "title": "[DoctrineBridge][FrameworkBundle][HttpKernel][TwigBundle] Escape percent signs in kernel path parameters"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch",
   "status": "triaged"
  },
@@ -423,6 +835,40 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testValidationPaths#b779733e": {
   "classification_override": "unknown",
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "testValidationPaths",
+    "number": 66138,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer][Validator] Skip mapping files for the classes they do not map"
+   },
+   {
+    "date": "2026-09-09",
+    "matched": "testValidationPaths",
+    "number": 65956,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][Validator] Add ValidationBundle"
+   },
+   {
+    "date": "2012-02-09",
+    "matched": "testValidationPaths",
+    "number": 3303,
+    "pr": false,
+    "state": "closed",
+    "title": "test suite failures on Windows"
+   },
+   {
+    "date": "2011-04-22",
+    "matched": "testValidationPaths",
+    "number": 625,
+    "pr": true,
+    "state": "closed",
+    "title": "[Windows] fixing tests"
+   }
+  ],
   "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
   "status": "triaged"
  },
@@ -435,6 +881,16 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -448,11 +904,31 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#5d7ee001": {
+  "links": [
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -465,6 +941,16 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -476,6 +962,16 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -486,6 +982,16 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -498,6 +1004,16 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -511,6 +1027,24 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-30",
+    "matched": "testRedisCustomCachePools",
+    "number": 19249,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Output where a service is injected during debug"
+   },
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCustomCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -524,11 +1058,47 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-30",
+    "matched": "testRedisCustomCachePools",
+    "number": 19249,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Output where a service is injected during debug"
+   },
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCustomCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCustomCachePools#5d7ee001": {
+  "links": [
+   {
+    "date": "2016-06-30",
+    "matched": "testRedisCustomCachePools",
+    "number": 19249,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Output where a service is injected during debug"
+   },
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCustomCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -541,6 +1111,24 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-30",
+    "matched": "testRedisCustomCachePools",
+    "number": 19249,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Output where a service is injected during debug"
+   },
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCustomCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -552,6 +1140,24 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-30",
+    "matched": "testRedisCustomCachePools",
+    "number": 19249,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Output where a service is injected during debug"
+   },
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCustomCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -562,6 +1168,24 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-30",
+    "matched": "testRedisCustomCachePools",
+    "number": 19249,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Output where a service is injected during debug"
+   },
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCustomCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -574,11 +1198,39 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2016-06-30",
+    "matched": "testRedisCustomCachePools",
+    "number": 19249,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Output where a service is injected during debug"
+   },
+   {
+    "date": "2016-06-01",
+    "matched": "testRedisCustomCachePools",
+    "number": 18939,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Skip redis cache pools test on failed connection"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\DebugAutowiringCommandTest::testBasicFunctionality#d636a3db": {
+  "links": [
+   {
+    "date": "2023-07-21",
+    "matched": "testBasicFunctionality",
+    "number": 51067,
+    "pr": true,
+    "state": "closed",
+    "title": "Use typed properties in tests as much as possible"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch",
   "status": "triaged"
  },
@@ -816,6 +1468,32 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65872,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"typ\" check of OidcTokenHandler off by default"
+   },
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65871,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"at+jwt\" type check off by default in OidcTokenHandler"
+   },
+   {
+    "date": "2023-06-18",
+    "matched": "testOidcSuccess",
+    "number": 50695,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Improve error handling in OIDC access token handlers"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -826,10 +1504,62 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65872,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"typ\" check of OidcTokenHandler off by default"
+   },
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65871,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"at+jwt\" type check off by default in OidcTokenHandler"
+   },
+   {
+    "date": "2023-06-18",
+    "matched": "testOidcSuccess",
+    "number": 50695,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Improve error handling in OIDC access token handlers"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#92959620": {
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65872,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"typ\" check of OidcTokenHandler off by default"
+   },
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65871,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"at+jwt\" type check off by default in OidcTokenHandler"
+   },
+   {
+    "date": "2023-06-18",
+    "matched": "testOidcSuccess",
+    "number": 50695,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Improve error handling in OIDC access token handlers"
+   }
+  ],
   "notes": "likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -840,6 +1570,32 @@
    "merged_at": "2026-11-19T10:02:00Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65872,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"typ\" check of OidcTokenHandler off by default"
+   },
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65871,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"at+jwt\" type check off by default in OidcTokenHandler"
+   },
+   {
+    "date": "2023-06-18",
+    "matched": "testOidcSuccess",
+    "number": 50695,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Improve error handling in OIDC access token handlers"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
@@ -852,11 +1608,63 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65872,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"typ\" check of OidcTokenHandler off by default"
+   },
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65871,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"at+jwt\" type check off by default in OidcTokenHandler"
+   },
+   {
+    "date": "2023-06-18",
+    "matched": "testOidcSuccess",
+    "number": 50695,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Improve error handling in OIDC access token handlers"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#ff17c858": {
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65872,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"typ\" check of OidcTokenHandler off by default"
+   },
+   {
+    "date": "2026-09-06",
+    "matched": "testOidcSuccess",
+    "number": 65871,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Keep the \"at+jwt\" type check off by default in OidcTokenHandler"
+   },
+   {
+    "date": "2023-06-18",
+    "matched": "testOidcSuccess",
+    "number": 50695,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Improve error handling in OIDC access token handlers"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator classify: single high-deps hit 09-06 (401 vs 200), just before the 09-09..13 high-deps breakage; watch",
   "status": "triaged"
  },
@@ -926,6 +1734,16 @@
   "status": "fixed"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testAssetsAreCompiled#12719404": {
+  "links": [
+   {
+    "date": "2024-04-27",
+    "matched": "testAssetsAreCompiled",
+    "number": 54754,
+    "pr": true,
+    "state": "closed",
+    "title": "[Finder] Exclude relative to content root if prefixed /"
+   }
+  ],
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
  },
@@ -1018,8 +1836,46 @@
   "notes": "deterministic in high-deps (test backdated the cache file but not its meta file, since #67960); fixed by #68056 (14a3de636, 2026-11-10 00:40Z); all 4 failing SHAs predate it; no recurrence after",
   "status": "fixed"
  },
+ "Symfony\\Component\\AssetMapper\\Tests\\ImportMap\\RemotePackageStorageTest::testSaveThrowsWhenFailing#b56a7c71": {
+  "links": [
+   {
+    "date": "2026-07-31",
+    "matched": "testSaveThrowsWhenFailing",
+    "number": 65078,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Add integrity metadata to importmaps"
+   },
+   {
+    "date": "2026-07-25",
+    "matched": "testSaveThrowsWhenFailing",
+    "number": 64966,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Avoid re-expanding bare importmap entries"
+   },
+   {
+    "date": "2024-09-03",
+    "matched": "testSaveThrowsWhenFailing",
+    "number": 58152,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] fix tests on Windows"
+   }
+  ]
+ },
  "Symfony\\Component\\AssetMapper\\Tests\\MapperAwareAssetPackageIntegrationTest::testDefaultAssetPackageIsDecorated#12719404": {
   "board": "fix-18",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testDefaultAssetPackageIsDecorated",
+    "number": 68518,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Move the files written by tests out of the source tree"
+   }
+  ],
   "notes": "Deleting side of the fix #18 race: MapperAwareAssetPackageIntegrationTest::tearDown removes the AssetMapperTestAppKernel project dir var/ under Tests/Fixtures; on Windows rename/rmdir fails while another suite source walk holds a handle on it. No upstream change since 11-04. Covered by fix-asset-mapper-tests-temp-dir (kernel project dir moved to sys_get_temp_dir()); Windows handle behaviour not reproducible on Linux.",
   "owner": "fix-18",
   "status": "fix-proposed"
@@ -1034,6 +1890,40 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links": [
+   {
+    "date": "2016-01-14",
+    "matched": "testInsulatedRequests",
+    "number": 17366,
+    "pr": false,
+    "state": "closed",
+    "title": "Let's make Symfony tests faster"
+   },
+   {
+    "date": "2011-12-08",
+    "matched": "testInsulatedRequests",
+    "number": 2814,
+    "pr": true,
+    "state": "closed",
+    "title": "fix Process::run in windows, when php.exe resides within a folder with a space in it"
+   },
+   {
+    "date": "2011-12-08",
+    "matched": "testInsulatedRequests",
+    "number": 2812,
+    "pr": true,
+    "state": "closed",
+    "title": "fix Process::run in windows, when php.exe resides within a folder with a space in it"
+   },
+   {
+    "date": "2011-01-07",
+    "matched": "testInsulatedRequests",
+    "number": 44,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed FileTest::testRename to work for windows file system."
+   }
+  ],
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
@@ -1048,6 +1938,40 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links": [
+   {
+    "date": "2016-01-14",
+    "matched": "testInsulatedRequests",
+    "number": 17366,
+    "pr": false,
+    "state": "closed",
+    "title": "Let's make Symfony tests faster"
+   },
+   {
+    "date": "2011-12-08",
+    "matched": "testInsulatedRequests",
+    "number": 2814,
+    "pr": true,
+    "state": "closed",
+    "title": "fix Process::run in windows, when php.exe resides within a folder with a space in it"
+   },
+   {
+    "date": "2011-12-08",
+    "matched": "testInsulatedRequests",
+    "number": 2812,
+    "pr": true,
+    "state": "closed",
+    "title": "fix Process::run in windows, when php.exe resides within a folder with a space in it"
+   },
+   {
+    "date": "2011-01-07",
+    "matched": "testInsulatedRequests",
+    "number": 44,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed FileTest::testRename to work for windows file system."
+   }
+  ],
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
@@ -1121,11 +2045,71 @@
  "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testDefaultLifeTime#c070a267": {
   "board": "fix-15",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testDefaultLifeTime",
+    "number": 68517,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix the timing-sensitive Couchbase expiration tests"
+   },
+   {
+    "date": "2016-12-10",
+    "matched": "testDefaultLifeTime",
+    "number": 20858,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Simple Memcached Adapter"
+   }
+  ],
   "notes": "fix-15: confirmed from kv_engine v6.5.1 source: memcached_uptime is whole seconds, advanced by a 1 s timer on the main thread (daemon/mc_time.cc:44,208); reads expire only when exptime < now (stored-value.h:261). A TTL-2 item lives 2-3 s (measured 2.009-2.997 s), so the check at save+3 s has a few ms of margin against a late server clock tick. Injected stop of the clock thread: 10/10 fail vs 0/10 (repro/couchbase-expiry). Fix (test-only, 7.4): skip testDefaultLifeTime like Memcached/Redis/APCu; testExpiration override sleep(3)->sleep(4). Branch fix-couchbase-default-lifetime 50aaeb911. PHPUnit Couchbase tests not run: pecl.php.net and packages.couchbase.com blocked.",
   "owner": "fix-15",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testExpiration#c070a267": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExpiration",
+    "number": 68517,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix the timing-sensitive Couchbase expiration tests"
+   },
+   {
+    "date": "2021-11-15",
+    "matched": "testExpiration",
+    "number": 44060,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix calculate ttl in couchbase sdk 3.0"
+   },
+   {
+    "date": "2021-11-14",
+    "matched": "testExpiration",
+    "number": 44049,
+    "pr": false,
+    "state": "closed",
+    "title": "[Cache] Failure with couchbase collection"
+   },
+   {
+    "date": "2016-12-10",
+    "matched": "testExpiration",
+    "number": 20858,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Simple Memcached Adapter"
+   },
+   {
+    "date": "2016-01-17",
+    "matched": "testExpiration",
+    "number": 17408,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Symfony PSR-6 implementation"
+   }
+  ],
   "notes": "Couchbase whole-second expiry (section 6 row, fix #15); gate: pass",
   "status": "triaged"
  },
@@ -1136,6 +2120,16 @@
    "merged_at": "2026-11-02",
    "pr": 67778
   },
+  "links": [
+   {
+    "date": "2026-10-04",
+    "matched": "testNumericKeysWorkAfterMemoryLeakPrevention",
+    "number": 66609,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Save one item instead of 1001 in testNumericKeysWorkAfterMemoryLeakPrevention()"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator: %TEMP%/.!!<rand> vanished = old Filesystem::remove() race, fixed by #67778 (8.2 e6396e820, 11-02); hit predates it (fix-35 step 0)",
   "status": "fixed"
  },
@@ -1154,6 +2148,16 @@
    "merged_at": "2026-10-15T11:56:41Z",
    "pr": 66991
   },
+  "links": [
+   {
+    "date": "2026-10-15",
+    "matched": "testPruneRemovesDanglingReferencesFromTagSets",
+    "number": 66991,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix RedisTagAwareAdapter returning invalidated items from Relay's memory"
+   }
+  ],
   "notes": "Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua script deleted on the server until the invalidation notice arrived. #66991 (c0e88671a, 'Fix RedisTagAwareAdapter returning invalidated items from Relay's memory') makes the client delete them with Relay; reached 8.2 via 8008fa52c (10-15). All 8 failing SHAs predate it; 0 failures in 375 Integration 8.2 push runs after (8 in 674 before).\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-26",
   "status": "fixed"
@@ -1167,6 +2171,42 @@
   "notes": "real: every PHP job of 2 commits 2026-11-24 (7.4, 8.2); relay proxy signature drift; not reproduced later",
   "owner": "scan",
   "status": "not-flaky"
+ },
+ "Symfony\\Component\\Clock\\Tests\\MonotonicClockTest::testSleep#cd2a78aa": {
+  "links": [
+   {
+    "date": "2026-08-20",
+    "matched": "testSleep",
+    "number": 65469,
+    "pr": true,
+    "state": "closed",
+    "title": "[Scheduler] Fix infinite loop in PeriodicalTrigger when the interval cannot move the run date forward"
+   },
+   {
+    "date": "2025-10-31",
+    "matched": "testSleep",
+    "number": 62250,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Fix unreachable catch"
+   },
+   {
+    "date": "2023-02-22",
+    "matched": "testSleep",
+    "number": 49493,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Fix denyAccessUnlessGranted for mixed attributes"
+   },
+   {
+    "date": "2022-11-19",
+    "matched": "testSleep",
+    "number": 48252,
+    "pr": true,
+    "state": "closed",
+    "title": "[Clock] Remove superfluous timezone in constructor."
+   }
+  ]
  },
  "Symfony\\Component\\Config\\Tests\\Builder\\GeneratedConfigTest::testLegacyConfig#23ef04f1": {
   "classification_override": "flaky",
@@ -1188,6 +2228,18 @@
   "owner": "fix-03",
   "status": "fix-proposed"
  },
+ "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded",
+    "number": 68678,
+    "pr": true,
+    "state": "closed",
+    "title": "[Config] Fix ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded on slow runne"
+   }
+  ]
+ },
  "Symfony\\Component\\Console\\Tests\\Helper\\ProcessHelperTest::testVariousProcessRuns#3709182f": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -1198,6 +2250,16 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links": [
+   {
+    "date": "2018-03-22",
+    "matched": "testVariousProcessRuns",
+    "number": 26643,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix that ESI/SSI processing can turn a \"private\" response \"public\""
+   }
+  ],
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27",
   "owner": "scan",
   "status": "fixed"
@@ -1210,6 +2272,16 @@
     "6.4": "36a715307f7"
    }
   },
+  "links": [
+   {
+    "date": "2018-03-22",
+    "matched": "testVariousProcessRuns",
+    "number": 26643,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix that ESI/SSI processing can turn a \"private\" response \"public\""
+   }
+  ],
   "notes": "fixed on 6.4+ by upstream 36a715307f; 5.4-only, out of scope (user rule 2026-11-27); fix-14 rejected",
   "owner": "fix-14",
   "status": "wontfix"
@@ -1220,6 +2292,16 @@
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#36235685": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2024-03-16",
+    "matched": "testOptionalParameter",
+    "number": 54308,
+    "pr": true,
+    "state": "closed",
+    "title": "Add more explicit nullable types for default null values"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
@@ -1230,6 +2312,16 @@
    "merged_at": "2026-11-02",
    "pr": 67778
   },
+  "links": [
+   {
+    "date": "2012-04-07",
+    "matched": "testMakePathRelative",
+    "number": 3811,
+    "pr": true,
+    "state": "closed",
+    "title": "[Filesystem] Fixed a bug in remove() being unable to unlink broken symlinks"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator: %TEMP%/.!!<rand> vanished = old Filesystem::remove() race, fixed by #67778 (8.2 e6396e820, 11-02); hit predates it (fix-35 step 0)",
   "status": "fixed"
  },
@@ -1240,6 +2332,16 @@
    "merged_at": "2026-11-02",
    "pr": 67778
   },
+  "links": [
+   {
+    "date": "2023-12-02",
+    "matched": "testMkdirCreatesDirectoriesFails",
+    "number": 52868,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] fix tests on Windows"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator: %TEMP%/.!!<rand> vanished = old Filesystem::remove() race, fixed by #67778 (8.2 e6396e820, 11-02); hit predates it (fix-35 step 0)",
   "status": "fixed"
  },
@@ -1263,6 +2365,56 @@
    "merged_at": "2026-11-27T13:54:08+01:00",
    "pr": 68441
   },
+  "links": [
+   {
+    "date": "2026-12-01",
+    "matched": "testParse",
+    "number": 68660,
+    "pr": true,
+    "state": "closed",
+    "title": "[HtmlSanitizer] Keep the name attribute of map elements in the safe config"
+   },
+   {
+    "date": "2026-11-27",
+    "matched": "testParse",
+    "number": 68461,
+    "pr": true,
+    "state": "closed",
+    "title": "Add the OSS Scanner build and threat model"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "testParse",
+    "number": 68441,
+    "pr": true,
+    "state": "closed",
+    "title": "[HtmlSanitizer] Reject relative URLs with a colon in the first path segment when parsing"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "testParse",
+    "number": 68438,
+    "pr": true,
+    "state": "open",
+    "title": "[Routing] Add `POSITIVE_INT32` to requirement patterns"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "testParse",
+    "number": 68437,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient][KeyManagement][Mailer][Messenger][Notifier][Serializer][Translation][Validator][Workflow] Load profiler col"
+   },
+   {
+    "date": "2026-07-29",
+    "matched": "testParse",
+    "number": 65038,
+    "pr": true,
+    "state": "closed",
+    "title": "[RemoteEvent] Add SMS engagement events"
+   }
+  ],
   "notes": "real: deterministic on every job 2026-11-25 (PRs) to 2026-11-27 13:50Z; fixed by #68441 (merged 2026-11-27 12:54Z)",
   "owner": "scan",
   "status": "fixed"
@@ -1355,21 +2507,85 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBufferSink#854d9dfa": {
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testBufferSink",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a": {
   "board": "fix-36",
+  "links": [
+   {
+    "date": "2026-12-08",
+    "matched": "testCompletedResponseDoesNotBlockOtherResponses",
+    "number": 68973,
+    "pr": true,
+    "state": "closed",
+    "title": "[TypeInfo] Resolve PHPStan float-range types as simple floats"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "testCompletedResponseDoesNotBlockOtherResponses",
+    "number": 68672,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Keep DNS resolution out of the timing of AmpHttpClient's…"
+   }
+  ],
   "notes": "Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lookup blocks the loop (1-8.7 s, 2 s idle timeout never fires). Injected 0.6/3 s sync stall in resolve(localhost) fails with the CI message; resolve option on the test client keeps it out (branch fix-amp-not-delayed-tests-dns, 7.4). Recurred after #68211 (7.4 PR runs 11-27/28).",
   "owner": "fix-36 fixer",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-12-08",
+    "matched": "testCompletedResponseDoesNotBlockOtherResponses",
+    "number": 68973,
+    "pr": true,
+    "state": "closed",
+    "title": "[TypeInfo] Resolve PHPStan float-range types as simple floats"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "testCompletedResponseDoesNotBlockOtherResponses",
+    "number": 68672,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Keep DNS resolution out of the timing of AmpHttpClient's…"
+   }
+  ],
   "notes": "Rejected: idle timeout, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
   "owner": "scan",
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDestruct#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-10-21",
+    "matched": "testDestruct",
+    "number": 67273,
+    "pr": true,
+    "state": "open",
+    "title": "[Mailer] Add SendPulse SMTP and API transports"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "Rejected: 7.37s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
   "owner": "scan",
   "status": "wontfix"
@@ -1377,11 +2593,55 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testFailureBeforeHeadersIsNotDelayed#2a89d83a": {
   "board": "fix-36",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testFailureBeforeHeadersIsNotDelayed",
+    "number": 68672,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Keep DNS resolution out of the timing of AmpHttpClient's…"
+   }
+  ],
   "notes": "Windows amphp/dns v1 (Amp v4, 7.4) has no nameserver in the registry and falls back to blocking gethostbynamel() per connection; the connection is opened inside the measured 0.5 s window, so a slow lookup blocks the loop (1-8.7 s, 2 s idle timeout never fires). Injected 0.6/3 s sync stall in resolve(localhost) fails with the CI message; resolve option on the test client keeps it out (branch fix-amp-not-delayed-tests-dns, 7.4). Recurred after #68211 (7.4 PR runs 11-27/28).",
   "owner": "fix-36 fixer",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testGetRequest#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-01-26",
+    "matched": "testGetRequest",
+    "number": 63203,
+    "pr": false,
+    "state": "closed",
+    "title": "[HttpClient] Investigate AmpHttpClient test failures on Windows"
+   },
+   {
+    "date": "2026-01-26",
+    "matched": "testGetRequest",
+    "number": 63198,
+    "pr": true,
+    "state": "closed",
+    "title": " PHP CS Fixer: enable `@PHP8x1Migration:risky`"
+   },
+   {
+    "date": "2026-01-18",
+    "matched": "testGetRequest",
+    "number": 63116,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix Windows CI test failures"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testGetRequest",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
   "status": "triaged"
  },
@@ -1407,6 +2667,24 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHeadRequest#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-01-18",
+    "matched": "testHeadRequest",
+    "number": 63116,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix Windows CI test failures"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testHeadRequest",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
   "status": "triaged"
  },
@@ -1422,27 +2700,159 @@
    },
    "merged_at": "2026-11-15T23:43:52Z"
   },
+  "links": [
+   {
+    "date": "2026-11-15",
+    "matched": "testMaxConnectDuration",
+    "number": 68184,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark the max-connect-duration test of AmpHttpClient as transient on Windows"
+   }
+  ],
   "notes": "Windows timing (5.2 s not < 2); marked transient-on-windows by 978d433e272 (7.4, 2026-11-16); the 8.2 failure (2026-11-12) predates it",
   "owner": "scan",
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testMaxConnectDurationPreservesAsync#55c4d9ee": {
+  "links": [
+   {
+    "date": "2026-11-13",
+    "matched": "testMaxConnectDurationPreservesAsync",
+    "number": 68159,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Let the test suite run on another port so that several runs can work in parallel"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBlockingStream#9388e36c": {
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testNonBlockingStream",
+    "number": 68677,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark AmpHttpClientTest::testSeekAsyncStream() as transient on Windows"
+   },
+   {
+    "date": "2026-08-25",
+    "matched": "testNonBlockingStream",
+    "number": 65647,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Fix max depth counting for subclasses that inherit MaxDepth metadata"
+   },
+   {
+    "date": "2025-05-27",
+    "matched": "testNonBlockingStream",
+    "number": 60564,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] ensureKernelShutdown in tearDownAfterClass"
+   },
+   {
+    "date": "2025-05-22",
+    "matched": "testNonBlockingStream",
+    "number": 60515,
+    "pr": true,
+    "state": "closed",
+    "title": "[Mailer] Fix memory leak with `mailer.message_logger_listener`"
+   },
+   {
+    "date": "2025-05-14",
+    "matched": "testNonBlockingStream",
+    "number": 60417,
+    "pr": false,
+    "state": "closed",
+    "title": "Transient tests hunting"
+   }
+  ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test now in transient-on-windows group; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBufferedGetRequest#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-01-18",
+    "matched": "testNonBufferedGetRequest",
+    "number": 63116,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix Windows CI test failures"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testNonBufferedGetRequest",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2019-07-16",
+    "matched": "testNonBufferedGetRequest",
+    "number": 32565,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Allow enabling buffering conditionally with a Closure"
+   }
+  ],
   "notes": "first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNotATimeout#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-09-12",
+    "matched": "testNotATimeout",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testNotATimeout",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2019-10-15",
+    "matched": "testNotATimeout",
+    "number": 33985,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] workaround curl_multi_select() issue"
+   },
+   {
+    "date": "2019-09-04",
+    "matched": "testNotATimeout",
+    "number": 33461,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Improve RedisTagAwareAdapter invalidation logic & requirements"
+   }
+  ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 0.1 s margin); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseBeforeTheRequestIsSent#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-10-20",
+    "matched": "testPauseBeforeTheRequestIsSent",
+    "number": 67246,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix testPauseBeforeTheRequestIsSent() failing when the test runner stalls"
+   }
+  ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (loop stall on timed pauses); gate: pass",
   "status": "triaged"
  },
@@ -1455,6 +2865,16 @@
    "merged_at": "2026-11-23T09:07:50Z",
    "pr": 68318
   },
+  "links": [
+   {
+    "date": "2026-11-22",
+    "matched": "testPauseDuringBodyLongerThanTimeout",
+    "number": 68318,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark the pause-during-body test of AmpHttpClient as transient on Windows"
+   }
+  ],
   "notes": "6.4: fix-proposed on branch fix-amp-pause-during-body-transient-windows-6.4 (e14184276), @group transient-on-windows like #68318 on 7.4. 6.4 runs HttpClient on its own on Windows, so the stall is not contention from the suite; mechanism (Amp v2): body read ahead during the pause, only EOF left at expiry; the 0.3 s select slot after <2> ends ~1 ms before expiry, and a >=0.3 s main-thread stall right after it fails the check before the loop runs again. Injected stall: fails from 0.305 s, never at <=0.295 s.",
   "owner": "fix-11",
   "status": "fix-proposed"
@@ -1468,47 +2888,409 @@
   "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testSeekAsyncStream",
+    "number": 68677,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark AmpHttpClientTest::testSeekAsyncStream() as transient on Windows"
+   }
+  ]
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutIsNotAFatalError#5a9aede9": {
+  "links": [
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2026-08-16",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 65368,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console][DependencyInjection][HttpKernel] Support union and intersection types as controller and command arguments"
+   },
+   {
+    "date": "2026-07-29",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 65021,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Allow advisory locks when reusing a PDO/DBAL connection in StoreFactory"
+   },
+   {
+    "date": "2026-04-30",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 64089,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Use the discriminator property when several types map to the same class"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2020-06-01",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 37048,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] fix monitoring timeouts when other streams are active"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutIsNotAFatalError#c621145b": {
+  "links": [
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2026-08-16",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 65368,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console][DependencyInjection][HttpKernel] Support union and intersection types as controller and command arguments"
+   },
+   {
+    "date": "2026-07-29",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 65021,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Allow advisory locks when reusing a PDO/DBAL connection in StoreFactory"
+   },
+   {
+    "date": "2026-04-30",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 64089,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Use the discriminator property when several types map to the same class"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2020-06-01",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 37048,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] fix monitoring timeouts when other streams are active"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnAccess#06f63396": {
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnAccess",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#04e5a358": {
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   },
+   {
+    "date": "2026-11-30",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68594,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Add crossorigin to assets rendered with an integrity"
+   },
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68316,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Skip CurlHttpClientTest::testTimeoutOnDestruct on Windows"
+   },
+   {
+    "date": "2026-09-03",
+    "matched": "testTimeoutOnDestruct",
+    "number": 65830,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Let an authenticator tell why it did not support the request"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows sibling of testTimeoutOnDestruct (row AsyncDecoratorTrait timeout-on-destruct); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   },
+   {
+    "date": "2026-11-30",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68594,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Add crossorigin to assets rendered with an integrity"
+   },
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68316,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Skip CurlHttpClientTest::testTimeoutOnDestruct on Windows"
+   },
+   {
+    "date": "2026-09-03",
+    "matched": "testTimeoutOnDestruct",
+    "number": 65830,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Let an authenticator tell why it did not support the request"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test (row testTimeoutOnDestruct); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnInitialize",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnInitialize",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnInitialize",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStream#263da791": {
+  "links": [
+   {
+    "date": "2026-08-03",
+    "matched": "testTimeoutOnStream",
+    "number": 65122,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Re-send original payload when retrying undecodable messages"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnStream",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2019-04-06",
+    "matched": "testTimeoutOnStream",
+    "number": 30896,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix Notice on HttpClientTestCase::testTimeoutOnStream()"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#06f63396": {
+  "links": [
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutWithActiveConcurrentStream",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutWithActiveConcurrentStream",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutWithActiveConcurrentStream",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutWithActiveConcurrentStream",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: fail",
   "status": "triaged"
  },
@@ -1526,10 +3308,38 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testUncheckedTimeoutThrows#06f63396": {
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testUncheckedTimeoutThrows",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testDestruct#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-10-21",
+    "matched": "testDestruct",
+    "number": 67273,
+    "pr": true,
+    "state": "open",
+    "title": "[Mailer] Add SendPulse SMTP and API transports"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
   "owner": "scan",
   "status": "wontfix"
@@ -1537,13 +3347,77 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testMaxDuration",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). usleep after the first chunk: <=0.09 s pass, >=0.11 s fails with the CI message (3/3 each) -> 0.1 s margin (0.5 s server pause vs 0.4 s idle timeout). Precedents #66077, #68318",
   "owner": "fix-12",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testNonBlockingStream#9388e36c": {
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testNonBlockingStream",
+    "number": 68677,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark AmpHttpClientTest::testSeekAsyncStream() as transient on Windows"
+   },
+   {
+    "date": "2026-08-25",
+    "matched": "testNonBlockingStream",
+    "number": 65647,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Fix max depth counting for subclasses that inherit MaxDepth metadata"
+   },
+   {
+    "date": "2025-05-27",
+    "matched": "testNonBlockingStream",
+    "number": 60564,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] ensureKernelShutdown in tearDownAfterClass"
+   },
+   {
+    "date": "2025-05-22",
+    "matched": "testNonBlockingStream",
+    "number": 60515,
+    "pr": true,
+    "state": "closed",
+    "title": "[Mailer] Fix memory leak with `mailer.message_logger_listener`"
+   },
+   {
+    "date": "2025-05-14",
+    "matched": "testNonBlockingStream",
+    "number": 60417,
+    "pr": false,
+    "state": "closed",
+    "title": "Transient tests hunting"
+   }
+  ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test in transient-on-windows group; gate: pass",
   "status": "triaged"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testOnProgressCancel#c7c49e7b": {
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testOnProgressCancel",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ]
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPause#6a3b58e7": {
   "board": "fix-20",
@@ -1554,6 +3428,32 @@
    "merged_at": "2026-10-20T08:26:09Z",
    "pr": 67222
   },
+  "links": [
+   {
+    "date": "2026-11-16",
+    "matched": "testPause",
+    "number": 68202,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Pause the max-duration test well past its limit, so that a slow machine is not taken for a wait on the paus"
+   },
+   {
+    "date": "2026-10-20",
+    "matched": "testPause",
+    "number": 67222,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix testPause() failing when the test runner stalls"
+   },
+   {
+    "date": "2026-10-03",
+    "matched": "testPause",
+    "number": 66588,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix flaky CachingHttpClientTest and testPause() tests"
+   }
+  ],
   "notes": "Already fixed upstream (fix-20): #67222 (847d61bb9, pause 1 s -> 30 s, hrtime) on 7.4 via 5f88c569c (10-20), 8.2 via 7ed3806bc. None of the 24 failing SHAs contains it; 0 failures after. (694c35889 in the old note is an unrelated CachingHttpClient commit.)",
   "status": "fixed"
  },
@@ -1566,6 +3466,16 @@
    "merged_at": "2026-10-21T05:28:04Z",
    "pr": 67246
   },
+  "links": [
+   {
+    "date": "2026-10-20",
+    "matched": "testPauseBeforeTheRequestIsSent",
+    "number": 67246,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix testPauseBeforeTheRequestIsSent() failing when the test runner stalls"
+   }
+  ],
   "notes": "Already fixed upstream (fix-20): #67246 (90dce12ed, 10-20); the only failure (8.2 7ed3806bc1) predates it.",
   "status": "fixed"
  },
@@ -1577,29 +3487,193 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutIsNotAFatalError#c621145b": {
+  "links": [
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2026-08-16",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 65368,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console][DependencyInjection][HttpKernel] Support union and intersection types as controller and command arguments"
+   },
+   {
+    "date": "2026-07-29",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 65021,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Allow advisory locks when reusing a PDO/DBAL connection in StoreFactory"
+   },
+   {
+    "date": "2026-04-30",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 64089,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Use the discriminator property when several types map to the same class"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2020-06-01",
+    "matched": "testTimeoutIsNotAFatalError",
+    "number": 37048,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] fix monitoring timeouts when other streams are active"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-12",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   },
+   {
+    "date": "2026-11-30",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68594,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Add crossorigin to assets rendered with an integrity"
+   },
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTimeoutOnDestruct",
+    "number": 68316,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Skip CurlHttpClientTest::testTimeoutOnDestruct on Windows"
+   },
+   {
+    "date": "2026-09-03",
+    "matched": "testTimeoutOnDestruct",
+    "number": 65830,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Let an authenticator tell why it did not support the request"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnDestruct",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). Injected usleep after each CurlHttpClient::request(): 4x0.15 s pass, 4x0.2 s fails \"1.055 is less than 1.0\" (3/3); baseline ~0.255 s. A stall inside __destruct gives the sibling \"TransportExceptionInterface expected\" instead. Precedents #66077, #68316",
   "owner": "fix-12",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnStream#263da791": {
+  "links": [
+   {
+    "date": "2026-08-03",
+    "matched": "testTimeoutOnStream",
+    "number": 65122,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Re-send original payload when retrying undecodable messages"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnStream",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   },
+   {
+    "date": "2019-04-06",
+    "matched": "testTimeoutOnStream",
+    "number": 30896,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix Notice on HttpClientTestCase::testTimeoutOnStream()"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutWithActiveConcurrentStream#06f63396": {
+  "links": [
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutWithActiveConcurrentStream",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutWithActiveConcurrentStream",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testUncheckedTimeoutThrows#06f63396": {
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testUncheckedTimeoutThrows",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CachingHttpClientTest::testRevalidationRetainsStoredFreshnessWhen304OmitsCacheDirectives#9388e36c": {
+  "links": [
+   {
+    "date": "2026-10-03",
+    "matched": "testRevalidationRetainsStoredFreshnessWhen304OmitsCacheDirectives",
+    "number": 66588,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix flaky CachingHttpClientTest and testPause() tests"
+   }
+  ],
   "notes": "sleep(61) freshness vs max-age=60 on Linux; already fixed upstream by 694c35889 (2026-10-03), no occurrence after; gate: pass",
   "status": "triaged"
  },
@@ -1613,6 +3687,30 @@
   "notes": "series: PHP 8.6 curl change, unit (8.6) 3 branches 2026-09-23; gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testDoesNotThrowOnDestructIfExceptionCaughtEarlierEvenWithoutGetStatusCode#3d314932": {
+  "links": [
+   {
+    "date": "2024-10-04",
+    "matched": "testDoesNotThrowOnDestructIfExceptionCaughtEarlierEvenWithoutGetStatusCode",
+    "number": 58460,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix destructor throwing while timeout was handled"
+   }
+  ]
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testDoesNotThrowOnDestructIfExceptionCaughtEarlierWithGetStatusCode#3d314932": {
+  "links": [
+   {
+    "date": "2024-10-04",
+    "matched": "testDoesNotThrowOnDestructIfExceptionCaughtEarlierWithGetStatusCode",
+    "number": 58460,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix destructor throwing while timeout was handled"
+   }
+  ]
+ },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testGzipBroken#bd9eb971": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
@@ -1624,6 +3722,48 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testNonBlockingStream#9388e36c": {
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testNonBlockingStream",
+    "number": 68677,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark AmpHttpClientTest::testSeekAsyncStream() as transient on Windows"
+   },
+   {
+    "date": "2026-08-25",
+    "matched": "testNonBlockingStream",
+    "number": 65647,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Fix max depth counting for subclasses that inherit MaxDepth metadata"
+   },
+   {
+    "date": "2025-05-27",
+    "matched": "testNonBlockingStream",
+    "number": 60564,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] ensureKernelShutdown in tearDownAfterClass"
+   },
+   {
+    "date": "2025-05-22",
+    "matched": "testNonBlockingStream",
+    "number": 60515,
+    "pr": true,
+    "state": "closed",
+    "title": "[Mailer] Fix memory leak with `mailer.message_logger_listener`"
+   },
+   {
+    "date": "2025-05-14",
+    "matched": "testNonBlockingStream",
+    "number": 60417,
+    "pr": false,
+    "state": "closed",
+    "title": "Transient tests hunting"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
   "status": "triaged"
  },
@@ -1633,6 +3773,32 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPause#6a3b58e7": {
+  "links": [
+   {
+    "date": "2026-11-16",
+    "matched": "testPause",
+    "number": 68202,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Pause the max-duration test well past its limit, so that a slow machine is not taken for a wait on the paus"
+   },
+   {
+    "date": "2026-10-20",
+    "matched": "testPause",
+    "number": 67222,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix testPause() failing when the test runner stalls"
+   },
+   {
+    "date": "2026-10-03",
+    "matched": "testPause",
+    "number": 66588,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix flaky CachingHttpClientTest and testPause() tests"
+   }
+  ],
   "notes": "single Curl testPause timing on Windows all-ext; gate: fail",
   "status": "triaged"
  },
@@ -1705,14 +3871,92 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#04e5a358": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnInitialize",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnInitialize",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test (Curl); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testTimeoutOnInitialize",
+    "number": 68514,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Use a slower endpoint in the timeout-on-initialize/destruct tests"
+   },
+   {
+    "date": "2026-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 66028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Make `CrowdinProvider::write()` add the locales missing from the project"
+   },
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnInitialize",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
   "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header); gate: fail",
   "status": "triaged"
  },
@@ -1732,6 +3976,16 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#854d9dfa": {
   "board": "fix-27",
+  "links": [
+   {
+    "date": "2026-10-09",
+    "matched": "testNormalizeBodyMultipartForwardStream",
+    "number": 66720,
+    "pr": true,
+    "state": "closed",
+    "title": "[ExpressionLanguage] Fix nesting level of chained ternaries"
+   }
+  ],
   "notes": "watch (fix-27, on-hold): deterministic by inspection, live-network dependency. Data set \"symfony\" GETs https://github.githubassets.com/...1f44d.png; #[Group(network)] is not excluded by the Windows x86 all-extensions job (7.4/8.1/8.2, still so on 8.2 720fad67f) nor by Linux unit jobs (only minimal-exts excludes it). Test, provider and exclusions unchanged since the last failure (0bb4dbea83, 09-30). 6/375 Windows 8.2 runs to 09-30, 0/673 after: rate drop is external. No PR: excluding network from that job is a maintainer coverage choice and 2 months without failure gives no case. On repeat: serve the PNG from TestHttpServer (cf. 35bbda97f) or add --exclude-group network to the all-extensions job.",
   "status": "triaged"
  },
@@ -1749,6 +4003,18 @@
   },
   "notes": "not flaky (fix-27): PHP 8.6 dev forbade setting CURLOPT_WRITEFUNCTION from the write callback; product fix #66233 (81b5260c2, 09-23); all 3 unit (8.6) failing SHAs predate their branch upmerge (7.4 7e608840b, 8.1 5a0148bc7, 8.2 4d9ba466b).",
   "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-11-22",
+    "matched": "testPauseDuringBodyLongerThanTimeout",
+    "number": 68318,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark the pause-during-body test of AmpHttpClient as transient on Windows"
+   }
+  ]
  },
  "Symfony\\Component\\HttpClient\\Tests\\NoPrivateNetworkHttpClientTest::testExcludeByHost#9d80d5c5": {
   "classification_override": "real",
@@ -1888,6 +4154,16 @@
    },
    "merged_at": "2026-09-13T11:21:15Z"
   },
+  "links": [
+   {
+    "date": "2026-08-22",
+    "matched": "testRealFixedWindowLimiterHeaderSequenceAcrossCalls",
+    "number": 65600,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpKernel][RateLimiter] Add option to expose `X-RateLimit-*` headers for the `#[RateLimit]` attribute"
+   }
+  ],
   "notes": "already fixed upstream, product: fc375df7f (direct push on 8.2, 2026-09-13 11:21Z) \"[RateLimiter] Keep the reset instant stable inside a fixed window\". Pre-fix resetAt() = (int)($now + ceil(windowEnd - $now)) moved by +1 s when $now crossed a second boundary between two calls; both failing SHAs (47ddd22d81, b92f4cbfd5) predate it; formula reproduces the CI values (782 vs 783). Test assertSame is correct now.",
   "owner": "symfony fixer fix-33",
   "status": "fixed"
@@ -1915,6 +4191,40 @@
  "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\FragmentHandlerTest::testRender#1b60bd89": {
   "board": "fix-10",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-11-27",
+    "matched": "testRender",
+    "number": 68494,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpKernel] Fix transient failure of FragmentHandlerTest::testRender"
+   },
+   {
+    "date": "2026-10-29",
+    "matched": "testRender",
+    "number": 67633,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console] Fix `Table` cells that span rows when they follow a cell that spans columns"
+   },
+   {
+    "date": "2015-11-25",
+    "matched": "testRender",
+    "number": 16660,
+    "pr": false,
+    "state": "closed",
+    "title": "Transient test when using the HHVM engine"
+   },
+   {
+    "date": "2015-11-03",
+    "matched": "testRender",
+    "number": 16439,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpKernel] Fix time-sensitive test case"
+   }
+  ],
   "notes": "REQUEST_TIME second boundary between setUp() and testRender() Request::create() calls (test not time-sensitive, real clock on all branches). Injected \\usleep to next second fails it on 6.4 and 7.4; fix ignores REQUEST_TIME like #68321. Branch fix-fragment-handler-test-request-time-7.4 (7.4, 15e42d55873; retargeted from 6.4, which left bug-fix maintenance in 0c59c9423ee). HttpKernel suite green on 7.4 (1667).",
   "owner": "fix-10",
   "status": "fix-proposed"
@@ -1998,6 +4308,16 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testBootThrowsAgainWhenRebuildingStaleContainerFails#5f4b0dec": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testBootThrowsAgainWhenRebuildingStaleContainerFails",
+    "number": 68497,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpKernel] Move the cache and log dirs of KernelTest kernels out of the source tree"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator classify: single low-deps hit 10-28 on 8.1; watch",
   "status": "triaged"
  },
@@ -2060,6 +4380,30 @@
   "notes": "RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDsnConstructor#18d60d28": {
+  "links": [
+   {
+    "date": "2026-07-27",
+    "matched": "testDsnConstructor",
+    "number": 64987,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Add DoctrineDbalMysqlStore for advisory locking"
+   }
+  ]
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testResourcesDifferingOnlyByCase#18d60d28": {
+  "links": [
+   {
+    "date": "2026-12-01",
+    "matched": "testResourcesDifferingOnlyByCase",
+    "number": 68609,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache][RateLimiter][Scheduler] Let configured pools replace the default pools of other bundles"
+   }
+  ]
+ },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testCreatesTableInTransaction#fcda587b": {
   "classification_override": "flaky",
   "fixed_by": {
@@ -2075,12 +4419,76 @@
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testExpiration#2fa47e92": {
   "board": "fix-24",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExpiration",
+    "number": 68517,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix the timing-sensitive Couchbase expiration tests"
+   },
+   {
+    "date": "2021-11-15",
+    "matched": "testExpiration",
+    "number": 44060,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix calculate ttl in couchbase sdk 3.0"
+   },
+   {
+    "date": "2021-11-14",
+    "matched": "testExpiration",
+    "number": 44049,
+    "pr": false,
+    "state": "closed",
+    "title": "[Cache] Failure with couchbase collection"
+   },
+   {
+    "date": "2016-12-10",
+    "matched": "testExpiration",
+    "number": 20858,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Simple Memcached Adapter"
+   },
+   {
+    "date": "2016-01-17",
+    "matched": "testExpiration",
+    "number": 17408,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Symfony PSR-6 implementation"
+   }
+  ],
   "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)",
   "owner": "fix-24",
   "status": "triaged"
  },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#6a3b58e7": {
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testPutOffExpirationKeepsTheFractionalPartOfTheTtl",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   }
+  ]
+ },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
   "board": "fix-24",
+  "links": [
+   {
+    "date": "2018-09-05",
+    "matched": "testRefreshLock",
+    "number": 28373,
+    "pr": true,
+    "state": "closed",
+    "title": "[Console] Support max column width in Table"
+   }
+  ],
   "notes": "watch: TTL 2 s, needs a >= 2 s stall in putOffExpiration(); last failure 09-30, 0 in 684 Windows 8.2 runs since; #68211 capped parallelism 11-16. On repeat after b78cc10dc: raise TTLs like 6a86df90c (fix-24 on-hold)",
   "owner": "fix-24",
   "status": "triaged"
@@ -2094,16 +4502,46 @@
    },
    "merged_at": "2026-10-22T08:40:40Z"
   },
+  "links": [
+   {
+    "date": "2026-10-22",
+    "matched": "testSetExpiration",
+    "number": 67289,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Increase the TTL in the expiration test"
+   }
+  ],
   "notes": "already fixed upstream, test-only, by 6a86df90c (10-22: testSetExpiration TTL 1 s -> 10 s); all failing SHAs predate it; 0 in 519 Windows 7.4/8.2 runs after (fix-24)",
   "owner": "fix-24",
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#0796db64": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-12",
+    "matched": "testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved",
+    "number": 66856,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Let blocking acquisitions wait longer for a removed lock file to go away"
+   }
+  ],
   "notes": "2026-12-03 triage: likely the FlockStoreRemoveOnReleaseTest process-timing family (siblings #f2a26e13 triaged, #96a8ca66 watch); 2 commits on 8.2 the same day; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#f2a26e13": {
+  "links": [
+   {
+    "date": "2026-10-12",
+    "matched": "testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved",
+    "number": 66856,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Let blocking acquisitions wait longer for a removed lock file to go away"
+   }
+  ],
   "notes": "FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass",
   "status": "triaged"
  },
@@ -2116,24 +4554,106 @@
    },
    "merged_at": "2026-10-22T08:40:40Z"
   },
+  "links": [
+   {
+    "date": "2026-10-22",
+    "matched": "testSetExpiration",
+    "number": 67289,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Increase the TTL in the expiration test"
+   }
+  ],
   "notes": "already fixed upstream, test-only, by 6a86df90c (10-22: testSetExpiration TTL 1 s -> 10 s); all failing SHAs predate it; 0 in 519 Windows 7.4/8.2 runs after (fix-24)",
   "owner": "fix-24",
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\RedisArrayStoreTest::testExpiration#4ca529a3": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExpiration",
+    "number": 68517,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix the timing-sensitive Couchbase expiration tests"
+   },
+   {
+    "date": "2021-11-15",
+    "matched": "testExpiration",
+    "number": 44060,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix calculate ttl in couchbase sdk 3.0"
+   },
+   {
+    "date": "2021-11-14",
+    "matched": "testExpiration",
+    "number": 44049,
+    "pr": false,
+    "state": "closed",
+    "title": "[Cache] Failure with couchbase collection"
+   },
+   {
+    "date": "2016-12-10",
+    "matched": "testExpiration",
+    "number": 20858,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Simple Memcached Adapter"
+   },
+   {
+    "date": "2016-01-17",
+    "matched": "testExpiration",
+    "number": 17408,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Symfony PSR-6 implementation"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator classify: fix-24 Lock store TTL family; single hit 09-07; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testProjectIdSeparatesLocks#605a9ea1": {
+  "links": [
+   {
+    "date": "2026-10-19",
+    "matched": "testProjectIdSeparatesLocks",
+    "number": 67190,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Check that the semaphore of the key is removed instead of counting all the semaphores of the system"
+   }
+  ],
   "notes": "likely SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#44bdbf60": {
+  "links": [
+   {
+    "date": "2026-10-19",
+    "matched": "testResourceRemoval",
+    "number": 67190,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Check that the semaphore of the key is removed instead of counting all the semaphores of the system"
+   }
+  ],
   "notes": "SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#ce8af4fc": {
+  "links": [
+   {
+    "date": "2026-10-19",
+    "matched": "testResourceRemoval",
+    "number": 67190,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Check that the semaphore of the key is removed instead of counting all the semaphores of the system"
+   }
+  ],
   "notes": "SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
   "status": "triaged"
  },
@@ -2153,6 +4673,16 @@
    "merged_at": "2026-11-16T12:46:39Z",
    "pr": 68211
   },
+  "links": [
+   {
+    "date": "2026-11-16",
+    "matched": "testPgpMessageEncryptionProcess",
+    "number": 68203,
+    "pr": true,
+    "state": "closed",
+    "title": "[Mailer] Give gpg more time to start in the test of PgpMimeEncryptedMessageListener on Windows CI"
+   }
+  ],
   "notes": "already fixed upstream: Windows job started all suites at once, trivial child processes hit the 60s Process timeout (4/10 jobs had 2-4 such timeouts); #68211 (b78cc10dc, 2026-11-16) caps parallel suites at 12; 0 timeouts in 67 failed Windows runs 11-16..11-27; plus #68203 (c3b4a397e, 8.2) gpg timeout 300s",
   "owner": "scan",
   "status": "fixed"
@@ -2249,10 +4779,46 @@
    "merged_at": "2026-11-23T10:37:00Z",
    "pr": 68320
   },
+  "links": [
+   {
+    "date": "2026-11-22",
+    "matched": "testTheTransportCanBeUsedAgainAfterBeingClosed",
+    "number": 68322,
+    "pr": true,
+    "state": "open",
+    "title": "[Messenger][AmpSql] Wait for the closed pool before reconnecting"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTheTransportCanBeUsedAgainAfterBeingClosed",
+    "number": 68320,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Skip transient AmpSql transport tests on Windows"
+   }
+  ],
   "notes": "fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending",
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testTheTransportCanBeUsedAgainAfterBeingClosed#ed00ea84": {
+  "links": [
+   {
+    "date": "2026-11-22",
+    "matched": "testTheTransportCanBeUsedAgainAfterBeingClosed",
+    "number": 68322,
+    "pr": true,
+    "state": "open",
+    "title": "[Messenger][AmpSql] Wait for the closed pool before reconnecting"
+   },
+   {
+    "date": "2026-11-22",
+    "matched": "testTheTransportCanBeUsedAgainAfterBeingClosed",
+    "number": 68320,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Skip transient AmpSql transport tests on Windows"
+   }
+  ],
   "notes": "AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail",
   "status": "triaged"
  },
@@ -2261,6 +4827,16 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery#263da791": {
+  "links": [
+   {
+    "date": "2026-10-04",
+    "matched": "testDelayedDelivery",
+    "number": 66613,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Fix flaky AmpSqlTransportTest::testDelayedDelivery"
+   }
+  ],
   "notes": "already fixed upstream by 16b341382 (2026-10-04, first get() spawns a 2nd SQLite worker slower than 1 s delay on Windows); no occurrence after; gate: pass",
   "status": "triaged"
  },
@@ -2269,6 +4845,16 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingEndsWhenEachListedMessageIsSentAgain#263da791": {
+  "links": [
+   {
+    "date": "2026-10-26",
+    "matched": "testListingEndsWhenEachListedMessageIsSentAgain",
+    "number": 67518,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Stop Doctrine and AMPHP SQL listings at the last message present when they start"
+   }
+  ],
   "notes": "single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail",
   "status": "triaged"
  },
@@ -2285,6 +4871,16 @@
    "merged_at": "2026-11-23T10:37:00Z",
    "pr": 68320
   },
+  "links": [
+   {
+    "date": "2026-11-22",
+    "matched": "testSetupIsIdempotent",
+    "number": 68320,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Skip transient AmpSql transport tests on Windows"
+   }
+  ],
   "notes": "fixed by #68320 (transient-on-windows on 8.2, user PR); root cause in amphp/sql-common, PR amphp/sql-common#10 + #68322 pending",
   "status": "fixed"
  },
@@ -2341,6 +4937,24 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2021-06-03",
+    "matched": "testAuth",
+    "number": 41529,
+    "pr": false,
+    "state": "closed",
+    "title": "[Error] MessageBusInterface: service or alias has been removed or inlined"
+   },
+   {
+    "date": "2020-01-19",
+    "matched": "testAuth",
+    "number": 35384,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Add receiving of old pending messages (redis)"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -2562,6 +5176,16 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2025-10-26",
+    "matched": "testFromDsn",
+    "number": 62162,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Make Amp clients comparable to fix DynamoDbLock tests"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -2679,6 +5303,16 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2025-10-26",
+    "matched": "testFromDsnWithQueryOptions",
+    "number": 62162,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Make Amp clients comparable to fix DynamoDbLock tests"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -2718,6 +5352,24 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-07-27",
+    "matched": "testKeepalive",
+    "number": 64988,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Add AMQP transport keepalive support"
+   },
+   {
+    "date": "2026-07-17",
+    "matched": "testKeepalive",
+    "number": 64917,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Do not wrap the Doctrine transport keepalive in a transaction"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -2744,6 +5396,16 @@
    "merged_at": "2026-11-19T10:02:52Z",
    "pr": 68270
   },
+  "links": [
+   {
+    "date": "2026-11-09",
+    "matched": "testKeepaliveWithTooSmallTtl",
+    "number": 68017,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Fix the Redis keepalive check comparing milliseconds with seconds"
+   }
+  ],
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
@@ -2917,6 +5579,40 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
+  "links": [
+   {
+    "date": "2024-01-11",
+    "matched": "testLazy",
+    "number": 53501,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] support lazy evaluated exception messages with Xdebug 3"
+   },
+   {
+    "date": "2023-12-20",
+    "matched": "testLazy",
+    "number": 53165,
+    "pr": true,
+    "state": "closed",
+    "title": "[CI] Try to fix broken appveyor"
+   },
+   {
+    "date": "2023-12-11",
+    "matched": "testLazy",
+    "number": 52991,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Add missing Redis cleanup in tests"
+   },
+   {
+    "date": "2023-01-18",
+    "matched": "testLazy",
+    "number": 49028,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] allow Redis transport to claim multiple messages sequentially"
+   }
+  ],
   "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-28",
   "status": "fixed"
@@ -2930,6 +5626,16 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
+  "links": [
+   {
+    "date": "2026-09-03",
+    "matched": "testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck",
+    "number": 65837,
+    "pr": true,
+    "state": "closed",
+    "title": "[PropertyInfo] Do not prefer a method returning the declaring class as the property accessor"
+   }
+  ],
   "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-28",
   "status": "fixed"
@@ -2943,6 +5649,16 @@
    "merged_at": "2026-09-11T07:23:58Z",
    "pr": 65988
   },
+  "links": [
+   {
+    "date": "2026-09-03",
+    "matched": "testPendingMessagesAreNotReturnedAsDuplicatesBeforeAck",
+    "number": 65837,
+    "pr": true,
+    "state": "closed",
+    "title": "[PropertyInfo] Do not prefer a method returning the declaring class as the property accessor"
+   }
+  ],
   "notes": "already fixed upstream, test-only, by #65988 (54e2b2d9f; 8.2 via f2b22d234, 2026-09-11 14:55Z): Semaphore/HttpFoundation Redis tests flushed the shared memurai db 0 while Messenger Redis tests ran in parallel on Windows; all failing SHAs predate it, 0 in 908 Windows 8.2 runs after (fix-28)\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-28",
   "status": "fixed"
@@ -3065,6 +5781,24 @@
    "merged_at": "2026-11-06T08:53:48Z",
    "pr": 67895
   },
+  "links": [
+   {
+    "date": "2026-11-30",
+    "matched": "testDelayUntil",
+    "number": 68590,
+    "pr": true,
+    "state": "closed",
+    "title": "[DoctrineBridge][HttpKernel][Mime][Security] Fix the session Expires header and date tests during the repeated hour of a"
+   },
+   {
+    "date": "2026-11-05",
+    "matched": "testDelayUntil",
+    "number": 67895,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Use the mocked clock in DelayStampTest::testDelayUntil()"
+   }
+  ],
   "notes": "DST fall-back hour (-3570000 vs 30000); already fixed upstream by #67895 (b50d46e1f, @time() + time-sensitive), 7.4 via 4158d9717 (11-06); failing SHAs predate it; old test fails in the DST repro, current passes (fix-25)",
   "status": "fixed"
  },
@@ -3077,6 +5811,24 @@
    },
    "merged_at": "2026-11-05T20:14:00Z"
   },
+  "links": [
+   {
+    "date": "2026-11-30",
+    "matched": "testDelayUntil",
+    "number": 68590,
+    "pr": true,
+    "state": "closed",
+    "title": "[DoctrineBridge][HttpKernel][Mime][Security] Fix the session Expires header and date tests during the repeated hour of a"
+   },
+   {
+    "date": "2026-11-05",
+    "matched": "testDelayUntil",
+    "number": 67895,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Use the mocked clock in DelayStampTest::testDelayUntil()"
+   }
+  ],
   "notes": "real time() in the test (30000 vs 29000 at a second boundary). Fixed on 6.4 by b50d46e1f8c (2026-11-05) but the 8.x upmerge kept the old test; the 8.2 failure (aec1cf907d, 2026-11-06) contains b50d46e1f8c. Fixed again by 6c08ec58783 (7.4, 2026-11-24, merged up with a3607d8b246)",
   "owner": "scan",
   "status": "fixed"
@@ -3084,6 +5836,18 @@
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testDifferentBatchSizesDoNotAcknowledgeMessagesBeforeAllHandlersFinish#263da791": {
   "notes": "single run, ack counts [0,2,2] vs [0,0,2] in unit (8.6); gate: fail",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testFlushBatchOnStop#ff17c858": {
+  "links": [
+   {
+    "date": "2026-12-06",
+    "matched": "testFlushBatchOnStop",
+    "number": 68856,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Fix testFlushBatchOnStop() when it runs across a second boundary"
+   }
+  ]
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791": {
   "board": "fix-30",
@@ -3144,12 +5908,72 @@
  "Symfony\\Component\\Mime\\Tests\\Part\\AbstractPartTest::testUnserializeCallsWakeupOfMultipartSubclasses#99d93a60": {
   "board": "fix-18",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-25",
+    "matched": "testUnserializeCallsWakeupOfMultipartSubclasses",
+    "number": 67471,
+    "pr": true,
+    "state": "closed",
+    "title": "[Mime] Fix losing the content of multipart and custom parts when serializing them"
+   }
+  ],
   "notes": "Caused by AssetMapper tests removing dirs under Tests/Fixtures (Filesystem::remove renames to .<rand>/d) during the PHPUnit 11.5 source walk. Deterministic repro (is_dir hook in remove + paused php-file-iterator walk): ImportMapConfigReaderTest, ImportMapGeneratorTest, AssetMapperCompileCommandTest fail with the CI shape. Fix branch fix-asset-mapper-tests-temp-dir: all writes moved to sys_get_temp_dir(), test kernels project dir in temp (like #67790/#68497).",
   "owner": "fix-18",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Mime\\Tests\\Part\\MessagePartTest::testSerialize#972074b4": {
   "board": "fix-25",
+  "links": [
+   {
+    "date": "2026-11-30",
+    "matched": "testSerialize",
+    "number": 68590,
+    "pr": true,
+    "state": "closed",
+    "title": "[DoctrineBridge][HttpKernel][Mime][Security] Fix the session Expires header and date tests during the repeated hour of a"
+   },
+   {
+    "date": "2026-11-10",
+    "matched": "testSerialize",
+    "number": 68080,
+    "pr": true,
+    "state": "closed",
+    "title": "[Lock] Freeze the clock in `KeyTest`"
+   },
+   {
+    "date": "2026-10-19",
+    "matched": "testSerialize",
+    "number": 67178,
+    "pr": true,
+    "state": "closed",
+    "title": "[Mime] Fix the date of the message in MessagePartTest::testSerialize()"
+   },
+   {
+    "date": "2022-11-24",
+    "matched": "testSerialize",
+    "number": 48313,
+    "pr": false,
+    "state": "closed",
+    "title": "[Mime] MessagePart does not support serialization - Profiler fails if Message with MessagePart is collected"
+   },
+   {
+    "date": "2022-07-14",
+    "matched": "testSerialize",
+    "number": 46943,
+    "pr": false,
+    "state": "closed",
+    "title": "extending Symfony\\Component\\Mime\\Email"
+   },
+   {
+    "date": "2020-10-25",
+    "matched": "testSerialize",
+    "number": 38800,
+    "pr": true,
+    "state": "closed",
+    "title": "[ErrorHandler] Serialize FlattenException"
+   }
+  ],
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
@@ -3172,6 +5996,16 @@
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testCallbacksAreExecutedWithStart#fea8a21c": {
   "board": "fix-32",
+  "links": [
+   {
+    "date": "2013-08-20",
+    "matched": "testCallbacksAreExecutedWithStart",
+    "number": 8799,
+    "pr": false,
+    "state": "closed",
+    "title": "[Process] Process unit tests are failing on windows"
+   }
+  ],
   "notes": "watch: on hold 2026-11-30 (fix-32). No upstream fix after 10-15 touches the read path; 0 failures in 372 later 8.2 unit runs (weak: ~1.1 expected). Only hypothesis: final non-blocking read in updateStatus() after exit returns nothing and close() drops the output; no natural trigger found, no repro. Natural loops 0/14000 (PHP 8.3, CPU load). If it recurs: read the full job log first.\n2026-12-04: re-opened 2026-12-04 with 6 single hits on other ProcessTest methods (pr: testEnvVarNamesWithEqualsSigns, testMustRun, testPTYCommand, testZeroAsOutput, testStderrNotMixedWithStdout; symfony: testEnvArgument), same symptom; still no natural trigger, on hold. See board fix-32.",
   "owner": "fix-32 fixer",
   "status": "triaged"
@@ -3184,10 +6018,110 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12": {
+  "links": [
+   {
+    "date": "2015-07-01",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 15160,
+    "pr": true,
+    "state": "closed",
+    "title": "Redesigned the web debug toolbar"
+   },
+   {
+    "date": "2015-04-22",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 14444,
+    "pr": false,
+    "state": "closed",
+    "title": "Symfony\\Component\\Stopwatch\\Tests\\StopwatchEventTest::testEnsureStopped is volatile"
+   },
+   {
+    "date": "2015-04-07",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 14244,
+    "pr": false,
+    "state": "closed",
+    "title": "Sporadic failures in SigchildEnabledProcessTest"
+   },
+   {
+    "date": "2015-03-31",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 14136,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed the line length of the new Symfony Styles"
+   },
+   {
+    "date": "2015-03-16",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 13935,
+    "pr": true,
+    "state": "closed",
+    "title": "Marked the ResolveParameterPlaceHoldersPassTest as legacy"
+   },
+   {
+    "date": "2014-08-06",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 11588,
+    "pr": false,
+    "state": "closed",
+    "title": "Fix volatile tests"
+   }
+  ],
   "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#ee3ddfce": {
+  "links": [
+   {
+    "date": "2015-07-01",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 15160,
+    "pr": true,
+    "state": "closed",
+    "title": "Redesigned the web debug toolbar"
+   },
+   {
+    "date": "2015-04-22",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 14444,
+    "pr": false,
+    "state": "closed",
+    "title": "Symfony\\Component\\Stopwatch\\Tests\\StopwatchEventTest::testEnsureStopped is volatile"
+   },
+   {
+    "date": "2015-04-07",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 14244,
+    "pr": false,
+    "state": "closed",
+    "title": "Sporadic failures in SigchildEnabledProcessTest"
+   },
+   {
+    "date": "2015-03-31",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 14136,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixed the line length of the new Symfony Styles"
+   },
+   {
+    "date": "2015-03-16",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 13935,
+    "pr": true,
+    "state": "closed",
+    "title": "Marked the ResolveParameterPlaceHoldersPassTest as legacy"
+   },
+   {
+    "date": "2014-08-06",
+    "matched": "testIdleTimeoutNotExceededWhenOutputIsSent",
+    "number": 11588,
+    "pr": false,
+    "state": "closed",
+    "title": "Fix volatile tests"
+   }
+  ],
   "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "status": "triaged"
  },
@@ -3200,6 +6134,24 @@
    "merged_at": "2026-10-04T14:41:16Z",
    "pr": 66608
   },
+  "links": [
+   {
+    "date": "2026-10-04",
+    "matched": "testIncrementalOutputDoesNotRequireAnotherCall",
+    "number": 66608,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Fix flaky tests on slow Windows runners"
+   },
+   {
+    "date": "2026-09-03",
+    "matched": "testIncrementalOutputDoesNotRequireAnotherCall",
+    "number": 65827,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Deprecate passing more than one attribute to AccessDecisionManager::decide()"
+   }
+  ],
   "notes": "Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loaded Windows runner). Reached 8.2 via a8d3bad95 (10-04). All 16 failing SHAs predate it and still had the 3 s limit (the triage \"30 s\" was the post-fix value); 0 failures in 624 Windows 8.2 push runs 10-04..11-29.\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
   "owner": "symfony fixer fix-23",
   "status": "fixed"
@@ -3209,10 +6161,38 @@
   "notes": "2026-12-04: symfony coordinator classify: also 3 PR branches 11-13..11-23 (pr dir): Windows x86, sleep(5) process exceeds 0.5 s timeout path; candidate"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-09-21",
+    "matched": "testIteratorInputDoesNotWaitForOutput",
+    "number": 66204,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Widen the timing bound of testIteratorInputDoesNotWaitForOutput"
+   },
+   {
+    "date": "2026-08-20",
+    "matched": "testIteratorInputDoesNotWaitForOutput",
+    "number": 65498,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Do not wait for output when the input iterator has more data"
+   }
+  ],
   "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (0.2 s write latency); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput#263da791": {
+  "links": [
+   {
+    "date": "2026-10-06",
+    "matched": "testIteratorOutput",
+    "number": 66655,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Fix flaky testIteratorOutput on Windows"
+   }
+  ],
   "notes": "single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail",
   "status": "triaged"
  },
@@ -3222,35 +6202,157 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking#2a89d83a": {
+  "links": [
+   {
+    "date": "2026-10-04",
+    "matched": "testStartIsNonBlocking",
+    "number": 66608,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Fix flaky tests on slow Windows runners"
+   },
+   {
+    "date": "2020-02-09",
+    "matched": "testStartIsNonBlocking",
+    "number": 35656,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpFoundation] Fixed session migration with custom cookie lifetime"
+   },
+   {
+    "date": "2014-03-11",
+    "matched": "testStartIsNonBlocking",
+    "number": 10420,
+    "pr": true,
+    "state": "closed",
+    "title": "[2.3][Process] Make Process::start non-blocking on Windows platform"
+   }
+  ],
   "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass",
   "status": "triaged"
  },
+ "Symfony\\Component\\Process\\Tests\\ProcessTest::testUpdateStatus#7a2ef224": {
+  "links": [
+   {
+    "date": "2019-01-03",
+    "matched": "testUpdateStatus",
+    "number": 29760,
+    "pr": false,
+    "state": "closed",
+    "title": "Transient tests hunting II"
+   }
+  ]
+ },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testWaitStoppedDeadProcess",
+    "number": 68525,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Use Io\\Poll for Unix pipes on PHP 8.6"
+   },
+   {
+    "date": "2026-10-04",
+    "matched": "testWaitStoppedDeadProcess",
+    "number": 66608,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Fix flaky tests on slow Windows runners"
+   },
+   {
+    "date": "2022-12-05",
+    "matched": "testWaitStoppedDeadProcess",
+    "number": 48486,
+    "pr": false,
+    "state": "closed",
+    "title": "ProcessTest::testWaitStoppedDeadProcess() passing even though it should actually fail"
+   },
+   {
+    "date": "2019-05-21",
+    "matched": "testWaitStoppedDeadProcess",
+    "number": 31568,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Fix infinite waiting for stopped process"
+   }
+  ],
   "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c": {
+  "links": [
+   {
+    "date": "2026-10-07",
+    "matched": "testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew",
+    "number": 66668,
+    "pr": true,
+    "state": "closed",
+    "title": "[Process] Fix flaky testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew"
+   }
+  ],
   "notes": "single run, callback output vs child sleep 0.5 s; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#67fbc46b": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-03",
+    "matched": "testGetTypes",
+    "number": 66588,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix flaky CachingHttpClientTest and testPause() tests"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#919219f8": {
   "board": "fix-13",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-03",
+    "matched": "testGetTypes",
+    "number": 66588,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix flaky CachingHttpClientTest and testPause() tests"
+   }
+  ],
   "notes": "fix-13 11-27: CONFIRMED + fix pushed: fix-kernel-test-var-dir-in-temp da97be214 (7.4). Only PHPUnit 11.5 jobs (php-file-iterator 5.1.1, no CATCH_GET_CHILD); PHPUnit 12 (php-file-iterator 6.0.2) skips vanished dirs. Repro: hook in the real 5.1.1 ExcludeIterator::accept + real Filesystem::remove gives the CI exception incl. .2Gs/d; natural Linux loop (walker vs KernelTest x15): before 85/5684 walks fail, after 0/5405. KernelTest kernels now write cache/log/http_cache under sys_get_temp_dir()/sf_kernel_test_<rand>, like #67790. Latent siblings: AssetMapper tests writing/removing Fixtures/* (ImportMapConfigReaderTest, ImportMapManagerTest, ImportMapGeneratorTest, RemotePackageDownloaderTest, LocalPublicAssetsFilesystemTest, CompiledAssetMapperConfigReaderTest, Gzip/Zstandard/Chain/BrotliCompressorTest, AssetMapperCompileCommandTest + ImportMapRequireCommandTest + MapperAwareAssetPackageIntegrationTest remove Fixtures/var and public).",
   "owner": "fix-13",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#e7320c8c": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-03",
+    "matched": "testGetTypes",
+    "number": 66588,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix flaky CachingHttpClientTest and testPause() tests"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testClassImportsWinOverTraitAndParentImports#58675804": {
+  "links": [
+   {
+    "date": "2026-11-06",
+    "matched": "testClassImportsWinOverTraitAndParentImports",
+    "number": 67948,
+    "pr": true,
+    "state": "closed",
+    "title": "[PropertyInfo] Fix resolving the PHPDoc types of trait methods and of classes using traits"
+   }
+  ],
   "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass",
   "status": "triaged"
  },
@@ -3261,11 +6363,31 @@
   "status": "fixed"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeIsRefusedUntilTheLatestRetryAfter#6a3b58e7": {
+  "links": [
+   {
+    "date": "2026-11-09",
+    "matched": "testConsumeIsRefusedUntilTheLatestRetryAfter",
+    "number": 68040,
+    "pr": true,
+    "state": "closed",
+    "title": "[RateLimiter] Fix CompoundLimiter telling to retry before all its limiters accept the hit again"
+   }
+  ],
   "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch",
   "owner": "scan",
   "status": "triaged"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeOfSeveralTokensIsRefusedUntilTheLatestRetryAfter#6a3b58e7": {
+  "links": [
+   {
+    "date": "2026-11-09",
+    "matched": "testConsumeOfSeveralTokensIsRefusedUntilTheLatestRetryAfter",
+    "number": 68040,
+    "pr": true,
+    "state": "closed",
+    "title": "[RateLimiter] Fix CompoundLimiter telling to retry before all its limiters accept the hit again"
+   }
+  ],
   "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch",
   "owner": "scan",
   "status": "triaged"
@@ -3523,9 +6645,43 @@
   "owner": "scan",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Security\\Http\\Tests\\AccessToken\\OAuth2\\OAuth2TokenHandlerTest::testCachesTheMetadataKeysUntilTheirExpiresOnTheClock#94a9872b": {
+  "links": [
+   {
+    "date": "2026-10-31",
+    "matched": "testCachesTheMetadataKeysUntilTheirExpiresOnTheClock",
+    "number": 67688,
+    "pr": true,
+    "state": "open",
+    "title": "[Messenger] Add the `consumable` option of transports"
+   }
+  ]
+ },
+ "Symfony\\Component\\Security\\Http\\Tests\\AccessToken\\OAuth2\\OAuth2TokenHandlerTest::testDoesNotCacheAResponseBeyondItsExpiration#94a9872b": {
+  "links": [
+   {
+    "date": "2026-10-31",
+    "matched": "testDoesNotCacheAResponseBeyondItsExpiration",
+    "number": 67688,
+    "pr": true,
+    "state": "open",
+    "title": "[Messenger] Add the `consumable` option of transports"
+   }
+  ]
+ },
  "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
   "board": "fix-25",
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-11-30",
+    "matched": "testConsumeRememberMeCookieValidByValidatorWithoutUpdate",
+    "number": 68590,
+    "pr": true,
+    "state": "closed",
+    "title": "[DoctrineBridge][HttpKernel][Mime][Security] Fix the session Expires header and date tests during the repeated hour of a"
+   }
+  ],
   "notes": "DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
@@ -3542,12 +6698,32 @@
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7": {
   "board": "fix-35",
+  "links": [
+   {
+    "date": "2026-12-05",
+    "matched": "testDumpMessagesAndCleanInRootDirectory",
+    "number": 68748,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][Translation] Fix tests losing their temp dir to a parallel tempnam() on Windows"
+   }
+  ],
   "notes": "watch: 2/60 Windows 8.2 runs 10-20..10-23, 0/262 after; not fixed upstream. Likely Windows tempnam() (GetTempFileName: 'sf_' 3-char prefix, 65535 time-seeded names) name reused by a concurrent 'sf*' tempnam after setUp's remove(); no repro on Linux. On a repeat: random dir name instead of tempnam+remove\n2026-12-04: fix-35: confirmed on windows-2022 fork runs (ci-repro-fix35, ci-repro-fix35-after): Windows tempnam() hands a name freed by remove() to tempnam(sf_...) of a parallel process, which creates it as a file; mkdir(<name>/translations) then fails with this ENOENT. setUp pattern alone 0/20000, 8 parallel workers 150/35000 (path is a file after each failure); fixed pattern (stable sf_translation_<xxh32 __FILE__> dir) 0/70000 next to the old one at 108/15000. Fix proposed: branch fix-translation-command-tests-tempnam (8.2).\n2026-12-04: fix-35 rework (reviewer): base moved to 7.4 (same pattern in FrameworkBundle Translation*CommandTest + TranslationProviderTestCase; merge-up to 8.1/8.2 is clean), branch fix-translation-command-tests-tempnam-7.4 (438fbdf2b). Deterministic repro (ci-repro-fix35-74[-after]): right after setUp() removes the tempnam file, a helper process calls tempnam(sf_) keeping every file, so it must reach the freed name: before 3/3 fail with the CI message (name handed out after 26k-65k calls), after 0/3 (all 65535 names used, never the test dir).",
   "owner": "symfony fixer fix-35",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslationBundleTest::testTranslationResourcesAreDiscovered#aa6a5d28": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-09-09",
+    "matched": "testTranslationResourcesAreDiscovered",
+    "number": 65959,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][HttpClient][Messenger][Notifier][PropertyInfo][Routing][Translation][TypeInfo][Validator] Fix the legs"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch",
   "status": "triaged"
  },
@@ -3572,6 +6748,16 @@
  },
  "Symfony\\Component\\Validator\\Tests\\ValidationBundleTest::testMappingPaths#263da791": {
   "classification_override": "unknown",
+  "links": [
+   {
+    "date": "2026-09-09",
+    "matched": "testMappingPaths",
+    "number": 65959,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][HttpClient][Messenger][Notifier][PropertyInfo][Routing][Translation][TypeInfo][Validator] Fix the legs"
+   }
+  ],
   "notes": "arrays differ, 4 runs 09-09..10 on 8.2 Windows x86 only: likely a short breakage (appeared in scope after a re-classification); gate: pass",
   "status": "triaged"
  },
@@ -3580,11 +6766,71 @@
   "status": "triaged"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
+  "links": [
+   {
+    "date": "2026-09-25",
+    "matched": "testCastNonTrailingCharPointer",
+    "number": 66321,
+    "pr": true,
+    "state": "closed",
+    "title": "[VarDumper] Make a test of `FFICaster` independent of the memory that follows its buffer"
+   },
+   {
+    "date": "2026-09-11",
+    "matched": "testCastNonTrailingCharPointer",
+    "number": 65989,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Add the \"kernel.close\" tag to close services on kernel shutdown"
+   },
+   {
+    "date": "2026-08-11",
+    "matched": "testCastNonTrailingCharPointer",
+    "number": 65273,
+    "pr": true,
+    "state": "closed",
+    "title": "[Notifier][Sevenio] Fix successful sends being reported as failures"
+   },
+   {
+    "date": "2026-07-29",
+    "matched": "testCastNonTrailingCharPointer",
+    "number": 65045,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache][FrameworkBundle] Configure the app cache with a DSN"
+   },
+   {
+    "date": "2024-06-14",
+    "matched": "testCastNonTrailingCharPointer",
+    "number": 57397,
+    "pr": true,
+    "state": "closed",
+    "title": "[VarDumper] Fix FFI caster test"
+   },
+   {
+    "date": "2024-06-13",
+    "matched": "testCastNonTrailingCharPointer",
+    "number": 57387,
+    "pr": false,
+    "state": "closed",
+    "title": "FFICasterTest::testCastNonTrailingCharPointer relies on undefined behaviors"
+   }
+  ],
   "notes": "FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\ResourceCasterTest::testCastCurlIsDeprecated#23ef04f1": {
   "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-10-25",
+    "matched": "testCastCurlIsDeprecated",
+    "number": 67506,
+    "pr": true,
+    "state": "closed",
+    "title": "[VarDumper] Don't send HTTP requests in curl tests"
+   }
+  ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch",
   "status": "triaged"
  },
@@ -3763,6 +7009,56 @@
   "status": "wontfix"
  },
  "TIMEOUT src/Symfony/Bridge/Monolog#56d3c949": {
+  "links": [
+   {
+    "date": "2023-01-08",
+    "matched": "\"Monolog\" timeout windows",
+    "number": 48911,
+    "pr": false,
+    "state": "closed",
+    "title": "Web developer toolbar fails to load with security-bundle"
+   },
+   {
+    "date": "2021-03-10",
+    "matched": "\"Monolog\" timeout windows",
+    "number": 40433,
+    "pr": false,
+    "state": "closed",
+    "title": "Doctrine migrations : the \"amqp\" extension is not installed."
+   },
+   {
+    "date": "2020-08-11",
+    "matched": "\"Monolog\" timeout windows",
+    "number": 37800,
+    "pr": false,
+    "state": "closed",
+    "title": "Symfony 4.4 Argument 1 passed to Request::get() must be of the type string, null given"
+   },
+   {
+    "date": "2018-11-26",
+    "matched": "\"Monolog\" timeout windows",
+    "number": 29336,
+    "pr": false,
+    "state": "closed",
+    "title": "Performance issue in cache clear / warmup with dependency-injection 4.1.8 and 3.4.19"
+   },
+   {
+    "date": "2017-06-15",
+    "matched": "\"Monolog\" timeout windows",
+    "number": 23202,
+    "pr": false,
+    "state": "closed",
+    "title": "Symfony 3.3 unsusable with windows ubuntu bash"
+   },
+   {
+    "date": "2017-05-14",
+    "matched": "\"Monolog\" timeout windows",
+    "number": 22712,
+    "pr": false,
+    "state": "closed",
+    "title": "Performance Related Issues in 3.3 on Windows"
+   }
+  ],
   "notes": "5.4 out of scope (user rule 2026-11-27); see analyst note",
   "owner": "scan",
   "status": "wontfix"
@@ -3776,6 +7072,56 @@
    "merged_at": "2026-10-04T14:40:36Z",
    "pr": 66609
   },
+  "links": [
+   {
+    "date": "2026-11-09",
+    "matched": "\"Cache\" timeout windows",
+    "number": 68023,
+    "pr": true,
+    "state": "closed",
+    "title": "[AssetMapper] Resolve the env vars of `asset_mapper.server` when the container is compiled"
+   },
+   {
+    "date": "2026-10-31",
+    "matched": "\"Cache\" timeout windows",
+    "number": 67680,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Release idle stampede lock handles when resetting pools"
+   },
+   {
+    "date": "2026-10-03",
+    "matched": "\"Cache\" timeout windows",
+    "number": 66588,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Fix flaky CachingHttpClientTest and testPause() tests"
+   },
+   {
+    "date": "2026-08-09",
+    "matched": "\"Cache\" timeout windows",
+    "number": 65244,
+    "pr": true,
+    "state": "closed",
+    "title": "[Tui] Fix stop() scrolling the top of the frame off the screen"
+   },
+   {
+    "date": "2023-01-08",
+    "matched": "\"Cache\" timeout windows",
+    "number": 48911,
+    "pr": false,
+    "state": "closed",
+    "title": "Web developer toolbar fails to load with security-bundle"
+   },
+   {
+    "date": "2022-01-30",
+    "matched": "\"Cache\" timeout windows",
+    "number": 45244,
+    "pr": false,
+    "state": "closed",
+    "title": "[Cache] PhpFilesAdapter fails to load the cache"
+   }
+  ],
   "notes": "Already fixed upstream (fix-22): #66609 (255a7f7b7, testNumericKeysWorkAfterMemoryLeakPrevention saved 1001 items = 1001 SQLite transactions, >1 min on Windows, suite killed for printing nothing; now saves 1). Reached 7.4/8.1/8.2 via 65b905628 (10-04). All 18 failing SHAs predate it; 0 Cache timeouts in ~1200 Windows push runs 10-03..11-30.",
   "owner": "symfony fixer fix-22",
   "status": "fixed"

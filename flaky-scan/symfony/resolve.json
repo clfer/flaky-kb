@@ -14,7 +14,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100183417772/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 100183417772,
   "lines": [
@@ -27,7 +27,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100193440288/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100193440288,
   "lines": [
@@ -41,7 +41,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100225230581/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100225230581,
   "lines": [
@@ -55,7 +55,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258167899/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100258167899,
   "lines": [
@@ -68,7 +68,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168068/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100258168068,
   "lines": [
@@ -81,7 +81,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168136/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100258168136,
   "lines": [
@@ -94,7 +94,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168174/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100258168174,
   "lines": [
@@ -107,7 +107,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258168232/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100258168232,
   "lines": [
@@ -133,7 +133,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258171634/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100258171634,
   "lines": [
@@ -146,7 +146,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258171812/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100258171812,
   "lines": [
@@ -159,7 +159,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258171967/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100258171967,
   "lines": [
@@ -172,7 +172,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100258172032/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100258172032,
   "lines": [
@@ -185,7 +185,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152171/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100259152171,
   "lines": [
@@ -198,7 +198,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152192/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100259152192,
   "lines": [
@@ -211,7 +211,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152199/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100259152199,
   "lines": [
@@ -224,7 +224,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259152385/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100259152385,
   "lines": [
@@ -237,7 +237,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259155771/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100259155771,
   "lines": [
@@ -250,7 +250,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259155977/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100259155977,
   "lines": [
@@ -263,7 +263,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156084/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100259156084,
   "lines": [
@@ -276,7 +276,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156090/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100259156090,
   "lines": [
@@ -289,7 +289,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100259156223/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100259156223,
   "lines": [
@@ -315,7 +315,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099562/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100260099562,
   "lines": [
@@ -328,7 +328,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099675/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100260099675,
   "lines": [
@@ -341,7 +341,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099774/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100260099774,
   "lines": [
@@ -354,7 +354,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260099780/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100260099780,
   "lines": [
@@ -393,7 +393,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100242/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 100260100242,
   "lines": [
@@ -406,7 +406,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100603/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, high-deps)",
   "job_id": 100260100603,
   "lines": [
@@ -419,7 +419,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100629/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.5)",
   "job_id": 100260100629,
   "lines": [
@@ -432,7 +432,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100664/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.6)",
   "job_id": 100260100664,
   "lines": [
@@ -445,7 +445,7 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/100260100693/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 100260100693,
   "lines": [
@@ -458,7 +458,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/101494247514/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 101494247514,
   "lines": [
@@ -471,7 +471,7 @@
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/101690706627/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 101690706627,
   "lines": [
@@ -485,50 +485,52 @@
  },
  {
   "branch": "8.2",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102620297313/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 102620297313,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 34397373805,
-  "source": "full log",
+  "source": "none",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102850986947/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 102850986947,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 34471117058,
-  "source": "full log",
+  "source": "none",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/103013022497/logs failed: gh: Server Error (HTTP 410)",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 103013022497,
+  "lines": [
+   "unattributed (log truncated)"
+  ],
+  "log_host": null,
+  "run_id": 34519455055,
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.2",
   "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 103013022497,
-  "lines": [],
-  "log_host": null,
-  "run_id": 34519455055,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "8.2",
-  "fetch": null,
   "job": "Integration (8.4)",
   "job_id": 103709403824,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 7.382 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 4.723 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 34751764931,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -566,29 +568,24 @@
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 108125654274,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 36151511136,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.2)",
   "job_id": 108797631661,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 36381366290,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -619,30 +616,28 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 109446743785,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Twig/vendor/composer/tmp-45863b15ec900a42c8b325f23a74aa1c.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bridge/Twig"
   ],
   "log_host": null,
   "run_id": 36580401414,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 109838954452,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle^",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/vendor/composer/tmp-baa599ecf6bc8497f7e3c0da3f025878.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
   ],
   "log_host": null,
   "run_id": 36700625223,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -658,16 +653,15 @@
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 111379809046,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Doctrine",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Doctrine/vendor/composer/tmp-5baace36c49f6998db9a760a56896a4b.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bridge/Doctrine"
   ],
   "log_host": null,
   "run_id": 37183226105,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -755,16 +749,16 @@
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 117630746189,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: /home/runner/.cache/composer/files/symfony/http-client-contracts exists and is not a directory."
+   "##[error]KO src/Symfony/Bridge/Twig",
+   "Remaining direct deprecation notices (75)"
   ],
   "log_host": null,
   "run_id": 39112273123,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1202,16 +1196,15 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 118504072024,
   "lines": [
-   "failure: KO src/Symfony/Bundle/SecurityBundle",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/SecurityBundle/vendor/composer/tmp-362724ddd1d5864b3b8d35c02612308a.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bundle/SecurityBundle"
   ],
   "log_host": null,
   "run_id": 39385450247,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1249,87 +1242,98 @@
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 120495668125,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/vendor/composer/tmp-3733057f8ccf675300a32298b6111d67.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle",
+   "Remaining direct deprecation notices (15)"
   ],
   "log_host": null,
   "run_id": 39977451569,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 120645917628,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 40021204598,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 121175189823,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Twig/vendor/composer/tmp-65dc3d283c8b31d6ae78baffc81f9c31.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bridge/Twig"
   ],
   "log_host": null,
   "run_id": 40195449836,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 122991337582,
   "lines": [
-   "failure: KO src/Symfony/Component/Translation"
+   "##[error]KO src/Symfony/Component/Translation"
   ],
   "log_host": null,
   "run_id": 40737911660,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 124086776321,
   "lines": [
-   "failure: KO src/Symfony/Component/Translation"
+   "##[error]KO src/Symfony/Component/Translation"
   ],
   "log_host": null,
   "run_id": 41062885711,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 124954170403,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger/Bridge/Redis"
+   "1) Symfony\\Component\\Messenger\\Bridge\\Redis\\Tests\\Transport\\RedisReceiverTest::testItRejectsAStreamEntryThatIsNotAMessengerEnvelope",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/Messenger/Bridge/Redis",
+   "Remaining indirect deprecation notices (6)",
+   "Remaining direct deprecation notices (15)",
+   "Remaining direct deprecation notices (93)",
+   "Remaining direct deprecation notices (9)",
+   "Remaining direct deprecation notices (1)",
+   "Remaining direct deprecation notices (11)",
+   "Unsilenced deprecation notices (7)",
+   "Remaining direct deprecation notices (268)",
+   "Legacy deprecation notices (1)",
+   "Other deprecation notices (2)",
+   "Remaining direct deprecation notices (616)",
+   "Other deprecation notices (18)",
+   "Remaining indirect deprecation notices (7)"
   ],
   "log_host": null,
   "run_id": 41342122858,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "?",
+  "branch": "7.4",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
   "job_id": 127901135718,
@@ -1337,10 +1341,10 @@
   "log_host": null,
   "run_id": 42220527048,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "unit-tests.yml"
  },
  {
-  "branch": "?",
+  "branch": "7.4",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
   "job_id": 127924107982,
@@ -1348,10 +1352,10 @@
   "log_host": null,
   "run_id": 42227351991,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "unit-tests.yml"
  },
  {
-  "branch": "?",
+  "branch": "7.4",
   "fetch": "gh api ok",
   "job": "unit (8.2)",
   "job_id": 127942293376,
@@ -1359,71 +1363,79 @@
   "log_host": null,
   "run_id": 42232691117,
   "source": "full log",
-  "workflow": "?"
- },
- {
-  "branch": "8.2",
-  "fetch": null,
-  "job": "unit (8.4, low-deps)",
-  "job_id": 133211282528,
-  "lines": [
-   "failure: KO src/Symfony/Component/PropertyInfo"
-  ],
-  "log_host": null,
-  "run_id": 43841581912,
-  "source": "annotations",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 133211282528,
+  "lines": [
+   "1) Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes@unsupported type with data ('Symfony\\Component\\PropertyInf...dDummy', 'unsupported', null)",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/PropertyInfo"
+  ],
+  "log_host": null,
+  "run_id": 43841581912,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 133275772294,
   "lines": [
-   "failure: KO src/Symfony/Component/PropertyInfo"
+   "1) Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes@unsupported type with data ('Symfony\\Component\\PropertyInf...dDummy', 'unsupported', null)",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/PropertyInfo"
   ],
   "log_host": null,
   "run_id": 43860508426,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 137577634853,
   "lines": [
-   "failure: KO src/Symfony/Component/Mime"
+   "1) Symfony\\Component\\Mime\\Tests\\AddressTest::testConstructorWithACommentAfterADomainLiteral",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Mime",
+   "Remaining self deprecation notices (1957)",
+   "Remaining direct deprecation notices (174)",
+   "Remaining indirect deprecation notices (20)",
+   "Legacy deprecation notices (5)",
+   "Other deprecation notices (2)"
   ],
   "log_host": null,
   "run_id": 45140690317,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 137645679858,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Monolog",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Component/ObjectMapper",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Component/Intl",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bridge/PhpUnit",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )"
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
+   "##[error]KO src/Symfony/Bridge/PhpUnit",
+   "##[error]KO src/Symfony/Component/Intl",
+   "##[error]KO src/Symfony/Component/ObjectMapper",
+   "##[error]KO src/Symfony/Bridge/Monolog",
+   "##[error]KO src/Symfony/Bridge/Doctrine",
+   "##[error]KO src/Symfony/Bridge/Twig"
   ],
   "log_host": null,
   "run_id": 45160875577,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "?",
+  "branch": "7.4",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 137773400664,
@@ -1431,10 +1443,10 @@
   "log_host": null,
   "run_id": 45197965427,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "unit-tests.yml"
  },
  {
-  "branch": "?",
+  "branch": "8.2",
   "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 137864827690,
@@ -1442,62 +1454,54 @@
   "log_host": null,
   "run_id": 45223811323,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137870486799,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45225423393,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137870487481,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45225423393,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137874599556,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45226586489,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137874600304,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45226586489,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
-  "branch": "?",
+  "branch": "7.4",
   "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 137933333134,
@@ -1505,97 +1509,103 @@
   "log_host": null,
   "run_id": 45243284479,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137990281689,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45259542172,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137990881807,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45259709083,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 138002024439,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45259709083,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 138478876342,
   "lines": [
-   "failure: KO src/Symfony/Component/Cache"
+   "1) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayProxy",
+   "2) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayClusterProxy",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/Cache"
   ],
   "log_host": null,
   "run_id": 45403762373,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 138478877121,
   "lines": [
-   "failure: KO src/Symfony/Component/Cache"
+   "1) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayProxy",
+   "2) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayClusterProxy",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/Cache"
   ],
   "log_host": null,
   "run_id": 45403762373,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 138479079882,
   "lines": [
-   "failure: KO src/Symfony/Component/Cache"
+   "1) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayProxy",
+   "2) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayClusterProxy",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/Cache"
   ],
   "log_host": null,
   "run_id": 45403820566,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 138479079984,
   "lines": [
-   "failure: KO src/Symfony/Component/Cache^"
+   "1) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayProxy",
+   "2) Symfony\\Component\\Cache\\Tests\\Traits\\RedisProxiesTest::testRelayClusterProxy",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/Cache^"
   ],
   "log_host": null,
   "run_id": 45403820566,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1611,88 +1621,146 @@
  },
  {
   "branch": "8.1",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140433795142,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer"
   ],
   "log_host": null,
   "run_id": 45977793716,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140434055939,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer^"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer^"
   ],
   "log_host": null,
   "run_id": 45977870393,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.3",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140465304655,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema",
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer",
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 45987069637,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140466577559,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema",
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer",
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 45987445863,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.3",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140467867802,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema^",
-   "failure: KO src/Symfony/Component/HtmlSanitizer^"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer^",
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "##[error]KO src/Symfony/Component/JsonSchema^"
   ],
   "log_host": null,
   "run_id": 45987836762,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140473563440,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema",
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer",
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 45989534466,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "?",
+  "branch": "7.4",
   "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140514260982,
@@ -1700,131 +1768,219 @@
   "log_host": null,
   "run_id": 46001574536,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140521044399,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema",
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer",
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46003576641,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140521516267,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema",
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer",
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46003717284,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140525124651,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer",
+   "Remaining direct deprecation notices (799)",
+   "Other deprecation notices (18)"
   ],
   "log_host": null,
   "run_id": 46004789359,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140528411245,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer"
   ],
   "log_host": null,
   "run_id": 46005769855,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140529709716,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer"
   ],
   "log_host": null,
   "run_id": 46006154009,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140530840631,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer"
   ],
   "log_host": null,
   "run_id": 46006491862,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140531294942,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer"
   ],
   "log_host": null,
   "run_id": 46006626340,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "7.4",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140532078658,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer"
   ],
   "log_host": null,
   "run_id": 46006858514,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140533461058,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema",
-   "failure: KO src/Symfony/Component/Lock",
-   "failure: KO src/Symfony/Component/HtmlSanitizer"
+   "1) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:foo.com\\ with data (':foo.com\\', [null, null])",
+   "2) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@: with data (':', [null, null])",
+   "3) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:a with data (':a', [null, null])",
+   "4) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:\\ with data (':\\', [null, null])",
+   "5) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:# with data (':#', [null, null])",
+   "6) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:23 with data (':23', [null, null])",
+   "7) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@:: with data ('::', [null, null])",
+   "8) Symfony\\Component\\HtmlSanitizer\\Tests\\TextSanitizer\\UrlSanitizerTest::testParse@::23 with data ('::23', [null, null])",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/HtmlSanitizer",
+   "1) Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Lock",
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46007262833,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "?",
+  "branch": "8.1",
   "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 140533572411,
@@ -1832,150 +1988,169 @@
   "log_host": null,
   "run_id": 46007295955,
   "source": "full log",
-  "workflow": "?"
+  "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140534226338,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema"
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46007483474,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.3",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140534392613,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema^"
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/JsonSchema^"
   ],
   "log_host": null,
   "run_id": 46007530994,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140542823092,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema"
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46010013846,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140543487776,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema"
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46010208522,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140547606727,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema"
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46011421659,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140550928540,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema"
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46012396305,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 140554297480,
   "lines": [
-   "failure: KO src/Symfony/Component/JsonSchema"
+   "1) Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted",
+   "FAILURES!",
+   "##[error]KO src/Symfony/Component/JsonSchema"
   ],
   "log_host": null,
   "run_id": 46013390672,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141104343003,
   "lines": [
-   "failure: KO src/Symfony/Component/KeyManagement"
+   "1) Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testTheEncryptedTypesAreDeclaredOnTheConnectionOfTheirEntityManager#0 with data (false)",
+   "2) Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testTheEncryptedTypesAreDeclaredOnTheConnectionOfTheirEntityManager#1 with data (true)",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/KeyManagement"
   ],
   "log_host": null,
   "run_id": 46185493905,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.3",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141104572341,
   "lines": [
-   "failure: KO src/Symfony/Component/KeyManagement"
+   "1) Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testTheEncryptedTypesAreDeclaredOnTheConnectionOfTheirEntityManager#0 with data (false)",
+   "2) Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testTheEncryptedTypesAreDeclaredOnTheConnectionOfTheirEntityManager#1 with data (true)",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/KeyManagement"
   ],
   "log_host": null,
   "run_id": 46185567854,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 141108914353,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 46186964064,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "8.2",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141431202488,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger/Bridge/AmpSql"
+   "1) Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Messenger/Bridge/AmpSql"
   ],
   "log_host": null,
   "run_id": 46289996094,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  }
 ]
