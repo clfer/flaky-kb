@@ -42,8 +42,7 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   `git -C <worktree> push -u origin fix-<slug>` or `git -C <kb> pull --rebase origin main && git -C <kb> push origin main`.
   Commits stay local until the user pushes: a claim or a `manual.json` change is visible to other sessions only once
   pushed, so the board record is the claim (`PROTOCOL.md` section 1 step 1).
-- **Handovers stay board documents** in `data/flaky/sessions`, with the same naming as cloud (`PROTOCOL.md`
-  section 0, "Handover naming"), never local files only: a cloud session must be able to take over.
+- **Where handovers live** is an analysis setting: `KNOWLEDGE.md` "This analysis", key **Handovers**.
 - **Board tools:** the claude-artifacts tools instead of ArtifactData. Find the board with `list_artifacts`
   (`query`: the board title, `KNOWLEDGE.md` "This analysis") and use its slug; never write it in this repository. `get` → `db_get`
   (`path: "data/flaky/fixes/fix-NN"`); `query` → `db_query` (`where` as a list of `{field, op, value}`, `orderBy`);
