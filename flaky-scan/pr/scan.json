@@ -3,6 +3,7 @@
  "events": [
   "pull_request"
  ],
+ "inherit_decisions_from": "symfony",
  "note": "symfony/symfony pull_request runs. PR runs are recorded with branch `<fork owner>:<head branch>` (never a maintained branch) and `base` = the PR base branch (pulls?head=); out_of_scope_branches apply to `base`.",
  "out_of_scope_branches": [
   "5.4",
