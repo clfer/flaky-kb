@@ -1,7 +1,7 @@
 [
  {
   "branch": "Spomky:oauth2-introspection-rfc9701",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/101480759893/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4, low-deps)",
   "job_id": 101480759893,
   "lines": [
@@ -15,18 +15,20 @@
  },
  {
   "branch": "Spomky:oidc-client-assertion",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102102913385/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 102102913385,
-  "lines": [],
+  "lines": [
+   "unattributed (log truncated)"
+  ],
   "log_host": null,
   "run_id": 34238673362,
-  "source": "full log",
+  "source": "none",
   "workflow": "windows.yml"
  },
  {
   "branch": "seb-jean:feat/form-between-type",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102492275273/logs failed: gh: Server Error (HTTP 410)",
   "job": "Integration (8.4)",
   "job_id": 102492275273,
   "lines": [
@@ -39,33 +41,33 @@
  },
  {
   "branch": "symfony:cache-warmers",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102838967600/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 102838967600,
   "lines": [
-   "PHP Fatal error:  Uncaught Error: Interface \"Symfony\\Component\\Validator\\Tests\\Fixtures\\Validation\\NotExistingInterface\" not found in /home/runner/work/symfony/symfony/src/Symfony/Component/Validator/Tests/Fixtures/Valid"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 34467364743,
-  "source": "full log",
+  "source": "none",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "symfony:collapse-aliases",
-  "fetch": "gh api ok",
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102839979772/logs failed: gh: Server Error (HTTP 410)",
   "job": "unit (8.4)",
   "job_id": 102839979772,
   "lines": [
-   "PHP Fatal error:  Uncaught Error: Interface \"Symfony\\Component\\Validator\\Tests\\Fixtures\\Validation\\NotExistingInterface\" not found in /home/runner/work/symfony/symfony/src/Symfony/Component/Validator/Tests/Fixtures/Valid"
+   "unattributed (log truncated)"
   ],
   "log_host": null,
   "run_id": 34467678013,
-  "source": "full log",
+  "source": "none",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "symfony:move-passes-and-commands",
-  "fetch": null,
+  "fetch": "gh api repos/symfony/symfony/actions/jobs/102953868597/logs failed: gh: Server Error (HTTP 410)",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 102953868597,
   "lines": [
@@ -91,90 +93,76 @@
  },
  {
   "branch": "seb-jean:feat/form-between-type",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 104041568282,
-  "lines": [
-   "failure: Run \"php .github/sync-translations.php\" to fix XLIFF files."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 34863546966,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:no-runtime-dispatcher-mutation",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 104555401464,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35020722373,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:no-runtime-dispatcher-mutation",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 104555401748,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35020722373,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "Valmonzo:feature/validator-audio-constraint",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 105201755936,
-  "lines": [
-   "failure: Run \"php .github/sync-translations.php\" to fix XLIFF files."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35221273681,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "GromNaN:feature/doctrine-collection-normalizer",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 105215082612,
   "lines": [
-   "failure: KO src/Symfony/Component/Serializer",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/http-kernel.git /home/runner/work/symfony/symfony/src/Symfony/Component/Serializer/vendor/symfony/http-kernel  fatal: destination path '/home/ru",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/Postmark",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/messenger.git /home/runner/work/symfony/symfony/src/Symfony/Component/Mailer/Bridge/Postmark/vendor/symfony/messenger  fatal: destination path '"
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Postmark",
+   "##[error]KO src/Symfony/Component/Serializer"
   ],
   "log_host": null,
   "run_id": 35225259887,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "GromNaN:feature/doctrine-collection-normalizer",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 105215082702,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/RocketChat^",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/notifier.git /home/runner/work/symfony/symfony/src/Symfony/Component/Notifier/Bridge/RocketChat/vendor/symfony/notifier  fatal: destination path",
-   "failure: KO src/Symfony/Component/Notifier/Bridge/Twitter^",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/notifier.git /home/runner/work/symfony/symfony/src/Symfony/Component/Notifier/Bridge/Twitter/vendor/symfony/notifier  fatal: destination path '/",
-   "failure: KO src/Symfony/Component/Notifier/Bridge/Primotexto^",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/notifier.git /home/runner/work/symfony/symfony/src/Symfony/Component/Notifier/Bridge/Primotexto/vendor/symfony/notifier  Cloning into '/home/run",
-   "failure: KO src/Symfony/Component/Notifier/Bridge/Pushy^",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/notifier.git /home/runner/work/symfony/symfony/src/Symfony/Component/Notifier/Bridge/Pushy/vendor/symfony/notifier  fatal: destination path '/ho"
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Pushy^",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Primotexto^",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Twitter^",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/RocketChat^"
   ],
   "log_host": null,
   "run_id": 35225259887,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -214,15 +202,13 @@
  },
  {
   "branch": "GromNaN:messenger-mongodb-change-streams",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 106264484137,
-  "lines": [
-   "failure: Exit code 125 returned from process: file name '/usr/bin/docker', arguments 'create --name 67888b30c7b54974a79cc5dc9f0f9680_mongodbmongodbcommunityserver70ubuntu2204_423ed5 --label b265bc --network github_networ"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 35578107533,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -282,30 +268,26 @@
  },
  {
   "branch": "thomas-chauchefoin-tob:fix/video-audio-validator-ffprobe",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 107756934585,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Twig^",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Twig/vendor/composer/tmp-fcc265c56f6646cb8924bd50aa225e10.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bridge/Twig^"
   ],
   "log_host": null,
   "run_id": 36036244417,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "nicolas-grekas:event-collector-lazy-stubs",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 107818336883,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 36054612045,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -355,44 +337,76 @@
  },
  {
   "branch": "rubas:finder-vcs-ignored-git-file",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps)",
   "job_id": 108011327388,
   "lines": [
-   "failure: KO src/Symfony/Bundle/WebProfilerBundle",
-   "failure: /home/runner/.cache/composer/files/symfony/twig-bridge exists and is not a directory."
+   "##[error]KO src/Symfony/Bundle/WebProfilerBundle",
+   "Legacy deprecation notices (3)",
+   "Remaining indirect deprecation notices (8)",
+   "Remaining indirect deprecation notices (12)",
+   "Legacy deprecation notices (15)",
+   "Remaining indirect deprecation notices (9)",
+   "Legacy deprecation notices (1)",
+   "Remaining indirect deprecation notices (27)",
+   "Legacy deprecation notices (4)",
+   "Remaining indirect deprecation notices (198)",
+   "Remaining indirect deprecation notices (2)",
+   "Legacy deprecation notices (9)",
+   "Remaining indirect deprecation notices (394)",
+   "Remaining indirect deprecation notices (74)",
+   "Remaining indirect deprecation notices (189)",
+   "Remaining indirect deprecation notices (15)",
+   "Legacy deprecation notices (7)",
+   "Remaining indirect deprecation notices (24)",
+   "Other deprecation notices (11)",
+   "Remaining indirect deprecation notices (4)",
+   "Legacy deprecation notices (24)",
+   "Legacy deprecation notices (5)",
+   "Remaining indirect deprecation notices (1)",
+   "Unsilenced deprecation notices (2)",
+   "Legacy deprecation notices (16)",
+   "Legacy deprecation notices (2)",
+   "Remaining self deprecation notices (1943)",
+   "Remaining indirect deprecation notices (362)",
+   "Legacy deprecation notices (42)",
+   "Other deprecation notices (69)",
+   "Legacy deprecation notices (8)",
+   "Legacy deprecation notices (19)",
+   "Remaining indirect deprecation notices (64)",
+   "Remaining indirect deprecation notices (3)",
+   "Legacy deprecation notices (64)",
+   "Remaining indirect deprecation notices (14)"
   ],
   "log_host": null,
   "run_id": 36116367554,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "nicolas-grekas:cache-system-opcache-first",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 108026270050,
   "lines": [
-   "failure: KO src/Symfony/Bundle/DebugBundle^",
-   "failure: /home/runner/.cache/composer/files/symfony/filesystem exists and is not a directory."
+   "##[error]KO src/Symfony/Bundle/DebugBundle^"
   ],
   "log_host": null,
   "run_id": 36121018289,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "mtarld:jsonstreamer-generic-object-shape",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 108383014238,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bridge/Twig/vendor/composer/tmp-8d2166c062a8c72ce164687191e21479.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bridge/Twig"
   ],
   "log_host": null,
   "run_id": 36234244266,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -497,16 +511,15 @@
  },
  {
   "branch": "nicolas-grekas:messenger-dispatch-on-failure",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 110980483056,
   "lines": [
-   "failure: KO src/Symfony/Bundle/WebProfilerBundle^",
-   "failure: /home/runner/.cache/composer/files/symfony/config exists and is not a directory."
+   "##[error]KO src/Symfony/Bundle/WebProfilerBundle^"
   ],
   "log_host": null,
   "run_id": 37049928435,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -568,16 +581,15 @@
  },
  {
   "branch": "HypeMC:rate-limit-condition",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 112344271572,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle^",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/vendor/composer/tmp-f763d269a3bf5c731059a64dcce577f2.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
   ],
   "log_host": null,
   "run_id": 37485482288,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -608,297 +620,231 @@
  },
  {
   "branch": "imenezzine:AddRecorder",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 112698959432,
   "lines": [
-   "failure: KO src/Symfony/Bridge/PhpUnit/Tests/Fixtures/httprecorder"
+   "##[error]KO src/Symfony/Bridge/PhpUnit/Tests/Fixtures/httprecorder"
   ],
   "log_host": null,
   "run_id": 37593064699,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "nicolas-grekas:di-log-inlined-env-vars",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 113716074867,
   "lines": [
-   "failure: KO src/Symfony/Bundle/SecurityBundle",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bundle/DebugBundle",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bundle/WebProfilerBundle",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bundle/TwigBundle",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )"
+   "##[error]KO src/Symfony/Bundle/TwigBundle",
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
+   "##[error]KO src/Symfony/Bundle/WebProfilerBundle",
+   "##[error]KO src/Symfony/Bundle/DebugBundle",
+   "##[error]KO src/Symfony/Bundle/SecurityBundle",
+   "##[error]KO src/Symfony/Bridge/Twig",
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
   ],
   "log_host": null,
   "run_id": 37898740122,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "nicolas-grekas:di-log-inlined-env-vars",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 113716074925,
   "lines": [
-   "failure: KO src/Symfony/Bundle/DebugBundle^",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bundle/FrameworkBundle^",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bundle/WebProfilerBundle^",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bundle/SecurityBundle^",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage^",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )"
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage^",
+   "##[error]KO src/Symfony/Bundle/SecurityBundle^",
+   "##[error]KO src/Symfony/Bundle/WebProfilerBundle^",
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle^",
+   "##[error]KO src/Symfony/Bundle/DebugBundle^",
+   "##[error]KO src/Symfony/Bundle/TwigBundle^",
+   "##[error]KO src/Symfony/Bridge/Twig^"
   ],
   "log_host": null,
   "run_id": 37898740122,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "phcorp:form-guess-entity-exists-field",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 113918966073,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Doctrine"
+   "##[error]KO src/Symfony/Bridge/Doctrine"
   ],
   "log_host": null,
   "run_id": 37959663797,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "nicolas-grekas:notifier-admin-recipients-alias",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114021187013,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 4.025 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 4.275 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37989929334,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:webhook-default-parser",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114021344918,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 1.104 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 9.942 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37989976682,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:security-reauth-entry-point-key",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114023008452,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 3.728 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 5.591 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37990467293,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:doctrine-iterable-collection-mapper",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114023366639,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 5.679 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 2.128 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37990570748,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:object-mapper-reverse-same-name",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114026752497,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 6.51 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 5.975 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37991555874,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:serializer-default-groups-mixed",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114028371789,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 8.914 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 9.19 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37992022860,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:oidc-discovery-base-uri-path",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.2)",
   "job_id": 114031564647,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 1.176 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 1.491 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37992952688,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:config-json-schema-shorthands",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114034017698,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 5.814 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 9.653 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37993659892,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:form-bounds-row-label",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114034900843,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 4.003 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 2.348 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37993915245,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:key-management-env-dsn",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114036132381,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 9.525 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 7.972 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37994264227,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:password-serialize-null-doc",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114036476543,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 3.902 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 9.014 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37994365035,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:guest-authentication-attributes",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114037017285,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 7.926 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 7.771 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37994520151,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:password-serialize-null-doc",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114037500453,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 6.655 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 7.007 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37994660200,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:domcrawler-assertion-messages",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114038616251,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 5.427 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 4.004 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37994987118,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "nicolas-grekas:config-json-schema-shorthands",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114039346721,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 4.833 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 8.493 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 37995200095,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -914,16 +860,13 @@
  },
  {
   "branch": "KalimeroMK:scheduler-task-stamps",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 114398408392,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 38115132164,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -978,16 +921,15 @@
  },
  {
   "branch": "lyrixx:process-passthru",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 115962870116,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle^",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/vendor/composer/tmp-44d1cf7e570397e4babc2f5421281bc0.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
   ],
   "log_host": null,
   "run_id": 38596030272,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1005,15 +947,13 @@
  },
  {
   "branch": "nicolas-grekas:sevenio-101-failure",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 116437866131,
-  "lines": [
-   "failure: Failed to clone github.com via https, ssh protocols, aborting.  - github.com   fatal: unable to access 'github.com': Empty reply from server  - git@github.com:jsonpath-standard/jsonpath-compliance-test-suite.git"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 38739696542,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -1040,16 +980,18 @@
  },
  {
   "branch": "GromNaN:fix/video-constraint-rotation-and-thumbnail",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 117632749685,
   "lines": [
-   "failure: KO src/Symfony/Bundle/SecurityBundle",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/SecurityBundle/vendor/composer/tmp-3746c72756a66a6f7fdc0b73eedd38af.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bundle/SecurityBundle",
+   "Remaining direct deprecation notices (2)",
+   "Legacy deprecation notices (1)",
+   "Other deprecation notices (20)"
   ],
   "log_host": null,
   "run_id": 39112948743,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1542,18 +1484,16 @@
  },
  {
   "branch": "Amoifr:feature-46188-disable-validation-public",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 119264297061,
   "lines": [
-   "failure: KO src/Symfony/Component/Tui",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )",
-   "failure: KO src/Symfony/Component/Stopwatch",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )"
+   "##[error]KO src/Symfony/Component/Stopwatch",
+   "##[error]KO src/Symfony/Component/Tui"
   ],
   "log_host": null,
   "run_id": 39612377174,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1569,17 +1509,13 @@
  },
  {
   "branch": "HypeMC:fix-mime-message-normalizer",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.2)",
   "job_id": 119359436476,
-  "lines": [
-   "failure: Docker pull failed with exit code 1",
-   "warning: Docker pull failed with exit code 1, back off 1.375 seconds before retry.",
-   "warning: Docker pull failed with exit code 1, back off 2.153 seconds before retry."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 39639623784,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -1595,15 +1531,13 @@
  },
  {
   "branch": "nicolas-grekas:http-client-queueing",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 120324863469,
-  "lines": [
-   "failure: Failed to clone github.com via https, ssh protocols, aborting.  - github.com   Cloning into 'D:\\a\\symfony\\symfony\\vendor\\jsonpath-standard\\jsonpath-compliance-test-suite'...   fatal: unable to access 'github.com"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 39926735991,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -1656,166 +1590,159 @@
  },
  {
   "branch": "DerManoMann:type-info-extras",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 122482209244,
   "lines": [
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage^",
-   "failure: /home/runner/.cache/composer/files/symfony/framework-bundle exists and is not a directory."
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage^"
   ],
   "log_host": null,
   "run_id": 40587232241,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "chr-hertel:messenger-worker-profiler",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 123102202865,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/http-kernel ^8.3, found symfony/http-kernel[2.0.4, ..., 2.8.x-dev, v3.0.0-BETA1, "
+   "##[error]KO src/Symfony/Component/Messenger"
   ],
   "log_host": null,
   "run_id": 40769405972,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "chr-hertel:messenger-worker-profiler",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 123108916887,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/http-kernel ^8.3, found symfony/http-kernel[2.0.4, ..., 2.8.x-dev, v3.0.0-BETA1, "
+   "##[error]KO src/Symfony/Component/Messenger"
   ],
   "log_host": null,
   "run_id": 40771304181,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "chr-hertel:messenger-worker-profiler",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 123111703283,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/http-kernel ^8.3, found symfony/http-kernel[2.0.4, ..., 2.8.x-dev, v3.0.0-BETA1, "
+   "##[error]KO src/Symfony/Component/Messenger"
   ],
   "log_host": null,
   "run_id": 40772098244,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "chr-hertel:messenger-worker-profiler",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 123129198703,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/http-kernel ^8.3, found symfony/http-kernel[2.0.4, ..., 2.8.x-dev, v3.0.0-BETA1, "
+   "##[error]KO src/Symfony/Component/Messenger"
   ],
   "log_host": null,
   "run_id": 40777124611,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "chr-hertel:messenger-worker-profiler",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 123136137973,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/http-kernel ^8.3, found symfony/http-kernel[2.0.4, ..., 2.8.x-dev, v3.0.0-BETA1, "
+   "##[error]KO src/Symfony/Component/Messenger"
   ],
   "log_host": null,
   "run_id": 40779162692,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "andreybolonin:http-foundation-request-stack-array-last",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.7)",
   "job_id": 124137145224,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle",
-   "failure: KO src/Symfony/Component/HttpKernel",
-   "failure: KO src/Symfony/Component/HttpFoundation",
-   "failure: KO src/Symfony/Bundle/SecurityBundle",
-   "failure: KO src/Symfony/Component/VarDumper",
-   "failure: KO src/Symfony/Component/Security/Csrf",
-   "failure: KO src/Symfony/Component/AssetMapper",
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage",
-   "failure: KO src/Symfony/Bridge/Monolog"
+   "##[error]KO src/Symfony/Bridge/Monolog",
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
+   "##[error]KO src/Symfony/Bridge/Twig",
+   "##[error]KO src/Symfony/Component/AssetMapper",
+   "##[error]KO src/Symfony/Component/Security/Csrf",
+   "##[error]KO src/Symfony/Component/VarDumper",
+   "##[error]KO src/Symfony/Bundle/SecurityBundle",
+   "##[error]KO src/Symfony/Component/HttpFoundation",
+   "##[error]KO src/Symfony/Component/HttpKernel",
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
   ],
   "log_host": null,
   "run_id": 41077191432,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "andreybolonin:http-foundation-request-stack-array-last",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.5)",
   "job_id": 124137145674,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle",
-   "failure: KO src/Symfony/Component/HttpKernel",
-   "failure: KO src/Symfony/Component/HttpFoundation",
-   "failure: KO src/Symfony/Bundle/SecurityBundle",
-   "failure: KO src/Symfony/Component/VarDumper",
-   "failure: KO src/Symfony/Component/Security/Csrf",
-   "failure: KO src/Symfony/Component/AssetMapper",
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage",
-   "failure: KO src/Symfony/Bridge/Monolog"
+   "##[error]KO src/Symfony/Bridge/Monolog",
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
+   "##[error]KO src/Symfony/Bridge/Twig",
+   "##[error]KO src/Symfony/Component/AssetMapper",
+   "##[error]KO src/Symfony/Component/Security/Csrf",
+   "##[error]KO src/Symfony/Component/VarDumper",
+   "##[error]KO src/Symfony/Bundle/SecurityBundle",
+   "##[error]KO src/Symfony/Component/HttpFoundation",
+   "##[error]KO src/Symfony/Component/HttpKernel",
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
   ],
   "log_host": null,
   "run_id": 41077191432,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "andreybolonin:http-foundation-request-stack-array-last",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 124137145745,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle",
-   "failure: KO src/Symfony/Component/HttpKernel",
-   "failure: KO src/Symfony/Bundle/SecurityBundle",
-   "failure: KO src/Symfony/Component/HttpFoundation",
-   "failure: KO src/Symfony/Component/VarDumper",
-   "failure: KO src/Symfony/Component/Security/Csrf",
-   "failure: KO src/Symfony/Component/AssetMapper",
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage",
-   "failure: KO src/Symfony/Bridge/Monolog"
+   "##[error]KO src/Symfony/Bridge/Monolog",
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
+   "##[error]KO src/Symfony/Bridge/Twig",
+   "##[error]KO src/Symfony/Component/AssetMapper",
+   "##[error]KO src/Symfony/Component/Security/Csrf",
+   "##[error]KO src/Symfony/Component/VarDumper",
+   "##[error]KO src/Symfony/Component/HttpFoundation",
+   "##[error]KO src/Symfony/Bundle/SecurityBundle",
+   "##[error]KO src/Symfony/Component/HttpKernel",
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
   ],
   "log_host": null,
   "run_id": 41077191432,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "denzyldick:fix/tui-division-by-zero",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 125462761055,
   "lines": [
-   "failure: KO src/Symfony/Bundle/FrameworkBundle^",
-   "failure: '/home/runner/work/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/vendor/composer/tmp-ee07b2d9bbcc66aba0d429af10a26575.zip' is not a zip archive."
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle^"
   ],
   "log_host": null,
   "run_id": 41499425503,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -1864,41 +1791,35 @@
  },
  {
   "branch": "KalimeroMK:messenger-message-expiration",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 127918002138,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42225552466,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:serializer-generic-inheritance",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 127971983884,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42241301617,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:serializer-generic-inheritance",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 127971984292,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42241301617,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -1936,15 +1857,13 @@
  },
  {
   "branch": "nicolas-grekas:typeinfo-list-shapes",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 127976051599,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42242484683,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -1960,28 +1879,24 @@
  },
  {
   "branch": "sx4im:fix-67909-attribute-loader-bc",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 127976265577,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42242546962,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "sx4im:fix-67909-attribute-loader-bc",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 127976266242,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42242546962,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -2021,115 +1936,116 @@
  },
  {
   "branch": "KalimeroMK:security-token-handlers",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 128548811171,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42420867654,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "KalimeroMK:security-token-handlers",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 128548811423,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42420867654,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "Stella050408:messenger-parallel-reset",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 128612744160,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42441902125,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "Stella050408:messenger-parallel-reset",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 128612744242,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42441902125,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "momito69:http-deprecation-headers",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 129110128512,
-  "lines": [
-   "failure: The operation was canceled."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42602495457,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "momito69:http-deprecation-headers",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 129110128636,
-  "lines": [
-   "failure: The operation was canceled."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42602495457,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "GromNaN:lock-mongodb-exists-key-state",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 129330401841,
   "lines": [
-   "failure: KO src/Symfony/Component/Lock/Bridge/DynamoDb"
+   "PHP Fatal error:  Trait \"Symfony\\Component\\Lock\\Tests\\Store\\ExpiringStoreTestTrait\" not found in /home/runner/work/symfony/symfony/src/Symfony/Component/Lock/Bridge/DynamoDb/Tests/Functional/Store/DynamoDbStoreTest.php o",
+   "##[error]KO src/Symfony/Component/Lock/Bridge/DynamoDb"
   ],
   "log_host": null,
   "run_id": 42666206557,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "Amoifr:feature-68055-transport-message-id",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 129852215075,
   "lines": [
-   "failure: KO src/Symfony/Component/Mailer/Bridge/TurboSmtp",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/PufferPost",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/Amazon",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/Postmark",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/AhaSend",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ..."
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/AhaSend",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Postmark",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Amazon",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/PufferPost",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/TurboSmtp",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Postal",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Google",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Sweego",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Resend",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Sendgrid",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Scaleway",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/ZohoCpaas",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Infobip",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailPace",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Brevo",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailchimp",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailerSend",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailomat",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailjet",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Azure",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailKite",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailgun"
   ],
   "log_host": null,
   "run_id": 42822771080,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2167,50 +2083,58 @@
  },
  {
   "branch": "Amoifr:feature-68055-transport-message-id",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 131110415229,
   "lines": [
-   "failure: KO src/Symfony/Component/Mailer/Bridge/TurboSmtp",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/PufferPost",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/Amazon",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/Postmark",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ...",
-   "failure: KO src/Symfony/Component/Mailer/Bridge/AhaSend",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/mailer ^8.3, found symfony/mailer[v4.3.0-BETA1, ..., 4.4.x-dev, v5.0.0-BETA1, ..."
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/AhaSend",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Postmark",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Amazon",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/PufferPost",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/TurboSmtp",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Postal",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Google",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Sweego",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Resend",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/ZohoCpaas",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Sendgrid",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Scaleway",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Infobip",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailPace",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Brevo",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailerSend",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailchimp",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailomat",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailjet",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/MailKite",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Azure",
+   "##[error]KO src/Symfony/Component/Mailer/Bridge/Mailgun"
   ],
   "log_host": null,
   "run_id": 43197006482,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "skybleak333:httpclient-caching-invalid-expires",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 131270836939,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 43243760251,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "momito69:http-deprecation-headers",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 131979914632,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 43453030447,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -2228,29 +2152,24 @@
  },
  {
   "branch": "andreybolonin:webhook-message-bus",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 132521429490,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 502 ):\r {   \"message\": \"Server Error\" } "
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 43619404109,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "jack-worman:fix-ratelimit-attribute-ipv6-network",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 132922386115,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 43750245388,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -2288,16 +2207,15 @@
  },
  {
   "branch": "DerManoMann:type-info-extras",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
   "job_id": 134516949833,
   "lines": [
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage^",
-   "failure: /home/runner/.cache/composer/files/symfony/dependency-injection exists and is not a directory."
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage^"
   ],
   "log_host": null,
   "run_id": 44219318900,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2313,16 +2231,15 @@
  },
  {
   "branch": "chr-hertel:messenger-worker-profiler",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 135242591529,
   "lines": [
-   "failure: KO src/Symfony/Component/Messenger",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/http-kernel ^8.3, found symfony/http-kernel[2.0.4, ..., 2.8.x-dev, v3.0.0-BETA1, "
+   "##[error]KO src/Symfony/Component/Messenger"
   ],
   "log_host": null,
   "run_id": 44429399780,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2417,16 +2334,13 @@
  },
  {
   "branch": "phcorp:tui-html-css-pr",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.4)",
   "job_id": 137499108939,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45116074868,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -2453,29 +2367,26 @@
  },
  {
   "branch": "Amoifr:feature-57863-disable-input",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 137804677283,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/JoliNotif",
-   "failure: The \"codeload.github.com\" file could not be downloaded (HTTP/2 429 )"
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/JoliNotif"
   ],
   "log_host": null,
   "run_id": 45206820018,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "prateekbhujel:fix/xml-encoder-force-collection",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137837426315,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45216068158,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
@@ -2491,180 +2402,186 @@
  },
  {
   "branch": "prateekbhujel:fix/validator-write-only-virtual-properties",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 137844532717,
   "lines": [
-   "failure: KO src/Symfony/Bridge/Twig",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/form.git /home/runner/work/symfony/symfony/src/Symfony/Bridge/Twig/vendor/symfony/form  Cloning into '/home/runner/work/symfony/symfony/src/Symf",
-   "failure: KO src/Symfony/Bridge/Doctrine",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/messenger.git /home/runner/work/symfony/symfony/src/Symfony/Bridge/Doctrine/vendor/symfony/messenger  Cloning into '/home/runner/work/symfony/sy",
-   "failure: KO src/Symfony/Component/VarDumper",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/http-kernel.git /home/runner/work/symfony/symfony/src/Symfony/Component/VarDumper/vendor/symfony/http-kernel  Cloning into '/home/runner/work/sy",
-   "failure: KO src/Symfony/Bridge/Monolog",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/http-kernel.git /home/runner/work/symfony/symfony/src/Symfony/Bridge/Monolog/vendor/symfony/http-kernel  Cloning into '/home/runner/work/symfony",
-   "failure: KO src/Symfony/Bridge/PsrHttpMessage",
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/symfony/http-kernel.git /home/runner/work/symfony/symfony/src/Symfony/Bridge/PsrHttpMessage/vendor/symfony/http-kernel  Cloning into '/home/runner/work/"
+   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
+   "##[error]KO src/Symfony/Bridge/Monolog",
+   "##[error]KO src/Symfony/Component/VarDumper",
+   "##[error]KO src/Symfony/Bridge/Doctrine",
+   "##[error]KO src/Symfony/Bridge/Twig",
+   "##[error]KO src/Symfony/Component/Cache",
+   "##[error]KO src/Symfony/Component/AssetMapper",
+   "##[error]KO src/Symfony/Component/JsonPath",
+   "##[error]KO src/Symfony/Component/Notifier",
+   "##[error]KO src/Symfony/Component/HttpClient",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Firebase",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/OneSignal",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/LineBot",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sipgate",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/FreeMobile",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/SmsBiuras",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Unifonic",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Esendex",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Telegram",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/FakeChat",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/JoliNotif",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Lox24",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Clickatell",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Redlink",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Matrix",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/GoIp",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/MessageMedia",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Sinch",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/SimpleTextin",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Chatwork",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Ntfy",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/SmsSluzba",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Smsense",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Isendpro",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Mobyt",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Mercure",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/SpotHit",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Twitter",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Slack",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/AmazonSns"
   ],
   "log_host": null,
   "run_id": 45218072033,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "prateekbhujel:fix/serializer-array-keys-and-dnf-types",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137848391954,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45219163726,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:fix/xml-encoder-force-collection",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137860062083,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45222458300,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:fix/xml-encoder-force-collection",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137860062866,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45222458300,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:console-ext-terminal",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137870813574,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45225515150,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:console-ext-terminal",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137870814133,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45225515150,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:virtual-properties-propertyaccess-jsonstreamer",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137871373592,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45225676853,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:virtual-properties-propertyaccess-jsonstreamer",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137871374227,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45225676853,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:tui-ext-terminal-read-event",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137874366639,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45226517227,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:tui-ext-terminal-read-event",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137874367216,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45226517227,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:console-ext-terminal-ansi-color-depth",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 137874665256,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45226556119,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:httpclient-caching-chunk-ttl",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / minimal-exts / lowest-php",
   "job_id": 137990081416,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45259487014,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
   "branch": "haraldpdl:messenger-release-fetched",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4)",
   "job_id": 138012706807,
-  "lines": [
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/jsonpath-standard/jsonpath-compliance-test-suite.git /home/runner/work/symfony/symfony/vendor/jsonpath-standard/jsonpath-compliance-test-suite  Cloning "
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45265928955,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2680,87 +2597,79 @@
  },
  {
   "branch": "malekkadri:fix/messenger-delay-for-millisecond-precision",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.2)",
   "job_id": 138546040440,
-  "lines": [
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/jsonpath-standard/jsonpath-compliance-test-suite.git /home/runner/work/symfony/symfony/vendor/jsonpath-standard/jsonpath-compliance-test-suite  Cloning "
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 45422646820,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
   "branch": "phcorp:tui-html-css-pr",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 139579985517,
   "lines": [
-   "failure: KO src/Symfony/Component/HtmlRenderer",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/phpunit-bridge ^8.3, found symfony/phpunit-bridge[v2.7.0-BETA1, ..., 2.8.x-dev, v",
-   "failure: KO src/Symfony/Bridge/TuiHtml",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/tui ^8.3, found symfony/tui[v8.1.0-BETA1, ..., 8.2.x-dev] but it does not match t"
+   "##[error]KO src/Symfony/Bridge/TuiHtml",
+   "##[error]KO src/Symfony/Component/HtmlRenderer"
   ],
   "log_host": null,
   "run_id": 45721290661,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "phcorp:tui-html-css-pr",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 139628083078,
   "lines": [
-   "failure: KO src/Symfony/Bridge/TuiHtml",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/tui ^8.3, found symfony/tui[v8.1.0-BETA1, ..., 8.2.x-dev] but it does not match t"
+   "##[error]KO src/Symfony/Bridge/TuiHtml"
   ],
   "log_host": null,
   "run_id": 45735644276,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "phcorp:tui-html-css-pr",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 139668604205,
   "lines": [
-   "failure: KO src/Symfony/Bridge/TuiHtml",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/tui ^8.3, found symfony/tui[v8.1.0-BETA1, ..., 8.2.x-dev] but it does not match t"
+   "##[error]KO src/Symfony/Bridge/TuiHtml"
   ],
   "log_host": null,
   "run_id": 45747987752,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "phcorp:tui-html-css-pr",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 139703741953,
   "lines": [
-   "failure: KO src/Symfony/Bridge/TuiHtml",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/tui ^8.3, found symfony/tui[v8.1.0-BETA1, ..., 8.2.x-dev] but it does not match t"
+   "##[error]KO src/Symfony/Bridge/TuiHtml"
   ],
   "log_host": null,
   "run_id": 45758831372,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "phcorp:tui-html-css-pr",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 139710652287,
   "lines": [
-   "failure: KO src/Symfony/Bridge/TuiHtml",
-   "failure: Your requirements could not be resolved to an installable set of packages.    Problem 1     - Root composer.json requires symfony/tui ^8.3, found symfony/tui[v8.1.0-BETA1, ..., 8.2.x-dev] but it does not match t"
+   "##[error]KO src/Symfony/Bridge/TuiHtml"
   ],
   "log_host": null,
   "run_id": 45760985787,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2776,29 +2685,28 @@
  },
  {
   "branch": "malekkadri:fix/expression-language-dump-hash-keys",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 140521060198,
   "lines": [
-   "failure: KO src/Symfony/Bundle/DebugBundle",
-   "failure: /home/runner/.cache/composer/files/symfony/event-dispatcher-contracts exists and is not a directory."
+   "##[error]KO src/Symfony/Bundle/DebugBundle"
   ],
   "log_host": null,
   "run_id": 46003582219,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "malekkadri:fix/finder-pcre-modifiers",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
   "job_id": 140530399120,
   "lines": [
-   "failure: KO src/Symfony/Component/Finder"
+   "##[error]KO src/Symfony/Component/Finder"
   ],
   "log_host": null,
   "run_id": 46006362554,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2827,15 +2735,13 @@
  },
  {
   "branch": "nicolas-grekas:mailer-inline-cid-74",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.6)",
   "job_id": 140531825647,
-  "lines": [
-   "failure: Failed to execute git clone --no-checkout -- ***github.com/jsonpath-standard/jsonpath-compliance-test-suite.git /home/runner/work/symfony/symfony/vendor/jsonpath-standard/jsonpath-compliance-test-suite  Cloning "
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 46006782709,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2851,16 +2757,15 @@
  },
  {
   "branch": "Truta446:validator-deprecate-star-group",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 140849548850,
   "lines": [
-   "failure: KO src/Symfony/Bundle/DebugBundle",
-   "failure: /home/runner/.cache/composer/files/symfony/event-dispatcher-contracts exists and is not a directory."
+   "##[error]KO src/Symfony/Bundle/DebugBundle"
   ],
   "log_host": null,
   "run_id": 46103031407,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
@@ -2898,93 +2803,109 @@
  },
  {
   "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141325186442,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/GitHub"
+   "1) Symfony\\Component\\Notifier\\Bridge\\GitHub\\Tests\\GitHubTransportTest::testUnsupportedMessages",
+   "2) Symfony\\Component\\Notifier\\Bridge\\GitHub\\Tests\\GitHubTransportTest::testUnsupportedMessagesTrowUnsupportedMessageTypeExceptionWhenSend",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/GitHub"
   ],
   "log_host": null,
   "run_id": 46256181758,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141327835907,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/GitHub"
+   "1) Symfony\\Component\\Notifier\\Bridge\\GitHub\\Tests\\GitHubTransportTest::testUnsupportedMessages",
+   "2) Symfony\\Component\\Notifier\\Bridge\\GitHub\\Tests\\GitHubTransportTest::testUnsupportedMessagesTrowUnsupportedMessageTypeExceptionWhenSend",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/GitHub"
   ],
   "log_host": null,
   "run_id": 46257022416,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141356868694,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/Github"
+   "1) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessages",
+   "2) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessagesTrowUnsupportedMessageTypeExceptionWhenSend",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Github"
   ],
   "log_host": null,
   "run_id": 46266286263,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141359078002,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/Github"
+   "1) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessages",
+   "2) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessagesTrowUnsupportedMessageTypeExceptionWhenSend",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Github"
   ],
   "log_host": null,
   "run_id": 46266997679,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141361759829,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/Github"
+   "1) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessages",
+   "2) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessagesTrowUnsupportedMessageTypeExceptionWhenSend",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Github"
   ],
   "log_host": null,
   "run_id": 46267846588,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "kevinonthebit:notifier-github-bridge",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "unit (8.4, low-deps)",
   "job_id": 141364206005,
   "lines": [
-   "failure: KO src/Symfony/Component/Notifier/Bridge/Github"
+   "1) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessages",
+   "2) Symfony\\Component\\Notifier\\Bridge\\Github\\Tests\\GithubTransportTest::testUnsupportedMessagesTrowUnsupportedMessageTypeExceptionWhenSend",
+   "ERRORS!",
+   "##[error]KO src/Symfony/Component/Notifier/Bridge/Github"
   ],
   "log_host": null,
   "run_id": 46268618254,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "unit-tests.yml"
  },
  {
   "branch": "wonjangcloud9:add-korean-translations",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.1)",
   "job_id": 141371894553,
-  "lines": [
-   "failure: Run \"php .github/sync-translations.php\" to fix XLIFF files."
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 46271076881,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -3000,16 +2921,13 @@
  },
  {
   "branch": "nicolas-grekas:jsonpath-parsing-gaps",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration (8.2)",
   "job_id": 141443568932,
-  "lines": [
-   "failure: One or more containers failed to start.",
-   "failure: Failed to initialize container localstack/localstack:3.0.2"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 46293948020,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "integration-tests.yml"
  },
  {
@@ -3146,15 +3064,13 @@
  },
  {
   "branch": "whoalin1:devin/1796021000-custom-thrown-errors",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
   "job_id": 142033567660,
-  "lines": [
-   "failure: The \"api.github.com\" file could not be downloaded (HTTP/2 504 )"
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 46471307233,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "windows.yml"
  },
  {
