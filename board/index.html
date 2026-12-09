@@ -1,0 +1,1371 @@
+<meta name="dash-one-writer">
+<style>
+  .ff { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .ff-title { font-family: var(--font-anthropic-sans); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-title); margin: 0; }
+  .ff-lede { color: var(--color-fg-muted); margin: 0; }
+  .ff-stages { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); min-height: 2rem; }
+  .ff-chip { display: inline-flex; gap: var(--cds-gap-xs); align-items: baseline; padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; font-size: var(--cds-font-size-caption); background: var(--color-panel); }
+  .ff-chip b { font-variant-numeric: tabular-nums; }
+  .ff-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); min-height: 6rem; }
+  .ff-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+  .ff-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .04em; padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .ff-table td { padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .ff-table tr:last-child td { border-bottom: 0; }
+  .ff-wrap { overflow: auto; max-height: 75vh; }
+  .ff-table { border-collapse: separate; border-spacing: 0; }
+  .ff-table thead th { position: sticky; top: 0; z-index: 2; background: var(--color-panel); }
+  .ff-table tbody td:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-panel); box-shadow: inset -1px 0 0 var(--color-border-line); }
+  .ff-table thead th:first-child { left: 0; z-index: 3; box-shadow: inset -1px 0 0 var(--color-border-line); }
+  .ff-test { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--cds-font-size-caption); word-break: break-word; min-width: 14rem; }
+  .ff-note { color: var(--color-fg-muted); min-width: 16rem; }
+  .ff-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); white-space: nowrap; border: 1px solid currentColor; }
+  .ff-pill[data-tone="ok"] { color: var(--color-ok); }
+  .ff-pill[data-tone="warn"] { color: var(--color-warn); }
+  .ff-pill[data-tone="bad"] { color: var(--color-bad); }
+  .ff-pill[data-tone="muted"] { color: var(--color-fg-muted); }
+  .ff-pill[data-tone="info"] { color: #3b7dd8; }
+  .ff-small { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
+  .ff-empty { color: var(--color-fg-muted); padding: var(--cds-pad-lg); }
+  .ff-note details { margin-top: var(--cds-gap-xs); }
+  .ff-note details > div { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: var(--cds-gap-xs); }
+  .ff-note { max-width: 40rem; }
+  .ff-note summary { cursor: pointer; }
+  .ff #how-to-update { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ff #how-to-update pre { overflow-x: auto; background: var(--color-bg); padding: var(--cds-pad-md); border-radius: var(--cds-radius); }
+  .ff-sec { color: inherit; font-size: inherit; }
+  .ff-sec > summary { cursor: pointer; display: flex; align-items: baseline; gap: var(--cds-gap-sm); padding: var(--cds-pad-sm) 0; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); font-size: var(--cds-font-size-body); }
+  .ff-sec > .ff-wrap { margin-top: var(--cds-gap-sm); }
+  .ff-count { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+  .ff-empty:empty { display: none; }
+  .ff-sec > summary { list-style: none; }
+  .ff-sec > summary::-webkit-details-marker { display: none; }
+  .ff-sec > summary::before { content: ""; display: inline-block; width: 0; height: 0; border-left: 6px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; align-self: center; }
+  .ff-sec[open] > summary::before { transform: rotate(90deg); }
+  .ff-bar { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; justify-content: space-between; }
+  .ff-toggle { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; overflow: hidden; }
+  .ff-toggle button { font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 12px; border: 0; background: transparent; color: var(--color-fg-muted); cursor: pointer; }
+  .ff-toggle button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-panel); }
+  a.ff-chip { text-decoration: none; color: inherit; cursor: pointer; }
+  a.ff-chip:hover { border-color: currentColor; }
+  .ff-chip[data-empty] { opacity: .5; }
+  .ff-view { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .ff-ho-intro { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); }
+  .ff-ho-list { display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-height: 2rem; }
+  .ff-ho { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); scroll-margin-top: var(--cds-gap-lg); }
+  .ff-ho:target, .ff-ho[data-linked] { border-color: var(--color-fg); }
+  .ff-ho > summary { cursor: pointer; padding: var(--cds-pad-sm) var(--cds-pad-md); display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-sm); align-items: baseline; }
+  .ff-ho-title { font-weight: var(--cds-font-weight-medium); }
+  .ff-ho-body { padding: 0 var(--cds-pad-md) var(--cds-pad-md); }
+  .ff-ho-id { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); word-break: break-all; }
+  .ff-ho-id button { font: inherit; font-family: var(--font-anthropic-sans); padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; }
+  .ff-ho-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--cds-font-size-body); max-height: 70vh; overflow: auto; }
+  .ff-repo a { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); text-decoration: none; border-bottom: 1px solid var(--color-border-line); }
+  .ff-repo .ff-small { display: block; white-space: normal; max-width: 22rem; }
+  .ff-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ff-act { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+  .ff-act button, .ff-top button { font: inherit; font-size: var(--cds-font-size-caption); padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; white-space: nowrap; }
+  .ff-act textarea, .ff-top textarea { width: 100%; min-height: 6rem; font: var(--cds-font-size-caption)/1.4 ui-monospace, monospace; }
+  .ff-top { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .ff-top:empty { display: none; }
+  .ff [hidden] { display: none !important; }
+  .ff-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--color-border-line); overflow-x: auto; scrollbar-width: none; }
+  .ff-tabs button { font: inherit; font-size: var(--cds-font-size-body); min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
+  .ff-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+  .ff-tabs button:focus-visible, .rt-x:focus-visible { outline: 2px solid #3b7dd8; outline-offset: 2px; }
+  .ff-tabs b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; color: var(--color-fg-muted); margin-inline-start: 4px; }
+  .rg-strip { list-style: none; margin: 0; padding: 0; }
+  .ff-pill[data-dashed] { border-style: dashed; }
+  details.rg { scroll-margin-top: var(--cds-gap-lg); }
+  details.rg > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: var(--cds-pad-sm) 0; min-height: 32px; }
+  details.rg > summary::-webkit-details-marker { display: none; }
+  details.rg > summary::before { content: ""; align-self: center; border-left: 6px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; }
+  details.rg[open] > summary::before { transform: rotate(90deg); }
+  .rg-mean { flex-basis: 100%; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-inline-start: 16px; }
+  .rt-wrap { overflow-x: auto; margin-top: 6px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .rt { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .rt th, .rt td { padding: 8px 10px; border-top: 1px solid var(--color-border-line); vertical-align: top; text-align: start; }
+  .rt thead th { border-top: 0; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  .rt .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rt-repo { min-width: 14ch; }
+  .rt-repo a, a.rt-ho { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); text-decoration: none; border-bottom: 1px solid var(--color-border-line); overflow-wrap: break-word; }
+  a.rt-ho { font-weight: normal; }
+  .fx-n { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  /* Stage groups, chosen by the user in "Stage colors" (2026-12-04), dark-theme palette. Same colors on both tabs. */
+  .fx-n[data-b="classify"] { color: #5ea3a2; }
+  .fx-n[data-b="cand"] { color: #51dfdf; }
+  .fx-n[data-b="wip"], .ff-pill[data-g="wip"] { color: #6a97c1; }
+  .fx-n[data-b="ready"], .ff-pill[data-g="ready"] { color: #6fda75; }
+  .fx-n[data-b="open"], .ff-pill[data-g="open"] { color: #bf8d5b; }
+  .fx-n[data-b="me"], .ff-pill[data-g="me"] { color: #fd7273; }
+  .fx-n[data-b="merged"], .ff-pill[data-g="merged"] { color: #9f84bf; }
+  .fx-n[data-b="hold"], .ff-pill[data-g="hold"] { color: #93928e; }
+  .fx-n[data-b="closed"], .ff-pill[data-g="closed"] { color: #c87976; }
+  .ff-sec[data-stage="investigating"] > summary .ff-pill, .ff-sec[data-stage="fix-proposed"] > summary .ff-pill, .ff-sec[data-stage="in-review"] > summary .ff-pill, .ff-sec[data-stage="rework"] > summary .ff-pill { color: #6a97c1; }
+  .ff-sec[data-stage="green"] > summary .ff-pill { color: #6fda75; }
+  .ff-sec[data-stage="created"] > summary .ff-pill, .ff-sec[data-stage="commented"] > summary .ff-pill, .ff-sec[data-stage="waiting-for-review"] > summary .ff-pill { color: #bf8d5b; }
+  .ff-sec[data-stage="ci-failed"] > summary .ff-pill, .ff-sec[data-stage="commented-action"] > summary .ff-pill, .ff-sec[data-stage="requested-change"] > summary .ff-pill { color: #fd7273; }
+  .ff-sec[data-stage="merged"] > summary .ff-pill { color: #9f84bf; }
+  .ff-sec[data-stage="already-fixed"] > summary .ff-pill { color: #9f84bf; }
+  .ff-sec[data-stage="maintainer-hold"] > summary .ff-pill, .ff-sec[data-stage="on-hold"] > summary .ff-pill { color: #93928e; }
+  .ff-sec[data-stage="rejected"] > summary .ff-pill, .ff-sec[data-stage="dropped"] > summary .ff-pill { color: #c87976; }
+  .fx-n[data-zero] { opacity: .35; }
+  .fx-sep { color: var(--color-fg-muted); opacity: .6; }
+  .fx-legend { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  @media (pointer: coarse) {
+    .ff-act { gap: 8px; }
+    .ff-act button, .ff-top button, .ff-ho-id button { min-height: 44px; padding: 0 14px; }
+    .rg-strip .ff-chip { min-height: 36px; align-items: center; }
+    a.rt-ho { display: inline-block; padding-block: 12px; border-bottom: 0; text-decoration: underline; }
+  }
+  .rt-x { all: unset; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 24ch; }
+  .rt-desc { color: var(--color-fg-muted); }
+  .rt-det { font-size: var(--cds-font-size-caption); max-width: 30ch; }
+  .rt-x[aria-expanded="true"] { display: block; -webkit-line-clamp: unset; max-width: 48ch; }
+  @media (max-width: 600px) {
+    .rt, .rt tbody { display: block; }
+    .rt thead { display: none; }
+    .rt-repo { min-width: 0; }
+    .rt td.ff-small { white-space: normal; }
+    .rt td::before { font-size: var(--cds-font-size-body); }
+    .rt-x, .rt td a { overflow-wrap: anywhere; }
+    .rt tr { display: grid; padding: 8px 10px; border-top: 1px solid var(--color-border-line); }
+    .rt tbody tr:first-child { border-top: 0; }
+    .rt td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; }
+    .rt td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--color-fg-muted); }
+    .rt td.n { text-align: start; }
+    .rt td:empty { display: none; }
+    .rt-x, .rt-x[aria-expanded="true"] { max-width: none; }
+  }
+</style>
+<style>
+  /* Candidates tab: the scanner's backlog files (datasets candidates, others, groups), grouped as board_group files them. */
+  .cd-build, .cd-sum { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cd-build code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cd-warn { color: var(--color-warn); }
+  .cd-groups { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  details.cd-g { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
+  details.cd-g > summary, details.cd-sub > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: var(--cds-pad-sm) var(--cds-pad-md); }
+  details.cd-sub > summary { padding-inline-start: calc(var(--cds-pad-md) + 16px); }
+  details.cd-g > summary::-webkit-details-marker, details.cd-sub > summary::-webkit-details-marker, details.cd-card > summary::-webkit-details-marker { display: none; }
+  details.cd-g > summary::before, details.cd-sub > summary::before, details.cd-card > summary::before { content: ""; align-self: center; border-left: 6px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; }
+  details.cd-g[open] > summary::before, details.cd-sub[open] > summary::before, details.cd-card[open] > summary::before { transform: rotate(90deg); }
+  .cd-gl { font-weight: var(--cds-font-weight-medium); }
+  .cd-hint { flex-basis: 100%; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-inline-start: 16px; }
+  details.cd-sub, details.cd-card { border-top: 1px solid var(--color-border-line); }
+  details.cd-card > summary { cursor: pointer; list-style: none; display: grid; gap: 3px; position: relative; padding: var(--cds-pad-sm) var(--cds-pad-md) var(--cds-pad-sm) calc(var(--cds-pad-md) + 16px); min-width: 0; }
+  details.cd-card > summary::before { position: absolute; left: var(--cds-pad-md); top: 1.1em; }
+  .cd-head { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; min-width: 0; }
+  .cd-head strong { font-weight: var(--cds-font-weight-medium); overflow-wrap: anywhere; }
+  .cd-line { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .cd-mech { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  details.cd-card[open] .cd-mech { white-space: normal; overflow-wrap: anywhere; }
+  .cd-body { display: grid; gap: var(--cds-gap-sm); padding: 0 var(--cds-pad-md) var(--cds-pad-md) calc(var(--cds-pad-md) + 16px); min-width: 0; }
+  .cd-body h4 { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; font-weight: var(--cds-font-weight-medium); }
+  .cd-body ul { margin: 2px 0 0; padding-inline-start: 18px; overflow-wrap: anywhere; }
+  .cd-body p { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .cd-prompt { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow: auto; background: var(--color-bg); padding: var(--cds-pad-sm); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); margin: 4px 0 0; }
+  ul.cd-list { list-style: none; margin: 0; padding: 0; }
+  .cd-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-md); border-top: 1px solid var(--color-border-line); }
+  .cd-occ { text-align: end; font-variant-numeric: tabular-nums; }
+  .cd-occ b { display: block; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .cd-occ small { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .cd-main { display: grid; gap: 4px; min-width: 0; }
+  .cd-main .ff-test { min-width: 0; overflow-wrap: anywhere; }
+  .cd-cls { color: var(--color-fg-muted); }
+  .cd-chips { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cd-ex { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cd-jobs summary { cursor: pointer; font-size: var(--cds-font-size-caption); }
+  .cd-jobs ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: var(--cds-font-size-caption); }
+  .cd-jobs li { overflow-wrap: anywhere; }
+  .cd-jex { color: var(--color-fg-muted); }
+  .cd-rs { border-collapse: collapse; font-size: var(--cds-font-size-caption); margin: 0 var(--cds-pad-md) var(--cds-pad-sm) calc(var(--cds-pad-md) + 16px); }
+  .cd-rs th, .cd-rs td { padding: 4px 10px; text-align: start; border-top: 1px solid var(--color-border-line); }
+  .cd-rs .ff-num { text-align: end; }
+</style>
+
+<div class="ff">
+  <header>
+    <h1 class="ff-title" id="title">Flaky-test fixes</h1>
+  </header>
+
+  <div class="ff-tabs" role="tablist" aria-label="Board sections">
+    <button type="button" role="tab" data-tab="fixes" aria-selected="true">Flaky tests <b data-draw="fix-count" data-source="fixes">—</b></button>
+    <button type="button" role="tab" data-tab="repos" aria-selected="false">Repos <b data-draw="repo-count" data-source="repos">—</b></button>
+    <button type="button" role="tab" data-tab="handovers" aria-selected="false">Handovers <b data-draw="ho-count" data-source="handovers">—</b></button>
+    <button type="button" role="tab" data-tab="candidates" aria-selected="false">Candidates</button>
+  </div>
+
+  <section class="ff-tab ff-view" data-tab="fixes" id="tab-fixes">
+  <div class="ff-bar">
+    <div class="ff-stages" id="stages" data-draw="stages"></div>
+    <div class="ff-toggle" id="view-toggle" role="group" aria-label="Layout">
+      <button type="button" data-view="grouped" aria-pressed="true">By status</button>
+      <button type="button" data-view="single" aria-pressed="false">Single table</button>
+    </div>
+  </div>
+
+  <p class="ff-empty" data-draw="status"></p>
+
+  <div class="ff-view" id="view-grouped">
+  <details class="ff-sec" id="sec-investigating" data-stage="investigating">
+    <summary><span class="ff-pill" data-tone="muted">investigating</span> <span class="ff-sec-label">Investigating</span> <b class="ff-count" data-draw="count" data-stage="investigating">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="investigating"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-fix-proposed" data-stage="fix-proposed">
+    <summary><span class="ff-pill" data-tone="muted">fix-proposed</span> <span class="ff-sec-label">Fix proposed</span> <b class="ff-count" data-draw="count" data-stage="fix-proposed">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="fix-proposed"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-in-review" data-stage="in-review">
+    <summary><span class="ff-pill" data-tone="warn">in-review</span> <span class="ff-sec-label">In review</span> <b class="ff-count" data-draw="count" data-stage="in-review">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="in-review"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-rework" data-stage="rework">
+    <summary><span class="ff-pill" data-tone="warn">rework</span> <span class="ff-sec-label">Rework after review (fixer)</span> <b class="ff-count" data-draw="count" data-stage="rework">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="rework"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-green" data-stage="green" open>
+    <summary><span class="ff-pill" data-tone="ok">green</span> <span class="ff-sec-label">Fixed, reviewed, ready for you to open</span> <b class="ff-count" data-draw="count" data-stage="green">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="green"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-created" data-stage="created" open>
+    <summary><span class="ff-pill" data-tone="warn">created</span> <span class="ff-sec-label">Created, CI running</span> <b class="ff-count" data-draw="count" data-stage="created">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="created"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-ci-failed" data-stage="ci-failed" open>
+    <summary><span class="ff-pill" data-tone="bad">ci-failed</span> <span class="ff-sec-label">CI failed: check if related</span> <b class="ff-count" data-draw="count" data-stage="ci-failed">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="ci-failed"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-waiting-for-review" data-stage="waiting-for-review" open>
+    <summary><span class="ff-pill" data-tone="ok">waiting-for-review</span> <span class="ff-sec-label">Waiting for review</span> <b class="ff-count" data-draw="count" data-stage="waiting-for-review">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="waiting-for-review"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-commented" data-stage="commented" open>
+    <summary><span class="ff-pill" data-tone="info">commented</span> <span class="ff-sec-label">Commented, nothing to do</span> <b class="ff-count" data-draw="count" data-stage="commented">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="commented"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-commented-action" data-stage="commented-action" open>
+    <summary><span class="ff-pill" data-tone="warn">commented-action</span> <span class="ff-sec-label">Commented, you decide</span> <b class="ff-count" data-draw="count" data-stage="commented-action">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="commented-action"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-requested-change" data-stage="requested-change" open>
+    <summary><span class="ff-pill" data-tone="bad">requested-change</span> <span class="ff-sec-label">Changes requested, you give the go</span> <b class="ff-count" data-draw="count" data-stage="requested-change">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="requested-change"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-merged" data-stage="merged">
+    <summary><span class="ff-pill" data-tone="ok">merged</span> <span class="ff-sec-label">Merged</span> <b class="ff-count" data-draw="count" data-stage="merged">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="merged"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-already-fixed" data-stage="already-fixed">
+    <summary><span class="ff-pill" data-tone="ok">already-fixed</span> <span class="ff-sec-label">Already fixed upstream</span> <b class="ff-count" data-draw="count" data-stage="already-fixed">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="already-fixed"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-maintainer-hold" data-stage="maintainer-hold">
+    <summary><span class="ff-pill" data-tone="muted">maintainer-hold</span> <span class="ff-sec-label">Put on hold by a maintainer</span> <b class="ff-count" data-draw="count" data-stage="maintainer-hold">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="maintainer-hold"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-on-hold" data-stage="on-hold">
+    <summary><span class="ff-pill" data-tone="warn">on-hold</span> <span class="ff-sec-label">On hold</span> <b class="ff-count" data-draw="count" data-stage="on-hold">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="on-hold"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-rejected" data-stage="rejected">
+    <summary><span class="ff-pill" data-tone="bad">rejected</span> <span class="ff-sec-label">Rejected</span> <b class="ff-count" data-draw="count" data-stage="rejected">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="rejected"></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="ff-sec" id="sec-dropped" data-stage="dropped">
+    <summary><span class="ff-pill" data-tone="muted">dropped</span> <span class="ff-sec-label">Dropped by you (no PR)</span> <b class="ff-count" data-draw="count" data-stage="dropped">—</b></summary>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows" data-stage="dropped"></tbody>
+      </table>
+    </div>
+  </details>
+  </div>
+
+  <div class="ff-view" id="view-single" hidden>
+    <div class="ff-wrap">
+      <table class="ff-table" data-source="fixes" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="num">#</th>
+            <th data-field="test">Test</th>
+            <th data-field="repo">Target repo</th>
+            <th data-field="base">Target branch</th>
+            <th data-field="stage">Stage</th>
+            <th data-field="summary">Summary</th>
+            <th data-field="fix_branch">Fix branch</th>
+            <th data-field="pr_url">PR</th>
+            <th data-field="draft_link">Open</th>
+            <th data-field="updated_at">Updated</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  </section>
+
+  <section class="ff-tab ff-view" data-tab="repos" id="repos" hidden>
+    <div class="ff-top" data-draw="triage"></div>
+    <ul class="ff-stages rg-strip" data-draw="repo-groups" data-source="repos" aria-label="Statuses"></ul>
+    <p class="fx-legend" id="fixes-legend">Fixes column: <span class="fx-n" data-b="classify">to classify</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="cand">candidates</span> (latest scan, no fix record yet) <span class="fx-sep">/</span> <span class="fx-n" data-b="wip">WIP</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="ready">PR ready to open</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="open">open PR, not waiting on you</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="me">waiting on you</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="merged">merged or already fixed</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="hold">on hold</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="closed">rejected or dropped</span></p>
+    <p class="ff-empty" id="repo-unsaved" hidden>That decision wasn't saved.</p>
+    <div>
+    <details class="rg" id="rg-tbd" data-g="tbd" open>
+      <summary><span class="ff-pill" data-tone="muted" data-dashed>tbd</span> <b class="ff-count" data-draw="rg-count" data-g="tbd">—</b><span class="rg-mean">No check and no decision yet: choose to check or not interested.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="tbd"></tbody></table></div>
+    </details>
+    <details class="rg" id="rg-tracked" data-g="tracked" open>
+      <summary><span class="ff-pill" data-tone="ok">Tracked</span> <b class="ff-count" data-draw="rg-count" data-g="tracked">—</b><span class="rg-mean">An active stack with its own coordinator; its fixes are in the Flaky tests tab.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="tracked"></tbody></table></div>
+    </details>
+    <details class="rg" id="rg-scan" data-g="scan" open>
+      <summary><span class="ff-pill" data-tone="ok">Worth a scan</span> <b class="ff-count" data-draw="rg-count" data-g="scan">—</b><span class="rg-mean">The 90-day check found tests that fail, then pass on a re-run: worth a full scan.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="scan"></tbody></table></div>
+    </details>
+    <details class="rg" id="rg-partial" data-g="partial" open>
+      <summary><span class="ff-pill" data-tone="warn">Partial</span> <b class="ff-count" data-draw="rg-count" data-g="partial">—</b><span class="rg-mean">Some evidence, too thin for a stack: one fix, or more log reading needed.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="partial"></tbody></table></div>
+    </details>
+    <details class="rg" id="rg-to-check" data-g="to-check" open>
+      <summary><span class="ff-pill" data-tone="info">To check</span> <b class="ff-count" data-draw="rg-count" data-g="to-check">—</b><span class="rg-mean">No check yet; the triage session starts an analyst for each.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="to-check"></tbody></table></div>
+    </details>
+    <details class="rg" id="rg-no" data-g="no">
+      <summary><span class="ff-pill" data-tone="bad">Checked: no</span> <b class="ff-count" data-draw="rg-count" data-g="no">—</b><span class="rg-mean">Failures are infrastructure or deterministic.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="no"></tbody></table></div>
+    </details>
+    <details class="rg" id="rg-excluded" data-g="excluded">
+      <summary><span class="ff-pill" data-tone="muted">Not scannable</span> <b class="ff-count" data-draw="rg-count" data-g="excluded">—</b><span class="rg-mean">A skeleton, the test tool itself, a rewritten history, or no tests in GitHub Actions.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="excluded"></tbody></table></div>
+    </details>
+    <details class="rg" id="rg-not-interested" data-g="not-interested">
+      <summary><span class="ff-pill" data-tone="muted" data-dashed>Not interested</span> <b class="ff-count" data-draw="rg-count" data-g="not-interested">—</b><span class="rg-mean">No check yet, and you chose to skip it.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="not-interested"></tbody></table></div>
+    </details>
+    </div>
+  </section>
+
+  <section class="ff-tab" data-tab="handovers" id="handovers" hidden>
+    <div class="ff-ho-list" data-draw="handovers" data-source="handovers"></div>
+  </section>
+
+  <section class="ff-tab ff-view" data-tab="candidates" id="candidates" hidden>
+    <span data-draw="cd-state"></span>
+    <p class="ff-empty" id="cd-loading" hidden>Loading the scanner files…</p>
+    <p class="ff-empty" id="cd-missing" hidden>Not on this board yet: <span data-draw="cd-missing">—</span>. The board owner attaches the scanner files as described in "Candidates tab data" of KNOWLEDGE.md in the flaky-kb repository.</p>
+    <p class="cd-build" id="cd-build">Scanner files built <span data-draw="cd-built" data-source="candidates">—</span> from flaky-kb commit <code data-draw="cd-commit" data-source="candidates">—</code><span class="cd-warn" id="cd-dirty" hidden>, with uncommitted scan state</span><span id="cd-dirty-unknown" hidden>; git could not tell whether the scan state was committed</span>.<span class="cd-warn" id="cd-mixed" hidden> The three files come from different builds: upload them together.</span></p>
+    <p class="cd-sum" id="cd-sum"><b data-draw="cd-n" data-ds="candidates" data-source="candidates">—</b> fixer candidates, <b data-draw="cd-n" data-ds="others" data-source="others">—</b> other backlog entries and <b data-draw="cd-n" data-ds="groups" data-source="groups">—</b> cards; <b data-draw="cd-realsig" data-source="others">—</b> real bug signatures are counted per directory, not listed.</p>
+    <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records carry a group this page does not list: add it to board/index.html in the flaky-kb repository.</p>
+    <div class="cd-groups" data-source="candidates others groups">
+      <details class="cd-g" id="cd-g-board" data-g="board" data-cards>
+        <summary><span class="cd-gl">On the board</span> <b class="ff-count" data-draw="cd-count" data-g="board">—</b><span class="cd-hint">One card per board record; its fix is tracked in the Flaky tests tab.</span></summary>
+        <div data-draw="cd-cards" data-g="board"></div>
+      </details>
+      <details class="cd-g" id="cd-g-analyzed" data-g="analyzed" data-cards open>
+        <summary><span class="cd-gl">Analyzed</span> <b class="ff-count" data-draw="cd-count" data-g="analyzed">—</b><span class="cd-hint">One card per cause with no board record yet; open a card for its fixer prompt.</span></summary>
+        <div data-draw="cd-cards" data-g="analyzed"></div>
+      </details>
+      <details class="cd-g" id="cd-g-triaged" data-g="triaged" open>
+        <summary><span class="cd-gl">Triaged</span> <b class="ff-count" data-draw="cd-count" data-g="triaged">—</b><span class="cd-hint">A triage set their status.</span></summary>
+        <details class="cd-sub" id="cd-s-triaged-flaky" data-g="triaged" data-s="flaky" open>
+          <summary><span class="cd-gl">Flaky</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="flaky">—</b></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="flaky"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-triaged-notflaky" data-g="triaged" data-s="notflaky">
+          <summary><span class="cd-gl">Not flaky</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="notflaky">—</b></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="notflaky"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-triaged-ci" data-g="triaged" data-s="ci">
+          <summary><span class="cd-gl">CI environment</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="ci">—</b></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="ci"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-triaged-inconclusive" data-g="triaged" data-s="inconclusive" open>
+          <summary><span class="cd-gl">Inconclusive</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="inconclusive">—</b></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="inconclusive"></ul>
+        </details>
+      </details>
+      <details class="cd-g" id="cd-g-todo" data-g="todo" open>
+        <summary><span class="cd-gl">To analyze</span> <b class="ff-count" data-draw="cd-count" data-g="todo">—</b><span class="cd-hint">Nobody looked at them yet.</span></summary>
+        <details class="cd-sub" id="cd-s-todo-flakysig" data-g="todo" data-s="flakysig" open>
+          <summary><span class="cd-gl">Flaky signature</span> <b class="ff-count" data-draw="cd-count" data-g="todo" data-s="flakysig">—</b><span class="cd-hint">The scanner's flaky patterns match; no triage yet.</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="todo" data-s="flakysig"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-todo-unknown" data-g="todo" data-s="unknown">
+          <summary><span class="cd-gl">Unknown</span> <b class="ff-count" data-draw="cd-count" data-g="todo" data-s="unknown">—</b></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="todo" data-s="unknown"></ul>
+        </details>
+      </details>
+      <details class="cd-g" id="cd-g-others" data-g="others">
+        <summary><span class="cd-gl">Others</span> <b class="ff-count" data-draw="cd-count" data-g="others">—</b><span class="cd-hint">Not fix targets: real bugs, CI failures, already fixed, crashed runs.</span></summary>
+        <details class="cd-sub" id="cd-s-others-realsig" data-g="others" data-s="realsig">
+          <summary><span class="cd-gl">Real bug signature</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="realsig">—</b><span class="cd-hint">Counted per directory only; the per-directory others.json lists them.</span></summary>
+          <table class="cd-rs" data-source="others"><thead><tr><th>Dir</th><th>Repo</th><th class="ff-num">Entries</th></tr></thead><tbody data-draw="cd-realsig-rows"></tbody></table>
+        </details>
+        <details class="cd-sub" id="cd-s-others-cisig" data-g="others" data-s="cisig">
+          <summary><span class="cd-gl">CI environment signature</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="cisig">—</b></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="others" data-s="cisig"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-others-fixed" data-g="others" data-s="fixed">
+          <summary><span class="cd-gl">Already fixed</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="fixed">—</b></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="others" data-s="fixed"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-others-premature" data-g="others" data-s="premature">
+          <summary><span class="cd-gl">Premature end of PHP process</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="premature">—</b><span class="cd-hint">The run ended early; no single test to blame.</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="others" data-s="premature"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-others-unattributed" data-g="others" data-s="unattributed">
+          <summary><span class="cd-gl">Unattributed</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="unattributed">—</b><span class="cd-hint">The failing test was not found in the log.</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="others" data-s="unattributed"></ul>
+        </details>
+      </details>
+    </div>
+    <template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-head"><a class="ff-chip" data-slot="board" hidden></a><span class="ff-pill" data-slot="stage" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="failures"></span> failures · <span data-slot="entries"></span> tests · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="ff-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
+    <template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="ff-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="ff-chip" data-slot="where"></span><a class="ff-chip" data-slot="board" hidden></a><a class="ff-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
+  </section>
+
+  <section class="ff-tab" data-tab="fixes">
+  <details id="how-to-update">
+    <summary>How sessions update this page</summary>
+    <p>Each pull request is one record under <code>data/flaky/fixes/fix-NN</code> (a fix that needs a PR in another repository gets a second record, e.g. <code>fix-02-sqlcommon</code>, with the same <code>num</code>). <code>repo</code> is the target repository (default symfony/symfony), <code>base</code> its target branch, and the fix branch lives in the clfer fork of that repository. <code>summary</code> is one sentence of at most 20 words saying where it stands and who acts next; <code>note</code> keeps the full description. Update both on every write. A session updates only its own record with an ArtifactData <code>update</code>, so parallel sessions never overwrite each other. When a session cannot create the PR itself, it stores the prefilled GitHub compare URL in <code>draft_link</code>, and a prefilled new-issue URL in <code>issue_link</code> if an issue must come first (column "Open"). The user opens it and picks "Create pull request" (symfony/symfony doesn't accept draft PRs); then <code>pr_url</code> gets the real PR (and <code>issue_url</code> the real issue, if one was opened first). Stages, in order: investigating, fix-proposed, in-review, rework (the independent review found a problem; the fixer fixes it and asks a new reviewer), green (fixed, reviewed, ready for the user to open the PR; no draft PRs from our links), created (PR open, CI running), ci-failed (a check failed; check whether it is related), waiting-for-review (all checks green), commented (a human comment, nothing to do), commented-action (the user validates a suggested action or says what to do), requested-change (a formal changes-requested review; the user gives the go), merged, already-fixed (the failures predate an upstream fix; no PR), maintainer-hold (a maintainer converted the PR back to draft), on-hold, rejected, dropped (the user decided not to open the PR: explanation or resolution not good enough).</p>
+    <pre>{"action":"update","url":"&lt;this artifact&gt;","collection":"data/flaky/fixes","doc_id":"fix-03",
+ "data":{"stage":"fix-proposed","summary":"…","note":"…","fix_branch":"fix-…","updated_at":"2026-11-21T22:10Z","updated_by":"session_…"}}</pre>
+  </details>
+  </section>
+</div>
+
+<script>
+  const STAGES = ['investigating', 'fix-proposed', 'in-review', 'rework', 'green', 'created', 'ci-failed', 'waiting-for-review', 'commented', 'commented-action', 'requested-change', 'merged', 'already-fixed', 'maintainer-hold', 'on-hold', 'rejected', 'dropped'];
+  const TONE = { 'investigating': 'muted', 'fix-proposed': 'muted', 'in-review': 'warn', 'rework': 'warn', 'green': 'ok', 'created': 'warn', 'ci-failed': 'bad', 'waiting-for-review': 'ok', 'commented': 'info', 'commented-action': 'warn', 'requested-change': 'bad', 'merged': 'ok', 'already-fixed': 'ok', 'maintainer-hold': 'muted', 'on-hold': 'warn', 'rejected': 'bad', 'dropped': 'muted' };
+  window.ffRows = () => {
+    const d = dash.data('fixes');
+    return d.status === 'ok' ? [...d.data].sort((a, b) => (Number(a.num) - Number(b.num)) || String(a.id).localeCompare(String(b.id))) : null;
+  };
+  const isHttps = (u) => typeof u === 'string' && /^https:\/\//.test(u);
+  const fmt = d3.utcFormat('%b %d %H:%M UTC');
+
+  dash.draw('lede', (el) => {
+    const rows = window.ffRows();
+    if (!rows) { el.textContent = '—'; return; }
+    if (!rows.length) { el.textContent = 'No pull requests recorded yet.'; return; }
+    const open = rows.filter((r) => ['created', 'ci-failed', 'waiting-for-review', 'commented', 'commented-action', 'requested-change', 'maintainer-hold'].includes(r.stage)).length;
+    const needYou = rows.filter((r) => ['ci-failed', 'commented-action', 'requested-change'].includes(r.stage)).length;
+    const toOpen = rows.filter((r) => r.stage === 'green' && isHttps(r.draft_link)).length;
+    const merged = rows.filter((r) => r.stage === 'merged').length;
+    el.textContent = `${rows.length} pull requests tracked: ${open} open (${needYou} need you), ${toOpen} ready for you to open, ${merged} merged, ${rows.length - open - toOpen - merged} other.`;
+  });
+
+  dash.draw('stages', (el) => {
+    const rows = window.ffRows();
+    el.replaceChildren();
+    for (const s of STAGES) {
+      const n = rows ? rows.filter((r) => r.stage === s).length : null;
+      const chip = document.createElement(n ? 'a' : 'span');
+      chip.className = 'ff-chip';
+      if (!n) chip.dataset.empty = '';
+      else {
+        chip.href = '#sec-' + s;
+        chip.onclick = (e) => { e.preventDefault(); window.ffGoTo(s); };
+      }
+      const pill = document.createElement('span');
+      pill.className = 'ff-pill'; pill.dataset.g = window.ffStageGroup(s); pill.textContent = s;
+      const c = document.createElement('b'); c.textContent = n == null ? '—' : n;
+      chip.append(pill, c);
+      el.append(chip);
+    }
+  });
+
+  dash.draw('rows', (tbody) => {
+    tbody.replaceChildren();
+    const all = window.ffRows();
+    if (!all) return;
+    const st = tbody.dataset.stage;
+    const rows = st ? all.filter((r) => r.stage === st) : all;
+    for (const r of rows) {
+      const tr = tbody.insertRow();
+      tr.dataset.key = r.id;
+      tr.insertCell().textContent = r.num ?? '';
+      const t = tr.insertCell(); t.className = 'ff-test'; t.textContent = r.test ?? '';
+      const repo = (typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo)) ? r.repo : 'symfony/symfony';
+      tr.insertCell().textContent = repo;
+      tr.insertCell().textContent = r.base ?? '';
+      const s = tr.insertCell(); const p = document.createElement('span');
+      p.className = 'ff-pill'; p.dataset.g = window.ffStageGroup(r.stage); p.textContent = r.stage ?? '';
+      s.append(p);
+      const n = tr.insertCell(); n.className = 'ff-note';
+      const sum = document.createElement('div');
+      let st = (r.summary ?? '').trim();
+      if (!st) { const w = String(r.note ?? '').split(/\s+/).filter(Boolean); st = w.slice(0, 20).join(' ') + (w.length > 20 ? ' …' : ''); }
+      sum.textContent = st; n.append(sum);
+      const full = String(r.note ?? '').trim();
+      if (full && full.replace(/\s+/g, ' ') !== st.replace(/\s+/g, ' ')) {
+        const det = document.createElement('details');
+        const s2 = document.createElement('summary'); s2.textContent = 'Full description';
+        const body = document.createElement('div'); body.textContent = r.note;
+        const nk = r.id + '|' + (tbody.dataset.stage || '');
+        window.ffNotesOpen = window.ffNotesOpen || new Set();
+        if (window.ffNotesOpen.has(nk)) det.open = true;
+        det.addEventListener('toggle', () => { if (det.open) window.ffNotesOpen.add(nk); else window.ffNotesOpen.delete(nk); });
+        det.append(s2, body); n.append(det);
+      }
+      const fb = tr.insertCell(); fb.className = 'ff-small';
+      if (r.fix_branch) {
+        const a = document.createElement('a');
+        const fork = (typeof r.fork_repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.fork_repo)) ? r.fork_repo : 'clfer/' + repo.split('/')[1];
+        a.href = 'https://github.com/' + fork + '/tree/' + encodeURIComponent(r.fix_branch).replace(/%2F/g, '/');
+        a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.fix_branch; fb.append(a);
+      }
+      const pr = tr.insertCell(); pr.className = 'ff-small';
+      const prLink = (u, label) => { if (!isHttps(u)) return; if (pr.childNodes.length) pr.append(document.createElement('br')); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; pr.append(a); };
+      const num = (u) => { const m = /\/(?:issues|pull)\/(\d+)/.exec(u || ''); return m ? '#' + m[1] : 'open'; };
+      prLink(r.issue_url, 'issue ' + num(r.issue_url));
+      prLink(r.pr_url, isHttps(r.issue_url) ? 'PR ' + num(r.pr_url) : 'open');
+      const dl = tr.insertCell(); dl.className = 'ff-small';
+      const addLink = (u, label) => { if (!isHttps(u)) return; if (dl.childNodes.length) dl.append(document.createElement('br')); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; dl.append(a); };
+      addLink(r.issue_link, '1. create issue');
+      addLink(r.draft_link, isHttps(r.issue_link) ? '2. create PR' : 'create PR');
+      const u = tr.insertCell(); u.className = 'ff-small';
+      const dt = r.updated_at ? new Date(r.updated_at) : null;
+      u.textContent = dt && !isNaN(dt) ? fmt(dt) : (r.updated_at ?? '');
+    }
+  });
+
+  dash.draw('status', (el) => {
+    const d = dash.data('fixes');
+    const rows = window.ffRows();
+    el.textContent = d.status === 'loading' ? 'Loading…' : d.status === 'error' ? 'The fix list failed to load.'
+      : (rows && !rows.length) ? 'No fixes yet. A session adds one by writing data/flaky/fixes/fix-NN.'
+      : (rows && rows.some((r) => !STAGES.includes(r.stage))) ? 'Some records have an unknown stage and are not shown.' : '';
+  });
+
+  dash.draw('count', (el) => {
+    const rows = window.ffRows();
+    el.textContent = rows ? rows.filter((r) => r.stage === el.dataset.stage).length : '—';
+  });
+
+  dash.onData(() => {
+    const rows = window.ffRows();
+    document.querySelectorAll('.ff-sec[data-stage]').forEach((sec) => {
+      sec.hidden = !rows || !rows.some((r) => r.stage === sec.dataset.stage);
+    });
+  });
+
+  const VIEW_KEY = 'ff-view';
+  window.ffSetView = (v) => {
+    document.querySelectorAll('#view-grouped').forEach((x) => { x.hidden = v !== 'grouped'; });
+    document.querySelectorAll('#view-single').forEach((x) => { x.hidden = v !== 'single'; });
+    document.querySelectorAll('#view-toggle button').forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.view === v)));
+    try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+  };
+  window.ffGoTo = (stage) => {
+    window.ffSetView('grouped');
+    document.querySelectorAll('.ff-sec').forEach((sec) => {
+      if (sec.dataset.stage !== stage) return;
+      sec.open = true;
+      requestAnimationFrame(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    });
+  };
+  document.querySelectorAll('#view-toggle button').forEach((btn) => btn.addEventListener('click', () => window.ffSetView(btn.dataset.view)));
+  { let v = 'grouped'; try { v = localStorage.getItem(VIEW_KEY) || v; } catch (e) {} if (v !== 'grouped') window.ffSetView(v === 'single' ? 'single' : 'grouped'); }
+
+  window.ffHoRows = () => {
+    const d = dash.data('handovers');
+    return d.status === 'ok' ? d.data.filter((r) => typeof r.id === 'string' && r.id.startsWith('handover-')).sort((a, b) => b.id.localeCompare(a.id)) : null;
+  };
+  const hoTarget = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+  window.ffHoOpen = (id) => {
+    if (!id || !id.startsWith('handover-')) return false;
+    let found = null;
+    document.querySelectorAll('.ff-ho').forEach((d) => { if (d.id === id) found = d; });
+    if (!found) return false;
+    document.querySelectorAll('#handovers').forEach((s) => { s.open = true; });
+    found.open = true;
+    requestAnimationFrame(() => found.scrollIntoView({ block: 'start' }));
+    return true;
+  };
+  dash.draw('ho-count', (el) => { const rows = window.ffHoRows(); el.textContent = rows ? rows.length : '—'; });
+  dash.draw('handovers', (el) => {
+    const rows = window.ffHoRows();
+    const d = dash.data('handovers');
+    const wasOpen = new Set();
+    el.querySelectorAll('.ff-ho').forEach((x) => { if (x.open) wasOpen.add(x.id); });
+    el.replaceChildren();
+    if (!rows) { el.textContent = d.status === 'error' ? 'Handovers failed to load.' : '—'; return; }
+    if (!rows.length) { el.textContent = 'No handovers yet.'; return; }
+    const want = hoTarget();
+    for (const r of rows) {
+      const det = document.createElement('details');
+      det.className = 'ff-ho'; det.id = r.id;
+      if (r.id === want) det.dataset.linked = '';
+      if (wasOpen.has(r.id)) det.open = true;
+      const sum = document.createElement('summary');
+      const t = document.createElement('span'); t.className = 'ff-ho-title'; t.textContent = r.title || r.id;
+      const meta = document.createElement('span'); meta.className = 'ff-small';
+      const dt = r.updated_at ? new Date(r.updated_at) : null;
+      meta.textContent = [r.stack, r.role, dt && !isNaN(dt) ? fmt(dt) : ''].filter(Boolean).join(' · ');
+      sum.append(t, meta);
+      const body = document.createElement('div'); body.className = 'ff-ho-body';
+      const idl = document.createElement('div'); idl.className = 'ff-ho-id';
+      const code = document.createElement('span'); code.textContent = r.id;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Copy id';
+      btn.onclick = async () => { try { await navigator.clipboard.writeText(r.id); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Copy blocked'; } setTimeout(() => { btn.textContent = 'Copy id'; }, 1500); };
+      idl.append(code, btn);
+      const txt = document.createElement('div'); txt.className = 'ff-ho-text'; txt.textContent = typeof r.text === 'string' ? r.text : '';
+      body.append(idl, txt);
+      det.append(sum, body);
+      det.addEventListener('toggle', () => { if (det.open) dash.setLink(det.id); });
+      el.append(det);
+    }
+    if (!window.ffHoDone && want) window.ffHoDone = window.ffHoOpen(want);
+  });
+  window.addEventListener('hashchange', () => { window.ffHoOpen(hoTarget()); });
+
+  // PHPUnit repos to scan (data/flaky/repos). Handover links and prompts are computed, never stored.
+  const RG = [['tbd', 'tbd', 'muted'], ['tracked', 'Tracked', 'ok'], ['scan', 'Worth a scan', 'ok'], ['partial', 'Partial', 'warn'], ['to-check', 'To check', 'info'], ['no', 'Checked: no', 'bad'], ['excluded', 'Not scannable', 'muted'], ['not-interested', 'Not interested', 'muted']];
+  const RG_DASHED = ['tbd', 'not-interested'];
+  const RG_CHECKED = ['tracked', 'scan', 'partial', 'no', 'excluded'];
+  const RG_ORDER = RG.map((g) => g[0]);
+  // Fixes column buckets, in display order: [key, stages, label]. Colors in .fx-n[data-b].
+  const FIX_BUCKETS = [
+    ['wip', ['investigating', 'fix-proposed', 'in-review', 'rework'], 'WIP'],
+    ['ready', ['green'], 'PR ready to open'],
+    ['open', ['created', 'commented', 'waiting-for-review'], 'Open PR, not waiting on you'],
+    ['me', ['ci-failed', 'commented-action', 'requested-change'], 'Waiting on you'],
+    ['merged', ['merged', 'already-fixed'], 'Merged'],
+    ['hold', ['maintainer-hold', 'on-hold'], 'On hold'],
+    ['closed', ['rejected', 'dropped'], 'Rejected or dropped'],
+  ];
+  window.ffStageGroup = (s) => { for (const [b, stages] of FIX_BUCKETS) if (stages.includes(s)) return b; return ''; };
+  window.ffRepoGroup = (r) => RG_CHECKED.includes(r.status) ? r.status : (['to-check', 'not-interested'].includes(r.decision) ? r.decision : 'tbd');
+  window.ffRepoRows = () => {
+    const d = dash.data('repos');
+    if (d.status !== 'ok') return null;
+    return d.data.filter((r) => typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo))
+      .sort((a, b) => (RG_ORDER.indexOf(window.ffRepoGroup(a)) - RG_ORDER.indexOf(window.ffRepoGroup(b))) || ((Number(b.stars) || 0) - (Number(a.stars) || 0)));
+  };
+  // Latest handover of a stack: the newest coordinator one, else the newest of any role (single-fix stacks, discovery).
+  window.ffLatestHo = (stack) => {
+    const rows = window.ffHoRows();
+    if (!rows || !stack) return null;
+    const mine = rows.filter((h) => h.stack === stack);
+    return mine.find((h) => h.role === 'coordinator') || mine[0] || null;
+  };
+  window.ffPrompt = (ho, r) => {
+    const role = ho.role || 'coordinator';
+    const extra = ho.stack === 'discovery' ? ' and discovery/README.md' : '';
+    let p = `You are the ${ho.stack} ${role}. Read flaky-kb KNOWLEDGE.md section 0${extra}, then find your handover on the board "Flaky-test fixes" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
+    if (r && !r.fork) {
+      const name = r.repo.split('/')[1];
+      p += ` Before other setup steps, follow flaky-kb discovery/README.md section 5.1 for the fork clfer/${name}-fork and the cloud environment ${name}-fork: I ask you to create that environment; I'll approve the card.`;
+    }
+    return p;
+  };
+  window.ffCopy = async (btn, text, label) => {
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = label; }, 1500); }
+    catch (e) {
+      let ta = btn.parentElement.querySelector('textarea');
+      if (!ta) { ta = document.createElement('textarea'); ta.readOnly = true; btn.parentElement.append(ta); }
+      ta.value = text; ta.focus(); ta.select();
+    }
+  };
+  window.ffRepoDecide = async (id, val) => {
+    let saved = true;
+    try {
+      const db = await claude.use('db');
+      if (!db) throw new Error('no db');
+      await db.doc('data/flaky/repos/' + id).update({ decision: val, decision_at: new Date().toISOString() });
+    } catch (e) { saved = false; }
+    document.querySelectorAll('#repo-unsaved').forEach((p) => { p.hidden = saved; });
+  };
+  // Tabs: Flaky tests / Repos / Handovers / Candidates. Several sections may share one tab (data-tab).
+  const TABS = ['fixes', 'repos', 'handovers', 'candidates'];
+  const TAB_KEY = 'ff-tab';
+  window.ffTab = (t, link) => {
+    if (!TABS.includes(t)) t = 'fixes';
+    document.querySelectorAll('.ff-tab').forEach((s) => { s.hidden = s.dataset.tab !== t; });
+    document.querySelectorAll('.ff-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    try { localStorage.setItem(TAB_KEY, t); } catch (e) {}
+    if (link !== false) dash.setLink('tab-' + t);
+  };
+  document.querySelectorAll('.ff-tabs button').forEach((b) => b.addEventListener('click', () => window.ffTab(b.dataset.tab)));
+  {
+    const h = hoTarget();
+    let t = 'fixes';
+    try { t = localStorage.getItem(TAB_KEY) || t; } catch (e) {}
+    if (h.startsWith('handover-')) t = 'handovers';
+    else if (h.startsWith('tab-')) t = h.slice(4);
+    else if (h.startsWith('rg-')) t = 'repos';
+    else if (h.startsWith('sec-')) t = 'fixes';
+    window.ffTab(t, false);
+    if (h.startsWith('rg-')) requestAnimationFrame(() => window.ffRepoGoTo(h.slice(3)));
+  }
+  window.addEventListener('hashchange', () => {
+    const h = hoTarget();
+    if (!h.startsWith('handover-')) return;
+    window.ffHoDone = false;
+    window.ffTab('handovers', false);
+    requestAnimationFrame(() => { if (window.ffHoOpen(h)) window.ffHoDone = true; });
+  });
+  document.querySelectorAll('#repos').forEach((s) => s.addEventListener('click', (e) => {
+    const b = e.target.closest('.rt-x');
+    if (b) b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+  }));
+  window.ffRepoGoTo = (g) => {
+    document.querySelectorAll('details.rg').forEach((d) => {
+      if (d.dataset.g !== g) return;
+      d.open = true;
+      requestAnimationFrame(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    });
+  };
+  dash.onData(() => {
+    const rows = window.ffRepoRows();
+    document.querySelectorAll('details.rg').forEach((d) => { d.hidden = !rows || !rows.some((r) => window.ffRepoGroup(r) === d.dataset.g); });
+  });
+
+  dash.draw('fix-count', (el) => { const rows = window.ffRows(); el.textContent = rows ? rows.length : '—'; });
+  dash.draw('repo-count', (el) => { const rows = window.ffRepoRows(); el.textContent = rows ? rows.length : '—'; });
+  dash.draw('rg-count', (el) => { const rows = window.ffRepoRows(); el.textContent = rows ? rows.filter((r) => window.ffRepoGroup(r) === el.dataset.g).length : '—'; });
+  dash.draw('repo-groups', (el) => {
+    const rows = window.ffRepoRows();
+    el.replaceChildren();
+    for (const [g, label, tone] of RG) {
+      const n = rows ? rows.filter((r) => window.ffRepoGroup(r) === g).length : null;
+      if (g === 'tbd' && !n) continue;
+      const li = document.createElement('li');
+      const chip = document.createElement(n ? 'a' : 'span'); chip.className = 'ff-chip';
+      if (!n) chip.dataset.empty = '';
+      else { chip.href = '#rg-' + g; chip.onclick = (e) => { e.preventDefault(); window.ffRepoGoTo(g); }; }
+      const pill = document.createElement('span'); pill.className = 'ff-pill'; pill.dataset.tone = tone; pill.textContent = label;
+      if (RG_DASHED.includes(g)) pill.dataset.dashed = '';
+      const c = document.createElement('b'); c.textContent = n == null ? '—' : n;
+      chip.append(pill, c); li.append(chip); el.append(li);
+    }
+  });
+  dash.draw('triage', (el) => {
+    el.replaceChildren();
+    const ho = window.ffLatestHo('discovery');
+    if (!ho) return;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Copy triage prompt';
+    const p = window.ffPrompt(ho, null);
+    btn.onclick = () => window.ffCopy(btn, p, 'Copy triage prompt');
+    el.append(btn);
+  });
+  const RT_COLS = ['Repo', 'Description', 'Stars', 'Contributors', 'Workflows', 'Runner', 'Details', 'Fixes', 'Handover', ''];
+  dash.draw('repo-rows', (tbody) => {
+    tbody.replaceChildren();
+    const rows = window.ffRepoRows();
+    if (!rows) return;
+    const g = tbody.dataset.g;
+    const fx = dash.data('fixes');
+    const fixes = fx.status === 'ok' ? fx.data : [];
+    for (const r of rows.filter((x) => window.ffRepoGroup(x) === g)) {
+      const tr = tbody.insertRow(); tr.dataset.key = r.id;
+      const [cRepo, cDesc, cStars, cContrib, cWf, cRun, cDet, cFix, cHo, cAct] = RT_COLS.map((l) => { const c = tr.insertCell(); if (l) c.dataset.l = l; return c; });
+      cRepo.className = 'rt-repo';
+      const a = document.createElement('a'); a.href = 'https://github.com/' + r.repo; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
+      cRepo.append(a);
+      const clamp = (cell, text, cls, title) => {
+        if (!text) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'rt-x ' + cls; b.title = title;
+        b.setAttribute('aria-expanded', 'false'); b.textContent = text; cell.append(b);
+      };
+      clamp(cDesc, String(r.desc ?? '').trim(), 'rt-desc', 'Show the full description');
+      for (const [c, f] of [[cStars, 'stars'], [cContrib, 'contrib'], [cWf, 'wf']]) { c.className = 'n'; c.textContent = r[f] == null ? '—' : Number(r[f]).toLocaleString('en-US'); }
+      cRun.textContent = r.runner || '—';
+      clamp(cDet, String(r.detail ?? '').trim(), 'rt-det', 'Show the details');
+      const mine = fixes.filter((x) => ((typeof x.repo === 'string' && x.repo) ? x.repo : 'symfony/symfony') === r.repo);
+      const pipe = (r.pipe && typeof r.pipe === 'object') ? r.pipe : null;
+      if (mine.length || pipe) {
+        cFix.className = 'ff-small';
+        const parts = [];
+        const num = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '') ? Number(v) : null;
+        const cells = [
+          ['classify', pipe ? num(pipe.to_classify) : null, 'To classify (latest scan' + (pipe && pipe.at ? ', ' + String(pipe.at) : '') + ')'],
+          ['cand', pipe ? num(pipe.candidates) : null, 'Candidates, no fix record yet (latest scan' + (pipe && pipe.at ? ', ' + String(pipe.at) : '') + ')'],
+          ...FIX_BUCKETS.map(([b, stages, label]) => [b, mine.filter((x) => stages.includes(x.stage)).length, label]),
+        ];
+        cells.forEach(([b, n, label], i) => {
+          if (i) { const sep = document.createElement('span'); sep.className = 'fx-sep'; sep.textContent = ' / '; cFix.append(sep); }
+          const s = document.createElement('span'); s.className = 'fx-n'; s.dataset.b = b; s.textContent = n == null ? '—' : n; s.title = `${label}: ${n == null ? 'not counted yet' : n}`;
+          if (!n) s.dataset.zero = '';
+          cFix.append(s);
+          parts.push(`${n == null ? 'no count' : n} ${label.toLowerCase()}`);
+        });
+        cFix.setAttribute('aria-label', `${mine.length} fixes: ${parts.join(', ')}`);
+      }
+      const ho = window.ffLatestHo(r.stack);
+      if (ho) {
+        cHo.className = 'ff-small';
+        const l = document.createElement('a'); l.href = '#' + encodeURIComponent(ho.id); l.className = 'rt-ho'; l.textContent = ho.id.replace(/^handover-/, '');
+        l.onclick = (e) => {
+          e.preventDefault();
+          try { history.replaceState(null, '', '#' + encodeURIComponent(ho.id)); } catch (x) {}
+          window.ffHoDone = false;
+          window.ffTab('handovers', false);
+          requestAnimationFrame(() => { if (window.ffHoOpen(ho.id)) window.ffHoDone = true; });
+        };
+        cHo.append(l);
+      }
+      const act = document.createElement('div'); act.className = 'ff-act';
+      if (ho && ['tracked', 'scan', 'partial'].includes(g)) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy prompt';
+        const text = window.ffPrompt(ho, r);
+        b.onclick = () => window.ffCopy(b, text, 'Copy prompt');
+        act.append(b);
+      }
+      if (!RG_CHECKED.includes(r.status)) {
+        for (const [to, label] of [['to-check', '→ To check'], ['not-interested', '→ Not interested']]) {
+          if (g === to) continue;
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+          b.onclick = () => { b.disabled = true; window.ffRepoDecide(r.id, to); };
+          act.append(b);
+        }
+      }
+      if (act.childNodes.length) cAct.append(act);
+    }
+  });
+</script>
+<script>
+  // Candidates tab. Three file datasets written by `flaky_scan.py board-files`, each {meta, rows}: candidates (fixer
+  // targets), others (every other backlog entry; others/realsig only counted in meta) and groups (the cards).
+  // The scanner picks each record's [group, subgroup]; the page lists the groups its HTML holds.
+  const CD_DS = ['candidates', 'others', 'groups'];
+  const cdOkRepo = (s) => typeof s === 'string' && /^[\w.-]+\/[\w.-]+$/.test(s);
+  const cdHttps = (u) => typeof u === 'string' && /^https:\/\//.test(u);
+  const cdStr = (v) => (v == null ? '' : String(v));
+  const cdFmt = d3.utcFormat('%Y-%m-%d %H:%M UTC');
+  const cdRows = (id) => {
+    const d = dash.data(id);
+    if (d.status !== 'ok') return null;
+    const v = d.data;
+    return Array.isArray(v) ? v : (v && Array.isArray(v.rows) ? v.rows : []);
+  };
+  const cdMeta = (id, label) => {
+    const d = dash.data(id);
+    if (d.status !== 'ok') return '';
+    const list = Array.isArray(d.meta) ? d.meta : (d.data && Array.isArray(d.data.meta) ? d.data.meta : []);
+    const m = list.find((x) => x && x.label === label);
+    return m ? cdStr(m.value) : '';
+  };
+  const cdFirstOk = () => CD_DS.find((id) => dash.data(id).status === 'ok') || null;
+  const cdByOcc = (a, b) => ((Number(b.occurrences) || 0) - (Number(a.occurrences) || 0)) || cdStr(b.last_seen).localeCompare(cdStr(a.last_seen));
+  const cdHide = (sel, on) => document.querySelectorAll(sel).forEach((x) => { x.hidden = on; });
+  const cdFix = (id) => { const rows = window.ffRows ? window.ffRows() : null; return (rows && id) ? rows.find((x) => x.id === id) || null : null; };
+
+  let cdMemo = null;
+  window.cdModel = () => {
+    const refs = CD_DS.map((id) => dash.data(id).data);
+    if (cdMemo && cdMemo.refs.every((r, i) => r === refs[i])) return cdMemo.m;
+    const cand = cdRows('candidates'), oth = cdRows('others'), grp = cdRows('groups');
+    if (!cand && !oth && !grp) { cdMemo = null; return null; }
+    const known = new Set([...document.querySelectorAll('details.cd-sub')].map((d) => d.dataset.g + '/' + d.dataset.s));
+    const cardG = new Set([...document.querySelectorAll('details.cd-g[data-cards]')].map((d) => d.dataset.g));
+    const recs = new Map(), buckets = new Map(), repoOf = new Map(), cards = new Map();
+    let unknown = 0;
+    for (const r of [...(cand || []), ...(oth || [])]) {
+      if (!r || typeof r !== 'object') continue;
+      const g = Array.isArray(r.group) ? r.group : [];
+      recs.set(cdStr(r.dir) + '\n' + cdStr(r.test) + '#' + cdStr(r.sig), r);
+      if (r.dir && cdOkRepo(r.repo) && !repoOf.has(r.dir)) repoOf.set(r.dir, r.repo);
+      if (cardG.has(g[0])) continue;
+      const k = g[0] + '/' + cdStr(g[1]);
+      if (!known.has(k)) { unknown++; continue; }
+      if (!buckets.has(k)) buckets.set(k, []);
+      buckets.get(k).push(r);
+    }
+    for (const list of buckets.values()) list.sort(cdByOcc);
+    for (const c of grp || []) {
+      if (!c || typeof c !== 'object') continue;
+      const g = Array.isArray(c.group) ? c.group[0] : '';
+      if (!cardG.has(g)) { unknown++; continue; }
+      if (!cards.has(g)) cards.set(g, []);
+      cards.get(g).push(c);
+    }
+    let realsig = [];
+    try { const v = JSON.parse(cdMeta('others', 'realsig_by_dir') || '[]'); if (Array.isArray(v)) realsig = v.filter((x) => x && typeof x === 'object'); } catch (e) { realsig = []; }
+    for (const x of realsig) if (x.dir && cdOkRepo(x.repo) && !repoOf.has(x.dir)) repoOf.set(x.dir, x.repo);
+    const total = cdMeta('others', 'realsig');
+    const realsigTotal = total !== '' && Number.isFinite(Number(total)) ? Number(total) : realsig.reduce((n, x) => n + (Number(x.entries) || 0), 0);
+    const m = { recs, buckets, repoOf, cards, unknown, realsig, realsigTotal, hasOthers: !!oth };
+    cdMemo = { refs, m };
+    return m;
+  };
+  window.cdCount = (m, g, s) => {
+    if (!m) return null;
+    if (m.cards.has(g) || document.querySelector(`details.cd-g[data-cards][data-g="${g}"]`)) return (m.cards.get(g) || []).length;
+    if (g === 'others' && s === 'realsig') return m.hasOthers ? m.realsigTotal : 0;
+    if (s) return (m.buckets.get(g + '/' + s) || []).length;
+    let n = 0;
+    for (const [k, list] of m.buckets) if (k.startsWith(g + '/')) n += list.length;
+    return n + (g === 'others' && m.hasOthers ? m.realsigTotal : 0);
+  };
+  const cdWhere = (m, dir, repo) => {
+    const r = cdOkRepo(repo) ? repo : (m && m.repoOf.get(dir)) || '';
+    return r ? `${r} (${cdStr(dir)})` : cdStr(dir);
+  };
+  // A chip to a fix record of the Flaky tests tab, opening its stage section.
+  const cdBoardChip = (a, id) => {
+    if (!a || !id) return;
+    const rec = cdFix(id);
+    a.hidden = false; a.textContent = id;
+    a.href = rec && rec.stage ? '#sec-' + rec.stage : '#tab-fixes';
+    a.onclick = (e) => { e.preventDefault(); window.ffTab('fixes'); if (rec && rec.stage) window.ffGoTo(rec.stage); };
+  };
+
+  window.cdRow = (r, m) => {
+    const tpl = document.getElementById('cd-row-tpl');
+    if (!tpl || !tpl.content.firstElementChild) return null;
+    const li = tpl.content.firstElementChild.cloneNode(true);
+    const slot = (n) => li.querySelector(`[data-slot="${n}"]`) || document.createElement('span');
+    const t = cdStr(r.test), i = t.lastIndexOf('::');
+    slot('occ').textContent = cdStr(r.occurrences);
+    slot('method').textContent = i < 0 ? t : t.slice(i + 2);
+    slot('cls').textContent = i < 0 ? '' : t.slice(0, i);
+    slot('where').textContent = cdWhere(m, r.dir, r.repo);
+    cdBoardChip(li.querySelector('[data-slot="board"]'), cdStr(r.board));
+    const pr = Number(r.fixed_pr);
+    if (pr > 0 && cdOkRepo(r.repo)) {
+      const a = slot('fixedpr'); a.hidden = false; a.href = `https://github.com/${r.repo}/pull/${pr}`; a.target = '_blank'; a.rel = 'noopener';
+      slot('prnum').textContent = '#' + pr;
+    }
+    slot('last').textContent = cdStr(r.last_seen);
+    if (r.first_seen && r.first_seen !== r.last_seen) { slot('firstwrap').hidden = false; slot('first').textContent = cdStr(r.first_seen); }
+    slot('state').textContent = [r.class, r.status].filter(Boolean).map(cdStr).join(' · ');
+    slot('sig').textContent = cdStr(r.sig);
+    slot('sig').title = 'Failure signature';
+    const jobs = Array.isArray(r.jobs) ? r.jobs.filter((j) => j && typeof j === 'object') : [];
+    const latest = jobs.find((j) => cdStr(j.excerpt).trim());
+    slot('ex').textContent = cdStr(r.notes).trim() || (latest ? cdStr(latest.excerpt).trim() : '') || cdStr(r.reason).trim();
+    if (jobs.length) {
+      slot('jobswrap').hidden = false;
+      slot('njobs').textContent = jobs.length < Number(r.occurrences) ? `${jobs.length} of ${r.occurrences}` : String(jobs.length);
+      const ul = slot('jobs');
+      for (const j of jobs) {
+        const item = document.createElement('li');
+        item.append(`${cdStr(j.date)} · ${cdStr(j.branch)} · `);
+        if (cdHttps(j.url)) { const a = document.createElement('a'); a.href = j.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = cdStr(j.job) || j.url; item.append(a); }
+        else item.append(cdStr(j.job));
+        if (cdStr(j.excerpt).trim()) { const ex = document.createElement('div'); ex.className = 'cd-jex'; ex.textContent = cdStr(j.excerpt).trim(); item.append(ex); }
+        ul.append(item);
+      }
+    }
+    return li;
+  };
+
+  window.cdCard = (c, m, openSet) => {
+    const tpl = document.getElementById('cd-card-tpl');
+    if (!tpl || !tpl.content.firstElementChild) return null;
+    const det = tpl.content.firstElementChild.cloneNode(true);
+    const slot = (n) => det.querySelector(`[data-slot="${n}"]`) || document.createElement('span');
+    const id = cdStr(c.id);
+    det.id = 'cd-card-' + id.replace(/[^\w-]+/g, '-');
+    const rec = cdFix(cdStr(c.board));
+    cdBoardChip(det.querySelector('[data-slot="board"]'), cdStr(c.board));
+    if (rec && rec.stage) { const p = slot('stage'); p.hidden = false; p.textContent = rec.stage; p.dataset.g = window.ffStageGroup(rec.stage); }
+    const members = (Array.isArray(c.members) ? c.members : []).map(cdStr);
+    const first = members.length ? m.recs.get(cdStr(c.dir) + '\n' + members[0]) : null;
+    const firstName = first ? cdStr(first.test).split('::').pop() : '';
+    slot('title').textContent = cdStr(c.title) || (rec && cdStr(rec.test)) || firstName || id;
+    slot('failures').textContent = cdStr(c.failures);
+    slot('entries').textContent = cdStr(c.entries);
+    slot('last').textContent = cdStr(c.last_seen);
+    slot('where').textContent = cdWhere(m, c.dir, c.repo);
+    slot('mech').textContent = cdStr(c.mechanism);
+    const ev = (Array.isArray(c.evidence) ? c.evidence : []).map(cdStr).filter(Boolean);
+    if (ev.length) { slot('evwrap').hidden = false; for (const x of ev) { const li = document.createElement('li'); li.textContent = x; slot('ev').append(li); } }
+    if (cdStr(c.fix_idea).trim()) { slot('fixwrap').hidden = false; slot('fix').textContent = c.fix_idea; }
+    if (cdStr(c.prompt).trim()) {
+      slot('promptwrap').hidden = false; slot('prompt').textContent = c.prompt;
+      const b = slot('copy'), label = b.textContent;
+      b.onclick = () => window.ffCopy(b, c.prompt, label);
+    }
+    const ul = slot('members');
+    let filled = false;
+    const fill = () => {
+      if (filled || !det.open) return;
+      filled = true;
+      const recs = members.map((k) => [k, m.recs.get(cdStr(c.dir) + '\n' + k)]);
+      recs.sort((a, b) => (a[1] && b[1]) ? cdByOcc(a[1], b[1]) : (a[1] ? -1 : b[1] ? 1 : 0));
+      for (const [k, r] of recs) {
+        const li = r ? window.cdRow(r, m) : null;
+        if (li) ul.append(li);
+        else { const x = document.createElement('li'); x.className = 'cd-row ff-test'; x.textContent = k; ul.append(x); }
+      }
+    };
+    if (openSet.has(id)) det.open = true;
+    det.addEventListener('toggle', () => { if (det.open) openSet.add(id); else openSet.delete(id); fill(); });
+    fill();
+    return det;
+  };
+
+  const cdOpenCards = new Set();
+  const cdFilled = new WeakMap();
+  // Row lists are built when their section is open: the closed ones hold most of the backlog.
+  document.querySelectorAll('details.cd-sub').forEach((d) => d.addEventListener('toggle', () => { if (d.open) dash.draw('cd-rows'); }));
+
+  dash.draw('cd-state', () => {
+    const st = CD_DS.map((id) => dash.data(id).status);
+    cdHide('#cd-loading', !st.includes('loading'));
+    cdHide('#cd-missing', !st.some((s) => s !== 'ok' && s !== 'loading'));
+    const src = cdFirstOk();
+    cdHide('#cd-build', !src);
+    cdHide('#cd-sum', !src);
+    const dirty = src ? cdMeta(src, 'dirty') : '';
+    cdHide('#cd-dirty', dirty !== 'true');
+    cdHide('#cd-dirty-unknown', dirty !== 'unknown');
+    const builds = new Set(CD_DS.filter((id) => dash.data(id).status === 'ok').map((id) => cdMeta(id, 'built') + ' ' + cdMeta(id, 'commit')));
+    cdHide('#cd-mixed', builds.size < 2);
+    const m = window.cdModel();
+    cdHide('#cd-unknown', !m || !m.unknown);
+    document.querySelectorAll('details.cd-g, details.cd-sub').forEach((d) => { d.hidden = !m || !window.cdCount(m, d.dataset.g, d.dataset.s); });
+  });
+  dash.draw('cd-missing', (el) => {
+    const bad = CD_DS.map((id) => [id, dash.data(id).status]).filter(([, s]) => s !== 'ok' && s !== 'loading');
+    el.textContent = bad.length ? bad.map(([id, s]) => `${id} (${s === 'missing' ? 'not attached' : s === 'error' ? 'failed to load' : s})`).join(', ') : '—';
+  });
+  dash.draw('cd-built', (el) => {
+    const src = cdFirstOk(), v = src ? cdMeta(src, 'built') : '';
+    const dt = v ? new Date(v) : null;
+    el.textContent = dt && !isNaN(dt) ? cdFmt(dt) : (v || '—');
+  });
+  dash.draw('cd-commit', (el) => {
+    const src = cdFirstOk(), v = src ? cdMeta(src, 'commit') : '';
+    el.textContent = v ? v.slice(0, 12) : '—';
+    el.title = v;
+  });
+  dash.draw('cd-n', (el) => { const rows = cdRows(el.dataset.ds); el.textContent = rows ? rows.length : '—'; });
+  dash.draw('cd-realsig', (el) => { const m = window.cdModel(); el.textContent = m && m.hasOthers ? m.realsigTotal : '—'; });
+  dash.draw('cd-unknown', (el) => { const m = window.cdModel(); el.textContent = m ? m.unknown : '—'; });
+  dash.draw('cd-count', (el) => { const n = window.cdCount(window.cdModel(), el.dataset.g, el.dataset.s); el.textContent = n == null ? '—' : n; });
+  dash.draw('cd-realsig-rows', (tbody) => {
+    tbody.replaceChildren();
+    const m = window.cdModel();
+    if (!m) return;
+    for (const x of m.realsig) {
+      const tr = tbody.insertRow();
+      tr.insertCell().textContent = cdStr(x.dir);
+      tr.insertCell().textContent = cdStr(x.repo);
+      const n = tr.insertCell(); n.className = 'ff-num'; n.textContent = cdStr(x.entries);
+    }
+  });
+  dash.draw('cd-cards', (el) => {
+    const m = window.cdModel();
+    if (!m) { el.replaceChildren(); cdFilled.delete(el); return; }
+    const list = m.cards.get(el.dataset.g) || [], fx = dash.data('fixes').data, was = cdFilled.get(el);
+    if (was && was.list === list && was.fx === fx) return;
+    el.replaceChildren(...list.map((c) => window.cdCard(c, m, cdOpenCards)).filter(Boolean));
+    cdFilled.set(el, { list, fx });
+  });
+  dash.draw('cd-rows', (ul) => {
+    const m = window.cdModel();
+    const sec = ul.closest('details');
+    const rows = m ? m.buckets.get(ul.dataset.g + '/' + ul.dataset.s) || [] : null;
+    if (!rows) { ul.replaceChildren(); cdFilled.delete(ul); return; }
+    if (sec && !sec.open) return;
+    if (cdFilled.get(ul) === rows) return;
+    ul.replaceChildren(...rows.map((r) => window.cdRow(r, m)).filter(Boolean));
+    cdFilled.set(ul, rows);
+  });
+</script>
