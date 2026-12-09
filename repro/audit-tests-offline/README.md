@@ -13,7 +13,7 @@ Both tests call `initTempComposer()` with no `repositories` key. `TestCase::init
 ## Deterministic repro
 `stall_proxy.py` (this directory) is a forward proxy that accepts `CONNECT packagist.org:443` and never answers; every other host is tunnelled through `$UPSTREAM`.
 
-    UPSTREAM=$HTTPS_PROXY python3 -I ../flaky-kb/repro/audit-tests-offline/stall_proxy.py 18080 &
+    UPSTREAM=$HTTPS_PROXY python3 -I ../flaky-kb-clfer/repro/audit-tests-offline/stall_proxy.py 18080 &
     HTTPS_PROXY=http://127.0.0.1:18080 https_proxy=http://127.0.0.1:18080 COMPOSER_ALLOW_SUPERUSER=1 \
       vendor/bin/simple-phpunit tests/Composer/Test/Command/AuditCommandTest.php
 
