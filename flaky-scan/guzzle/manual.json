@@ -1,18 +1,104 @@
 {
+ "GuzzleHttp\\Tests\\Handler\\CurlFactoryTest::testEmitsProgressToFunction#f36fbbd5": {
+  "links": [
+   {
+    "date": "2020-06-28",
+    "matched": "testEmitsProgressToFunction",
+    "number": 2715,
+    "pr": true,
+    "state": "closed",
+    "title": "Update Curl is_resource() to work with PHP 8 CurlHandle and CurlMultiHandle objects"
+   }
+  ]
+ },
+ "GuzzleHttp\\Tests\\Handler\\CurlFactoryTest::testOpensNewConnectionAfterExpectationFailedResponse#4af63f9c": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: PR-own new test on stop-reusing-connections-after-417-{7.18,8.7}; fails every run of 3 commits (push+pull_request) only on Windows PHP 8.0 while the 7 other Windows jobs of each run pass; local_port of 2nd request is -1 (asserted equal to 3rd) = deterministic libcurl/PHP 8.0 Windows behaviour the test assumes, not a race"
+ },
+ "GuzzleHttp\\Tests\\Handler\\CurlFactoryTest::testRejectsManagedProxyAuthorizationContainingNewlinesFromCustomRequest#fb6ed296": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: Build lowest version on expect-417-replay-7.17: lowest guzzlehttp/psr7 Utils::caselessContains() has a string-only signature, CurlFactory.php:485 passes null -> TypeError instead of InvalidArgumentException; push and pull_request runs of the same sha fail identically, dependency-floor incompatibility of the PR code"
+ },
+ "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking#2c6c484c": {
+  "links": [
+   {
+    "date": "2026-10-25",
+    "matched": "testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking",
+    "number": 3994,
+    "pr": true,
+    "state": "closed",
+    "title": "Time only the attach in the ticking delayed request test"
+   }
+  ]
+ },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testNestedRequestDoesNotClearResponseDeadline#7bbd312f": {
   "board": "gz-01",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testNestedRequestDoesNotClearResponseDeadline",
+    "number": 4109,
+    "pr": true,
+    "state": "closed",
+    "title": "Give the header drip deadline tests a real overrun margin"
+   }
+  ],
   "notes": "2026-12-04: same 0.8 s deadline vs 0.8 s drip-timeout-headers block as gz-01 (fails 5/5 with 99 ms ticks); covered by fix-stream-header-deadline-overrun-margin. Run 44330640981 failed on re-run too, so that occurrence may still be branch-local.",
   "owner": "guzzle fixer gz-01",
   "status": "fix-proposed"
  },
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly#c210a822": {
+  "links": [
+   {
+    "date": "2026-07-16",
+    "matched": "testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly",
+    "number": 3892,
+    "pr": true,
+    "state": "closed",
+    "title": "Widen live timeout test margins against runner jitter"
+   },
+   {
+    "date": "2026-07-09",
+    "matched": "testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly",
+    "number": 3818,
+    "pr": true,
+    "state": "closed",
+    "title": "Widen stream handler test timeout margins for slow runners"
+   }
+  ]
+ },
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse#7bbd312f": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: one Windows 8.5 failure (run 47607636920, pull_request) on 9d3290ceed; the push run 47607634058 of the same sha has Windows 8.5 green, so same code failed then passed. Wall-clock 0.5s TIMEOUT vs raw 103 Early Hints then 3000ms stall on a Windows runner (same timing-margin family as gz-01 header-deadline tests); exact mechanism not isolated"
+ },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testTimeoutRejectsResponseWhenHeadersExceedDeadline",
+    "number": 4109,
+    "pr": true,
+    "state": "closed",
+    "title": "Give the header drip deadline tests a real overrun margin"
+   }
+  ],
   "notes": "2026-12-04: test bug: drip-timeout-headers ends its header block 0.8 s after receipt = the 0.8 s deadline; overrun only ms (node ticks can fire ~1 ms early). Repro: 99 ms ticks 10/10. Fix branch fix-stream-header-deadline-overrun-margin (1.2 s raw-parts header block). 7.17 has no such test.",
   "owner": "guzzle fixer gz-01",
   "status": "fix-proposed"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsStreamedResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testTimeoutRejectsStreamedResponseWhenHeadersExceedDeadline",
+    "number": 4109,
+    "pr": true,
+    "state": "closed",
+    "title": "Give the header drip deadline tests a real overrun margin"
+   }
+  ],
   "notes": "2026-12-04: test bug: drip-timeout-headers ends its header block 0.8 s after receipt = the 0.8 s deadline; overrun only ms (node ticks can fire ~1 ms early). Repro: 99 ms ticks 10/10. Fix branch fix-stream-header-deadline-overrun-margin (1.2 s raw-parts header block). 7.17 has no such test.",
   "owner": "guzzle fixer gz-01",
   "status": "fix-proposed"
