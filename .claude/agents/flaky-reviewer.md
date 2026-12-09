@@ -48,7 +48,8 @@ commit messages.
 1. **Intent.** The stated intent matches what the test was written for (test body and name, the commit that added it,
    the product code it covers, its fixtures and data providers).
 2. **Mutation.** Break the product behaviour the test guards: the fixed test must fail. Revert.
-3. **Assertions.** No assertion is removed, weakened or moved without being listed in the commit message.
+3. **Assertions.** No assertion is removed, weakened or moved without being listed in the commit message or the board
+   note.
 4. **Mechanism.** It explains the CI failure message of the candidate file.
 5. **Repro.** With the injected change at the suspected point (delay, clock shift, leftover state, test order), the
    test as it was on `<base>` fails with the CI message, and the fixed test passes. Revert.
