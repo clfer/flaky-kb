@@ -13,7 +13,7 @@
 ## Deterministic repro
 <the injection (patch in this directory), the commands, and the expected result before and after the fix>
 
-    git apply ../flaky-kb/repro/<slug>/<inject>.patch
+    git apply <kb>/repro/<slug>/<inject>.patch
     ./phpunit <TestFile> --filter <method>
 
 Expected: before the fix, N/N fail with `<CI message>`; after it, N/N pass.

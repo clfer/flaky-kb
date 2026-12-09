@@ -24,14 +24,15 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   `php84.sh` mounts the host's `composer` (the standalone phar on the `PATH`), the worktree and its main git
   directory, and runs as the calling user, so files in the worktree stay yours. The `KNOWLEDGE.md` section 2 pitfalls
   about the proxy variables and about root in the container (`chmod 0` tests) do not apply.
-- **Local clones of the `clfer/<repo>-fork` forks** (`KNOWLEDGE.md` "This analysis"), next to the
-  flaky-kb checkout so that its `../flaky-kb/...` paths work, each with the upstream as remote `upstream`:
-  `git clone https://github.com/clfer/<repo>-fork && git -C <repo>-fork remote add upstream https://github.com/<owner>/<repo> && git -C <repo>-fork fetch upstream`.
+- **Local clones of the stacks' forks** (`<fork account>/<repo>-fork`, `KNOWLEDGE.md` "This analysis"), placed so
+  that the analysis checkout is reachable from a fork worktree by the path "This analysis" gives (`<kb>` below), each
+  with the upstream as remote `upstream`:
+  `git clone https://github.com/<fork account>/<repo>-fork && git -C <repo>-fork remote add upstream https://github.com/<owner>/<repo> && git -C <repo>-fork fetch upstream`.
 - **Git identity on fix branches** per `PROTOCOL.md` section 1 step 6a (noreply address, unsigned). A machine's
   global identity and signing may differ, so never rely on them: pass the identity on each commit,
-  `git -c user.name='Clément FERRIER' -c user.email=6459155+clfer@users.noreply.github.com -c commit.gpgsign=false commit …`,
-  or set it once in the fork clone's local config (`git -C <fork> config user.name …`, `user.email …`,
-  `commit.gpgsign false`). The same identity applies to KB commits in flaky-kb.
+  `git -c user.name='<name>' -c user.email=<email> -c commit.gpgsign=false commit …` (the commit identity of
+  `KNOWLEDGE.md` "This analysis"), or set it once in the fork clone's local config (`git -C <fork> config user.name …`,
+  `user.email …`, `commit.gpgsign false`). The same identity applies to KB commits in the analysis repository.
 
 ## 3. Rules that change
 - **One local session per fix, in its own `git worktree`** of the fork clone:
@@ -39,15 +40,15 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   `KNOWLEDGE.md` section 2 "PHP 8.4" from step 3 (`WD=$PWD ../flaky-kb/php84.sh php /usr/local/bin/composer install …`).
   Use `php84.sh` on every branch, not the host PHP. Remove the worktree once the fix is final
   (`git -C <fork> worktree remove ../<fork>-fix-<slug>`); the branch stays.
-- **The session never pushes**, neither the fix branch nor flaky-kb `main`, and never force-pushes. When a push is the
+- **The session never pushes**, neither the fix branch nor the analysis repository's `main`, and never force-pushes. When a push is the
   next step, it hands the user the exact command in a `bash` block, e.g.
-  `git -C <worktree> push -u origin fix-<slug>` or `git -C <flaky-kb> pull --rebase origin main && git -C <flaky-kb> push origin main`.
+  `git -C <worktree> push -u origin fix-<slug>` or `git -C <kb> pull --rebase origin main && git -C <kb> push origin main`.
   Commits stay local until the user pushes: a claim or a `manual.json` change is visible to other sessions only once
   pushed, so the board record is the claim (`PROTOCOL.md` section 1 step 1).
-- **Handovers stay board documents** in `data/flaky/sessions`, with the same naming as cloud (`KNOWLEDGE.md`
+- **Handovers stay board documents** in `data/flaky/sessions`, with the same naming as cloud (`PROTOCOL.md`
   section 0, "Handover naming"), never local files only: a cloud session must be able to take over.
 - **Board tools:** the claude-artifacts tools instead of ArtifactData. Find the board with `list_artifacts`
-  (`query: "Flaky-test fixes"`) and use its slug; never write it in this repository. `get` → `db_get`
+  (`query`: the board title, `KNOWLEDGE.md` "This analysis") and use its slug; never write it in this repository. `get` → `db_get`
   (`path: "data/flaky/fixes/fix-NN"`); `query` → `db_query` (`where` as a list of `{field, op, value}`, `orderBy`);
   `list` → `db_list`; `set` / `update` / `batch` → `db_write` with one or several `ops` (`ifVersion` = the version
   read; several ops commit all or none); `str_replace` → `db_str_replace`. There is no `out_dir`: query with a
@@ -61,15 +62,15 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   environment, `add_repo` or `permission_mode` rule of `PROTOCOL.md` section 0 "Starting sessions" applies.
 - **Do not apply locally:** cloud environments and their sync (`env/`, "Lazy sync of Part 1"), `add_repo` approvals,
   the session proxy and blocked hosts, the CA bundle, the GitHub connector workarounds of section 0 "Lessons".
-- **Tool output to a file, then `tail`/`grep` it** (phpunit, composer, docker, CI logs), as in `KNOWLEDGE.md`
+- **Tool output to a file, then `tail`/`grep` it** (phpunit, composer, docker, CI logs), as in `PROTOCOL.md`
   section 0 "Token cost" rule 3; write it outside the worktree (e.g. under `/tmp`).
 
 ## 4. Moving a fix between local and cloud
 The state that moves is the board record (stage, `fix_branch`, `note`), the latest handover document and the pushed
 fix branch; nothing else.
 - **Local → cloud:** commit on the fix branch, record the state on the board and write the handover; the user pushes
-  the fix branch and flaky-kb `main` (commands from the session). The cloud session fetches `fix-<slug>` from the fork
+  the fix branch and the analysis repository's `main` (commands from the session). The cloud session fetches `fix-<slug>` from the fork
   and follows the handover.
 - **Cloud → local:** the cloud session pushes its fix branch and writes its handover. Locally:
   `git -C <fork> fetch origin && git -C <fork> worktree add ../<fork>-fix-<slug> fix-<slug>`, then
-  `git -C <flaky-kb> pull --rebase origin main`, then the handover.
+  `git -C <kb> pull --rebase origin main`, then the handover.

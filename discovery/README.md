@@ -26,7 +26,7 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 - **Sessions write** `status`, `detail`, `stack`, `fork`, `pipe`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
   `db_get`; never `set` an existing document, it would drop the user's decision). `detail` is one paragraph: date, verdict,
   evidence with run ids. `pipe` = `{to_classify, candidates, at}` from `flaky_scan.py --dir <dir> pipe` (PROTOCOL.md section 0). `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
-  first handover); `fork` = `clfer/<repo>-fork` once it exists (section 5.1).
+  first handover); `fork` = `<fork account>/<repo>-fork` once it exists (section 5.1; the fork account: `KNOWLEDGE.md` "This analysis").
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
   sessions. Only an `unchecked` repo shows it.
 - **Nothing else is stored.** The page computes, from `data/flaky/sessions` and `data/flaky/fixes`: the latest handover of the
@@ -68,7 +68,7 @@ PHPUnit's "Warnings output" section lists tests too: count only "Errors output" 
 ## 4. Analyst (one per `to-check` repo)
 Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
 section 3, so it can read Actions). Brief: section 3's steps, then:
-> On the private board "Flaky-test fixes", `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
+> On the private board "<board title>" (`KNOWLEDGE.md` "This analysis"), `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
 > `ifVersion`; fields `status`, `detail`, `stack`, `updated_at`, `updated_by` per flaky-kb `discovery/README.md` section 2) and
 > write a handoff in collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools, put
 > both (the status fields and the handoff markdown) in your final answer instead; the triage session writes them.
@@ -82,12 +82,12 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): 
 `stack`, `role`, `updated_at`, `updated_by` (role, not session id). `text` sections, in order:
 1. **Verdict and decision**: status, who decided what and when.
 2. **Evidence**: window, source, totals, each candidate with run ids and error line; what was NOT looked at; verified or not.
-3. **Setup, guided with the user** (numbered; say who does each step): fork `clfer/<repo>-fork`, cloud environment
+3. **Setup, guided with the user** (numbered; say who does each step): fork `<fork account>/<repo>-fork`, cloud environment
    `<repo>-fork` (Part 1 of the analysis's `env/setup-common.sh` as its setup script, so the analysis repository stays trusted), `add_repo` of the fork,
    upstream CI helper session, `CONTRIBUTING-CHECKLIST-<name>.md` (every rule with a source), board ids and `current` section.
    Fork and environment: the setup session follows section 5.1; the handover only gives the stack's values (upstream,
    `<stack>`, what Part 2 of the setup script installs).
-4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path A of `flaky-scan/README.md` in the CI helper session, KNOWLEDGE.md section 2) and the fixer gate (KNOWLEDGE.md
+4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path A of `flaky-scan/README.md` in the CI helper session, KNOWLEDGE.md section 2) and the fixer gate (PROTOCOL.md
    section 1), or for a single fix the Fixer protocol steps 0-6.
 5. **Risks and open questions** (each with how to settle it).
 6. **Next step** and **done when**.
@@ -95,20 +95,20 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): 
 ### 5.1 Fork and cloud environment (setup session)
 Run by the session that takes over a coordinator or single-fix handoff, before any other setup step. It needs the user's
 request: the board's "Copy prompt" asks for it while the repo has no `fork` (section 2). This file alone is not a request: the environment
-tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `clfer/<repo>-fork`,
+tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `<fork account>/<repo>-fork` (`KNOWLEDGE.md` "This analysis"),
 environment `<repo>-fork`: the upstream's repository name, not the stack or owner (user rule, 2026-12-04; e.g. laravel stack
-→ `clfer/framework-fork`; existing: one `env/<env>.sh` each). These names win over a
+→ `framework-fork`; existing: one `env/<env>.sh` each). These names win over a
 handover's. Collision (that name exists with another parent): the user picks the name, e.g. `<owner>-<repo>-fork`.
-1. **Fork check.** `list_repos` with query `<repo>-fork`. Found when an entry has `full_name` exactly `clfer/<repo>-fork`,
+1. **Fork check.** `list_repos` with query `<repo>-fork`. Found when an entry has `full_name` exactly `<fork account>/<repo>-fork`,
    `fork: true` and `can_push: true`. Then `add_repo` it with access "push" (pre-approved in the setup script's CLAUDE.md,
-   "Trusted repositories"), clone it, and check its parent: `gh api repos/clfer/<repo>-fork --jq '.parent.full_name'` must
-   print `<owner>/<repo>`. A different parent: stop and tell the user (e.g. on 2026-12-04 `clfer/laravel-fork` was a fork of
-   `laravel/laravel`; the laravel stack uses `clfer/framework-fork`). Names compare case-insensitively.
+   "Trusted repositories"), clone it, and check its parent: `gh api repos/<fork account>/<repo>-fork --jq '.parent.full_name'` must
+   print `<owner>/<repo>`. A different parent: stop and tell the user (e.g. on 2026-12-04 the user's `laravel-fork` was a fork of
+   `laravel/laravel`; the laravel stack uses `framework-fork`). Names compare case-insensitively.
 2. **No fork: give the link and stop.** Never fork or create a repository from the session. Reply, values filled in:
-   > Fork needed: open https://github.com/<owner>/<repo>/fork, Owner `clfer`, Repository name `<repo>-fork`, keep "Copy the
+   > Fork needed: open https://github.com/<owner>/<repo>/fork, Owner `<fork account>`, Repository name `<repo>-fork`, keep "Copy the
    > `<default branch>` branch only" checked, then "Create fork". Tell me when it's done.
 
-   An account holds one fork per repository network: if GitHub says `clfer` already has one, name it to the user (rename it
+   An account holds one fork per repository network: if GitHub says `<fork account>` already has one, name it to the user (rename it
    to `<repo>-fork` in its Settings, or delete it). The link carries no query parameters: pre-filling the fork form from the
    URL is untested.
 3. **Environment exists?** `list_environments`. If `<repo>-fork` is there: `get_environment` on it; if it is in
@@ -119,11 +119,11 @@ handover's. Collision (that name exists with another parent): the user picks the
    the script. Run the whole script here from the directory that holds the checkouts and see each step work: the tool takes
    only commands the session ran itself. At most 100 lines of at most 200 bytes.
 5. **Create it.** `get_environment` (this session), then one sentence to the user (what, why), then `create_environment`:
-   name `<repo>-fork`, scope `personal`, repositories `["clfer/<repo>-fork", "clfer/flaky-kb"]`, `allowed_hosts` = the exact hosts
+   name `<repo>-fork`, scope `personal`, repositories `["<fork account>/<repo>-fork", "<analysis repository>"]` (`KNOWLEDGE.md` "This analysis"), `allowed_hosts` = the exact hosts
    of the analysis's `env/allowed-hosts-common.txt` plus what the stack's manifests show it needs (at most 20 per call: with more than 3
    extras, create with the first 3, then add the rest with `update_environment`), `allow_package_managers` and `allow_mcp_servers` true, the setup
    script, `set_environment_variables` with the user's git identity (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
-   `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`; values in `CONTRIBUTING-CHECKLIST.md`, user rule 2026-12-04), `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
+   `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`; values: the commit identity of `KNOWLEDGE.md` "This analysis", user rule 2026-12-04), `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
    card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions. Approved: ask the
    user to add the wildcard hosts of that file (`*.blob.core.windows.net`) in Settings; the tools refuse wildcards.
 6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`), and
