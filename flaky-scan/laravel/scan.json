@@ -46,16 +46,13 @@
  "repo": "laravel/framework",
  "since": "2026-09-04",
  "source": "mcp",
- "until": "2026-12-04",
+ "until": "2026-12-09",
  "workflows": [
   "databases.yml",
   "facades.yml",
-  "integration-tests.yml",
   "queues.yml",
   "redis.yml",
   "static-analysis.yml",
-  "tests.yml",
-  "unit-tests.yml",
-  "windows.yml"
+  "tests.yml"
  ]
 }
