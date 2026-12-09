@@ -10,7 +10,7 @@
  ],
  "since": "2026-08-31",
  "source": "mcp",
- "until": "2026-11-30",
+ "until": "2026-12-09",
  "workflows": [
   "integration-tests.yml",
   "unit-tests.yml",
