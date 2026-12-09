@@ -24,7 +24,7 @@ The **GitHub connector** (`mcp__github__*` tools) is not behind that gate: it re
 - Otherwise (the usual case): run the script first (fallback mode: state, draft, head, `activity_since`). Then, **only** for records whose line has `state` `open` and (`checks: "unknown"` or `activity_since: true`), read the PR with `mcp__github__pull_request_read` (`owner`, `repo`, `pullNumber`) and build the missing fields yourself:
   - `checks`: method `get_check_runs` with `perPage: 100` (page 2 if `total_count` > 100) plus `get_status` (ignore it when `total_count` is 0). A run not `completed` is pending; conclusion `failure`, `timed_out`, `cancelled`, `action_required`, `startup_failure` or `stale` is a failure; a status `pending` is pending, other non-`success` states are failures. None at all → `none`.
   - `new`: methods `get_reviews`, `get_comments` and `get_review_comments` (`perPage: 100`), keeping only items dated after `since` (`submitted_at` / `created_at`). Drop bots: logins ending in `[bot]`, `carsonbot`, `symfony-bot`. Mark the PR author's own as `author: true`.
-  - The connector has **no timeline** (draft/ready, labels, review requests, pushes). Our PRs are never opened as draft (KB "PR stages"), so `draft: true` on an open PR means a maintainer drafted it, unless an `author: true` entry in `new` says the user did it.
+  - The connector has **no timeline** (draft/ready, labels, review requests, pushes). Whether our PRs open as drafts: `KNOWLEDGE.md` section 5. When they never do, `draft: true` on an open PR means a maintainer drafted it, unless an `author: true` entry in `new` says the user did it; when they do, a draft is the author's unless a non-author `convert_to_draft` shows otherwise.
   - The connector is read-only for this skill: never call its write tools (create, comment, review, merge, update).
 - If a connector call fails, keep the fallback line and list the id under `checks unknown` / `activity unread`. The old route (one Haiku sub-session per upstream repo with `source_url` = that repo, running the script there) still works but is no longer needed.
 
@@ -48,7 +48,7 @@ The **GitHub connector** (`mcp__github__*` tools) is not behind that gate: it re
    | `state` `none` otherwise (no PR yet) | nothing |
    | `state` `unknown` (API and search both failed) | nothing; list the id under `checks unknown` |
 
-   A draft by the author (not by a maintainer) is never written as a stage: report it.
+   A draft by the author (not by a maintainer): when `KNOWLEDGE.md` section 5 says our PRs open as drafts, write the stage and summary it gives for one; otherwise write no stage and report it.
    **Judge only from `new`** (activity after the record's `pr_checked_at`, oldest first, comment text included); never re-judge older activity, which the current `summary` already covers. In `new`:
    - a review `CHANGES_REQUESTED` → `stage: requested-change`;
    - a human comment that asks for a change or a decision from us → `stage: commented-action`;
