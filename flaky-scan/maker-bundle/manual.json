@@ -1,4 +1,16 @@
 {
+ "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testGetTemplateOverridePath#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: PR feature/template-overrides: new test expects a backslash path, got forward slashes on Windows (D:\\a\\...\\tests/tmp/... vs D:/a/...); deterministic path-separator bug of the PR's tests (jobs 130175288615, 130457520325)."
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveBundleTemplatePath#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: PR feature/template-overrides: new test expects a backslash path, got forward slashes on Windows (D:\\a\\...\\tests/tmp/... vs D:/a/...); deterministic path-separator bug of the PR's tests (jobs 130175288615, 130457520325)."
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testResolveMakerTemplatePath#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: PR feature/template-overrides: new test expects a backslash path, got forward slashes on Windows (D:\\a\\...\\tests/tmp/... vs D:/a/...); deterministic path-separator bug of the PR's tests (jobs 130175288615, 130457520325)."
+ },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_non_interactively#dcedfc4c": {
   "board": "mb-01",
   "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
@@ -7,6 +19,16 @@
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeScheduleTest::testExecute@it_generates_a_schedule_select_empty#6258af3a": {
   "board": "mb-01",
+  "links": [
+   {
+    "date": "2026-08-17",
+    "matched": "testExecute@it_generates_a_schedule_select_empty",
+    "number": 1804,
+    "pr": true,
+    "state": "closed",
+    "title": "Remove the PHP CS Fixer integration"
+   }
+  ],
   "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "owner": "mb-01-fixer",
   "status": "fix-proposed"
@@ -61,6 +83,16 @@
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Maker\\MakeWebhookTest::testExecute@it_rejects_an_invalid_webhook_name_non_interactively#63eaee65": {
   "board": "mb-01",
+  "links": [
+   {
+    "date": "2026-12-01",
+    "matched": "testExecute@it_rejects_an_invalid_webhook_name_non_interactively",
+    "number": 1891,
+    "pr": true,
+    "state": "closed",
+    "title": "[make:webhook] Fix the test that rejects an invalid name"
+   }
+  ],
   "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "owner": "mb-01-fixer",
   "status": "fix-proposed"
@@ -70,5 +102,13 @@
   "notes": "Test bug: maker runs composer require (webhook/scheduler/security-bundle) inside the 30 s maker process. Injected composer delay: +25 s pass, +28/+40 s fail with the CI message. Fix: addExtraDependencies in the tests (scheduler with messenger). Branch fix-maker-tests-preinstall-dependencies (clfer/maker-bundle-fork).",
   "owner": "mb-01-fixer",
   "status": "fix-proposed"
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\ClassSourceManipulatorTest::testAddEntityField@entity_add_object#9388e36c": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: 1.x schedule, same sha 713997f03b green on the other nightly runs 11-20..30. Failed run (45729231633) locked doctrine/orm 3.0.0 + doctrine-bundle 2.14.0 + symfony 7.4.23, green run 45917164168 (job 140239046665) locked orm 2.17.0 + bundle 2.11.0 + 7.4.24: unpinned lowest-deps resolution flips between nights, and test picks legacy fixture via !class_exists(FieldMapping) which mismatches on orm 3.0.0 (expects 'object', gets Types::OBJECT)."
+ },
+ "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\ClassSourceManipulatorTest::testAddOneToManyRelation@one_to_many_no_duplicate_grouped_use#348c6613": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: PR entity-grouped-use adds the data set without tests/Util/fixtures/add_one_to_many_relation/legacy/User_with_grouped_use_statements.php, missing on the legacy (ORM 2) lowest-deps job (job 120739796383); deterministic, PR's own."
  }
 }

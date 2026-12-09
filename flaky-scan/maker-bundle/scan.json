@@ -41,7 +41,7 @@
  "repo": "symfony/maker-bundle",
  "since": "2026-05-28",
  "source": "mcp",
- "until": "2026-11-29",
+ "until": "2026-12-09",
  "workflows": [
   "ci-linux.yaml",
   "ci-static-analysis.yaml",
