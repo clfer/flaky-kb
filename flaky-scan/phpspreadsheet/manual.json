@@ -94,5 +94,41 @@
     "title": "PhpUnit 10 Compatibility Part 1"
    }
   ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Ods\\Issue804Test::testPreliminaries#154b75b2": {
+  "links": [
+   {
+    "date": "2026-11-07",
+    "matched": "testPreliminaries",
+    "number": 5097,
+    "pr": true,
+    "state": "closed",
+    "title": "Shift other-sheet references in shared formulas"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Xlsx\\Issue2542Test::testPreliminaries#cdc05164": {
+  "links": [
+   {
+    "date": "2026-11-07",
+    "matched": "testPreliminaries",
+    "number": 5097,
+    "pr": true,
+    "state": "closed",
+    "title": "Shift other-sheet references in shared formulas"
+   }
+  ]
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Xlsx\\Issue3435Test::testPreliminaries#7c11d0db": {
+  "links": [
+   {
+    "date": "2026-11-07",
+    "matched": "testPreliminaries",
+    "number": 5097,
+    "pr": true,
+    "state": "closed",
+    "title": "Shift other-sheet references in shared formulas"
+   }
+  ]
  }
 }
