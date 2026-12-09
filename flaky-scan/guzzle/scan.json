@@ -50,7 +50,7 @@
  "repo": "guzzle/guzzle",
  "since": "2026-09-05",
  "source": "gh",
- "until": "2026-12-04",
+ "until": "2026-12-09",
  "workflows": [
   "ci.yml"
  ]
