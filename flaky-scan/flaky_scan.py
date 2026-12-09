@@ -2219,12 +2219,34 @@ def state_dirs():
                   if os.path.basename(os.path.dirname(x)) != "selftest")
 
 
+def build_provenance(dirs):
+    """(commit, dirty) of the scanned state dirs: HEAD of the script's repository, and "true" when a tracked or
+    untracked file under the dirs differs from it ("unknown" when git cannot tell, e.g. a dir outside the repo)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    def git(*a):
+        r = subprocess.run(["git", "-C", here, *a], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+    commit = (git("rev-parse", "HEAD") or "").strip()
+    status = git("status", "--porcelain", "--untracked-files=all", "--", *[os.path.abspath(d) for d in dirs])
+    return commit, "unknown" if status is None else "true" if status.strip() else "false"
+
+
+def write_dataset(path, recs, meta):
+    """A Dashboard file dataset: {"meta": [{label, value}], "rows": [...]}, one record per line."""
+    with open(path, "w", encoding="utf-8") as f:
+        f.write('{"meta": ' + json.dumps(meta, ensure_ascii=False) + ',\n"rows": [\n'
+                + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in recs) + "\n]}\n")
+
+
 def cmd_board_files(args):
     """The board's Candidates tab files for several state directories: out/candidates/{candidates,others,groups}.json
-    of each, merged into one set in --out. Each record and card gets `dir` (the directory's name) and each card's
-    `id` becomes `<dir>/<id>`; records keep their `repo`. Directories in the order given, records in their file order."""
+    of each, merged into one set in --out, each as {"meta", "rows"} (write_dataset). Each record and card gets `dir`
+    (the directory's name) and each card's `id` becomes `<dir>/<id>`; records keep their `repo`. Others of subgroup
+    others/realsig are not written as rows: others.json's meta counts them per dir and repo. Directories in the order
+    given, records in their file order."""
     dirs = args.dirs or state_dirs()
     merged = {n: [] for n in BOARD_FILES}
+    realsig = {}
     for d in dirs:
         name = os.path.basename(os.path.normpath(d))
         src = os.path.join(d, "out", "candidates")
@@ -2234,15 +2256,28 @@ def cmd_board_files(args):
                      f"`python3 flaky_scan.py --dir {d} all` first")
         for n in BOARD_FILES:
             for r in jload(os.path.join(src, n), []) or []:
+                if n == "others.json" and r.get("group") == ["others", "realsig"]:
+                    realsig[(name, r.get("repo") or "")] = realsig.get((name, r.get("repo") or ""), 0) + 1
+                    continue
                 r = dict(r, dir=name)
                 if n == "groups.json":
                     r["id"] = f"{name}/{r['id']}"
                 merged[n].append(r)
+    commit, dirty = build_provenance(dirs)
+    built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "board")
     os.makedirs(out, exist_ok=True)
     for n in BOARD_FILES:
-        write_records(os.path.join(out, n), merged[n])
-        print(f"{os.path.join(out, n)}: {len(merged[n])} records", file=sys.stderr)
+        meta = [{"label": "commit", "value": commit}, {"label": "dirty", "value": dirty},
+                {"label": "built", "value": built}, {"label": "records", "value": str(len(merged[n]))}]
+        if n == "others.json":
+            meta += [{"label": "realsig", "value": str(sum(realsig.values()))},
+                     {"label": "realsig_by_dir", "type": "code", "lang": "json", "value": json.dumps(
+                         [{"dir": k[0], "repo": k[1], "entries": v} for k, v in realsig.items()])}]
+        write_dataset(os.path.join(out, n), merged[n], meta)
+        print(f"{os.path.join(out, n)}: {len(merged[n])} records"
+              + (f", {sum(realsig.values())} others/realsig entries counted in meta" if n == "others.json" else ""),
+              file=sys.stderr)
 
 
 def cmd_pipe(args):
@@ -2704,16 +2739,21 @@ def cmd_selftest(args):
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
-    # board-files: two state dirs merged; a dir with no out/candidates files is refused with the command to run
+    # board-files: two state dirs merged; others/realsig counted in meta, not written as rows; a dir with no
+    # out/candidates files is refused with the command to run
     with tempfile.TemporaryDirectory() as fx:
-        for name, repo in (("one", "a/one"), ("two", "b/two")):
+        for name, repo, nreal in (("one", "a/one", 2), ("two", "b/two", 0)):
             os.makedirs(os.path.join(fx, name, "out", "candidates"))
+            real = [{"repo": repo, "test": f"{name}::r{i}", "sig": "s", "group": ["others", "realsig"]} for i in range(nreal)]
             for n, recs in (("candidates.json", [{"repo": repo, "test": f"{name}::t", "sig": "s"}]),
-                            ("others.json", [{"repo": repo, "test": f"{name}::u", "sig": "s"}, {"repo": repo, "test": f"{name}::v", "sig": "s"}]),
+                            ("others.json", [{"repo": repo, "test": f"{name}::u", "sig": "s", "group": ["others", "cisig"]},
+                                             *real, {"repo": repo, "test": f"{name}::v", "sig": "s"}]),
                             ("groups.json", [{"id": "fix-1", "members": [f"{name}::t#s"]}])):
                 write_records(os.path.join(fx, name, "out", "candidates", n), recs)
         cmd_board_files(argparse.Namespace(dirs=[os.path.join(fx, "one"), os.path.join(fx, "two")], out=os.path.join(fx, "board")))
-        bf = {n: jload(os.path.join(fx, "board", n)) for n in BOARD_FILES}
+        bfile = {n: jload(os.path.join(fx, "board", n)) for n in BOARD_FILES}
+        bf = {n: f["rows"] for n, f in bfile.items()}
+        bmeta = {n: {m["label"]: m["value"] for m in f["meta"]} for n, f in bfile.items()}
         os.makedirs(os.path.join(fx, "three"))
         try:
             cmd_board_files(argparse.Namespace(dirs=[os.path.join(fx, "three")], out=os.path.join(fx, "board3")))
@@ -2725,6 +2765,14 @@ def cmd_selftest(args):
         "every record names its dir": [r["dir"] for r in bf["others.json"]] == ["one", "one", "two", "two"],
         "records keep their repo": [r["repo"] for r in bf["candidates.json"]] == ["a/one", "b/two"],
         "card ids get the dir": [g["id"] for g in bf["groups.json"]] == ["one/fix-1", "two/fix-1"],
+        "realsig not written as rows": not any(r.get("group") == ["others", "realsig"] for r in bf["others.json"]),
+        "meta keys on every file": all(set(m) >= {"commit", "dirty", "built", "records"} for m in bmeta.values()),
+        "meta records are the row counts": [bmeta[n]["records"] for n in BOARD_FILES] == ["2", "4", "2"],
+        "built is UTC ISO": bool(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", bmeta["others.json"]["built"])),
+        "dirty unknown outside the repo": bmeta["others.json"]["dirty"] == "unknown",
+        "realsig counted per dir and repo": bmeta["others.json"].get("realsig") == "2" and json.loads(
+            bmeta["others.json"].get("realsig_by_dir", "null")) == [{"dir": "one", "repo": "a/one", "entries": 2}],
+        "realsig only on others": "realsig" not in bmeta["candidates.json"] and "realsig" not in bmeta["groups.json"],
         "missing files name the dir and the all command": bool(bf_missing) and "three" in bf_missing and " all`" in bf_missing,
     }
     cases = dict(cases, board_files=None)
