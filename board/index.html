@@ -1137,6 +1137,7 @@
   const cdStr = (v) => (v == null ? '' : String(v));
   // The type hands a file row's nested arrays (group, jobs, members, evidence) to the page as JSON text.
   const cdList = (v) => { if (Array.isArray(v)) return v; if (typeof v !== 'string' || !v.startsWith('[')) return []; try { const x = JSON.parse(v); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+  const cdDirs = (x) => { const l = cdList(x.dirs).map(cdStr).filter(Boolean); return l.length ? l : [cdStr(x.dir)]; };
   const cdFmt = d3.utcFormat('%Y-%m-%d %H:%M UTC');
   const cdRows = (id) => {
     const d = dash.data(id);
@@ -1169,8 +1170,11 @@
     for (const r of [...(cand || []), ...(oth || [])]) {
       if (!r || typeof r !== 'object') continue;
       const g = cdList(r.group);
-      recs.set(cdStr(r.dir) + '\n' + cdStr(r.test) + '#' + cdStr(r.sig), r);
-      if (r.dir && cdOkRepo(r.repo) && !repoOf.has(r.dir)) repoOf.set(r.dir, r.repo);
+      // A signature seen in several state dirs of one repo is one record (board-files), found from each of its dirs.
+      for (const d of cdDirs(r)) {
+        recs.set(d + '\n' + cdStr(r.test) + '#' + cdStr(r.sig), r);
+        if (d && cdOkRepo(r.repo) && !repoOf.has(d)) repoOf.set(d, r.repo);
+      }
       if (cardG.has(g[0])) continue;
       const k = g[0] + '/' + cdStr(g[1]);
       if (!known.has(k)) { unknown++; continue; }
@@ -1203,9 +1207,10 @@
     for (const [k, list] of m.buckets) if (k.startsWith(g + '/')) n += list.length;
     return n + (g === 'others' && m.hasOthers ? m.realsigTotal : 0);
   };
-  const cdWhere = (m, dir, repo) => {
-    const r = cdOkRepo(repo) ? repo : (m && m.repoOf.get(dir)) || '';
-    return r ? `${r} (${cdStr(dir)})` : cdStr(dir);
+  const cdWhere = (m, x) => {
+    const dir = cdStr(x.dir), r = cdOkRepo(x.repo) ? x.repo : (m && m.repoOf.get(dir)) || '';
+    const label = cdDirs(x).join(' + ');
+    return r ? `${r} (${label})` : label;
   };
   // A chip to a fix record of the Flaky tests tab, opening its stage section.
   const cdBoardChip = (a, id) => {
@@ -1225,7 +1230,7 @@
     slot('occ').textContent = cdStr(r.occurrences);
     slot('method').textContent = i < 0 ? t : t.slice(i + 2);
     slot('cls').textContent = i < 0 ? '' : t.slice(0, i);
-    slot('where').textContent = cdWhere(m, r.dir, r.repo);
+    slot('where').textContent = cdWhere(m, r);
     cdBoardChip(li.querySelector('[data-slot="board"]'), cdStr(r.board));
     const pr = Number(r.fixed_pr);
     if (pr > 0 && cdOkRepo(r.repo)) {
@@ -1234,7 +1239,7 @@
     }
     slot('last').textContent = cdStr(r.last_seen);
     if (r.first_seen && r.first_seen !== r.last_seen) { slot('firstwrap').hidden = false; slot('first').textContent = cdStr(r.first_seen); }
-    slot('state').textContent = [r.class, r.status].filter(Boolean).map(cdStr).join(' · ');
+    slot('state').textContent = [r.class, r.status].filter(Boolean).map(cdStr).join(' · ') + (cdStr(r.inherited) ? ` (decided in ${cdStr(r.inherited)})` : '');
     slot('sig').textContent = cdStr(r.sig);
     slot('sig').title = 'Failure signature';
     const jobs = cdList(r.jobs).filter((j) => j && typeof j === 'object');
@@ -1267,13 +1272,14 @@
     cdBoardChip(det.querySelector('[data-slot="board"]'), cdStr(c.board));
     if (rec && rec.stage) { const p = slot('stage'); p.hidden = false; p.textContent = rec.stage; p.dataset.g = window.ffStageGroup(rec.stage); }
     const members = cdList(c.members).map(cdStr);
-    const first = members.length ? m.recs.get(cdStr(c.dir) + '\n' + members[0]) : null;
+    const recOf = (k) => cdDirs(c).map((d) => m.recs.get(d + '\n' + k)).find(Boolean) || null;
+    const first = members.length ? recOf(members[0]) : null;
     const firstName = first ? cdStr(first.test).split('::').pop() : '';
     slot('title').textContent = cdStr(c.title) || (rec && cdStr(rec.test)) || firstName || id;
     slot('failures').textContent = cdStr(c.failures);
     slot('entries').textContent = cdStr(c.entries);
     slot('last').textContent = cdStr(c.last_seen);
-    slot('where').textContent = cdWhere(m, c.dir, c.repo);
+    slot('where').textContent = cdWhere(m, c);
     slot('mech').textContent = cdStr(c.mechanism);
     const ev = cdList(c.evidence).map(cdStr).filter(Boolean);
     if (ev.length) { slot('evwrap').hidden = false; for (const x of ev) { const li = document.createElement('li'); li.textContent = x; slot('ev').append(li); } }
@@ -1288,7 +1294,7 @@
     const fill = () => {
       if (filled || !det.open) return;
       filled = true;
-      const recs = members.map((k) => [k, m.recs.get(cdStr(c.dir) + '\n' + k)]);
+      const recs = members.map((k) => [k, recOf(k)]);
       recs.sort((a, b) => (a[1] && b[1]) ? cdByOcc(a[1], b[1]) : (a[1] ? -1 : b[1] ? 1 : 0));
       for (const [k, r] of recs) {
         const li = r ? window.cdRow(r, m) : null;

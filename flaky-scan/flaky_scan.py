@@ -78,6 +78,14 @@ MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": []}
 # causes.json (committed, per state directory): cause slug -> CAUSE_FIELDS. A flaky entry names its cause in
 # manual.json (`annotate --cause`); the board's Candidates tab shows one card per cause (groups.json, `candidates`).
 CAUSE_SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
+# scan.json "inherit_decisions_from": a sibling state directory of the same repository whose human decisions this one
+# takes (pr/ names "symfony": the same test#sig failing in pull-request runs and in push runs is one test to triage).
+# An entry with none of DECISION_FIELDS in this directory's manual.json takes INHERIT_FIELDS from the sibling's
+# manual.json entry of the same id, when that one has a decision, and is marked `inherited_from`. Inherited fields are
+# never written to this directory's manual.json; an annotate that changes one of them makes them all its own.
+# The sibling's causes.json is read under this directory's (load_causes), so an inherited cause keeps its card.
+DECISION_FIELDS = ("status", "classification_override", "fixed_by", "board", "cause")
+INHERIT_FIELDS = DECISION_FIELDS + ("owner",)
 CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board")
 BOARD_ID = re.compile(r"^[a-z]+-\d+(?:-[a-z0-9]+)*$")  # fix-12, ux-03, mb-01, fix-02-sqlcommon
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
@@ -153,6 +161,28 @@ def p(args, *parts):
     return os.path.join(args.dir, *parts)
 
 
+def sibling_dir(args):
+    """The state directory named by scan.json "inherit_decisions_from" (next to this one), or None."""
+    name = (jload(p(args, "scan.json"), {}) or {}).get("inherit_decisions_from") or ""
+    if not name:
+        return None
+    if not re.fullmatch(r"[\w-][\w.-]*", name):
+        sys.exit(f"scan.json inherit_decisions_from: {name!r} is not a state directory name")
+    return os.path.join(os.path.dirname(os.path.abspath(args.dir)), name)
+
+
+def has_decision(m):
+    """Does a manual.json entry hold a human decision (one of DECISION_FIELDS off its default)?"""
+    return any(m.get(f) not in (None, "", {}, MANUAL_DEFAULTS.get(f, "")) for f in DECISION_FIELDS)
+
+
+def load_causes(args):
+    """causes.json of the state dir, over the sibling's (inherit_decisions_from) when it has one."""
+    sib = sibling_dir(args)
+    base = (jload(os.path.join(sib, "causes.json"), {}) or {}) if sib else {}
+    return {**base, **(jload(p(args, "causes.json"), {}) or {})}
+
+
 def outp(args, *parts):
     """Derived files (backlog.json, BACKLOG.md, candidates/): git-ignored <dir>/out/, rebuilt from the inputs."""
     return p(args, "out", *parts)
@@ -166,7 +196,9 @@ def inputs_hash(args):
     """sha1 of the inputs of out/backlog.json and of this script (a code change can change the classification)."""
     import hashlib
     h = hashlib.sha1()
-    for path in [p(args, n) for n in STAMP_INPUTS] + [os.path.abspath(__file__)]:
+    sib = sibling_dir(args)
+    for path in ([p(args, n) for n in STAMP_INPUTS] + ([os.path.join(sib, "manual.json")] if sib else [])
+                 + [os.path.abspath(__file__)]):
         h.update(os.path.basename(path).encode() + b"\0")
         if os.path.exists(path):
             with open(path, "rb") as f:
@@ -1377,7 +1409,8 @@ class RunContext:
 
 def manual_of(e):
     """The manual part of a backlog entry, as stored in manual.json: only fields that differ from their default."""
-    m = {f: e[f] for f in MANUAL_KEYS if f in e and e[f] != MANUAL_KEY_DEFAULTS.get(f, "")}
+    skip = set(INHERIT_FIELDS) if e.get("inherited_from") else set()
+    m = {f: e[f] for f in MANUAL_KEYS if f in e and f not in skip and e[f] != MANUAL_KEY_DEFAULTS.get(f, "")}
     regressed = (e.get("fix_check") or {}).get("regressed_runs")
     if regressed:
         m["regressed_runs"] = regressed
@@ -1409,6 +1442,8 @@ def cmd_classify(args):
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     ctx = RunContext(args, recs, scan)
+    sib = sibling_dir(args)
+    sib_manual = (jload(os.path.join(sib, "manual.json"), {}) or {}) if sib else {}
     backlog = {}
     for eid in sorted(groups):
         occ = groups[eid]
@@ -1430,6 +1465,10 @@ def cmd_classify(args):
         }
         for f in MANUAL_FIELDS:
             entry[f] = m.get(f, MANUAL_DEFAULTS.get(f, ""))
+        if sib and not has_decision(m) and has_decision(sib_manual.get(eid, {})):
+            for f in INHERIT_FIELDS:
+                entry[f] = sib_manual[eid].get(f, MANUAL_DEFAULTS.get(f, ""))
+            entry["inherited_from"] = os.path.basename(sib)
         entry["fix_check"] = fix_check(entry, git, {"regressed_runs": m.get("regressed_runs", [])})
         if entry["fix_check"].get("regressed_runs"):
             entry["status"] = "regressed"
@@ -1685,6 +1724,7 @@ def cmd_annotate(args):
     if len(hits) != 1:
         sys.exit(f"--match must select exactly one entry, got {len(hits)}: {hits[:5]}")
     e = backlog[hits[0]]
+    was = {f: json.dumps(e.get(f), sort_keys=True) for f in INHERIT_FIELDS}
     if args.status:
         e["status"] = args.status
     if args.owner is not None:
@@ -1701,7 +1741,7 @@ def cmd_annotate(args):
         e["board"] = args.board
     if getattr(args, "cause", None):
         # Checked after --status and --override, so one call can set the verdict and the cause.
-        causes = jload(p(args, "causes.json"), {}) or {}
+        causes = load_causes(args)
         cls = e.get("classification_override") or e["classification"]
         if args.cause not in causes:
             sys.exit(f"--cause {args.cause}: no such slug in {p(args, 'causes.json')} (create it with `cause`)")
@@ -1726,6 +1766,8 @@ def cmd_annotate(args):
             commits[b] = sha[:11]
         fb["commits"] = commits
         e["fixed_by"] = fb
+    if e.get("inherited_from") and any(json.dumps(e.get(f), sort_keys=True) != v for f, v in was.items()):
+        e.pop("inherited_from")  # an own decision: every inherited field is now this directory's
     jdump(outp(args, "backlog.json"), backlog)
     save_manual(args, backlog)
     write_stamp(args)
@@ -2057,7 +2099,7 @@ def cause_groups(records, causes, template, state_dir):
 def cmd_candidates(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
-    causes = jload(p(args, "causes.json"), {}) or {}
+    causes = load_causes(args)
     lost = sorted(eid for eid, e in backlog.items() if e.get("cause") and e["cause"] not in causes)
     if lost:
         print(f"warning: {len(lost)} entries name a cause missing from causes.json (shown without it): "
@@ -2181,6 +2223,7 @@ def cmd_candidates(args):
     recs = [{"repo": REPO, "file": fname, "test": e["key"], "sig": e["sig"], "class": cls, "status": e.get("status", "new"),
              "group": board_group(e, causes), "board": effective_board(e, causes),
              "cause": e["cause"] if e.get("cause") in causes else "", "branches": branches, "occurrences": len(occ),
+             "inherited": e.get("inherited_from") or "",
              "last_seen": max(o["date"] for o in occ),
              "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
                        "job": o["job"], "excerpt": o["excerpt"][:160]}
@@ -2199,6 +2242,7 @@ def cmd_candidates(args):
                        "cause": e["cause"] if e.get("cause") in causes else "",
                        "class": e.get("classification_override") or e["classification"], "status": e.get("status", "new"),
                        "board": effective_board(e, causes), "reason": e.get("reason") or "", "notes": (e.get("notes") or "")[:400],
+                       "inherited": e.get("inherited_from") or "",
                        "fixed_pr": (e.get("fixed_by") or {}).get("pr") or 0,
                        "branches": sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b)),
                        "occurrences": len(occ), "first_seen": occ[-1]["date"], "last_seen": occ[0]["date"],
@@ -2249,10 +2293,80 @@ def write_dataset(path, recs, meta):
                 + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in recs) + "\n]}\n")
 
 
+def merge_across_dirs(files, order, sources):
+    """One Candidates tab record per repo + test + sig over the state dirs (pr/ and symfony/ both scan symfony/symfony):
+    the copies of a signature become one record, kept in the file of its primary copy, with `dirs` (primary first),
+    occurrences summed, first/last seen and branches over all copies, and their jobs (the 3 latest in others.json).
+    Primary: a copy from a directory another inherits decisions from (`sources`), then one a triage looked at
+    (group other than todo), then the first in `order`. Cards (groups.json) of one repo and one board record, or one
+    cause slug, become one card over all their members, and every card's failures are its members' merged
+    occurrences, so the fixer gate counts every directory. `files`: file name -> rows, each with its `dir`."""
+    def rank(r):
+        return (0 if r["dir"] in sources else 1, 0 if (r.get("group") or [""])[0] != "todo" else 1, order.index(r["dir"]))
+    copies = {}
+    for n in ("candidates.json", "others.json"):
+        for r in files[n]:
+            copies.setdefault((r.get("repo") or "", r["test"], r["sig"]), []).append((n, r))
+    out, merged_of = {"candidates.json": [], "others.json": []}, {}
+    for n in ("candidates.json", "others.json"):
+        for r in files[n]:
+            k = (r.get("repo") or "", r["test"], r["sig"])
+            pn, prim = min(copies[k], key=lambda x: rank(x[1]))
+            if r is not prim:
+                continue
+            if len(copies[k]) == 1:
+                out[n].append(r)
+                merged_of[k] = r
+                continue
+            allc = [prim] + sorted((c for _, c in copies[k] if c is not prim), key=lambda c: order.index(c["dir"]))
+            m = dict(prim, dirs=[c["dir"] for c in allc], occurrences=sum(int(c.get("occurrences") or 0) for c in allc),
+                     last_seen=max(c.get("last_seen") or "" for c in allc),
+                     branches=sorted({b for c in allc for b in c.get("branches") or []}, key=lambda b: (branch_version(b), b)))
+            firsts = [c["first_seen"] for c in allc if c.get("first_seen")]
+            if firsts:
+                m["first_seen"] = min(firsts)
+            jobs = sorted((j for c in allc for j in c.get("jobs") or []),
+                          key=lambda j: (j.get("date") or "", j.get("url") or ""), reverse=True)
+            m["jobs"] = jobs if pn == "candidates.json" else jobs[:3]
+            out[pn].append(m)
+            merged_of[k] = m
+    repo_of = {}
+    for rows in out.values():
+        for r in rows:
+            for d in r.get("dirs") or [r["dir"]]:
+                repo_of.setdefault(d, r.get("repo") or "")
+    def card_key(c):
+        return (repo_of.get(c["dir"], c["dir"]), c.get("board") or "cause:" + c["id"].split("/", 1)[-1])
+    cards = {}
+    for c in files["groups.json"]:
+        cards.setdefault(card_key(c), []).append(c)
+    groups = []
+    for c in files["groups.json"]:
+        same = cards[card_key(c)]
+        prim = min(same, key=lambda x: (0 if x["dir"] in sources else 1, order.index(x["dir"])))
+        if c is not prim:
+            continue
+        g = dict(c)
+        members = sorted({x for s_ in same for x in s_.get("members") or []})
+        repo = repo_of.get(c["dir"], "")
+        found = [merged_of[(repo, *x.rsplit("#", 1))] for x in members if (repo, *x.rsplit("#", 1)) in merged_of]
+        uniq = list({id(r): r for r in found}.values())
+        g.update(members=members, entries=len(members), last_seen=max(s_.get("last_seen") or "" for s_ in same),
+                 branches=sorted({b for s_ in same for b in s_.get("branches") or []}, key=lambda b: (branch_version(b), b)),
+                 failures=sum(int(r.get("occurrences") or 0) for r in uniq) if uniq else sum(int(s_.get("failures") or 0) for s_ in same))
+        if len(same) > 1:
+            g["dirs"] = [prim["dir"]] + sorted((s_["dir"] for s_ in same if s_ is not prim), key=order.index)
+        groups.append(g)
+    groups.sort(key=lambda g: g.get("last_seen") or "", reverse=True)
+    groups.sort(key=lambda g: -int(g.get("failures") or 0))
+    return {**out, "groups.json": groups}
+
+
 def cmd_board_files(args):
     """The board's Candidates tab files for several state directories: out/candidates/{candidates,others,groups}.json
     of each, merged into one set in --out, each as {"meta", "rows"} (write_dataset). Each record and card gets `dir`
-    (the directory's name) and each card's `id` becomes `<dir>/<id>`; records keep their `repo`. Others of subgroup
+    (the directory's name) and each card's `id` becomes `<dir>/<id>`; records keep their `repo`; copies of one
+    signature in several dirs of a repo become one record, and their cards one card (merge_across_dirs). Others of subgroup
     others/realsig are not written as rows: others.json's meta counts them per dir and repo. Directories in the order
     given, records in their file order."""
     dirs = args.dirs or state_dirs()
@@ -2274,6 +2388,9 @@ def cmd_board_files(args):
                 if n == "groups.json":
                     r["id"] = f"{name}/{r['id']}"
                 merged[n].append(r)
+    names = [os.path.basename(os.path.normpath(d)) for d in dirs]
+    sources = {(jload(os.path.join(d, "scan.json"), {}) or {}).get("inherit_decisions_from") or "" for d in dirs} - {""}
+    merged = merge_across_dirs(merged, names, sources)
     commit, dirty = build_provenance(dirs)
     built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "board")
@@ -2297,7 +2414,7 @@ def cmd_pipe(args):
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
-    causes = jload(p(args, "causes.json"), {}) or {}
+    causes = load_causes(args)
     scan = jload(p(args, "scan.json"), {}) or {}
     skip = tuple(scan.get("out_of_scope_branches", []))
     items = [(eid, e, scope, occ, None) for eid, e in sorted(backlog.items()) for scope, occ in candidate_scopes(e, skip)]
@@ -2342,7 +2459,15 @@ def rebuild_diff(src, from_cache=False):
 
     def lines(path):
         return {l.strip() for l in open(path, encoding="utf-8") if l.strip()} if os.path.exists(path) else set()
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as root:
+        tmp = os.path.join(root, os.path.basename(os.path.normpath(src)))
+        os.makedirs(tmp)
+        sib = sibling_dir(argparse.Namespace(dir=src))
+        if sib:
+            os.makedirs(os.path.join(root, os.path.basename(sib)), exist_ok=True)
+            for name in ("manual.json", "causes.json"):
+                if os.path.exists(os.path.join(sib, name)):
+                    shutil.copy(os.path.join(sib, name), os.path.join(root, os.path.basename(sib)))
         for name in REBUILD_INPUTS:
             if os.path.exists(os.path.join(src, name)):
                 shutil.copy(os.path.join(src, name), tmp)
@@ -2800,6 +2925,95 @@ def cmd_selftest(args):
     if not all(board_files.values()):
         failed.append("board_files")
         print(f"FAIL board_files: {[k for k, v in board_files.items() if not v]}", file=sys.stderr)
+    # inherit_decisions_from: an entry with no decision of its own takes the sibling's (never saved here); an own
+    # decision wins; annotate on an inherited field makes the decision its own; rebuild-check sees the sibling
+    with tempfile.TemporaryDirectory() as fx:
+        src, dst = os.path.join(fx, "src"), os.path.join(fx, "dst")
+        for d, recs_ in ((src, (rec(11, "A::t", "boom"), rec(21, "B::t", "boom"))),
+                         (dst, (rec(31, "A::t", "boom"), rec(41, "B::t", "boom"), rec(51, "C::t", "boom")))):
+            os.makedirs(d)
+            with open(os.path.join(d, "failures.jsonl"), "w", encoding="utf-8") as f:
+                f.write("".join(json.dumps(r) + "\n" for r in recs_))
+        jdump(os.path.join(src, "scan.json"), {})
+        jdump(os.path.join(dst, "scan.json"), {"inherit_decisions_from": "src"})
+        jdump(os.path.join(src, "causes.json"), {"c1": {"title": "T", "mechanism": "M", "evidence": [], "fix_idea": "", "board": ""}})
+        for d in (src, dst):
+            cmd_parse(argparse.Namespace(dir=d, repo=None))
+        sid = lambda d, k: next(i for i in jload(os.path.join(d, "out", "backlog.json")) if i.startswith(k))
+        mk = lambda d, k: argparse.Namespace(dir=d, match="^" + re.escape(sid(d, k)) + "$", status=None, owner=None,
+                                             override=None, notes=None, append_notes=None, board=None, fixed_by=None,
+                                             merged_at=None, fix_commit=None, all_sigs=False, cause=None)
+        cmd_classify(argparse.Namespace(dir=src, repo=None))
+        cmd_classify(argparse.Namespace(dir=dst, repo=None))
+        cmd_annotate(argparse.Namespace(**{**vars(mk(src, "A::t#")), "status": "triaged", "override": "flaky", "cause": "c1"}))
+        cmd_annotate(argparse.Namespace(**{**vars(mk(src, "B::t#")), "status": "wontfix", "owner": "me"}))
+        cmd_annotate(argparse.Namespace(**{**vars(mk(dst, "B::t#")), "status": "triaged", "override": "real"}))
+        cmd_classify(argparse.Namespace(dir=dst, repo=None))
+        bl = jload(os.path.join(dst, "out", "backlog.json"))
+        ea, eb, ec = (bl[sid(dst, k)] for k in ("A::t#", "B::t#", "C::t#"))
+        stale = False
+        with open(os.path.join(dst, "out", "STAMP"), encoding="utf-8") as f:
+            stamp = f.read().strip()
+        cmd_annotate(argparse.Namespace(**{**vars(mk(src, "A::t#")), "append_notes": "seen"}))
+        stale = stamp != inputs_hash(argparse.Namespace(dir=dst))
+        cmd_classify(argparse.Namespace(dir=dst, repo=None))
+        cmd_candidates(argparse.Namespace(dir=dst, repo=None, kb=None))
+        cand = {r["test"]: r for r in jload(os.path.join(dst, "out", "candidates", "candidates.json"))
+                + jload(os.path.join(dst, "out", "candidates", "others.json"))}
+        rebuild_same = rebuild_diff(dst) == []
+        not_saved = sid(dst, "A::t#") not in (jload(os.path.join(dst, "manual.json"), {}) or {})
+        cmd_annotate(argparse.Namespace(**{**vars(mk(dst, "A::t#")), "status": "fix-proposed"}))
+        own = (jload(os.path.join(dst, "manual.json"), {}) or {}).get(sid(dst, "A::t#"), {})
+    inherit = {
+        "no decision here: the sibling's is taken": (ea["status"], ea["classification_override"], ea["cause"], ea.get("inherited_from"))
+                                                    == ("triaged", "flaky", "c1", "src"),
+        "an own decision wins": (eb["status"], eb["classification_override"], eb.get("inherited_from")) == ("triaged", "real", None),
+        "no sibling decision: nothing taken": (ec["status"], ec.get("inherited_from")) == ("new", None),
+        "inherited fields are not saved here": not_saved,
+        "the sibling's manual.json is in the stamp": stale,
+        "the sibling's cause keeps its card group": cand.get("A::t", {}).get("group") == ["analyzed", ""]
+                                                    and cand.get("A::t", {}).get("inherited") == "src",
+        "rebuild-check reads the sibling": rebuild_same,
+        "annotate on an inherited field makes them all own": (own.get("status"), own.get("classification_override"), own.get("cause"))
+                                                             == ("fix-proposed", "flaky", "c1"),
+    }
+    cases = dict(cases, inherit_decisions=None)
+    if not all(inherit.values()):
+        failed.append("inherit_decisions")
+        print(f"FAIL inherit_decisions: {[k for k, v in inherit.items() if not v]}", file=sys.stderr)
+    # merge_across_dirs: one record per repo + test + sig, primary from the directory others inherit from; cards of
+    # one board record merged, failures recounted from the merged records
+    def mr(d, test, group, occ, last, first=None, jobs=0, repo="o/r", board=""):
+        r = {"dir": d, "repo": repo, "test": test, "sig": "s", "group": group, "occurrences": occ, "last_seen": last,
+             "branches": [d + "-b"], "board": board, "jobs": [{"date": f"2026-11-0{i + 1}", "url": f"{d}{i}"} for i in range(jobs)]}
+        return dict(r, first_seen=first) if first else r
+    mg = merge_across_dirs({
+        "candidates.json": [mr("pr", "T1", ["todo", "flakysig"], 3, "2026-11-04", jobs=3),
+                            mr("pr", "T2", ["triaged", "flaky"], 1, "2026-11-02", jobs=1),
+                            mr("x", "T1", ["todo", "flakysig"], 1, "2026-11-01", repo="other/r", jobs=1)],
+        "others.json": [mr("symfony", "T1", ["triaged", "flaky"], 2, "2026-11-03", first="2026-10-01", jobs=2),
+                        mr("symfony", "T3", ["board", ""], 5, "2026-11-05", jobs=4, board="fix-1"),
+                        mr("pr", "T3", ["board", ""], 4, "2026-11-06", jobs=1, board="fix-1")],
+        "groups.json": [{"dir": "pr", "id": "pr/fix-1", "board": "fix-1", "members": ["T3#s"], "failures": 4, "last_seen": "2026-11-06", "branches": ["pr-b"]},
+                        {"dir": "symfony", "id": "symfony/fix-1", "board": "fix-1", "members": ["T3#s"], "failures": 5, "last_seen": "2026-11-05", "branches": ["symfony-b"]}],
+    }, ["pr", "symfony", "x"], {"symfony"})
+    t1 = [r for n in ("candidates.json", "others.json") for r in mg[n] if r["test"] == "T1" and r["repo"] == "o/r"]
+    merge = {
+        "one record per signature and repo": len(t1) == 1 and sum(r["test"] == "T1" for r in mg["candidates.json"] + mg["others.json"]) == 2,
+        "primary from the inherited-from dir, in its file": t1 and t1[0]["dir"] == "symfony" and t1[0] in mg["others.json"]
+                                                           and t1[0]["group"] == ["triaged", "flaky"],
+        "dirs, occurrences, dates and branches over the copies": t1 and (t1[0]["dirs"], t1[0]["occurrences"], t1[0]["last_seen"],
+                                                                          t1[0]["first_seen"], t1[0]["branches"])
+                                                                 == (["symfony", "pr"], 5, "2026-11-04", "2026-10-01", ["pr-b", "symfony-b"]),
+        "others keep the 3 latest jobs": t1 and [j["url"] for j in t1[0]["jobs"]] == ["pr2", "symfony1", "pr1"],
+        "a signature in one dir is left as it is": [r for r in mg["candidates.json"] if r["test"] == "T2"][0].get("dirs") is None,
+        "cards of one board record merged, failures recounted": [(g["id"], g["failures"], g.get("dirs")) for g in mg["groups.json"]]
+                                                                == [("symfony/fix-1", 9, ["symfony", "pr"])],
+    }
+    cases = dict(cases, merge_across_dirs=None)
+    if not all(merge.values()):
+        failed.append("merge_across_dirs")
+        print(f"FAIL merge_across_dirs: {[k for k, v in merge.items() if not v]}; got {mg}", file=sys.stderr)
     # kb_patterns: table rows carry their line number (the candidate brief links the row, it no longer pastes it);
     # KNOWLEDGE.md keeps them in section 6, PATTERNS.md in section 1, which may end the file
     with tempfile.TemporaryDirectory() as fx:
