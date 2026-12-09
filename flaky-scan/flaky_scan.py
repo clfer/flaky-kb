@@ -2133,11 +2133,11 @@ def cmd_candidates(args):
             for n_ in note_hits) if note_hits else "none (write one from `repro/TEMPLATE.md` when you investigate)"))
         lines += ["", "## Worker brief", "",
                   (f"- Base branch: **{scan['base_branch']}** (scan.json `base_branch`; the repository's checklist decides, "
-                   "KNOWLEDGE.md section 1 step 3)." if scan.get("base_branch") else
+                   "PROTOCOL.md section 1 step 3)." if scan.get("base_branch") else
                    f"- Base branch to try: **{branches[0]}** (lowest branch with an occurrence); first check lower maintained "
-                   f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (KNOWLEDGE.md section 1 step 3)."),
+                   f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (PROTOCOL.md section 1 step 3)."),
                   f"- Test: `{tp}`" if tp else f"- Signature `{md(e['key'])}` is not a single test: find the failing test in the run logs first.",
-                  "- Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).",
+                  "- Duplicates: search merged PRs and issues by method name (PROTOCOL.md section 1 step 2).",
                   "- Repro: " + ("Windows only: KNOWLEDGE.md section 2b (fork Actions repro). " if windows_only else "")
                   + "Inject the delay at the suspected point rather than looping (KNOWLEDGE.md section 6b).",
                   "- Done when: the fix branch is pushed (or the entry is rejected), `flaky_scan.py annotate "
@@ -2154,7 +2154,7 @@ def cmd_candidates(args):
            "(status new, triaged, fix-proposed or regressed, or a branch a fix does not reach). Do not edit; use `annotate`. "
            "The fixer gate counts failures summed over a cause group (groups.json); a row with 1 failure and no cause passes it "
            "only with a KNOWLEDGE.md section 6 pattern or a sibling fix "
-           "(KNOWLEDGE.md section 1, gate)."
+           "(PROTOCOL.md section 1, gate)."
            + (f" Out-of-scope branches (scan.json): {', '.join(skip)}." if skip else "")
            + (f" Not listed, no file: {len(noise)} entries whose test class + signature failed on fewer than {min_br} "
               "branches and never in a run that passed on re-run (scan.json `candidate_min_branches`; on PR runs, "

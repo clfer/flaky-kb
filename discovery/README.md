@@ -1,7 +1,7 @@
 # Discovery: which other PHPUnit repos to scan
 
 Finding new repositories for the flaky-test pipeline (user request, 2026-12-03). Status of each candidate lives on the private
-board **"Flaky-test fixes"** (KNOWLEDGE.md section 0), tab "Repos", collection `data/flaky/repos`, next to the
+board (PROTOCOL.md section 0; its title: KNOWLEDGE.md "This analysis"), tab "Repos", collection `data/flaky/repos`, next to the
 fix records and the handovers: one source of truth (user decision 2026-12-04). This file holds the method, the briefs and the
 handoff model; never write session ids or artifact URLs here. The older artifact "PHPUnit repos to scan" is retired: don't
 write to it.
@@ -25,12 +25,12 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 `{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, detail, stack?, fork?, pipe?, decision?, decision_at?, updated_at, updated_by}`.
 - **Sessions write** `status`, `detail`, `stack`, `fork`, `pipe`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
   `db_get`; never `set` an existing document, it would drop the user's decision). `detail` is one paragraph: date, verdict,
-  evidence with run ids. `pipe` = `{to_classify, candidates, at}` from `flaky_scan.py --dir <dir> pipe` (KNOWLEDGE.md section 0). `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
+  evidence with run ids. `pipe` = `{to_classify, candidates, at}` from `flaky_scan.py --dir <dir> pipe` (PROTOCOL.md section 0). `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
   first handover); `fork` = `clfer/<repo>-fork` once it exists (section 5.1).
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
   sessions. Only an `unchecked` repo shows it.
 - **Nothing else is stored.** The page computes, from `data/flaky/sessions` and `data/flaky/fixes`: the latest handover of the
-  repo's `stack` (newest `coordinator` one, else the newest of any role) and its link; the "Copy prompt" text (KNOWLEDGE.md section 0
+  repo's `stack` (newest `coordinator` one, else the newest of any role) and its link; the "Copy prompt" text (PROTOCOL.md section 0
   rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); the count of fix records
   whose `repo` matches; the triage prompt (latest `discovery` handover). So no session updates links or prompts.
 - New repo (outside the snapshot): `set` it once with the static fields and `status: unchecked`.
@@ -77,7 +77,7 @@ Deliverables: the updated repo document on the board (with `stack` when there is
 `partial` with one test → single-fix handoff; `no`/`excluded` → status only, no handoff).
 
 ## 5. Handoff model
-Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (KNOWLEDGE.md section 0): `<stack>` = short repo name (`laravel`,
+Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): `<stack>` = short repo name (`laravel`,
 `cakephp`, `composer`, …), `<role>` = `coordinator` (new stack) or `fixer-<board id>` (single fix). Fields `title`, `text`,
 `stack`, `role`, `updated_at`, `updated_by` (role, not session id). `text` sections, in order:
 1. **Verdict and decision**: status, who decided what and when.
@@ -114,7 +114,7 @@ handover's. Collision (that name exists with another parent): the user picks the
 3. **Environment exists?** `list_environments`. If `<repo>-fork` is there: `get_environment` on it; if it is in
    `saved_for_session_repositories` and `switchable_by_you`, `switch_environment` (network only); else tell the user to start
    the next session in it. Done.
-4. **Setup script.** Part 1 = `env/setup-common.sh` unchanged (keeps flaky-kb trusted, KNOWLEDGE.md section 0 lessons);
+4. **Setup script.** Part 1 = `env/setup-common.sh` unchanged (keeps flaky-kb trusted, PROTOCOL.md section 0 lessons);
    Part 2 = the stack's needs from the handover (PHP extensions, services), each guarded so a missing repository doesn't fail
    the script. Run the whole script here from the directory that holds the checkouts and see each step work: the tool takes
    only commands the session ran itself. At most 100 lines of at most 200 bytes.
@@ -128,7 +128,7 @@ handover's. Collision (that name exists with another parent): the user picks the
    user to add the wildcard hosts of that file (`*.blob.core.windows.net`) in Settings; the tools refuse wildcards.
 6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`), and
    `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); add the environment to the list
-   as `env/<repo>-fork.sh` (format: KNOWLEDGE.md section 0, "Per-environment file": extra hosts with reasons, variable
+   as `env/<repo>-fork.sh` (format: PROTOCOL.md section 0, "Per-environment file": extra hosts with reasons, variable
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 
 ## 6. Results (2026-12-03)

@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `symfony/ux` on branch `3.x` (upstream tip `e12c89b`, 2026-11-28). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-11-28 (ux coordinator, stack setup).
 
-Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in `env/ux-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in `env/ux-fork.sh` (PROTOCOL.md section 0).
 
 ## Branches
 | Rule | Source |
@@ -41,4 +41,4 @@ Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in 
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/3.x..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
 | No `Claude-Session:` line. The general rule to keep `Co-Authored-By: Claude` does **not** apply to symfony/ux: drop it (see above). | user decisions 2026-11-21, 2026-11-28 |
-| No draft PRs unless the repo accepts them; PR stages `created` / `ci-failed` / `waiting-for-review` and later (KNOWLEDGE.md, "PR stages"). The user opens the upstream PR from a prefilled compare link stored in the board record's `draft_link`: `https://github.com/symfony/ux/compare/3.x...clfer:ux-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
+| No draft PRs unless the repo accepts them; PR stages `created` / `ci-failed` / `waiting-for-review` and later (KNOWLEDGE.md, "PR stages"). The user opens the upstream PR from a prefilled compare link stored in the board record's `draft_link`: `https://github.com/symfony/ux/compare/3.x...clfer:ux-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |

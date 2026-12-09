@@ -655,7 +655,7 @@
   <section class="ff-tab ff-view" data-tab="candidates" id="candidates" hidden>
     <span data-draw="cd-state"></span>
     <p class="ff-empty" id="cd-loading" hidden>Loading the scanner files…</p>
-    <p class="ff-empty" id="cd-missing" hidden>Not on this board yet: <span data-draw="cd-missing">—</span>. The board owner attaches the scanner files as described in "Candidates tab data" of KNOWLEDGE.md in the flaky-kb repository.</p>
+    <p class="ff-empty" id="cd-missing" hidden>Not on this board yet: <span data-draw="cd-missing">—</span>. The board owner attaches the scanner files as described in "Candidates tab data" of PROTOCOL.md in the flaky-kb repository.</p>
     <p class="cd-build" id="cd-build">Scanner files built <span data-draw="cd-built" data-source="candidates">—</span> from flaky-kb commit <code data-draw="cd-commit" data-source="candidates">—</code><span class="cd-warn" id="cd-dirty" hidden>, with uncommitted scan state</span><span id="cd-dirty-unknown" hidden>; git could not tell whether the scan state was committed</span>.<span class="cd-warn" id="cd-mixed" hidden> The three files come from different builds: upload them together.</span></p>
     <p class="cd-sum" id="cd-sum"><b data-draw="cd-n" data-ds="candidates" data-source="candidates">—</b> fixer candidates, <b data-draw="cd-n" data-ds="others" data-source="others">—</b> other backlog entries and <b data-draw="cd-n" data-ds="groups" data-source="groups">—</b> cards; <b data-draw="cd-realsig" data-source="others">—</b> real bug signatures are counted per directory, not listed.</p>
     <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records carry a group this page does not list: add it to board/index.html in the flaky-kb repository.</p>
@@ -955,7 +955,7 @@
   window.ffPrompt = (ho, r) => {
     const role = ho.role || 'coordinator';
     const extra = ho.stack === 'discovery' ? ' and discovery/README.md' : '';
-    let p = `You are the ${ho.stack} ${role}. Read flaky-kb KNOWLEDGE.md section 0${extra}, then find your handover on the board "Flaky-test fixes" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
+    let p = `You are the ${ho.stack} ${role}. Read flaky-kb PROTOCOL.md section 0${extra}, then find your handover on the board "Flaky-test fixes" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
     if (r && !r.fork) {
       const name = r.repo.split('/')[1];
       p += ` Before other setup steps, follow flaky-kb discovery/README.md section 5.1 for the fork clfer/${name}-fork and the cloud environment ${name}-fork: I ask you to create that environment; I'll approve the card.`;

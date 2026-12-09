@@ -3,7 +3,7 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-11-27 (symfony coordinator, then called orchestrator; fix #10 PR prep).
 
-Cloud environment: `symfony-fork`; its Part 2, extra hosts and variable names are in `env/symfony-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `symfony-fork`; its Part 2, extra hosts and variable names are in `env/symfony-fork.sh` (PROTOCOL.md section 0).
 
 | Rule | Source |
 |---|---|

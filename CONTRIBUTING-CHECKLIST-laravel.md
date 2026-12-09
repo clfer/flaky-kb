@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `laravel/framework` on branch `13.x` (fork `clfer/framework-fork`), docs from `laravel/docs` branch `13.x` (tip `dbb3ba7`, 2026-12-01; read from GitHub because `laravel.com` is blocked by the session proxy). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (laravel coordinator v2, stack setup).
 
-Cloud environment: `framework-fork`; its Part 2, extra hosts and variable names are in `env/framework-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `framework-fork`; its Part 2, extra hosts and variable names are in `env/framework-fork.sh` (PROTOCOL.md section 0).
 
 ## Branches
 | Rule | Source |
@@ -37,4 +37,4 @@ Cloud environment: `framework-fork`; its Part 2, extra hosts and variable names 
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/13.x..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
 | No `Claude-Session:` line; no `Co-Authored-By` either (see above). | user decisions 2026-11-21, 2026-12-04 |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/laravel/framework/compare/13.x...clfer:framework-fork:<branch>?expand=1&title=…` (no `body`, see the AI rule above). | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
+| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/laravel/framework/compare/13.x...clfer:framework-fork:<branch>?expand=1&title=…` (no `body`, see the AI rule above). | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |

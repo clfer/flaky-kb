@@ -1,5 +1,5 @@
 # Part 2 and extras of the guzzle-fork cloud environment. Its setup script = Part 1 (env/setup-common.sh, up to the
-# first CLAUDEMD line) + the Part 2 below. Format and sync rule: KNOWLEDGE.md section 0 "Lazy sync". Public repo: no secrets.
+# first CLAUDEMD line) + the Part 2 below. Format and sync rule: PROTOCOL.md section 0 "Lazy sync". Public repo: no secrets.
 # hosts (beyond env/allowed-hosts-common.txt): none
 # vars (names only; values live in the environment): COMPOSER_ALLOW_SUPERUSER, GIT_AUTHOR_NAME/EMAIL, GIT_COMMITTER_NAME/EMAIL
 # Part 2 below: as saved to the environment on 2026-12-04 (fixed: read composer.json; composer.lock is gitignored).

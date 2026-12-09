@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `PHPOffice/PhpSpreadsheet` on `master` (tip `136fb89`, 2026-12-01; fork `clfer/PhpSpreadsheet-fork`). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (phpspreadsheet coordinator v1, stack setup).
 
-Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable names are in `env/PhpSpreadsheet-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable names are in `env/PhpSpreadsheet-fork.sh` (PROTOCOL.md section 0).
 
 ## Branches
 | Rule | Source |
@@ -37,4 +37,4 @@ Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable n
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/master..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). The `PhpSpreadsheet-fork` environment sets them (`GIT_AUTHOR_*`/`GIT_COMMITTER_*`). | user decisions 2026-11-22/23 |
 | Keep the `Co-Authored-By: Claude` trailer; no `Claude-Session:` line. | user rules (`~/.claude/CLAUDE.md` "Git") |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/PHPOffice/PhpSpreadsheet/compare/master...clfer:PhpSpreadsheet-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
+| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/PHPOffice/PhpSpreadsheet/compare/master...clfer:PhpSpreadsheet-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |

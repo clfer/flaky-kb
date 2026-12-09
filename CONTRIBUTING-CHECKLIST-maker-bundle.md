@@ -3,7 +3,7 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-11-28 (maker-bundle coordinator), against upstream `1.x` at 713997f (`clfer/maker-bundle-fork` `1.x` is identical).
 
-Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable names are in `env/maker-bundle-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable names are in `env/maker-bundle-fork.sh` (PROTOCOL.md section 0).
 
 ## Upstream rules
 
@@ -34,5 +34,5 @@ Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable nam
 |---|---|
 | Fix-branch commits keep `Co-Authored-By: Claude …` but must NOT carry `Claude-Session:`. Check before the PR; if one is present, ask the user before amending and force-pushing. | user decision 2026-11-21 |
 | Commit author/committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`, unsigned (`--no-gpg-sign`). Check `git log upstream/1.x..<branch> --format='%an <%ae> | %cn <%ce> | %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/symfony/maker-bundle/compare/1.x...clfer:maker-bundle-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `mb-NN`, `repo` symfony/maker-bundle, `fork_repo` clfer/maker-bundle-fork). The user opens it. | `CONTRIBUTING-CHECKLIST.md` "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
+| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/symfony/maker-bundle/compare/1.x...clfer:maker-bundle-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `mb-NN`, `repo` symfony/maker-bundle, `fork_repo` clfer/maker-bundle-fork). The user opens it. | `CONTRIBUTING-CHECKLIST.md` "How a PR gets opened from here"; PROTOCOL.md section 0 |
 | Draft PRs: no upstream rule found for maker-bundle; open as a normal PR, like symfony/symfony. | searched `CONTRIBUTING.md`, `.github/` 2026-11-28 |

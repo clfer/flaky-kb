@@ -3,7 +3,7 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (dbg-01 fixer), against upstream `master` at 749dc18.
 
-Cloud environment: `laravel-debugbar-fork`; its Part 2, extra hosts and variable names are in `env/laravel-debugbar-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `laravel-debugbar-fork`; its Part 2, extra hosts and variable names are in `env/laravel-debugbar-fork.sh` (PROTOCOL.md section 0).
 
 ## Upstream rules
 
@@ -32,4 +32,4 @@ Cloud environment: `laravel-debugbar-fork`; its Part 2, extra hosts and variable
 |---|---|
 | Fix-branch commits keep `Co-Authored-By: Claude …` but must NOT carry `Claude-Session:`. Check before the PR; if one is present, ask the user before amending and force-pushing. | user decision 2026-11-21 |
 | Commit author/committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`, unsigned (`--no-gpg-sign`). Check `git log origin/master..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/fruitcake/laravel-debugbar/compare/master...clfer:laravel-debugbar-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `dbg-NN`, `repo` fruitcake/laravel-debugbar, `fork_repo` clfer/laravel-debugbar-fork). The user opens it. | `CONTRIBUTING-CHECKLIST.md` "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
+| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/fruitcake/laravel-debugbar/compare/master...clfer:laravel-debugbar-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `dbg-NN`, `repo` fruitcake/laravel-debugbar, `fork_repo` clfer/laravel-debugbar-fork). The user opens it. | `CONTRIBUTING-CHECKLIST.md` "How a PR gets opened from here"; PROTOCOL.md section 0 |

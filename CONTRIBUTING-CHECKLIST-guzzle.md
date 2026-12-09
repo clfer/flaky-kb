@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `guzzle/guzzle` on `8.6` (tip `d55f64a`, 2026-12-01; fork `clfer/guzzle-fork`). PR numbers are guzzle/guzzle PRs, read with the GitHub connector on 2026-12-04. **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (guzzle coordinator v1, stack setup).
 
-Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are in `env/guzzle-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are in `env/guzzle-fork.sh` (PROTOCOL.md section 0).
 
 ## Branches
 | Rule | Source |
@@ -38,4 +38,4 @@ Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/8.6..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). The `guzzle-fork` environment sets them (`GIT_AUTHOR_*`/`GIT_COMMITTER_*`). | user decisions 2026-11-22/23 |
 | Keep the `Co-Authored-By: Claude` trailer; no `Claude-Session:` line. | user rules (`~/.claude/CLAUDE.md` "Git") |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/guzzle/guzzle/compare/8.6...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
+| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/guzzle/guzzle/compare/8.6...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |

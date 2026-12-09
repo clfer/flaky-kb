@@ -61,7 +61,7 @@ The **GitHub connector** (`mcp__github__*` tools) is not behind that gate: it re
    - `status` `scan` or `partial` and no handover has its `stack`;
    - `fork` set and `status` not `tracked` or `partial`;
    - `stack` set, and a handover of that stack is newer than the repo's `updated_at` by more than 2 days (its `detail` probably lags).
-   Never write these documents (KNOWLEDGE.md section 0, "One board, one owner per field"): name them in the reply; the owner fixes them.
+   Never write these documents (PROTOCOL.md section 0, "One board, one owner per field"): name them in the reply; the owner fixes them.
 7. Reply with only the changed records, one line each: `id: old stage → new stage (reason)`, then `activity unread: <ids>` and `checks unknown: <ids>` if any, then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
 
 ## Don't

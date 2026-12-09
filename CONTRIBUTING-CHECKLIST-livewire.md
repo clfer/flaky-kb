@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `livewire/livewire` on branch `4.x` (fork `clfer/livewire-fork` at upstream `e8ffabe`, 2026-12-01). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (livewire coordinator, stack setup).
 
-Cloud environment: `livewire-fork`; its Part 2, extra hosts and variable names are in `env/livewire-fork.sh` (KNOWLEDGE.md section 0).
+Cloud environment: `livewire-fork`; its Part 2, extra hosts and variable names are in `env/livewire-fork.sh` (PROTOCOL.md section 0).
 
 ## Branches
 | Rule | Source |
@@ -24,7 +24,7 @@ Cloud environment: `livewire-fork`; its Part 2, extra hosts and variable names a
 | JS style: no semicolons, `let` (no `const`). | `CLAUDE.md` "Code Patterns" |
 | Title: maintainers use `[4.x] …` for branch-specific work; plain titles are common too. Use `[4.x] Fix flaky <Feature> browser test` style. | merged PR titles, `search/issues` 2026-12-04 |
 | No upstream rule on AI credit found (repo ships its own `.claude/` rules and skills). The user's general rule applies: keep `Co-Authored-By: Claude`, no `Claude-Session:` line. | `CLAUDE.md`, `.claude/rules/*`, `.github/*` read 2026-12-04; user CLAUDE.md |
-| Opening a PR is an outward action: the user opens it. Push only to the fork (`origin` = clfer/livewire-fork), never to upstream. | KNOWLEDGE.md section 0 "PR links"; CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here" |
+| Opening a PR is an outward action: the user opens it. Push only to the fork (`origin` = clfer/livewire-fork), never to upstream. | PROTOCOL.md section 0 "PR links"; CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here" |
 
 ## Building and testing locally
 | Rule | Source |
@@ -32,14 +32,14 @@ Cloud environment: `livewire-fork`; its Part 2, extra hosts and variable names a
 | Setup: `composer setup` = `composer install`, `npm install`, `dusk-updater detect --auto-update`, `npm run build`. In the `livewire-fork` cloud environment, `composer install --prefer-source` is done by the setup script (GitHub archives are 403 through the proxy, KNOWLEDGE.md section 6b); run `npm install`, `vendor/bin/dusk-updater detect --auto-update --no-interaction` (hosts `googlechromelabs.github.io`, `storage.googleapis.com` allowed) and `npm run build` yourself. Container: PHP 8.3 with all CI extensions, Node 22, `/usr/bin/google-chrome`. | `composer.json` `scripts.setup`; environment check 2026-12-04 |
 | **Never run the full browser suite.** One test: `composer test:browser -- --filter="<test>"`; legacy: `vendor/bin/phpunit --testsuite LegacyBrowser --filter "<test>"`; unit: `composer test:unit -- --filter "<test>"`. | `CLAUDE.md` "Testing"; `phpunit.xml.dist` testsuites |
 | Headless is the default (`tests/TestCase.php` line 20: headed only with `DUSK_HEADLESS_DISABLED=true`). The docs' "headed by default" is outdated. | `tests/TestCase.php`; `docs/contribution-guide.md` "Running the tests" |
-| Timing flakes: reproduce with repeated filtered runs (`--repeat` or a shell loop), and with CPU load if needed; send output to a file. Say if it only reproduces on CI. | KNOWLEDGE.md sections 1, 4 |
+| Timing flakes: reproduce with repeated filtered runs (`--repeat` or a shell loop), and with CPU load if needed; send output to a file. Say if it only reproduces on CI. | PROTOCOL.md section 1, KNOWLEDGE.md section 4 |
 | Before committing, check the branch (`git branch`). | `.claude/rules/general.md` |
 
 ## User rules (from CONTRIBUTING-CHECKLIST.md, apply to every stack)
 | Rule | Source |
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/4.x..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| No draft PRs; PR stages per KNOWLEDGE.md "PR stages". The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/livewire/livewire/compare/4.x...clfer:livewire-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; KNOWLEDGE.md section 0 |
+| No draft PRs; PR stages per PROTOCOL.md "PR stages". The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/livewire/livewire/compare/4.x...clfer:livewire-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
 
 ## Open questions
 - Do maintainers take flaky-test fixes from outside contributors, or prefer the `||` retry they already have? Template 1️⃣ asks whether a discussion was opened first. Decide per fix with the user.
