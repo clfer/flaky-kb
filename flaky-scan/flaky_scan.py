@@ -1770,20 +1770,42 @@ def cmd_extract(args):
     print(f"extract: {n} files written to cache/extract", file=sys.stderr)
 
 
+def ordered_map(fn, items, workers):
+    """fn(item) for every item, `workers` calls at a time and at most 2 * workers items ahead (bounded memory); yields the
+    results in item order, so the caller writes them as a sequential run would. workers <= 1: plain map."""
+    items = list(items)
+    if workers <= 1:
+        yield from map(fn, items)
+        return
+    from concurrent.futures import ThreadPoolExecutor
+    pool, window = ThreadPoolExecutor(max_workers=workers), []
+    try:
+        for i in range(len(items)):
+            while len(window) < min(len(items), i + 1 + 2 * workers):
+                window.append(pool.submit(fn, items[len(window)]))
+            yield window[i].result()
+            window[i] = None
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+
+
 def cmd_resolve(args):
     """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none (--full-logs: full log always)."""
     recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
     meta_by_job = {r["job_id"]: r for r in recs}
     jobs = sorted({r["job_id"] for r in recs if r["kind"] == "unattributed"} | set(args.jobs or []))
     urls = jload(args.log_urls, {}) if args.log_urls else {}
-    rows = []
-    for jid in jobs:
+    todo = [jid for jid in jobs if not out_of_scope(args.skip_branches, meta_by_job.get(jid, {}).get("branch", "?"),
+                                                     meta_by_job.get(jid, {}).get("base"))]
+
+    def attempt(jid):
+        """Network part of one job (annotations, full log), run in a worker: returns (row, full log text or None, tail).
+        Writes nothing but its own temporary cache/full/<job>.log."""
         m = meta_by_job.get(jid, {})
         row = {"job_id": jid, "run_id": m.get("run_id"), "branch": m.get("branch", "?"),
                "workflow": m.get("workflow", "?"), "job": m.get("job", "?"),
                "source": "none", "lines": [], "log_host": None, "fetch": None}
-        if out_of_scope(args.skip_branches, row["branch"], m.get("base")):
-            continue
+        text = None
         tail = read_log(args, jid)
         if any(re.match(r"^\d+\) (?:Symfony\\|[\w\\]+::)|.*KO src|.*Fatal error", l) for l in grep_lines(tail)):
             row.update(source="tail", lines=grep_lines(tail))
@@ -1815,12 +1837,17 @@ def cmd_resolve(args):
             else:
                 row["fetch"] = "no URL and --no-gh"
             if ok and os.path.getsize(dest) > 0:
-                text = open(dest, encoding="utf-8", errors="replace").read()
+                with open(dest, encoding="utf-8", errors="replace") as f:
+                    text = f.read()
                 row.update(source="full log", lines=grep_lines(text))
-                save_job(args, row["run_id"] or 0, jid, m.get("job", ""), text)  # longest log wins; `all` re-attributes
-                os.remove(dest)  # kept gzipped in cache/logs
-            elif os.path.exists(dest):
-                os.remove(dest)
+            if os.path.exists(dest):
+                os.remove(dest)  # a full log is kept gzipped in cache/logs (save_job, below)
+        return row, text, tail
+
+    rows = []
+    for row, text, tail in ordered_map(attempt, todo, args.parallel):  # written in job order, as a sequential run
+        if text is not None:  # longest log wins; `all` re-attributes
+            save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text)
         if row["source"] == "none":
             row["lines"] = grep_lines(tail)[:3] or ["unattributed (log truncated)"]
         rows.append(row)
@@ -3377,6 +3404,54 @@ def cmd_selftest(args):
     if not all(col.values()):
         failed.append("collect_parallel")
         print(f"FAIL collect_parallel: {[k for k, v in col.items() if not v]}; order {order}", file=sys.stderr)
+    # resolve --full-logs --parallel: same resolve.json, RESOLVE.md and cache as a sequential run; logs saved in job order
+    saved, busy[:] = [], [0, 0]
+
+    def fake_gh_resolve(*argv, raw=False):
+        path = argv[-1]
+        if path.endswith("/annotations"):
+            return "[]"
+        jid = int(path.split("/")[-2])
+        with lock:
+            busy[0] += 1
+            busy[1] = max(busy[1], busy[0])
+        time.sleep(0.03 if jid % 2 else 0.01)  # odd jobs finish last
+        with lock:
+            busy[0] -= 1
+        if jid == 703:
+            raise RuntimeError("410 Gone")
+        return f"There was 1 failure:\n\n1) Foo\\BarTest::test{jid}\nboom {jid}\n"
+    res, peaks = {}, {}
+    globals().update(gh=fake_gh_resolve,
+                     save_job=lambda a, rid, jid, *x, **k: (saved.append(jid), real_save_job(a, rid, jid, *x, **k)))
+    try:
+        for n in (1, 4):
+            with tempfile.TemporaryDirectory() as fx:
+                jdump(os.path.join(fx, "scan.json"), {})
+                with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+                    for jid in range(706, 700, -1):
+                        f.write(json.dumps({"run_id": 70, "job_id": jid, "job": f"j{jid}", "branch": "7.4", "workflow": "u.yml",
+                                            "kind": "unattributed", "key": f"UNATTRIBUTED j{jid}", "excerpt": ""}) + "\n")
+                del saved[:]
+                busy[1] = 0
+                cmd_resolve(argparse.Namespace(dir=fx, jobs=None, log_urls=None, no_gh=False, full_logs=True,
+                                               skip_branches=[], parallel=n))
+                res[n] = (jload(os.path.join(fx, "resolve.json")), open(os.path.join(fx, "RESOLVE.md"), encoding="utf-8").read(),
+                          {os.path.relpath(x, fx): open(x, "rb").read() if x.endswith(".json") else read_log(argparse.Namespace(dir=fx), int(os.path.basename(x).split(".")[0]))
+                           for x in sorted(glob.glob(os.path.join(fx, "cache", "*", "*")))}, list(saved))
+                peaks[n] = busy[1]
+    finally:
+        globals().update(gh=real_gh, save_job=real_save_job)
+    rsv = {
+        "same resolve.json, RESOLVE.md and cache as sequential": res[1][:3] == res[4][:3] and len(res[1][2]) == 10,
+        "logs saved in job order": res[4][3] == [701, 702, 704, 705, 706],
+        "--parallel 4: in parallel, 1: one at a time": peaks == {1: 1, 4: 4},
+        "a failed download is a row, not an abort": [r["source"] for r in res[4][0]] == ["full log"] * 2 + ["none"] + ["full log"] * 3,
+    }
+    cases = dict(cases, resolve_parallel=None)
+    if not all(rsv.values()):
+        failed.append("resolve_parallel")
+        print(f"FAIL resolve_parallel: {[k for k, v in rsv.items() if not v]}; saved {res[4][3]}, peaks {peaks}", file=sys.stderr)
     print(f"selftest: {len(cases) - len(failed)}/{len(cases)} passed" + (" (expected files rewritten)" if args.update else ""),
           file=sys.stderr)
     if failed:
@@ -3425,7 +3500,8 @@ def main():
     c.add_argument("--events", nargs="+", help="default: scan.json events, else push")
     c.add_argument("--branches", nargs="*", default=[], help="only these branches (default: all)")
     c.add_argument("--refresh", action="store_true", help="re-download logs already cached")
-    c.add_argument("--jobs", type=int, default=4, help="gh calls at a time (job lists and logs; default 4)")
+    c.add_argument("--jobs", "--parallel", dest="jobs", type=int, default=4,
+                   help="gh calls at a time (job lists and logs; default 4)")
     c.add_argument("--force", action="store_true", help="also re-process runs already in runs.jsonl")
     c.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
     c.add_argument("--all-runs", action="store_true",
@@ -3464,6 +3540,8 @@ def main():
     rs.add_argument("--log-urls", help="JSON {job_id: logs_url} e.g. from MCP get_job_logs return_content=false")
     rs.add_argument("--jobs", nargs="*", type=int, help="extra job ids to resolve")
     rs.add_argument("--no-gh", action="store_true", help="do not call gh (annotations / logs endpoints)")
+    rs.add_argument("--parallel", type=int, default=4,
+                    help="jobs resolved at a time (annotations and full logs; default 4; --jobs lists job ids)")
     rs.add_argument("--full-logs", action="store_true",
                     help="also fetch the full log when the tail or annotations named the failure: `all` can only "
                          "attribute a job to a test from a log in cache/")
