@@ -37,8 +37,8 @@ checkout):
 
 ## Read first
 
-`PROTOCOL.md` section 1, `KNOWLEDGE.md` sections 3, 6 and 6b, `LOCAL.md`, the checklist (the stack's
-`CONTRIBUTING-CHECKLIST*.md`), the candidate file, then `git -C <fork> diff <base>...<branch>` and the branch's
+`PROTOCOL.md` section 1, `PATTERNS.md`, `KNOWLEDGE.md` sections 3, 6 and 6b, `LOCAL.md`, the checklist (the
+stack's `CONTRIBUTING-CHECKLIST*.md`), the candidate file, then `git -C <fork> diff <base>...<branch>` and the branch's
 commit messages.
 
 ## Checks

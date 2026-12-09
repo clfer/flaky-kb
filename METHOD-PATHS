@@ -9,6 +9,7 @@
 
 METHOD-PATHS
 PROTOCOL.md
+PATTERNS.md
 LOCAL.md
 MIGRATION-PLAN.md
 .claude/agents/flaky-reviewer.md
