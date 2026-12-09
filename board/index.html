@@ -1135,6 +1135,8 @@
   const cdOkRepo = (s) => typeof s === 'string' && /^[\w.-]+\/[\w.-]+$/.test(s);
   const cdHttps = (u) => typeof u === 'string' && /^https:\/\//.test(u);
   const cdStr = (v) => (v == null ? '' : String(v));
+  // The type hands a file row's nested arrays (group, jobs, members, evidence) to the page as JSON text.
+  const cdList = (v) => { if (Array.isArray(v)) return v; if (typeof v !== 'string' || !v.startsWith('[')) return []; try { const x = JSON.parse(v); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
   const cdFmt = d3.utcFormat('%Y-%m-%d %H:%M UTC');
   const cdRows = (id) => {
     const d = dash.data(id);
@@ -1166,7 +1168,7 @@
     let unknown = 0;
     for (const r of [...(cand || []), ...(oth || [])]) {
       if (!r || typeof r !== 'object') continue;
-      const g = Array.isArray(r.group) ? r.group : [];
+      const g = cdList(r.group);
       recs.set(cdStr(r.dir) + '\n' + cdStr(r.test) + '#' + cdStr(r.sig), r);
       if (r.dir && cdOkRepo(r.repo) && !repoOf.has(r.dir)) repoOf.set(r.dir, r.repo);
       if (cardG.has(g[0])) continue;
@@ -1178,7 +1180,7 @@
     for (const list of buckets.values()) list.sort(cdByOcc);
     for (const c of grp || []) {
       if (!c || typeof c !== 'object') continue;
-      const g = Array.isArray(c.group) ? c.group[0] : '';
+      const g = cdStr(cdList(c.group)[0]);
       if (!cardG.has(g)) { unknown++; continue; }
       if (!cards.has(g)) cards.set(g, []);
       cards.get(g).push(c);
@@ -1235,7 +1237,7 @@
     slot('state').textContent = [r.class, r.status].filter(Boolean).map(cdStr).join(' · ');
     slot('sig').textContent = cdStr(r.sig);
     slot('sig').title = 'Failure signature';
-    const jobs = Array.isArray(r.jobs) ? r.jobs.filter((j) => j && typeof j === 'object') : [];
+    const jobs = cdList(r.jobs).filter((j) => j && typeof j === 'object');
     const latest = jobs.find((j) => cdStr(j.excerpt).trim());
     slot('ex').textContent = cdStr(r.notes).trim() || (latest ? cdStr(latest.excerpt).trim() : '') || cdStr(r.reason).trim();
     if (jobs.length) {
@@ -1264,7 +1266,7 @@
     const rec = cdFix(cdStr(c.board));
     cdBoardChip(det.querySelector('[data-slot="board"]'), cdStr(c.board));
     if (rec && rec.stage) { const p = slot('stage'); p.hidden = false; p.textContent = rec.stage; p.dataset.g = window.ffStageGroup(rec.stage); }
-    const members = (Array.isArray(c.members) ? c.members : []).map(cdStr);
+    const members = cdList(c.members).map(cdStr);
     const first = members.length ? m.recs.get(cdStr(c.dir) + '\n' + members[0]) : null;
     const firstName = first ? cdStr(first.test).split('::').pop() : '';
     slot('title').textContent = cdStr(c.title) || (rec && cdStr(rec.test)) || firstName || id;
@@ -1273,7 +1275,7 @@
     slot('last').textContent = cdStr(c.last_seen);
     slot('where').textContent = cdWhere(m, c.dir, c.repo);
     slot('mech').textContent = cdStr(c.mechanism);
-    const ev = (Array.isArray(c.evidence) ? c.evidence : []).map(cdStr).filter(Boolean);
+    const ev = cdList(c.evidence).map(cdStr).filter(Boolean);
     if (ev.length) { slot('evwrap').hidden = false; for (const x of ev) { const li = document.createElement('li'); li.textContent = x; slot('ev').append(li); } }
     if (cdStr(c.fix_idea).trim()) { slot('fixwrap').hidden = false; slot('fix').textContent = c.fix_idea; }
     if (cdStr(c.prompt).trim()) {
