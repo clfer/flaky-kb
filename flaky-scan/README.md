@@ -6,15 +6,19 @@ directory, so any agent (or a human) can pick up where the last one stopped.
 
 ```
 collect / ingest-mcp ──► cache/{runs,jobs,logs}/       raw data (git-ignored, ~13 MB for 2 weeks); skips runs in runs.jsonl
-parse                ──► failures.jsonl + runs.jsonl   one line per (failure, job) with its error `sig`; one line per processed run
+parse [--strict]     ──► failures.jsonl + runs.jsonl   one line per (failure, job) with its error `sig`; one line per processed run; --strict drops what a cached full log no longer gives
 classify [--repo]    ──► out/backlog.json + manual.json    one entry per `key#sig` from failures.jsonl, + manual fields from manual.json; --repo checks fixes
 link                 ──► manual.json + out/ links  related issues/PRs (search cached in cache/search)
 report               ──► out/BACKLOG.md                ranked table: flaky › unknown › real, by occurrences
-candidates           ──► out/candidates/*.md + README.md   one brief per open flaky/unknown entry (generated; never edit)
+candidates           ──► out/candidates/*.md + README.md + candidates.json + others.json + groups.json   one brief per open flaky/unknown entry; the board's Candidates tab files (generated; never edit)
 pipe                 ──► stdout JSON                   board pipe counts: to_classify (unknown, status new) and candidates (flaky, new/regressed), among the listed candidates with no board record
-annotate             ──► manual.json + out/backlog.json    status / owner / notes (`--notes` replaces, `--append-notes` adds a dated line) / classification_override / fixed_by / board
+annotate             ──► manual.json + out/backlog.json    status / owner / notes (`--notes` replaces, `--append-notes` adds a dated line) / classification_override / fixed_by / board / cause
+cause                ──► causes.json                   create or edit a cause: title, mechanism, evidence, fix idea, board record
 backfill --repo      ──► manual.json + out/ fixed_by         from "fixed by #NNNN" notes (merge commit found with git log)
 seen                 ──► stdout                        run already classified? error already seen? already fixed?
+rebuild-check        ──► stdout                        is out/backlog.json what the committed inputs alone give?
+  --from-cache                                         also: are failures.jsonl and runs.jsonl what today's parser gives from the cached logs?
+board-files          ──► out/board/{candidates,others,groups}.json   the Candidates tab files of every state dir, merged (no --dir)
 all [--repo] = parse + classify + report + candidates
 ```
 
@@ -27,9 +31,11 @@ Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bun
 | `runs.jsonl` | run ledger: `run_id, workflow, event, branch, sha, date, conclusion, failed_job_ids, parsed_job_ids, unattributed_job_ids`. `collect`/`ingest-mcp` skip a run listed here unless `--force`. |
 | `failures.jsonl` | one record per (failure, job), with `sig`. Records of jobs whose log isn't in your `cache/` are kept, so an agent without the cache never loses history. |
 | `manual.json` | entry id → non-default manual fields (+ `links`, `regressed_runs`). Written by `annotate`, `link`, `backfill`, `classify --repo`. Committed. |
-| `out/backlog.json` | entries keyed `key#sig` (derived, git-ignored). Manual fields: `status`, `owner`, `notes`, `classification_override`, `fixed_by {pr, merged_at, commits{branch: sha}}`, `board` (board record, e.g. `fix-12`). Computed: `fix_check {open_branches, regressed_runs}`. |
+| `causes.json` | cause slug → `title`, `mechanism`, `evidence` (list of lines), `fix_idea`, `board` (the record of its fix, set at Pick; one cause per record at most). Written by `cause`. Committed. |
+| `out/backlog.json` | entries keyed `key#sig` (derived, git-ignored). Manual fields: `status`, `owner`, `notes`, `classification_override`, `fixed_by {pr, merged_at, commits{branch: sha}}`, `board` (board record, e.g. `fix-12`), `cause` (slug of `causes.json`). Computed: `fix_check {open_branches, regressed_runs}`. |
 | `out/BACKLOG.md` | ranked table (generated, git-ignored). |
-| `out/candidates/` | one `<component>--<method>--<sig>[--open-<branches>].md` per candidate + `README.md` index (generated, git-ignored). |
+| `out/candidates/` | one `<component>--<method>--<sig>[--open-<branches>].md` per candidate (status `new`, `triaged`, `fix-proposed` or `regressed`, or a branch a fix does not reach) + `README.md` index, and the board's Candidates tab files (generated, git-ignored): `candidates.json` (the fixer targets, one record per brief), `others.json` (every other backlog entry, its 3 latest jobs) and `groups.json` (the cards). Every record of the first two carries `repo`, `group` (see **Candidates tab groups** below), `cause` and `board` (the cause's record, else the entry's own); together they hold each backlog entry exactly once. |
+| `out/board/` (next to the script) | `board-files` output: the three files of every state dir merged (see **Candidates tab files**). |
 
 ### Error signature (`sig`)
 `sig` = first 8 hex chars of sha1 of the excerpt (the first error line) after normalisation: URLs, absolute paths, hex ids/SHAs, durations, ports, `#N` and every other number are replaced by placeholders. The same test failing with a different message gets a different entry. `UNATTRIBUTED`, `TIMEOUT` and `INFRA` keys use one constant signature (their excerpt is a log tail). Old key-only entries are migrated on the first `classify`: each signature found in their occurrences becomes an entry that inherits the manual fields.
@@ -40,7 +46,9 @@ Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bun
 - An occurrence on a branch *below* every fix branch is not covered by the fix (`fix_check.open_branches`): the entry gets its own candidate file `…--open-<branches>.md`, even when its status is `fixed`.
 
 ### Out-of-scope branches
-`scan.json` `out_of_scope_branches` (now `["5.4", "6.4"]` in `symfony/`: maintainers may still backport there, but this KB doesn't work on it) lists branches whose occurrences never make a candidate. `candidates` ignores them when deciding eligibility and the `--open-<branches>` files; they stay in `backlog.json` and `BACKLOG.md` as history, and `collect`/`ingest-mcp` still record them.
+`scan.json` `out_of_scope_branches` (now `["5.4", "6.4"]` in `symfony/`: maintainers may still backport there, but this KB doesn't work on it) lists branches whose runs are out of scope: a push on the branch, a PR targeting it, or a PR opened from it in this repository (a fork's branch of the same name is not). Their occurrences never make a candidate. `candidates` ignores them when deciding eligibility and the `--open-<branches>` files; they stay in `backlog.json` and `BACKLOG.md` as history, and `collect`/`ingest-mcp` still record them.
+
+`scan.json` `base_branch` (optional): the base branch written in every worker brief, and the branch `parse --repo` reads a test file on when a cut test name has no failing commit to read it at. Without it the brief says "lowest branch with an occurrence", which suits repositories with version branches.
 
 ### Lookups (`seen`)
 ```bash
@@ -61,7 +69,8 @@ everything is sorted, the time window is explicit, and network answers are cache
 ## Other repositories (`--dir <repo>/`)
 Each repository has its own state directory next to the script: `symfony/` (symfony/symfony push runs), `pr/`, `ai/`, `ux/`, `maker-bundle/`; same files, run with `python3 flaky_scan.py --dir maker-bundle …` (paths are relative to `flaky-scan/`). A new repository: create `<dir>/scan.json` with its `"repo"` first.
 Its `scan.json` sets `"repo"` (links, search, `collect`) and an optional `"parser"` block (options listed in `PARSER_OPTIONS` at the top of the script):
-`data_set_in_key` (key `Class::method@<data set>`), `ignore_key_prefixes` (nested `App\` output of generated apps), `nested_excerpt`, `ci_errors` (`##[error]` annotations of PHPStan/setup steps → `CI-ERROR …`, real unless a flaky pattern matches), extra `infra` / `real_patterns` / `flaky_patterns`, `test_paths`, `component_regex`.
+`data_set_in_key` (key `Class::method@<data set>`), `ignore_key_prefixes` (nested `App\` output of generated apps), `nested_excerpt`, `ci_errors` (`##[error]` annotations of PHPStan/setup steps → `CI-ERROR …`, real unless a flaky pattern matches), extra `infra` / `real_patterns` / `flaky_patterns`, `drop_flaky_patterns` (labels of built-in flaky patterns too generic for this repository's tests), `series_any_job` (a series is keyed on workflow + branch, not on the job, for test suites sharded across jobs whose split moves; a failed run then counts as "the key passed" only when every failed job of that run stopped on test failures), `test_paths`, `component_regex`.
+`collect` takes its default `--workflows` and `--events` from `scan.json`, else the symfony/symfony workflows and `push`.
 Without `repo`/`parser` the symfony/symfony behaviour is unchanged (`all` on this directory gives an empty diff).
 Generic parser fixes: `There were N skipped/incomplete tests:` sections are no longer read as failures; `1) Error` + "The data provider specified for X::m is invalid." is keyed on `X::m`.
 
@@ -82,19 +91,23 @@ Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--r
 
 | parser | reads | options (`"parser": {"<name>": {...}}`; the flat keys still work) |
 |---|---|---|
-| `phpunit` | result sections (skipped/incomplete sections ignored), fatals, `An error occurred inside PHPUnit.`, `Timeout src/…` | `data_set_in_key`, `ignore_key_prefixes`, `nested_excerpt` |
+| `phpunit` | result sections (skipped/incomplete sections ignored; an unexpected HTTP status gets Laravel's last-request exception appended to its excerpt), fatals, `An error occurred inside PHPUnit.`, `Timeout src/…` | `data_set_in_key`, `ignore_key_prefixes`, `nested_excerpt` |
+| `collision` | `php artisan test` output: the listing's `⨯ <description>` lines under `FAIL <class>`, paired in order with the `FAILED` blocks that carry the message. The method name is rebuilt from the description (`should list x` → `testShouldListX`); a name cut by the terminal width keeps a trailing `…` unless `parse`/`all --repo <clone>` finds the one method of the test file that starts with it (else the name the previous `failures.jsonl` gave the same job is kept). An exception's excerpt is `<short class>: <message>` | `ignore_key_prefixes` |
 | `playwright` | `  N) [project] › file:L:C › title` + first `Error:` line; `N flaky` summary → kind `retried` (flaky) | — |
 | `vitest` | ` FAIL  file > suite > test` + first `…Error:` line (only checked on a synthetic log so far) | — |
 | `step` | `STEP_KEYS`: composer "requirements could not be resolved", Playwright browser unsupported on the runner, "command not found" → kind `setup` (real) | — |
+| `failed_step` | the step a job died in (the last `##[group]Run <command>` before `Process completed with exit code`, or before the first `##[error]` line when there is none), matched against `rules`: `[step command prefix, message regex or "", kind, key label]`, first match wins; an empty prefix matches any step. Kind `setup` → key `STEP <label>` (real: the branch's own code), kind `infra` → key `INFRA <label>` (the CI environment); an empty label uses the prefix. Excerpt: the regex hit, else a PHP fatal, else the message of a console exception box, else the first line with `error`. A test record of the same job wins over it | `rules` |
 | `infra` | `INFRA_KEYS` (composer zip / packagist, jsDelivr 503) + extra rules | `infra` |
 | `ci_error` | `##[error]` annotations except `Process completed…` | turned on by `ci_errors: true` |
 
 `"parsers": [...]` picks them; the default is `phpunit` + `infra` (+ `ci_error` with `ci_errors`), i.e. the symfony/symfony behaviour. ux uses `phpunit, playwright, vitest, step, infra`. JS keys are `<package>/<file> › <describe> › <title>` (package from the pnpm `##[group]@pkg@ver : script src/X/assets` line).
 `apply_parser_config` rebuilds `INFRA_KEYS` / `REAL_PATTERNS` / `FLAKY_PATTERNS` from their defaults, so several configs can be loaded in one process.
 
-**`python3 flaky_scan.py selftest`**: parses `selftest/<case>.log` with the parser block of the state directory named in `selftest/cases.json` and compares with `<case>.expected.json` (`--update` rewrites them). Cases cover the maker-bundle rules (skipped sections, nested run + `App\` prefix, invalid data provider, ci_error vs infra), Playwright with a retried test, Vitest, step over infra. Run it, plus `all` on every state directory with an empty `git diff`, after any parser change.
+**`python3 flaky_scan.py selftest`**: parses `selftest/<case>.log` with the parser block of the state directory named in `selftest/cases.json` and compares with `<case>.expected.json` (`--update` rewrites them). Cases cover the maker-bundle rules (skipped sections, nested run + `App\` prefix, invalid data provider, ci_error vs infra), Playwright with a retried test, Vitest, step over infra, and, with the rules of `selftest/configs/generic/scan.json` on synthetic logs, every `failed_step` path (`failed-step-*`: setup with a console exception box or a PHP fatal, infra with and without a message regex, a rule with an empty prefix, segmentation fault, runner shutdown, a test failure before a segmentation fault where the test record wins, no rule matched and no `Run` group, both expected `[]`) and the `collision` parser (`collision-*`: exception block, data sets, a cut name, an HTTP 500 with its last-request exception). Inline cases cover `board_group`, `cause_groups`, the `cause` command, `annotate --cause`, the candidates split, `board-files`, `parse --strict` and `rebuild-check --from-cache`. Run it, plus `all` on every state directory with an empty `git diff`, after any parser change.
 
 **`python3 flaky_scan.py --dir X rebuild-check`**: copies X's failures/runs/allruns.jsonl, scan.json and manual.json into an empty temp dir, runs parse (no cache) + classify with no previous backlog and no `--repo`, and prints the ids whose entry differs from X/out/backlog.json (classified first if stale) (full compare, manual.json included), plus `manual.json: <id>` for a manual.json id with no failures.jsonl record. Exit 1 when any differ.
+
+**`rebuild-check --from-cache`** also re-parses every cached full job log of X in the temp dir, with nothing carried over from `failures.jsonl` and `runs.jsonl` except the records of jobs with no full log in `cache/` (counted in its last line), and prints the records and rows only one side has (`<file> committed only: …` / `rebuilt only: …`). `parse` is incremental: a job that now parses as `UNATTRIBUTED` only keeps its attributed records (the cached log may be a tail), and `runs.jsonl` keeps its rows and job ids, so a rule that stops matching changes neither file; this check shows it, and **`parse --strict`**, then `all`, applies it: a job whose full log is in `cache/` keeps only what today's parser reads in that log (a log the job metadata marks as a tail keeps its old records). Both need `cache/`, so they run where `collect` ran; without a cache `--from-cache` stops and `--strict` changes nothing.
 
 ## Quick start
 
@@ -134,7 +147,7 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
      python3 flaky_scan.py --dir symfony annotate 'testParse#3afb' --fixed-by 68441 --fix-commit 6.4=3fe9efa8326
      python3 flaky_scan.py --dir symfony all
      ```
-     Statuses: `new → triaged → reported → fix-proposed → fixed`, `regressed` (set by `classify --repo`), or `wontfix` / `not-flaky`. `annotate` matches the regex against entry ids (`key#sig`) and needs exactly one hit unless `--all-sigs`.
+     Statuses: `new → triaged → reported → fix-proposed → fixed`, `regressed` (set by `classify --repo`), or `wontfix` / `not-flaky`. An entry stays a candidate, with its file, while `fix-proposed` (the reviewer still reads the brief). `annotate` matches the regex against entry ids (`key#sig`) and needs exactly one hit unless `--all-sigs`.
 3. **`UNATTRIBUTED <job>` rows:** run `resolve --full-logs` (without it, a job whose annotations name the failure gets no full log, so `all` can't re-attribute it). It tries the stored tail, then check-run annotations, then the full log (signed URL from MCP `get_job_logs return_content=false`, passed as `--log-urls urls.json`, or `gh api …/logs`), then none. Query strings are scrubbed; never commit `urls.json`. Then run `all`. Fallback: the failing test wasn't in the stored log. Re-fetch that job's full log with `gh run view --job <id> --log` (or path A), then run `all`. The row then splits into real test keys.
 4. **Tune the rules, not the output.** The `REAL_PATTERNS` and `FLAKY_PATTERNS` lists sit at the top of the script and the first match wins. After editing them, run `all` and compare `out/backlog.json`/`out/BACKLOG.md` with a copy taken before.
 5. **Several agents at once:** split the work by `--match` regex or by component, and give each agent its own `--owner`. Commit `scan.json`, `failures.jsonl`, `runs.jsonl`, `allruns.jsonl` and `manual.json`. Never commit `cache/` or `out/`. On a conflict in `failures.jsonl`/`runs.jsonl`, re-run `parse` (the merge is order-independent); in `manual.json`, keep both sides' entries.
@@ -161,7 +174,7 @@ Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence
 `maintained_branches_regex` (default `^(main|master|\d+\.(\d+|x))$`; `maintained_branches` at the top level of scan.json also works).
 Data: `collect --all-runs` lists every completed run (green included, no logs) into `allruns.jsonl` (commit it);
 without it for a workflow/branch pair, series detection is off there and `all` prints a warning.
-`collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run.
+`collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run; it lists the green runs 7 days at a time, because the runs API returns at most 1000 results per query.
 
 ## Scan 2026-11-20..27
 Push runs of the 3 workflows on 5.4, 6.4, 7.4, 8.1, 8.2, 8.3: 524 runs, 104 failed, 282 failed-job logs (MCP 5000-line tails); plus 11 failed Windows pull_request runs sampled (all UrlSanitizer). Summary: `SCAN-2026-11-27.md`. Ledger, signatures, fix tracking and `candidates/` were added with this scan; `fixed_by` was back-filled from the notes.
@@ -173,8 +186,37 @@ Open leads:
 - The AmpSql transport tests on Windows have no issue.
 - Three AmpHttpClient tests are not covered by #68183/#68184.
 
+## Candidates tab groups
+`candidates` files every backlog entry under one `[group, subgroup]` of the board's Candidates tab (`board_group`; the `group` field of `candidates.json` and `others.json`). First match wins:
+
+| # | condition | group |
+|---|---|---|
+| 1 | status `fixed` | `others` / `fixed` |
+| 2 | a board record: its cause's (`causes.json` `board`), else the entry's own | `board` |
+| 3 | a cause that `causes.json` holds | `analyzed` |
+| 4 | kind `fatal` (the run ended early) | `others` / `premature` |
+| 5 | kind `unattributed` | `others` / `unattributed` |
+| 6 | status other than `new` | `triaged` / `notflaky` (status `not-flaky` or class `real`), `flaky`, `ci` (class `infra`), else `inconclusive` |
+| 7 | class `real` or `infra` | `others` / `realsig` or `cisig` |
+| 8 | the rest: to analyze | `todo` / `flakysig` (class `flaky`) or `unknown` |
+
+## Causes
+A cause groups the flaky entries one mechanism explains, so one fix covers them all and the fixer gate counts their failures together.
+```bash
+python3 flaky_scan.py --dir symfony cause tmpdir-race --title '…' --mechanism '…' --evidence 'triage: …' --evidence '…' --fix-idea '…'
+python3 flaky_scan.py --dir symfony annotate 'testFoo#3afb12cd' --cause tmpdir-race     # '' removes it
+python3 flaky_scan.py --dir symfony cause tmpdir-race --board fix-12                    # at Pick; '' removes it
+python3 flaky_scan.py --dir symfony all
+```
+A slug is lowercase letters, digits and hyphens, 40 characters at most, and not shaped like a board id (`fix-12`, `ux-03`, `fix-02-sqlcommon`). `cause` edits only the options given (`--evidence` replaces the list), needs `--title` and `--mechanism` for a new slug and refuses a board record another cause holds. `annotate --cause` refuses an unknown slug, an entry with no flaky verdict (class `flaky` and a status other than `new` and `not-flaky`; `--status` and `--override` in the same call count) and an entry whose own board differs from the cause's. A cause's board wins over its members' own `board`; an entry with no cause and the same board joins the cause's card. Commit `causes.json` and `manual.json`.
+
+## Candidates tab files
+`groups.json` holds the cards (`cause_groups`): one per board record (id: the cause slug that holds it, else the record id) and one per cause with no record, with `board`, `group`, `title`, `mechanism`, `evidence`, `fix_idea`, `members` (entry ids), `entries`, `failures` (summed), `last_seen`, `branches` and `prompt` (the fixer start prompt from `fixer-prompt.md`, filled for a cause with no board record; empty otherwise). Members are the records of the `board` and `analyzed` groups only: a fixed entry leaves its card, and a card with no member is not written. Order: failures, then last failure.
+
+`python3 flaky_scan.py board-files [<dir>…] [--out <dir>]` (no `--dir`) merges the three files of the given state dirs (default: every directory next to the script that holds `scan.json`, `selftest` excluded) into `--out` (default `out/board/` next to the script, git-ignored). Each record and card gets `dir` (the directory's name), each card's `id` becomes `<dir>/<id>`, records keep their `repo`. A dir with a missing file stops it with the `all` command to run. It prints one line per file with its record count. Run `all` on each dir first.
+
 ## Starting a fixer from a candidate
-Only for candidates with ≥ 2 occurrences, or 1 occurrence plus a known KNOWLEDGE.md section 6 pattern or sibling fix. The fixer follows the "Fixer protocol" in KNOWLEDGE.md section 1 and records results with `annotate`; it never edits the generated candidate files.
+Only for candidates with 2 failures or more, summed over the cause group when the entry has one (its card's `failures`), or 1 failure plus a known KNOWLEDGE.md section 6 pattern or sibling fix. A cause card's prompt (`fixer-prompt.md`, filled by `candidates`) names the cause, its members and the Pick command `cause <slug> --board <id>`. The fixer follows the "Fixer protocol" in KNOWLEDGE.md section 1 and records results with `annotate`; it never edits the generated candidate files.
 
 Candidate file names are `<component>--<method>--<sig>.md`; a name shared by several entries (same method and signature in sibling test classes) gets the test class (`<component>--<class>--<method>--<sig>.md`), then a 6-character hash of the entry id if still shared, and its `annotate` hint includes the class.
 
