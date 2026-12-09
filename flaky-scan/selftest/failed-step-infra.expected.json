@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "npm error code ETARGET",
+  "key": "INFRA npm install -g some-cli",
+  "kind": "infra",
+  "section": "infra"
+ }
+]

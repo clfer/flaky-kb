@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "/runner/_temp/0000.sh: line 1:  4242 Segmentation fault      (core dumped) vendor/bin/phpunit --testsuite unit",
+  "key": "INFRA PHP segmentation fault",
+  "kind": "infra",
+  "section": "infra"
+ }
+]

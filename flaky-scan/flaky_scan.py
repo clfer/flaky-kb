@@ -10,7 +10,8 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   collect      gh API  -> cache/runs, cache/jobs, cache/logs   (needs `gh` with repo read access)
   ingest-mcp   GitHub MCP JSON dumps -> same cache             (for agents that only have MCP tools)
   parse        cache/logs -> failures.jsonl + runs.jsonl       (pure, offline; keeps records of jobs not in cache;
-                                                               never reads the backlog)
+                                                               never reads the backlog; --strict drops the records
+                                                               a cached full log no longer gives)
   classify     failures.jsonl + manual.json -> out/backlog.json + out/STAMP   (offline; --repo checks fixes)
   link         `gh api search/issues` -> manual.json links (cached in cache/search)
   report       out/backlog.json -> out/BACKLOG.md              (pure, offline)
@@ -21,6 +22,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   all          parse + classify + report + candidates
   rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
+                 --from-cache: failures.jsonl and runs.jsonl == what today's parser gives from the cached logs?
 Readers of out/backlog.json re-classify first when out/STAMP (hash of the inputs + this script) is stale.
 
 Determinism: no wall-clock in outputs, every list is sorted, the time window is
@@ -46,32 +48,40 @@ REPO = DEFAULT_REPO  # overridden by scan.json "repo"
 #   parsers              log formats to read, from PARSERS (default DEFAULT_PARSERS; see parse_log)
 #   <parser name>        {options} of one parser, e.g. "phpunit": {"data_set_in_key": true}
 #   data_set_in_key      phpunit: append '@<data set name>' to the test key (maker tests share testExecute)
-#   ignore_key_prefixes  phpunit: test classes to ignore, e.g. nested PHPUnit output of a generated app ("App\\")
+#   ignore_key_prefixes  phpunit, collision: test classes to ignore, e.g. nested PHPUnit output of a generated app ("App\\")
 #   nested_excerpt       phpunit: detail line prefix that wraps a nested PHPUnit run: use the nested error as excerpt
 #   ci_errors            turns on the ci_error parser: jobs with no other record use their `##[error]` annotations
 #   infra                infra: extra [regex, label] rules
 #   real_patterns / flaky_patterns   classify: extra [regex, label] rules, appended to the built-in lists
 #   pr_commit_identity / same_commit_rule / single_job_real_commits / single_job_real_jobs   classify (see classify)
 #   mass_failure_min_tests   classify: default 5, 0 = off (see classify)
+#   drop_flaky_patterns  classify: labels of built-in FLAKY_PATTERNS to drop (too generic for this repo's tests)
+#   series_any_job       classify: a series spans jobs (tests sharded across jobs whose split moves)
 #   test_paths           candidates: [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
 #   component_regex      candidates: regex on the key whose group 1 names the component in candidate file names
 # The flat phpunit/infra keys are kept for existing scan.json files; a parser sub-block overrides them.
 PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
                   "real_patterns", "flaky_patterns", "test_paths", "component_regex",
                   "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs",
-                  "series_min_runs", "recurrence_min_hours", "maintained_branches_regex", "mass_failure_min_tests")
+                  "series_min_runs", "recurrence_min_hours", "maintained_branches_regex", "mass_failure_min_tests",
+                  "series_any_job", "drop_flaky_patterns")
 DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained branches (7.4, 1.x, 3.x, main)
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
 # Manual fields (set with annotate/link/backfill; stored in manual.json and copied into backlog.json by classify).
-MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_by", "board")
+MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_by", "board", "cause")
 MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
 # manual.json (one object per entry id, defaults left out): MANUAL_FIELDS + search links + fix_check.regressed_runs
 # (regressed runs need an upstream clone to recompute; open_branches is recomputed by every classify).
 MANUAL_KEYS = MANUAL_FIELDS + ("links",)
 MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": []}
+# causes.json (committed, per state directory): cause slug -> CAUSE_FIELDS. A flaky entry names its cause in
+# manual.json (`annotate --cause`); the board's Candidates tab shows one card per cause (groups.json, `candidates`).
+CAUSE_SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
+CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board")
+BOARD_ID = re.compile(r"^[a-z]+-\d+(?:-[a-z0-9]+)*$")  # fix-12, ux-03, mb-01, fix-02-sqlcommon
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
-OPEN_STATUSES = ("new", "triaged", "regressed")
+OPEN_STATUSES = ("new", "triaged", "fix-proposed", "regressed")  # fix-proposed: the reviewer still reads the brief
 # kinds whose excerpt is noise (log tails, timings): one signature per key
 CONSTANT_SIG_KINDS = ("unattributed", "timeout", "infra", "setup")
 
@@ -94,6 +104,11 @@ SECTION = re.compile(r"^(?:There (?:was|were) \d+|\d+ tests? triggered \d+(?: PH
 IGNORED_SECTIONS = ("skipped test", "incomplete test")  # PHPUnit -v lists them; they are not failures
 DATA_SET = re.compile(r' with data set (?:"((?:[^"\\]|\\.)*)"|#(\d+))')
 DATA_PROVIDER = re.compile(r"The data provider specified for (?P<cls>[\w\\]+)::(?P<meth>\w+) is invalid")
+# `php artisan test` (nunomaduro/collision): class state header, failed test line of the listing, failure block header
+COLLISION_CLASS = re.compile(r"^\s+(?:PASS|FAIL|WARN|TODO|DEPR|RISK|NOTI|SKIP)\w*\s+([A-Za-z_]\w*\\[\w\\]+)\s*$")
+COLLISION_TEST = re.compile(r"^\s+⨯\s+(\S.*?)(?:\s+\d+(?:\.\d+)?s)?\s*$")
+COLLISION_BLOCK = re.compile(r"^\s+FAILED\s+(\S.*?)(?:\s{2,}(\w+))?\s*$")
+COLLISION_DATA_SET = " with data set"
 CI_ERROR = re.compile(r"^##\[error\](.*)")
 # CI step failures before/outside the test runner (setup, toolchain): one key per cause, constant signature.
 # Classified by the normal rules (usually "real": they hit every job of a commit).
@@ -194,8 +209,25 @@ def jload(path, default=None):
         return json.load(f)
 
 
+_GH_ESCAPE_FLAG = None
+
+
+def gh_escape_flag():
+    """["--allow-escape-sequences"] when this gh knows the flag (newer versions refuse to print job logs with ANSI
+    colours without it; older ones, e.g. 2.89 in a cloud container, reject the flag itself), else []."""
+    global _GH_ESCAPE_FLAG
+    if _GH_ESCAPE_FLAG is None:
+        try:
+            r = subprocess.run(["gh", "api", "--help"], capture_output=True, text=True)
+            _GH_ESCAPE_FLAG = ["--allow-escape-sequences"] if "--allow-escape-sequences" in r.stdout + r.stderr else []
+        except OSError:
+            _GH_ESCAPE_FLAG = []
+    return _GH_ESCAPE_FLAG
+
+
 def gh(*argv, raw=False):
-    cmd = ["gh", "api", *argv]
+    # the parser strips the ANSI colours of PHPUnit output
+    cmd = ["gh", "api", *gh_escape_flag(), *argv]
     for attempt in range(4):
         r = subprocess.run(cmd, capture_output=True, text=not raw)
         if r.returncode == 0:
@@ -294,11 +326,16 @@ def pr_base(args, label, created_at=""):
     return before[-1]["base"] if before else None
 
 
+def out_of_scope(skip, branch, base=None):
+    """scan.json out_of_scope_branches: the PR base is listed, or the run's own branch is (a push, or the head of a
+    PR opened from this repository, `<owner>:<branch>`). A fork's head never matches: its name is not this repo's."""
+    own = REPO.split("/")[0] + ":" if REPO else None
+    head = branch[len(own):] if own and (branch or "").startswith(own) else branch
+    return (base is not None and base in skip) or head in skip
+
+
 def skip_run(args, r):
-    """Out of scope: a push run on a skipped branch, or a pull_request run whose PR targets one."""
-    if r.get("event") == "pull_request":
-        return r.get("base") in args.skip_branches if r.get("base") else False
-    return r.get("head_branch", r.get("branch")) in args.skip_branches
+    return out_of_scope(args.skip_branches, run_branch(r), r.get("base"))
 
 
 def add_base(args, r):
@@ -389,14 +426,27 @@ def progress(args, line):
         f.write(time.strftime("%H:%M:%S ") + line + "\n")
 
 
+def week_slices(since, until):
+    """`since..until` cut into windows of at most 7 days (`YYYY-MM-DD..YYYY-MM-DD`), oldest first."""
+    import datetime as dt
+    day, last = dt.date.fromisoformat(since), dt.date.fromisoformat(until)
+    while day <= last:
+        end = min(last, day + dt.timedelta(days=6))
+        yield f"{day}..{end}"
+        day = end + dt.timedelta(days=1)
+
+
 def collect_reruns(args, window, ledger):
     """Runs that passed only after a re-run (conclusion success, run_attempt > 1): fetch the failed jobs of
     the earlier attempts. Their runs.jsonl row keeps conclusion "success" = passed on re-run, same commit."""
     for wf in args.workflows:
         for event in args.events:
-            out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
-                     "-f", f"event={event}", "-f", "status=success", "-f", f"created={window}",
-                     "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
+            # green runs are many: listed 7 days at a time, the runs API returns at most 1000 results per query
+            out = "\n".join(
+                gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
+                   "-f", f"event={event}", "-f", "status=success", "-f", f"created={week}",
+                   "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
+                for week in week_slices(*window.split("..")))
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
             runs = [add_base(args, r) for r in runs if not args.branches or r["head_branch"] in args.branches]
             runs = [r for r in runs if not skip_run(args, r)]
@@ -444,15 +494,12 @@ def load_allruns(args):
 def collect_all_runs(args):
     """Every completed run of the window, green ones included (no logs) -> allruns.jsonl.
     Listed 7 days at a time: the runs API returns at most 1000 results per query."""
-    import datetime as dt
     rows = load_allruns(args)
-    day, last = dt.date.fromisoformat(args.since), dt.date.fromisoformat(args.until)
-    while day <= last:
-        end = min(last, day + dt.timedelta(days=6))
+    for week in week_slices(args.since, args.until):
         for wf in args.workflows:
             for event in args.events:
                 out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
-                         "-f", "status=completed", "-f", f"created={day}..{end}", "-f", "per_page=100", "--paginate",
+                         "-f", "status=completed", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
                          "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
                                  " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
                                  " head_owner: .head_repository.owner.login} | tojson")
@@ -467,8 +514,7 @@ def collect_all_runs(args):
                     if r.get("base"):
                         rows[r["run_id"]]["base"] = r["base"]
                     n += 1
-                progress(args, f"all-runs {day}..{end} {wf} {event}: {n} runs")
-        day = end + dt.timedelta(days=1)
+                progress(args, f"all-runs {week} {wf} {event}: {n} runs")
     with open(p(args, "allruns.jsonl"), "w", encoding="utf-8") as f:
         for rid in sorted(rows):
             f.write(json.dumps(rows[rid], sort_keys=True) + "\n")
@@ -609,6 +655,8 @@ def parse_phpunit(lines, comps, opts):
                 continue
             if opts.get("nested_excerpt") and detail.startswith(opts["nested_excerpt"]):
                 detail = nested_error(lines, i + 1) or detail
+            if HTTP_STATUS.match(detail):
+                detail = f"{detail} {last_request_exception(lines, i + 1)}".strip()
             if t:
                 key = f"{t['cls']}::{t['meth']}"
                 ds = DATA_SET.search(subject) if opts.get("data_set_in_key") and not dp else None
@@ -647,6 +695,64 @@ def parse_phpunit(lines, comps, opts):
             comp = m.group(1).replace("\\", "/")
             out.append((i, {"key": f"TIMEOUT {comp}", "kind": "timeout", "section": "timeout",
                             "excerpt": line[:200], "component": comp}))
+    return out
+
+
+def collision_method(desc):
+    """Method name behind a Collision test description, and whether the description was cut by the terminal width.
+    Collision drops a leading `test`, puts a space before each capital and lower-cases the rest; a data set follows
+    as ` with data set …`. A cut name ends with `…` and keeps it: `testShouldRefuseAnOrderWith…`."""
+    cut = desc.find(COLLISION_DATA_SET)
+    truncated = False
+    if cut >= 0:
+        desc = desc[:cut]
+    elif desc.endswith("…"):
+        desc = desc[:-1]
+        n = next((n for n in range(len(COLLISION_DATA_SET), 1, -1) if desc.endswith(COLLISION_DATA_SET[:n])), 0)
+        desc = desc[:len(desc) - n] if n else desc
+        truncated = n < len(" with d")  # a shorter tail (" with") may also be the method's own words
+    meth = "test" + "".join(w[:1].upper() + w[1:] for w in desc.split())
+    return meth + ("…" if truncated else "")
+
+
+def parse_collision(lines, comps, opts):
+    """`php artisan test` output. The listing names every failed test in full (`⨯ <description>` under
+    `FAIL <class>`); the `FAILED` blocks printed after it, in the same order, carry the message but cut
+    `<class> > <description>` to the terminal width. Each block is paired with the next listed test it can name."""
+    listed, blocks, cls = [], [], None
+    for i, line in enumerate(lines):
+        m = COLLISION_CLASS.match(line)
+        if m:
+            cls = m.group(1)
+            continue
+        m = COLLISION_TEST.match(line)
+        if m and cls:
+            listed.append((cls, m.group(1)))
+            continue
+        m = COLLISION_BLOCK.match(line)
+        if m:
+            blocks.append((i, m.group(1), m.group(2)))
+    out, k = [], 0
+    for i, subject, exc in blocks:
+        head = subject.rstrip("…").rstrip()
+
+        def names(test):  # both sides may be cut: compare what the two have in common
+            full = f"{test[0]} > {test[1]}".rstrip("…").rstrip()
+            n = min(len(full), len(head))
+            return full[:n] == head[:n]
+        j = next((j for j in range(k, len(listed)) if names(listed[j])), None)
+        if j is None:
+            continue
+        (cls, desc), k = listed[j], j + 1
+        if any(cls.startswith(px) for px in opts.get("ignore_key_prefixes", [])):
+            continue
+        detail = next((x.strip() for x in lines[i + 1:i + 4] if x.strip()), "")
+        if HTTP_STATUS.match(detail):
+            detail = f"{detail} {last_request_exception(lines, i + 1)}".strip()
+        elif exc:  # PHPUnit prints the exception class before the message; Collision only has its short name
+            detail = f"{exc}: {detail}"
+        out.append((i, {"key": f"{cls}::{collision_method(desc)}", "kind": "test",
+                        "section": "error" if exc else "failure", "excerpt": detail[:200], "component": comps[i]}))
     return out
 
 
@@ -706,6 +812,44 @@ def parse_step(lines, comps, opts):
     return out
 
 
+def parse_failed_step(lines, comps, opts):
+    """The CI step a job died in, matched against scan.json `failed_step.rules`: [step command prefix, message
+    regex or "", kind, key label], first match wins. Kind `setup` (key `STEP <label>`) is the branch's own code,
+    kind `infra` (key `INFRA <label>`) the CI environment."""
+    rules = opts.get("rules") or []
+    end = next((i for i, l in enumerate(lines) if "##[error]Process completed with exit code" in l),
+               next((i for i, l in enumerate(lines) if l.startswith("##[error]")), None))
+    if end is None or not rules:
+        return []
+    start = next((i for i in range(end, -1, -1) if lines[i].startswith("##[group]Run ")), None)
+    cmd = lines[start][len("##[group]Run "):].strip() if start is not None else ""
+    body = lines[next((i for i in range(start or 0, end) if lines[i].startswith("##[endgroup]")), start or 0) + 1:end + 1]
+    for prefix, pattern, kind, label in rules:
+        if kind not in ("setup", "infra"):
+            raise SystemExit(f"scan.json parser: failed_step rule kind {kind!r} (setup or infra)")
+        hit = next((l for l in body if re.search(pattern, l)), None) if pattern else None
+        if cmd.startswith(prefix) and (hit or not pattern):
+            break
+    else:
+        return []
+    fatal = next((m.group(0) for m in map(FATAL.search, body) if m), None)
+    box = next((i for i, l in enumerate(body) if re.match(r"In \S+ line \d+:$", l.strip())), None)
+    if hit or fatal:
+        excerpt = hit or fatal
+    elif box is not None:  # artisan prints the exception in a box, hard-wrapped mid-word
+        msg = []
+        for l in body[box + 1:]:
+            if l.strip():
+                msg.append(l.strip())
+            elif msg:
+                break
+        excerpt = f"{body[box].strip()} {''.join(msg)}"
+    else:
+        excerpt = next((l for l in body if re.search(r"\berror\b", l, re.I)), " | ".join(l.strip() for l in body if l.strip()))
+    return [(end, {"key": f"{'INFRA' if kind == 'infra' else 'STEP'} {label or prefix}", "kind": kind, "section": kind,
+                   "excerpt": scrub(excerpt.replace("##[error]", "").strip())[:200], "component": comps[end]})]
+
+
 def parse_infra(lines, comps, opts):
     """CI infrastructure (INFRA_KEYS + scan.json infra): kind `infra`, one record per key."""
     out = []
@@ -734,13 +878,15 @@ def parse_ci_error(lines, comps, opts):
 # name -> (function, its options in scan.json "parser"). Order breaks ties between records of one line.
 PARSERS = {
     "phpunit": (parse_phpunit, ("data_set_in_key", "ignore_key_prefixes", "nested_excerpt")),
+    "collision": (parse_collision, ("ignore_key_prefixes",)),
     "playwright": (parse_playwright, ()),
     "vitest": (parse_vitest, ()),
     "step": (parse_step, ()),
+    "failed_step": (parse_failed_step, ("rules",)),
     "infra": (parse_infra, ("infra",)),
     "ci_error": (parse_ci_error, ()),
 }
-DEFAULT_PARSERS = ("phpunit", "infra")  # symfony/symfony; "ci_error" is also on when the legacy `ci_errors` is true
+DEFAULT_PARSERS = ("phpunit", "infra")  # "ci_error" is also on when the legacy `ci_errors` is true
 
 
 def enabled_parsers():
@@ -780,6 +926,21 @@ def parse_log(text):
     return found, lines
 
 
+HTTP_STATUS = re.compile(r"Expected response status code \[\d+\] but received \d+\.")
+
+
+def last_request_exception(lines, start, limit=12):
+    """Laravel prints the exception behind an unexpected HTTP status after the assertion; without it every 500
+    shares one signature. Returns its first line without the file path, or "" when absent."""
+    for k in range(start, min(len(lines), start + limit)):
+        if k > start and (NUMBERED.match(lines[k]) or SECTION.match(lines[k])):
+            return ""
+        if lines[k].strip() == "The following exception occurred during the last request:":
+            msg = next((x.strip() for x in lines[k + 1:k + 4] if x.strip()), "")
+            return re.sub(r" in /\S+$", "", msg)
+    return ""
+
+
 def nested_error(lines, start, limit=600):
     """First error of a nested PHPUnit run printed inside a failure detail (MakerBundle runs the
     generated app's tests): the line after its first numbered entry, prefixed with `nested:`."""
@@ -804,12 +965,48 @@ def js_test_key(component, file, title):
     return f"{file} › {title.strip()}"
 
 
+def resolve_cut_names(args, recs, old):
+    """A test name cut by the terminal width (ends with `…`, see collision_method) gets its full method name when
+    exactly one method of the test file starts with it. With `--repo` the file is read in the clone, at the failing
+    commit, else on the PR's base branch, else on scan.json `base_branch`; otherwise the name the previous parse
+    found for the same job is kept, so `all` gives the same output with or without `--repo`."""
+    repo, files = getattr(args, "repo", None), {}
+    scan = jload(p(args, "scan.json"), {}) or {}
+    before = {}
+    for r in old:
+        before.setdefault(r["job_id"], []).append(r["key"])
+
+    def methods(rev, path):
+        if (rev, path) not in files:
+            r = subprocess.run(["git", "-C", repo, "show", f"{rev}:{path}"], capture_output=True, text=True)
+            files[rev, path] = re.findall(r"function\s+(\w+)\s*\(", r.stdout) if r.returncode == 0 else None
+        return files[rev, path]
+    for r in recs:
+        if not r["key"].endswith("…"):
+            continue
+        cut, found = r["key"][:-1], []
+        if repo and test_path(r["key"]):
+            revs = [r.get("sha"), r.get("base") and f"origin/{r['base']}",
+                    scan.get("base_branch") and f"origin/{scan['base_branch']}"]
+            known = next((m for m in (methods(rev, test_path(r["key"])) for rev in revs if rev and rev != "?")
+                          if m is not None), [])
+            found = [f"{cut.split('::')[0]}::{m}" for m in known if m.startswith(cut.split("::")[1])]
+        if len(found) != 1:
+            found = [k for k in before.get(r["job_id"], []) if k.startswith(cut) and not k.endswith("…")]
+        if len(set(found)) == 1:
+            r["key"] = found[0]
+
+
 def cmd_parse(args):
-    out, cached_jobs = [], set()
+    """--strict (also rebuild-check --from-cache): a cached full log is the only source of its job's records."""
+    strict = getattr(args, "strict", False)
+    out, cached_jobs, tails = [], set(), set()
     ledger = load_ledger(args)
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
         cached_jobs.add(job["id"])
+        if job.get("truncated"):
+            tails.add(job["id"])
         run = jload(p(args, "cache", "runs", f"{job['run_id']}.json"), {}) or {}
         if not run.get("branch") and job["run_id"] in ledger:
             # A log fetched by hand (save_job only) has no cache/runs file: take the run from runs.jsonl,
@@ -839,15 +1036,18 @@ def cmd_parse(args):
             seen.add(ident)
             out.append({**base, **f_})
     # records of jobs whose log is not in this cache (older scans, other agents) are kept, and so are the
-    # attributed records of a cached job that now parses as UNATTRIBUTED only (a shorter, tail-only log)
+    # attributed records of a cached job that now parses as UNATTRIBUTED only (a shorter, tail-only log);
+    # strict keeps the latter only where the job's metadata says the cached log is a tail
     old_path = p(args, "failures.jsonl")
-    if os.path.exists(old_path):
-        old = [json.loads(l) for l in open(old_path, encoding="utf-8") if l.strip()]
+    old = [json.loads(l) for l in open(old_path, encoding="utf-8") if l.strip()] if os.path.exists(old_path) else []
+    resolve_cut_names(args, out, old)
+    if old:
         new_kinds = {}
         for r in out:
             new_kinds.setdefault(r["job_id"], set()).add(r["kind"])
         out += [r for r in old if r["job_id"] not in cached_jobs
-                or (new_kinds.get(r["job_id"]) == {"unattributed"} and r["kind"] != "unattributed")]
+                or (new_kinds.get(r["job_id"]) == {"unattributed"} and r["kind"] != "unattributed"
+                    and (not strict or r["job_id"] in tails))]
     # a job with attributed records (e.g. found later by `resolve`) drops its UNATTRIBUTED record
     attributed = {r["job_id"] for r in out if r["kind"] != "unattributed"}
     out = [r for r in out if r["kind"] != "unattributed" or r["job_id"] not in attributed]
@@ -858,12 +1058,13 @@ def cmd_parse(args):
     with open(old_path, "w", encoding="utf-8") as f:
         for r in out:
             f.write(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n")
-    write_ledger(args, out)
+    write_ledger(args, out, strict)
     print(f"{len(out)} failure records ({len(cached_jobs)} jobs in cache)", file=sys.stderr)
 
 
-def write_ledger(args, recs):
-    """runs.jsonl: one line per processed run (a run with at least one parsed job log)."""
+def write_ledger(args, recs, strict=False):
+    """runs.jsonl: one line per processed run (a run with at least one parsed job log). strict: rows and job ids
+    come from the cache and the records only; the previous file still fills the fields of a run that is not cached."""
     ledger = load_ledger(args)
     runs = {}
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
@@ -877,8 +1078,9 @@ def write_ledger(args, recs):
     for r in recs:
         first.setdefault(r["run_id"], r)
     rows = []
-    for rid in sorted(set(runs) | set(ledger)):
+    for rid in sorted(set(runs) | (set() if strict else set(ledger))):
         old = ledger.get(rid, {})
+        kept = {} if strict else old
         cached = jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {}
         rec = first.get(rid, {})
         e = runs.get(rid, {"failed": set(), "parsed": set(), "unattributed": set()})
@@ -892,9 +1094,9 @@ def write_ledger(args, recs):
             "sha": cached.get("sha") or old.get("sha") or rec.get("sha", "?"),
             "date": (cached.get("created_at") or "")[:10] or old.get("date") or rec.get("date", "?"),
             "conclusion": cached.get("conclusion") or old.get("conclusion") or "failure",
-            "failed_job_ids": sorted(e["failed"] | set(old.get("failed_job_ids", []))),
-            "parsed_job_ids": sorted(e["parsed"] | set(old.get("parsed_job_ids", []))),
-            "unattributed_job_ids": sorted((e["unattributed"] | set(old.get("unattributed_job_ids", [])))
+            "failed_job_ids": sorted(e["failed"] | set(kept.get("failed_job_ids", []))),
+            "parsed_job_ids": sorted(e["parsed"] | set(kept.get("parsed_job_ids", []))),
+            "unattributed_job_ids": sorted((e["unattributed"] | set(kept.get("unattributed_job_ids", [])))
                                            - (e["parsed"] - e["unattributed"])),
         })
     with open(p(args, "runs.jsonl"), "w", encoding="utf-8") as f:
@@ -1126,14 +1328,16 @@ class RunContext:
     def ok_prefix(self, pair, job):
         """prefix[i] = number of runs before i where the tests of `job` ran and the key surely passed: a green run
         (not a re-run), or a fetched failed run where `job` passed or failed on other tests only. A job stopped by a
-        non-test failure, or a failed run whose logs were not fetched, is neutral."""
+        non-test failure, or a failed run whose logs were not fetched, is neutral. job None (series_any_job): every
+        job of the run must have stopped on test failures only."""
         key = (pair, job)
         if key not in self._ok:
             pre, n = [0], 0
             for rid in self.seq[pair]:
                 concl = (self.allruns.get(rid) or self.ledger.get(rid) or {}).get("conclusion")
                 passed = concl == "success" and rid not in self.green_after_rerun or (
-                    rid in self.ledger and concl != "success" and job not in self.unsure_jobs.get(rid, set()))
+                    rid in self.ledger and concl != "success" and (
+                        not self.unsure_jobs.get(rid) if job is None else job not in self.unsure_jobs.get(rid, set())))
                 n += 1 if passed else 0
                 pre.append(n)
             self._ok[key] = pre
@@ -1147,7 +1351,8 @@ class RunContext:
             o["_rerun"] = o["run_id"] in self.green_after_rerun
             o["_t"] = self.epoch.get(o["run_id"], 0)
             o["_series"] = 0
-            groups.setdefault(((o.get("workflow"), o.get("branch")), o.get("job")), []).append(o)
+            job = None if CFG.get("series_any_job") else o.get("job")
+            groups.setdefault(((o.get("workflow"), o.get("branch")), job), []).append(o)
         for (pair, job), os_ in groups.items():
             if pair not in self.seq:
                 self.missing.add(pair)
@@ -1337,7 +1542,7 @@ def cmd_report(args):
 
 
 # ---------------------------------------------------------------- resolve (truncated logs)
-GREP = re.compile(r"^\d+\) Symfony\\|KO src[\\/]|Remaining (direct|self|indirect).*deprecation|Unsilenced deprecation|"
+GREP = re.compile(r"^\d+\) (?:Symfony\\|[\w\\]+::)|KO src[\\/]|Remaining (direct|self|indirect).*deprecation|Unsilenced deprecation|"
                   r"Legacy deprecation|Other deprecation|Fatal error|Timeout src[\\/]|^(FAILURES|ERRORS)!|^\s*\d+x(: | in )")
 
 
@@ -1409,10 +1614,10 @@ def cmd_resolve(args):
         row = {"job_id": jid, "run_id": m.get("run_id"), "branch": m.get("branch", "?"),
                "workflow": m.get("workflow", "?"), "job": m.get("job", "?"),
                "source": "none", "lines": [], "log_host": None, "fetch": None}
-        if row["branch"] in args.skip_branches:
+        if out_of_scope(args.skip_branches, row["branch"], m.get("base")):
             continue
         tail = read_log(args, jid)
-        if any(re.match(r"^\d+\) Symfony\\|.*KO src|.*Fatal error", l) for l in grep_lines(tail)):
+        if any(re.match(r"^\d+\) (?:Symfony\\|[\w\\]+::)|.*KO src|.*Fatal error", l) for l in grep_lines(tail)):
             row.update(source="tail", lines=grep_lines(tail))
         if row["source"] == "none" and not args.no_gh:
             try:
@@ -1493,6 +1698,21 @@ def cmd_annotate(args):
         e["notes"] = f"{e['notes']}\n{line}" if e.get("notes") else line
     if args.board is not None:
         e["board"] = args.board
+    if getattr(args, "cause", None):
+        # Checked after --status and --override, so one call can set the verdict and the cause.
+        causes = jload(p(args, "causes.json"), {}) or {}
+        cls = e.get("classification_override") or e["classification"]
+        if args.cause not in causes:
+            sys.exit(f"--cause {args.cause}: no such slug in {p(args, 'causes.json')} (create it with `cause`)")
+        if cls != "flaky" or e.get("status", "new") in ("new", "not-flaky"):
+            sys.exit(f"--cause: {hits[0]} has no flaky verdict (class {cls}, status {e.get('status', 'new')}); "
+                     "set it first, e.g. --status triaged --override flaky")
+        cb = causes[args.cause].get("board") or ""
+        if e.get("board") and cb and e["board"] != cb:
+            sys.exit(f"--cause {args.cause}: the entry's board {e['board']} differs from the cause's board {cb}")
+        e["cause"] = args.cause
+    elif getattr(args, "cause", None) == "":
+        e["cause"] = ""
     if args.fixed_by is not None or args.fix_commit:
         fb = dict(e.get("fixed_by") or {})
         if args.fixed_by is not None:
@@ -1509,7 +1729,37 @@ def cmd_annotate(args):
     save_manual(args, backlog)
     write_stamp(args)
     print(f"{hits[0]}: status={e['status']} override={e['classification_override'] or '-'}"
+          f"{' cause=' + e['cause'] if e.get('cause') else ''}"
           f"{' fixed_by=#' + str(e['fixed_by']['pr']) if (e.get('fixed_by') or {}).get('pr') else ''}", file=sys.stderr)
+
+
+def cmd_cause(args):
+    """Create or edit one cause of causes.json. A new slug needs --title and --mechanism; a board record is held by
+    one cause at most (one card per record on the board)."""
+    if not CAUSE_SLUG.match(args.slug) or BOARD_ID.match(args.slug):
+        sys.exit(f"cause {args.slug!r}: a slug is lowercase letters, digits and hyphens, 40 characters at most, "
+                 "and not shaped like a board id (a card id is the slug, or the board id for a record with no cause)")
+    causes = jload(p(args, "causes.json"), {}) or {}
+    c = dict(causes.get(args.slug) or {})
+    new = args.slug not in causes
+    for f in ("title", "mechanism", "fix_idea"):
+        if getattr(args, f) is not None:
+            c[f] = getattr(args, f).strip()
+    if args.evidence is not None:
+        c["evidence"] = [x.strip() for x in args.evidence if x.strip()]
+    if args.board is not None:
+        if args.board and not BOARD_ID.match(args.board):
+            sys.exit(f"cause --board {args.board!r}: a board record id looks like fix-12, ux-03 or fix-02-sqlcommon")
+        held = sorted(s for s, o in causes.items() if s != args.slug and o.get("board") == args.board)
+        if args.board and held:
+            sys.exit(f"cause --board {args.board}: already held by cause {held[0]}")
+        c["board"] = args.board
+    if new and not (c.get("title") and c.get("mechanism")):
+        sys.exit(f"cause {args.slug}: a new cause needs --title and --mechanism")
+    causes[args.slug] = {f: c.get(f, [] if f == "evidence" else "") for f in CAUSE_FIELDS}
+    jdump(p(args, "causes.json"), causes)
+    print(f"cause {args.slug}: {'created' if new else 'updated'}"
+          f"{' (board ' + causes[args.slug]['board'] + ')' if causes[args.slug]['board'] else ''}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- seen / backfill
@@ -1656,18 +1906,18 @@ def test_path(key):
     return "src/" + cls.replace("\\", "/") + ".php"
 
 
-def candidate_scopes(e, out_of_scope=()):
+def candidate_scopes(e, skip=()):
     """(scope suffix, occurrences) pairs that make this entry a candidate.
     Occurrences on out-of-scope branches (scan.json out_of_scope_branches) never count."""
     cls = e.get("classification_override") or e["classification"]
     if cls not in ("flaky", "unknown") or e["kind"] in ("infra", "unattributed", "setup"):
         return []
-    occ = [o for o in e["occurrences"] if (o.get("base") or o["branch"]) not in out_of_scope]
+    occ = [o for o in e["occurrences"] if not out_of_scope(skip, o["branch"], o.get("base"))]
     if not occ:
         return []
     if e.get("status", "new") in OPEN_STATUSES:
         return [("", occ)]
-    opn = [b for b in (e.get("fix_check") or {}).get("open_branches") or [] if b not in out_of_scope]
+    opn = [b for b in (e.get("fix_check") or {}).get("open_branches") or [] if b not in skip]
     if opn:
         return [("--open-" + "-".join(opn), [o for o in occ if (o.get("base") or o["branch"]) in opn])]
     return []
@@ -1733,21 +1983,90 @@ def single_branch_noise(items, green_after_rerun, min_branches, maintained=None)
             and not any(e.get(k) for k in ("owner", "board", "notes", "classification_override"))}
 
 
+def effective_board(e, causes):
+    """The board record of an entry: its cause's (causes.json `board`) when the cause has one, else its own `board`."""
+    return (causes.get(e.get("cause") or "") or {}).get("board") or e.get("board") or ""
+
+
+def board_group(e, causes=None):
+    """[group, subgroup] of a backlog entry on the board's Candidates tab. First match wins. A cause slug that
+    `causes` does not hold counts as no cause."""
+    causes = causes or {}
+    status = e.get("status") or "new"
+    cls = e.get("classification_override") or e["classification"]
+    if status == "fixed":
+        return ["others", "fixed"]
+    if effective_board(e, causes):
+        return ["board", ""]
+    if e.get("cause") in causes:
+        return ["analyzed", ""]
+    if e["kind"] == "fatal":
+        return ["others", "premature"]
+    if e["kind"] == "unattributed":
+        return ["others", "unattributed"]
+    if status != "new":
+        return ["triaged", "notflaky" if status == "not-flaky" or cls == "real"
+                else {"flaky": "flaky", "infra": "ci"}.get(cls, "inconclusive")]
+    if cls in ("real", "infra"):
+        return ["others", "realsig" if cls == "real" else "cisig"]
+    return ["todo", "flakysig" if cls == "flaky" else "unknown"]
+
+
+FIXER_PROMPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixer-prompt.md")
+
+
+def cause_groups(records, causes, template, state_dir):
+    """The cards of the Candidates tab (groups.json) from the records of candidates.json and others.json: one per
+    board record (id: the cause slug that holds it, else the record id) and one per cause with no board record. Only
+    records of the `board` and `analyzed` groups are members, so a card whose members are all fixed is not written.
+    `prompt` (cards with no board record): `template` with {slug}, {title}, {mechanism}, {fix_idea}, {evidence},
+    {members}, {entries}, {failures}, {repo}, {dir}."""
+    held = {c["board"]: s for s, c in causes.items() if c.get("board")}
+    cards = {}
+    for r in records:
+        if r["group"][0] in ("board", "analyzed"):
+            cards.setdefault(held.get(r["board"], r["board"]) if r["board"] else r["cause"], []).append(r)
+    out = []
+    for gid in sorted(cards):
+        members, c = cards[gid], causes.get(gid) or {}
+        ids = sorted(f"{r['test']}#{r['sig']}" for r in members)
+        g = {"id": gid, "board": members[0]["board"], "group": ["board" if members[0]["board"] else "analyzed", ""],
+             "title": c.get("title", ""), "mechanism": c.get("mechanism", ""), "evidence": c.get("evidence", []),
+             "fix_idea": c.get("fix_idea", ""), "members": ids, "entries": len(ids),
+             "failures": sum(r["occurrences"] for r in members), "last_seen": max(r["last_seen"] for r in members),
+             "branches": sorted({b for r in members for b in r["branches"]}, key=lambda b: (branch_version(b), b))}
+        vals = {"slug": gid, "title": g["title"], "mechanism": g["mechanism"], "fix_idea": g["fix_idea"] or "—",
+                "evidence": "\n".join(f"- {x}" for x in g["evidence"]) or "- —",
+                "members": "\n".join(f"- `{i}`" for i in ids), "entries": str(len(ids)),
+                "failures": str(g["failures"]), "repo": REPO or "", "dir": state_dir}
+        g["prompt"] = "" if g["board"] or not c else re.sub(r"\{(\w+)\}", lambda m: vals.get(m.group(1), m.group(0)),
+                                                             template).strip() + "\n"
+        out.append(g)
+    out.sort(key=lambda g: g["last_seen"], reverse=True)
+    out.sort(key=lambda g: g["failures"], reverse=True)
+    return out
+
+
 def cmd_candidates(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
+    causes = jload(p(args, "causes.json"), {}) or {}
+    lost = sorted(eid for eid, e in backlog.items() if e.get("cause") and e["cause"] not in causes)
+    if lost:
+        print(f"warning: {len(lost)} entries name a cause missing from causes.json (shown without it): "
+              f"{', '.join(lost[:5])}", file=sys.stderr)
     kb_path = os.path.abspath(args.kb or default_kb())
     kb = kb_patterns(kb_path)
     notes = repro_notes(os.path.join(os.path.dirname(kb_path), "repro"))
     scan = jload(p(args, "scan.json"), {}) or {}
-    out_of_scope = tuple(scan.get("out_of_scope_branches", []))
+    skip = tuple(scan.get("out_of_scope_branches", []))
     outdir = outp(args, "candidates")
     os.makedirs(outdir, exist_ok=True)
     written, index = set(), []
     items = []
     for eid in sorted(backlog):
         e = backlog[eid]
-        for scope, occ in candidate_scopes(e, out_of_scope):
+        for scope, occ in candidate_scopes(e, skip):
             meth = (e["key"].split("::")[-1] if "::" in e["key"]
                     else re.sub(r"\W+", "-", e["key"].split(" › ", 1)[1]).strip("-")[-90:].strip("-") if " › " in e["key"]
                     else re.sub(r"\W+", "-", e["key"]).strip("-"))
@@ -1779,7 +2098,8 @@ def cmd_candidates(args):
             f"| class | {cls} ({md(e['reason'])}) |",
             f"| status | {e.get('status', 'new')}{' (scope: branches ' + ', '.join(branches) + ' not reached by the fix)' if scope else ''} |",
             f"| owner | {md(e.get('owner')) or '—'} |",
-            f"| board record | {md(e.get('board')) or '— (not picked)'} |",
+            f"| board record | {md(effective_board(e, causes)) or '— (not picked)'} |",
+            f"| cause | {('`' + e['cause'] + '`: ' + md(causes[e['cause']]['title'])) if e.get('cause') in causes else '—'} |",
             f"| branches | {', '.join(branches)} |",
             f"| first / last seen | {min(o['date'] for o in occ)} / {max(o['date'] for o in occ)} |", "",
             "## Occurrences", "",
@@ -1812,8 +2132,10 @@ def cmd_candidates(args):
             f"[{n_}]({os.path.relpath(os.path.join(os.path.dirname(kb_path), n_), outdir).replace(os.sep, '/')})"
             for n_ in note_hits) if note_hits else "none (write one from `repro/TEMPLATE.md` when you investigate)"))
         lines += ["", "## Worker brief", "",
-                  f"- Base branch to try: **{branches[0]}** (lowest branch with an occurrence); first check lower maintained "
-                  f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (KNOWLEDGE.md section 1 step 3).",
+                  (f"- Base branch: **{scan['base_branch']}** (scan.json `base_branch`; the repository's checklist decides, "
+                   "KNOWLEDGE.md section 1 step 3)." if scan.get("base_branch") else
+                   f"- Base branch to try: **{branches[0]}** (lowest branch with an occurrence); first check lower maintained "
+                   f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (KNOWLEDGE.md section 1 step 3)."),
                   f"- Test: `{tp}`" if tp else f"- Signature `{md(e['key'])}` is not a single test: find the failing test in the run logs first.",
                   "- Duplicates: search merged PRs and issues by method name (KNOWLEDGE.md section 1 step 2).",
                   "- Repro: " + ("Windows only: KNOWLEDGE.md section 2b (fork Actions repro). " if windows_only else "")
@@ -1829,19 +2151,60 @@ def cmd_candidates(args):
             os.remove(old)
     out = ["# Flaky candidates", "",
            "Generated by `flaky_scan.py candidates` (part of `all`): one file per open flaky/unknown entry "
-           "(status new, triaged or regressed, or a branch a fix does not reach). Do not edit; use `annotate`."
-           + (f" Out-of-scope branches (scan.json): {', '.join(out_of_scope)}." if out_of_scope else "")
+           "(status new, triaged, fix-proposed or regressed, or a branch a fix does not reach). Do not edit; use `annotate`. "
+           "The fixer gate counts failures summed over a cause group (groups.json); a row with 1 failure and no cause passes it "
+           "only with a KNOWLEDGE.md section 6 pattern or a sibling fix "
+           "(KNOWLEDGE.md section 1, gate)."
+           + (f" Out-of-scope branches (scan.json): {', '.join(skip)}." if skip else "")
            + (f" Not listed, no file: {len(noise)} entries whose test class + signature failed on fewer than {min_br} "
               "branches and never in a run that passed on re-run (scan.json `candidate_min_branches`; on PR runs, "
               "the PR's own bugs). See ../BACKLOG.md for them." if noise else ""), "",
            "| file | test | sig | class | status | branches | occ | last seen | board |", "|---|---|---|---|---|---|---|---|---|"]
     def row(fname, e, cls, branches, occ):
         return (f"| [{fname}]({fname}) | `{md(e['key'].split(chr(92))[-1])}` | {e['sig']} | {cls} | {e.get('status', 'new')} "
-                f"| {', '.join(branches)} | {len(occ)} | {max(o['date'] for o in occ)} | {md(e.get('board')) or '—'} |")
+                f"| {', '.join(branches)} | {len(occ)} | {max(o['date'] for o in occ)} | {md(effective_board(e, causes)) or '—'} |")
     out += [row(*x) for x in sorted(index, key=lambda x: (-len(x[4]), x[0]))]
     with open(os.path.join(outdir, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    print(f"candidates: {len(index)} files in {outdir}, {len(noise)} not listed (single branch)", file=sys.stderr)
+    # Data for the board's Candidates tab: one record per line.
+    recs = [{"repo": REPO, "file": fname, "test": e["key"], "sig": e["sig"], "class": cls, "status": e.get("status", "new"),
+             "group": board_group(e, causes), "board": effective_board(e, causes),
+             "cause": e["cause"] if e.get("cause") in causes else "", "branches": branches, "occurrences": len(occ),
+             "last_seen": max(o["date"] for o in occ),
+             "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
+                       "job": o["job"], "excerpt": o["excerpt"][:160]}
+                      for o in sorted(occ, key=lambda o: (o["date"], o["run_id"], o["job_id"]), reverse=True)]}
+            for fname, e, cls, branches, occ in sorted(index, key=lambda x: (-len(x[4]), x[0]))]
+    with open(os.path.join(outdir, "candidates.json"), "w", encoding="utf-8") as f:
+        f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in recs) + "\n]\n")
+    # The rest of the backlog for the board's other groups (not fixer targets, no brief file): the 3 latest jobs only.
+    listed = {x[0] for x in items}
+    others = []
+    for eid in sorted(backlog):
+        e = backlog[eid]
+        occ = sorted(e["occurrences"], key=lambda o: (o["date"], o["run_id"], o["job_id"]), reverse=True)
+        if eid in listed or not occ:
+            continue
+        others.append({"repo": REPO, "test": e["key"], "sig": e["sig"], "kind": e["kind"], "group": board_group(e, causes),
+                       "cause": e["cause"] if e.get("cause") in causes else "",
+                       "class": e.get("classification_override") or e["classification"], "status": e.get("status", "new"),
+                       "board": effective_board(e, causes), "reason": e.get("reason") or "", "notes": (e.get("notes") or "")[:400],
+                       "fixed_pr": (e.get("fixed_by") or {}).get("pr") or 0,
+                       "branches": sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b)),
+                       "occurrences": len(occ), "first_seen": occ[-1]["date"], "last_seen": occ[0]["date"],
+                       "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
+                                 "job": o["job"], "excerpt": o["excerpt"][:160]} for o in occ[:3]]})
+    others.sort(key=lambda r: (-r["occurrences"], r["test"], r["sig"]))
+    with open(os.path.join(outdir, "others.json"), "w", encoding="utf-8") as f:
+        f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in others) + "\n]\n")
+    with open(FIXER_PROMPT, encoding="utf-8") as f:
+        template = f.read().split("\n---\n", 1)[1]  # the part above the line documents the template
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    groups = cause_groups(recs + others, causes, template, os.path.relpath(os.path.abspath(args.dir), root).replace(os.sep, "/"))
+    with open(os.path.join(outdir, "groups.json"), "w", encoding="utf-8") as f:
+        f.write("[\n" + ",\n".join(json.dumps(g, ensure_ascii=False, sort_keys=True) for g in groups) + "\n]\n")
+    print(f"candidates: {len(index)} files in {outdir}, {len(noise)} not listed (single branch), "
+          f"{len(others)} other backlog entries in others.json, {len(groups)} cards in groups.json", file=sys.stderr)
 
 
 def cmd_pipe(args):
@@ -1850,9 +2213,10 @@ def cmd_pipe(args):
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
+    causes = jload(p(args, "causes.json"), {}) or {}
     scan = jload(p(args, "scan.json"), {}) or {}
-    out_of_scope = tuple(scan.get("out_of_scope_branches", []))
-    items = [(eid, e, scope, occ, None) for eid, e in sorted(backlog.items()) for scope, occ in candidate_scopes(e, out_of_scope)]
+    skip = tuple(scan.get("out_of_scope_branches", []))
+    items = [(eid, e, scope, occ, None) for eid, e in sorted(backlog.items()) for scope, occ in candidate_scopes(e, skip)]
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
@@ -1863,7 +2227,7 @@ def cmd_pipe(args):
     for eid in listed:
         e = backlog[eid]
         cls, status = e.get("classification_override") or e["classification"], e.get("status", "new")
-        if e.get("board"):
+        if effective_board(e, causes):
             continue
         if cls == "unknown" and status == "new":
             n["to_classify"] += 1
@@ -1883,39 +2247,63 @@ def cmd_all(args):
 REBUILD_INPUTS = ("failures.jsonl", "runs.jsonl", "allruns.jsonl", "scan.json", "manual.json")
 
 
-def rebuild_diff(src):
+def rebuild_diff(src, from_cache=False):
     """Rebuild backlog.json of state directory `src` from its inputs only, in an empty temp dir: parse (no cache)
     + classify, no --repo. Return the ids that differ from src/out/backlog.json, plus
-    "manual.json: <id>" for each manual.json id with no failures.jsonl record."""
+    "manual.json: <id>" for each manual.json id with no failures.jsonl record.
+    from_cache: the parse reads src/cache and is strict (see cmd_parse), and the list starts with the
+    failures.jsonl records and runs.jsonl rows that only one side has ("<file> committed only: …" / "rebuilt only")."""
     import shutil
     import tempfile
+
+    def lines(path):
+        return {l.strip() for l in open(path, encoding="utf-8") if l.strip()} if os.path.exists(path) else set()
     with tempfile.TemporaryDirectory() as tmp:
         for name in REBUILD_INPUTS:
             if os.path.exists(os.path.join(src, name)):
                 shutil.copy(os.path.join(src, name), tmp)
-        ns = argparse.Namespace(dir=tmp, repo=None)
+        if from_cache:
+            os.symlink(os.path.join(src, "cache"), os.path.join(tmp, "cache"))  # parse and classify only read it
+        ns = argparse.Namespace(dir=tmp, repo=None, strict=from_cache)
         cmd_parse(ns)
         cmd_classify(ns)
         new = jload(os.path.join(tmp, "out", "backlog.json"), {}) or {}
+        files = []
+        for name, label in (("failures.jsonl", lambda r: f"job {r['job_id']} {r['key']}#{r['sig']}"),
+                            ("runs.jsonl", lambda r: f"run {r['run_id']}")) if from_cache else ():
+            was, now = lines(os.path.join(src, name)), lines(os.path.join(tmp, name))
+            files += sorted(f"{name} {side}: {label(json.loads(l))}"
+                            for side, only in (("committed only", was - now), ("rebuilt only", now - was)) for l in only)
     old = jload(os.path.join(src, "out", "backlog.json"), {}) or {}
     manual = jload(os.path.join(src, "manual.json"), {}) or {}
 
     def dump(e):
         return json.dumps(e, indent=1, sort_keys=True, ensure_ascii=False)
-    return (sorted(i for i in set(old) | set(new) if dump(old.get(i)) != dump(new.get(i)))
+    return (files + sorted(i for i in set(old) | set(new) if dump(old.get(i)) != dump(new.get(i)))
             + [f"manual.json: {i}" for i in sorted(set(manual) - set(new))])
 
 
 def cmd_rebuild_check(args):
-    """Is out/backlog.json what failures/runs/allruns.jsonl + scan.json + manual.json alone give? Prints differing ids."""
+    """Is out/backlog.json what failures/runs/allruns.jsonl + scan.json + manual.json alone give? Prints differing ids.
+    --from-cache: are failures.jsonl and runs.jsonl also what today's parser gives from the cached job logs?"""
     missing = [n for n in ("scan.json", "failures.jsonl", "manual.json") if not os.path.exists(p(args, n))]
     if missing:
         raise SystemExit(f"rebuild-check {args.dir}: missing {', '.join(missing)}")
+    scope = ""
+    if args.from_cache:
+        jobs = {json.loads(l)["job_id"] for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()}
+        tails = {j for j in jobs if (jload(p(args, "cache", "jobs", f"{j}.json"), {}) or {}).get("truncated")}
+        checked = {j for j in jobs if log_file(args, j)} - tails
+        if not checked:
+            raise SystemExit(f"rebuild-check {args.dir} --from-cache: no full job log of failures.jsonl in "
+                             f"{p(args, 'cache')} (the cache is git-ignored: run it where `collect` ran)")
+        rest = len(jobs) - len(checked)
+        scope = f" ({len(checked)} of {len(jobs)} jobs re-parsed from the cache{f'; {rest} not checked' if rest else ''})"
     ensure_out(args)
-    ids = rebuild_diff(os.path.abspath(args.dir))
+    ids = rebuild_diff(os.path.abspath(args.dir), args.from_cache)
     for i in ids:
         print(i)
-    print(f"rebuild-check {args.dir}: {'identical' if not ids else f'{len(ids)} entries differ'}", file=sys.stderr)
+    print(f"rebuild-check {args.dir}: {'identical' if not ids else f'{len(ids)} entries differ'}{scope}", file=sys.stderr)
     if ids:
         raise SystemExit(1)
 
@@ -1923,7 +2311,7 @@ def cmd_rebuild_check(args):
 # ---------------------------------------------------------------- selftest
 def cmd_selftest(args):
     """Parse selftest/<case>.log with the "parser" block of the state directory named in selftest/cases.json
-    ("." = symfony/symfony) and compare with selftest/<case>.expected.json (--update rewrites them)."""
+    and compare with selftest/<case>.expected.json (--update rewrites them)."""
     here = os.path.dirname(os.path.abspath(__file__))
     base = os.path.join(here, "selftest")
     cases = jload(os.path.join(base, "cases.json"), {}) or {}
@@ -1994,6 +2382,59 @@ def cmd_selftest(args):
         cmd_parse(ns)
         carried = sorted((r["job_id"], r["key"]) for r in
                          (json.loads(l) for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8")))
+    # rebuild-check --from-cache: a rule that stops matching leaves failures.jsonl as it is (parse keeps the old
+    # records), so only the strict parse shows it. Job 11 is not cached and job 91 is a truncated log: both keep
+    # their record. Run 999 and job 82 of run 8 are in runs.jsonl with no record and no log.
+    with tempfile.TemporaryDirectory() as fx:
+        apply_parser_config({"parsers": ["phpunit", "failed_step", "infra"],
+                             "failed_step": {"rules": [["npm install -g some-cli", "", "infra", ""]]}})
+        ns = argparse.Namespace(dir=fx, repo=None)
+        jdump(os.path.join(fx, "scan.json"), {})
+        with open(os.path.join(base, "failed-step-infra.log"), encoding="utf-8") as f:
+            save_job(ns, 8, 81, "Unit (8.4)", f.read())
+        save_job(ns, 9, 91, "Unit (8.4)", "tail only\n", original_lines=500)
+        for rid in (8, 9):
+            jdump(os.path.join(fx, "cache", "runs", f"{rid}.json"),
+                  {"id": rid, "workflow": "unit-tests.yml", "branch": "7.4", "event": "push", "sha": f"sha{rid}",
+                   "created_at": "2026-11-02T00:00:00Z", "conclusion": "failure"})
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            for r in (rec(11, "A::t", "boom"), rec(91, "D::t", "boom")):
+                f.write(json.dumps(r) + "\n")
+        cmd_parse(ns)
+        cmd_classify(ns)
+        fc_same = rebuild_diff(fx, from_cache=True)
+        rows = [dict(r, failed_job_ids=r["failed_job_ids"] + [82] * (r["run_id"] == 8)) for r in load_ledger(ns).values()]
+        with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f:
+            for r in rows + [{"run_id": 999, "failed_job_ids": [9990], "parsed_job_ids": [9990]}]:
+                f.write(json.dumps(r) + "\n")
+        cmd_parse(ns)
+        cmd_classify(ns)
+        fc_row = rebuild_diff(fx, from_cache=True)
+        apply_parser_config({})  # the rule is gone
+        fc_plain = rebuild_diff(fx)
+        fc_lost = rebuild_diff(fx, from_cache=True)
+        # parse --strict applies the retraction to both files, and still keeps jobs 11 and 91
+        cmd_parse(argparse.Namespace(dir=fx, repo=None, strict=True))
+        cmd_classify(ns)
+        strict_recs = sorted((r["job_id"], r["key"]) for r in
+                             (json.loads(l) for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8")))
+        strict_left = rebuild_diff(fx, from_cache=True)
+    strict_want = [(11, "A::t"), (81, "UNATTRIBUTED Unit (8.4)"), (91, "D::t")]
+    cases = dict(cases, parse_strict=None)
+    if strict_recs != strict_want or strict_left:
+        failed.append("parse_strict")
+        print(f"FAIL parse_strict: expected {strict_want} and nothing left, got {strict_recs} and {strict_left}",
+              file=sys.stderr)
+    fc_want = ["failures.jsonl committed only: job 81 INFRA npm install -g some-cli#",
+               "failures.jsonl rebuilt only: job 81 UNATTRIBUTED Unit (8.4)#"]
+    cases = dict(cases, rebuild_check_from_cache=None)
+    fc_rows = ["runs.jsonl committed only: run 8", "runs.jsonl committed only: run 999", "runs.jsonl rebuilt only: run 8"]
+    if (fc_same or fc_row != fc_rows or fc_plain
+            or [w for w in fc_want if not any(l.startswith(w) for l in fc_lost)]
+            or [l for l in fc_lost if l.startswith("failures.jsonl") and " job 81 " not in l]):
+        failed.append("rebuild_check_from_cache")
+        print(f"FAIL rebuild_check_from_cache: identical {fc_same}, stale row {fc_row}, rule gone without the cache "
+              f"{fc_plain}, rule gone from the cache {fc_lost}", file=sys.stderr)
     # manual.json: annotate -> manual.json -> classify without out/
     with tempfile.TemporaryDirectory() as fx:
         with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
@@ -2017,6 +2458,214 @@ def cmd_selftest(args):
         jdump(os.path.join(fx, "manual.json"), {**saved, aid: {**saved[aid], "owner": "me"}})
         ensure_out(ns)
         imported = jload(os.path.join(fx, "out", "backlog.json"))[aid]["owner"] == "me"
+    # candidates: candidates.json and others.json split the backlog (the board concatenates them). One fixer target
+    # (A, flaky on a maintained branch); every other entry leaves by a different filter of the candidate list.
+    with tempfile.TemporaryDirectory() as fx:
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            for r in (rec(11, "A::t", "Idle timeout reached"), rec(21, "A::t", "Idle timeout reached"),
+                      rec(31, "B::t", 'Class "X" not found'),  # class real
+                      dict(rec(41, "INFRA x", "boom"), kind="infra"),
+                      dict(rec(51, "UNATTRIBUTED Unit (8.4)", "x"), kind="unattributed"),
+                      rec(61, "C::t", "Idle timeout reached"), rec(71, "C::t", "Idle timeout reached"),  # status fixed below
+                      dict(rec(81, "D::t", "boom"), branch="chore/skip"),  # out_of_scope_branches
+                      dict(rec(91, "E::t", "boom"), branch="feat/x")):  # candidate_min_branches
+                f.write(json.dumps(r) + "\n")
+        jdump(os.path.join(fx, "scan.json"), {"out_of_scope_branches": ["chore/skip"], "candidate_min_branches": 2})
+        ns = argparse.Namespace(dir=fx, repo=None, kb=os.path.join(fx, "KB.md"))
+        cmd_parse(ns)
+        cmd_classify(ns)
+        ids_ = {i.split("#")[0]: i for i in jload(os.path.join(fx, "out", "backlog.json"))}
+        jdump(os.path.join(fx, "manual.json"), {ids_["C::t"]: {"status": "fixed"}, ids_["A::t"]: {"status": "triaged", "cause": "dst"}})
+        jdump(os.path.join(fx, "causes.json"), {"dst": {"title": "T", "mechanism": "M", "evidence": ["e1"], "fix_idea": "F",
+                                                        "board": ""}})
+        cmd_candidates(ns)
+        split_groups = jload(os.path.join(fx, "out", "candidates", "groups.json"))
+        split_cause = {r["test"]: r["cause"] for n in ("candidates.json", "others.json")
+                       for r in jload(os.path.join(fx, "out", "candidates", n))}
+        split_bl = set(jload(os.path.join(fx, "out", "backlog.json")))
+        split_c, split_o = ([f"{r['test']}#{r['sig']}" for r in jload(os.path.join(fx, "out", "candidates", n))]
+                            for n in ("candidates.json", "others.json"))
+        split_g = {n: {r["test"]: "/".join(r.get("group") or ["missing"]) for r in jload(os.path.join(fx, "out", "candidates", n))}
+                   for n in ("candidates.json", "others.json")}
+    # candidates: every record of both files carries its board group
+    want_g = {"candidates.json": {"A::t": "analyzed/"},
+              "others.json": {"B::t": "others/realsig", "C::t": "others/fixed", "D::t": "todo/unknown", "E::t": "todo/unknown",
+                              "INFRA x": "others/cisig", "UNATTRIBUTED Unit (8.4)": "others/unattributed"}}
+    cases = dict(cases, candidates_group=None)
+    if split_g != want_g:
+        failed.append("candidates_group")
+        print(f"FAIL candidates_group: expected {want_g}, got {split_g}", file=sys.stderr)
+    # groups.json beside both files: A's cause card, its prompt from fixer-prompt.md; each record carries its cause
+    sg = split_groups[0] if len(split_groups) == 1 else {}
+    groups_file = {
+        "one card": len(split_groups) == 1 and sg.get("id") == "dst",
+        "card fields": {k: sg.get(k) for k in ("board", "group", "title", "mechanism", "evidence", "fix_idea", "members",
+                                                 "entries", "failures")}
+                       == {"board": "", "group": ["analyzed", ""], "title": "T", "mechanism": "M", "evidence": ["e1"],
+                           "fix_idea": "F", "members": [ids_["A::t"]], "entries": 1, "failures": 2},
+        "prompt names the slug, a member and the Pick command": all(x in sg.get("prompt", "") for x in (
+            "`dst`", ids_["A::t"], f"--dir {os.path.relpath(fx, os.path.dirname(here))} cause dst --board <id>")),
+        "prompt placeholders filled": "{" not in sg.get("prompt", "{"),
+        "cause field": split_cause == {"A::t": "dst", "B::t": "", "C::t": "", "D::t": "", "E::t": "", "INFRA x": "",
+                                       "UNATTRIBUTED Unit (8.4)": ""},
+    }
+    cases = dict(cases, groups_file=None)
+    if not all(groups_file.values()):
+        failed.append("groups_file")
+        print(f"FAIL groups_file: {[k for k, v in groups_file.items() if not v]}; got {split_groups}", file=sys.stderr)
+    # board_group: one entry per group and subgroup of the board's Candidates tab, the first-match order, the field
+    # defaults (case list approved by the user, 2026-12-08)
+    def be(status="new", board="", kind="test", cls="unknown", **kw):
+        return {"key": "A::t", "status": status, "board": board, "kind": kind, "classification": cls, **kw}
+    group_cases = {
+        "board": (be("triaged", "fix-1", cls="flaky"), "board/"),
+        "triaged flaky": (be("triaged", cls="flaky"), "triaged/flaky"),
+        "not flaky by status": (be("not-flaky"), "triaged/notflaky"),
+        "not flaky by class": (be("triaged", cls="real"), "triaged/notflaky"),
+        "triaged ci": (be("triaged", kind="infra", cls="infra"), "triaged/ci"),
+        "inconclusive": (be("triaged"), "triaged/inconclusive"),
+        "flaky signature": (be(cls="flaky"), "todo/flakysig"),
+        "unknown": (be(), "todo/unknown"),
+        "real signature": (be(cls="real"), "others/realsig"),
+        "ci signature": (be(kind="infra", cls="infra"), "others/cisig"),
+        "fixed": (be("fixed", cls="flaky"), "others/fixed"),
+        "premature end": (be(kind="fatal", key="FATAL boom"), "others/premature"),
+        "unattributed": (be(kind="unattributed"), "others/unattributed"),
+        "fixed before board": (be("fixed", "fix-1"), "others/fixed"),
+        "board before premature end": (be(board="fix-1", kind="fatal"), "board/"),
+        "board before unattributed": (be(board="fix-1", kind="unattributed"), "board/"),
+        "premature end before triaged": (be("triaged", kind="fatal"), "others/premature"),
+        "unattributed before triaged": (be("triaged", kind="unattributed"), "others/unattributed"),
+        "no status": ({k: v for k, v in be().items() if k != "status"}, "todo/unknown"),
+        "class override": (be(classification_override="real"), "others/realsig"),
+        "wontfix is triaged": (be("wontfix", cls="flaky"), "triaged/flaky"),
+        "cause card": (be("triaged", cls="flaky", cause="dst"), "analyzed/"),
+        "cause on the board": (be("triaged", cls="flaky", cause="pinned"), "board/"),
+        "unknown cause slug": (be("triaged", cls="flaky", cause="gone"), "triaged/flaky"),
+        "fixed before cause": (be("fixed", cls="flaky", cause="dst"), "others/fixed"),
+        "cause before premature end": (be("triaged", kind="fatal", cls="flaky", cause="dst"), "analyzed/"),
+    }
+    cases = dict(cases, board_group=None)
+    cs = {"dst": {"board": ""}, "pinned": {"board": "fix-9"}}
+    bad = {k: "/".join(board_group(e, cs)) for k, (e, exp) in group_cases.items() if "/".join(board_group(e, cs)) != exp}
+    for k, got, exp in (("cause board wins", effective_board(be(board="fix-1", cause="pinned"), cs), "fix-9"),
+                        ("own board when the cause has none", effective_board(be(board="fix-1", cause="dst"), cs), "fix-1")):
+        if got != exp:
+            bad[k] = got
+    if bad:
+        failed.append("board_group")
+        print(f"FAIL board_group: {bad}", file=sys.stderr)
+    cases = dict(cases, candidates_split=None)
+    if (len(split_bl) != 7 or [i.split("#")[0] for i in split_c] != ["A::t"] or len(split_o) != len(set(split_o))
+            or set(split_c) & set(split_o) or set(split_c) | set(split_o) != split_bl):
+        failed.append("candidates_split")
+        print(f"FAIL candidates_split: backlog {sorted(split_bl)}, candidates.json {split_c}, others.json {sorted(split_o)}",
+              file=sys.stderr)
+    # annotate --cause and the cause command (refusals leave manual.json and causes.json as they were)
+    def refused(fn, ns_):
+        try:
+            fn(ns_)
+        except SystemExit:
+            return True
+        return False
+    with tempfile.TemporaryDirectory() as fx:
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            for r in (rec(11, "A::t", "boom"), rec(21, "B::t", "boom"), rec(31, "C::t", "boom")):
+                f.write(json.dumps(r) + "\n")
+        jdump(os.path.join(fx, "scan.json"), {})
+        jdump(os.path.join(fx, "causes.json"), {"dst": {"board": ""}, "pinned": {"board": "fix-9"}})
+        cmd_parse(argparse.Namespace(dir=fx, repo=None))
+
+        def an(match, **kw):
+            return argparse.Namespace(**{**dict(dir=fx, match=match, status=None, owner=None, override=None, notes=None,
+                                                append_notes=None, board=None, fixed_by=None, merged_at=None,
+                                                fix_commit=None, all_sigs=False, cause=None), **kw})
+        def man(key):
+            return next((v for k, v in (jload(os.path.join(fx, "manual.json"), {}) or {}).items() if k.startswith(key)), {})
+        cmd_annotate(an("^A::t#", status="triaged", override="flaky", cause="dst"))
+        annotate_cause = {"sets the cause with the verdict": man("A::t#").get("cause") == "dst"}
+        for k, ns_ in (("refuses status new", an("^B::t#", override="flaky", cause="dst")),
+                       ("refuses a class other than flaky", an("^B::t#", status="triaged", cause="dst")),
+                       ("refuses status not-flaky", an("^B::t#", status="not-flaky", override="flaky", cause="dst")),
+                       ("refuses an unknown slug", an("^A::t#", cause="gone")),
+                       ("refuses a board other than the cause's", an("^C::t#", status="triaged", override="flaky",
+                                                                       board="fix-1", cause="pinned"))):
+            annotate_cause[k] = refused(cmd_annotate, ns_) and man(k == "refuses an unknown slug" and "A::t#" or "B::t#"
+                                                                   if "board" not in k else "C::t#").get("cause", "") == (
+                "dst" if k == "refuses an unknown slug" else "")
+        cmd_annotate(an("^A::t#", cause=""))
+        annotate_cause["'' removes it"] = "cause" not in man("A::t#")
+
+        def cz(slug, **kw):
+            return argparse.Namespace(**{**dict(dir=fx, slug=slug, title=None, mechanism=None, evidence=None,
+                                                fix_idea=None, board=None), **kw})
+        def cause_of(slug):
+            return (jload(os.path.join(fx, "causes.json"), {}) or {}).get(slug)
+        cause_cmd = {k: refused(cmd_cause, ns_) and cause_of(ns_.slug) is None for k, ns_ in (
+            ("refuses an uppercase slug", cz("Dst-x", title="T", mechanism="M")),
+            ("refuses a slug over 40 characters", cz("a" * 41, title="T", mechanism="M")),
+            ("refuses a slug shaped like a board id", cz("fix-12", title="T", mechanism="M")),
+            ("refuses a slug shaped like a suffixed board id", cz("fix-02-sqlcommon", title="T", mechanism="M")),
+            ("a new slug needs a title and a mechanism", cz("new-one", title="T")))}
+        cmd_cause(cz("new-one", title=" T ", mechanism="M", evidence=["e1", " ", "e2"], fix_idea="F"))
+        cause_cmd["creates every field"] = cause_of("new-one") == {"title": "T", "mechanism": "M", "evidence": ["e1", "e2"],
+                                                                   "fix_idea": "F", "board": ""}
+        cmd_cause(cz("new-one", fix_idea="G", board="ux-03"))
+        cause_cmd["an edit keeps the other fields"] = cause_of("new-one") == {
+            "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03"}
+        cause_cmd["refuses a board another cause holds"] = (refused(cmd_cause, cz("new-one", board="fix-9"))
+                                                            and cause_of("new-one")["board"] == "ux-03")
+        cause_cmd["refuses a malformed board id"] = (refused(cmd_cause, cz("new-one", board="12"))
+                                                     and cause_of("new-one")["board"] == "ux-03")
+        cmd_cause(cz("new-one", board="fix-02-sqlcommon"))
+        cause_cmd["accepts a suffixed board id"] = cause_of("new-one")["board"] == "fix-02-sqlcommon"
+        cmd_cause(cz("new-one", board=""))
+        cause_cmd["board '' removes it"] = cause_of("new-one")["board"] == ""
+    cases = dict(cases, annotate_cause=None, cause_command=None)
+    if not all(annotate_cause.values()):
+        failed.append("annotate_cause")
+        print(f"FAIL annotate_cause: {[k for k, v in annotate_cause.items() if not v]}", file=sys.stderr)
+    if not all(cause_cmd.values()):
+        failed.append("cause_command")
+        print(f"FAIL cause_command: {[k for k, v in cause_cmd.items() if not v]}", file=sys.stderr)
+    # cause_groups: the cards of groups.json from the records of both files
+    def gr(test, group, board="", cause="", occ=1, last="2026-11-01", br=("b",)):
+        return {"test": test, "sig": "s", "group": group, "board": board, "cause": cause, "occurrences": occ,
+                "last_seen": last, "branches": list(br)}
+    gcs = {"x": {"title": "X", "mechanism": "MX", "evidence": ["ex"], "fix_idea": "FX", "board": ""},
+           "y": {"title": "Y", "mechanism": "MY", "evidence": [], "fix_idea": "", "board": "ux-2"},
+           "z": {"title": "Z", "mechanism": "MZ", "evidence": [], "fix_idea": "", "board": ""},
+           "w": {"title": "W", "mechanism": "MW", "evidence": [], "fix_idea": "", "board": ""}}
+    cg = cause_groups([gr("X1", ["analyzed", ""], cause="x", occ=2, last="2026-11-05", br=("b2",)),
+                       gr("X2", ["analyzed", ""], cause="x", occ=3, last="2026-11-03", br=("b1", "b2")),
+                       gr("X3", ["others", "fixed"], cause="x", occ=9),
+                       gr("Y1", ["board", ""], board="ux-2", cause="y", occ=1, last="2026-11-09"),
+                       gr("Y2", ["board", ""], board="ux-2", occ=1, last="2026-11-02"),
+                       gr("H1", ["board", ""], board="fix-1", occ=2, last="2026-11-07"),
+                       gr("Z1", ["others", "fixed"], cause="z", occ=4),
+                       gr("W1", ["analyzed", ""], cause="w", occ=2, last="2026-11-01"),
+                       gr("T1", ["triaged", "flaky"], occ=7)],
+                      gcs, "{slug}|{title}|{members}|{failures}|{dir}|{nope}", "flaky-scan/x")
+    by = {g["id"]: g for g in cg}
+    cause_group = {
+        "cause card sums its members": (by.get("x", {}).get("failures"), by.get("x", {}).get("entries"),
+                                        by.get("x", {}).get("members")) == (5, 2, ["X1#s", "X2#s"]),
+        "last seen and branches over the members": (by.get("x", {}).get("last_seen"), by.get("x", {}).get("branches"))
+                                                   == ("2026-11-05", ["b1", "b2"]),
+        "record with no cause: card named after it": {k: by.get("fix-1", {}).get(k) for k in ("board", "group", "title", "prompt")}
+                                                     == {"board": "fix-1", "group": ["board", ""], "title": "", "prompt": ""},
+        "a cause holding a board takes its record's entries": by.get("y", {}).get("members") == ["Y1#s", "Y2#s"]
+                                                              and by.get("y", {}).get("group") == ["board", ""] and "ux-2" not in by,
+        "fixed member left out, card with no member dropped": "z" not in by and "X3#s" not in by.get("x", {}).get("members", []),
+        "triaged records make no card": all("T1#s" not in g["members"] for g in cg),
+        "order: failures, then last seen": [g["id"] for g in cg] == ["x", "y", "fix-1", "w"],
+        "prompt filled for a cause with no board": by.get("x", {}).get("prompt") == "x|X|- `X1#s`\n- `X2#s`|5|flaky-scan/x|{nope}\n",
+        "no prompt on the board": by.get("y", {}).get("prompt") == "",
+    }
+    cases = dict(cases, cause_groups=None)
+    if not all(cause_group.values()):
+        failed.append("cause_groups")
+        print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
     # kb_patterns: section 6 rows carry their line number (the candidate brief links the row, it no longer pastes it)
     with tempfile.TemporaryDirectory() as fx:
         with open(os.path.join(fx, "KB.md"), "w", encoding="utf-8") as f:
@@ -2096,7 +2745,10 @@ def apply_parser_config(block):
     INFRA_KEYS[:] = list(DEFAULT_INFRA_KEYS) + [tuple(x) for x in extra_infra]
     INFRA = re.compile("|".join(f"(?:{p_})" for p_, _ in INFRA_KEYS))
     REAL_PATTERNS[:] = list(DEFAULT_REAL_PATTERNS) + [tuple(x) for x in CFG.get("real_patterns", [])]
-    FLAKY_PATTERNS[:] = list(DEFAULT_FLAKY_PATTERNS) + [tuple(x) for x in CFG.get("flaky_patterns", [])]
+    drop = set(CFG.get("drop_flaky_patterns", []))
+    if drop - {label for _, label in DEFAULT_FLAKY_PATTERNS}:
+        raise SystemExit(f"scan.json parser: drop_flaky_patterns: unknown label(s) {sorted(drop - {l for _, l in DEFAULT_FLAKY_PATTERNS})}")
+    FLAKY_PATTERNS[:] = [x for x in DEFAULT_FLAKY_PATTERNS if x[1] not in drop] + [tuple(x) for x in CFG.get("flaky_patterns", [])]
 
 
 def main():
@@ -2107,8 +2759,8 @@ def main():
     c = sub.add_parser("collect", help="fetch failed runs/jobs/logs with gh")
     c.add_argument("--since", required=True, help="YYYY-MM-DD (inclusive)")
     c.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive)")
-    c.add_argument("--workflows", nargs="+", default=WORKFLOWS)
-    c.add_argument("--events", nargs="+", default=["push"])
+    c.add_argument("--workflows", nargs="+", help=f"default: scan.json workflows, else {' '.join(WORKFLOWS)}")
+    c.add_argument("--events", nargs="+", help="default: scan.json events, else push")
     c.add_argument("--branches", nargs="*", default=[], help="only these branches (default: all)")
     c.add_argument("--refresh", action="store_true", help="re-download logs already cached")
     c.add_argument("--force", action="store_true", help="also re-process runs already in runs.jsonl")
@@ -2127,7 +2779,11 @@ def main():
     i.add_argument("--run-id", type=int, help="run id for single-job dumps")
     i.add_argument("--force", action="store_true", help="also re-ingest runs already in runs.jsonl")
 
-    sub.add_parser("parse")
+    pa = sub.add_parser("parse")
+    pa.add_argument("--repo", help="clone of the repository: completes test names cut by `artisan test`")
+    pa.add_argument("--strict", action="store_true",
+                    help="keep no record or runs.jsonl job id of a job whose full log is in the cache: applies a rule "
+                         "that was removed or narrowed (what `rebuild-check --from-cache` reports)")
     cl = sub.add_parser("classify")
     cl.add_argument("--repo", help="upstream clone for fix checks (git merge-base --is-ancestor)")
     l = sub.add_parser("link", help="attach related issues/PRs via the search API")
@@ -2158,6 +2814,14 @@ def main():
     a.add_argument("--fix-commit", action="append", metavar="BRANCH=SHA",
                    help="merge commit of the fix on a branch (repeatable)")
     a.add_argument("--all-sigs", action="store_true", help="apply to every entry the regex matches")
+    a.add_argument("--cause", help="cause slug of causes.json (flaky verdict only); '' removes it")
+    ca = sub.add_parser("cause", help="create or edit a cause of causes.json (the cards of the board's Candidates tab)")
+    ca.add_argument("slug", help="lowercase letters, digits, hyphens; 40 characters at most")
+    ca.add_argument("--title")
+    ca.add_argument("--mechanism", help="one line: why the tests fail")
+    ca.add_argument("--evidence", action="append", help="one evidence line (repeatable; replaces the list)")
+    ca.add_argument("--fix-idea")
+    ca.add_argument("--board", help="board record of the fix, e.g. fix-12 or ux-03 (set at Pick); '' removes it")
     se = sub.add_parser("seen", help="run already classified? / error already seen? / already fixed?")
     se.add_argument("--run", type=int)
     se.add_argument("--job", type=int)
@@ -2169,13 +2833,16 @@ def main():
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--refresh", action="store_true")
     pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates) as JSON")
-    cd = sub.add_parser("candidates", help="write candidates/*.md for open flaky/unknown entries")
+    cd = sub.add_parser("candidates", help="write candidates/*.md, candidates.json, others.json and groups.json")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
-    sub.add_parser("rebuild-check", help="rebuild backlog.json from the inputs alone in a temp dir; print differing ids")
+    rc = sub.add_parser("rebuild-check", help="rebuild backlog.json from the inputs alone in a temp dir; print differing ids")
+    rc.add_argument("--from-cache", action="store_true",
+                    help="also re-parse the cached job logs: print the failures.jsonl records and runs.jsonl rows "
+                         "that today's parser no longer gives, or gives anew (run it after a parser or rule change)")
     st = sub.add_parser("selftest", help="parse selftest/*.log and compare with the expected records")
     st.add_argument("--update", action="store_true", help="rewrite selftest/*.expected.json")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
-    al.add_argument("--repo", help="upstream clone for fix checks")
+    al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
 
     args = ap.parse_args()
@@ -2195,6 +2862,8 @@ def main():
         args.skip_branches = (jload(p(args, "scan.json"), {}) or {}).get("out_of_scope_branches", [])
     if args.cmd == "collect":
         scan = jload(p(args, "scan.json"), {}) or {}
+        args.workflows = args.workflows or scan.get("workflows") or WORKFLOWS
+        args.events = args.events or scan.get("events") or ["push"]
         scan.update({"since": min(filter(None, [scan.get("since"), args.since])),
                      "until": max(filter(None, [scan.get("until"), args.until])),
                      "workflows": sorted(set(scan.get("workflows", [])) | set(args.workflows)),
@@ -2203,7 +2872,7 @@ def main():
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
      "backfill": cmd_backfill, "candidates": cmd_candidates, "pipe": cmd_pipe, "selftest": cmd_selftest, "all": cmd_all,
-     "rebuild-check": cmd_rebuild_check,
+     "rebuild-check": cmd_rebuild_check, "cause": cmd_cause,
      "extract": cmd_extract}[args.cmd](args)
 
 

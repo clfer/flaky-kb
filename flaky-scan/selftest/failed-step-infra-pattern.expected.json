@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "Failed to download doctrine/lexer from dist: Could not authenticate against github.com",
+  "key": "INFRA composer: github authentication",
+  "kind": "infra",
+  "section": "infra"
+ }
+]

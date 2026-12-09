@@ -1,0 +1,21 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run vendor/bin/phpunit --testsuite feature
+2026-11-03T10:00:00.0000000Z vendor/bin/phpunit --testsuite feature
+2026-11-03T10:00:00.0000000Z shell: /usr/bin/bash -e {0}
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z PHPUnit 11.5.0 by Sebastian Bergmann and contributors.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z ..F..
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z Time: 00:01.234, Memory: 40.00 MB
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z There was 1 failure:
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z 1) Tests\Feature\ExampleTest::testHomePageLoads
+2026-11-03T10:00:00.0000000Z Failed asserting that 404 is identical to 200.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z /var/www/tests/Feature/ExampleTest.php:21
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z FAILURES!
+2026-11-03T10:00:00.0000000Z Tests: 5, Assertions: 5, Failures: 1.
+2026-11-03T10:00:00.0000000Z /runner/_temp/0000.sh: line 1:  4242 Segmentation fault      (core dumped) vendor/bin/phpunit --testsuite feature
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 139.

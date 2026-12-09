@@ -1,0 +1,6 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run php bin/console doctrine:migrations:migrate --no-interaction
+2026-11-03T10:00:00.0000000Z php bin/console doctrine:migrations:migrate --no-interaction
+2026-11-03T10:00:00.0000000Z shell: /usr/bin/bash -e {0}
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z PHP Fatal error:  Cannot redeclare App\Kernel::boot() in /var/www/src/Kernel.php on line 40
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 255.

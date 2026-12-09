@@ -1,0 +1,17 @@
+{
+ "parser": {
+  "failed_step": {
+   "rules": [
+    ["vendor/bin/phpunit", "exit code 143", "infra", "runner shut down"],
+    ["", "The runner has received a shutdown signal", "infra", "runner shut down"],
+    ["vendor/bin/phpunit", "Segmentation fault", "infra", "PHP segmentation fault"],
+    ["composer install", "Could not authenticate against github.com", "infra", "composer: github authentication"],
+    ["npm install -g some-cli", "", "infra", ""],
+    ["php bin/console doctrine:migrations:migrate", "", "setup", "migrations"],
+    ["php bin/console cache:warmup", "", "setup", ""]
+   ]
+  },
+  "parsers": ["phpunit", "collision", "failed_step", "infra"]
+ },
+ "repo": "example/app"
+}

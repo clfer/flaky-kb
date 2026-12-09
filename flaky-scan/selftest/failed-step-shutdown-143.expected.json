@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "Process completed with exit code 143.",
+  "key": "INFRA runner shut down",
+  "kind": "infra",
+  "section": "infra"
+ }
+]

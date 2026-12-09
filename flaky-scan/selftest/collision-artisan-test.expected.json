@@ -1,0 +1,37 @@
+[
+ {
+  "component": null,
+  "excerpt": "QueryException: SQLSTATE[HY000]: General error: 1 no such table: orders",
+  "key": "Tests\\Feature\\BasketPageTest::testShouldStoreAnOrder",
+  "kind": "test",
+  "section": "error"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Tests\\Feature\\BasketPageTest::testShouldRefuseAnOrder",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Tests\\Feature\\BasketPageTest::testShouldRefuseAnOrder",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Expected response status code [200] but received 500. Error: Call to undefined method App\\Services\\ProfileService::find()",
+  "key": "Tests\\Feature\\ProfileControllerTest::testUpdateSucceeds",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that two strings are identical.",
+  "key": "Tests\\Feature\\ProfileControllerTest::testShouldKeepTheVeryLongDescriptionOfThisTestThatTheTermin…",
+  "kind": "test",
+  "section": "failure"
+ }
+]

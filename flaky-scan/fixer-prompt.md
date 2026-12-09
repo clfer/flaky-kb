@@ -1,0 +1,21 @@
+# Fixer start prompt for a cause card
+
+`flaky_scan.py candidates` fills the template below the line for every card of `groups.json` that has a cause and no
+board record (`prompt` field), and the board's Candidates tab shows it with the card. Placeholders: `{slug}`,
+`{title}`, `{mechanism}`, `{fix_idea}`, `{evidence}`, `{members}`, `{entries}`, `{failures}`, `{repo}`, `{dir}`
+(the state directory, from the repository root). Edit the template here, then run `all`.
+
+---
+Act as the fixer of the flaky-test cause `{slug}` of {repo}, in the repository flaky-kb. Read `KNOWLEDGE.md` sections 0 and 1 first, then follow its Workflow and Fixer protocol.
+
+Cause: {title}
+Mechanism (from the triage, to confirm): {mechanism}
+Fix idea (from the triage, not checked): {fix_idea}
+Evidence:
+{evidence}
+
+Members ({entries} entries, {failures} failures; ids for `annotate`):
+{members}
+
+Gate (KNOWLEDGE.md section 1, Fixer protocol): 2 failures or more summed over the cause group ({failures} here).
+Pick (section 1 step 1): claim the next board record with your stack's id prefix (KNOWLEDGE.md section 0: `fix-NN`, `ux-NN`, `mb-NN`…), then run `python3 flaky-scan/flaky_scan.py --dir {dir} cause {slug} --board <id>` and `python3 flaky-scan/flaky_scan.py --dir {dir} all`, and commit `{dir}/causes.json`. One fix covers every member; record each member with `annotate` at step 4.

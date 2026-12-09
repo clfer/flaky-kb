@@ -1,0 +1,9 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run vendor/bin/phpunit --testsuite unit
+2026-11-03T10:00:00.0000000Z vendor/bin/phpunit --testsuite unit
+2026-11-03T10:00:00.0000000Z shell: /usr/bin/bash -e {0}
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z PHPUnit 11.5.0 by Sebastian Bergmann and contributors.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z ...........S......
+2026-11-03T10:00:00.0000000Z /runner/_temp/0000.sh: line 1:  4242 Segmentation fault      (core dumped) vendor/bin/phpunit --testsuite unit
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 139.

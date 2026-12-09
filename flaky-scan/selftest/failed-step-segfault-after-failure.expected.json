@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "Failed asserting that 404 is identical to 200.",
+  "key": "Tests\\Feature\\ExampleTest::testHomePageLoads",
+  "kind": "test",
+  "section": "failure"
+ }
+]

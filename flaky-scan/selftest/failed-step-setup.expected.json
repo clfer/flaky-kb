@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "In ContainerBuilder.php line 1042: The service \"app.mailer\" has a dependency on a non-existent service \"mailer.transport\".",
+  "key": "STEP php bin/console cache:warmup",
+  "kind": "setup",
+  "section": "setup"
+ }
+]

@@ -1,0 +1,8 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run composer install --no-progress
+2026-11-03T10:00:00.0000000Z composer install --no-progress
+2026-11-03T10:00:00.0000000Z shell: /usr/bin/bash -e {0}
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z Installing dependencies from lock file
+2026-11-03T10:00:00.0000000Z   - Downloading doctrine/lexer (3.0.1)
+2026-11-03T10:00:00.0000000Z     Failed to download doctrine/lexer from dist: Could not authenticate against github.com
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 1.

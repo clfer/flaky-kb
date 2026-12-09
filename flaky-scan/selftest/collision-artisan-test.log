@@ -1,0 +1,43 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run php artisan test --parallel
+2026-11-03T10:00:00.0000000Z php artisan test --parallel
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z    PASS  Tests\Unit\ExampleTest
+2026-11-03T10:00:00.0000000Z   ✓ it returns true                                                      0.01s  
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z    FAIL  Tests\Feature\BasketPageTest
+2026-11-03T10:00:00.0000000Z   ⨯ should store an order                                                0.20s  
+2026-11-03T10:00:00.0000000Z   ⨯ should refuse an order with data set "empty cart"                    0.10s  
+2026-11-03T10:00:00.0000000Z   ⨯ should refuse an order with data set "expired co… 0.10s  
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z    FAIL  Tests\Feature\ProfileControllerTest
+2026-11-03T10:00:00.0000000Z   ⨯ update succeeds                                                      0.22s  
+2026-11-03T10:00:00.0000000Z   ⨯ should keep the very long description of this test that the termin… 0.11s  
+2026-11-03T10:00:00.0000000Z   ────────────────────────────────────────────────────────────────────────
+2026-11-03T10:00:00.0000000Z    FAILED  Tests\Feature\BasketPageTest > should store an order   QueryException   
+2026-11-03T10:00:00.0000000Z   SQLSTATE[HY000]: General error: 1 no such table: orders
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z   at vendor/framework/src/Database/Connection.php:822
+2026-11-03T10:00:00.0000000Z   ────────────────────────────────────────────────────────────────────────
+2026-11-03T10:00:00.0000000Z    FAILED  Tests\Feature\BasketPageTest > should refuse an order w…   
+2026-11-03T10:00:00.0000000Z   Failed asserting that false is true.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z   ────────────────────────────────────────────────────────────────────────
+2026-11-03T10:00:00.0000000Z    FAILED  Tests\Feature\BasketPageTest > should refuse an order w…   
+2026-11-03T10:00:00.0000000Z   Failed asserting that false is true.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z   ────────────────────────────────────────────────────────────────────────
+2026-11-03T10:00:00.0000000Z    FAILED  Tests\Feature\ProfileControllerTest > update succeeds          
+2026-11-03T10:00:00.0000000Z   Expected response status code [200] but received 500.
+2026-11-03T10:00:00.0000000Z Failed asserting that 500 is identical to 200.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z The following exception occurred during the last request:
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z Error: Call to undefined method App\Services\ProfileService::find() in /var/www/app/Services/ProfileService.php:12
+2026-11-03T10:00:00.0000000Z Stack trace:
+2026-11-03T10:00:00.0000000Z   ────────────────────────────────────────────────────────────────────────
+2026-11-03T10:00:00.0000000Z    FAILED  Tests\Feature\ProfileControllerTest > should keep the very long…   
+2026-11-03T10:00:00.0000000Z   Failed asserting that two strings are identical.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z   Tests:    5 failed, 1 passed (9 assertions)
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 1.

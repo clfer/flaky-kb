@@ -1,0 +1,9 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run vendor/bin/phpunit --testsuite feature
+2026-11-03T10:00:00.0000000Z vendor/bin/phpunit --testsuite feature
+2026-11-03T10:00:00.0000000Z shell: /usr/bin/bash -e {0}
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z PHPUnit 11.5.0 by Sebastian Bergmann and contributors.
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z ......
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 143.
+2026-11-03T10:00:00.0000000Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.

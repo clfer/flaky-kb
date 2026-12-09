@@ -1,0 +1,7 @@
+2026-11-03T10:00:00.0000000Z Current runner version: '2.330.0'
+2026-11-03T10:00:00.0000000Z ##[group]Runner Image Provisioner
+2026-11-03T10:00:00.0000000Z Hosted Compute Agent
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z ##[command]/usr/bin/docker start 0123456789abcdef
+2026-11-03T10:00:00.0000000Z Error response from daemon: failed to set up container networking
+2026-11-03T10:00:00.0000000Z ##[error]Docker start fail with exit code 1

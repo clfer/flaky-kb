@@ -1,0 +1,7 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run npm install -g some-cli
+2026-11-03T10:00:00.0000000Z npm install -g some-cli
+2026-11-03T10:00:00.0000000Z shell: /usr/bin/bash -e {0}
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z npm error code ETARGET
+2026-11-03T10:00:00.0000000Z npm error notarget No matching version found for some-cli@9.9.9.
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 1.

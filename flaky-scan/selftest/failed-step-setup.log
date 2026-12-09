@@ -1,0 +1,11 @@
+2026-11-03T10:00:00.0000000Z ##[group]Run php bin/console cache:warmup
+2026-11-03T10:00:00.0000000Z php bin/console cache:warmup
+2026-11-03T10:00:00.0000000Z shell: /usr/bin/bash -e {0}
+2026-11-03T10:00:00.0000000Z ##[endgroup]
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z In ContainerBuilder.php line 1042:
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z   The service "app.mailer" has a dependency on a non-existent service "mai
+2026-11-03T10:00:00.0000000Z   ler.transport".
+2026-11-03T10:00:00.0000000Z 
+2026-11-03T10:00:00.0000000Z ##[error]Process completed with exit code 1.

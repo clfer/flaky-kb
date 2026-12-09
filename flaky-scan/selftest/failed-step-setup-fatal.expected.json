@@ -1,0 +1,9 @@
+[
+ {
+  "component": null,
+  "excerpt": "PHP Fatal error:  Cannot redeclare App\\Kernel::boot() in /var/www/src/Kernel.php on line 40",
+  "key": "STEP migrations",
+  "kind": "setup",
+  "section": "setup"
+ }
+]
