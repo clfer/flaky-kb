@@ -1,4 +1,6 @@
 cache/
+# link: search cache shared by the state dirs of one repository (.cache/search/<owner>_<repo>/)
+.cache/
 *.tmp
 __pycache__/
 # derived files: rebuilt from the inputs into <dir>/out/ (never commit them; old paths listed so a

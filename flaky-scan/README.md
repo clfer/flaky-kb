@@ -8,7 +8,7 @@ directory, so any agent (or a human) can pick up where the last one stopped.
 collect / ingest-mcp ──► cache/{runs,jobs,logs}/       raw data (git-ignored, ~13 MB for 2 weeks); skips runs in runs.jsonl
 parse [--strict]     ──► failures.jsonl + runs.jsonl   one line per (failure, job) with its error `sig`; one line per processed run; --strict drops what a cached full log no longer gives
 classify [--repo]    ──► out/backlog.json + manual.json    one entry per `key#sig` from failures.jsonl, + manual fields from manual.json; --repo checks fixes
-link                 ──► manual.json + out/ links  related issues/PRs (search cached in cache/search)
+link                 ──► manual.json + out/ links  related issues/PRs (search cached per repository in .cache/search/)
 report               ──► out/BACKLOG.md                ranked table: flaky › unknown › real, by occurrences
 candidates           ──► out/candidates/*.md + README.md + candidates.json + others.json + groups.json   one brief per open flaky/unknown entry; the board's Candidates tab files (generated; never edit)
 pipe                 ──► stdout JSON                   board pipe counts: to_classify (unknown, status new) and candidates (flaky, new/regressed), among the listed candidates with no board record
@@ -30,7 +30,7 @@ Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bun
 | `allruns.jsonl` | every completed run of the window, green ones included (`collect --all-runs`): `run_id, workflow, event, branch, sha, created_at, conclusion, run_attempt`. Used to detect series (branch breakages). |
 | `runs.jsonl` | run ledger: `run_id, workflow, event, branch, sha, date, conclusion, failed_job_ids, parsed_job_ids, unattributed_job_ids`. `collect`/`ingest-mcp` skip a run listed here unless `--force`. |
 | `failures.jsonl` | one record per (failure, job), with `sig`. Records of jobs whose log isn't in your `cache/` are kept, so an agent without the cache never loses history. |
-| `manual.json` | entry id → non-default manual fields (+ `links`, `regressed_runs`). Written by `annotate`, `link`, `backfill`, `classify --repo`. Committed. |
+| `manual.json` | entry id → non-default manual fields (+ `links`, `links_searched`, `regressed_runs`). Written by `annotate`, `link`, `backfill`, `classify --repo`. Committed. |
 | `causes.json` | cause slug → `title`, `mechanism`, `evidence` (list of lines), `fix_idea`, `board` (the record of its fix, set at Pick; one cause per record at most). Written by `cause`. Committed. |
 | `out/backlog.json` | entries keyed `key#sig` (derived, git-ignored). Manual fields: `status`, `owner`, `notes`, `classification_override`, `fixed_by {pr, merged_at, commits{branch: sha}}`, `board` (board record, e.g. `fix-12`), `cause` (slug of `causes.json`). Computed: `fix_check {open_branches, regressed_runs}`. |
 | `out/BACKLOG.md` | ranked table (generated, git-ignored). |
@@ -64,7 +64,7 @@ everything is sorted, the time window is explicit, and network answers are cache
 `classify` is incremental:
 - occurrences from older windows are kept;
 - a re-parse is authoritative for the jobs it covers;
-- the manual fields (`status`, `owner`, `notes`, `classification_override`, `fixed_by`, `board`, plus `links` and `fix_check.regressed_runs`) live in `manual.json` (entry id → non-default fields) and are never overwritten, except that `classify --repo` sets `status` to `regressed` when an occurrence contains the fix. `classify` reads no previous backlog.
+- the manual fields (`status`, `owner`, `notes`, `classification_override`, `fixed_by`, `board`, plus `links`, `links_searched` and `fix_check.regressed_runs`) live in `manual.json` (entry id → non-default fields) and are never overwritten, except that `classify --repo` sets `status` to `regressed` when an occurrence contains the fix. `classify` reads no previous backlog.
 
 ## Other repositories (`--dir <repo>/`)
 Each repository has its own state directory next to the script: `symfony/` (symfony/symfony push runs), `pr/`, `ai/`, `ux/`, `maker-bundle/`; same files, run with `python3 flaky_scan.py --dir maker-bundle …` (paths are relative to `flaky-scan/`). A new repository: create `<dir>/scan.json` with its `"repo"` first.
@@ -130,10 +130,17 @@ cd flaky-scan   # symfony/collect90.sh does this for a long window
 python3 flaky_scan.py --dir symfony collect --since 2026-11-20 --until 2026-11-27            # push runs, 3 workflows
 python3 flaky_scan.py --dir symfony collect --since 2026-11-20 --until 2026-11-27 --events pull_request --branches 8.2   # optional
 python3 flaky_scan.py --dir symfony all --repo ../../symfony   # upstream clone with origin/X.Y fetched
-python3 flaky_scan.py --dir symfony link --quick          # ~2 search calls per new flaky/unknown entry, rate-limited
+python3 flaky_scan.py --dir symfony link --quick          # 1 search call per new term, paced from the API's rate-limit headers
 python3 flaky_scan.py --dir symfony all
 ```
 `collect` downloads the **full** job logs, so the `UNATTRIBUTED` rows usually go away.
+
+**`collect` speed.** `--jobs N` (default 4) runs up to N `gh` calls at a time: the job lists of the next runs and their failed job logs. The results are still written in run order and job order, and `cache/runs/<run>.json` is written last for each run. So an interrupted `collect` leaves only complete runs behind and resumes after them. `--jobs 1` is the old sequential behaviour. The core REST quota check (`throttle`, every 25 runs) is unchanged.
+
+**`link` speed and what it skips.** `link` searches `repo:<repo> <term>` once per term: the method name, plus the test class without `--quick`. That one query returns issues and PRs together; the `pr` flag comes from the item. Its pace follows GitHub's answer: the time left in the rate-limit window is spread over the calls left (`x-ratelimit-remaining`, `x-ratelimit-reset`), with at least 2.1 s between calls (30/min). When no call is left, it waits for the reset, so another process searching with the same token slows it down instead of failing it. `--sleep S` raises that minimum. Its last line says how many calls it made, how many the cache answered, and how long it waited. `--dry-run` counts without searching.
+- **Cache:** `flaky-scan/.cache/search/<owner>_<repo>/` (git-ignored), one per repository, shared by the state dirs of that repository (`symfony/` and `pr/`). The older per-dir `<dir>/cache/search/` of this dir and of the other dirs of the same repo are still read, including their two-query files (`is:issue` + `is:pull-request`). What is found there is copied into the shared cache.
+- **Already searched:** an entry with `links`, or with `links_searched` (the UTC date of its last search, kept in `manual.json` even when nothing was found), is not searched again on any machine. `--refresh` searches it anyway.
+- **No candidate file:** an entry that gets no candidate file is skipped. That is the single-branch noise of `candidates` (scan.json `candidate_min_branches`, no re-run pass, not annotated): in `pr/`, about 480 of 770 entries. `--all-entries` searches them too.
 
 ### B. Agent with only the GitHub MCP tools
 Not the default in Claude Code cloud sessions: a session sourced from (or attached to) the repo has full `gh api` access to runs and job logs and no MCP Actions tools, so it uses **A** (KNOWLEDGE.md section 2, "CI helper", 2026-12-04). Use B only when the MCP Actions tools exist and `gh api` can't reach the repo. MCP logs are capped at 5000 lines.

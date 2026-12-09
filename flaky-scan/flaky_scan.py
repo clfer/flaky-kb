@@ -13,7 +13,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
                                                                never reads the backlog; --strict drops the records
                                                                a cached full log no longer gives)
   classify     failures.jsonl + manual.json -> out/backlog.json + out/STAMP   (offline; --repo checks fixes)
-  link         `gh api search/issues` -> manual.json links (cached in cache/search)
+  link         `gh api search/issues` -> manual.json links (cached in ../.cache/search/<owner>_<repo>/)
   report       out/backlog.json -> out/BACKLOG.md              (pure, offline)
   resolve      UNATTRIBUTED jobs: tail -> annotations -> full log -> none (RESOLVE.md)
   candidates   out/backlog.json -> out/candidates/*.md + README.md (one brief per open flaky candidate)
@@ -71,10 +71,12 @@ WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
 # Manual fields (set with annotate/link/backfill; stored in manual.json and copied into backlog.json by classify).
 MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_by", "board", "cause")
 MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
-# manual.json (one object per entry id, defaults left out): MANUAL_FIELDS + search links + fix_check.regressed_runs
-# (regressed runs need an upstream clone to recompute; open_branches is recomputed by every classify).
-MANUAL_KEYS = MANUAL_FIELDS + ("links",)
-MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": []}
+# manual.json (one object per entry id, defaults left out): MANUAL_FIELDS + search links + links_searched (UTC date of
+# the last `link` search of the entry: an entry whose search found nothing is not searched again, `link --refresh`
+# does) + fix_check.regressed_runs (regressed runs need an upstream clone to recompute; open_branches is recomputed
+# by every classify).
+MANUAL_KEYS = MANUAL_FIELDS + ("links", "links_searched")
+MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": [], "links_searched": ""}
 # causes.json (committed, per state directory): cause slug -> CAUSE_FIELDS. A flaky entry names its cause in
 # manual.json (`annotate --cause`); the board's Candidates tab shows one card per cause (groups.json, `candidates`).
 CAUSE_SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
@@ -483,33 +485,68 @@ def collect_reruns(args, window, ledger):
             runs = [add_base(args, r) for r in runs if not args.branches or r["head_branch"] in args.branches]
             runs = [r for r in runs if not skip_run(args, r)]
             print(f"{wf} {event}: {len(runs)} runs green after a re-run in {window}", file=sys.stderr)
-            for r in sorted(runs, key=lambda r: r["id"]):
-                if (r["id"] in ledger or os.path.exists(p(args, "cache", "runs", f"{r['id']}.json"))) and not args.force:
+            todo = [r for r in sorted(runs, key=lambda r: r["id"]) if args.force or not (
+                r["id"] in ledger or os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))]
+            fetch_runs(args, todo, lambda r: [
+                (f"attempt {a}", f"repos/{REPO}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100")
+                for a in range(1, r["run_attempt"])],
+                lambda r, got, errors: progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} rerun {r['id']} "
+                                                      f"(attempt {r['run_attempt']}): {got} logs, {errors} errors"))
+
+
+def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
+    """Fetch the failed jobs' logs of `runs` (in this order): `job_lists(r)` gives the [(label, jobs endpoint)] of a run.
+    Up to args.jobs gh calls at a time (job lists and logs), a few runs ahead; but the results are written in run
+    order, logs in job order, and save_run last per run, so an interrupted collect leaves complete runs in cache/runs/
+    and resumes after them. `done(r, got, errors)` writes the progress line of a run. skip_unlisted: a run whose jobs
+    could not be listed is not saved (nor reported), so the next collect tries it again."""
+    from concurrent.futures import ThreadPoolExecutor
+    pool = ThreadPoolExecutor(max_workers=max(1, args.jobs))
+
+    def jobs_of(path):
+        return [json.loads(x) for x in gh(path, "--paginate", "--jq", ".jobs[] | tojson").splitlines() if x.strip()]
+
+    def plan(r):  # in a worker: list the jobs, queue their logs; returns at once (never waits on another task)
+        out = []
+        for label, path in job_lists(r):
+            try:
+                jobs = jobs_of(path)
+            except RuntimeError as e:  # e.g. a jobs endpoint answering 502 on every retry: skip it
+                out.append((label, e, []))
+                continue
+            todo = [j for j in jobs if j.get("conclusion") == "failure" and (args.refresh or not log_file(args, j["id"]))]
+            out.append((label, None, [(j, pool.submit(gh, f"repos/{REPO}/actions/jobs/{j['id']}/logs")) for j in todo]))
+        return out
+
+    window, ahead = [], max(2, 2 * args.jobs)
+    try:
+        for i, r in enumerate(runs):
+            while len(window) <= i + ahead and len(window) < len(runs):
+                throttle()
+                window.append(pool.submit(plan, runs[len(window)]))
+            got, errors, listed_err = 0, 0, False
+            for label, err, logs in window[i].result():
+                if err:
+                    listed_err = True
+                    print(f"  ! run {r['id']} {label}: jobs not listed, skipped: {scrub(str(err))[:200]}", file=sys.stderr)
+                    errors += 1
                     continue
-                got, errors = 0, 0
-                for attempt in range(1, r["run_attempt"]):
-                    throttle()
+                for j, fut in logs:
                     try:
-                        jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/attempts/{attempt}/jobs?per_page=100",
-                                      "--paginate", "--jq", ".jobs[] | tojson")
-                    except RuntimeError as e:  # jobs endpoint failing on every retry: skip this attempt
-                        print(f"  ! run {r['id']} attempt {attempt}: jobs not listed, skipped: {scrub(str(e))[:200]}", file=sys.stderr)
+                        log = fut.result()
+                    except RuntimeError as e:  # logs expired / proxy blocked
+                        print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
                         errors += 1
                         continue
-                    for j in (json.loads(x) for x in jobs_out.splitlines() if x.strip()):
-                        if j.get("conclusion") != "failure" or (log_file(args, j["id"]) and not args.refresh):
-                            continue
-                        try:
-                            log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs")
-                        except RuntimeError as e:
-                            print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
-                            errors += 1
-                            continue
-                        save_job(args, r["id"], j["id"], j["name"], log)
-                        got += 1
-                save_run(args, r)
-                progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} rerun {r['id']} "
-                               f"(attempt {r['run_attempt']}): {got} logs, {errors} errors")
+                    save_job(args, r["id"], j["id"], j["name"], log)
+                    got += 1
+            window[i] = None  # free the logs
+            if skip_unlisted and listed_err:
+                continue
+            save_run(args, r)  # last: marks the run as fetched
+            done(r, got, errors)
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
 
 ALLRUN_FIELDS = ("run_id", "workflow", "event", "branch", "sha", "created_at", "conclusion", "run_attempt")
@@ -570,34 +607,14 @@ def cmd_collect(args):
                 runs = [r for r in runs if r["head_branch"] in args.branches]
             runs = [r for r in (add_base(args, r) for r in runs) if not skip_run(args, r)]
             print(f"{wf} {event}: {len(runs)} failed runs in {window}", file=sys.stderr)
-            for r in sorted(runs, key=lambda r: r["id"]):
-                if r["id"] in ledger and not args.force:  # already processed (runs.jsonl)
-                    continue
-                if os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")) and not args.refresh:
-                    continue  # fetched by an interrupted earlier collect; `parse` adds it to runs.jsonl
-                throttle()
-                try:
-                    jobs_out = gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100",
-                                  "--paginate", "--jq", ".jobs[] | tojson")
-                except RuntimeError as e:  # e.g. a run whose jobs endpoint answers 502 on every retry: skip it
-                    print(f"  ! run {r['id']} {wf}: jobs not listed, skipped: {scrub(str(e))[:200]}", file=sys.stderr)
-                    continue
-                got, errors = 0, 0
-                for j in (json.loads(x) for x in jobs_out.splitlines() if x.strip()):
-                    if j.get("conclusion") != "failure":
-                        continue
-                    if log_file(args, j["id"]) and not args.refresh:
-                        continue
-                    try:
-                        log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs")
-                    except RuntimeError as e:  # logs expired / proxy blocked
-                        print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
-                        errors += 1
-                        continue
-                    save_job(args, r["id"], j["id"], j["name"], log)
-                    got += 1
-                save_run(args, r)  # last: marks the run as fetched
-                progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} run {r['id']}: {got} logs, {errors} errors")
+            todo = [r for r in sorted(runs, key=lambda r: r["id"])
+                    if (args.force or r["id"] not in ledger)  # already processed (runs.jsonl)
+                    # fetched by an interrupted earlier collect; `parse` adds it to runs.jsonl
+                    and (args.refresh or not os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))]
+            fetch_runs(args, todo, lambda r: [(wf, f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100")],
+                       lambda r, got, errors: progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} run {r['id']}: "
+                                                             f"{got} logs, {errors} errors"),
+                       skip_unlisted=True)
 
 
 # ---------------------------------------------------------------- ingest (MCP dumps)
@@ -1463,6 +1480,8 @@ def cmd_classify(args):
             "occurrences": occurrences,
             "links": m.get("links", []),
         }
+        if m.get("links_searched"):
+            entry["links_searched"] = m["links_searched"]
         for f in MANUAL_FIELDS:
             entry[f] = m.get(f, MANUAL_DEFAULTS.get(f, ""))
         if sib and not has_decision(m) and has_decision(sib_manual.get(eid, {})):
@@ -1507,37 +1526,146 @@ def search_terms(entry):
     return []  # UNATTRIBUTED: nothing to search until the full log is fetched
 
 
+SEARCH_FLOOR = 2.1  # seconds between two search calls: the authenticated search API allows 30 per minute
+
+
+class Pacer:
+    """Spaces the `search/issues` calls from GitHub's answer to the previous one (`x-ratelimit-remaining` and
+    `x-ratelimit-reset`): the time left in the rate-limit window spread over the calls left, never less than `floor`
+    seconds; no call left = wait for the reset. The quota is per user, so another process searching with the same token
+    slows this one down instead of making it hit the limit. `clock` and `sleep` are replaced by the selftest."""
+
+    def __init__(self, floor=SEARCH_FLOOR, clock=time.time, sleep=time.sleep):
+        self.floor, self.clock, self.sleep = floor, clock, sleep
+        self.next_at, self.slept = 0.0, 0.0
+
+    def wait(self):
+        d = self.next_at - self.clock()
+        if d > 0:
+            self.sleep(d)
+            self.slept += d
+
+    def update(self, headers):
+        now, gap = self.clock(), self.floor
+        try:
+            remaining, reset = int(headers["x-ratelimit-remaining"]), float(headers["x-ratelimit-reset"])
+        except (KeyError, TypeError, ValueError):
+            remaining = None
+        if remaining is not None:
+            left = max(0.0, reset - now)
+            gap = max(gap, left + 1 if remaining <= 0 else left / remaining)
+        self.next_at = now + gap
+
+
+def gh_search(q, per_page=20):
+    """One `search/issues` call -> (items as cached in the search cache, lower-case response headers)."""
+    out = gh("-i", "-X", "GET", "search/issues", "-f", f"q={q}", "-f", f"per_page={per_page}")
+    head, body = (re.split(r"\r?\n\r?\n", out, maxsplit=1) + [""])[:2]
+    headers = {k.strip().lower(): v.strip() for k, _, v in (l.partition(":") for l in head.splitlines()[1:])}
+    items = [{"number": it["number"], "title": it["title"], "state": it["state"], "created_at": it["created_at"],
+              "pr": it.get("pull_request") is not None} for it in (json.loads(body or "{}").get("items") or [])]
+    return items, headers
+
+
+def search_cache_file(d, q):
+    return os.path.join(d, re.sub(r"[^\w.-]+", "_", q) + ".json")
+
+
+def search_cache_dirs(args):
+    """Search cache directories, the shared one first (the only one written): <flaky-scan>/.cache/search/<owner>_<repo>/
+    (git-ignored, one per repository, so sibling state dirs of a repository share it), then the older per-dir caches
+    <dir>/cache/search/ of this state dir and of the other state dirs of the same repository (read only)."""
+    parent = os.path.dirname(os.path.abspath(args.dir))
+    shared = os.path.join(parent, ".cache", "search", re.sub(r"[^\w.-]+", "_", REPO))
+    own = os.path.abspath(args.dir)
+    siblings = sorted(os.path.join(parent, n) for n in os.listdir(parent)
+                      if os.path.join(parent, n) != own and os.path.isfile(os.path.join(parent, n, "scan.json"))
+                      and ((jload(os.path.join(parent, n, "scan.json"), {}) or {}).get("repo", DEFAULT_REPO) == REPO))
+    return [shared] + [os.path.join(d, "cache", "search") for d in [own] + siblings]
+
+
+def cached_search(dirs, term):
+    """Cached items of `repo:<REPO> <term>`, or None. Also reads the older two-query cache (`is:issue` + `is:pull-request`,
+    both needed) and copies what it finds into the shared cache (dirs[0])."""
+    q = f"repo:{REPO} {term}"
+    for d in dirs:
+        items = jload(search_cache_file(d, q))
+        if items is not None:
+            if d != dirs[0]:
+                jdump(search_cache_file(dirs[0], q), items)
+            return items
+    for d in dirs:
+        pair = [jload(search_cache_file(d, f"repo:{REPO} {kind} {term}")) for kind in ("is:issue", "is:pull-request")]
+        if None not in pair:
+            items = pair[0] + pair[1]
+            jdump(search_cache_file(dirs[0], q), items)
+            return items
+    return None
+
+
 def cmd_link(args):
+    """Related issues/PRs of the flaky/unknown entries: one search per term (the method name; also the class without
+    --quick), issues and PRs together (`pr` comes from the item's pull_request field)."""
+    # Skipped: entries with links or a `links_searched` date (unless --refresh), and entries that get no candidate
+    # file (single_branch_noise; unless --all-entries).
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {})
-    todo = [k for k, e in sorted(backlog.items())
-            if (e.get("classification_override") or e.get("classification")) in args.classes
-            and (args.refresh or not e.get("links"))
-            and (not args.match or re.search(args.match, k))]
-    for key in todo:
-        links = {}
-        for term in search_terms(backlog[key])[:1 if args.quick else 2]:
-            for kind in ("is:issue", "is:pull-request"):
-                q = f"repo:{REPO} {kind} {term}"
-                cache = p(args, "cache", "search", re.sub(r"[^\w.-]+", "_", q) + ".json")
-                items = jload(cache)
-                if items is None:
-                    out = gh("-X", "GET", "search/issues", "-f", f"q={q}", "-f", "per_page=10",
-                             "--jq", "[.items[] | {number, title, state, created_at, pr: (.pull_request != null)}]")
-                    items = json.loads(out or "[]")
-                    jdump(cache, items)
-                    time.sleep(args.sleep)  # search API: ~10-30 req/min
-                for it in items:
+    items, noise, _ = candidate_items(args, backlog, jload(p(args, "scan.json"), {}) or {})
+    scopes = {}
+    for eid, e, scope, occ, meth in items:
+        scopes.setdefault(eid, set()).add((eid, scope) in noise)
+    todo, skipped = [], 0
+    for k, e in sorted(backlog.items()):
+        if ((e.get("classification_override") or e.get("classification")) not in args.classes
+                or (not args.refresh and (e.get("links") or e.get("links_searched")))
+                or (args.match and not re.search(args.match, k))):
+            continue
+        if not args.all_entries and scopes.get(k) == {True}:  # every candidate scope of the entry is noise
+            skipped += 1
+            continue
+        todo.append(k)
+    dirs = search_cache_dirs(args)
+    pacer = Pacer(SEARCH_FLOOR if args.sleep is None else args.sleep)
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    calls, hits, planned = 0, 0, set()
+    print(f"link: {len(todo)} entries to search, {skipped} skipped (no candidate file: candidate_min_branches; "
+          f"--all-entries searches them)", file=sys.stderr)
+    try:  # an interrupted link keeps the entries it finished (and the cache all its searches)
+        for key in todo:
+            links = {}
+            terms = search_terms(backlog[key])[:1 if args.quick else 2]
+            for term in terms:
+                items_ = cached_search(dirs, term)
+                if items_ is None:
+                    if args.dry_run:
+                        calls += term not in planned
+                        planned.add(term)
+                        continue
+                    pacer.wait()
+                    items_, headers = gh_search(f"repo:{REPO} {term}")
+                    pacer.update(headers)
+                    jdump(search_cache_file(dirs[0], f"repo:{REPO} {term}"), items_)
+                    calls += 1
+                else:
+                    hits += 1
+                for it in items_:
                     if re.match(r"Release v\d", it["title"]):  # release PRs list every change: noise
                         continue
                     links[it["number"]] = {"number": it["number"], "title": it["title"][:120],
                                            "state": it["state"], "pr": it["pr"], "date": it["created_at"][:10],
                                            "matched": term}
-        backlog[key]["links"] = [links[n] for n in sorted(links, reverse=True)][:6]
-        print(f"{key}: {len(links)} links", file=sys.stderr)
-    jdump(outp(args, "backlog.json"), backlog)
-    save_manual(args, backlog)
-    write_stamp(args)
+            if args.dry_run or not terms:
+                continue
+            backlog[key]["links"] = [links[n] for n in sorted(links, reverse=True)][:6]
+            backlog[key]["links_searched"] = today
+            print(f"{key}: {len(links)} links", file=sys.stderr)
+    finally:
+        if not args.dry_run:
+            jdump(outp(args, "backlog.json"), backlog)
+            save_manual(args, backlog)
+            write_stamp(args)
+    print(f"link: {'would make' if args.dry_run else 'made'} {calls} search calls, {hits} answered from the cache"
+          + (f", {pacer.slept:.0f} s paced" if pacer.slept else ""), file=sys.stderr)
 
 
 # ---------------------------------------------------------------- report
@@ -2032,6 +2160,28 @@ def single_branch_noise(items, green_after_rerun, min_branches, maintained=None)
             and not any(e.get(k) for k in ("owner", "board", "notes", "classification_override"))}
 
 
+def candidate_items(args, backlog, scan):
+    """(items, noise, min_branches): the (entry id, entry, scope, occurrences, method) tuples of the entries that have a
+    candidate scope (candidate_scopes), and the (entry id, scope) pairs of them that get no candidate file
+    (single_branch_noise, scan.json candidate_min_branches). Used by `candidates`, and by `link` to skip the noise."""
+    skip = tuple(scan.get("out_of_scope_branches", []))
+    items = []
+    for eid in sorted(backlog):
+        e = backlog[eid]
+        for scope, occ in candidate_scopes(e, skip):
+            meth = (e["key"].split("::")[-1] if "::" in e["key"]
+                    else re.sub(r"\W+", "-", e["key"].split(" › ", 1)[1]).strip("-")[-90:].strip("-") if " › " in e["key"]
+                    else re.sub(r"\W+", "-", e["key"]).strip("-"))
+            items.append((eid, e, scope, occ, meth))
+    min_br = int(scan.get("candidate_min_branches") or 0)
+    maintained = re.compile(CFG.get("maintained_branches_regex") or (
+        "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
+        else DEFAULT_MAINTAINED))
+    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
+                                min_br, maintained)
+    return items, noise, min_br
+
+
 def effective_board(e, causes):
     """The board record of an entry: its cause's (causes.json `board`) when the cause has one, else its own `board`."""
     return (causes.get(e.get("cause") or "") or {}).get("board") or e.get("board") or ""
@@ -2113,20 +2263,7 @@ def cmd_candidates(args):
     outdir = outp(args, "candidates")
     os.makedirs(outdir, exist_ok=True)
     written, index = set(), []
-    items = []
-    for eid in sorted(backlog):
-        e = backlog[eid]
-        for scope, occ in candidate_scopes(e, skip):
-            meth = (e["key"].split("::")[-1] if "::" in e["key"]
-                    else re.sub(r"\W+", "-", e["key"].split(" › ", 1)[1]).strip("-")[-90:].strip("-") if " › " in e["key"]
-                    else re.sub(r"\W+", "-", e["key"]).strip("-"))
-            items.append((eid, e, scope, occ, meth))
-    min_br = int(scan.get("candidate_min_branches") or 0)
-    maintained = re.compile(CFG.get("maintained_branches_regex") or (
-        "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
-        else DEFAULT_MAINTAINED))
-    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
-                                min_br, maintained)
+    items, noise, min_br = candidate_items(args, backlog, scan)
     items = [x for x in items if (x[0], x[2]) not in noise]
     fnames, shared = candidate_fnames(items)
     for eid, e, scope, occ, meth in items:
@@ -3066,6 +3203,180 @@ def cmd_selftest(args):
     if got != ["a", "b", "g"] or single_branch_noise(its, {9}, 0):
         failed.append("single_branch_noise")
         print(f"FAIL single_branch_noise: expected ['a', 'b', 'g'], got {got}", file=sys.stderr)
+    # link: pace from the API headers (Pacer), one query per term, repo-level cache over the old per-dir ones,
+    # links_searched, entries with no candidate file skipped
+    clock = [1000.0]
+
+    def fake_sleep(d):
+        clock[0] += d
+
+    def pacer_gap(floor, headers):
+        pc = Pacer(floor, clock=lambda: clock[0], sleep=fake_sleep)
+        pc.update(headers)
+        return round(pc.next_at - clock[0], 2)
+    rl = {"x-ratelimit-remaining": "29", "x-ratelimit-reset": str(clock[0] + 60)}
+    pace = {
+        "fresh window: the floor": pacer_gap(SEARCH_FLOOR, rl) == SEARCH_FLOOR,
+        "--sleep is a floor too": pacer_gap(6.0, rl) == 6.0,
+        "few calls left: spread over the window": pacer_gap(SEARCH_FLOOR, dict(rl, **{"x-ratelimit-remaining": "5"})) == 12.0,
+        "none left: wait for the reset": pacer_gap(SEARCH_FLOOR, dict(rl, **{"x-ratelimit-remaining": "0"})) == 61.0,
+        "no headers: the floor": pacer_gap(SEARCH_FLOOR, {}) == SEARCH_FLOOR,
+    }
+    real_gh, real_search, real_pacer = gh, gh_search, Pacer
+    globals()["gh"] = lambda *a, **k: ('HTTP/2.0 200 OK\r\nX-Ratelimit-Remaining: 7\r\nX-Ratelimit-Reset: 99\r\n\r\n'
+                                       '{"items": [{"number": 5, "title": "t", "state": "open", "created_at": "2026-01-02T00:00:00Z",'
+                                       ' "pull_request": {"url": "u"}}, {"number": 4, "title": "i", "state": "closed",'
+                                       ' "created_at": "2026-01-01T00:00:00Z"}]}')
+    try:
+        parsed = gh_search("repo:o/r x")
+    finally:
+        globals()["gh"] = real_gh
+    pace["gh -i output: items and headers"] = (parsed[0][0]["pr"], parsed[0][1]["pr"], parsed[1]["x-ratelimit-remaining"]) == (True, False, "7")
+    calls = []
+
+    def fake_search(q, per_page=20):
+        calls.append(q)
+        found = {"testNoise": [{"number": 31, "title": "Fix testNoise", "state": "closed", "created_at": "2026-11-01T0", "pr": True}]}
+        return found.get(q.rsplit(" ", 1)[-1], []), {"x-ratelimit-remaining": "0", "x-ratelimit-reset": str(clock[0] + 30)}
+    with tempfile.TemporaryDirectory() as root:
+        fx, sib, oth = (os.path.join(root, n) for n in ("x", "sib", "oth"))
+
+        def lrec(job, key, branch):
+            return {"run_id": job, "job_id": job, "job": "Unit", "branch": branch, "workflow": "unit-tests.yml",
+                    "event": "push", "sha": f"sha{job}", "date": "2026-11-02", "key": key, "kind": "test",
+                    "section": "failure", "excerpt": "boom", "component": "src/X"}
+        os.makedirs(fx)
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            for r in (lrec(1, "N\\ATest::testOld", "7.4"), lrec(2, "N\\BTest::testShared", "8.0"), lrec(3, "N\\CTest::testNew", "7.4"),
+                      lrec(4, "N\\DTest::testNoise", "x:p"), lrec(5, "N\\ETest::testDone", "7.4"),
+                      lrec(6, "N\\FTest::testMore", "7.4")):
+                f.write(json.dumps(r) + "\n")
+        done_id = "N\\ETest::testDone#" + sig_of("test", "boom")
+        jdump(os.path.join(fx, "scan.json"), {"repo": "o/r", "candidate_min_branches": 2})
+        jdump(os.path.join(fx, "manual.json"), {done_id: {"links_searched": "2026-12-01"}})
+        jdump(os.path.join(sib, "scan.json"), {"repo": "o/r"})
+        jdump(os.path.join(oth, "scan.json"), {"repo": "o/z"})
+        it_ = {"number": 11, "title": "old issue", "state": "open", "created_at": "2026-10-01T0", "pr": False}
+        jdump(search_cache_file(os.path.join(fx, "cache", "search"), "repo:o/r is:issue testOld"), [it_])
+        jdump(search_cache_file(os.path.join(fx, "cache", "search"), "repo:o/r is:pull-request testOld"),
+              [dict(it_, number=12, pr=True)])
+        jdump(search_cache_file(os.path.join(sib, "cache", "search"), "repo:o/r testShared"), [dict(it_, number=21)])
+        jdump(search_cache_file(os.path.join(oth, "cache", "search"), "repo:o/r testNew"), [dict(it_, number=41)])
+        ns = argparse.Namespace(dir=fx, repo=None, classes=["flaky", "unknown"], refresh=False, quick=True, match=None,
+                                sleep=None, all_entries=False, dry_run=False)
+        globals().update(gh_search=fake_search, Pacer=lambda floor: real_pacer(floor, clock=lambda: clock[0], sleep=fake_sleep))
+        global REPO
+        repo0, REPO = REPO, "o/r"
+        try:
+            cmd_classify(ns)
+            t0 = clock[0]
+            cmd_link(ns)
+            run1, waited = list(calls), clock[0] - t0
+            bl = jload(os.path.join(fx, "out", "backlog.json"))
+            lk = {e["key"].split("::")[1]: ([l["number"] for l in e["links"]], e.get("links_searched")) for e in bl.values()}
+            run1_shared = sorted(os.listdir(os.path.join(root, ".cache", "search", "o_r")))
+            cmd_link(argparse.Namespace(**{**vars(ns), "all_entries": True}))
+            run2 = calls[len(run1):]
+            cmd_link(ns)
+            run3 = calls[len(run1) + len(run2):]
+            os.remove(search_cache_file(os.path.join(root, ".cache", "search", "o_r"), "repo:o/r testNew"))
+            cmd_link(argparse.Namespace(**{**vars(ns), "refresh": True, "match": "testNew"}))
+            run4 = calls[len(run1) + len(run2) + len(run3):]
+            man = jload(os.path.join(fx, "manual.json"))
+        finally:
+            globals().update(gh_search=real_search, Pacer=real_pacer)
+            REPO = repo0
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    link = {
+        "one query per term, no is: qualifier": run1 == ["repo:o/r testNew", "repo:o/r testMore"],
+        "old two-query cache read (issue + PR)": lk.get("testOld") == ([12, 11], today),
+        "old cache of a sibling dir of the same repo read": lk.get("testShared") == ([21], today),
+        "another repo's dir not read": lk.get("testNew") == ([], today),
+        "searches and old caches land in the repo cache": run1_shared == ["repo_o_r_testMore.json", "repo_o_r_testNew.json",
+                                                                         "repo_o_r_testOld.json", "repo_o_r_testShared.json"],
+        "no candidate file: skipped unless --all-entries": "testNoise" not in [q[-9:] for q in run1] and run2 == ["repo:o/r testNoise"],
+        "paced from the headers (0 left: waits for the reset)": 30 < waited < 40,
+        "links_searched: a 0-link entry is not searched again": run3 == [] and lk.get("testDone") == ([], "2026-12-01"),
+        "links_searched saved in manual.json": sum("links_searched" in m for m in man.values()) == 6,
+        "--refresh searches again": run4 == ["repo:o/r testNew"],
+    }
+    cases = dict(cases, link_pacing=None, link_search=None)
+    if not all(pace.values()):
+        failed.append("link_pacing")
+        print(f"FAIL link_pacing: {[k for k, v in pace.items() if not v]}", file=sys.stderr)
+    if not all(link.values()):
+        failed.append("link_search")
+        print(f"FAIL link_search: {[k for k, v in link.items() if not v]}; calls {calls}, links {lk}", file=sys.stderr)
+    # collect: logs fetched --jobs at a time, written in run then job order, save_run last per run; an interrupted
+    # collect keeps the runs it finished and resumes after them
+    import threading
+    lock, busy, order = threading.Lock(), [0, 0], []
+
+    class Boom(Exception):
+        pass
+
+    def fake_gh(*argv, raw=False, fail=()):
+        path = next(a for a in argv if a.startswith(("repos/", "rate_limit")))
+        if "/actions/workflows/" in path:
+            return "\n".join(json.dumps({"id": i, "head_branch": "7.4", "event": "push", "path": ".github/workflows/u.yml",
+                                         "head_sha": "abc", "created_at": "2026-11-02T00:00:00Z", "conclusion": "failure"})
+                             for i in (103, 101, 102))
+        if path.endswith("/logs"):
+            jid = int(path.split("/")[-2])
+            with lock:
+                busy[0] += 1
+                busy[1] = max(busy[1], busy[0])
+            time.sleep(0.03)
+            with lock:
+                busy[0] -= 1
+            if jid in fail:
+                raise Boom() if jid == 1021 else RuntimeError("410 Gone")
+            return f"log {jid}\n"
+        if "/jobs" in path:
+            rid = int(path.split("/runs/")[1].split("/")[0])
+            order.append(("list", rid))
+            return "\n".join(json.dumps({"id": rid * 10 + k, "name": f"j{k}", "conclusion": "success" if k == 3 else "failure"})
+                             for k in (1, 2, 3))
+        return "{}"
+    real_save_job, real_save_run = save_job, save_run
+    globals().update(save_job=lambda a, rid, jid, *x, **k: (order.append(("job", jid)), real_save_job(a, rid, jid, *x, **k)),
+                     save_run=lambda a, r: (order.append(("run", r["id"])), real_save_run(a, r)))
+    col = {}
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            jdump(os.path.join(fx, "scan.json"), {})
+            cn = argparse.Namespace(dir=fx, since="2026-11-01", until="2026-11-02", workflows=["u.yml"], events=["push"],
+                                    branches=[], refresh=False, force=False, all_runs=False, reruns=False, jobs=4, skip_branches=[])
+            globals()["gh"] = lambda *a, **k: fake_gh(*a, **k, fail=(1022,))
+            cmd_collect(cn)
+            got = [x for x in order if x[0] != "list"]
+            col["written in run, then job order; save_run last"] = got == [
+                ("job", 1011), ("job", 1012), ("run", 101), ("job", 1021), ("run", 102), ("job", 1031), ("job", 1032), ("run", 103)]
+            col["--jobs 4: logs fetched in parallel"] = busy[1] > 1
+            col["a failed log is skipped, its run saved"] = os.path.exists(os.path.join(fx, "cache", "runs", "102.json"))
+        with tempfile.TemporaryDirectory() as fx:
+            jdump(os.path.join(fx, "scan.json"), {})
+            del order[:]
+            busy[1] = 0
+            globals()["gh"] = lambda *a, **k: fake_gh(*a, **k, fail=(1021,))
+            try:
+                cmd_collect(argparse.Namespace(**{**vars(cn), "dir": fx, "jobs": 1}))
+            except Boom:
+                pass
+            col["--jobs 1: one call at a time"] = busy[1] == 1
+            col["interrupted: finished runs kept, the rest not"] = sorted(glob.glob(os.path.join(fx, "cache", "runs", "*"))) == [
+                os.path.join(fx, "cache", "runs", "101.json")]
+            del order[:]
+            globals()["gh"] = lambda *a, **k: fake_gh(*a, **k)
+            cmd_collect(argparse.Namespace(**{**vars(cn), "dir": fx}))
+            col["resumed after the finished runs"] = [x for x in order if x[0] != "job"] == [
+                ("list", 102), ("list", 103), ("run", 102), ("run", 103)]
+    finally:
+        globals().update(gh=real_gh, save_job=real_save_job, save_run=real_save_run)
+    cases = dict(cases, collect_parallel=None)
+    if not all(col.values()):
+        failed.append("collect_parallel")
+        print(f"FAIL collect_parallel: {[k for k, v in col.items() if not v]}; order {order}", file=sys.stderr)
     print(f"selftest: {len(cases) - len(failed)}/{len(cases)} passed" + (" (expected files rewritten)" if args.update else ""),
           file=sys.stderr)
     if failed:
@@ -3114,6 +3425,7 @@ def main():
     c.add_argument("--events", nargs="+", help="default: scan.json events, else push")
     c.add_argument("--branches", nargs="*", default=[], help="only these branches (default: all)")
     c.add_argument("--refresh", action="store_true", help="re-download logs already cached")
+    c.add_argument("--jobs", type=int, default=4, help="gh calls at a time (job lists and logs; default 4)")
     c.add_argument("--force", action="store_true", help="also re-process runs already in runs.jsonl")
     c.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
     c.add_argument("--all-runs", action="store_true",
@@ -3139,10 +3451,14 @@ def main():
     cl.add_argument("--repo", help="upstream clone for fix checks (git merge-base --is-ancestor)")
     l = sub.add_parser("link", help="attach related issues/PRs via the search API")
     l.add_argument("--classes", nargs="+", default=["flaky", "unknown"])
-    l.add_argument("--refresh", action="store_true")
+    l.add_argument("--refresh", action="store_true", help="also entries already searched (links or links_searched)")
     l.add_argument("--quick", action="store_true", help="search only the method name")
     l.add_argument("--match", help="only entries whose key matches this regex")
-    l.add_argument("--sleep", type=float, default=6.0)
+    l.add_argument("--sleep", type=float, help=f"minimum seconds between two searches (default {SEARCH_FLOOR}; the "
+                   "pace otherwise follows the x-ratelimit headers of the search API)")
+    l.add_argument("--all-entries", action="store_true",
+                   help="also entries that get no candidate file (scan.json candidate_min_branches)")
+    l.add_argument("--dry-run", action="store_true", help="count the entries and search calls, search nothing")
     sub.add_parser("report")
     rs = sub.add_parser("resolve", help="find the failing test of UNATTRIBUTED jobs (annotations / full log)")
     rs.add_argument("--log-urls", help="JSON {job_id: logs_url} e.g. from MCP get_job_logs return_content=false")
