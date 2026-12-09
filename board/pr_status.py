@@ -2,14 +2,16 @@
 """Read-only PR status for status-board records (used by the flaky-kb-board-refresh skill).
 
 stdin: JSON array of records, each {"id", "repo", "pr_url"?, "fix_branch"?, "since"?}
-(`since` = the record's `updated_at`; only activity after it is returned).
+(`since` = the record's `pr_checked_at`, written by the refresh skill only; only activity after it is returned,
+all of it when `since` is empty).
 stdout: one compact JSON line per record:
-  {"id", "pr", "state": open|closed|merged|none, "draft", "head",
+  {"id", "pr", "state": open|closed|merged|none|unknown, "pushed"?, "draft", "head",
    "checks": {"success": n, "failure": n, "pending": n} | "unknown" | "none" | "n/a",
    "new": [{"at", "user", "kind", "author"?, "state"?, "event"?, "text"?}],
    "source": api|search, "error"?}
 `new` lists, oldest first, the reviews, comments, line comments and timeline
 events (draft/ready, closed/reopened/merged, review requests, labels, pushes)
+`pushed` (only with state `none` and a `fix_branch`): whether the branch exists on `fork_repo` (else `repo`).
 after `since`; `author: true` marks the PR author's own; bots are dropped.
 
 Full API works only for repositories attached to the session. Otherwise it
@@ -138,6 +140,9 @@ def main():
         m = re.search(r"github\.com/([^/]+/[^/]+)/pull/(\d+)", url)
         if not m:
             out["state"] = "none"
+            if rec.get("fix_branch"):  # the branch lives on the fork when the record names one
+                _, err = gh(f"repos/{rec.get('fork_repo') or rec['repo']}/branches/{rec['fix_branch']}")
+                out["pushed"] = err is None
         else:
             repo, num = m.group(1), int(m.group(2))
             out["pr"] = f"{repo}#{num}"
