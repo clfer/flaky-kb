@@ -412,13 +412,17 @@ def read_log(args, job_id):
         return f.read()
 
 
-def save_job(args, run_id, job_id, name, content, original_lines=None):
-    """Store a job log (gzip); keep the longest copy if one already exists."""
+def save_job(args, run_id, job_id, name, content, original_lines=None, full=False):
+    """Store a job log (gzip); keep the longest copy if one already exists. full: the content is the whole job log
+    (`gh api …/logs` or its signed URL, by collect and resolve), recorded as `"full": true` in the job meta so that
+    `resolve` reuses it (full_log_cached). ingest-mcp stores tails: never full."""
     log_path = p(args, "cache", "logs", f"{job_id}.log.gz")
     lines = content.count("\n") + 1
     meta_path = p(args, "cache", "jobs", f"{job_id}.json")
     old = jload(meta_path)
     if old and old.get("log_lines", 0) >= lines:
+        if full and old.get("log_lines") == lines and not old.get("full"):
+            jdump(meta_path, {**old, "full": True})  # the copy already stored is that full log
         return
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with gzip.open(log_path + ".tmp", "wt", encoding="utf-8") as f:
@@ -431,7 +435,17 @@ def save_job(args, run_id, job_id, name, content, original_lines=None):
         "id": int(job_id), "run_id": int(run_id), "name": name, "log_lines": lines,
         "truncated": bool(original_lines and original_lines > lines),
         "original_lines": original_lines or lines,
+        **({"full": True} if full else {}),
     })
+
+
+def full_log_cached(args, job_id):
+    """The cached log of a job whose meta says it is a full download ("full": true), else None. A meta without the
+    marker (written before 2026-12-09, or by ingest-mcp) may hold an MCP tail: not trusted, `resolve` downloads the
+    log once more and marks it."""
+    meta = jload(p(args, "cache", "jobs", f"{job_id}.json")) or {}
+    text = read_log(args, job_id) if meta.get("full") else ""
+    return text or None
 
 
 # ---------------------------------------------------------------- collect (gh)
@@ -538,7 +552,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
                         print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
                         errors += 1
                         continue
-                    save_job(args, r["id"], j["id"], j["name"], log)
+                    save_job(args, r["id"], j["id"], j["name"], log, full=True)
                     got += 1
             window[i] = None  # free the logs
             if skip_unlisted and listed_err:
@@ -1799,17 +1813,20 @@ def cmd_resolve(args):
                                                      meta_by_job.get(jid, {}).get("base"))]
 
     def attempt(jid):
-        """Network part of one job (annotations, full log), run in a worker: returns (row, full log text or None, tail).
-        Writes nothing but its own temporary cache/full/<job>.log."""
+        """Network part of one job (annotations, full log), run in a worker: returns (row, full log text or None, tail,
+        reused). A full log already in cache/ (full_log_cached) is reused, unless --refetch: no gh call, and the row a
+        successful download would give. Writes nothing but its own temporary cache/full/<job>.log."""
         m = meta_by_job.get(jid, {})
         row = {"job_id": jid, "run_id": m.get("run_id"), "branch": m.get("branch", "?"),
                "workflow": m.get("workflow", "?"), "job": m.get("job", "?"),
                "source": "none", "lines": [], "log_host": None, "fetch": None}
-        text = None
+        text, reused = None, False
         tail = read_log(args, jid)
+        url = urls.get(str(jid))
+        cached = None if args.refetch or (not url and args.no_gh) else full_log_cached(args, jid)
         if any(re.match(r"^\d+\) (?:Symfony\\|[\w\\]+::)|.*KO src|.*Fatal error", l) for l in grep_lines(tail)):
             row.update(source="tail", lines=grep_lines(tail))
-        if row["source"] == "none" and not args.no_gh:
+        if row["source"] == "none" and not args.no_gh and not (cached and args.full_logs):  # the full log decides
             try:
                 ann = json.loads(gh(f"repos/{REPO}/check-runs/{jid}/annotations") or "[]")
                 msgs = [scrub(f"{a.get('annotation_level')}: {a.get('message', '')}".replace("\n", " "))[:220] for a in ann]
@@ -1821,8 +1838,12 @@ def cmd_resolve(args):
         if row["source"] == "none" or (args.full_logs and row["source"] in ("tail", "annotations")):
             dest = p(args, "cache", "full", f"{jid}.log")
             os.makedirs(os.path.dirname(dest), exist_ok=True)
-            url, ok = urls.get(str(jid)), False
-            if url:
+            ok = False
+            if cached:  # already stored by collect or an earlier resolve: the row a download would give
+                text, reused = cached, True
+                row.update(source="full log", lines=grep_lines(text), log_host=host_of(url) if url else None,
+                           fetch="HTTP 200" if url else "gh api ok")
+            elif url:
                 row["log_host"] = host_of(url)
                 code, err = fetch_url(url, dest)
                 row["fetch"] = f"HTTP {code}" + (f" - {err}" if err else "")
@@ -1842,12 +1863,14 @@ def cmd_resolve(args):
                 row.update(source="full log", lines=grep_lines(text))
             if os.path.exists(dest):
                 os.remove(dest)  # a full log is kept gzipped in cache/logs (save_job, below)
-        return row, text, tail
+        return row, text, tail, reused
 
-    rows = []
-    for row, text, tail in ordered_map(attempt, todo, args.parallel):  # written in job order, as a sequential run
-        if text is not None:  # longest log wins; `all` re-attributes
-            save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text)
+    rows, nreused = [], 0
+    for row, text, tail, reused in ordered_map(attempt, todo, args.parallel):  # written in job order, as sequential
+        nreused += reused
+        if text is not None and not reused:  # longest log wins; `all` re-attributes
+            save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text,
+                     full=True)
         if row["source"] == "none":
             row["lines"] = grep_lines(tail)[:3] or ["unattributed (log truncated)"]
         rows.append(row)
@@ -1864,7 +1887,8 @@ def cmd_resolve(args):
     by = {}
     for r in rows:
         by[r["source"]] = by.get(r["source"], 0) + 1
-    print(f"resolve: {len(rows)} jobs {dict(sorted(by.items()))}; wrote RESOLVE.md (run `all` next)", file=sys.stderr)
+    print(f"resolve: {len(rows)} jobs {dict(sorted(by.items()))}, {nreused} full logs reused from the cache "
+          f"(--refetch downloads them); wrote RESOLVE.md (run `all` next)", file=sys.stderr)
 
 
 def cmd_annotate(args):
@@ -3381,6 +3405,7 @@ def cmd_selftest(args):
                 ("job", 1011), ("job", 1012), ("run", 101), ("job", 1021), ("run", 102), ("job", 1031), ("job", 1032), ("run", 103)]
             col["--jobs 4: logs fetched in parallel"] = busy[1] > 1
             col["a failed log is skipped, its run saved"] = os.path.exists(os.path.join(fx, "cache", "runs", "102.json"))
+            col["collect marks its logs full"] = (jload(os.path.join(fx, "cache", "jobs", "1011.json")) or {}).get("full") is True
         with tempfile.TemporaryDirectory() as fx:
             jdump(os.path.join(fx, "scan.json"), {})
             del order[:]
@@ -3405,10 +3430,11 @@ def cmd_selftest(args):
         failed.append("collect_parallel")
         print(f"FAIL collect_parallel: {[k for k, v in col.items() if not v]}; order {order}", file=sys.stderr)
     # resolve --full-logs --parallel: same resolve.json, RESOLVE.md and cache as a sequential run; logs saved in job order
-    saved, busy[:] = [], [0, 0]
+    saved, busy[:], netcalls = [], [0, 0], []
 
     def fake_gh_resolve(*argv, raw=False):
         path = argv[-1]
+        netcalls.append(path)
         if path.endswith("/annotations"):
             return "[]"
         jid = int(path.split("/")[-2])
@@ -3434,12 +3460,26 @@ def cmd_selftest(args):
                                             "kind": "unattributed", "key": f"UNATTRIBUTED j{jid}", "excerpt": ""}) + "\n")
                 del saved[:]
                 busy[1] = 0
-                cmd_resolve(argparse.Namespace(dir=fx, jobs=None, log_urls=None, no_gh=False, full_logs=True,
-                                               skip_branches=[], parallel=n))
+                rn = argparse.Namespace(dir=fx, jobs=None, log_urls=None, no_gh=False, full_logs=True,
+                                        skip_branches=[], parallel=n, refetch=False)
+                cmd_resolve(rn)
                 res[n] = (jload(os.path.join(fx, "resolve.json")), open(os.path.join(fx, "RESOLVE.md"), encoding="utf-8").read(),
                           {os.path.relpath(x, fx): open(x, "rb").read() if x.endswith(".json") else read_log(argparse.Namespace(dir=fx), int(os.path.basename(x).split(".")[0]))
                            for x in sorted(glob.glob(os.path.join(fx, "cache", "*", "*")))}, list(saved))
                 peaks[n] = busy[1]
+                if n == 4:  # again: the full logs stored by the first run are reused, unless --refetch
+                    first, metas = jload(os.path.join(fx, "resolve.json")), {}
+                    del netcalls[:]
+                    cmd_resolve(rn)
+                    again = (list(netcalls), jload(os.path.join(fx, "resolve.json")))
+                    meta = os.path.join(fx, "cache", "jobs", "702.json")
+                    jdump(meta, {k: v for k, v in jload(meta).items() if k != "full"})  # a meta written before the marker
+                    del netcalls[:]
+                    cmd_resolve(rn)
+                    legacy = (list(netcalls), jload(meta).get("full"), jload(os.path.join(fx, "resolve.json")))
+                    del netcalls[:]
+                    cmd_resolve(argparse.Namespace(**{**vars(rn), "refetch": True}))
+                    refetch = (len([c for c in netcalls if c.endswith("/logs")]), jload(os.path.join(fx, "resolve.json")))
     finally:
         globals().update(gh=real_gh, save_job=real_save_job)
     rsv = {
@@ -3447,6 +3487,11 @@ def cmd_selftest(args):
         "logs saved in job order": res[4][3] == [701, 702, 704, 705, 706],
         "--parallel 4: in parallel, 1: one at a time": peaks == {1: 1, 4: 4},
         "a failed download is a row, not an abort": [r["source"] for r in res[4][0]] == ["full log"] * 2 + ["none"] + ["full log"] * 3,
+        "second run: full logs reused, no log call, same resolve.json": [c.split("/")[-2] for c in again[0] if c.endswith("/logs")]
+                                                                       == ["703"] and again[1] == first,
+        "a meta without the full marker: downloaded once, then marked": sorted(c.split("/")[-2] for c in legacy[0] if c.endswith("/logs"))
+            == ["702", "703"] and legacy[1] is True and legacy[2] == first,
+        "--refetch downloads them all again": refetch == (6, first),
     }
     cases = dict(cases, resolve_parallel=None)
     if not all(rsv.values()):
@@ -3540,6 +3585,8 @@ def main():
     rs.add_argument("--log-urls", help="JSON {job_id: logs_url} e.g. from MCP get_job_logs return_content=false")
     rs.add_argument("--jobs", nargs="*", type=int, help="extra job ids to resolve")
     rs.add_argument("--no-gh", action="store_true", help="do not call gh (annotations / logs endpoints)")
+    rs.add_argument("--refetch", action="store_true",
+                    help="download full logs again even when cache/ holds one (job meta \"full\": true)")
     rs.add_argument("--parallel", type=int, default=4,
                     help="jobs resolved at a time (annotations and full logs; default 4; --jobs lists job ids)")
     rs.add_argument("--full-logs", action="store_true",
