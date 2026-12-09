@@ -1,0 +1,3 @@
+{
+ "note": "Selftest fixture: the parser block of flaky-scan/symfony/scan.json on 2026-12-09 (none: the default parser). It pins the parser's behaviour for the cases that name it; the target's own config may move on."
+}

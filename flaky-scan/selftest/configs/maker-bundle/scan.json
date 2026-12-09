@@ -1,0 +1,34 @@
+{
+ "note": "Selftest fixture: the parser block of flaky-scan/maker-bundle/scan.json on 2026-12-09. It pins the parser's behaviour for the cases that name it; the target's own config may move on.",
+ "parser": {
+  "ci_errors": true,
+  "component_regex": "^Symfony\\\\Bundle\\\\MakerBundle\\\\Tests\\\\(?:\\w+\\\\)*(\\w+)::",
+  "data_set_in_key": true,
+  "flaky_patterns": [
+   [
+    "exceeded the timeout of \\d+ seconds",
+    "process timeout (generated app command)"
+   ]
+  ],
+  "ignore_key_prefixes": [
+   "App\\"
+  ],
+  "infra": [
+   [
+    "sqlite not installed\\. The package was not found|Unable to connect to source 'https://community\\.chocolatey\\.org",
+    "INFRA chocolatey: package source unreachable"
+   ],
+   [
+    "toomanyrequests: You have reached your unauthenticated pull rate limit|registry-1\\.docker\\.io/v2/.*Client\\.Timeout exceeded",
+    "INFRA docker hub: image pull failed (rate limit / timeout)"
+   ]
+  ],
+  "nested_excerpt": "Error while running the PHPUnit tests *in* the project",
+  "test_paths": [
+   [
+    "Symfony\\Bundle\\MakerBundle\\Tests\\",
+    "tests/"
+   ]
+  ]
+ }
+}

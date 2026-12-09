@@ -2390,24 +2390,34 @@ def cmd_rebuild_check(args):
 
 # ---------------------------------------------------------------- selftest
 def cmd_selftest(args):
-    """Parse selftest/<case>.log with the "parser" block of the state directory named in selftest/cases.json
-    and compare with selftest/<case>.expected.json (--update rewrites them)."""
+    """Parse <case>.log with the "parser" block of the scan.json directory that cases.json names for it, and compare
+    with <case>.expected.json (--update rewrites them). selftest/ holds the method's cases, which read only configs
+    under selftest/; the optional selftest-analysis/, same layout, holds the cases an analysis builds from its own CI
+    logs, read against its state directories."""
     here = os.path.dirname(os.path.abspath(__file__))
-    base = os.path.join(here, "selftest")
-    cases = jload(os.path.join(base, "cases.json"), {}) or {}
-    failed = []
-    for name in sorted(cases):
-        scan = jload(os.path.join(here, cases[name], "scan.json"), {}) or {}
-        apply_parser_config(scan.get("parser") or {})
-        with open(os.path.join(base, f"{name}.log"), encoding="utf-8") as f:
-            got = parse_log(f.read())[0]
-        exp_path = os.path.join(base, f"{name}.expected.json")
-        if args.update:
-            jdump(exp_path, got)
-        elif got != jload(exp_path):
-            failed.append(name)
-            print(f"FAIL {name}:\n  expected {json.dumps(jload(exp_path), ensure_ascii=False)}\n  got      "
-                  f"{json.dumps(got, ensure_ascii=False)}", file=sys.stderr)
+    cases, failed = {}, []
+    for sub_ in ("selftest", "selftest-analysis"):
+        base = os.path.join(here, sub_)
+        own = jload(os.path.join(base, "cases.json"), {}) or {}
+        for case in sorted(own):
+            name = case if sub_ == "selftest" else f"{sub_}/{case}"
+            cases[name] = own[case]
+            if sub_ == "selftest" and not own[case].startswith("selftest/"):
+                failed.append(name)
+                print(f"FAIL {name}: a method case reads {own[case]}/scan.json, which the method does not own: give it "
+                      "a config under selftest/configs/ or move it to selftest-analysis/", file=sys.stderr)
+                continue
+            scan = jload(os.path.join(here, own[case], "scan.json"), {}) or {}
+            apply_parser_config(scan.get("parser") or {})
+            with open(os.path.join(base, f"{case}.log"), encoding="utf-8") as f:
+                got = parse_log(f.read())[0]
+            exp_path = os.path.join(base, f"{case}.expected.json")
+            if args.update:
+                jdump(exp_path, got)
+            elif got != jload(exp_path):
+                failed.append(name)
+                print(f"FAIL {name}:\n  expected {json.dumps(jload(exp_path), ensure_ascii=False)}\n  got      "
+                      f"{json.dumps(got, ensure_ascii=False)}", file=sys.stderr)
     apply_parser_config({})
     # mass_failure_min_tests: commit-wide breakage decides only would-be-unknown entries
     def mo(sha, job, mass, t=0):
@@ -2470,7 +2480,7 @@ def cmd_selftest(args):
                              "failed_step": {"rules": [["npm install -g some-cli", "", "infra", ""]]}})
         ns = argparse.Namespace(dir=fx, repo=None)
         jdump(os.path.join(fx, "scan.json"), {})
-        with open(os.path.join(base, "failed-step-infra.log"), encoding="utf-8") as f:
+        with open(os.path.join(here, "selftest", "failed-step-infra.log"), encoding="utf-8") as f:
             save_job(ns, 8, 81, "Unit (8.4)", f.read())
         save_job(ns, 9, 91, "Unit (8.4)", "tail only\n", original_lines=500)
         for rid in (8, 9):

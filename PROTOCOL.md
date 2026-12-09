@@ -8,7 +8,8 @@ An analysis repository adds what is its own:
   section 2 environment facts (2b: CI repro on a fork), 3 the targets' test conventions, 4 local test runs, 5 PR
   rules, 6 and 6b the targets' patterns and lessons, 7 the fix log, 8 prior contributions.
 - One state directory per target under `flaky-scan/` (`scan.json`, scan inputs, `manual.json`, `causes.json`), its
-  `CONTRIBUTING-CHECKLIST*.md`, its `env/<env>.sh` and its `repro/<slug>/` notes.
+  `CONTRIBUTING-CHECKLIST*.md`, its `env/<env>.sh`, its `repro/<slug>/` notes and the selftest cases it builds from
+  its own CI logs (`flaky-scan/selftest-analysis/`, `flaky-scan/README.md` "selftest").
 
 Sections 0 and 1 keep the numbers they had in `KNOWLEDGE.md` until 2026-12-09: "section 0" and "section 1" mean this
 file, sections 2 to 8 mean `KNOWLEDGE.md`.

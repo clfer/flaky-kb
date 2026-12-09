@@ -1,0 +1,50 @@
+{
+ "note": "Selftest fixture: the parser block of flaky-scan/ux/scan.json on 2026-12-09. It pins the parser's behaviour for the cases that name it; the target's own config may move on.",
+ "parser": {
+  "flaky_patterns": [
+   [
+    "Timeout: +\\d+ms|Test timeout of \\d+ms exceeded|waiting for (?:locator|selector)",
+    "browser test wait timed out"
+   ]
+  ],
+  "infra": [
+   [
+    "toomanyrequests: You have reached your unauthenticated pull rate limit",
+    "INFRA docker: Docker Hub pull rate limit"
+   ],
+   [
+    "Could not reach https://registry\\.npmjs\\.org|npm error 404 Not Found - GET https://registry\\.npmjs\\.org",
+    "INFRA npm: registry unreachable or version not yet published"
+   ],
+   [
+    "pnpm runtime set node \\S+ -g exited with code",
+    "INFRA pnpm: Node.js runtime download failed"
+   ],
+   [
+    "^##\\[error\\](?:rename|copy)\\(C:/Users/runneradmin/AppData/Local/Composer/",
+    "INFRA composer: Windows cache file locked"
+   ],
+   [
+    "vendor/composer/tmp-\\w+\\.zip' is not a zip archive",
+    "INFRA composer: corrupted dist download (not a zip archive)"
+   ]
+  ],
+  "parsers": [
+   "phpunit",
+   "playwright",
+   "vitest",
+   "step",
+   "infra"
+  ],
+  "pr_commit_identity": "branch",
+  "real_patterns": [
+   [
+    "Cannot modify readonly property|argument is no longer supported|MissingMappingDriverImplementation",
+    "dependency API break"
+   ]
+  ],
+  "same_commit_rule": "majority",
+  "single_job_real_commits": 5,
+  "single_job_real_jobs": "\\blowest\\b|\\bdev\\b"
+ }
+}
