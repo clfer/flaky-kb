@@ -30,7 +30,7 @@
  "repo": "livewire/livewire",
  "since": "2026-09-04",
  "source": "gh",
- "until": "2026-12-03",
+ "until": "2026-12-09",
  "workflows": [
   "test-3.x.yml",
   "test-4.x.yml",

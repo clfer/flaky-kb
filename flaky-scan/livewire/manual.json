@@ -1,1 +1,904 @@
-{}
+{
+ "LegacyTests\\Browser\\Actions\\Test::test#53c9d338": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Alpine\\Test::test#0071a5c6": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Alpine\\Test::test#7bd14d91": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Alpine\\Test::test#929e016f": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Alpine\\Test::test#ae75b96a": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Alpine\\Test::test#f4234639": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Alpine\\Test::test#f881c795": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test#55b21010": {
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "test",
+    "number": 10935,
+    "pr": false,
+    "state": "open",
+    "title": "Forged updates to unknown or over-deep properties return 500 and are reported in production (locked/method/corrupt paylo"
+   },
+   {
+    "date": "2026-12-02",
+    "matched": "test",
+    "number": 10932,
+    "pr": true,
+    "state": "open",
+    "title": "Restore the window's scroll position on back navigation in standards mode"
+   },
+   {
+    "date": "2026-11-26",
+    "matched": "test",
+    "number": 10917,
+    "pr": false,
+    "state": "open",
+    "title": "Json method that using Authorize attribute returns 403 when model not found"
+   },
+   {
+    "date": "2026-11-19",
+    "matched": "test",
+    "number": 10897,
+    "pr": true,
+    "state": "open",
+    "title": "Stabilize navigation scroll browser tests"
+   },
+   {
+    "date": "2026-11-18",
+    "matched": "test",
+    "number": 10892,
+    "pr": true,
+    "state": "open",
+    "title": "Compare callable strings literally in test assertions"
+   },
+   {
+    "date": "2026-11-16",
+    "matched": "test",
+    "number": 10885,
+    "pr": false,
+    "state": "open",
+    "title": "[v4] Cannot handle file upload without [Livewire\\WithFileUploads] trait on the [auth.login] component class"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#16da6097": {
+  "links": [
+   {
+    "date": "2026-09-28",
+    "matched": "test_different_delay_durations",
+    "number": 10765,
+    "pr": true,
+    "state": "closed",
+    "title": "[3.x] Stabilize loading delay browser test"
+   },
+   {
+    "date": "2026-09-01",
+    "matched": "test_different_delay_durations",
+    "number": 10653,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix wire:navigate breaking when a teleport targets an element inside @persist"
+   },
+   {
+    "date": "2022-03-11",
+    "matched": "test_different_delay_durations",
+    "number": 4793,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix - Use alias for page, if defined"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "test_different_delay_durations",
+    "number": 4093,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow response effects html to be an html node"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#2c741cc5": {
+  "links": [
+   {
+    "date": "2026-09-28",
+    "matched": "test_different_delay_durations",
+    "number": 10765,
+    "pr": true,
+    "state": "closed",
+    "title": "[3.x] Stabilize loading delay browser test"
+   },
+   {
+    "date": "2026-09-01",
+    "matched": "test_different_delay_durations",
+    "number": 10653,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix wire:navigate breaking when a teleport targets an element inside @persist"
+   },
+   {
+    "date": "2022-03-11",
+    "matched": "test_different_delay_durations",
+    "number": 4793,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix - Use alias for page, if defined"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "test_different_delay_durations",
+    "number": 4093,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow response effects html to be an html node"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#2dbd834e": {
+  "links": [
+   {
+    "date": "2026-09-28",
+    "matched": "test_different_delay_durations",
+    "number": 10765,
+    "pr": true,
+    "state": "closed",
+    "title": "[3.x] Stabilize loading delay browser test"
+   },
+   {
+    "date": "2026-09-01",
+    "matched": "test_different_delay_durations",
+    "number": 10653,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix wire:navigate breaking when a teleport targets an element inside @persist"
+   },
+   {
+    "date": "2022-03-11",
+    "matched": "test_different_delay_durations",
+    "number": 4793,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix - Use alias for page, if defined"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "test_different_delay_durations",
+    "number": 4093,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow response effects html to be an html node"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#377756fb": {
+  "links": [
+   {
+    "date": "2026-09-28",
+    "matched": "test_different_delay_durations",
+    "number": 10765,
+    "pr": true,
+    "state": "closed",
+    "title": "[3.x] Stabilize loading delay browser test"
+   },
+   {
+    "date": "2026-09-01",
+    "matched": "test_different_delay_durations",
+    "number": 10653,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix wire:navigate breaking when a teleport targets an element inside @persist"
+   },
+   {
+    "date": "2022-03-11",
+    "matched": "test_different_delay_durations",
+    "number": 4793,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix - Use alias for page, if defined"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "test_different_delay_durations",
+    "number": 4093,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow response effects html to be an html node"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#76955daa": {
+  "links": [
+   {
+    "date": "2026-09-28",
+    "matched": "test_different_delay_durations",
+    "number": 10765,
+    "pr": true,
+    "state": "closed",
+    "title": "[3.x] Stabilize loading delay browser test"
+   },
+   {
+    "date": "2026-09-01",
+    "matched": "test_different_delay_durations",
+    "number": 10653,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix wire:navigate breaking when a teleport targets an element inside @persist"
+   },
+   {
+    "date": "2022-03-11",
+    "matched": "test_different_delay_durations",
+    "number": 4793,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix - Use alias for page, if defined"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "test_different_delay_durations",
+    "number": 4093,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow response effects html to be an html node"
+   }
+  ]
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#89c1fd65": {
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-09-28",
+    "matched": "test_different_delay_durations",
+    "number": 10765,
+    "pr": true,
+    "state": "closed",
+    "title": "[3.x] Stabilize loading delay browser test"
+   },
+   {
+    "date": "2026-09-01",
+    "matched": "test_different_delay_durations",
+    "number": 10653,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix wire:navigate breaking when a teleport targets an element inside @persist"
+   },
+   {
+    "date": "2022-03-11",
+    "matched": "test_different_delay_durations",
+    "number": 4793,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix - Use alias for page, if defined"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "test_different_delay_durations",
+    "number": 4093,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow response effects html to be an html node"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: timing test checking loaders 1 ms after thresholds; fails at a different dusk selector (delay-none, delay-shortest...) between attempt and in-job retry; maintainers confirm timing flake: livewire/livewire#10725 (main) / #10765 (3.x) \"Stabilize loading delay browser test\", production code unchanged."
+ },
+ "LegacyTests\\Browser\\Loading\\Test::test_different_delay_durations#925b0f62": {
+  "links": [
+   {
+    "date": "2026-09-28",
+    "matched": "test_different_delay_durations",
+    "number": 10765,
+    "pr": true,
+    "state": "closed",
+    "title": "[3.x] Stabilize loading delay browser test"
+   },
+   {
+    "date": "2026-09-01",
+    "matched": "test_different_delay_durations",
+    "number": 10653,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix wire:navigate breaking when a teleport targets an element inside @persist"
+   },
+   {
+    "date": "2022-03-11",
+    "matched": "test_different_delay_durations",
+    "number": 4793,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix - Use alias for page, if defined"
+   },
+   {
+    "date": "2021-10-25",
+    "matched": "test_different_delay_durations",
+    "number": 4093,
+    "pr": true,
+    "state": "closed",
+    "title": "Allow response effects html to be an html node"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_has_finished_but_not_other_elements#00f849d0": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: fixed pause(10/50/300) against usleep-based slow requests (SupportDataLoading BrowserTest.php:126, data-loading still set); same test fails with sibling sig 819a3c6a on 4.x/PRs 2026-09-07..11-30; in-job retry also failed once but other runs of the same code pass. Race between pause and request duration."
+ },
+ "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_follows_an_event_origin_into_a_different_listener_component#07e6afde": {
+  "links": [
+   {
+    "date": "2026-09-01",
+    "matched": "test_data_loading_follows_an_event_origin_into_a_different_listener_component",
+    "number": 10648,
+    "pr": true,
+    "state": "closed",
+    "title": "Preserve browser event origins for listener requests"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_follows_an_event_origin_into_a_different_listener_component#4ea8c5b4": {
+  "links": [
+   {
+    "date": "2026-09-01",
+    "matched": "test_data_loading_follows_an_event_origin_into_a_different_listener_component",
+    "number": 10648,
+    "pr": true,
+    "state": "closed",
+    "title": "Preserve browser event origins for listener requests"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportDisablingFormsDuringRequest\\BrowserTest::test_color_input_is_disabled_not_readonly_during_form_submission#dd2aa6fe": {
+  "links": [
+   {
+    "date": "2026-01-21",
+    "matched": "test_color_input_is_disabled_not_readonly_during_form_submission",
+    "number": 9809,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix form submit using readonly on input types not valid"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportDisablingFormsDuringRequest\\BrowserTest::test_range_input_is_disabled_not_readonly_during_form_submission#319d9910": {
+  "links": [
+   {
+    "date": "2026-01-21",
+    "matched": "test_range_input_is_disabled_not_readonly_during_form_submission",
+    "number": 9809,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix form submit using readonly on input types not valid"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportDisablingFormsDuringRequest\\BrowserTest::test_range_input_is_disabled_not_readonly_during_form_submission#a817de17": {
+  "links": [
+   {
+    "date": "2026-01-21",
+    "matched": "test_range_input_is_disabled_not_readonly_during_form_submission",
+    "number": 9809,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix form submit using readonly on input types not valid"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportEvents\\EchoBrowserTest::test_echo_regular_channel_is_left_when_navigating_away_with_wire_navigate#312b6d62": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: PR branch ghabriel25:fix/navigate-prefetch, commit b4ccd09abe (\"Improve regression tests\") failed 6 Browser 1 jobs (L11-13, PHP 8.4/8.5); next commit 5dc0f2b35a green. PR WIP bug, not flaky. Job log expired (410)."
+ },
+ "Livewire\\Features\\SupportNavigate\\BrowserTest::test_can_navigate_links_and_use_snapshot_cache_for_first_10_history_items#844dba22": {
+  "links": [
+   {
+    "date": "2026-02-03",
+    "matched": "test_can_navigate_links_and_use_snapshot_cache_for_first_10_history_items",
+    "number": 9907,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix browser back/forward navigation breaking after page refresh"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportNavigate\\BrowserTest::test_failed_navigate_prefetch_does_not_trigger_an_unhandled_promise_rejection#598ab319": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: main a7ff284ce3 (\"Hand non-HTML navigate responses off to the browser\", touches navigate fetch.js/index.js) fails ~20 Browser 1 jobs on all PHP/Laravel cells with prefetch/navigate timeouts; parent 282a0f0911 green. Commit-wide breakage by that commit."
+ },
+ "Livewire\\Features\\SupportNavigate\\BrowserTest::test_livewire_action_clears_prefetch_so_protected_route_is_refetched#fe6fe4e6": {
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "test_livewire_action_clears_prefetch_so_protected_route_is_refetched",
+    "number": 10668,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix stale `wire:navigate.hover` prefetch HTML after a component action"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportNavigate\\BrowserTest::test_navigate_fallback_when_in_flight_prefetch_cleared_by_livewire_request#7e693531": {
+  "links": [
+   {
+    "date": "2026-09-06",
+    "matched": "test_navigate_fallback_when_in_flight_prefetch_cleared_by_livewire_request",
+    "number": 10668,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix stale `wire:navigate.hover` prefetch HTML after a component action"
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportNavigate\\BrowserTest::test_navigate_is_only_triggered_on_left_click#81d2f809": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: burst of 9-10 consecutive Navigate tests timing out (\".EE.EEEE.E\") in ONE job only (4.x 76e1b05146, L10/PHP 8.2 Browser 1); other jobs of the same sha green, next commit 90f8b72e86 green, no nav code change. Transient runner/Chrome stall; same pattern 2026-09-07 (66e16b515c). No re-run available."
+ },
+ "Livewire\\Features\\SupportNavigate\\BrowserTest::test_wire_navigate_focuses_autofocus_element_when_previous_page_also_has_autofocus#0d3db0fc": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: 7 Navigate tests timed out together in the single job L10/PHP 8.2 Browser 1 (4.x 66e16b515c, merge of x-cloak PR); other jobs of the sha green, next 4.x run a807e586cc green. Same burst as 76e1b05146 on 2026-09-15 (job-level stall)."
+ },
+ "Livewire\\Features\\SupportNavigate\\FragmentBrowserTest::test_fragment_links_support_keyboard_activation_and_repeated_clicks#b5b06d50": {
+  "classification_override": "flaky",
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "test_fragment_links_support_keyboard_activation_and_repeated_clicks",
+    "number": 10719,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Prefetch navigate hover links on keyboard focus"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: same burst as test_navigate_is_only_triggered_on_left_click (job 104443529911, 4.x 76e1b05146 L10/PHP 8.2 Browser 1 only; siblings and next commit green). Transient stall, 9 Navigate tests timed out together."
+ },
+ "Livewire\\Features\\SupportPageComponents\\UnitTest::test_can_override_optional_props_with_a_configured_anonymous_component_layout#7aa31675": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "main": "fa0e8aca57a"
+   },
+   "merged_at": "2026-09-21T18:35:02Z",
+   "pr": 10735
+  },
+  "notes": "2026-12-09: triage 2026-12-09: assertion on layout text failed when the random Livewire component id contained \"bar\"; fixed test-side by livewire/livewire#10735 (assertDontSeeText). Random-data flake, one job only on main 9c6c728bf2.",
+  "status": "fixed"
+ },
+ "Livewire\\Features\\SupportQueryString\\BrowserTest::test_can_use_url_on_integer_backed_enum_object_properties_with_initial_invalid_value_on_nullable#6919f52a": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-01-12",
+    "matched": "test_can_use_url_on_integer_backed_enum_object_properties_with_initial_invalid_value_on_nullable",
+    "number": 9702,
+    "pr": true,
+    "state": "closed",
+    "title": "Add synths to query string"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: deterministic, exposed by Chrome 153 (asserted URL before invalid enum value settled); fixed by test-only PR livewire/livewire#10767 (3.x, merged 2026-09-28)."
+ },
+ "Livewire\\Features\\SupportQueryString\\BrowserTest::test_except_does_remove_value_from_query_string_when_loaded_with_value_then_changed_to_except_value#2246e813": {
+  "links": [
+   {
+    "date": "2025-12-08",
+    "matched": "test_except_does_remove_value_from_query_string_when_loaded_with_value_then_changed_to_except_value",
+    "number": 9650,
+    "pr": true,
+    "state": "closed",
+    "title": "Fixes query string except bug after loading with existing value."
+   }
+  ]
+ },
+ "Livewire\\Features\\SupportQueryString\\BrowserTest::test_it_skips_query_string_encoded_keys_not_tracked_by_livewire#2246e813": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: deterministic, fails again in the in-job retry; exposed by Chrome 153 (URL encoding of brackets); fixed by test-only PR livewire/livewire#10767 (3.x, merged 2026-09-28), next 3.x run green."
+ },
+ "Livewire\\Features\\SupportVirtualProperties\\BrowserTest::test_a_virtual_property_works_through_lazy_load#13ee4452": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: test does assertSee(\"Loading...\") right after visit with no wait, racing the lazy-load request that swaps the placeholder (SupportVirtualProperties BrowserTest.php:127). Fails only in Browser 2 L12/PHP 8.5 on 3 of 5 main runs of 2026-09-21 (intermediate commits 7075594ac6, 279ce07924 green in that job), then green from fa0e8aca57."
+ },
+ "Livewire\\Mechanisms\\PersistentMiddleware\\BrowserTest::test_that_authorization_middleware_is_re_applied#d5def3fb": {
+  "links": [
+   {
+    "date": "2026-10-16",
+    "matched": "test_that_authorization_middleware_is_re_applied",
+    "number": 10824,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix flaky `PersistentMiddleware` authorization browser tests"
+   },
+   {
+    "date": "2026-08-21",
+    "matched": "test_that_authorization_middleware_is_re_applied",
+    "number": 10572,
+    "pr": true,
+    "state": "closed",
+    "title": "fix route model binding issue that causes 404 on update route"
+   },
+   {
+    "date": "2026-06-05",
+    "matched": "test_that_authorization_middleware_is_re_applied",
+    "number": 10330,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix flaky test in `PersistentMiddleware` browser test"
+   },
+   {
+    "date": "2026-05-30",
+    "matched": "test_that_authorization_middleware_is_re_applied",
+    "number": 10316,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Use existing component authorization instead Gate facade"
+   }
+  ]
+ },
+ "Livewire\\Mechanisms\\PersistentMiddleware\\BrowserTest::test_that_authorization_middleware_is_re_applied_on_page_components#d5def3fb": {
+  "links": [
+   {
+    "date": "2026-10-16",
+    "matched": "test_that_authorization_middleware_is_re_applied_on_page_components",
+    "number": 10824,
+    "pr": true,
+    "state": "closed",
+    "title": "[4.x] Fix flaky `PersistentMiddleware` authorization browser tests"
+   },
+   {
+    "date": "2026-08-21",
+    "matched": "test_that_authorization_middleware_is_re_applied_on_page_components",
+    "number": 10572,
+    "pr": true,
+    "state": "closed",
+    "title": "fix route model binding issue that causes 404 on update route"
+   }
+  ]
+ }
+}
