@@ -74,6 +74,19 @@ Its `scan.json` sets `"repo"` (links, search, `collect`) and an optional `"parse
 Without `repo`/`parser` the symfony/symfony behaviour is unchanged (`all` on this directory gives an empty diff).
 Generic parser fixes: `There were N skipped/incomplete tests:` sections are no longer read as failures; `1) Error` + "The data provider specified for X::m is invalid." is keyed on `X::m`.
 
+### scan.json options to decide (read the CI workflow first)
+For a new state directory, settle these before the first `all`:
+- How are tests split across jobs? Shards whose content moves from run to run need `series_any_job: true`.
+- Do pushes run CI on feature branches, or only pull requests? A PR-heavy repository: `pr_commit_identity: "branch"`,
+  and `maintained_branches_regex` for the branches that count as maintained.
+- `base_branch`: the branch fixes start from (the checklist's base), written in the worker briefs.
+- Namespace to file: `test_paths` (`[["Tests\\", "tests/"]]`) and `component_regex` (names the candidate files).
+- Framework output worth keeping in the signature (e.g. an exception the framework prints after the test result).
+- Start with `mass_failure_min_tests: 5` and `candidate_min_branches` off; read the first `out/candidates/README.md`,
+  then tune. `drop_flaky_patterns` when a built-in flaky signature is a plain assertion failure in that codebase.
+- Not PHPUnit: the scanner reads PHPUnit, Playwright and Vitest output (parsers below); Pest's default printer is not
+  parsed.
+
 ### symfony/ux (`ux/`, scan 2026-11-28, window 2026-08-30..11-28)
 Run with `--dir ux`. Its `parser.infra` adds Docker Hub, npm, pnpm-runtime and composer (Windows lock, bad zip) rules; Playwright headers ending in a `────` rule are trimmed. Besides `repo`, its `scan.json` `parser` block uses the classification options:
 - `pr_commit_identity: "branch"`: pull-request pushes of one branch count as one commit, and a failure seen on one PR branch only stays `unknown` ("likely caused by the PR").
@@ -174,7 +187,7 @@ Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence
 `maintained_branches_regex` (default `^(main|master|\d+\.(\d+|x))$`; `maintained_branches` at the top level of scan.json also works).
 Data: `collect --all-runs` lists every completed run (green included, no logs) into `allruns.jsonl` (commit it);
 without it for a workflow/branch pair, series detection is off there and `all` prints a warning.
-`collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run; it lists the green runs 7 days at a time, because the runs API returns at most 1000 results per query.
+Run `collect --reruns` after every `collect`: the failed first attempts of runs that passed after a re-run enter the scan only through it, and they are where the flakes people re-run are. `collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run; it lists the green runs 7 days at a time, because the runs API returns at most 1000 results per query.
 
 ## Scan 2026-11-20..27
 Push runs of the 3 workflows on 5.4, 6.4, 7.4, 8.1, 8.2, 8.3: 524 runs, 104 failed, 282 failed-job logs (MCP 5000-line tails); plus 11 failed Windows pull_request runs sampled (all UrlSanitizer). Summary: `SCAN-2026-11-27.md`. Ledger, signatures, fix tracking and `candidates/` were added with this scan; `fixed_by` was back-filled from the notes.
