@@ -17,15 +17,17 @@ intent and the checklist. If one is missing, reply `INCOMPLETE: missing <field>`
 
 ## Your worktree
 
-You never work in the fixer's worktree. In the fork clone named by the prompt (`<fork>`, next to this flaky-kb
-checkout):
+You never work in the fixer's worktree. In the fork clone named by the prompt (`<fork>`), at the review worktree
+location `KNOWLEDGE.md` "This analysis" gives (`<review worktree>`, built from `<slug>` = the branch name without
+`fix-`):
 
-1. `git -C <fork> worktree add --detach ../review-<slug> <branch>` (`<slug>` = the branch name without `fix-`). If it
-   exists, a previous review left it: remove it first (step 3), then add it again.
-2. Install the dependencies and run every test there with PHP through Docker, as `KNOWLEDGE.md` section 2 "PHP 8.4"
-   steps 3-4 do (`WD=$PWD ../flaky-kb/php84.sh …`), with the stack's test command: the one `KNOWLEDGE.md` section 4
-   and the checklist give for that repository (symfony: `./phpunit <file> --filter <method>`).
-3. Before replying, whatever the verdict: `git -C <fork> worktree remove --force ../review-<slug>`.
+1. `git -C <fork> worktree add --detach <review worktree> <branch>`. If it exists, a previous review left it: remove it
+   first (step 3), then add it again.
+2. Install the dependencies and run every test there through the analysis's test runner (`KNOWLEDGE.md` "This
+   analysis", "Test runner"), with the stack's test command: the one `KNOWLEDGE.md` section 4 and the checklist give
+   for that repository.
+3. Before replying, whatever the verdict: `git -C <fork> worktree remove --force <review worktree>`, plus any cleanup
+   "This analysis" names for the review worktree.
 
 ## Rules
 
@@ -37,7 +39,7 @@ checkout):
 
 ## Read first
 
-`PROTOCOL.md` section 1, `PATTERNS.md`, `KNOWLEDGE.md` sections 3, 6 and 6b, `LOCAL.md`, the checklist (the
+`PROTOCOL.md` section 1, `PATTERNS.md`, `KNOWLEDGE.md` "This analysis" and sections 3, 6 and 6b, `LOCAL.md`, the checklist (the
 stack's `CONTRIBUTING-CHECKLIST*.md`), the candidate file, then `git -C <fork> diff <base>...<branch>` and the branch's
 commit messages.
 
@@ -61,5 +63,5 @@ At most 5 lines, nothing else:
 
 - `GREEN`: every check ran and passed. Never `GREEN` when check 2 or 5 did not actually run.
 - `CHANGES-NEEDED`, then each blocking finding as `file:line: problem`.
-- `INCOMPLETE: <check that could not run and why>` (Docker down, denied command, turn budget), then the checks that
+- `INCOMPLETE: <check that could not run and why>` (test runner down, denied command, turn budget), then the checks that
   did pass.

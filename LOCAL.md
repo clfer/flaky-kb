@@ -11,7 +11,7 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 |---|---|---|
 | KB edits, candidate triage from committed data, board writes | yes (board tools: section 3) | yes (ArtifactData) |
 | Scan (`collect`, `resolve`: Actions runs and job logs) | yes: path A of `flaky-scan/README.md` with `gh` on the laptop. Actions logs of a public repository are readable with any authenticated `gh`, so no CI helper sub-session | CI helper session sourced from the upstream repo (`KNOWLEDGE.md` section 2) |
-| Fixer steps 0-3 (triage, mechanism, injected repro, fix) | yes: a worktree of the local fork clone, PHP through Docker (`php84.sh`, section 2) | yes |
+| Fixer steps 0-3 (triage, mechanism, injected repro, fix) | yes: a worktree of the local fork clone, tests through the analysis's test runner (section 2) | yes |
 | Reviewer (Fixer protocol step 5) | a separate local session (`PROTOCOL.md` section 1, "Reviewer") | reviewer subagent |
 | PR prep (step 6: PR text, compare link, board write) | yes; the user pushes the branch (section 3) | yes; the session pushes |
 | `/flaky-kb-board-refresh` | yes: local path of the skill (`gh api` reads the PRs of public repositories directly) | yes |
@@ -19,11 +19,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 ## 2. Prerequisites
 - **`gh` authenticated** (`gh auth status`) with read access to public repositories: scans, duplicate searches,
   board refresh.
-- **Docker** running. Build the image once from the flaky-kb checkout: `docker build -t sf-php84 -f php84.Dockerfile .`
-  No CA bundle and no proxy build argument: the Dockerfile and `php84.sh` add them only when present (cloud).
-  `php84.sh` mounts the host's `composer` (the standalone phar on the `PATH`), the worktree and its main git
-  directory, and runs as the calling user, so files in the worktree stay yours. The `KNOWLEDGE.md` section 2 pitfalls
-  about the proxy variables and about root in the container (`chmod 0` tests) do not apply.
+- **The analysis's test runner**, set up for a local session as `KNOWLEDGE.md` "This analysis" ("Test runner")
+  says, e.g. a container image built once from the analysis checkout. Cloud-only pitfalls it lists do not apply.
 - **Local clones of the stacks' forks** (`<fork account>/<repo>-fork`, `KNOWLEDGE.md` "This analysis"), placed so
   that the analysis checkout is reachable from a fork worktree by the path "This analysis" gives (`<kb>` below), each
   with the upstream as remote `upstream`:
@@ -36,9 +33,9 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 
 ## 3. Rules that change
 - **One local session per fix, in its own `git worktree`** of the fork clone:
-  `git -C <fork> worktree add ../<fork>-fix-<slug> -b fix-<slug> upstream/<base>`, then the steps of
-  `KNOWLEDGE.md` section 2 "PHP 8.4" from step 3 (`WD=$PWD ../flaky-kb/php84.sh php /usr/local/bin/composer install …`).
-  Use `php84.sh` on every branch, not the host PHP. Remove the worktree once the fix is final
+  `git -C <fork> worktree add ../<fork>-fix-<slug> -b fix-<slug> upstream/<base>`, then install the dependencies and
+  run every test through the analysis's test runner (`KNOWLEDGE.md` "This analysis"), on every branch, never with
+  the host's own tools unless the runner says so. Remove the worktree once the fix is final
   (`git -C <fork> worktree remove ../<fork>-fix-<slug>`); the branch stays.
 - **The session never pushes**, neither the fix branch nor the analysis repository's `main`, and never force-pushes. When a push is the
   next step, it hands the user the exact command in a `bash` block, e.g.

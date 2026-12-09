@@ -17,5 +17,5 @@ Evidence:
 Members ({entries} entries, {failures} failures; ids for `annotate`):
 {members}
 
-Gate (PROTOCOL.md section 1, Fixer protocol): 2 failures or more summed over the cause group ({failures} here).
+Gate (PROTOCOL.md section 1, Fixer protocol): 2 failures or more summed over the cause group ({failures} here), plus the pre-fix gate of KNOWLEDGE.md "This analysis" if it sets one; when that gate is not met, stop after the triage and say so.
 Pick (section 1 step 1): claim the next board record with your stack's id prefix (KNOWLEDGE.md "This analysis"), then run `python3 flaky-scan/flaky_scan.py --dir {dir} cause {slug} --board <id>` and `python3 flaky-scan/flaky_scan.py --dir {dir} all`, and commit `{dir}/causes.json`. One fix covers every member; record each member with `annotate` at step 4.
