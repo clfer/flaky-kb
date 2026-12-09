@@ -1,4 +1,32 @@
 {
+ "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1": {
+  "links": [
+   {
+    "date": "2026-09-05",
+    "matched": "testItReturnsBasicResults",
+    "number": 3836,
+    "pr": true,
+    "state": "closed",
+    "title": "[TwigComponent] Fix null-safe operator in component tag props"
+   },
+   {
+    "date": "2025-08-14",
+    "matched": "testItReturnsBasicResults",
+    "number": 3004,
+    "pr": true,
+    "state": "closed",
+    "title": "[CI] Fix highest dev jobs"
+   },
+   {
+    "date": "2024-08-30",
+    "matched": "testItReturnsBasicResults",
+    "number": 2108,
+    "pr": true,
+    "state": "closed",
+    "title": "[Autocomplete] Translate \"Add ...\" text"
+   }
+  ]
+ },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f": {
   "board": "ux-05",
   "fixed_by": {
@@ -8,6 +36,32 @@
    "merged_at": "2026-09-16T19:36:26Z",
    "pr": 3881
   },
+  "links": [
+   {
+    "date": "2026-09-05",
+    "matched": "testItReturnsBasicResults",
+    "number": 3836,
+    "pr": true,
+    "state": "closed",
+    "title": "[TwigComponent] Fix null-safe operator in component tag props"
+   },
+   {
+    "date": "2025-08-14",
+    "matched": "testItReturnsBasicResults",
+    "number": 3004,
+    "pr": true,
+    "state": "closed",
+    "title": "[CI] Fix highest dev jobs"
+   },
+   {
+    "date": "2024-08-30",
+    "matched": "testItReturnsBasicResults",
+    "number": 2108,
+    "pr": true,
+    "state": "closed",
+    "title": "[Autocomplete] Translate \"Add ...\" text"
+   }
+  ],
   "notes": "already fixed on 3.x by #3881 (ed97b93b, 2026-09-16): CategoryFactory default code = lowercased Faker name, searched with LIKE %bar% (e.g. \"barton\"), so the \"foo and baz\" row matched. 16 failures predate it; the 3 later ones (09-25, 10-09, 11-28) ran PHP 8.3/8.1 jobs, i.e. 2.x-based PRs (3.x matrix is 8.4/8.5 only); old test still on 2.x (security-only, out of scope). Failing line 43 = old file layout in all 19.",
   "owner": "ux-05 fixer",
   "status": "fixed"
@@ -20,6 +74,16 @@
    "merged_at": "2026-11-11T10:19:29+01:00",
    "pr": 4244
   },
+  "links": [
+   {
+    "date": "2026-11-11",
+    "matched": "testPhpStanReadsTheReference",
+    "number": 4244,
+    "pr": true,
+    "state": "closed",
+    "title": "[Css] Raise the minimum PHPStan dev version to 2.3"
+   }
+  ],
   "notes": "PHPStan 2.1.39 (prefer-lowest) exceeds the 60 s Process timeout; fixed upstream #4244 (b80f89be, PHPStan >= 2.3), 0 occurrences after; gate: pass",
   "status": "fixed"
  },
@@ -52,14 +116,124 @@
   "notes": "perf/icons-template-scan-once PR only; caused by the PR",
   "status": "triaged"
  },
+ "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#2e4c0506": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-11-29",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 4403,
+    "pr": true,
+    "state": "closed",
+    "title": "[LiveComponent] Don't take the time of a date LiveProp from the clock when its format has no time"
+   },
+   {
+    "date": "2025-05-23",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 2768,
+    "pr": true,
+    "state": "closed",
+    "title": "Homogenize PHP-CS-Fixer configuration with symfony/symfony, and run it"
+   },
+   {
+    "date": "2025-05-13",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 2734,
+    "pr": true,
+    "state": "closed",
+    "title": "[CI] Rework `tests-php` job matrix, better covers different PHP/SF versions, test all components in a single job"
+   },
+   {
+    "date": "2024-04-09",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 1708,
+    "pr": false,
+    "state": "closed",
+    "title": "[LiveComponent] Transition to TypeInfo (fix 7.1 deprecations)"
+   },
+   {
+    "date": "2024-01-01",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 1369,
+    "pr": true,
+    "state": "closed",
+    "title": "[LiveComponent] Fix test Kernel deprecations"
+   }
+  ],
+  "notes": "2026-12-09: triage 2026-12-09: only php (dev, 8.5) job failed on 3 consecutive 3.x Unit Tests runs (2ae1ac954f 09-09, 919a1e2f3a and 79b4eb8076 09-10): \"Unable to dehydrate value of type array for property products\" = dev-deps (property-info/type-info) behaviour change, not a race; green again by 09-16 (5a036579c1, ed97b93b7e) with no LiveComponent change. Log expired (410), judged from excerpt + run history."
+ },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#baf83871": {
   "board": "ux-02",
+  "links": [
+   {
+    "date": "2026-11-29",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 4403,
+    "pr": true,
+    "state": "closed",
+    "title": "[LiveComponent] Don't take the time of a date LiveProp from the clock when its format has no time"
+   },
+   {
+    "date": "2025-05-23",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 2768,
+    "pr": true,
+    "state": "closed",
+    "title": "Homogenize PHP-CS-Fixer configuration with symfony/symfony, and run it"
+   },
+   {
+    "date": "2025-05-13",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 2734,
+    "pr": true,
+    "state": "closed",
+    "title": "[CI] Rework `tests-php` job matrix, better covers different PHP/SF versions, test all components in a single job"
+   },
+   {
+    "date": "2024-04-09",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 1708,
+    "pr": false,
+    "state": "closed",
+    "title": "[LiveComponent] Transition to TypeInfo (fix 7.1 deprecations)"
+   },
+   {
+    "date": "2024-01-01",
+    "matched": "testCanDehydrateAndHydrateComponentWithTestCases",
+    "number": 1369,
+    "pr": true,
+    "state": "closed",
+    "title": "[LiveComponent] Fix test Kernel deprecations"
+   }
+  ],
   "notes": "product bug: createFromFormat() without |/! takes the time of a date-only LiveProp format from the clock; a second boundary between the two hydrations fails. Fix branch fix-livecomponent-hydrator-date-clock (clfer/ux-fork).",
   "owner": "ux-02",
   "status": "fix-proposed"
  },
+ "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#07f97813": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testScenarioWorld100000",
+    "number": 4402,
+    "pr": true,
+    "state": "closed",
+    "title": "[Map] Fix GridClusteringAlgorithm cell keys colliding"
+   }
+  ]
+ },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#fedfb5a4": {
   "board": "ux-01",
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testScenarioWorld100000",
+    "number": 4402,
+    "pr": true,
+    "state": "closed",
+    "title": "[Map] Fix GridClusteringAlgorithm cell keys colliding"
+   }
+  ],
   "notes": "product bug: Grid cell key ($gridX << 16) | $gridY collides in PHP hash buckets (low bits = gridY), ~12x slower at zoom 8; branch fix-map-grid-clustering-cell-key (clfer/ux-fork)",
   "owner": "ux-01",
   "status": "fix-proposed"
@@ -74,10 +248,26 @@
   "notes": "toolkit-install-dirs PR only, Windows unresolved references; caused by the PR",
   "status": "triaged"
  },
+ "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFrom#9388e36c": {
+  "links": [
+   {
+    "date": "2026-06-01",
+    "matched": "testRenderTurboStreamFrom",
+    "number": 3614,
+    "pr": true,
+    "state": "closed",
+    "title": "[Turbo] Conflict with Mercure >=0.7.0 <0.7.2"
+   }
+  ]
+ },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFromGrantsTheSubscribedTopics#263da791": {
   "classification_override": "real",
   "notes": "turbo-stream-from-subscribe PR only (extra publish grant); caused by the PR",
   "status": "triaged"
+ },
+ "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\TurboStreamListenRendererTest::testRenderTurboStreamListen#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-09: triage 2026-12-09: deterministic: turbo-tests (8.1, lowest) lacks data-...-with-credentials-value=\"true\" in the rendered output (expected vs actual diff, data set #4); fails on every 2.x run 2026-09-25..11-24 (2.x CI red since 09-25 per PR #4354) and on PR branches off 2.x; 2.x Unit Tests green from 4c83ef673a (#4354 merged 2026-11-24, not explicitly about Turbo) on. Lowest-deps/version mismatch, not flaky."
  },
  "Symfony\\UX\\TwigComponent\\Tests\\Integration\\ComponentFactoryTest::testTwigComponentServiceTagWithoutKeyButCollissionCausesAnException#9cb54801": {
   "classification_override": "real",
@@ -91,6 +281,16 @@
    "merged_at": "2026-10-15T21:33:11Z",
    "pr": 4108
   },
+  "links": [
+   {
+    "date": "2026-10-15",
+    "matched": "testLateCollectWithCollectedData",
+    "number": 4108,
+    "pr": true,
+    "state": "closed",
+    "title": "[TwigComponent] Fix the flaky render time assertion of the data collector test"
+   }
+  ],
   "notes": "already fixed on 3.x by #4108 (usleep(1) between the events, cb495472); failures 2.x only (PHP 8.1), 2.x security-only",
   "owner": "ux-06 fixer",
   "status": "wontfix"
@@ -320,6 +520,14 @@
   "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
   "status": "triaged"
  },
+ "src/Chartjs/assets/test/browser/chartjs.test.ts › Can display a line chart without options#e8baf3a0": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt."
+ },
+ "src/Dropzone/assets/test/browser/placeholder.test.ts › Can see homepage#e8baf3a0": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism."
+ },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#256e1e0f": {
   "fixed_by": {
    "commits": {
@@ -429,6 +637,10 @@
   "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
   "status": "not-flaky"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (light)#a4325c4d": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after."
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)#7a15d8f1": {
   "fixed_by": {
    "commits": {
@@ -465,6 +677,10 @@
   },
   "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "status": "fixed"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › shows icons, shortcuts and a destructive item (dark)#7a15d8f1": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: toBeFocused on first menuitem after click timed out (5s, \"inactive\") on 3.x a0480b3e48 (unrelated Router commit); same job: sibling test \"opens on click and focuses the first item (dark)\" failed then passed on Playwright retry (reported \"1 flaky\"): async focus-after-open race."
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)#a4325c4d": {
   "fixed_by": {
@@ -560,6 +776,10 @@
   },
   "notes": "fake clock kept running in real time, delay elapsed between assertions on slow runner; fixed upstream #4071 (cd46c041, clock paused); gate: pass",
   "status": "fixed"
+ },
+ "src/Translator/assets/test/browser/translator.test.ts › Can translate message with parameter#e26cb916": {
+  "classification_override": "flaky",
+  "notes": "2026-12-09: triage 2026-12-09: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardown), no assertion involved."
  },
  "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652": {
   "fixed_by": {
