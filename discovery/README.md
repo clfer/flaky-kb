@@ -6,19 +6,21 @@ fix records and the handovers: one source of truth (user decision 2026-12-04). T
 handoff model; never write session ids or artifact URLs here. The older artifact "PHPUnit repos to scan" is retired: don't
 write to it.
 
-## 1. Candidate pool (snapshot 2026-12-03)
-- Top 500 Packagist dependents by downloads of `phpunit/phpunit` and of `symfony/phpunit-bridge`
+## 1. Candidate pool
+- Sources: the top 500 Packagist dependents by downloads of `phpunit/phpunit` and of `symfony/phpunit-bridge`
   (`https://packagist.org/packages/<pkg>/dependents.json?order_by=downloads&page=N`, 100 per page, 5 pages max), plus GitHub's
-  100 most-starred PHP repos pushed since 2026-09-01 (`gh api -X GET search/repositories`): 130 repos.
-- Kept: 100 repos with `phpunit/phpunit` or `symfony/phpunit-bridge` in the root `composer.json` (Pest-only projects are out: the
+  100 most-starred PHP repos pushed in the last three months (`gh api -X GET search/repositories`).
+- Keep the repos with `phpunit/phpunit` or `symfony/phpunit-bridge` in the root `composer.json` (Pest-only projects are out: the
   scanner can't read Pest output).
 - Contributors = distinct commit-author emails on the default branch, bots excluded, from a commits-only clone
   (`git clone --bare --filter=tree:0`; `git log --format=%aE | sort -fu`). People with several emails count more than once;
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
-- The board's repo section lists the top 25 by stars and the top 25 by contributors (39 repos) plus symfony/ux,
-  symfony/maker-bundle and api-platform/core: a status strip as table of contents, then one collapsible table per
+- The board's repo section lists the top 25 by stars and the top 25 by contributors plus the repos the analysis already
+  works on: a status strip as table of contents, then one collapsible table per
   status, sorted by stars: tbd first (shown only when not empty), then tracked, worth a scan, partial, to check (open), then
   checked: no, not scannable, not interested (collapsed). Rows stack as cards on a phone.
+- The analysis records its pool snapshot (date, counts, extra repos) in its own `discovery/RESULTS.md`, not in this file
+  (section 6).
 
 ## 2. Board data (`data/flaky/repos`)
 One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
@@ -131,11 +133,6 @@ handover's. Collision (that name exists with another parent): the user picks the
    as `env/<repo>-fork.sh` (format: PROTOCOL.md section 0, "Per-environment file": extra hosts with reasons, variable
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 
-## 6. Results (2026-12-03)
-| repo | status | handoff |
-|---|---|---|
-| doctrine/dbal, doctrine/orm, api-platform/core | no | none |
-| laravel/framework | scan | `laravel-coordinator` |
-| cakephp/cakephp | partial (user: run a full scan) | `cakephp-coordinator` |
-| composer/composer | partial (single fix) | `composer-fixer-cmp-01` |
-| PHP-CS-Fixer/PHP-CS-Fixer | no (2026-12-04, after reading all failed ci PR logs; watch FixCommandTest::testIntersectionPathMode) | none |
+## 6. Results
+Each analysis keeps its pool snapshot and its per-repo outcomes (status, handoff) in `discovery/RESULTS.md`, an analysis
+file outside `METHOD-PATHS`; the board's `data/flaky/repos` stays the source of truth for each repo's status (section 2).
