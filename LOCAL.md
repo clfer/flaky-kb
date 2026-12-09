@@ -31,8 +31,7 @@ A local session reads `KNOWLEDGE.md` sections 0-1, then this file, then the stat
   global identity and signing may differ, so never rely on them: pass the identity on each commit,
   `git -c user.name='Clément FERRIER' -c user.email=6459155+clfer@users.noreply.github.com -c commit.gpgsign=false commit …`,
   or set it once in the fork clone's local config (`git -C <fork> config user.name …`, `user.email …`,
-  `commit.gpgsign false`). The trailer rules of section 1 step 6 and of the stack's checklist apply as written, whatever
-  the machine's own commit conventions say. The same identity applies to KB commits in flaky-kb.
+  `commit.gpgsign false`). The same identity applies to KB commits in flaky-kb.
 
 ## 3. Rules that change
 - **One local session per fix, in its own `git worktree`** of the fork clone:
