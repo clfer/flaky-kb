@@ -2175,8 +2175,7 @@ def cmd_candidates(args):
                        "job": o["job"], "excerpt": o["excerpt"][:160]}
                       for o in sorted(occ, key=lambda o: (o["date"], o["run_id"], o["job_id"]), reverse=True)]}
             for fname, e, cls, branches, occ in sorted(index, key=lambda x: (-len(x[4]), x[0]))]
-    with open(os.path.join(outdir, "candidates.json"), "w", encoding="utf-8") as f:
-        f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in recs) + "\n]\n")
+    write_records(os.path.join(outdir, "candidates.json"), recs)
     # The rest of the backlog for the board's other groups (not fixer targets, no brief file): the 3 latest jobs only.
     listed = {x[0] for x in items}
     others = []
@@ -2195,16 +2194,55 @@ def cmd_candidates(args):
                        "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
                                  "job": o["job"], "excerpt": o["excerpt"][:160]} for o in occ[:3]]})
     others.sort(key=lambda r: (-r["occurrences"], r["test"], r["sig"]))
-    with open(os.path.join(outdir, "others.json"), "w", encoding="utf-8") as f:
-        f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in others) + "\n]\n")
+    write_records(os.path.join(outdir, "others.json"), others)
     with open(FIXER_PROMPT, encoding="utf-8") as f:
         template = f.read().split("\n---\n", 1)[1]  # the part above the line documents the template
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     groups = cause_groups(recs + others, causes, template, os.path.relpath(os.path.abspath(args.dir), root).replace(os.sep, "/"))
-    with open(os.path.join(outdir, "groups.json"), "w", encoding="utf-8") as f:
-        f.write("[\n" + ",\n".join(json.dumps(g, ensure_ascii=False, sort_keys=True) for g in groups) + "\n]\n")
+    write_records(os.path.join(outdir, "groups.json"), groups)
     print(f"candidates: {len(index)} files in {outdir}, {len(noise)} not listed (single branch), "
           f"{len(others)} other backlog entries in others.json, {len(groups)} cards in groups.json", file=sys.stderr)
+
+
+BOARD_FILES = ("candidates.json", "others.json", "groups.json")
+
+
+def write_records(path, recs):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in recs) + "\n]\n")
+
+
+def state_dirs():
+    """Every state directory next to the script: a subdirectory holding scan.json, selftest excluded."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    return sorted(os.path.dirname(x) for x in glob.glob(os.path.join(here, "*", "scan.json"))
+                  if os.path.basename(os.path.dirname(x)) != "selftest")
+
+
+def cmd_board_files(args):
+    """The board's Candidates tab files for several state directories: out/candidates/{candidates,others,groups}.json
+    of each, merged into one set in --out. Each record and card gets `dir` (the directory's name) and each card's
+    `id` becomes `<dir>/<id>`; records keep their `repo`. Directories in the order given, records in their file order."""
+    dirs = args.dirs or state_dirs()
+    merged = {n: [] for n in BOARD_FILES}
+    for d in dirs:
+        name = os.path.basename(os.path.normpath(d))
+        src = os.path.join(d, "out", "candidates")
+        missing = [n for n in BOARD_FILES if not os.path.isfile(os.path.join(src, n))]
+        if missing:
+            sys.exit(f"board-files: {d} has no out/candidates/{', '.join(missing)}: run "
+                     f"`python3 flaky_scan.py --dir {d} all` first")
+        for n in BOARD_FILES:
+            for r in jload(os.path.join(src, n), []) or []:
+                r = dict(r, dir=name)
+                if n == "groups.json":
+                    r["id"] = f"{name}/{r['id']}"
+                merged[n].append(r)
+    out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "board")
+    os.makedirs(out, exist_ok=True)
+    for n in BOARD_FILES:
+        write_records(os.path.join(out, n), merged[n])
+        print(f"{os.path.join(out, n)}: {len(merged[n])} records", file=sys.stderr)
 
 
 def cmd_pipe(args):
@@ -2666,6 +2704,33 @@ def cmd_selftest(args):
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
+    # board-files: two state dirs merged; a dir with no out/candidates files is refused with the command to run
+    with tempfile.TemporaryDirectory() as fx:
+        for name, repo in (("one", "a/one"), ("two", "b/two")):
+            os.makedirs(os.path.join(fx, name, "out", "candidates"))
+            for n, recs in (("candidates.json", [{"repo": repo, "test": f"{name}::t", "sig": "s"}]),
+                            ("others.json", [{"repo": repo, "test": f"{name}::u", "sig": "s"}, {"repo": repo, "test": f"{name}::v", "sig": "s"}]),
+                            ("groups.json", [{"id": "fix-1", "members": [f"{name}::t#s"]}])):
+                write_records(os.path.join(fx, name, "out", "candidates", n), recs)
+        cmd_board_files(argparse.Namespace(dirs=[os.path.join(fx, "one"), os.path.join(fx, "two")], out=os.path.join(fx, "board")))
+        bf = {n: jload(os.path.join(fx, "board", n)) for n in BOARD_FILES}
+        os.makedirs(os.path.join(fx, "three"))
+        try:
+            cmd_board_files(argparse.Namespace(dirs=[os.path.join(fx, "three")], out=os.path.join(fx, "board3")))
+            bf_missing = None
+        except SystemExit as ex:
+            bf_missing = str(ex)
+    board_files = {
+        "counts are the sums": [len(bf[n]) for n in BOARD_FILES] == [2, 4, 2],
+        "every record names its dir": [r["dir"] for r in bf["others.json"]] == ["one", "one", "two", "two"],
+        "records keep their repo": [r["repo"] for r in bf["candidates.json"]] == ["a/one", "b/two"],
+        "card ids get the dir": [g["id"] for g in bf["groups.json"]] == ["one/fix-1", "two/fix-1"],
+        "missing files name the dir and the all command": bool(bf_missing) and "three" in bf_missing and " all`" in bf_missing,
+    }
+    cases = dict(cases, board_files=None)
+    if not all(board_files.values()):
+        failed.append("board_files")
+        print(f"FAIL board_files: {[k for k, v in board_files.items() if not v]}", file=sys.stderr)
     # kb_patterns: section 6 rows carry their line number (the candidate brief links the row, it no longer pastes it)
     with tempfile.TemporaryDirectory() as fx:
         with open(os.path.join(fx, "KB.md"), "w", encoding="utf-8") as f:
@@ -2841,6 +2906,10 @@ def main():
                          "that today's parser no longer gives, or gives anew (run it after a parser or rule change)")
     st = sub.add_parser("selftest", help="parse selftest/*.log and compare with the expected records")
     st.add_argument("--update", action="store_true", help="rewrite selftest/*.expected.json")
+    bd = sub.add_parser("board-files", help="merge the Candidates tab files of several state dirs (no --dir)")
+    bd.add_argument("dirs", nargs="*", help="state directories (default: every flaky-scan/*/ holding scan.json, "
+                                            "selftest excluded)")
+    bd.add_argument("--out", help="output directory (default: flaky-scan/out/board/, git-ignored)")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
@@ -2848,6 +2917,8 @@ def main():
     args = ap.parse_args()
     if args.cmd == "selftest":
         return cmd_selftest(args)
+    if args.cmd == "board-files":
+        return cmd_board_files(args)
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")
