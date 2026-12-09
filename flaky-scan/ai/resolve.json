@@ -1,41 +1,35 @@
 [
  {
   "branch": "fix/serializer-describer-without-serializer",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration / Examples / PHP 8.5",
   "job_id": 129972013930,
-  "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42856667205,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yaml"
  },
  {
   "branch": "fix/serializer-describer-without-serializer",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration / Examples / PHP 8.2 / Symfony 7.4.*",
   "job_id": 129972013939,
-  "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 42856667205,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yaml"
  },
  {
   "branch": "sf-json-schema-prototype",
-  "fetch": null,
+  "fetch": "gh api ok",
   "job": "Integration / Demo",
   "job_id": 130911763301,
-  "lines": [
-   "notice: \"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see github.com\""
-  ],
+  "lines": [],
   "log_host": null,
   "run_id": 43136120819,
-  "source": "annotations",
+  "source": "full log",
   "workflow": "tests.yaml"
  },
  {
