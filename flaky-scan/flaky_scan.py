@@ -1673,42 +1673,6 @@ def candidate_scopes(e, out_of_scope=()):
     return []
 
 
-def waiting_for_repeat(backlog, out_of_scope, kb, days, until):
-    """Entry ids left out of the ranked candidates table (scan.json stale_single_days; 0 or no `until` = off):
-    exactly one in-scope, dated occurrence older than `days` before `until`; no KNOWLEDGE.md section 6 match;
-    no sibling (another entry with the same key, any sig; or with the same sig that is fixed / fix-proposed
-    or has >= 2 occurrences); status new with no owner, board, notes or classification override.
-    Nothing is closed: a second occurrence brings the entry back."""
-    if not days or not until:
-        return set()
-    import datetime
-    cutoff = (datetime.date.fromisoformat(until[:10]) - datetime.timedelta(days=days)).isoformat()
-    by_key, by_sig = {}, {}
-    for eid, e in backlog.items():
-        by_key.setdefault(e["key"], []).append(eid)
-        by_sig.setdefault(e["sig"], []).append(eid)
-    hidden = set()
-    for eid, e in backlog.items():
-        scopes = candidate_scopes(e, out_of_scope)
-        if len(scopes) != 1 or scopes[0][0] or len(scopes[0][1]) != 1:
-            continue
-        o = scopes[0][1][0]
-        if not o.get("date") or o["date"][:10] >= cutoff:
-            continue
-        if e.get("status", "new") != "new" or any(e.get(k) for k in ("owner", "board", "notes", "classification_override")):
-            continue
-        text = " ".join([e["key"], o.get("excerpt", "")])
-        if any(any(f_ in text for f_ in r[3]) for r in kb):
-            continue
-        if len(by_key[e["key"]]) > 1:
-            continue
-        if any(x != eid and (backlog[x].get("status") in ("fixed", "fix-proposed") or len(backlog[x]["occurrences"]) >= 2)
-               for x in by_sig[e["sig"]]):
-            continue
-        hidden.add(eid)
-    return hidden
-
-
 def default_kb():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "KNOWLEDGE.md")
 
@@ -1777,8 +1741,6 @@ def cmd_candidates(args):
     notes = repro_notes(os.path.join(os.path.dirname(kb_path), "repro"))
     scan = jload(p(args, "scan.json"), {}) or {}
     out_of_scope = tuple(scan.get("out_of_scope_branches", []))
-    days = int(scan.get("stale_single_days") or 0)
-    waiting = waiting_for_repeat(backlog, out_of_scope, kb, days, scan.get("until") or "")
     outdir = outp(args, "candidates")
     os.makedirs(outdir, exist_ok=True)
     written, index = set(), []
@@ -1861,7 +1823,7 @@ def cmd_candidates(args):
                   "and the board record is updated."]
         with open(os.path.join(outdir, fname), "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
-        index.append((fname, e, cls, branches, occ, eid in waiting and not scope))
+        index.append((fname, e, cls, branches, occ))
     for old in sorted(glob.glob(os.path.join(outdir, "*.md"))):
         if os.path.basename(old) not in written and os.path.basename(old) != "README.md":
             os.remove(old)
@@ -1873,46 +1835,30 @@ def cmd_candidates(args):
               "branches and never in a run that passed on re-run (scan.json `candidate_min_branches`; on PR runs, "
               "the PR's own bugs). See ../BACKLOG.md for them." if noise else ""), "",
            "| file | test | sig | class | status | branches | occ | last seen | board |", "|---|---|---|---|---|---|---|---|---|"]
-    def row(fname, e, cls, branches, occ, _):
+    def row(fname, e, cls, branches, occ):
         return (f"| [{fname}]({fname}) | `{md(e['key'].split(chr(92))[-1])}` | {e['sig']} | {cls} | {e.get('status', 'new')} "
                 f"| {', '.join(branches)} | {len(occ)} | {max(o['date'] for o in occ)} | {md(e.get('board')) or '—'} |")
-    ranked = sorted(index, key=lambda x: (-len(x[4]), x[0]))
-    out += [row(*x) for x in ranked if not x[5]]
-    rest = [x for x in ranked if x[5]]
-    if rest:
-        out += ["", "## Waiting for a repeat", "",
-                f"{len(rest)} entries with one occurrence older than {days} days before the scan end ({scan['until'][:10]}), "
-                "no KNOWLEDGE.md section 6 match, no sibling entry (same test, or same signature fixed or seen twice) "
-                "and not annotated (scan.json `stale_single_days`; KNOWLEDGE.md section 1 gate). Not fixer targets: "
-                "a second occurrence puts them back in the table above. Their files are still generated."
-                + (f" {scan['stale_single_note']}" if scan.get("stale_single_note") else ""), "",
-                "<details><summary>List</summary>", "",
-                "| file | test | sig | class | status | branches | occ | last seen | board |", "|---|---|---|---|---|---|---|---|---|"]
-        out += [row(*x) for x in sorted(rest, key=lambda x: (max(o["date"] for o in x[4]), x[0]), reverse=True)]
-        out += ["", "</details>"]
+    out += [row(*x) for x in sorted(index, key=lambda x: (-len(x[4]), x[0]))]
     with open(os.path.join(outdir, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    print(f"candidates: {len(index)} files in {outdir}, {len(rest)} waiting for a repeat, {len(noise)} not listed (single branch)",
-          file=sys.stderr)
+    print(f"candidates: {len(index)} files in {outdir}, {len(noise)} not listed (single branch)", file=sys.stderr)
 
 
 def cmd_pipe(args):
     """out/backlog.json -> stdout JSON: the board's pipe counts for this state dir (the repo's Fixes column).
-    Counted among the entries `candidates` lists (same scopes, single-branch noise and waiting-for-repeat filters),
+    Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
     scan = jload(p(args, "scan.json"), {}) or {}
     out_of_scope = tuple(scan.get("out_of_scope_branches", []))
-    kb = kb_patterns(os.path.abspath(args.kb or default_kb()))
-    waiting = waiting_for_repeat(backlog, out_of_scope, kb, int(scan.get("stale_single_days") or 0), scan.get("until") or "")
     items = [(eid, e, scope, occ, None) for eid, e in sorted(backlog.items()) for scope, occ in candidate_scopes(e, out_of_scope)]
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
     noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
                                 int(scan.get("candidate_min_branches") or 0), maintained)
-    listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise and not (eid in waiting and not scope)}
+    listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise}
     n = {"to_classify": 0, "candidates": 0}
     for eid in listed:
         e = backlog[eid]
@@ -1995,24 +1941,6 @@ def cmd_selftest(args):
             print(f"FAIL {name}:\n  expected {json.dumps(jload(exp_path), ensure_ascii=False)}\n  got      "
                   f"{json.dumps(got, ensure_ascii=False)}", file=sys.stderr)
     apply_parser_config({})
-    # waiting_for_repeat (scan.json stale_single_days): synthetic backlog, until 2026-11-30, 30 days
-    def ent(key, sig, *dates, **kw):
-        occ = [{"branch": "8.2", "date": d, "excerpt": kw.pop("excerpt", "boom"), "workflow": "unit-tests.yml"} for d in dates]
-        return {"key": key, "sig": sig, "classification": "flaky", "kind": "test", "occurrences": occ, **kw}
-    bl = {"old": ent("A::t", "s1", "2026-10-01"), "recent": ent("B::t", "s2", "2026-11-15"),
-          "nodate": ent("C::t", "s3", ""), "twice": ent("D::t", "s4", "2026-10-01", "2026-10-02"),
-          "kb": ent("E::t", "s5", "2026-10-01", excerpt="Idle timeout reached for x"),
-          "key1": ent("F::t", "s6", "2026-10-01"), "key2": ent("F::t", "s7", "2026-10-01"),
-          "sig1": ent("G::t", "s8", "2026-10-01"), "sig2": ent("H::t", "s8", "2026-10-01", "2026-10-03"),
-          "noted": ent("I::t", "s9", "2026-10-01", notes="watch"), "triaged": ent("J::t", "s10", "2026-10-01", status="triaged"),
-          "real": dict(ent("K::t", "s11", "2026-10-01"), classification="real")}
-    kb_rows = [("x", "", "", ["Idle timeout reached"])]
-    got = sorted(waiting_for_repeat(bl, (), kb_rows, 30, "2026-11-30"))
-    off = sorted(waiting_for_repeat(bl, (), kb_rows, 0, "2026-11-30"))
-    cases = dict(cases, waiting_for_repeat=None)
-    if got != ["old"] or off:
-        failed.append("waiting_for_repeat")
-        print(f"FAIL waiting_for_repeat: expected ['old'] and [] (off), got {got} and {off}", file=sys.stderr)
     # mass_failure_min_tests: commit-wide breakage decides only would-be-unknown entries
     def mo(sha, job, mass, t=0):
         return {"run_id": job, "job_id": job, "job": "Unit", "branch": "8.2", "sha": sha, "excerpt": "boom",
@@ -2241,7 +2169,6 @@ def main():
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--refresh", action="store_true")
     pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates) as JSON")
-    pp.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
     cd = sub.add_parser("candidates", help="write candidates/*.md for open flaky/unknown entries")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
     sub.add_parser("rebuild-check", help="rebuild backlog.json from the inputs alone in a temp dir; print differing ids")

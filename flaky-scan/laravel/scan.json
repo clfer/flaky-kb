@@ -46,7 +46,6 @@
  "repo": "laravel/framework",
  "since": "2026-09-04",
  "source": "mcp",
- "stale_single_days": 30,
  "until": "2026-12-04",
  "workflows": [
   "databases.yml",
