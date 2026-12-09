@@ -1,0 +1,28 @@
+# Paths the flaky-kb method owns. Everything else belongs to an analysis repository: KNOWLEDGE.md, the state
+# directories under flaky-scan/, CONTRIBUTING-CHECKLIST*.md, env/<env>.sh, repro/<slug>/, php84.sh and
+# php84.Dockerfile, flaky-scan/selftest-analysis/.
+# An analysis repository changes these paths only by merging the method, never by editing them.
+#
+# Format: git filter-repo --paths-from-file (one path per line, a trailing / for a directory, # for a comment).
+# The same lines work as git pathspecs, e.g. what an analysis changed in method paths since its last merge:
+#   git diff --name-only method/main HEAD -- $(grep -v '^#' METHOD-PATHS)
+
+METHOD-PATHS
+LOCAL.md
+MIGRATION-PLAN.md
+.claude/agents/flaky-reviewer.md
+.claude/skills/flaky-kb-board-refresh/
+board/index.html
+board/pr_status.py
+discovery/README.md
+env/allowed-hosts-common.txt
+env/setup-common.sh
+flaky-scan/.gitignore
+flaky-scan/README.md
+flaky-scan/fixer-prompt.md
+flaky-scan/flaky_scan.py
+flaky-scan/selftest/
+repro/TEMPLATE.md
+
+# Former names, kept so that a history filter keeps their commits.
+.claude/skills/board-refresh/
