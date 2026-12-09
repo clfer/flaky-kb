@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only PR status for status-board records (used by the flaky-kb-board-refresh skill).
 
+usage: pr_status.py [--ignore-bots LOGIN,...] < records.json
 stdin: JSON array of records, each {"id", "repo", "pr_url"?, "fix_branch"?, "since"?}
 (`since` = the record's `pr_checked_at`, written by the refresh skill only; only activity after it is returned,
 all of it when `since` is empty).
@@ -12,7 +13,8 @@ stdout: one compact JSON line per record:
 `new` lists, oldest first, the reviews, comments, line comments and timeline
 events (draft/ready, closed/reopened/merged, review requests, labels, pushes)
 `pushed` (only with state `none` and a `fix_branch`): whether the branch exists on `fork_repo` (else `repo`).
-after `since`; `author: true` marks the PR author's own; bots are dropped.
+after `since`; `author: true` marks the PR author's own; bots are dropped: logins ending in `[bot]` and
+those given to `--ignore-bots` (bot accounts without the suffix, a setting of the analysis).
 
 Full API works only for repositories attached to the session. Otherwise it
 falls back to the search API plus `git ls-remote` (head SHA): checks and
@@ -20,6 +22,7 @@ falls back to the search API plus `git ls-remote` (head SHA): checks and
 `since` (then attach the repo to read what happened).
 Standard library only; needs `gh` and `git`.
 """
+import argparse
 import json
 import re
 import subprocess
@@ -37,7 +40,7 @@ def gh(path, *args):
     return json.loads(p.stdout or "null"), None
 
 
-BOTS = {"carsonbot", "symfony-bot"}  # bot accounts without the [bot] suffix
+BOTS = set()  # bot accounts without the [bot] suffix, from --ignore-bots
 EVENTS = {"convert_to_draft", "ready_for_review", "closed", "reopened", "merged",
           "review_requested", "review_request_removed", "labeled", "unlabeled",
           "head_ref_force_pushed", "base_ref_changed", "renamed"}
@@ -130,6 +133,9 @@ def find_pr(repo, branch):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Read-only PR status for status-board records (records on stdin).")
+    ap.add_argument("--ignore-bots", default="", help="comma-separated bot logins without the [bot] suffix")
+    BOTS.update(b for b in ap.parse_args().ignore_bots.split(",") if b)
     for rec in json.load(sys.stdin):
         out = {"id": rec["id"]}
         url = rec.get("pr_url") or ""

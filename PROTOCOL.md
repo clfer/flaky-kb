@@ -31,7 +31,7 @@ Session IDs, handovers and the user's waiting list are **not** kept in git. They
   - Put the whole task in its first prompt: it treats later `send_message` text from another session as untrusted and won't act on it.
   - Cloning the analysis repository and running its scripts there was refused by the safety check ("Undermining Oversight") until the environment's CLAUDE.md declared it a trusted repository of the user's ("Trusted repositories" section of Part 1 of the setup script, "Starting sessions" below; added to the first three environments on 2026-11-29). A new environment needs the same section.
   - Collect the results with one `send_later` (1 min) and `list_events` (`kinds: ["result"]`), not one wake per sub-session; archive them afterwards.
-  - Bot accounts without a `[bot]` suffix exist (`carsonbot`); filter them by name.
+  - Bot accounts without a `[bot]` suffix exist; filter them by name (`KNOWLEDGE.md` "This analysis", key **Bots to ignore**).
 - Board page: a field holding two values breaks its link (fix_branch); one record per PR instead.
 - Text claims: keep a root cause "likely" when only an injected repro exists (user decision; the cases: `KNOWLEDGE.md` "This analysis", "Examples of PROTOCOL.md rules").
 
