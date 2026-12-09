@@ -13,7 +13,6 @@ PROTOCOL.md
 PATTERNS.md
 REVIEW-ARTIFACT.md
 LOCAL.md
-MIGRATION-PLAN.md
 .claude/agents/flaky-reviewer.md
 .claude/skills/flaky-kb-board-refresh/
 board/index.html
