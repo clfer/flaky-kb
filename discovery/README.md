@@ -83,7 +83,7 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): 
 1. **Verdict and decision**: status, who decided what and when.
 2. **Evidence**: window, source, totals, each candidate with run ids and error line; what was NOT looked at; verified or not.
 3. **Setup, guided with the user** (numbered; say who does each step): fork `clfer/<repo>-fork`, cloud environment
-   `<repo>-fork` (Part 1 of `env/setup-common.sh` as its setup script, so flaky-kb stays trusted), `add_repo` of the fork,
+   `<repo>-fork` (Part 1 of the analysis's `env/setup-common.sh` as its setup script, so the analysis repository stays trusted), `add_repo` of the fork,
    upstream CI helper session, `CONTRIBUTING-CHECKLIST-<name>.md` (every rule with a source), board ids and `current` section.
    Fork and environment: the setup session follows section 5.1; the handover only gives the stack's values (upstream,
    `<stack>`, what Part 2 of the setup script installs).
@@ -114,13 +114,13 @@ handover's. Collision (that name exists with another parent): the user picks the
 3. **Environment exists?** `list_environments`. If `<repo>-fork` is there: `get_environment` on it; if it is in
    `saved_for_session_repositories` and `switchable_by_you`, `switch_environment` (network only); else tell the user to start
    the next session in it. Done.
-4. **Setup script.** Part 1 = `env/setup-common.sh` unchanged (keeps flaky-kb trusted, PROTOCOL.md section 0 lessons);
+4. **Setup script.** Part 1 = the analysis's `env/setup-common.sh` unchanged (keeps the analysis repository trusted, PROTOCOL.md section 0 lessons);
    Part 2 = the stack's needs from the handover (PHP extensions, services), each guarded so a missing repository doesn't fail
    the script. Run the whole script here from the directory that holds the checkouts and see each step work: the tool takes
    only commands the session ran itself. At most 100 lines of at most 200 bytes.
 5. **Create it.** `get_environment` (this session), then one sentence to the user (what, why), then `create_environment`:
    name `<repo>-fork`, scope `personal`, repositories `["clfer/<repo>-fork", "clfer/flaky-kb"]`, `allowed_hosts` = the exact hosts
-   of `env/allowed-hosts-common.txt` plus what the stack's manifests show it needs (at most 20 per call: with more than 3
+   of the analysis's `env/allowed-hosts-common.txt` plus what the stack's manifests show it needs (at most 20 per call: with more than 3
    extras, create with the first 3, then add the rest with `update_environment`), `allow_package_managers` and `allow_mcp_servers` true, the setup
    script, `set_environment_variables` with the user's git identity (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
    `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`; values in `CONTRIBUTING-CHECKLIST.md`, user rule 2026-12-04), `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
