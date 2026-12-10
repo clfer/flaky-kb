@@ -60,7 +60,7 @@
  "repo": "symfony/ux",
  "since": "2026-08-30",
  "source": "mcp",
- "until": "2026-12-09",
+ "until": "2026-12-10",
  "workflows": [
   "app-benchmarks.yaml",
   "app-bundler.yaml",
