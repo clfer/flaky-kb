@@ -51,9 +51,11 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   `where` and a `limit` narrow enough to keep the result small.
 - **The local session's account must be an editor of the board** (or its owner). A refused write means it is not:
   stop and ask the user, don't route the write through another session.
-- **Candidates tab data needs the board owner's account:** `upload_asset` refuses the three JSON files from any other
-  account, so a session of another account writes only the page and notes "Candidates tab stale" in its handover
-  (`PROTOCOL.md` section 0, "Candidates tab data").
+- **Candidates tab data, any editor account:** a session publishes the rows with `board-ops` and `db_write` from any
+  account that is an editor of the board (`PROTOCOL.md` section 0, "Candidates tab data" (b)). Uploading the three
+  files and initialising the database are the owner's, from the board's settings view; a re-initialisation from files
+  picked on disk is open to any editor there ((c)). The batch, answer and listing files stay outside the worktree's
+  tracked files (`flaky-scan/out/` is git-ignored; the listings under `/tmp`).
 - **Starting another session** (reviewer): `start_session` of the desktop app, not `create_session`; no cloud
   environment, `add_repo` or `permission_mode` rule of `PROTOCOL.md` section 0 "Starting sessions" applies.
 - **Do not apply locally:** cloud environments and their sync (`env/`, "Lazy sync of Part 1"), `add_repo` approvals,
