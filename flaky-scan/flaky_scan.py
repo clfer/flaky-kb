@@ -354,10 +354,13 @@ def run_branch(r):
 
 def pr_list(args, label):
     """The PRs whose head label is `label` (`owner:branch`), oldest first, via `pulls?head=` (fork PR runs have an
-    empty `pull_requests`). Cached in cache/prs/. None when the label has no owner or the call fails."""
+    empty `pull_requests`). Cached in cache/prs/<sanitized label>-<sha1(label)[:8]>.json. None when the label has
+    no owner or the call fails."""
+    import hashlib
     if ":" not in (label or ""):
         return None
-    path = p(args, "cache", "prs", re.sub(r"[^\w.-]", "_", label) + ".json")
+    tag = hashlib.sha1(label.encode()).hexdigest()[:8]  # abc:fix/foo and abc:fix_foo sanitize to the same name
+    path = p(args, "cache", "prs", re.sub(r"[^\w.-]", "_", label) + f"-{tag}.json")
     prs = jload(path)
     if prs is None:
         try:
@@ -3744,7 +3747,14 @@ def cmd_selftest(args):
                 prb[n] = ([r.get("base") for r in got], {os.path.basename(x): open(x, "rb").read()
                                                           for x in sorted(glob.glob(os.path.join(fx, "cache", "prs", "*")))},
                           sorted(netcalls), busy[1], finished[0])
-        with tempfile.TemporaryDirectory() as fx:  # two labels can share a cache/prs/ name: parallel writers of one path
+        globals()["gh"] = lambda *argv, raw=False: json.dumps(
+            {"number": 1, "base": "7.4" if "head=abc:fix/foo" in argv else "6.4", "created_at": "2026-11-01T00:00:00Z"})
+        with tempfile.TemporaryDirectory() as fx:
+            got = add_bases(argparse.Namespace(dir=fx, jobs=1), [
+                {"event": "pull_request", "head_branch": b, "head_repository": {"owner": {"login": "abc"}}, "created_at": ""}
+                for b in ("fix/foo", "fix_foo")])
+            twins = ([r["base"] for r in got], sorted(os.listdir(os.path.join(fx, "cache", "prs"))))
+        with tempfile.TemporaryDirectory() as fx:  # parallel writers of one path
             try:
                 list(ordered_map(lambda k: jdump(os.path.join(fx, "same.json"), [k]), range(400), 8))
                 jd = (jload(os.path.join(fx, "same.json")), os.listdir(fx))
@@ -3753,6 +3763,8 @@ def cmd_selftest(args):
     finally:
         globals()["gh"] = real_gh
     pb = {
+        "abc:fix/foo and abc:fix_foo: one file and one base each": twins[0] == ["7.4", "6.4"] and len(twins[1]) == 2
+            and all(re.fullmatch(r"abc_fix_foo-[0-9a-f]{8}\.json", x) for x in twins[1]),
         "parallel writers of one path: no crash, one whole write kept, no temp file left": jd[1] == ["same.json"]
             and jd[0] in [[k] for k in range(400)],
         "same bases and cache/prs/ as sequential": prb[1][:3] == prb[4][:3] and len(prb[1][1]) == 14,
