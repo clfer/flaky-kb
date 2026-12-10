@@ -29,7 +29,7 @@
  "repo": "symfony/ai",
  "since": "2026-11-10",
  "source": "gh",
- "until": "2026-12-09",
+ "until": "2026-12-10",
  "workflows": [
   "ci.yaml",
   "tests-high-volume.yaml",
