@@ -41,6 +41,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 DEFAULT_REPO = "symfony/symfony"
@@ -229,12 +230,22 @@ def ensure_out(args, keep_inputs=False):
         cmd_classify(argparse.Namespace(**{**vars(args), "repo": None, "keep_inputs": keep_inputs}))
 
 
+UMASK = os.umask(0)
+os.umask(UMASK)  # read once, before any thread: jdump gives its temp file the mode open() would
+
+
 def jdump(path, data):
+    """Write `path` atomically. The temp file is unique, so parallel writers of one path never share it."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=1, sort_keys=True, ensure_ascii=False)
-        f.write("\n")
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
+    try:
+        os.chmod(tmp, 0o666 & ~UMASK)
+        with open(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1, sort_keys=True, ensure_ascii=False)
+            f.write("\n")
+    except BaseException:
+        os.unlink(tmp)
+        raise
     os.replace(tmp, path)
 
 
@@ -3720,9 +3731,17 @@ def cmd_selftest(args):
                 prb[n] = ([r.get("base") for r in got], {os.path.basename(x): open(x, "rb").read()
                                                           for x in sorted(glob.glob(os.path.join(fx, "cache", "prs", "*")))},
                           sorted(netcalls), busy[1])
+        with tempfile.TemporaryDirectory() as fx:  # two labels can share a cache/prs/ name: parallel writers of one path
+            try:
+                list(ordered_map(lambda k: jdump(os.path.join(fx, "same.json"), [k]), range(400), 8))
+                jd = (jload(os.path.join(fx, "same.json")), os.listdir(fx))
+            except OSError as e:
+                jd = (None, repr(e))
     finally:
         globals()["gh"] = real_gh
     pb = {
+        "parallel writers of one path: no crash, one whole write kept, no temp file left": jd[1] == ["same.json"]
+            and jd[0] in [[k] for k in range(400)],
         "same bases and cache/prs/ as sequential": prb[1][:3] == prb[4][:3] and len(prb[1][1]) == 14,
         "one call per label": len(prb[4][2]) == len(set(prb[4][2])) == 15,
         "--jobs 4: in parallel, 1: one at a time": (prb[1][3], prb[4][3] > 1) == (1, True),
