@@ -2921,15 +2921,21 @@ def cd_list_docs(path, collection):
     return docs
 
 
-def cd_batches(units):
+def cd_op_bytes(op):
+    return len(json.dumps(op, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1
+
+
+def cd_batches(units, head=None):
     """Units (lists of (op, tag) kept in one call) cut into db_write calls, in order: CD_BATCH_OPS ops and
-    CD_BATCH_BYTES bytes of compact JSON at most each."""
+    CD_BATCH_BYTES bytes of compact JSON at most each, room left for `head`, the op the caller opens each call with."""
+    max_ops = CD_BATCH_OPS - (1 if head else 0)
+    max_bytes = CD_BATCH_BYTES - (cd_op_bytes(head) if head else 0)
     batches, cur, size = [], [], 2
     for unit in units:
-        b = sum(len(json.dumps(op, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1 for op, _ in unit)
-        if 1 + b > CD_BATCH_BYTES or len(unit) > CD_BATCH_OPS:
+        b = sum(cd_op_bytes(op) for op, _ in unit)
+        if 1 + b > max_bytes or len(unit) > max_ops:
             sys.exit(f"board-ops: {unit[0][0]['path']} alone exceeds one db_write ({1 + b} bytes)")
-        if cur and (len(cur) + len(unit) > CD_BATCH_OPS or size + b > CD_BATCH_BYTES):
+        if cur and (len(cur) + len(unit) > max_ops or size + b > max_bytes):
             batches.append(cur)
             cur, size = [], 2
         cur += unit
@@ -2937,6 +2943,13 @@ def cd_batches(units):
     if cur:
         batches.append(cur)
     return batches
+
+
+def cd_lock_write(writer, version, release_at=None):
+    """The lock write that opens every batch after the first: an update carrying the version the session expects, so
+    a lock another writer took in between refuses the whole call. `release_at`: the release, in the last call."""
+    data = {"holder": writer} if release_at is None else {"holder": "", "at": release_at, "expires": release_at}
+    return {"op": "update", "path": f"{CD_ROOT}/sync/lock", "ifVersion": version, "data": data}
 
 
 def cd_batch_bytes(batch):
@@ -3034,7 +3047,10 @@ def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
     first = [(lock_op, ["lock"]),
              ({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build["version"], "data": build_data},
               ["build"])]
-    batches = cd_batches([first] + [[x] for x in row_ops])
+    # each write raises a version by 1 and a create gives 1 (measured): the lock's version after batch 1, then + 1 a call
+    lock_v = lock["version"] + 1 if lock else 1
+    batches = [first] + [[(cd_lock_write(writer, lock_v + k), ["lock"])] + b for k, b in enumerate(
+        cd_batches([[x] for x in row_ops], head=cd_lock_write(writer, 10 ** 9)))]
     plan = {"ref": ref, "commit": commit, "writer": writer, "build": build_data,
             "index_versions": {c: sync[f"index-{c}"]["version"] for c in CD_COLLECTIONS},
             "index": {c: {i: list(hv) for i, hv in ix.items()} for c, ix in have.items()},
@@ -3060,8 +3076,9 @@ def cd_finish(plan, answers, now):
             if k == 1:
                 sys.exit(f"board-ops: batch 1 was refused ({code}: {err.get('message', '')}); nothing was written: "
                          "list data/cd/sync and data/cd/build again and run `board-ops plan` again")
-            sys.exit(f"board-ops: batch {k} was refused ({code}: {err.get('message', '')}); batches 1 to {k - 1} were "
-                     f"written, so the database no longer matches its index: {CD_REINIT}")
+            sys.exit(f"board-ops: batch {k} was refused ({code}: {err.get('message', '')}): another writer took the "
+                     f"lock or changed a row; batches 1 to {k - 1} were written, so the database no longer matches its "
+                     f"index: once the lock is free or expired, {CD_REINIT}")
         res = ans.get("results")
         if not isinstance(res, list) or len(res) != len(tags):
             sys.exit(f"board-ops: answer-{k:02d}.json does not answer batch-{k:02d}.json ({len(tags)} ops)")
@@ -3082,10 +3099,10 @@ def cd_finish(plan, answers, now):
     units = [[({"op": "set", "path": f"{CD_ROOT}/sync/index-{c}", "ifVersion": plan["index_versions"][c],
                 "data": {"rows": cd_index_encode(idx[c])}}, ["index", c])] for c in CD_COLLECTIONS if c in changed]
     units.append([({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build_v,
-                    "data": dict(plan["build"], state="done", at=at)}, ["build"]),
-                  ({"op": "set", "path": f"{CD_ROOT}/sync/lock", "ifVersion": lock_v,
-                    "data": {"holder": "", "at": at, "expires": at}}, ["lock"])])
-    return cd_batches(units)
+                    "data": dict(plan["build"], state="done", at=at)}, ["build"])])
+    finals = cd_batches(units, head=cd_lock_write(plan["writer"], 10 ** 9, at))
+    return [[(cd_lock_write(plan["writer"], lock_v + j, at if j == len(finals) - 1 else None), ["lock"])] + b
+            for j, b in enumerate(finals)]
 
 
 def cd_write_batches(out, prefix, batches):
@@ -3746,10 +3763,11 @@ def cmd_selftest(args):
     ops = [op for b in batches for op, _ in b]
     shard = {t: f"others-{int(i[0], 16) % CD_SHARDS}" for t, i in oid.items()}
     old_ids = {r["test"]: r["_id"] for r in old["others.json"]}
-    # finish from fake answers: each set gets its version (an existing document's + 1, a new one's 1)
-    answers = [{"results": [{"version": 6 if t[0] == "lock" else 8 if t[0] == "build" else
-                             2 if t[0] == "set" and t[2] == oid["A::keep"] else 1 if t[0] == "set" else None}
-                            if t[0] != "delete" else {} for t in tags]} for tags in plan["batches"]]
+    # finish from fake answers: each write gets its version (an existing document's + 1, a new one's 1)
+    def cd_answers(batches_):
+        return [{"results": [{} if op["op"] == "delete" else {"version": op.get("ifVersion", 0) + 1} for op, _ in b]}
+                for b in batches_]
+    answers = cd_answers(batches)
     fin = [op for b in cd_finish(plan, answers, now + 60) for op, _ in b]
     fin_by = {op["path"]: op for op in fin}
     def cd_exit(fn):
@@ -3758,6 +3776,9 @@ def cmd_selftest(args):
         except SystemExit as ex:
             return str(ex)
         return None
+    free = {"holder": "", "at": cd_iso(now - 60), "expires": cd_iso(now - 60)}
+    held_b = cd_plan(cd_meta, cd_rows([], [(f"T::{i}", {}) for i in range(120)], []), "c1", "b1", "r", "w",
+                     *cd_synced(cd_rows([], [], []), lock=free), now)[0]
     many = cd_rows([], [(f"T::{i}", {"notes": "x" * 2000}) for i in range(120)], [])
     tiny = cd_rows([], [(f"T::{i}", {}) for i in range(120)], [])
     empty = cd_synced(cd_rows([], [], []))
@@ -3773,14 +3794,22 @@ def cmd_selftest(args):
                                for i in range(CD_MAX_DOCS)})
     bad_h = {n: [dict(r) for r in rs] for n, rs in new.items()}
     bad_h["others.json"][0]["status"] = "edited"
+    big_b, big_plan = cd_plan(cd_meta, tiny, "c1", "b1", "r", "w", *empty, now)
+    big_plan["index"] = {c: {hashlib.sha1(f"{c}{i}".encode()).hexdigest()[:16]: ["0" * 12, 99] for i in range(800)}
+                         for c in CD_COLLECTIONS}
+    big_fin = cd_finish(big_plan, cd_answers(big_b), now)
     def fin_err(k, code):
         a = [dict(x) for x in answers]
         a[k - 1] = {"error": {"code": code, "message": "m"}}
         return cd_exit(lambda: cd_finish(plan, a, now))
     board_ops = {
-        "lock then build publishing first": [op["path"] for op in ops[:2]] == ["data/cd/sync/lock", "data/cd/build/current"]
-                                            and "ifVersion" not in ops[0] and ops[1]["ifVersion"] == 7
-                                            and ops[1]["data"]["state"] == "publishing",
+        "lock then build publishing, alone in batch 1": [op["path"] for op, _ in batches[0]]
+                                                         == ["data/cd/sync/lock", "data/cd/build/current"]
+                                                         and "ifVersion" not in ops[0] and ops[1]["ifVersion"] == 7
+                                                         and ops[1]["data"]["state"] == "publishing",
+        "later batches open with the lock update at the expected version": [b[0][0] for b in held_b[1:]] == [
+            {"op": "update", "path": "data/cd/sync/lock", "ifVersion": 6 + k, "data": {"holder": "w"}}
+            for k in range(len(held_b) - 1)] and len(held_b) == 4 and held_b[0][0][0]["ifVersion"] == 5,
         "lock: holder, at, expires 15 minutes later": ops[0]["data"] == {"holder": "sess-1", "at": cd_iso(now),
                                                                         "expires": cd_iso(now + 900)},
         "build fields": {k: ops[1]["data"].get(k) for k in ("commit", "built", "dirty", "branch", "writer", "shards",
@@ -3802,12 +3831,12 @@ def cmd_selftest(args):
                     and "ifVersion" not in op for op in ops),
         "unchanged rows and cards: no op": not any(op["path"].endswith(i) for op in ops for i in
                                                    (old_ids["B::same"], new["groups.json"][0]["_id"])),
-        "row ops only for the diff": len(ops) == 2 + 5,
+        "row ops only for the diff": [len(b) for b in batches] == [2, 1 + 5],
         "shard: first hex digit mod 4": all(cd_collection("others.json", i) == f"others-{int(i[0], 16) % 4}"
                                             for i in ("0a", "5b", "ff", "c0")),
-        "calls: 50 ops at most": [len(b) for b in tiny_b] == [50, 50, 22],
+        "calls: 50 ops at most": [len(b) for b in tiny_b] == [2, 50, 50, 23],
         "calls: 60 000 bytes at most": all(cd_batch_bytes(b) <= CD_BATCH_BYTES for b in many_b) and len(many_b) > 3
-                                       and sum(len(b) for b in many_b) == 122,
+                                       and sum(len(b) for b in many_b) == 2 + 120 + len(many_b) - 1,
         "same build, same rows: nothing to write": cd_plan(cd_meta, new, "c1", "b1", "r", "w",
                                                            *cd_synced(new, commit="c1", built="b1"), now) is None,
         "same rows, new build: lock and build only": [len(b) for b in cd_plan(cd_meta, new, "c1", "b1", "r", "w",
@@ -3842,10 +3871,16 @@ def cmd_selftest(args):
             and cd_index_decode(fin_by[f"data/cd/sync/index-{shard['B::add']}"]["data"]["rows"]).get(oid["B::add"], ("", 0))[1] == 1
             and all(gone_id not in op["data"]["rows"] for op in fin if "/index-" in op["path"])
             and all(op["ifVersion"] == 3 for op in fin if "/index-" in op["path"]),
-        "finish: build done, then the lock released, with the answers' versions":
-            [op["path"] for op in fin[-2:]] == ["data/cd/build/current", "data/cd/sync/lock"]
-            and fin[-2]["ifVersion"] == 8 and fin[-2]["data"]["state"] == "done" and fin[-2]["data"]["commit"] == "c1"
-            and fin[-1]["ifVersion"] == 6 and fin[-1]["data"]["holder"] == "",
+        "finish: lock released first, build done last, with the answers' versions":
+            fin[0] == {"op": "update", "path": "data/cd/sync/lock", "ifVersion": 2,
+                       "data": {"holder": "", "at": cd_iso(now + 60), "expires": cd_iso(now + 60)}}
+            and fin[-1]["path"] == "data/cd/build/current" and fin[-1]["ifVersion"] == 8
+            and fin[-1]["data"]["state"] == "done" and fin[-1]["data"]["commit"] == "c1",
+        "finish: several final calls, each opens with the lock, the last releases it": len(big_fin) > 1
+            and [b[0][0] for b in big_fin] == [cd_lock_write("w", 4 + j, cd_iso(now) if j == len(big_fin) - 1 else None)
+                                               for j in range(len(big_fin))]
+            and big_fin[-1][-1][0]["path"] == "data/cd/build/current"
+            and all(cd_batch_bytes(b) <= CD_BATCH_BYTES for b in big_fin),
         "finish: missing answer": "no answer for batch 1" in (cd_exit(lambda: cd_finish(plan, [None], now)) or ""),
         "finish: batch 1 refused, plan again": "plan` again" in (fin_err(1, "version_mismatch") or ""),
         "finish: transient refusal, send again": "send batch-01.json again" in (fin_err(1, "resource_exhausted") or ""),
@@ -3889,7 +3924,7 @@ def cmd_selftest(args):
             cmd_board_ops(argparse.Namespace(step="finish", out=out_))
             board_ops["files: batch-NN.json are op arrays, final-NN.json written"] = (
                 jload(os.path.join(out_, "batch-01.json"))[0]["path"] == "data/cd/sync/lock"
-                and jload(os.path.join(out_, "final-01.json"))[-1]["path"] == "data/cd/sync/lock")
+                and jload(os.path.join(out_, "final-01.json"))[0]["path"] == "data/cd/sync/lock")
             with open(os.path.join(fx, "page.txt"), "w") as f:
                 f.write('{"count":100,"nextCursor":"abc"}\n')
             board_ops["files: one page of a db_list is refused"] = "limit: 1000" in (cd_exit(

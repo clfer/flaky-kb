@@ -1435,13 +1435,15 @@
   const CS_MAX = 900; // a store dataset reads 1 000 documents: a writer leaves at most 900 in one collection
   const CS_LOCK_MS = 15 * 60000;
   const CS_PAR = 8; // parallel row writes, measured: 1 040 rows in 47 s
+  const CS_WAVE = 100; // row writes between two reads of the lock
+  const CS_LOCK_WAIT = 3000; // a page write carries no ifVersion: wait, then read the lock back
   const csStr = (v) => (v == null ? '' : String(v));
   const csSleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const csIso = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
   const csNow = () => csIso(new Date());
   const csDs = (col) => 'cd-' + col;
   const S = { edit: false, owner: false, uid: '', files: {}, picked: null, check: null, db: null, busy: false, log: [] };
-  // One lease holder per page view: a lease outlives its release by up to its ttl, and the same holder may take it again.
+  // One lock holder per page view, so two views of one user stay apart.
   const CS_HOLDER = 'page:' + Math.random().toString(36).slice(2, 10);
 
   const csLog = (line) => { S.log.push(new Date().toISOString().slice(11, 19) + ' ' + line); dash.draw('cd-set-log'); };
@@ -1562,26 +1564,32 @@
     await Promise.all(Array.from({ length: Math.min(CS_PAR, items.length) }, async () => { while (i < items.length) await fn(items[i++]); }));
   };
 
-  // The lock: {holder, at, expires}. Another writer may take it once expires is past; a short lease keeps two pages apart.
+  // The lock: {holder, at, expires}, the one lock of the page and board-ops; a writer may take it when holder is empty or
+  // expires is past. Page writes carry no ifVersion: write it, wait, read it back; hold() reads it again between write waves.
   const csLock = async (db) => {
     const ref = db.doc('data/cd/sync/lock');
     const s = await ref.get(), d = s.exists ? s.data() : {};
     if (d.holder && Date.parse(d.expires) > Date.now()) throw new Error(`locked by ${d.holder} until ${d.expires}`);
     const holder = CS_HOLDER + ':' + S.uid;
     const at = new Date();
-    const r = await ref.acquire({ holder, ttlMs: 20000, data: { holder, at: csIso(at), expires: csIso(new Date(at.getTime() + CS_LOCK_MS)) } });
-    if (!r.acquired) throw new Error('another page holds the lock until ' + r.expiresAt);
-    const s2 = await ref.get();
-    if (!s2.exists || s2.data().holder !== holder) throw new Error('another writer took the lock');
-    const timer = setInterval(() => { ref.acquire({ holder, ttlMs: 20000 }).catch(() => {}); }, 8000);
-    return { holder, release: async () => { clearInterval(timer); const t = csNow(); await csTry(() => ref.update({ holder: '', at: t, expires: t })); } };
+    await csTry(() => ref.set({ holder, at: csIso(at), expires: csIso(new Date(at.getTime() + CS_LOCK_MS)) }));
+    const mine = async () => { const x = await ref.get(); return x.exists && x.data().holder === holder; };
+    const hold = async () => { if (!(await mine())) throw new Error('another writer took the lock'); };
+    await csSleep(CS_LOCK_WAIT);
+    await hold();
+    return { holder, hold, release: async () => {
+      if (!(await mine())) return false;
+      const t = csNow();
+      await csTry(() => ref.set({ holder: '', at: t, expires: t }));
+      return true;
+    } };
   };
 
   // Writes rows: ops of {kind: create|write|delete, col, id, h, data, v}; idx (per collection) follows each landed op.
-  const csRows = async (db, ops, idx) => {
+  const csRows = async (db, ops, idx, lock) => {
     let done = 0, failed = 0, firstErr = '';
     const t0 = performance.now();
-    await csPool(ops, async (op) => {
+    const one = async (op) => {
       const ref = db.doc(`data/cd/${op.col}/${op.id}`);
       try {
         if (op.kind === 'delete') {
@@ -1593,7 +1601,8 @@
         }
       } catch (e) { failed++; if (!firstErr) firstErr = csStr(e && (e.code || e.message)); }
       if (++done % 100 === 0) csLog(`${done} of ${ops.length} row writes, ${Math.round((performance.now() - t0) / 1000)} s`);
-    });
+    };
+    for (let w = 0; w < ops.length; w += CS_WAVE) { await lock.hold(); await csPool(ops.slice(w, w + CS_WAVE), one); }
     csLog(`Row writes: ${ops.length - failed} done, ${failed} failed${firstErr ? ' (' + firstErr + ')' : ''}, ${Math.round((performance.now() - t0) / 1000)} s.`);
     return failed;
   };
@@ -1618,7 +1627,8 @@
   };
 
   // One write run. mode: init (owner, first time), update (diff against the index), reinit (picked files),
-  // reinit-att (the attached files). Lock first, then build publishing, rows, index, build done, lock release.
+  // reinit-att (the attached files). Lock first, then build publishing, rows, index, build done, lock release; the lock is
+  // read again before each write wave.
   const csRun = async (mode) => {
     if (S.busy) return;
     S.busy = true; S.log = []; csButtons();
@@ -1657,9 +1667,11 @@
           replaced = {};
           for (const n of CS_FILES) { const s = await db.doc('datasets/' + n).get(); const u = s.exists && s.data().source ? csStr(s.data().source.url) : ''; if (u) replaced[n] = u; }
         }
+        await lock.hold();
         await csTry(() => fref.set(Object.assign({ commit: chk.commit, built: chk.build.built, urls, at: csNow(), by: writer }, replaced ? { replaced } : {})));
         csLog('Attached files recorded in data/cd/sync/files' + (replaced ? ' (the replaced urls under replaced)' : '') + '.');
       }
+      await lock.hold();
       await csTry(() => (prev ? bref.update({ state: 'publishing', writer, at: csNow() }) : bref.set({ state: 'publishing', writer, at: csNow(), shards: CS_SHARDS })));
       csLog('Build state: publishing.');
       const idx = new Map();
@@ -1681,6 +1693,7 @@
         const cols = new Set(CS_COLS);
         for (let k = CS_SHARDS; k < (Number(prev && prev.shards) || 0); k++) cols.add('others-' + k);
         for (const c of cols) {
+          await lock.hold();
           for (let pass = 0; pass < 30; pass++) {
             const snap = await db.collection('data/cd/' + c).limit(1000).get();
             if (snap.empty) break;
@@ -1691,7 +1704,8 @@
         csLog('Row documents and index deleted.');
         for (const c of CS_COLS) { idx.set(c, new Map()); for (const [id, r] of chk.target.get(c)) ops.push({ kind: 'create', col: c, id, h: r.h, data: r.data }); }
       }
-      const failed = await csRows(db, ops, idx);
+      const failed = await csRows(db, ops, idx, lock);
+      await lock.hold();
       for (const c of CS_COLS) {
         const m = idx.get(c);
         await csTry(() => db.doc('data/cd/sync/index-' + c).set({ format: 1, collection: c, count: m.size, rows: csIdxText(m), at: csNow(), writer }));
@@ -1700,10 +1714,12 @@
       if (failed) {
         csLog(`Build left in state publishing: ${failed} row writes failed. Re-initialise once the cause is fixed.`);
       } else {
+        await lock.hold();
         await csTry(() => bref.set(Object.assign({ state: 'done', writer, at: csNow() }, chk.build)));
         csLog('Build state: done (commit ' + chk.commit.slice(0, 12) + ').');
       }
       if (mode === 'init') {
+        await lock.hold();
         for (const n of CS_FILES) {
           const ref = db.doc('datasets/' + n), s = await ref.get();
           if (s.exists && s.data().source && s.data().source.kind === 'file') { await csTry(() => ref.delete()); csLog(`File dataset ${n} deleted.`); }
@@ -1712,7 +1728,7 @@
     } catch (e) {
       csLog('Stopped: ' + csStr(e && (e.message || e.code)) + '.');
     } finally {
-      if (lock) { try { await lock.release(); csLog('Lock released.'); } catch (e) { csLog('Lock not released: ' + csStr(e && (e.code || e.message)) + '; it expires by itself.'); } }
+      if (lock) { try { csLog((await lock.release()) ? 'Lock released.' : 'Lock not released: another writer holds it.'); } catch (e) { csLog('Lock not released: ' + csStr(e && (e.code || e.message)) + '; it expires by itself.'); } }
       S.busy = false;
       await csReadDb();
       csButtons();
