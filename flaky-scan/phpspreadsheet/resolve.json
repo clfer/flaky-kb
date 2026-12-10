@@ -1,7 +1,7 @@
 [
  {
   "branch": "kemo:streaming-writer",
-  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102353006940/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102353006940/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102353006940,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "kemo:streaming-writer",
-  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354116590/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354116590/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102354116590,
   "lines": [
@@ -27,7 +27,7 @@
  },
  {
   "branch": "kemo:streaming-writer",
-  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354586224/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102354586224/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102354586224,
   "lines": [
@@ -40,7 +40,7 @@
  },
  {
   "branch": "n3crosis:fix/ole-cfb-root-conformance",
-  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759884/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759884/logs failed: gh: Server Error (HTTP 410)",
   "job": "phpcs",
   "job_id": 102723759884,
   "lines": [
@@ -53,7 +53,7 @@
  },
  {
   "branch": "n3crosis:fix/ole-cfb-root-conformance",
-  "fetch": "gh api repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759965/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/PHPOffice/PhpSpreadsheet/actions/jobs/102723759965/logs failed: gh: Server Error (HTTP 410)",
   "job": "php-cs-fixer",
   "job_id": 102723759965,
   "lines": [
@@ -710,6 +710,105 @@
   "lines": [],
   "log_host": null,
   "run_id": 46683620277,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "Syed-Shehroz-Sohail:fix/html-locale-utf8",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 145094002354,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47348383884,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "Syed-Shehroz-Sohail:fix/html-locale-utf8",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 145146860495,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47363458186,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "Syed-Shehroz-Sohail:fix/html-locale-utf8",
+  "fetch": "gh api ok",
+  "job": "phpcs",
+  "job_id": 145146860517,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47363458186,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "viftode4:fix-ole-header-count-hang",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 146513013652,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47785032358,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "viftode4:fix-ole-header-count-hang",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 146514581735,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47785488184,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "viftode4:fix-xlsx-theme-missing-clrscheme",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 146515537702,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47785787437,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "viftode4:fix-ods-empty-part-and-bad-date",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 146516719827,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47786141737,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "viftode4:fix-xmlscanner-bad-encoding",
+  "fetch": "gh api ok",
+  "job": "php-cs-fixer",
+  "job_id": 146518017550,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47786533722,
+  "source": "full log",
+  "workflow": "main.yml"
+ },
+ {
+  "branch": "viftode4:fix-xls-negative-offset",
+  "fetch": "gh api ok",
+  "job": "phpstan",
+  "job_id": 146531098239,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47790447233,
   "source": "full log",
   "workflow": "main.yml"
  }

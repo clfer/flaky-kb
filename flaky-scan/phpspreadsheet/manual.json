@@ -2,12 +2,14 @@
  "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\Web\\ServerTest::testAll#571d370c": {
   "cause": "pss-webserver-test-no-readiness",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Windows merge_group: file_get_contents localhost:8080 connection refused (built-in PHP server not up yet); 2 commits a month apart (jobs 126394974678, 145847356404).",
   "status": "triaged"
  },
  "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\Web\\WebServiceTest::testWEBSERVICE@5#aace950a": {
   "cause": "pss-webservice-live-example-com",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Network: WEBSERVICE fetches example.com, got #VALUE!; same sha 82b8b04c75 run attempt 2 green (job 108558136733).",
   "status": "triaged"
  },
@@ -100,6 +102,7 @@
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlImage2Test::testCanInsertImageGoodProtocolAllowedNoWhitelist#b779733e": {
   "cause": "pss-reader-readthedocs-images",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Network: HTML reader downloads external images from readthedocs, 1 of 2 loaded; same sha 141a082132 run attempt 2 green (job 108741705708).",
   "status": "triaged"
  },
@@ -194,6 +197,7 @@
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Xlsx\\URLImageTest::testURLImageSourceAllowedFlag#b779733e": {
   "cause": "pss-reader-readthedocs-images",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Network: test loads image from phpspreadsheet.readthedocs.io, 0 of 1; same sha 2ad3b70018 run attempt 2 green (job 105257740725).",
   "status": "triaged"
  },
