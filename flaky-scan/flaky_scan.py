@@ -3068,8 +3068,9 @@ def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
 def cd_finish(plan, answers, now):
     """The last db_write calls: the index documents of the collections written, build `done`, the lock released.
     `answers`: the db_write answer of each batch of the plan, in order (None when missing); {"landed": true} for a
-    call answered with a transient error whose resend was refused with version_mismatch: its first send was written
-    (a db_write is all or nothing, and every call holds a write it makes stale), with the versions its tags predict."""
+    call answered with a transient error whose resend was refused with version_mismatch while the lock still names
+    the writer: its first send was written (a db_write is all or nothing, and every call holds a write it makes stale),
+    with the versions its tags predict."""
     idx = {c: {i: tuple(hv) for i, hv in ix.items()} for c, ix in plan["index"].items()}
     changed, lock_v, build_v = set(), None, None
     for k, (tags, ans) in enumerate(zip(plan["batches"], answers), 1):
@@ -3084,9 +3085,12 @@ def cd_finish(plan, answers, now):
             if code in CD_TRANSIENT:
                 sys.exit(f"board-ops: batch {k} answered {code}: it may have been written. Send batch-{k:02d}.json once "
                          f"more (after a minute for resource_exhausted): an answer with results goes to "
-                         f"answer-{k:02d}.json; a refusal with version_mismatch means the first send was written: save "
-                         f"{{\"landed\": true}} as answer-{k:02d}.json; {code} again: send it once more later. Then run "
-                         "`board-ops finish` again")
+                         f"answer-{k:02d}.json; a refusal with version_mismatch: db_get {CD_ROOT}/sync/lock; holder "
+                         f"{plan['writer']}: the first send was written, save {{\"landed\": true}} as answer-{k:02d}.json; "
+                         f"another holder took the lock in between (its lock write raises the version as the first send "
+                         f"would): send nothing more, do not run finish, and write in the handover that batch {k} may or "
+                         f"may not have been written, so the next publication may be refused and need you to {CD_REINIT}; "
+                         f"{code} again: send it once more later. Then run `board-ops finish` again")
             if k == 1:
                 sys.exit(f"board-ops: batch 1 was refused ({code}: {err.get('message', '')}); nothing was written: "
                          "list data/cd/sync and data/cd/build again and run `board-ops plan` again")
