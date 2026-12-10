@@ -31,9 +31,6 @@
  "source": "mcp",
  "until": "2026-12-10",
  "workflows": [
-  "integration-tests.yml",
-  "main.yml",
-  "unit-tests.yml",
-  "windows.yml"
+  "main.yml"
  ]
 }
