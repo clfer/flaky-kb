@@ -771,7 +771,7 @@ def parse_phpunit(lines, comps, opts):
             out.append((i, {"key": key, "kind": kind, "section": section,
                             "excerpt": detail[:200], "component": component}))
             continue
-        m = FATAL.search(line)
+        m = FATAL.search(line) if "Fatal error:" in line else None  # the regex needs it; `in` costs far less than the search
         if m and not line.startswith("PHP Fatal"):
             msg = re.sub(r" in [A-Z]:\\\S+| in /\S+", "", m.group(1)).strip()
             src = re.search(r"src[\\/]Symfony[\\/][\w\\/]+\.php", m.group(1))
@@ -779,9 +779,12 @@ def parse_phpunit(lines, comps, opts):
             out.append((i, {"key": key, "kind": "fatal", "section": "fatal",
                             "excerpt": msg[:200], "component": component}))
             continue
-        if INFRA.search(line):  # owned by parse_infra (kept here so such a line is not read as a PHPUnit line)
+        phpunit_error = line.strip() == "An error occurred inside PHPUnit."
+        m = None if phpunit_error else TIMEOUT_COMPONENT.match(line)
+        # an INFRA line is owned by parse_infra; searched only here, where it would become a record, as INFRA is costly
+        if (phpunit_error or m) and INFRA.search(line):
             continue
-        if line.strip() == "An error occurred inside PHPUnit.":
+        if phpunit_error:
             msg = next((x.strip() for x in lines[i + 1:i + 4] if x.startswith("Message:")), "Message: ?")
             obj = next((re.search(r"Object\(([\w\\]+Test)\)", x) for x in lines[i + 1:i + 40]
                         if re.search(r"Object\(([\w\\]+Test)\)", x)), None)
@@ -791,7 +794,6 @@ def parse_phpunit(lines, comps, opts):
             out.append((i, {"key": key, "kind": "phpunit-error", "section": "phpunit-error",
                             "excerpt": msg[:200], "component": component}))
             continue
-        m = TIMEOUT_COMPONENT.match(line)
         if m:
             comp = m.group(1).replace("\\", "/")
             out.append((i, {"key": f"TIMEOUT {comp}", "kind": "timeout", "section": "timeout",
@@ -3722,6 +3724,36 @@ def cmd_selftest(args):
     if not all(pk.values()):
         failed.append("parse_cache_key")
         print(f"FAIL parse_cache_key: {[k for k, v in pk.items() if not v]}", file=sys.stderr)
+    # parse prefilter: FATAL searched only on lines holding "Fatal error:", INFRA once per distinct line (parse_infra),
+    # same records
+    class Counted:
+        def __init__(self, rx):
+            self.rx, self.n = rx, 0
+
+        def search(self, line):
+            self.n += 1
+            return self.rx.search(line)
+    real_fatal, real_infra = FATAL, INFRA
+    body = [f"  {'.' * 40} {k:4d} / 300 Foo\\T{k}Test::test{k % 50}" for k in range(300)] + [
+        "PHP Fatal error:  Allowed memory size exhausted", "Fatal error: Uncaught Error in /src/Symfony/A/B.php:3",
+        "x.zip is a corrupted zip archive", "Timeout src/Symfony/Component/Process", "There was 1 failure:", "",
+        "1) Foo\\BarTest::testBaz", "boom"]
+    globals().update(FATAL=Counted(real_fatal), INFRA=Counted(real_infra))
+    try:
+        got = parse_lines(list(body))[0]
+        calls = (FATAL.n, INFRA.n)
+    finally:
+        globals().update(FATAL=real_fatal, INFRA=real_infra)
+    pf = {
+        "FATAL searched on the 2 fatal lines only": calls[0] == 2,
+        "INFRA searched once per distinct line, plus the Timeout record candidate": calls[1] == len(set(body)) + 1,
+        "same records": got == parse_lines(list(body))[0] and sorted(r["kind"] for r in got) == ["fatal", "test", "timeout"],
+    }
+    cases = dict(cases, parse_prefilter=None)
+    if not all(pf.values()):
+        failed.append("parse_prefilter")
+        print(f"FAIL parse_prefilter: {[k for k, v in pf.items() if not v]}; calls {calls}, kinds {[r['kind'] for r in got]}",
+              file=sys.stderr)
     # resolve without --full-logs: annotations come from cache/annotations/ on the next run (an error is not cached),
     # unless --refetch; the stored log is grepped in one streamed pass, as grep_lines on the whole text
     def fake_gh_ann(*argv, raw=False):
