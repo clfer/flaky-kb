@@ -20,5 +20,71 @@
   "run_id": 44774489806,
   "source": "full log",
   "workflow": "ci.yml"
+ },
+ {
+  "branch": "fix-stream-handler-content-coding-case-8.6",
+  "fetch": "gh api ok",
+  "job": "Build on Windows (8.4)",
+  "job_id": 145958722670,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47610465206,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "guzzle:fix-curl-tunnel-request-replay-8.6",
+  "fetch": "gh api ok",
+  "job": "Build on Windows (8.0)",
+  "job_id": 146216657390,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47692090537,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "response-header-line-parsing-8.6",
+  "fetch": "gh api ok",
+  "job": "Build on Windows (8.0)",
+  "job_id": 146367525738,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47739605519,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "guzzle:classify-curl-cut-off-responses-8.7",
+  "fetch": "gh api ok",
+  "job": "Build lowest version",
+  "job_id": 146968852941,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47916816773,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "guzzle:redact-stream-request-body-in-traces-8.7",
+  "fetch": "gh api ok",
+  "job": "Build on Windows (8.6)",
+  "job_id": 147707334298,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48131148855,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "stop-keeping-earlier-curl-responses-8.7",
+  "fetch": "gh api ok",
+  "job": "Build on Windows (8.6)",
+  "job_id": 148030365593,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48223803345,
+  "source": "full log",
+  "workflow": "ci.yml"
  }
 ]

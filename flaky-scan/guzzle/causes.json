@@ -31,6 +31,16 @@
   "mechanism": "Test enqueues two 103 responses then a 3000 ms stall with TIMEOUT 0.5; on one Windows 8.5 run the handler did not raise ResponseTimeoutException (line 6479). Exact mechanism not isolated (timing/stream-select margin on Windows).",
   "title": "StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse returns instead of timing out on Windows"
  },
+ "guzzle-setcookie-maxage-second-boundary": {
+  "board": "",
+  "evidence": [
+   "re-scan triage 2026-12-10: job of run on a280012f (PR branch stop-reusing-connections-after-early-success-7.18, Build (8.5)): 1796866421 vs 1796866420; the same sha passed on re-run",
+   "8.x fixed it with before/after bounds in #3900 (Stabilize cookie expiry tests, 39d891da3e, 2026-07-17); 7.18 still has the single time() read"
+  ],
+  "fix_idea": "Backport the before/after bounds of #3900 to the 7.x test",
+  "mechanism": "The test takes time() then builds SetCookie, whose constructor computes Expires from its own time() call: across a second boundary Expires is one second later than the expected value",
+  "title": "SetCookieTest::testAddsExpiresBasedOnMaxAge reads time() before the constructor reads it again"
+ },
  "guzzle-tls-chunked-handshake-timeout": {
   "board": "",
   "evidence": [

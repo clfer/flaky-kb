@@ -1,4 +1,10 @@
 {
+ "GuzzleHttp\\Tests\\Cookie\\SetCookieTest::testAddsExpiresBasedOnMaxAge#9f59d95f": {
+  "cause": "guzzle-setcookie-maxage-second-boundary",
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: one-second boundary between the test's time() and the constructor's, green on re-run of the same sha; fixed on 8.x by #3900, not on 7.x",
+  "status": "triaged"
+ },
  "GuzzleHttp\\Tests\\Handler\\CurlFactoryTest::testEmitsProgressToFunction#f36fbbd5": {
   "cause": "guzzle-ci-test-server-no-readiness",
   "classification_override": "flaky",
@@ -45,12 +51,14 @@
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testDoesNotTransferANonPrintableAsciiUriHost#263da791": {
   "cause": "guzzle-handler-server-queue-leftover",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Shared test-server state: leftover received request in Server (expected empty array); PR run attempt 2 on fe84311902 passed (job 146933703837).",
   "status": "triaged"
  },
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testSendsRequest#ff17c858": {
   "cause": "guzzle-handler-server-queue-leftover",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Shared test-server state: node test server answered 500 instead of 200 (leftover/queue state); re-run passed on c6643f800d (job 136327224637).",
   "status": "triaged"
  },
@@ -73,6 +81,7 @@
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testReadsStreamedChunkedTlsBodyAsItArrives#0a0e801e": {
   "cause": "guzzle-tls-chunked-handshake-timeout",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: fopen SSL handshake timed out against local TLS test server on shared runner; push run of same sha c46054fa74 green (job 147708382662).",
   "status": "triaged"
  },
@@ -103,6 +112,7 @@
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse#7bbd312f": {
   "cause": "guzzle-interim-response-timeout-margin",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: one Windows 8.5 failure (run 47607636920, pull_request) on 9d3290ceed; the push run 47607634058 of the same sha has Windows 8.5 green, so same code failed then passed. Wall-clock 0.5s TIMEOUT vs raw 103 Early Hints then 3000ms stall on a Windows runner (same timing-margin family as gz-01 header-deadline tests); exact mechanism not isolated\n2026-12-10: triage 2026-12-10: Windows 8.5 timing margin (0.5s timeout vs 3s stall); push run of same sha 9d3290ceed green, PR run failed (job 145949793367).",
   "status": "triaged"
  },
