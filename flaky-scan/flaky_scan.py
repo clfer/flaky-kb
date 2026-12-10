@@ -11,7 +11,8 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   ingest-mcp   GitHub MCP JSON dumps -> same cache             (for agents that only have MCP tools)
   parse        cache/logs -> failures.jsonl + runs.jsonl       (pure, offline; keeps records of jobs not in cache;
                                                                never reads the backlog; --strict drops the records
-                                                               a cached full log no longer gives)
+                                                               a cached full log no longer gives; incremental:
+                                                               cache/parse/ keeps each job's records, --full)
   classify     failures.jsonl + manual.json -> out/backlog.json + out/STAMP   (offline; --repo checks fixes)
   link         `gh api search/issues` -> manual.json links (cached in ../.cache/search/<owner>_<repo>/)
   report       out/backlog.json -> out/BACKLOG.md              (pure, offline)
@@ -412,6 +413,23 @@ def read_log(args, job_id):
         return f.read()
 
 
+def log_lines(args, job_id):
+    """The cleaned lines of a cached log, split as parse_log(read_log(...)) splits them, but read as a stream: no copy
+    of the whole text, and equal lines share one string (a runaway log of pr/ repeats 833 distinct lines 11 million
+    times: 5.5 GB as text and lists, ~0.2 GB this way)."""
+    path = log_file(args, job_id)
+    if not path:
+        return []
+    opener = gzip.open if path.endswith(".gz") else open
+    seen, out = {}, []
+    with opener(path, "rt", encoding="utf-8", errors="replace") as f:
+        for raw in f:  # universal newlines, as read(); then splitlines() of each piece = splitlines() of the whole
+            for l in raw.splitlines():
+                c = clean(l)
+                out.append(seen.setdefault(c, c))
+    return out
+
+
 def save_job(args, run_id, job_id, name, content, original_lines=None, full=False):
     """Store a job log (gzip); keep the longest copy if one already exists. full: the content is the whole job log
     (`gh api …/logs` or its signed URL, by collect and resolve), recorded as `"full": true` in the job meta so that
@@ -681,14 +699,19 @@ def cmd_ingest_mcp(args):
 def track_components(lines):
     """Component in effect at each line: PHPUnit `Testing src/…` / `Configuration: …/src/X/phpunit…`,
     or a pnpm recursive-run header `##[group]@pkg@ver : script src/X/assets`."""
-    comps, component = [], None
+    comps, component, quiet = [], None, set()  # quiet: lines that set no component (most lines; memoized)
     for line in lines:
+        if line in quiet:
+            comps.append(component)
+            continue
         m = re.match(r"^Testing (src[\\/]\S+)", line) or re.search(r"Configuration: .*?(src[\\/][\w\\/]+?)[\\/]phpunit", line)
         if m:
             component = m.group(1).replace("\\", "/")
-        m = PNPM_GROUP.match(line)
-        if m:
-            component = m.group(1).rstrip("/")
+        m2 = PNPM_GROUP.match(line)
+        if m2:
+            component = m2.group(1).rstrip("/")
+        if not m and not m2:
+            quiet.add(line)
         comps.append(component)
     return comps
 
@@ -696,7 +719,10 @@ def track_components(lines):
 def parse_phpunit(lines, comps, opts):
     """PHPUnit result sections, fatals, `An error occurred inside PHPUnit.`, simple-phpunit `Timeout src/…`."""
     out, section = [], None
+    quiet = set()  # lines that match none of the patterns below: nothing to do whatever the state (memoized)
     for i, line in enumerate(lines):
+        if line in quiet:
+            continue
         component = comps[i]
         if PNPM_GROUP.match(line):
             continue
@@ -704,7 +730,7 @@ def parse_phpunit(lines, comps, opts):
         if s:
             section = re.sub(r"s$", "", s.group(1)).replace("risky test", "risky")
             continue
-        m = NUMBERED.match(line)
+        m = numbered = NUMBERED.match(line)
         if m and section:
             if section in IGNORED_SECTIONS:
                 continue
@@ -758,6 +784,8 @@ def parse_phpunit(lines, comps, opts):
             comp = m.group(1).replace("\\", "/")
             out.append((i, {"key": f"TIMEOUT {comp}", "kind": "timeout", "section": "timeout",
                             "excerpt": line[:200], "component": comp}))
+        elif not numbered:  # a numbered line may count once a section starts: never quiet
+            quiet.add(line)
     return out
 
 
@@ -915,13 +943,17 @@ def parse_failed_step(lines, comps, opts):
 
 def parse_infra(lines, comps, opts):
     """CI infrastructure (INFRA_KEYS + scan.json infra): kind `infra`, one record per key."""
-    out = []
+    out, quiet = [], set()
     for i, line in enumerate(lines):
-        if INFRA.search(line) and not SECTION.match(line):
-            key = next(k for pat, k in INFRA_KEYS if re.search(pat, line))
-            if not any(r["key"] == key for _, r in out):
-                out.append((i, {"key": key, "kind": "infra", "section": "infra",
-                                "excerpt": scrub(line.strip())[:200], "component": comps[i]}))
+        if line in quiet:
+            continue
+        if not INFRA.search(line) or SECTION.match(line):
+            quiet.add(line)
+            continue
+        key = next(k for pat, k in INFRA_KEYS if re.search(pat, line))
+        if not any(r["key"] == key for _, r in out):
+            out.append((i, {"key": key, "kind": "infra", "section": "infra",
+                            "excerpt": scrub(line.strip())[:200], "component": comps[i]}))
     return out
 
 
@@ -976,8 +1008,12 @@ def merge_records(pairs):
 
 
 def parse_log(text):
-    """Return list of failure dicts found in one job log (order of appearance)."""
-    lines = [clean(l) for l in text.splitlines()]
+    """Return list of failure dicts found in one job log (order of appearance), and its cleaned lines."""
+    return parse_lines([clean(l) for l in text.splitlines()])
+
+
+def parse_lines(lines):
+    """parse_log on lines already cleaned (log_lines reads them from the cache as a stream)."""
     comps = track_components(lines)
     names = enabled_parsers()
     pairs = []
@@ -1060,10 +1096,54 @@ def resolve_cut_names(args, recs, old):
             r["key"] = found[0]
 
 
+def job_records(args, job):
+    """The records one cached job log gives, before the run fields are added: parse_lines, else one UNATTRIBUTED
+    record (from the log's last lines), each key + kind once. Depends only on the log, the job meta, the scan.json
+    parser block and this script: what the parse cache (parse_cache_key) keeps."""
+    failures, lines = parse_lines(log_lines(args, job["id"]))
+    if not failures:
+        end = next((k for k, l in enumerate(lines) if "Process completed with exit code" in l), len(lines))
+        tail = [l for l in lines[:end] if l.strip() and not l.startswith("##[")][-3:]
+        reason = "log head truncated" if job.get("truncated") else "no numbered failure in log"
+        hint = next((l for l in reversed(lines) if re.search(r"Remaining (direct|indirect) deprecation|Unsilenced", l)), "")
+        failures = [{"key": f"UNATTRIBUTED {short_job(job['name'])}", "kind": "unattributed", "section": reason,
+                     "excerpt": (hint or " | ".join(tail))[:200], "component": None}]
+    out, seen = [], set()
+    for f_ in failures:
+        ident = (f_["key"], f_["kind"])
+        if ident in seen:  # PHPUnit repeats the same deprecation N times per job
+            continue
+        seen.add(ident)
+        f_.pop("raw", None)  # cmd_parse drops it too
+        out.append(f_)
+    return out
+
+
+def parse_cache_key(args, job_id, code_key):
+    """sha1 of what job_records reads: `code_key` (this script + the scan.json parser block), the job meta and the
+    cached log's bytes. The parse cache, cache/parse/<job>.json, is reused only under the same key."""
+    import hashlib
+    h = hashlib.sha1(code_key.encode())
+    for path in (p(args, "cache", "jobs", f"{job_id}.json"), log_file(args, job_id)):
+        h.update(b"\0" + (os.path.basename(path).encode() if path else b"-") + b"\0")
+        if path:
+            with open(path, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+    return h.hexdigest()
+
+
 def cmd_parse(args):
-    """--strict (also rebuild-check --from-cache): a cached full log is the only source of its job's records."""
+    """--strict (also rebuild-check --from-cache): a cached full log is the only source of its job's records.
+    Incremental: a job whose parse_cache_key is unchanged takes its records from cache/parse/ (git-ignored) instead of
+    re-reading its log; --full re-reads every log. The output is the same either way."""
+    import hashlib
     strict = getattr(args, "strict", False)
-    out, cached_jobs, tails = [], set(), set()
+    use_cache = getattr(args, "parse_cache", True)  # rebuild-check --from-cache: neither read nor write it
+    reuse = use_cache and not getattr(args, "full", False)
+    with open(os.path.abspath(__file__), "rb") as f:
+        code_key = hashlib.sha1(f.read() + json.dumps(CFG, sort_keys=True).encode()).hexdigest()
+    out, cached_jobs, tails, reparsed = [], set(), set(), 0
     ledger = load_ledger(args)
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
@@ -1077,27 +1157,26 @@ def cmd_parse(args):
             row = ledger[job["run_id"]]
             run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha", "base") if row.get(k)},
                    "created_at": row.get("date") or "", **{k: v for k, v in run.items() if v}}
-        failures, lines = parse_log(read_log(args, job["id"]))
         base = {"run_id": job["run_id"], "job_id": job["id"], "job": short_job(job["name"]),
                 "branch": run.get("branch", "?"), "workflow": run.get("workflow", "?"),
                 "event": run.get("event", "?"), "sha": run.get("sha", "?"),
                 "date": (run.get("created_at") or "")[:10]}
         if run.get("base"):
             base["base"] = run["base"]
-        if not failures:
-            end = next((k for k, l in enumerate(lines) if "Process completed with exit code" in l), len(lines))
-            tail = [l for l in lines[:end] if l.strip() and not l.startswith("##[")][-3:]
-            reason = "log head truncated" if job.get("truncated") else "no numbered failure in log"
-            hint = next((l for l in reversed(lines) if re.search(r"Remaining (direct|indirect) deprecation|Unsilenced", l)), "")
-            failures = [{"key": f"UNATTRIBUTED {base['job']}", "kind": "unattributed", "section": reason,
-                         "excerpt": (hint or " | ".join(tail))[:200], "component": None}]
-        seen = set()
-        for f_ in failures:
-            ident = (f_["key"], f_["kind"])
-            if ident in seen:  # PHPUnit repeats the same deprecation N times per job
-                continue
-            seen.add(ident)
-            out.append({**base, **f_})
+        key = parse_cache_key(args, job["id"], code_key) if use_cache else None
+        hit = jload(p(args, "cache", "parse", f"{job['id']}.json")) if reuse else None
+        if hit and hit.get("key") == key:
+            recs = hit["records"]
+        else:
+            recs = job_records(args, job)
+            reparsed += 1
+            if use_cache:
+                jdump(p(args, "cache", "parse", f"{job['id']}.json"), {"key": key, "records": recs})
+        out += [{**base, **f_} for f_ in recs]
+    if use_cache:  # entries of jobs no longer in cache/jobs
+        for path in glob.glob(p(args, "cache", "parse", "*.json")):
+            if not os.path.basename(path)[:-5].isdigit() or int(os.path.basename(path)[:-5]) not in cached_jobs:
+                os.remove(path)
     # records of jobs whose log is not in this cache (older scans, other agents) are kept, and so are the
     # attributed records of a cached job that now parses as UNATTRIBUTED only (a shorter, tail-only log);
     # strict keeps the latter only where the job's metadata says the cached log is a tail
@@ -1122,7 +1201,9 @@ def cmd_parse(args):
         for r in out:
             f.write(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n")
     write_ledger(args, out, strict)
-    print(f"{len(out)} failure records ({len(cached_jobs)} jobs in cache)", file=sys.stderr)
+    args.reparsed = reparsed
+    print(f"{len(out)} failure records ({len(cached_jobs)} jobs in cache, {reparsed} parsed, "
+          f"{len(cached_jobs) - reparsed} from cache/parse)", file=sys.stderr)
 
 
 def write_ledger(args, recs, strict=False):
@@ -2661,7 +2742,7 @@ def rebuild_diff(src, from_cache=False):
                 shutil.copy(os.path.join(src, name), tmp)
         if from_cache:
             os.symlink(os.path.join(src, "cache"), os.path.join(tmp, "cache"))  # parse and classify only read it
-        ns = argparse.Namespace(dir=tmp, repo=None, strict=from_cache)
+        ns = argparse.Namespace(dir=tmp, repo=None, strict=from_cache, full=True, parse_cache=False)
         cmd_parse(ns)
         cmd_classify(ns)
         new = jload(os.path.join(tmp, "out", "backlog.json"), {}) or {}
@@ -3497,6 +3578,57 @@ def cmd_selftest(args):
     if not all(rsv.values()):
         failed.append("resolve_parallel")
         print(f"FAIL resolve_parallel: {[k for k, v in rsv.items() if not v]}; saved {res[4][3]}, peaks {peaks}", file=sys.stderr)
+    # incremental parse: a second `all` with no input change parses no log and writes the same files; a changed log
+    # is parsed again alone; a parser config change or --full parses every log; log_lines splits as splitlines()
+    def snapshot(d):
+        return {os.path.relpath(x, d): open(x, "rb").read() for x in sorted(
+            glob.glob(os.path.join(d, "*.jsonl")) + glob.glob(os.path.join(d, "out", "*.*"))
+            + glob.glob(os.path.join(d, "out", "candidates", "*"))) if not x.endswith("STAMP")}
+    inc = {}
+    with tempfile.TemporaryDirectory() as fx:
+        jdump(os.path.join(fx, "scan.json"), {})
+        for jid in (91, 92, 93):
+            jdump(os.path.join(fx, "cache", "runs", f"{jid}.json"), {"id": jid, "workflow": "u.yml", "branch": "7.4",
+                                                                     "event": "push", "sha": f"s{jid}", "created_at": "2026-11-02"})
+            save_job(argparse.Namespace(dir=fx), jid, jid, "Unit", "There was 1 failure:\n\n1) N\\ATest::testA\nIdle timeout reached\n"
+                     if jid != 93 else "no test output\nProcess completed with exit code 1.\n", full=True)
+        an = argparse.Namespace(dir=fx, repo=None, kb=None, strict=False, full=False)
+        cmd_all(an)
+        first, n1 = snapshot(fx), an.reparsed
+        cmd_all(an)
+        inc["second all: no log parsed, same files"] = (an.reparsed, snapshot(fx)) == (0, first) and n1 == 3
+        save_job(argparse.Namespace(dir=fx), 92, 92, "Unit", "There was 1 failure:\n\n1) N\\ATest::testA\nIdle timeout reached\n"
+                 "\n2) N\\ATest::testB\nboom\n\nmore\n", full=True)
+        cmd_parse(an)
+        n3, changed = an.reparsed, snapshot(fx)
+        fn = argparse.Namespace(**{**vars(an), "full": True})
+        cmd_parse(fn)
+        inc["a changed log alone is parsed again, as --full gives"] = (n3, fn.reparsed, snapshot(fx)) == (1, 3, changed) \
+            and changed != first
+        with gzip.open(os.path.join(fx, "cache", "logs", "91.log.gz"), "wt", encoding="utf-8") as f:  # same meta
+            f.write("There was 1 failure:\n\n1) N\\ATest::testZ\nIdle timeout reached\n")
+        cmd_parse(an)
+        inc["a log rewritten under the same meta is parsed again"] = an.reparsed == 1 and any(
+            '"N\\\\ATest::testZ"' in l for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8"))
+        apply_parser_config({"ci_errors": True})
+        try:
+            cmd_parse(an)
+        finally:
+            apply_parser_config({})
+        inc["a parser config change parses every log"] = an.reparsed == 3
+        text = "a\r\nb\rc\x0bd e\x1c\n\n\x1b[31mf\x1b[0m\ng"
+        with gzip.open(os.path.join(fx, "cache", "logs", "99.log.gz"), "wt", encoding="utf-8") as f:
+            f.write(text)
+        inc["log_lines splits as splitlines() and cleans"] = log_lines(argparse.Namespace(dir=fx), 99) == [
+            clean(l) for l in read_log(argparse.Namespace(dir=fx), 99).splitlines()] == ["a", "b", "c", "d", "e", "", "", "f", "g"]
+    inc["a numbered line seen before its section still counts in it (memoized lines)"] = [r["key"] for r in parse_log(
+        "1) A\\BTest::testC\nboom\nThere was 1 failure:\n\n1) A\\BTest::testC\nboom\n")[0]] == ["A\\BTest::testC"]
+    inc["a component line seen again still sets it (memoized lines)"] = track_components(
+        ["Testing src/A", "x", "Testing src/B", "x", "Testing src/A", "x"]) == ["src/A"] * 2 + ["src/B"] * 2 + ["src/A"] * 2
+    cases = dict(cases, incremental_parse=None)
+    if not all(inc.values()):
+        failed.append("incremental_parse")
+        print(f"FAIL incremental_parse: {[k for k, v in inc.items() if not v]}", file=sys.stderr)
     print(f"selftest: {len(cases) - len(failed)}/{len(cases)} passed" + (" (expected files rewritten)" if args.update else ""),
           file=sys.stderr)
     if failed:
@@ -3568,6 +3700,7 @@ def main():
     pa.add_argument("--strict", action="store_true",
                     help="keep no record or runs.jsonl job id of a job whose full log is in the cache: applies a rule "
                          "that was removed or narrowed (what `rebuild-check --from-cache` reports)")
+    pa.add_argument("--full", action="store_true", help="re-read every cached log (ignore the parse cache, cache/parse/)")
     cl = sub.add_parser("classify")
     cl.add_argument("--repo", help="upstream clone for fix checks (git merge-base --is-ancestor)")
     l = sub.add_parser("link", help="attach related issues/PRs via the search API")
@@ -3640,6 +3773,7 @@ def main():
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
+    al.add_argument("--full", action="store_true", help="parse: re-read every cached log (ignore cache/parse/)")
 
     args = ap.parse_args()
     if args.cmd == "selftest":
