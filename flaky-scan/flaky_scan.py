@@ -2342,14 +2342,39 @@ def test_path(key):
     return "src/" + cls.replace("\\", "/") + ".php"
 
 
-def candidate_scopes(e, skip=()):
-    """(scope suffix, occurrences) pairs that make this entry a candidate.
-    Occurrences on out-of-scope branches (scan.json out_of_scope_branches) never count."""
+# A watch (status triaged, class unknown, no board record) with no failure in the WATCH_DAYS days before scan.json
+# `until` leaves the candidates: GitHub keeps job logs about 90 days (PROTOCOL.md section 0, log retention).
+WATCH_DAYS = 90
+
+
+def watch_cutoff(scan):
+    """The first day a watch's last failure must reach to stay a candidate: WATCH_DAYS before scan.json `until`
+    (the scan's end, so a rebuild on another day files the same way); '' (no expiry) without `until`."""
+    import datetime as dt
+    until = scan.get("until") or ""
+    return (dt.date.fromisoformat(until) - dt.timedelta(days=WATCH_DAYS)).isoformat() if until else ""
+
+
+def watch_expired(e, occ, cutoff):
+    """A watch (status triaged, class unknown, no board record) whose in-scope occurrences `occ` all predate `cutoff`."""
     cls = e.get("classification_override") or e["classification"]
-    if cls not in ("flaky", "unknown") or e["kind"] in ("infra", "unattributed", "setup"):
+    return bool(cutoff and occ and e.get("status") == "triaged" and cls == "unknown" and not e.get("board")
+                and max(o["date"][:10] for o in occ) < cutoff)
+
+
+def in_scope(e, skip):
+    """The entry's occurrences outside the out-of-scope branches (scan.json out_of_scope_branches)."""
+    return [o for o in e["occurrences"] if not out_of_scope(skip, o["branch"], o.get("base"))]
+
+
+def candidate_scopes(e, skip=(), cutoff=""):
+    """(scope suffix, occurrences) pairs that make this entry a candidate.
+    Occurrences on out-of-scope branches (scan.json out_of_scope_branches) never count. `cutoff`: watch_cutoff."""
+    cls = e.get("classification_override") or e["classification"]
+    if cls not in ("flaky", "unknown") or e["kind"] in ("infra", "unattributed", "setup", "fatal"):
         return []
-    occ = [o for o in e["occurrences"] if not out_of_scope(skip, o["branch"], o.get("base"))]
-    if not occ:
+    occ = in_scope(e, skip)
+    if not occ or watch_expired(e, occ, cutoff):
         return []
     if e.get("status", "new") in OPEN_STATUSES:
         return [("", occ)]
@@ -2432,7 +2457,7 @@ def candidate_items(args, backlog, scan):
     items = []
     for eid in sorted(backlog):
         e = backlog[eid]
-        for scope, occ in candidate_scopes(e, skip):
+        for scope, occ in candidate_scopes(e, skip, watch_cutoff(scan)):
             meth = (e["key"].split("::")[-1] if "::" in e["key"]
                     else re.sub(r"\W+", "-", e["key"].split(" › ", 1)[1]).strip("-")[-90:].strip("-") if " › " in e["key"]
                     else re.sub(r"\W+", "-", e["key"]).strip("-"))
@@ -2451,14 +2476,17 @@ def effective_board(e, causes):
     return (causes.get(e.get("cause") or "") or {}).get("board") or e.get("board") or ""
 
 
-def board_group(e, causes=None):
-    """[group, subgroup] of a backlog entry on the board's Candidates tab. First match wins. A cause slug that
-    `causes` does not hold counts as no cause."""
+def board_group(e, causes=None, skip=(), cutoff=""):
+    """[group, subgroup] of a backlog entry on the board's Candidates tab, by its next action. First match wins. A
+    cause slug that `causes` does not hold counts as no cause. `skip` and `cutoff` as for candidate_scopes, whose
+    rule decides the fixed entries a fix does not reach and the expired watches."""
     causes = causes or {}
     status = e.get("status") or "new"
     cls = e.get("classification_override") or e["classification"]
+    if status == "regressed":
+        return ["regressed", "again"]
     if status == "fixed":
-        return ["others", "fixed"]
+        return ["regressed", "open"] if candidate_scopes(e, skip, cutoff) else ["others", "fixed"]
     if effective_board(e, causes):
         return ["board", ""]
     if e.get("cause") in causes:
@@ -2467,12 +2495,16 @@ def board_group(e, causes=None):
         return ["others", "premature"]
     if e["kind"] == "unattributed":
         return ["others", "unattributed"]
-    if status != "new":
-        return ["triaged", "notflaky" if status == "not-flaky" or cls == "real"
-                else {"flaky": "flaky", "infra": "ci"}.get(cls, "inconclusive")]
-    if cls in ("real", "infra"):
-        return ["others", "realsig" if cls == "real" else "cisig"]
-    return ["todo", "flakysig" if cls == "flaky" else "unknown"]
+    if status == "new":
+        return (["others", "realsig" if cls == "real" else "cisig"] if cls in ("real", "infra")
+                else ["todo", "flakysig" if cls == "flaky" else "unknown"])
+    if status in ("not-flaky", "wontfix") or cls == "real":
+        return ["others", "ruled"]
+    if cls == "infra":
+        return ["triaged", "ci"]
+    if cls == "flaky":  # a flaky verdict with no cause: annotate refuses one since 2026-12-10, older ones remain
+        return ["todo", "nocause"]
+    return ["others", "expired"] if watch_expired(e, in_scope(e, skip), cutoff) else ["triaged", "inconclusive"]
 
 
 FIXER_PROMPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixer-prompt.md")
@@ -2523,7 +2555,7 @@ def cmd_candidates(args):
     kb = [(pat_path, r) for r in kb_patterns(pat_path, "1")] + [(kb_path, r) for r in kb_patterns(kb_path)]
     notes = repro_notes(os.path.join(os.path.dirname(kb_path), "repro"))
     scan = jload(p(args, "scan.json"), {}) or {}
-    skip = tuple(scan.get("out_of_scope_branches", []))
+    skip, cutoff = tuple(scan.get("out_of_scope_branches", [])), watch_cutoff(scan)
     outdir = outp(args, "candidates")
     os.makedirs(outdir, exist_ok=True)
     written, index = set(), []
@@ -2605,7 +2637,10 @@ def cmd_candidates(args):
             os.remove(old)
     out = ["# Flaky candidates", "",
            "Generated by `flaky_scan.py candidates` (part of `all`): one file per open flaky/unknown entry "
-           "(status new, triaged, fix-proposed or regressed, or a branch a fix does not reach). Do not edit; use `annotate`. "
+           "(status new, triaged, fix-proposed or regressed, or a branch a fix does not reach; no kind fatal, unattributed, "
+           "infra or setup). Do not edit; use `annotate`. "
+           + (f"A watch (status triaged, class unknown, no board record) with no failure since {cutoff} "
+              f"({WATCH_DAYS} days before scan.json `until`) is not listed. " if cutoff else "") +
            "The fixer gate counts failures summed over a cause group (groups.json); a row with 1 failure and no cause passes it "
            "only with a pattern row (PATTERNS.md, KNOWLEDGE.md section 6) or a sibling fix "
            "(PROTOCOL.md section 1, gate)."
@@ -2622,7 +2657,7 @@ def cmd_candidates(args):
         f.write("\n".join(out) + "\n")
     # Data for the board's Candidates tab: one record per line.
     recs = [{"repo": REPO, "file": fname, "test": e["key"], "sig": e["sig"], "class": cls, "status": e.get("status", "new"),
-             "group": board_group(e, causes), "board": effective_board(e, causes),
+             "group": board_group(e, causes, skip, cutoff), "board": effective_board(e, causes),
              "cause": e["cause"] if e.get("cause") in causes else "", "branches": branches, "occurrences": len(occ),
              "inherited": e.get("inherited_from") or "",
              "last_seen": max(o["date"] for o in occ),
@@ -2639,7 +2674,8 @@ def cmd_candidates(args):
         occ = sorted(e["occurrences"], key=lambda o: (o["date"], o["run_id"], o["job_id"]), reverse=True)
         if eid in listed or not occ:
             continue
-        others.append({"repo": REPO, "test": e["key"], "sig": e["sig"], "kind": e["kind"], "group": board_group(e, causes),
+        others.append({"repo": REPO, "test": e["key"], "sig": e["sig"], "kind": e["kind"],
+                       "group": board_group(e, causes, skip, cutoff),
                        "cause": e["cause"] if e.get("cause") in causes else "",
                        "class": e.get("classification_override") or e["classification"], "status": e.get("status", "new"),
                        "board": effective_board(e, causes), "reason": e.get("reason") or "", "notes": (e.get("notes") or "")[:400],
@@ -3206,7 +3242,9 @@ def cmd_pipe(args):
     causes = load_causes(args)
     scan = jload(p(args, "scan.json"), {}) or {}
     skip = tuple(scan.get("out_of_scope_branches", []))
-    items = [(eid, e, scope, occ, None) for eid, e in sorted(backlog.items()) for scope, occ in candidate_scopes(e, skip)]
+    cutoff = watch_cutoff(scan)
+    items = [(eid, e, scope, occ, None) for eid, e in sorted(backlog.items())
+             for scope, occ in candidate_scopes(e, skip, cutoff)]
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
@@ -3548,22 +3586,44 @@ def cmd_selftest(args):
         failed.append("groups_file")
         print(f"FAIL groups_file: {[k for k, v in groups_file.items() if not v]}; got {split_groups}", file=sys.stderr)
     # board_group: one entry per group and subgroup of the board's Candidates tab, the first-match order, the field
-    # defaults (case list approved by the user, 2026-12-08)
+    # defaults (case list approved by the user, 2026-12-08; next-action groups, 2026-12-10)
+    def oc(date="2026-11-01", branch="main"):
+        return {"run_id": 1, "job_id": 1, "branch": branch, "date": date}
     def be(status="new", board="", kind="test", cls="unknown", **kw):
-        return {"key": "A::t", "status": status, "board": board, "kind": kind, "classification": cls, **kw}
+        return {"key": "A::t", "status": status, "board": board, "kind": kind, "classification": cls,
+                "occurrences": [oc()], **kw}
+    old = [oc("2026-08-31")]
     group_cases = {
         "board": (be("triaged", "fix-1", cls="flaky"), "board/"),
-        "triaged flaky": (be("triaged", cls="flaky"), "triaged/flaky"),
-        "not flaky by status": (be("not-flaky"), "triaged/notflaky"),
-        "not flaky by class": (be("triaged", cls="real"), "triaged/notflaky"),
+        "triaged flaky with no cause": (be("triaged", cls="flaky"), "todo/nocause"),
+        "not flaky by status": (be("not-flaky"), "others/ruled"),
+        "not flaky by class": (be("triaged", cls="real"), "others/ruled"),
+        "wontfix is ruled": (be("wontfix", cls="flaky"), "others/ruled"),
         "triaged ci": (be("triaged", kind="infra", cls="infra"), "triaged/ci"),
         "inconclusive": (be("triaged"), "triaged/inconclusive"),
+        "watch failing on the cutoff day": (be("triaged", occurrences=[oc("2026-09-01")]), "triaged/inconclusive"),
+        "watch expired": (be("triaged", occurrences=old), "others/expired"),
+        "expiry counts in-scope failures only": (be("triaged", occurrences=old + [oc(branch="chore/skip")]), "others/expired"),
+        "a watch on a board record does not expire": (be("triaged", "fix-1", occurrences=old), "board/"),
+        "a reported entry does not expire": (be("reported", occurrences=old), "triaged/inconclusive"),
+        "a flaky verdict does not expire": (be("triaged", cls="flaky", occurrences=old), "todo/nocause"),
+        "status new does not expire": (be(occurrences=old), "todo/unknown"),
         "flaky signature": (be(cls="flaky"), "todo/flakysig"),
         "unknown": (be(), "todo/unknown"),
         "real signature": (be(cls="real"), "others/realsig"),
         "ci signature": (be(kind="infra", cls="infra"), "others/cisig"),
         "fixed": (be("fixed", cls="flaky"), "others/fixed"),
+        "regressed": (be("regressed", cls="flaky"), "regressed/again"),
+        "regressed before board": (be("regressed", "fix-1", cls="flaky"), "regressed/again"),
+        "regressed before cause": (be("regressed", cls="flaky", cause="dst"), "regressed/again"),
+        "fixed, a branch the fix does not reach": (be("fixed", cls="flaky", fix_check={"open_branches": ["main"]}),
+                                                   "regressed/open"),
+        "fixed, that branch out of scope": (be("fixed", cls="flaky", fix_check={"open_branches": ["chore/skip"]}),
+                                            "others/fixed"),
+        "fixed real, a branch the fix does not reach": (be("fixed", cls="real", fix_check={"open_branches": ["main"]}),
+                                                        "others/fixed"),
         "premature end": (be(kind="fatal", key="FATAL boom"), "others/premature"),
+        "premature end flaky": (be(kind="fatal", cls="flaky", key="FATAL boom"), "others/premature"),
         "unattributed": (be(kind="unattributed"), "others/unattributed"),
         "fixed before board": (be("fixed", "fix-1"), "others/fixed"),
         "board before premature end": (be(board="fix-1", kind="fatal"), "board/"),
@@ -3572,20 +3632,27 @@ def cmd_selftest(args):
         "unattributed before triaged": (be("triaged", kind="unattributed"), "others/unattributed"),
         "no status": ({k: v for k, v in be().items() if k != "status"}, "todo/unknown"),
         "class override": (be(classification_override="real"), "others/realsig"),
-        "wontfix is triaged": (be("wontfix", cls="flaky"), "triaged/flaky"),
         "cause card": (be("triaged", cls="flaky", cause="dst"), "analyzed/"),
         "cause on the board": (be("triaged", cls="flaky", cause="pinned"), "board/"),
-        "unknown cause slug": (be("triaged", cls="flaky", cause="gone"), "triaged/flaky"),
+        "unknown cause slug": (be("triaged", cls="flaky", cause="gone"), "todo/nocause"),
         "fixed before cause": (be("fixed", cls="flaky", cause="dst"), "others/fixed"),
         "cause before premature end": (be("triaged", kind="fatal", cls="flaky", cause="dst"), "analyzed/"),
     }
     cases = dict(cases, board_group=None)
-    cs = {"dst": {"board": ""}, "pinned": {"board": "fix-9"}}
-    bad = {k: "/".join(board_group(e, cs)) for k, (e, exp) in group_cases.items() if "/".join(board_group(e, cs)) != exp}
+    cs, gskip, gcut = {"dst": {"board": ""}, "pinned": {"board": "fix-9"}}, ("chore/skip",), "2026-09-01"
+    got_g = {k: "/".join(board_group(e, cs, gskip, gcut)) for k, (e, exp) in group_cases.items()}
+    bad = {k: got_g[k] for k, (e, exp) in group_cases.items() if got_g[k] != exp}
     for k, got, exp in (("cause board wins", effective_board(be(board="fix-1", cause="pinned"), cs), "fix-9"),
-                        ("own board when the cause has none", effective_board(be(board="fix-1", cause="dst"), cs), "fix-1")):
+                        ("own board when the cause has none", effective_board(be(board="fix-1", cause="dst"), cs), "fix-1"),
+                        ("cutoff 90 days before until", watch_cutoff({"until": "2026-12-10"}), "2026-09-11"),
+                        ("no until, no expiry", watch_cutoff({}), "")):
         if got != exp:
             bad[k] = got
+    # One rule: Others holds no fixer target (candidate_scopes), the open groups hold the fixed ones a fix misses.
+    bad.update({f"candidate in {got_g[k]}: {k}": "candidate" for k, (e, exp) in group_cases.items()
+                if got_g[k].startswith("others/") and candidate_scopes(e, gskip, gcut)})
+    bad.update({f"no candidate in {got_g[k]}: {k}": "none" for k, (e, exp) in group_cases.items()
+                if got_g[k] == "regressed/open" and not candidate_scopes(e, gskip, gcut)})
     if bad:
         failed.append("board_group")
         print(f"FAIL board_group: {bad}", file=sys.stderr)

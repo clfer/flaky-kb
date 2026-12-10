@@ -36,7 +36,7 @@ Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bun
 | `causes.json` | cause slug → `title`, `mechanism`, `evidence` (list of lines), `fix_idea`, `board` (the record of its fix, set at Pick; one cause per record at most). Written by `cause`. Committed. |
 | `out/backlog.json` | entries keyed `key#sig` (derived, git-ignored). Manual fields: `status`, `owner`, `notes`, `classification_override`, `fixed_by {pr, merged_at, commits{branch: sha}}`, `board` (board record, e.g. `fix-12`), `cause` (slug of `causes.json`). Computed: `fix_check {open_branches, regressed_runs}`. |
 | `out/BACKLOG.md` | ranked table (generated, git-ignored). |
-| `out/candidates/` | one `<component>--<method>--<sig>[--open-<branches>].md` per candidate (status `new`, `triaged`, `fix-proposed` or `regressed`, or a branch a fix does not reach) + `README.md` index, and the board's Candidates tab files (generated, git-ignored): `candidates.json` (the fixer targets, one record per brief), `others.json` (every other backlog entry, its 3 latest jobs) and `groups.json` (the cards). Every record of the first two carries `repo`, `group` (see **Candidates tab groups** below), `cause` and `board` (the cause's record, else the entry's own); together they hold each backlog entry exactly once. |
+| `out/candidates/` | one `<component>--<method>--<sig>[--open-<branches>].md` per candidate (class `flaky` or `unknown`, status `new`, `triaged`, `fix-proposed` or `regressed`, or a branch a fix does not reach; no kind `fatal`, `unattributed`, `infra` or `setup`, no expired watch: **Candidates tab groups** below) + `README.md` index, and the board's Candidates tab files (generated, git-ignored): `candidates.json` (the fixer targets, one record per brief), `others.json` (every other backlog entry, its 3 latest jobs) and `groups.json` (the cards). Every record of the first two carries `repo`, `group` (see **Candidates tab groups** below), `cause` and `board` (the cause's record, else the entry's own); together they hold each backlog entry exactly once. |
 | `out/board/` (next to the script) | `board-files` output: the three files of every state dir merged (see **Candidates tab files**). |
 | `out/board-ops/` (next to the script) | `board-ops` files: `plan.json`, `batch-NN.json`, the saved `answer-NN.json`, `final-NN.json` (see **Candidates tab files**). |
 
@@ -212,18 +212,24 @@ Open leads:
 - Three AmpHttpClient tests are not covered by #68183/#68184.
 
 ## Candidates tab groups
-`candidates` files every backlog entry under one `[group, subgroup]` of the board's Candidates tab (`board_group`; the `group` field of `candidates.json` and `others.json`). First match wins:
+`candidates` files every backlog entry under one `[group, subgroup]` of the board's Candidates tab (`board_group`; the `group` field of `candidates.json` and `others.json`), by its next action. First match wins:
 
-| # | condition | group |
-|---|---|---|
-| 1 | status `fixed` | `others` / `fixed` |
-| 2 | a board record: its cause's (`causes.json` `board`), else the entry's own | `board` |
-| 3 | a cause that `causes.json` holds | `analyzed` |
-| 4 | kind `fatal` (the run ended early) | `others` / `premature` |
-| 5 | kind `unattributed` | `others` / `unattributed` |
-| 6 | status other than `new` | `triaged` / `notflaky` (status `not-flaky` or class `real`), `flaky`, `ci` (class `infra`), else `inconclusive` |
-| 7 | class `real` or `infra` | `others` / `realsig` or `cisig` |
-| 8 | the rest: to analyze | `todo` / `flakysig` (class `flaky`) or `unknown` |
+| # | condition | group | next action |
+|---|---|---|---|
+| 1 | status `regressed` (`classify`: failed again in runs that contain the fix) | `regressed` / `again` | find why the fix did not hold |
+| 2 | status `fixed` and still a candidate: a branch the fix does not reach (`fix_check.open_branches`, out-of-scope branches apart) | `regressed` / `open` | bring the fix to that branch |
+| 3 | status `fixed` | `others` / `fixed` | none |
+| 4 | a board record: its cause's (`causes.json` `board`), else the entry's own | `board` | the fix's record on the Fixes tab |
+| 5 | a cause that `causes.json` holds | `analyzed` | start a fixer from the card |
+| 6 | kind `fatal` (the run ended early) | `others` / `premature` | none: no single test to blame |
+| 7 | kind `unattributed` | `others` / `unattributed` | `resolve` |
+| 8 | status `new` | `others` / `realsig` or `cisig` (class `real` or `infra`), else `todo` / `flakysig` (class `flaky`) or `unknown` | triage |
+| 9 | status `not-flaky` or `wontfix`, or class `real` | `others` / `ruled` | none: ruled not flaky by a triage |
+| 10 | class `infra` | `triaged` / `ci` | fix the environment, outside the tests |
+| 11 | class `flaky` (a verdict with no cause, older than `annotate`'s rule) | `todo` / `nocause` | name its cause |
+| 12 | the rest (class `unknown`): a watch | `triaged` / `inconclusive`, or `others` / `expired` when the watch expired | watch for a repeat |
+
+A watch is an entry with status `triaged`, class `unknown` and no board record. It expires when none of its failures, out-of-scope branches apart, falls in the `WATCH_DAYS` (90) days before scan.json `until` (the end of the scan, so a rebuild on another day files it the same way; no `until`, no expiry): it then leaves the candidates. GitHub keeps job logs about that long (`PROTOCOL.md` section 0, log retention). `candidate_scopes` and `board_group` share these rules, so no fixer target sits in Others and the fixed entries a fix does not reach are the only candidates of status `fixed`.
 
 ## Causes
 A cause groups the flaky entries one mechanism explains, so one fix covers them all and the fixer gate counts their failures together.
@@ -236,7 +242,7 @@ python3 flaky_scan.py --dir symfony all
 A slug is lowercase letters, digits and hyphens, 40 characters at most, and not shaped like a board id (`fix-12`, `ux-03`, `fix-02-sqlcommon`). `cause` edits only the options given (`--evidence` replaces the list), needs `--title` and `--mechanism` for a new slug and refuses a board record another cause holds. `annotate --cause` refuses an unknown slug, an entry with no flaky verdict (class `flaky` and a status other than `new` and `not-flaky`; `--status` and `--override` in the same call count) and an entry whose own board differs from the cause's. A cause's board wins over its members' own `board`; an entry with no cause and the same board joins the cause's card. Commit `causes.json` and `manual.json`.
 
 ## Candidates tab files
-`groups.json` holds the cards (`cause_groups`): one per board record (id: the cause slug that holds it, else the record id) and one per cause with no record, with `board`, `group`, `title`, `mechanism`, `evidence`, `fix_idea`, `members` (entry ids), `entries`, `failures` (summed), `last_seen`, `branches` and `prompt` (the fixer start prompt from `fixer-prompt.md`, filled for a cause with no board record; empty otherwise). Members are the records of the `board` and `analyzed` groups only: a fixed entry leaves its card, and a card with no member is not written. Order: failures, then last failure.
+`groups.json` holds the cards (`cause_groups`): one per board record (id: the cause slug that holds it, else the record id) and one per cause with no record, with `board`, `group`, `title`, `mechanism`, `evidence`, `fix_idea`, `members` (entry ids), `entries`, `failures` (summed), `last_seen`, `branches` and `prompt` (the fixer start prompt from `fixer-prompt.md`, filled for a cause with no board record; empty otherwise). Members are the records of the `board` and `analyzed` groups only: a fixed or regressed entry leaves its card, and a card with no member is not written. Order: failures, then last failure.
 
 `python3 flaky_scan.py board-files [<dir>…] [--out <dir>]` (no `--dir`) merges the three files of the given state dirs (default: every directory next to the script that holds `scan.json`, `selftest` excluded) into `--out` (default `out/board/` next to the script, git-ignored). Each record and card gets `dir` (the directory's name), each card's `id` becomes `card_id`, `<dir>/<id>` (a store dataset names each row's `id` after its document), records keep their `repo`. Copies of one `repo` + `test` + `sig` in several dirs (`symfony/` and `pr/`) become one record: `dir` is its primary copy (from the dir another inherits decisions from, else one a triage looked at, else the first given), in that copy's file, `dirs` lists every dir (primary first), `occurrences` is the sum, `first_seen`/`last_seen`/`branches` cover all copies, and `jobs` merges theirs (3 latest in `others.json`). Cards of one repo and one board record (or one cause slug) become one card with `dirs`, its members the union, its `failures` the merged records' occurrences, so the fixer gate counts push and PR runs together. Others of subgroup `others/realsig` (real-bug signatures, not fix targets) are not written as rows: the per-dir `others.json` keeps them, the merged one counts them. The fields no reader of the merged files uses are dropped: `branches`, `file`, `cause`, `kind` (`BOARD_DROPPED`). Every row gets `_id`, its database document name (first 16 hex characters of the sha1 of `dir` + `\x1f` + `test` + `\x1f` + `sig` for a record, so a record moving between candidates and others keeps it; of the `card_id` for a card), and `_h`, its content hash (first 12 hex characters of the sha1 of the row without `_id` and `_h`, as `json.dumps(sort_keys=True, separators=(",", ":"), ensure_ascii=False)`); two rows with one `_id` stop it. Each merged file is a Dashboard file dataset, `{"meta": [{label, value}], "rows": [...]}`, one record per line. `meta` labels, values all text: `commit` (`git rev-parse HEAD` of this repository), `dirty` (`true` when a file under the scanned dirs differs from that commit, `unknown` when git cannot tell), `built` (UTC ISO time), `branch` (the branch checked out in this repository, empty when detached; the settings view copies it into the build document), `records` (the row count); `others.json` adds `realsig` (the total not written) and `realsig_by_dir` (JSON text: `[{"dir", "repo", "entries"}]`, dirs in the order given). A dir with a missing file stops it with the `all` command to run. It prints one line per file with its record count. Run `all` on each dir first.
 
