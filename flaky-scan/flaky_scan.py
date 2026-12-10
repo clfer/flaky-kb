@@ -1158,8 +1158,8 @@ def parser_source_key(src):
     assignments it reaches by name, transitively; every top-level function that writes a reached global X (`global X`,
     X at the root of a stored or deleted target, `X[a].b = `, `del X[0]`, or of any method call, `X.m(...)`:
     apply_parser_config), CFG aside: cmd_parse hashes its value; and every top-level statement that is not a def, a
-    class, an assignment, an import, the docstring or the __main__ guard. Segments sorted, so moving code does not
-    change the key; any other edit (collect, classify, report...) leaves it alone. Limit: a write through an alias
+    class, an assignment, an import, the docstring or the __main__ guard. Each one is hashed as its ast.dump (a comment
+    does not change the key, a decorator or a Python upgrade does), sorted, so moving code does not change the key; any other edit (collect, classify, report...) leaves it alone. Limit: a write through an alias
     (`k = INFRA_KEYS; k.pop()` in an unreached function) is not seen."""
     import ast
     import hashlib
@@ -1199,7 +1199,7 @@ def parser_source_key(src):
                 nodes[id(node)] = node
                 todo += [x.id for x in ast.walk(node) if isinstance(x, ast.Name)]
     h = hashlib.sha1()
-    for seg in sorted(ast.get_source_segment(src, n) for n in nodes.values()):
+    for seg in sorted(ast.dump(n) for n in nodes.values()):  # decorators in, comments and blank lines out
         h.update(seg.encode() + b"\0")
     return h.hexdigest()
 
@@ -3777,16 +3777,19 @@ def cmd_selftest(args):
     pk = {
         "kept: classify, report, collect edited": k0 == edited("def cmd_classify(args):\n", "    pass\n")
             == edited("def cmd_report(args):\n", "    pass\n") == edited("def pr_list(args, label):\n", "    pass\n"),
-        "kept: an unrelated constant added": k0 == parser_source_key(me + "\n\nX_UNUSED = 1\n"),
+        "kept: an unrelated constant added, a comment in a parser": k0 == parser_source_key(me + "\n\nX_UNUSED = 1\n")
+            == edited("def clean(line):\n", "    # note\n"),
         "dropped: a parser, a regex, a helper, the config hook edited": len({k0,
             edited("\ndef parse_phpunit(lines, comps, opts):\n", "    pass\n"), edited("\ndef parse_infra(lines, comps, opts):\n", "    pass\n"),
             edited("\nFATAL = re.compile(", "r'x|' + "), edited("def clean(line):\n", "    pass\n"),
             edited("def apply_parser_config(block):\n", "    pass\n")}) == 6,
-        "dropped: a top-level statement, a write by del, by any method, by a nested target in an unreached function":
+        "dropped: a top-level statement, a write by del, by any method, by a nested target in an unreached function,"
+        " a decorator on a parser":
             k0 not in {parser_source_key(me.replace("\nDEFAULT_INFRA_KEYS, ", '\nINFRA_KEYS.append((r"reset", "INFRA reset"))\n'
                                                                          "DEFAULT_INFRA_KEYS, ", 1)),
                        *(edited("def load_repo_config(args):\n", f"    {w}\n")
-                         for w in ("del INFRA_KEYS[0]", "INFRA_KEYS.reverse()", "INFRA_KEYS[0][0].x = 1"))},
+                         for w in ("del INFRA_KEYS[0]", "INFRA_KEYS.reverse()", "INFRA_KEYS[0][0].x = 1")),
+                       parser_source_key(me.replace("\ndef clean(line):\n", "\n@functools.cache\ndef clean(line):\n", 1))},
     }
     cases = dict(cases, parse_cache_key=None)
     if not all(pk.values()):
