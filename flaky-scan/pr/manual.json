@@ -199,10 +199,14 @@
   "status": "not-flaky"
  },
  "Symfony\\Bridge\\Twig\\Tests\\Form\\TwigRendererEngineTest::testChildClassesCanHideBlocksFromTheThemes#9388e36c": {
-  "links_searched": "2026-12-09"
+  "classification_override": "real",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: PR own WIP (changes TwigRendererEngine): low-deps job (symfony/form 7.4.0) renders [text-row] not [form-row]; next commit failed another test of the class, third commit unit green"
  },
  "Symfony\\Bridge\\Twig\\Tests\\Form\\TwigRendererEngineTest::testDuplicateEntryBlockPrefixKeepsItsHighestPriority#9388e36c": {
-  "links_searched": "2026-12-09"
+  "classification_override": "real",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: PR own bug: adds this test with a Form/FormRenderer.php change, low-deps installs older symfony/form without it, block rendered twice; test not on 8.3, deterministic"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Command\\TranslationExtractCommandCompletionTest::testComplete#b927e1c4": {
   "board": "fix-35",
@@ -714,10 +718,14 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testDpopBoundTokenIsAcceptedOnceWithItsProof#fecdd535": {
-  "links_searched": "2026-12-09"
+  "classification_override": "real",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: PR own bug: both Windows x86 jobs of 2 commits fail, web-token ECKey cannot create the EC key there; later PR commits reworked the test (RequiresPhpExtension openssl), Windows green from 22ab3aa2f5"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testDpopFirewallDoesNotReadABearerToken#fecdd535": {
-  "links_searched": "2026-12-09"
+  "classification_override": "real",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: PR own bug: both Windows x86 jobs of 2 commits fail, web-token ECKey cannot create the EC key there; later PR commits reworked the test (RequiresPhpExtension openssl), Windows green from 22ab3aa2f5"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testNoTokenExtractorsConfiguredShouldFail#8e1efbe4": {
   "classification_override": "real",
@@ -740,10 +748,14 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOAuth2IntrospectionFailureOnAUserTheUserProviderDoesNotKnow#ff17c858": {
-  "links_searched": "2026-12-09"
+  "classification_override": "real",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: same 2026-12-05 high-deps breakage as the 8.2 push series (symfony backlog, 4 consecutive runs, real): 200 instead of 401, 5 PRs on 8.2 and 8.3 bases, unit (8.4, high-deps) only, that day only"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcDiscoverySuccessWithJwe#fecdd535": {
-  "links_searched": "2026-12-09"
+  "classification_override": "real",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: PR own bug: both Windows x86 jobs of dbc41ffdc4 fail at ECDH key creation in createJwe; next commit 254b7882cc wraps it in try/markTestSkipped and its Windows runs no longer fail there"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#2db8b14f": {
   "fixed_by": {
@@ -3463,6 +3475,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\AbstractSessionHandlerTest::testSession#972074b4": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2020-04-17",
@@ -3489,7 +3502,8 @@
     "title": "Assets url fix"
    }
   ],
-  "links_searched": "2026-12-09"
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: PHP 8.7.0-dev nightly change on 2026-12-05: handler gets write instead of updateTimestamp; 36 PRs on every base in unit (8.7) that day, push side real (branch breakage, 22 runs)"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\NativeFileSessionHandlerTest::testConstruct#40753d97": {
   "classification_override": "infra",
@@ -4128,9 +4142,12 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
-  "links_searched": "2026-12-09"
+  "classification_override": "flaky",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testDeleteReleasesTheResourceWhenLockIsLost#18d60d28": {
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-06-29",
@@ -4141,12 +4158,16 @@
     "title": "[Lock] Add MysqlStore for advisory locking"
    }
   ],
-  "links_searched": "2026-12-09"
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testNativePreparedStatements#18d60d28": {
-  "links_searched": "2026-12-09"
+  "classification_override": "flaky",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testPutOffExpirationWhenLockIsLost#18d60d28": {
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-06-29",
@@ -4157,7 +4178,8 @@
     "title": "[Lock] Add MysqlStore for advisory locking"
    }
   ],
-  "links_searched": "2026-12-09"
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testResourcesDifferingOnlyByCase#18d60d28": {
   "links": [
@@ -4173,7 +4195,9 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testStringifiedFetches#18d60d28": {
-  "links_searched": "2026-12-09"
+  "classification_override": "flaky",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testRefreshLock#5872e695": {
   "links": [
