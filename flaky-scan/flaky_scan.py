@@ -2841,6 +2841,7 @@ CD_BATCH_OPS = 50  # db_write: 50 ops per call
 CD_BATCH_BYTES = 60000  # db_write: 64 KB of arguments per call, with room for the escaping
 CD_LOCK_SECONDS = 15 * 60
 CD_LARGE_BATCH = 10  # ops in a call after which db_write asks for a 2 s pause
+CD_TRANSIENT = ("resource_exhausted", "unavailable", "deadline_exceeded", "internal")  # a call that may have landed
 CD_INIT = "initialise the database from the board's settings view (gear icon)"
 CD_REINIT = "re-initialise the database from the board's settings view (gear icon)"
 
@@ -3020,12 +3021,12 @@ def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
                 if have[c][i][0] == data["_h"]:
                     continue
                 row_ops.append(({"op": "set", "path": path, "ifVersion": have[c][i][1], "data": data},
-                                ["set", c, i, data["_h"]]))
+                                ["set", c, i, data["_h"], have[c][i][1] + 1]))
                 continue
             if old:
                 row_ops.append(({"op": "delete", "path": f"{CD_ROOT}/{old}/{i}", "ifVersion": have[old][i][1]},
                                 ["delete", old, i]))
-            row_ops.append(({"op": "set", "path": path, "data": data}, ["set", c, i, data["_h"]]))
+            row_ops.append(({"op": "set", "path": path, "data": data}, ["set", c, i, data["_h"], 1]))
     wanted = {i for w in want.values() for i in w}
     for c in CD_COLLECTIONS:
         for i in sorted(have[c]):
@@ -3044,12 +3045,13 @@ def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
                "data": {"holder": writer, "at": at, "expires": cd_iso(now + CD_LOCK_SECONDS)}}
     if lock:
         lock_op["ifVersion"] = lock["version"]
-    first = [(lock_op, ["lock"]),
-             ({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build["version"], "data": build_data},
-              ["build"])]
-    # each write raises a version by 1 and a create gives 1 (measured): the lock's version after batch 1, then + 1 a call
+    # each write raises a version by 1 and a create gives 1 (measured): every tag ends with the version its write
+    # gives, which `finish` uses for a call sent again and refused because its first send landed
     lock_v = lock["version"] + 1 if lock else 1
-    batches = [first] + [[(cd_lock_write(writer, lock_v + k), ["lock"])] + b for k, b in enumerate(
+    first = [(lock_op, ["lock", lock_v]),
+             ({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build["version"], "data": build_data},
+              ["build", build["version"] + 1])]
+    batches = [first] + [[(cd_lock_write(writer, lock_v + k), ["lock", lock_v + k + 1])] + b for k, b in enumerate(
         cd_batches([[x] for x in row_ops], head=cd_lock_write(writer, 10 ** 9)))]
     plan = {"ref": ref, "commit": commit, "writer": writer, "build": build_data,
             "index_versions": {c: sync[f"index-{c}"]["version"] for c in CD_COLLECTIONS},
@@ -3060,19 +3062,26 @@ def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
 
 def cd_finish(plan, answers, now):
     """The last db_write calls: the index documents of the collections written, build `done`, the lock released.
-    `answers`: the db_write answer of each batch of the plan, in order (None when missing)."""
+    `answers`: the db_write answer of each batch of the plan, in order (None when missing); {"landed": true} for a
+    call answered with a transient error whose resend was refused with version_mismatch: its first send was written
+    (a db_write is all or nothing, and every call holds a write it makes stale), with the versions its tags predict."""
     idx = {c: {i: tuple(hv) for i, hv in ix.items()} for c, ix in plan["index"].items()}
     changed, lock_v, build_v = set(), None, None
     for k, (tags, ans) in enumerate(zip(plan["batches"], answers), 1):
         if ans is None:
             sys.exit(f"board-ops: no answer for batch {k}: send batch-{k:02d}.json, save its answer as "
                      f"answer-{k:02d}.json, then run `board-ops finish` again")
+        if ans.get("landed") is True:
+            ans = {"results": [{} if tag[0] == "delete" else {"version": tag[-1]} for tag in tags]}
         if "error" in ans:
             err = ans["error"] if isinstance(ans["error"], dict) else {"code": str(ans["error"])}
             code = err.get("code") or "error"
-            if code in ("resource_exhausted", "unavailable", "deadline_exceeded", "internal"):
-                sys.exit(f"board-ops: batch {k} was refused ({code}); nothing of it was written: wait a minute, send "
-                         f"batch-{k:02d}.json again, save its answer, run `board-ops finish` again")
+            if code in CD_TRANSIENT:
+                sys.exit(f"board-ops: batch {k} answered {code}: it may have been written. Send batch-{k:02d}.json once "
+                         f"more (after a minute for resource_exhausted): an answer with results goes to "
+                         f"answer-{k:02d}.json; a refusal with version_mismatch means the first send was written: save "
+                         f"{{\"landed\": true}} as answer-{k:02d}.json; {code} again: send it once more later. Then run "
+                         "`board-ops finish` again")
             if k == 1:
                 sys.exit(f"board-ops: batch 1 was refused ({code}: {err.get('message', '')}); nothing was written: "
                          "list data/cd/sync and data/cd/build again and run `board-ops plan` again")
@@ -3155,7 +3164,7 @@ def cmd_board_ops(args):
     answers = []
     for k in range(1, len(plan["batches"]) + 1):
         objs = cd_answer_objects(os.path.join(out, f"answer-{k:02d}.json"))
-        answers.append(None if objs is None else next((o for o in objs if "results" in o or "error" in o), {}))
+        answers.append(None if objs is None else next((o for o in objs if {"results", "error", "landed"} & o.keys()), {}))
     batches = cd_finish(plan, answers, time.time())
     for old in glob.glob(os.path.join(out, "final-*.json")):
         os.remove(old)
@@ -3883,7 +3892,11 @@ def cmd_selftest(args):
             and all(cd_batch_bytes(b) <= CD_BATCH_BYTES for b in big_fin),
         "finish: missing answer": "no answer for batch 1" in (cd_exit(lambda: cd_finish(plan, [None], now)) or ""),
         "finish: batch 1 refused, plan again": "plan` again" in (fin_err(1, "version_mismatch") or ""),
-        "finish: transient refusal, send again": "send batch-01.json again" in (fin_err(1, "resource_exhausted") or ""),
+        "finish: transient refusal, send once more": all("Send batch-01.json once more" in (fin_err(1, c_) or "")
+                                                          and '{"landed": true}' in (fin_err(1, c_) or "")
+                                                          for c_ in CD_TRANSIENT),
+        "finish: a landed call takes the versions its tags predict": cd_finish(
+            plan, [{"landed": True} for _ in answers], now + 60) == cd_finish(plan, answers, now + 60),
         "finish: answer of another batch": "does not answer" in (cd_exit(lambda: cd_finish(
             plan, [{"results": [{"version": 1}]}], now)) or ""),
     }
@@ -3919,11 +3932,11 @@ def cmd_selftest(args):
             plan_f = jload(os.path.join(out_, "plan.json"))
             for k, tags in enumerate(plan_f["batches"], 1):
                 with open(os.path.join(out_, f"answer-{k:02d}.json"), "w") as f:
-                    f.write(json.dumps({"results": [{} if t[0] == "delete" else {"version": 2} for t in tags],
-                                        "slug": "x"}))
+                    f.write('{"landed": true}\n' if k == 1 else json.dumps(
+                        {"results": [{} if t[0] == "delete" else {"version": 2} for t in tags], "slug": "x"}))
             cmd_board_ops(argparse.Namespace(step="finish", out=out_))
-            board_ops["files: batch-NN.json are op arrays, final-NN.json written"] = (
-                jload(os.path.join(out_, "batch-01.json"))[0]["path"] == "data/cd/sync/lock"
+            board_ops["files: batch-NN.json are op arrays, final-NN.json written, a landed answer read"] = (
+                len(plan_f["batches"]) == 2 and jload(os.path.join(out_, "batch-01.json"))[0]["path"] == "data/cd/sync/lock"
                 and jload(os.path.join(out_, "final-01.json"))[0]["path"] == "data/cd/sync/lock")
             with open(os.path.join(fx, "page.txt"), "w") as f:
                 f.write('{"count":100,"nextCursor":"abc"}\n')
