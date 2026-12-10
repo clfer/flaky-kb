@@ -340,10 +340,9 @@ def run_branch(r):
     return f"{owner}:{b}" if owner else b
 
 
-def pr_base(args, label, created_at=""):
-    """Base branch of the PR whose head label is `label` (`owner:branch`), via `pulls?head=` (fork PR runs
-    have an empty `pull_requests`). Cached in cache/prs/. When the label was reused, the latest PR opened
-    before the run wins. None when unknown."""
+def pr_list(args, label):
+    """The PRs whose head label is `label` (`owner:branch`), oldest first, via `pulls?head=` (fork PR runs have an
+    empty `pull_requests`). Cached in cache/prs/. None when the label has no owner or the call fails."""
     if ":" not in (label or ""):
         return None
     path = p(args, "cache", "prs", re.sub(r"[^\w.-]", "_", label) + ".json")
@@ -357,7 +356,13 @@ def pr_base(args, label, created_at=""):
             print(f"  ! pr base {label}: {scrub(str(e))[:200]}", file=sys.stderr)
             return None
         jdump(path, prs)
-    before = [x for x in prs if not created_at or x["created_at"] <= created_at] or prs
+    return prs
+
+
+def pr_base(prs, created_at=""):
+    """Base branch from pr_list(): when the label was reused, the latest PR opened before the run wins. None when
+    unknown."""
+    before = [x for x in prs or [] if not created_at or x["created_at"] <= created_at] or prs
     return before[-1]["base"] if before else None
 
 
@@ -373,10 +378,15 @@ def skip_run(args, r):
     return out_of_scope(args.skip_branches, run_branch(r), r.get("base"))
 
 
-def add_base(args, r):
-    if r.get("event") == "pull_request":
-        r["base"] = pr_base(args, run_branch(r), r.get("created_at", ""))
-    return r
+def add_bases(args, runs):
+    """Set the PR base of every pull_request run of `runs` (a list, returned). Each label is looked up once, the
+    lookups `--jobs` at a time (ordered_map); cache/prs/ files as a sequential run writes them."""
+    labels = list(dict.fromkeys(run_branch(r) for r in runs if r.get("event") == "pull_request"))
+    prs = dict(zip(labels, ordered_map(lambda label: pr_list(args, label), labels, getattr(args, "jobs", 1) or 1)))
+    for r in runs:
+        if r.get("event") == "pull_request":
+            r["base"] = pr_base(prs[run_branch(r)], r.get("created_at", ""))
+    return runs
 
 
 def save_run(args, r):
@@ -517,7 +527,7 @@ def collect_reruns(args, window, ledger):
                    "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
                 for week in week_slices(*window.split("..")))
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
-            runs = [add_base(args, r) for r in runs if not args.branches or r["head_branch"] in args.branches]
+            runs = add_bases(args, [r for r in runs if not args.branches or r["head_branch"] in args.branches])
             runs = [r for r in runs if not skip_run(args, r)]
             print(f"{wf} {event}: {len(runs)} runs green after a re-run in {window}", file=sys.stderr)
             todo = [r for r in sorted(runs, key=lambda r: r["id"]) if args.force or not (
@@ -608,8 +618,7 @@ def collect_all_runs(args):
                                  " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
                                  " head_owner: .head_repository.owner.login} | tojson")
                 n = 0
-                for r in (json.loads(x) for x in out.splitlines() if x.strip()):
-                    add_base(args, r)
+                for r in add_bases(args, [json.loads(x) for x in out.splitlines() if x.strip()]):
                     if skip_run(args, r):
                         continue
                     r["branch"] = run_branch(r)
@@ -640,7 +649,7 @@ def cmd_collect(args):
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
             if args.branches:
                 runs = [r for r in runs if r["head_branch"] in args.branches]
-            runs = [r for r in (add_base(args, r) for r in runs) if not skip_run(args, r)]
+            runs = [r for r in add_bases(args, runs) if not skip_run(args, r)]
             print(f"{wf} {event}: {len(runs)} failed runs in {window}", file=sys.stderr)
             todo = [r for r in sorted(runs, key=lambda r: r["id"])
                     if (args.force or r["id"] not in ledger)  # already processed (runs.jsonl)
@@ -3605,6 +3614,46 @@ def cmd_selftest(args):
     if not all(rsv.values()):
         failed.append("resolve_parallel")
         print(f"FAIL resolve_parallel: {[k for k, v in rsv.items() if not v]}; saved {res[4][3]}, peaks {peaks}", file=sys.stderr)
+    # collect: PR base lookups (pulls?head=) --jobs at a time, one per label; same bases and cache/prs/ as sequential
+    def fake_gh_pulls(*argv, raw=False):
+        label = next(a for a in argv if a.startswith("head="))[5:]
+        with lock:
+            netcalls.append(label)
+            busy[0] += 1
+            busy[1] = max(busy[1], busy[0])
+        time.sleep(0.01 * (len(label) % 3))  # later labels can finish first
+        with lock:
+            busy[0] -= 1
+        if label == "c:x2":
+            raise RuntimeError("404 Not Found")
+        return "\n".join(json.dumps({"number": n, "base": f"{n}.4", "created_at": f"2026-11-0{n}T00:00:00Z"})
+                         for n in (3, 1, 2) if label != "c:x1" or n == 1)
+    prb = {}
+    globals()["gh"] = fake_gh_pulls
+    try:
+        mk = [{"event": "pull_request", "head_branch": f"x{k % 5}", "head_repository": {"owner": {"login": "abc"[k % 3]}},
+               "created_at": f"2026-11-0{1 + k % 4}T12:00:00Z"} for k in range(30)] + [{"event": "push", "head_branch": "7.4"}]
+        for n in (1, 4):
+            with tempfile.TemporaryDirectory() as fx:
+                del netcalls[:]
+                busy[:] = [0, 0]
+                got = add_bases(argparse.Namespace(dir=fx, jobs=n), json.loads(json.dumps(mk)))
+                prb[n] = ([r.get("base") for r in got], {os.path.basename(x): open(x, "rb").read()
+                                                          for x in sorted(glob.glob(os.path.join(fx, "cache", "prs", "*")))},
+                          sorted(netcalls), busy[1])
+    finally:
+        globals()["gh"] = real_gh
+    pb = {
+        "same bases and cache/prs/ as sequential": prb[1][:3] == prb[4][:3] and len(prb[1][1]) == 14,
+        "one call per label": len(prb[4][2]) == len(set(prb[4][2])) == 15,
+        "--jobs 4: in parallel, 1: one at a time": (prb[1][3], prb[4][3] > 1) == (1, True),
+        "latest PR opened before the run; None for a failed lookup or a push": prb[1][0][:4] == ["1.4", "2.4", None, "3.4"]
+            and prb[1][0][11] == "1.4" and prb[1][0][-1] is None,
+    }
+    cases = dict(cases, collect_pr_base=None)
+    if not all(pb.values()):
+        failed.append("collect_pr_base")
+        print(f"FAIL collect_pr_base: {[k for k, v in pb.items() if not v]}; {prb[1][0][:6]} {prb[4][2]}", file=sys.stderr)
     # resolve without --full-logs: annotations come from cache/annotations/ on the next run (an error is not cached),
     # unless --refetch; the stored log is grepped in one streamed pass, as grep_lines on the whole text
     def fake_gh_ann(*argv, raw=False):
