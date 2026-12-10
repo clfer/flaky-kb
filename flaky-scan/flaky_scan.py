@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import glob
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -2751,11 +2752,46 @@ def merge_across_dirs(files, order, sources):
     return {**out, "groups.json": groups}
 
 
+BOARD_DROPPED = ("branches", "file", "cause", "kind")  # no reader of the board files uses them
+
+
+def board_row_ids(merged):
+    """The board files' rows as the database documents take them: the fields no reader uses dropped, a card's `id`
+    renamed `card_id` (a store dataset names each row's `id` after its document), and `_id` (the document name:
+    sha1 of dir + US + test + sig for a record, so a record keeps it when it moves between candidates and others; of
+    the card id for a card; 16 hex) and `_h` (sha1 of the row without both, sorted compact JSON; 12 hex) added.
+    Two rows with one `_id` stop it: the database would hold one of them."""
+    out, seen = {}, {}
+    for n in BOARD_FILES:
+        rows = []
+        for r in merged[n]:
+            r = {k: v for k, v in r.items() if k not in BOARD_DROPPED}
+            if n == "groups.json":
+                r["card_id"] = r.pop("id")
+                key = r["card_id"]
+            else:
+                key = "\x1f".join((r["dir"], r["test"], r["sig"]))
+            r["_id"] = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+            if r["_id"] in seen:
+                sys.exit(f"board-files: {key!r} and {seen[r['_id']]!r} share the document id {r['_id']}")
+            seen[r["_id"]] = key
+            r["_h"] = board_row_hash(r)
+            rows.append(r)
+        out[n] = rows
+    return out
+
+
+def board_row_hash(r):
+    return hashlib.sha1(json.dumps({k: v for k, v in r.items() if k not in ("_id", "_h")}, sort_keys=True,
+                                   separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+
+
 def cmd_board_files(args):
     """The board's Candidates tab files for several state directories: out/candidates/{candidates,others,groups}.json
     of each, merged into one set in --out, each as {"meta", "rows"} (write_dataset). Each record and card gets `dir`
-    (the directory's name) and each card's `id` becomes `<dir>/<id>`; records keep their `repo`; copies of one
-    signature in several dirs of a repo become one record, and their cards one card (merge_across_dirs). Others of subgroup
+    (the directory's name) and each card's `card_id` is `<dir>/<id>`; records keep their `repo`; copies of one
+    signature in several dirs of a repo become one record, and their cards one card (merge_across_dirs); every row gets
+    `_id` and `_h` (board_row_ids). Others of subgroup
     others/realsig are not written as rows: others.json's meta counts them per dir and repo. Directories in the order
     given, records in their file order."""
     dirs = args.dirs or state_dirs()
@@ -2779,7 +2815,7 @@ def cmd_board_files(args):
                 merged[n].append(r)
     names = [os.path.basename(os.path.normpath(d)) for d in dirs]
     sources = {(jload(os.path.join(d, "scan.json"), {}) or {}).get("inherit_decisions_from") or "" for d in dirs} - {""}
-    merged = merge_across_dirs(merged, names, sources)
+    merged = board_row_ids(merge_across_dirs(merged, names, sources))
     commit, dirty = build_provenance(dirs)
     built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "board")
@@ -3306,10 +3342,11 @@ def cmd_selftest(args):
         for name, repo, nreal in (("one", "a/one", 2), ("two", "b/two", 0)):
             os.makedirs(os.path.join(fx, name, "out", "candidates"))
             real = [{"repo": repo, "test": f"{name}::r{i}", "sig": "s", "group": ["others", "realsig"]} for i in range(nreal)]
-            for n, recs in (("candidates.json", [{"repo": repo, "test": f"{name}::t", "sig": "s"}]),
+            for n, recs in (("candidates.json", [{"repo": repo, "test": f"{name}::t", "sig": "s", "file": "f.md",
+                                                  "cause": "c", "branches": ["b"]}]),
                             ("others.json", [{"repo": repo, "test": f"{name}::u", "sig": "s", "group": ["others", "cisig"]},
                                              *real, {"repo": repo, "test": f"{name}::v", "sig": "s"}]),
-                            ("groups.json", [{"id": "fix-1", "members": [f"{name}::t#s"]}])):
+                            ("groups.json", [{"id": "fix-1", "members": [f"{name}::t#s"], "branches": ["b"]}])):
                 write_records(os.path.join(fx, name, "out", "candidates", n), recs)
         cmd_board_files(argparse.Namespace(dirs=[os.path.join(fx, "one"), os.path.join(fx, "two")], out=os.path.join(fx, "board")))
         bfile = {n: jload(os.path.join(fx, "board", n)) for n in BOARD_FILES}
@@ -3321,11 +3358,31 @@ def cmd_selftest(args):
             bf_missing = None
         except SystemExit as ex:
             bf_missing = str(ex)
+    try:
+        board_row_ids({"candidates.json": [{"dir": "d", "test": "t", "sig": "s"}], "groups.json": [],
+                       "others.json": [{"dir": "d", "test": "t", "sig": "s"}]})
+        bf_dup = None
+    except SystemExit as ex:
+        bf_dup = str(ex)
     board_files = {
         "counts are the sums": [len(bf[n]) for n in BOARD_FILES] == [2, 4, 2],
         "every record names its dir": [r["dir"] for r in bf["others.json"]] == ["one", "one", "two", "two"],
         "records keep their repo": [r["repo"] for r in bf["candidates.json"]] == ["a/one", "b/two"],
-        "card ids get the dir": [g["id"] for g in bf["groups.json"]] == ["one/fix-1", "two/fix-1"],
+        "card ids get the dir, as card_id": [g["card_id"] for g in bf["groups.json"]] == ["one/fix-1", "two/fix-1"]
+                                             and not any("id" in g for g in bf["groups.json"]),
+        "unread fields dropped": not any(k in r for rows in bf.values() for r in rows for k in BOARD_DROPPED),
+        "_id of a record: dir, test and sig": bf["candidates.json"][0]["_id"]
+                                              == hashlib.sha1("one\x1fone::t\x1fs".encode()).hexdigest()[:16],
+        "_id of a card: its card id": bf["groups.json"][0]["_id"] == hashlib.sha1(b"one/fix-1").hexdigest()[:16],
+        "_h: the row without _id and _h": all(r["_h"] == hashlib.sha1(json.dumps(
+            {k: v for k, v in r.items() if k not in ("_id", "_h")}, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=False).encode()).hexdigest()[:12] for rows in bf.values() for r in rows),
+        "_id kept when a record moves to others": board_row_ids({
+            "candidates.json": [], "groups.json": [],
+            "others.json": [dict(bf["candidates.json"][0], group=["others", "cisig"])]})["others.json"][0]["_id"]
+                                                   == bf["candidates.json"][0]["_id"],
+        "_h changes with the row": board_row_hash(dict(bf["others.json"][0], status="x")) != bf["others.json"][0]["_h"],
+        "one _id twice is refused": bf_dup is not None and "share the document id" in bf_dup,
         "realsig not written as rows": not any(r.get("group") == ["others", "realsig"] for r in bf["others.json"]),
         "meta keys on every file": all(set(m) >= {"commit", "dirty", "built", "records"} for m in bmeta.values()),
         "meta records are the row counts": [bmeta[n]["records"] for n in BOARD_FILES] == ["2", "4", "2"],
