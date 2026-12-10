@@ -413,27 +413,32 @@ def read_log(args, job_id):
         return f.read()
 
 
+def raw_log_lines(args, job_id):
+    """The raw lines of a cached log, as read_log(...).splitlines() gives them, read as a stream."""
+    path = log_file(args, job_id)
+    if not path:
+        return
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8", errors="replace") as f:
+        for raw in f:  # universal newlines, as read(); then splitlines() of each piece = splitlines() of the whole
+            yield from raw.splitlines()
+
+
 def log_lines(args, job_id):
     """The cleaned lines of a cached log, split as parse_log(read_log(...)) splits them, but read as a stream: no copy
     of the whole text, and equal lines share one string (a runaway log of pr/ repeats 833 distinct lines 11 million
     times: 5.5 GB as text and lists, ~0.2 GB this way)."""
-    path = log_file(args, job_id)
-    if not path:
-        return []
-    opener = gzip.open if path.endswith(".gz") else open
     seen, out = {}, []
-    with opener(path, "rt", encoding="utf-8", errors="replace") as f:
-        for raw in f:  # universal newlines, as read(); then splitlines() of each piece = splitlines() of the whole
-            for l in raw.splitlines():
-                c = clean(l)
-                out.append(seen.setdefault(c, c))
+    for l in raw_log_lines(args, job_id):
+        c = clean(l)
+        out.append(seen.setdefault(c, c))
     return out
 
 
 def save_job(args, run_id, job_id, name, content, original_lines=None, full=False):
     """Store a job log (gzip); keep the longest copy if one already exists. full: the content is the whole job log
     (`gh api …/logs` or its signed URL, by collect and resolve), recorded as `"full": true` in the job meta so that
-    `resolve` reuses it (full_log_cached). ingest-mcp stores tails: never full."""
+    `resolve` reuses it (full_log_marked). ingest-mcp stores tails: never full."""
     log_path = p(args, "cache", "logs", f"{job_id}.log.gz")
     lines = content.count("\n") + 1
     meta_path = p(args, "cache", "jobs", f"{job_id}.json")
@@ -457,13 +462,11 @@ def save_job(args, run_id, job_id, name, content, original_lines=None, full=Fals
     })
 
 
-def full_log_cached(args, job_id):
-    """The cached log of a job whose meta says it is a full download ("full": true), else None. A meta without the
-    marker (written before 2026-12-09, or by ingest-mcp) may hold an MCP tail: not trusted, `resolve` downloads the
-    log once more and marks it."""
-    meta = jload(p(args, "cache", "jobs", f"{job_id}.json")) or {}
-    text = read_log(args, job_id) if meta.get("full") else ""
-    return text or None
+def full_log_marked(args, job_id):
+    """True when the job meta says its cached log is a full download ("full": true). A meta without the marker
+    (written before 2026-12-09, or by ingest-mcp) may hold an MCP tail: not trusted, `resolve` downloads the log once
+    more and marks it."""
+    return bool((jload(p(args, "cache", "jobs", f"{job_id}.json")) or {}).get("full"))
 
 
 # ---------------------------------------------------------------- collect (gh)
@@ -1820,15 +1823,28 @@ def scrub(text):
 
 
 def grep_lines(text, limit=40):
-    lines = [clean(x) for x in text.splitlines()]
-    out = []
-    for i, l in enumerate(lines):
+    return grep_stream(text.splitlines(), limit)
+
+
+def grep_stream(raw_lines, limit=40):
+    """grep_lines over an iterable of raw lines, one pass with one line of lookahead; stops once `limit` lines are found
+    (later ones would be cut anyway)."""
+    out, follow = [], False
+
+    def add(b):
+        b = scrub(b)[:220]
+        if b and b not in out:
+            out.append(b)
+    for raw in raw_lines:
+        l = clean(raw)
+        if follow:  # the line after a `<n>x` count line
+            add(l.strip())
+            follow = False
+        if len(out) >= limit:
+            break
         if GREP.search(l):
-            block = [l] + ([lines[i + 1].strip()] if re.match(r"^\s*\d+x", l) and i + 1 < len(lines) else [])
-            for b in block:
-                b = scrub(b)[:220]
-                if b and b not in out:
-                    out.append(b)
+            add(l)
+            follow = bool(re.match(r"^\s*\d+x", l))
     return out[:limit]
 
 
@@ -1894,22 +1910,33 @@ def cmd_resolve(args):
                                                      meta_by_job.get(jid, {}).get("base"))]
 
     def attempt(jid):
-        """Network part of one job (annotations, full log), run in a worker: returns (row, full log text or None, tail,
-        reused). A full log already in cache/ (full_log_cached) is reused, unless --refetch: no gh call, and the row a
-        successful download would give. Writes nothing but its own temporary cache/full/<job>.log."""
+        """Network part of one job (annotations, full log), run in a worker: returns (row, downloaded full log text or
+        None, grep of the stored log, reused). A full log already in cache/ (full_log_marked) is reused, and so are the
+        annotations in cache/annotations/, unless --refetch: no gh call, and the row a call would give. Writes nothing
+        but its own cache/annotations/<job>.json and temporary cache/full/<job>.log."""
         m = meta_by_job.get(jid, {})
         row = {"job_id": jid, "run_id": m.get("run_id"), "branch": m.get("branch", "?"),
                "workflow": m.get("workflow", "?"), "job": m.get("job", "?"),
                "source": "none", "lines": [], "log_host": None, "fetch": None}
         text, reused = None, False
-        tail = read_log(args, jid)
+        nonempty = [False]
+
+        def stream():
+            for l in raw_log_lines(args, jid):
+                nonempty[0] = True
+                yield l
+        tail = grep_stream(stream())  # the stored log, read once; a full one is also what `cached` stands for
         url = urls.get(str(jid))
-        cached = None if args.refetch or (not url and args.no_gh) else full_log_cached(args, jid)
-        if any(re.match(r"^\d+\) (?:Symfony\\|[\w\\]+::)|.*KO src|.*Fatal error", l) for l in grep_lines(tail)):
-            row.update(source="tail", lines=grep_lines(tail))
+        cached = not args.refetch and not (not url and args.no_gh) and nonempty[0] and full_log_marked(args, jid)
+        if any(re.match(r"^\d+\) (?:Symfony\\|[\w\\]+::)|.*KO src|.*Fatal error", l) for l in tail):
+            row.update(source="tail", lines=tail)
         if row["source"] == "none" and not args.no_gh and not (cached and args.full_logs):  # the full log decides
             try:
-                ann = json.loads(gh(f"repos/{REPO}/check-runs/{jid}/annotations") or "[]")
+                ann_path = p(args, "cache", "annotations", f"{jid}.json")
+                ann = None if args.refetch else jload(ann_path)
+                if ann is None:  # a finished check-run's annotations no longer change; an error is not cached
+                    ann = json.loads(gh(f"repos/{REPO}/check-runs/{jid}/annotations") or "[]")
+                    jdump(ann_path, ann)
                 msgs = [scrub(f"{a.get('annotation_level')}: {a.get('message', '')}".replace("\n", " "))[:220] for a in ann]
                 msgs = [x for x in msgs if not re.search(r"Process completed with exit code|Node\.js \d+", x)]
                 if msgs:
@@ -1921,8 +1948,8 @@ def cmd_resolve(args):
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             ok = False
             if cached:  # already stored by collect or an earlier resolve: the row a download would give
-                text, reused = cached, True
-                row.update(source="full log", lines=grep_lines(text), log_host=host_of(url) if url else None,
+                reused = True
+                row.update(source="full log", lines=tail, log_host=host_of(url) if url else None,
                            fetch="HTTP 200" if url else "gh api ok")
             elif url:
                 row["log_host"] = host_of(url)
@@ -1953,7 +1980,7 @@ def cmd_resolve(args):
             save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text,
                      full=True)
         if row["source"] == "none":
-            row["lines"] = grep_lines(tail)[:3] or ["unattributed (log truncated)"]
+            row["lines"] = tail[:3] or ["unattributed (log truncated)"]
         rows.append(row)
     jdump(p(args, "resolve.json"), rows)
     out = ["# Unattributed jobs - resolution attempts", "",
@@ -3564,7 +3591,7 @@ def cmd_selftest(args):
     finally:
         globals().update(gh=real_gh, save_job=real_save_job)
     rsv = {
-        "same resolve.json, RESOLVE.md and cache as sequential": res[1][:3] == res[4][:3] and len(res[1][2]) == 10,
+        "same resolve.json, RESOLVE.md and cache as sequential": res[1][:3] == res[4][:3] and len(res[1][2]) == 16,
         "logs saved in job order": res[4][3] == [701, 702, 704, 705, 706],
         "--parallel 4: in parallel, 1: one at a time": peaks == {1: 1, 4: 4},
         "a failed download is a row, not an abort": [r["source"] for r in res[4][0]] == ["full log"] * 2 + ["none"] + ["full log"] * 3,
@@ -3578,6 +3605,60 @@ def cmd_selftest(args):
     if not all(rsv.values()):
         failed.append("resolve_parallel")
         print(f"FAIL resolve_parallel: {[k for k, v in rsv.items() if not v]}; saved {res[4][3]}, peaks {peaks}", file=sys.stderr)
+    # resolve without --full-logs: annotations come from cache/annotations/ on the next run (an error is not cached),
+    # unless --refetch; the stored log is grepped in one streamed pass, as grep_lines on the whole text
+    def fake_gh_ann(*argv, raw=False):
+        path = argv[-1]
+        netcalls.append(path)
+        jid = int(path.split("/")[-2])
+        if path.endswith("/annotations"):
+            if jid == 803:
+                raise RuntimeError("502 Bad Gateway")
+            return json.dumps([{"annotation_level": "failure", "message": "boom"}] if jid == 801 else [])
+        return f"setup {jid}\nProcess completed with exit code 1\n"  # nothing the tail grep takes
+    rc = {}
+    globals()["gh"] = fake_gh_ann
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            jdump(os.path.join(fx, "scan.json"), {})
+            with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+                for jid in (801, 802, 803):
+                    f.write(json.dumps({"run_id": 80, "job_id": jid, "job": f"j{jid}", "branch": "7.4", "kind": "unattributed",
+                                        "key": f"UNATTRIBUTED j{jid}", "excerpt": ""}) + "\n")
+            rn = argparse.Namespace(dir=fx, jobs=None, log_urls=None, no_gh=False, full_logs=False, skip_branches=[],
+                                    parallel=2, refetch=False)
+            runs = []
+            for refetch in (False, False, True):
+                del netcalls[:]
+                cmd_resolve(argparse.Namespace(**{**vars(rn), "refetch": refetch}))
+                runs.append((sorted(netcalls), jload(os.path.join(fx, "resolve.json"))))
+            rc["first run: one annotation call per job"] = [c for c in runs[0][0] if c.endswith("/annotations")] == [
+                f"repos/{REPO}/check-runs/{j}/annotations" for j in (801, 802, 803)]
+            rc["second run: only the failed annotation call again, no log call"] = runs[1][0] == [
+                f"repos/{REPO}/check-runs/803/annotations"]
+            rc["same resolve.json on every run"] = runs[0][1] == runs[1][1] == runs[2][1] and [
+                r["source"] for r in runs[0][1]] == ["annotations", "full log", "full log"]
+            rc["--refetch asks again"] = len([c for c in runs[2][0] if c.endswith("/annotations")]) == 3
+    finally:
+        globals()["gh"] = real_gh
+
+    def grep_whole(text, limit=40):  # grep_lines as it was, on the whole text, for the streamed one to match
+        lines, out = [clean(x) for x in text.splitlines()], []
+        for i, l in enumerate(lines):
+            if GREP.search(l):
+                for b in [l] + ([lines[i + 1].strip()] if re.match(r"^\s*\d+x", l) and i + 1 < len(lines) else []):
+                    b = scrub(b)[:220]
+                    if b and b not in out:
+                        out.append(b)
+        return out[:limit]
+    texts = [open(x, encoding="utf-8", errors="replace").read() for x in sorted(glob.glob(os.path.join(here, "selftest*", "*.log")))]
+    texts.append("".join(f"  {k}x: deprecated {k % 7}\n    in Foo::test{k}\n" for k in range(60)) + "  3x: last\n")
+    rc["grep_stream equals grep_lines on the whole text"] = all(
+        grep_stream(iter(t.splitlines()), n) == grep_whole(t, n) for t in texts for n in (3, 40))
+    cases = dict(cases, resolve_cache=None)
+    if not all(rc.values()):
+        failed.append("resolve_cache")
+        print(f"FAIL resolve_cache: {[k for k, v in rc.items() if not v]}; calls {[r[0] for r in runs]}", file=sys.stderr)
     # incremental parse: a second `all` with no input change parses no log and writes the same files; a changed log
     # is parsed again alone; a parser config change or --full parses every log; log_lines splits as splitlines()
     def snapshot(d):
@@ -3719,7 +3800,8 @@ def main():
     rs.add_argument("--jobs", nargs="*", type=int, help="extra job ids to resolve")
     rs.add_argument("--no-gh", action="store_true", help="do not call gh (annotations / logs endpoints)")
     rs.add_argument("--refetch", action="store_true",
-                    help="download full logs again even when cache/ holds one (job meta \"full\": true)")
+                    help="download full logs and annotations again even when cache/ holds them (job meta \"full\": true, "
+                         "cache/annotations/)")
     rs.add_argument("--parallel", type=int, default=4,
                     help="jobs resolved at a time (annotations and full logs; default 4; --jobs lists job ids)")
     rs.add_argument("--full-logs", action="store_true",
