@@ -2833,6 +2833,316 @@ def cmd_board_files(args):
               file=sys.stderr)
 
 
+CD_ROOT = "data/cd"  # the Candidates tab's documents in the board's database
+CD_SHARDS = 4  # others-<k> collections; the page holds the same constant
+CD_COLLECTIONS = ("candidates", *(f"others-{k}" for k in range(CD_SHARDS)), "groups")
+CD_MAX_DOCS = 900  # a store dataset reads 1 000 documents at most
+CD_BATCH_OPS = 50  # db_write: 50 ops per call
+CD_BATCH_BYTES = 60000  # db_write: 64 KB of arguments per call, with room for the escaping
+CD_LOCK_SECONDS = 15 * 60
+CD_LARGE_BATCH = 10  # ops in a call after which db_write asks for a 2 s pause
+CD_INIT = "initialise the database from the board's settings view (gear icon)"
+CD_REINIT = "re-initialise the database from the board's settings view (gear icon)"
+
+
+def cd_collection(fname, _id):
+    if fname == "candidates.json":
+        return "candidates"
+    if fname == "groups.json":
+        return "groups"
+    return f"others-{int(_id[0], 16) % CD_SHARDS}"
+
+
+def cd_index_encode(rows):
+    """An index document's `rows`: `<_id>:<_h>:<version>` per row document, comma-separated, sorted by _id."""
+    return ",".join(f"{i}:{h}:{v}" for i, (h, v) in sorted(rows.items()))
+
+
+def cd_index_decode(text):
+    out = {}
+    for x in (text or "").split(","):
+        if x:
+            i, h, v = x.split(":")
+            out[i] = (h, int(v))
+    return out
+
+
+def cd_iso(t):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
+def cd_epoch(s):
+    import datetime as dt
+    try:
+        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return 0.0
+
+
+def cd_answer_objects(path):
+    """The JSON objects of a tool answer saved to a file: the whole file when it is JSON, else every line that is a
+    JSON object (a db_list answer as the client shows it: a summary line, one document per line, wrapper lines)."""
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    try:
+        whole = json.loads(text)
+        return [o for o in (whole if isinstance(whole, list) else [whole]) if isinstance(o, dict)]
+    except ValueError:
+        pass
+    objs = []
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith("{"):
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(o, dict):
+                objs.append(o)
+    return objs
+
+
+def cd_list_docs(path, collection):
+    """id -> {id, data, version} from a saved `db_list` answer of `collection`."""
+    objs = cd_answer_objects(path)
+    if objs is None:
+        sys.exit(f"board-ops: no file {path}: save the answer of `db_list` `collection: \"{collection}\"` there")
+    docs = {}
+    for o in objs:
+        if "id" in o and "version" in o:
+            if "data" not in o:
+                sys.exit(f"board-ops: {path}: document {o['id']} came without its data (too large for db_list); "
+                         f"{CD_REINIT}")
+            docs[o["id"]] = o
+        elif o.get("nextCursor"):
+            sys.exit(f"board-ops: {path} is one page of db_list {collection}: list it again with `limit: 1000`")
+    return docs
+
+
+def cd_batches(units):
+    """Units (lists of (op, tag) kept in one call) cut into db_write calls, in order: CD_BATCH_OPS ops and
+    CD_BATCH_BYTES bytes of compact JSON at most each."""
+    batches, cur, size = [], [], 2
+    for unit in units:
+        b = sum(len(json.dumps(op, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1 for op, _ in unit)
+        if 1 + b > CD_BATCH_BYTES or len(unit) > CD_BATCH_OPS:
+            sys.exit(f"board-ops: {unit[0][0]['path']} alone exceeds one db_write ({1 + b} bytes)")
+        if cur and (len(cur) + len(unit) > CD_BATCH_OPS or size + b > CD_BATCH_BYTES):
+            batches.append(cur)
+            cur, size = [], 2
+        cur += unit
+        size += b
+    if cur:
+        batches.append(cur)
+    return batches
+
+
+def cd_batch_bytes(batch):
+    return len(json.dumps([op for op, _ in batch], ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def cd_check_files(metas, rows, tip, ref):
+    """(commit, built) of the three board files, or exit: one build, at the tip of `ref`, not dirty, rows hashed."""
+    builds = {(m.get("commit") or "", m.get("built") or "") for m in metas.values()}
+    if len(builds) != 1:
+        sys.exit("board-ops: the three board files come from different builds: run `board-files` again")
+    commit, built = builds.pop()
+    if not tip:
+        sys.exit(f"board-ops: git does not know {ref}: fetch it first")
+    if commit != tip:
+        sys.exit(f"board-ops: the board files are built at {commit or 'no commit'}, {ref} is at {tip}: check out "
+                 f"{ref}, run `all` on each state dir, then `board-files`")
+    if any(m.get("dirty") != "false" for m in metas.values()):
+        sys.exit("board-ops: the board files say dirty (a state dir differs from the commit): commit or restore, "
+                 "then run `board-files` again")
+    for n, rs in rows.items():
+        for r in rs:
+            if not r.get("_id") or r.get("_h") != board_row_hash(r):
+                sys.exit(f"board-ops: {n}: a row without `_id` or whose `_h` does not match it: run `board-files` again")
+    return commit, built
+
+
+def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
+    """The db_write calls that take the database from its index to the board files, and the plan `finish` reads.
+    None when the database already holds this build."""
+    want = {c: {} for c in CD_COLLECTIONS}
+    for n in BOARD_FILES:
+        for r in rows[n]:
+            want[cd_collection(n, r["_id"])][r["_id"]] = {k: v for k, v in r.items() if k != "_id"}
+    over = [f"{c} ({len(w)})" for c, w in want.items() if len(w) > CD_MAX_DOCS]
+    if over:
+        sys.exit(f"board-ops: more than {CD_MAX_DOCS} documents in {', '.join(over)}: a store dataset reads 1 000 at "
+                 "most; raise the shard count (CD_SHARDS and the page's constant), then " + CD_REINIT)
+    missing = [f"index-{c}" for c in CD_COLLECTIONS if f"index-{c}" not in sync]
+    build = build_docs.get("current")
+    if missing or not build:
+        sys.exit(f"board-ops: the database is not initialised (no {', '.join(missing or ['build/current'])}): {CD_INIT}")
+    if build["data"].get("state") != "done":
+        sys.exit(f"board-ops: a publication did not finish (build state {build['data'].get('state')!r}, writer "
+                 f"{build['data'].get('writer')!r}, at {build['data'].get('at')}): the database may not match its "
+                 f"index; {CD_REINIT}")
+    lock = sync.get("lock")
+    if lock and lock["data"].get("holder") and cd_epoch(lock["data"].get("expires")) > now:
+        sys.exit(f"board-ops: {lock['data']['holder']} holds the lock until {lock['data'].get('expires')}: "
+                 "try again after it")
+    have = {c: cd_index_decode(sync[f"index-{c}"]["data"].get("rows")) for c in CD_COLLECTIONS}
+    where = {}
+    for c, ix in have.items():
+        for i in ix:
+            if i in where:
+                sys.exit(f"board-ops: {i} is in index-{where[i]} and index-{c}: {CD_REINIT}")
+            where[i] = c
+    row_ops = []
+    for c in CD_COLLECTIONS:
+        for i, data in sorted(want[c].items()):
+            old = where.get(i)
+            path = f"{CD_ROOT}/{c}/{i}"
+            if old == c:
+                if have[c][i][0] == data["_h"]:
+                    continue
+                row_ops.append(({"op": "set", "path": path, "ifVersion": have[c][i][1], "data": data},
+                                ["set", c, i, data["_h"]]))
+                continue
+            if old:
+                row_ops.append(({"op": "delete", "path": f"{CD_ROOT}/{old}/{i}", "ifVersion": have[old][i][1]},
+                                ["delete", old, i]))
+            row_ops.append(({"op": "set", "path": path, "data": data}, ["set", c, i, data["_h"]]))
+    wanted = {i for w in want.values() for i in w}
+    for c in CD_COLLECTIONS:
+        for i in sorted(have[c]):
+            if i not in wanted:
+                row_ops.append(({"op": "delete", "path": f"{CD_ROOT}/{c}/{i}", "ifVersion": have[c][i][1]},
+                                ["delete", c, i]))
+    if not row_ops and (build["data"].get("commit"), build["data"].get("built")) == (commit, built):
+        return None
+    om = metas["others.json"]
+    at = cd_iso(now)
+    build_data = {"state": "publishing", "commit": commit, "built": built, "dirty": False, "branch": ref,
+                  "writer": writer, "at": at, "records": {f"cd-{c}": len(want[c]) for c in CD_COLLECTIONS},
+                  "realsig": int(om.get("realsig") or 0), "realsig_by_dir": json.loads(om.get("realsig_by_dir") or "[]"),
+                  "shards": CD_SHARDS}
+    lock_op = {"op": "set", "path": f"{CD_ROOT}/sync/lock",
+               "data": {"holder": writer, "at": at, "expires": cd_iso(now + CD_LOCK_SECONDS)}}
+    if lock:
+        lock_op["ifVersion"] = lock["version"]
+    first = [(lock_op, ["lock"]),
+             ({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build["version"], "data": build_data},
+              ["build"])]
+    batches = cd_batches([first] + [[x] for x in row_ops])
+    plan = {"ref": ref, "commit": commit, "writer": writer, "build": build_data,
+            "index_versions": {c: sync[f"index-{c}"]["version"] for c in CD_COLLECTIONS},
+            "index": {c: {i: list(hv) for i, hv in ix.items()} for c, ix in have.items()},
+            "batches": [[tag for _, tag in b] for b in batches]}
+    return batches, plan
+
+
+def cd_finish(plan, answers, now):
+    """The last db_write calls: the index documents of the collections written, build `done`, the lock released.
+    `answers`: the db_write answer of each batch of the plan, in order (None when missing)."""
+    idx = {c: {i: tuple(hv) for i, hv in ix.items()} for c, ix in plan["index"].items()}
+    changed, lock_v, build_v = set(), None, None
+    for k, (tags, ans) in enumerate(zip(plan["batches"], answers), 1):
+        if ans is None:
+            sys.exit(f"board-ops: no answer for batch {k}: send batch-{k:02d}.json, save its answer as "
+                     f"answer-{k:02d}.json, then run `board-ops finish` again")
+        if "error" in ans:
+            err = ans["error"] if isinstance(ans["error"], dict) else {"code": str(ans["error"])}
+            code = err.get("code") or "error"
+            if code in ("resource_exhausted", "unavailable", "deadline_exceeded", "internal"):
+                sys.exit(f"board-ops: batch {k} was refused ({code}); nothing of it was written: wait a minute, send "
+                         f"batch-{k:02d}.json again, save its answer, run `board-ops finish` again")
+            if k == 1:
+                sys.exit(f"board-ops: batch 1 was refused ({code}: {err.get('message', '')}); nothing was written: "
+                         "list data/cd/sync and data/cd/build again and run `board-ops plan` again")
+            sys.exit(f"board-ops: batch {k} was refused ({code}: {err.get('message', '')}); batches 1 to {k - 1} were "
+                     f"written, so the database no longer matches its index: {CD_REINIT}")
+        res = ans.get("results")
+        if not isinstance(res, list) or len(res) != len(tags):
+            sys.exit(f"board-ops: answer-{k:02d}.json does not answer batch-{k:02d}.json ({len(tags)} ops)")
+        for tag, r in zip(tags, res):
+            if tag[0] in ("set", "lock", "build") and not isinstance((r or {}).get("version"), int):
+                sys.exit(f"board-ops: answer-{k:02d}.json gives no version for {tag}")
+            if tag[0] == "set":
+                idx[tag[1]][tag[2]] = (tag[3], r["version"])
+                changed.add(tag[1])
+            elif tag[0] == "delete":
+                idx[tag[1]].pop(tag[2], None)
+                changed.add(tag[1])
+            elif tag[0] == "lock":
+                lock_v = r["version"]
+            else:
+                build_v = r["version"]
+    at = cd_iso(now)
+    units = [[({"op": "set", "path": f"{CD_ROOT}/sync/index-{c}", "ifVersion": plan["index_versions"][c],
+                "data": {"rows": cd_index_encode(idx[c])}}, ["index", c])] for c in CD_COLLECTIONS if c in changed]
+    units.append([({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build_v,
+                    "data": dict(plan["build"], state="done", at=at)}, ["build"]),
+                  ({"op": "set", "path": f"{CD_ROOT}/sync/lock", "ifVersion": lock_v,
+                    "data": {"holder": "", "at": at, "expires": at}}, ["lock"])])
+    return cd_batches(units)
+
+
+def cd_write_batches(out, prefix, batches):
+    for k, b in enumerate(batches, 1):
+        with open(os.path.join(out, f"{prefix}-{k:02d}.json"), "w", encoding="utf-8") as f:
+            f.write("[\n" + ",\n".join(json.dumps(op, ensure_ascii=False, separators=(",", ":")) for op, _ in b)
+                    + "\n]\n")
+        print(f"{prefix}-{k:02d}.json: {len(b)} ops, {cd_batch_bytes(b)} bytes"
+              + (", then wait 2 s" if len(b) >= CD_LARGE_BATCH and k < len(batches) else ""), file=sys.stderr)
+
+
+def cmd_board_ops(args):
+    """Incremental publication of the board files (board-files) to the board's database by db_write calls.
+    plan: checks the files (one build at the tip of --ref, not dirty), reads the saved db_list answers of
+    data/cd/sync and data/cd/build, writes batch-NN.json (each the `ops` of one db_write, lock and build
+    `publishing` first) and plan.json in --out. finish: reads answer-NN.json (each batch's db_write answer) and
+    writes final-NN.json (index documents, build `done`, lock released)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = args.out or os.path.join(here, "out", "board-ops")
+    if args.step == "plan":
+        files = args.files or os.path.join(here, "out", "board")
+        metas, rows = {}, {}
+        for n in BOARD_FILES:
+            f = jload(os.path.join(files, n))
+            if not isinstance(f, dict) or "rows" not in f:
+                sys.exit(f"board-ops: no {os.path.join(files, n)}: run `board-files` first")
+            metas[n] = {m["label"]: m["value"] for m in f.get("meta") or []}
+            rows[n] = f["rows"]
+        r = subprocess.run(["git", "-C", here, "rev-parse", "--verify", "--quiet", args.ref + "^{commit}"],
+                           capture_output=True, text=True)
+        commit, built = cd_check_files(metas, rows, r.stdout.strip() if r.returncode == 0 else "", args.ref)
+        res = cd_plan(metas, rows, commit, built, args.ref, args.writer, cd_list_docs(args.sync, f"{CD_ROOT}/sync"),
+                      cd_list_docs(args.build, f"{CD_ROOT}/build"), time.time())
+        os.makedirs(out, exist_ok=True)
+        for old in glob.glob(os.path.join(out, "*.json")):
+            os.remove(old)
+        if res is None:
+            print(f"board-ops: the database already holds this build ({commit}): nothing to write", file=sys.stderr)
+            return
+        batches, plan = res
+        jdump(os.path.join(out, "plan.json"), plan)
+        cd_write_batches(out, "batch", batches)
+        print(f"board-ops plan: {sum(len(b) for b in batches)} ops in {len(batches)} batches in {out}. Send each "
+              "batch-NN.json in order as the `ops` of one db_write, save each answer as is to answer-NN.json in the "
+              "same directory, then run `board-ops finish`.", file=sys.stderr)
+        return
+    plan = jload(os.path.join(out, "plan.json"))
+    if not plan:
+        sys.exit(f"board-ops: no {os.path.join(out, 'plan.json')}: run `board-ops plan` first")
+    answers = []
+    for k in range(1, len(plan["batches"]) + 1):
+        objs = cd_answer_objects(os.path.join(out, f"answer-{k:02d}.json"))
+        answers.append(None if objs is None else next((o for o in objs if "results" in o or "error" in o), {}))
+    batches = cd_finish(plan, answers, time.time())
+    for old in glob.glob(os.path.join(out, "final-*.json")):
+        os.remove(old)
+    cd_write_batches(out, "final", batches)
+    print("board-ops finish: send each final-NN.json in order as the `ops` of one db_write; the last one sets the "
+          "build `done` and releases the lock.", file=sys.stderr)
+
+
 def cmd_pipe(args):
     """out/backlog.json -> stdout JSON: the board's pipe counts for this state dir (the repo's Fixes column).
     Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
@@ -3397,6 +3707,189 @@ def cmd_selftest(args):
     if not all(board_files.values()):
         failed.append("board_files")
         print(f"FAIL board_files: {[k for k, v in board_files.items() if not v]}", file=sys.stderr)
+    # board-ops: the diff of the board files against the database's index (add, change, remove, move between
+    # candidates and others, shard routing), the call caps, the refusals, and finish from fake db_write answers
+    def cd_rows(cands, others, cards):
+        return board_row_ids({"candidates.json": [dict(dir="d", repo="o/r", test=t, sig="s", **kw) for t, kw in cands],
+                              "others.json": [dict(dir="d", repo="o/r", test=t, sig="s", **kw) for t, kw in others],
+                              "groups.json": [dict(dir="d", id=f"d/{t}", **kw) for t, kw in cards]})
+    def cd_synced(rows, version=1, build_state="done", commit="c0", built="b0", lock=None):
+        ix = {c: {} for c in CD_COLLECTIONS}
+        for n in BOARD_FILES:
+            for r in rows[n]:
+                ix[cd_collection(n, r["_id"])][r["_id"]] = (r["_h"], version)
+        sync = {f"index-{c}": {"id": f"index-{c}", "version": 3, "data": {"rows": cd_index_encode(ix[c])}}
+                for c in CD_COLLECTIONS}
+        if lock:
+            sync["lock"] = {"id": "lock", "version": 5, "data": lock}
+        return sync, {"current": {"id": "current", "version": 7, "data": {"state": build_state, "commit": commit,
+                                                                           "built": built}}}
+    cd_meta = {n: {"commit": "c1", "built": "b1", "dirty": "false"} for n in BOARD_FILES}
+    cd_meta["others.json"].update(realsig="2", realsig_by_dir='[{"dir": "d", "repo": "o/r", "entries": 2}]')
+    old = cd_rows([("A::keep", {"status": "new"}), ("A::move", {"status": "new"})],
+                  [("B::gone", {}), ("B::same", {})], [("fix-1", {"members": ["A::keep#s"]})])
+    new = cd_rows([("A::keep", {"status": "triaged"})],
+                  [("B::same", {}), ("A::move", {"status": "new"}), ("B::add", {})], [("fix-1", {"members": ["A::keep#s"]})])
+    oid = {r["test"]: r["_id"] for n in BOARD_FILES for r in new[n] if "test" in r}
+    gone_id = next(r["_id"] for r in old["others.json"] if r["test"] == "B::gone")
+    now = 1_800_000_000.0
+    sync, bdocs = cd_synced(old)
+    cd_records = {f"cd-{c}": 0 for c in CD_COLLECTIONS}
+    for n in BOARD_FILES:
+        for r in new[n]:
+            cd_records["cd-" + cd_collection(n, r["_id"])] += 1
+    batches, plan = cd_plan(cd_meta, new, "c1", "b1", "origin/main", "sess-1", sync, bdocs, now)
+    ops = [op for b in batches for op, _ in b]
+    shard = {t: f"others-{int(i[0], 16) % CD_SHARDS}" for t, i in oid.items()}
+    old_ids = {r["test"]: r["_id"] for r in old["others.json"]}
+    # finish from fake answers: each set gets its version (an existing document's + 1, a new one's 1)
+    answers = [{"results": [{"version": 6 if t[0] == "lock" else 8 if t[0] == "build" else
+                             2 if t[0] == "set" and t[2] == oid["A::keep"] else 1 if t[0] == "set" else None}
+                            if t[0] != "delete" else {} for t in tags]} for tags in plan["batches"]]
+    fin = [op for b in cd_finish(plan, answers, now + 60) for op, _ in b]
+    fin_by = {op["path"]: op for op in fin}
+    def cd_exit(fn):
+        try:
+            fn()
+        except SystemExit as ex:
+            return str(ex)
+        return None
+    many = cd_rows([], [(f"T::{i}", {"notes": "x" * 2000}) for i in range(120)], [])
+    tiny = cd_rows([], [(f"T::{i}", {}) for i in range(120)], [])
+    empty = cd_synced(cd_rows([], [], []))
+    many_b = cd_plan(cd_meta, many, "c1", "b1", "r", "w", *empty, now)[0]
+    tiny_b = cd_plan(cd_meta, tiny, "c1", "b1", "r", "w", *empty, now)[0]
+    big = cd_rows([(f"C::{i}", {}) for i in range(CD_MAX_DOCS + 1)], [], [])
+    held = cd_synced(old, lock={"holder": "other", "at": cd_iso(now - 60), "expires": cd_iso(now + 60)})
+    expired = cd_synced(old, lock={"holder": "other", "at": cd_iso(now - 3600), "expires": cd_iso(now - 60)})
+    no_index = (dict(sync), bdocs)
+    del no_index[0]["index-groups"]
+    exp_lock = cd_plan(cd_meta, new, "c1", "b1", "r", "w", *expired, now)[0][0][0][0]
+    full_ix = cd_index_encode({hashlib.sha1(str(i).encode()).hexdigest()[:16]: ("0" * 12, 999999)
+                               for i in range(CD_MAX_DOCS)})
+    bad_h = {n: [dict(r) for r in rs] for n, rs in new.items()}
+    bad_h["others.json"][0]["status"] = "edited"
+    def fin_err(k, code):
+        a = [dict(x) for x in answers]
+        a[k - 1] = {"error": {"code": code, "message": "m"}}
+        return cd_exit(lambda: cd_finish(plan, a, now))
+    board_ops = {
+        "lock then build publishing first": [op["path"] for op in ops[:2]] == ["data/cd/sync/lock", "data/cd/build/current"]
+                                            and "ifVersion" not in ops[0] and ops[1]["ifVersion"] == 7
+                                            and ops[1]["data"]["state"] == "publishing",
+        "lock: holder, at, expires 15 minutes later": ops[0]["data"] == {"holder": "sess-1", "at": cd_iso(now),
+                                                                        "expires": cd_iso(now + 900)},
+        "build fields": {k: ops[1]["data"].get(k) for k in ("commit", "built", "dirty", "branch", "writer", "shards",
+                                                            "realsig", "realsig_by_dir")}
+                        == {"commit": "c1", "built": "b1", "dirty": False, "branch": "origin/main", "writer": "sess-1",
+                            "shards": 4, "realsig": 2, "realsig_by_dir": [{"dir": "d", "repo": "o/r", "entries": 2}]}
+                        and ops[1]["data"]["records"] == cd_records,
+        "change: set with the index version": {"op": "set", "path": f"data/cd/candidates/{oid['A::keep']}", "ifVersion": 1,
+                                               "data": {k: v for k, v in new["candidates.json"][0].items() if k != "_id"}}
+                                              in ops,
+        "add: set with no ifVersion, in its shard": {"op": "set", "path": f"data/cd/{shard['B::add']}/{oid['B::add']}",
+                                                     "data": next({k: v for k, v in r.items() if k != "_id"} for r in
+                                                                  new["others.json"] if r["test"] == "B::add")} in ops,
+        "remove: delete with the index version": {"op": "delete", "path": f"data/cd/{cd_collection('others.json', gone_id)}"
+                                                  f"/{gone_id}", "ifVersion": 1} in ops,
+        "move: delete in candidates, set in its others shard, same _id":
+            {"op": "delete", "path": f"data/cd/candidates/{oid['A::move']}", "ifVersion": 1} in ops
+            and any(op["op"] == "set" and op["path"] == f"data/cd/{shard['A::move']}/{oid['A::move']}"
+                    and "ifVersion" not in op for op in ops),
+        "unchanged rows and cards: no op": not any(op["path"].endswith(i) for op in ops for i in
+                                                   (old_ids["B::same"], new["groups.json"][0]["_id"])),
+        "row ops only for the diff": len(ops) == 2 + 5,
+        "shard: first hex digit mod 4": all(cd_collection("others.json", i) == f"others-{int(i[0], 16) % 4}"
+                                            for i in ("0a", "5b", "ff", "c0")),
+        "calls: 50 ops at most": [len(b) for b in tiny_b] == [50, 50, 22],
+        "calls: 60 000 bytes at most": all(cd_batch_bytes(b) <= CD_BATCH_BYTES for b in many_b) and len(many_b) > 3
+                                       and sum(len(b) for b in many_b) == 122,
+        "same build, same rows: nothing to write": cd_plan(cd_meta, new, "c1", "b1", "r", "w",
+                                                           *cd_synced(new, commit="c1", built="b1"), now) is None,
+        "same rows, new build: lock and build only": [len(b) for b in cd_plan(cd_meta, new, "c1", "b1", "r", "w",
+                                                                                *cd_synced(new), now)[0]] == [2],
+        "refused: no index": "settings view" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *no_index, now)) or ""),
+        "refused: no build": "settings view" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", sync, {}, now)) or ""),
+        "refused: a publication left unfinished": "re-initialise" in (cd_exit(lambda: cd_plan(
+            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, build_state="publishing"), now)) or ""),
+        "refused: lock held": "other holds the lock" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *held, now)) or ""),
+        "expired lock taken with its version": exp_lock["data"]["holder"] == "w" and exp_lock["ifVersion"] == 5,
+        "refused: more than 900 in one collection": "candidates (901)" in (cd_exit(lambda: cd_plan(
+            cd_meta, big, "c1", "b1", "r", "w", *empty, now)) or ""),
+        "index of 900 rows under 60 KB": len(json.dumps({"rows": full_ix}).encode()) < CD_BATCH_BYTES
+                                         and len(cd_index_decode(full_ix)) == CD_MAX_DOCS,
+        "files: one build": "different builds" in (cd_exit(lambda: cd_check_files(
+            dict(cd_meta, **{"groups.json": dict(cd_meta["groups.json"], built="b2")}), new, "c1", "r")) or ""),
+        "files: built at the ref's tip": "is at c9" in (cd_exit(lambda: cd_check_files(cd_meta, new, "c9", "r")) or ""),
+        "files: not dirty": "dirty" in (cd_exit(lambda: cd_check_files(
+            {n: dict(m, dirty="true") for n, m in cd_meta.items()}, new, "c1", "r")) or ""),
+        "files: _h matches the row": "board-files" in (cd_exit(lambda: cd_check_files(cd_meta, bad_h, "c1", "r")) or "")
+                                     and cd_check_files(cd_meta, new, "c1", "r") == ("c1", "b1"),
+        "finish: index of the written collections only, with the answers' versions":
+            sorted(p_ for p_ in fin_by if "/index-" in p_) == sorted(
+                {f"data/cd/sync/index-{c}" for c in ("candidates", shard["A::move"], shard["B::add"],
+                                                      cd_collection("others.json", gone_id))})
+            and cd_index_decode(fin_by["data/cd/sync/index-candidates"]["data"]["rows"])
+            == {oid["A::keep"]: (new["candidates.json"][0]["_h"], 2)}
+            and cd_index_decode(fin_by[f"data/cd/sync/index-{shard['B::add']}"]["data"]["rows"]).get(oid["B::add"], ("", 0))[1] == 1
+            and all(gone_id not in op["data"]["rows"] for op in fin if "/index-" in op["path"])
+            and all(op["ifVersion"] == 3 for op in fin if "/index-" in op["path"]),
+        "finish: build done, then the lock released, with the answers' versions":
+            [op["path"] for op in fin[-2:]] == ["data/cd/build/current", "data/cd/sync/lock"]
+            and fin[-2]["ifVersion"] == 8 and fin[-2]["data"]["state"] == "done" and fin[-2]["data"]["commit"] == "c1"
+            and fin[-1]["ifVersion"] == 6 and fin[-1]["data"]["holder"] == "",
+        "finish: missing answer": "no answer for batch 1" in (cd_exit(lambda: cd_finish(plan, [None], now)) or ""),
+        "finish: batch 1 refused, plan again": "plan` again" in (fin_err(1, "version_mismatch") or ""),
+        "finish: transient refusal, send again": "send batch-01.json again" in (fin_err(1, "resource_exhausted") or ""),
+        "finish: answer of another batch": "does not answer" in (cd_exit(lambda: cd_finish(
+            plan, [{"results": [{"version": 1}]}], now)) or ""),
+    }
+    # a later batch refused: the database no longer matches its index
+    with tempfile.TemporaryDirectory() as fx:
+        two = cd_plan(cd_meta, tiny, "c1", "b1", "r", "w", *empty, now)[1]
+        ans2 = [{"results": [{"version": 1}] * len(t)} for t in two["batches"]]
+        ans2[1] = {"error": {"code": "version_mismatch", "message": "m", "version": 4}}
+        board_ops["finish: a later batch refused, re-initialise"] = "re-initialise" in (cd_exit(
+            lambda: cd_finish(two, ans2, now)) or "")
+        # files: the saved db_list answer as the client shows it, the plan and finish commands end to end
+        tip = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "rev-parse", "HEAD"],
+                             capture_output=True, text=True).stdout.strip()
+        if tip:
+            os.makedirs(os.path.join(fx, "board"))
+            for n in BOARD_FILES:
+                write_dataset(os.path.join(fx, "board", n), new[n],
+                              [{"label": "commit", "value": tip}, {"label": "dirty", "value": "false"},
+                               {"label": "built", "value": "b1"}, {"label": "records", "value": str(len(new[n]))}]
+                              + ([{"label": "realsig", "value": "0"}, {"label": "realsig_by_dir", "value": "[]"}]
+                                 if n == "others.json" else []))
+            def listing(docs):
+                return ('{"notice":"…","count":%d,"nextCursor":""}\n<untrusted-document-x>\n' % len(docs)
+                        + "\n".join(json.dumps(dict(d, updatedAt="t")) for d in docs.values()) + "\n</untrusted-document-x>\n")
+            s_, b_ = cd_synced(old)
+            with open(os.path.join(fx, "sync.txt"), "w") as f:
+                f.write(listing(s_))
+            with open(os.path.join(fx, "build.txt"), "w") as f:
+                f.write(listing(b_))
+            out_ = os.path.join(fx, "ops")
+            cmd_board_ops(argparse.Namespace(step="plan", ref="HEAD", writer="w", sync=os.path.join(fx, "sync.txt"),
+                                             build=os.path.join(fx, "build.txt"), files=os.path.join(fx, "board"), out=out_))
+            plan_f = jload(os.path.join(out_, "plan.json"))
+            for k, tags in enumerate(plan_f["batches"], 1):
+                with open(os.path.join(out_, f"answer-{k:02d}.json"), "w") as f:
+                    f.write(json.dumps({"results": [{} if t[0] == "delete" else {"version": 2} for t in tags],
+                                        "slug": "x"}))
+            cmd_board_ops(argparse.Namespace(step="finish", out=out_))
+            board_ops["files: batch-NN.json are op arrays, final-NN.json written"] = (
+                jload(os.path.join(out_, "batch-01.json"))[0]["path"] == "data/cd/sync/lock"
+                and jload(os.path.join(out_, "final-01.json"))[-1]["path"] == "data/cd/sync/lock")
+            with open(os.path.join(fx, "page.txt"), "w") as f:
+                f.write('{"count":100,"nextCursor":"abc"}\n')
+            board_ops["files: one page of a db_list is refused"] = "limit: 1000" in (cd_exit(
+                lambda: cd_list_docs(os.path.join(fx, "page.txt"), "data/cd/sync")) or "")
+    cases = dict(cases, board_ops=None)
+    if not all(board_ops.values()):
+        failed.append("board_ops")
+        print(f"FAIL board_ops: {[k for k, v in board_ops.items() if not v]}", file=sys.stderr)
     # inherit_decisions_from: an entry with no decision of its own takes the sibling's (never saved here); an own
     # decision wins; annotate on an inherited field makes the decision its own; rebuild-check sees the sibling
     with tempfile.TemporaryDirectory() as fx:
@@ -4172,6 +4665,18 @@ def main():
     bd.add_argument("dirs", nargs="*", help="state directories (default: every flaky-scan/*/ holding scan.json, "
                                             "selftest excluded)")
     bd.add_argument("--out", help="output directory (default: flaky-scan/out/board/, git-ignored)")
+    bo = sub.add_parser("board-ops", help="db_write batches that publish the board files to the board's database (no --dir)")
+    bos = bo.add_subparsers(dest="step", required=True)
+    bop = bos.add_parser("plan", help="check the board files, diff them against the saved index, write batch-NN.json")
+    bop.add_argument("--ref", required=True, help="the analysis branch the board files must be built at "
+                                                  "(KNOWLEDGE.md \"This analysis\"), e.g. origin/main")
+    bop.add_argument("--writer", required=True, help="your session id: the lock holder and the build's writer")
+    bop.add_argument("--sync", required=True, help="file holding the answer of db_list data/cd/sync")
+    bop.add_argument("--build", required=True, help="file holding the answer of db_list data/cd/build")
+    bop.add_argument("--files", help="the board files' directory (default: out/board/ next to the script)")
+    bop.add_argument("--out", help="batch directory (default: out/board-ops/ next to the script, git-ignored)")
+    bof = bos.add_parser("finish", help="read answer-NN.json, write final-NN.json (index, build done, lock released)")
+    bof.add_argument("--out", help="batch directory (default: out/board-ops/ next to the script)")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
@@ -4182,6 +4687,8 @@ def main():
         return cmd_selftest(args)
     if args.cmd == "board-files":
         return cmd_board_files(args)
+    if args.cmd == "board-ops":
+        return cmd_board_ops(args)
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")
