@@ -1,7 +1,7 @@
 [
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930163/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930163/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 2 - L11.* - PHP 8.4",
   "job_id": 101715930163,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930175/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930175/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 2 - L11.* - PHP 8.5",
   "job_id": 101715930175,
   "lines": [
@@ -27,7 +27,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930245/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930245/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 2 - L12.* - PHP 8.4",
   "job_id": 101715930245,
   "lines": [
@@ -40,7 +40,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930264/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930264/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 1 - L13.* - PHP 8.4",
   "job_id": 101715930264,
   "lines": [
@@ -53,7 +53,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930271/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930271/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 1 - L11.* - PHP 8.4",
   "job_id": 101715930271,
   "lines": [
@@ -66,7 +66,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930272/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930272/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 2 - L13.* - PHP 8.4",
   "job_id": 101715930272,
   "lines": [
@@ -79,7 +79,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930274/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930274/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 1 - L12.* - PHP 8.5",
   "job_id": 101715930274,
   "lines": [
@@ -92,7 +92,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930279/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930279/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 1 - L11.* - PHP 8.5",
   "job_id": 101715930279,
   "lines": [
@@ -105,7 +105,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930299/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930299/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 1 - L13.* - PHP 8.5",
   "job_id": 101715930299,
   "lines": [
@@ -118,7 +118,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930334/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930334/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 1 - L12.* - PHP 8.4",
   "job_id": 101715930334,
   "lines": [
@@ -131,7 +131,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930364/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930364/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 2 - L13.* - PHP 8.5",
   "job_id": 101715930364,
   "lines": [
@@ -144,7 +144,7 @@
  },
  {
   "branch": "totov:codex/reproduce-lazy-island-reactive-child-regression",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101715930370/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101715930370/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 2 - L12.* - PHP 8.5",
   "job_id": 101715930370,
   "lines": [
@@ -157,7 +157,7 @@
  },
  {
   "branch": "livewire:codex/alpine-3-17-2-main",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101730207682/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101730207682/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101730207682,
   "lines": [
@@ -170,7 +170,7 @@
  },
  {
   "branch": "livewire:codex/alpine-3-17-2-4x",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101730208072/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101730208072/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101730208072,
   "lines": [
@@ -183,7 +183,7 @@
  },
  {
   "branch": "livewire:codex/alpine-3-17-2-4x",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101756695117/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101756695117/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101756695117,
   "lines": [
@@ -196,7 +196,7 @@
  },
  {
   "branch": "livewire:codex/alpine-3-17-2-main",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101768215589/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101768215589/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101768215589,
   "lines": [
@@ -209,7 +209,7 @@
  },
  {
   "branch": "main",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101768236005/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101768236005/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101768236005,
   "lines": [
@@ -222,7 +222,7 @@
  },
  {
   "branch": "livewire:codex/alpine-3-17-2-4x",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101768259246/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101768259246/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101768259246,
   "lines": [
@@ -235,7 +235,7 @@
  },
  {
   "branch": "4.x",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101768279558/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101768279558/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101768279558,
   "lines": [
@@ -248,7 +248,7 @@
  },
  {
   "branch": "main",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101768363993/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101768363993/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 101768363993,
   "lines": [
@@ -261,7 +261,7 @@
  },
  {
   "branch": "ghabriel25:fix/stale-navigate-prefetch",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/101833108933/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/101833108933/logs failed: gh: Server Error (HTTP 410)",
   "job": "4. Legacy - L12.* - PHP 8.5",
   "job_id": 101833108933,
   "lines": [
@@ -274,7 +274,7 @@
  },
  {
   "branch": "4.x",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/102045127451/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/102045127451/logs failed: gh: Server Error (HTTP 410)",
   "job": "4. Legacy - L13.* - PHP 8.4",
   "job_id": 102045127451,
   "lines": [
@@ -287,7 +287,7 @@
  },
  {
   "branch": "edalzell:fix/quiet-malformed-call-probes",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/102286930689/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/102286930689/logs failed: gh: Server Error (HTTP 410)",
   "job": "3. Browser 1 - L12.* - PHP 8.5",
   "job_id": 102286930689,
   "lines": [
@@ -300,7 +300,7 @@
  },
  {
   "branch": "livewire:dependabot/npm_and_yarn/multi-00f7b83f97",
-  "fetch": "gh api repos/livewire/livewire/actions/jobs/102441992413/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/livewire/livewire/actions/jobs/102441992413/logs failed: gh: Server Error (HTTP 410)",
   "job": "0. Build Assets",
   "job_id": 102441992413,
   "lines": [

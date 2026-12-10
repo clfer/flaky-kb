@@ -743,54 +743,63 @@
  "Livewire\\Drawer\\UnitTest::test_on_subsequent_renders_root_element_has_id_but_not_component_id#a20ec249": {
   "cause": "livewire-drawer-random-foo",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Test asserts html does not contain \"foo\" while view renders str()->random(5) and component id is random: random string can contain \"foo\". Passed on re-run (job 108990439968).",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataBinding\\BrowserTest::test_can_use_dollar_dirty_to_check_if_specific_property_is_dirty#c9d887e0": {
   "cause": "livewire-databinding-dirty-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: type() then pause(50) then assertVisible(@title-dirty): fixed 50 ms pause vs x-show update (race). 1 of 32 jobs on f755c098; earlier commits of branch green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataBinding\\BrowserTest::test_dollar_dirty_does_not_clear_after_failed_network_request#5663828b": {
   "cause": "livewire-databinding-dirty-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: dirty-indicator asserted visible after failed request with fixed pause; race. Passed on re-run (job 106349450033), 1 job on that sha.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_added_to_an_element_when_it_triggers_a_request#20acd96c": {
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion right after click vs fixed pause/usleep request (SupportDataLoading BrowserTest); passed on re-run, 1 job per sha, same family as sibling sigs.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_added_to_an_element_when_it_triggers_a_request#ba28234b": {
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: data-loading unexpectedly still set after fixed pause vs usleep slow request; passed on re-run (a5a6b585, c3bb7328), 1 job per sha.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_has_finished_but_not_other_elements#00f849d0": {
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: fixed pause(10/50/300) against usleep-based slow requests (SupportDataLoading BrowserTest.php:126, data-loading still set); same test fails with sibling sig 819a3c6a on 4.x/PRs 2026-09-07..11-30; in-job retry also failed once but other runs of the same code pass. Race between pause and request duration.\n2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_has_finished_but_not_other_elements#5d624f4f": {
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_has_finished_but_not_other_elements#819a3c6a": {
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_is_cancelled#819a3c6a": {
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
   "status": "triaged"
  },
@@ -877,6 +886,7 @@
  "Livewire\\Features\\SupportEvents\\EchoBrowserTest::test_echo_presence_channel_is_left_when_navigating_away_with_wire_navigate#312b6d62": {
   "cause": "livewire-echo-presence-leave-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Echo presence leave: fakeEchoListeners.length asserted right after wire:navigate, no wait for teardown; passed on re-run (4.x 27f83081, codex 3a3e9f6a).",
   "status": "triaged"
  },
@@ -887,47 +897,55 @@
  "Livewire\\Features\\SupportFileUploads\\BrowserTest::test_can_clear_out_multiple_file_input_after_property_has_been_reset#50361849": {
   "cause": "livewire-fileupload-5s-wait",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: File upload browser test waits 5s for upload callback/text on main 9c8db0f8 Browser 2 L12 only (job 136659747360); passed on re-run.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportFileUploads\\BrowserTest::test_multiple_file_uploads_hydrate_into_arrays_of_rich_objects_and_support_removal#ca92d301": {
   "cause": "livewire-fileupload-5s-wait",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: File upload browser test waits 5s for upload callback/text on main 9c8db0f8 Browser 2 L12 only (job 136659747360); passed on re-run.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportFileUploads\\BrowserTest::test_rich_upload_objects_expose_a_file_kind_and_shorthand_predicates#00df8072": {
   "cause": "livewire-fileupload-kind-show-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: waitForTextIn then assertVisible on wire:show element (photo-is-image): Alpine show update not awaited, race. 1 job on 3a89cce6; other jobs green; later commits green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportInterceptors\\BrowserTest::test_an_interceptor_can_cancel_a_message_request_while_in_flight#23a72c35": {
   "cause": "livewire-interceptors-cancel-margin",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Interceptor cancels after setTimeout 200ms but test pause(250) then asserts intercepts.length==3: 50 ms margin race (SupportInterceptors BrowserTest:402). 1 job on 0fdbe554 Browser 3 L11.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportIslands\\BrowserTest::test_island_directive#efba0262": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: WebDriverCurlException on POST /session/.../url to 127.0.0.1:8001: dusk server/chromedriver connection failure (localhost port). 1 Browser job of a7b0478a (job 102141230695).\n2026-12-10: analysis 2026-12-10 no cause: WebDriverCurlException to 127.0.0.1:8001: dusk server/chromedriver connection failure, infrastructure\n2026-12-10: analysis 2 2026-12-10 wontfix: WebDriverCurlException POST to chromedriver 127.0.0.1 on PR branch, 1 job (a7b0478a); runner/chromedriver connection only, nothing in the test.",
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportIslands\\BrowserTest::test_wire_island_with_append_mode#09e8c5d1": {
   "cause": "livewire-islands-append-source-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: assertSourceHas exact DOM string right after waitForLivewire (morph not yet applied); b6537521 failed 1 of 32 jobs in each of 2 runs on different tests; next commit 7befd24d green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportIsolating\\BrowserTest::test_lazy_requests_are_isolated_by_default_but_bundled_on_next_request_when_polling#9f59d95f": {
   "cause": "livewire-isolating-lazy-timestamps",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Timestamp assertions (lazy vs polling request times) off by 10-40 ms, passed on re-run (job 102286930399 etc.). Wall-clock timing; b6730559 is also a broken PR commit.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportLegacyModels\\Tests\\DataBindingModelsBrowserTest::test_it_enables_changing_model_attributes_that_have_not_been_initialized_using_entangle#483fff5a": {
   "cause": "livewire-entangle-debounce-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: type() then assertSeeIn right after waitForLivewire, no wait for debounced entangle sync (race). 1 job of 32 on 3a89cce6 and 727237e6 (jobs 107054235982), rest green. b6730559 occurrences = PR breakage.",
   "status": "triaged"
  },
@@ -938,6 +956,7 @@
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_can_navigate_links_and_if_a_refresh_happens_then_make_requests_until_pages_are_cached_again#844dba22": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (7-10 Navigate tests time out together on 4.x 66e16b51/f78cbb25/48d4e1bb), other jobs of the sha green; passed on re-run. Runner/Chrome stall, not code.\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
   "status": "wontfix"
  },
@@ -958,6 +977,7 @@
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_can_navigate_to_page_from_child_via_parent_component_without_reloading#81d2f809": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (7-10 Navigate tests time out together on 4.x 66e16b51/f78cbb25/48d4e1bb), other jobs of the sha green; passed on re-run. Runner/Chrome stall, not code.\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
   "status": "wontfix"
  },
@@ -973,6 +993,7 @@
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_html_element_attributes_are_replaced_on_navigate#0d975295": {
   "cause": "livewire-navigate-html-attrs-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: assertScript on html class after waitForText: attributes applied after text swap on navigate; race. 1 job per sha on 5 unrelated commits over 77 days (4.x de2bd6f2).",
   "status": "triaged"
  },
@@ -1026,6 +1047,7 @@
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_navigate_is_only_triggered_on_left_click#81d2f809": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: burst of 9-10 consecutive Navigate tests timing out (\".EE.EEEE.E\") in ONE job only (4.x 76e1b05146, L10/PHP 8.2 Browser 1); other jobs of the same sha green, next commit 90f8b72e86 green, no nav code change. Transient runner/Chrome stall; same pattern 2026-09-07 (66e16b515c). No re-run available.\n2026-12-10: triage 2026-12-10: Navigate burst: 7-10 Navigate tests time out together in the single job Browser 1 L10/PHP8.2 (4.x 66e16b51 / 76e1b051); other jobs of the sha and next commit green. Transient job stall (earlier triage 2026-12-09).\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
   "status": "wontfix"
  },
@@ -1035,6 +1057,7 @@
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_wire_navigate_focuses_autofocus_element_when_previous_page_also_has_autofocus#0d3db0fc": {
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: 7 Navigate tests timed out together in the single job L10/PHP 8.2 Browser 1 (4.x 66e16b515c, merge of x-cloak PR); other jobs of the sha green, next 4.x run a807e586cc green. Same burst as 76e1b05146 on 2026-09-15 (job-level stall).\n2026-12-10: triage 2026-12-10: Navigate burst: 7-10 Navigate tests time out together in the single job Browser 1 L10/PHP8.2 (4.x 66e16b51 / 76e1b051); other jobs of the sha and next commit green. Transient job stall (earlier triage 2026-12-09).\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10 wontfix: Sept 4.x: contiguous ~100 s stall inside one Browser 1 job (log 76e1b051: '.EE.EEEE.E' then green, 5 s waits expire); same shas green on other jobs/re-run (48d4e1bb attempt 4 ok, ed788716 attempt 2 ok). Runner/Chrome only.",
   "status": "wontfix"
  },
@@ -1062,6 +1085,7 @@
    "merged_at": "2026-09-21T18:35:02Z",
    "pr": 10735
   },
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: assertion on layout text failed when the random Livewire component id contained \"bar\"; fixed test-side by livewire/livewire#10735 (assertDontSeeText). Random-data flake, one job only on main 9c6c728bf2.",
   "status": "fixed"
  },
@@ -1102,18 +1126,21 @@
  "Livewire\\Features\\SupportReactiveProps\\BrowserTest::test_overlapping_model_live_requests_do_not_lose_parent_state_or_throw#beb8c2a8": {
   "cause": "livewire-reactive-props-overlap-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Overlapping live requests: assert text \"2\" within 5s races request ordering. Fails on 5 unrelated commits (4.x de9abdae, ded1cc70 pass in sibling run); b6730559 occurrences are that PR broken commit, excluded.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportRedirects\\BrowserTest::test_can_redirect#53c9d338": {
   "cause": "livewire-redirects-click-lost",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Click then waitForLivewire: request never triggered (click lost before Livewire ready); 1 job per sha on 2 unrelated commits over 36 days, other jobs green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportVirtualProperties\\BrowserTest::test_a_virtual_property_works_through_lazy_load#13ee4452": {
   "cause": "livewire-virtual-props-lazy-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: test does assertSee(\"Loading...\") right after visit with no wait, racing the lazy-load request that swaps the placeholder (SupportVirtualProperties BrowserTest.php:127). Fails only in Browser 2 L12/PHP 8.5 on 3 of 5 main runs of 2026-09-21 (intermediate commits 7075594ac6, 279ce07924 green in that job), then green from fa0e8aca57.\n2026-12-10: triage 2026-12-10: assertSee(\"Loading...\") right after visit with no wait, racing the lazy-load swap (BrowserTest.php:127); 3 of 5 main runs of 2026-09-21 in Browser 2 L12 only, then green (earlier triage 2026-12-09).",
   "status": "triaged"
  },
@@ -1124,48 +1151,56 @@
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_cancelled_component_request_cancels_loading#15904228": {
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_component_can_show_loading_without_showing_island_loading#15904228": {
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_second_component_request_doesnt_cancel_loading#15904228": {
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_second_island_request_doesnt_cancel_loading#01ea4f21": {
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_an_island_and_component_can_show_different_loading_states#15904228": {
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_an_island_can_show_loading_without_showing_component_loading#01ea4f21": {
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_an_island_can_show_targeted_loading#391b97b7": {
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
   "status": "triaged"
  },
  "Livewire\\Features\\SupportWireRef\\BrowserTest::test_can_dispatch_an_event_to_a_ref#125bf9fd": {
   "cause": "livewire-wire-ref-fixed-pause",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: click then pause(50) \"wait for children to update\" then assertSeeIn: fixed pause race (SupportWireRef BrowserTest:88). 1 job on 912356b5; next commit green.",
   "status": "triaged"
  },
@@ -1176,12 +1211,14 @@
  "Livewire\\Features\\SupportWireSort\\BrowserTest::test_wire_sort_item_id_works_when_added_to_an_already_rendered_element#9f797982": {
   "cause": "livewire-wire-sort-drag-timing",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Drag in wire:sort then waitForTextIn 5s; drag timing flake; 1 job per sha on 2 unrelated PR commits (136664597148, 145503465135), other jobs green.",
   "status": "triaged"
  },
  "Livewire\\Mechanisms\\FrontendAssets\\BrowserTest::test_can_register_a_custom_javascript_endpoint#9ae1bd1f": {
   "cause": "livewire-frontend-assets-alert-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: NoAlertOpenException: alert asserted before it opens (race); 1 job per sha on 2 unrelated commits incl main 3bf96580 (job 105345083934).",
   "status": "triaged"
  },
@@ -1252,6 +1289,7 @@
  "Livewire\\Tests\\AlpineUiBrowserTest::test_component_with_listbox_and_wire_model_live_should_not_cause_infinite_loop#8d7daccd": {
   "cause": "livewire-alpine-ui-cdn",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Test loads @alpinejs/ui from unpkg CDN at runtime then clicks listbox button at once: not interactable if the CDN script is late (network). 1 of 32 jobs on ebf5e50f; diff touches only unrelated PHP; rerun-less.",
   "status": "triaged"
  }
