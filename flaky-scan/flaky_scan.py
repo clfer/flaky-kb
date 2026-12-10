@@ -2979,6 +2979,10 @@ def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
     build = build_docs.get("current")
     if missing or not build:
         sys.exit(f"board-ops: the database is not initialised (no {', '.join(missing or ['build/current'])}): {CD_INIT}")
+    if build["data"].get("shards") != CD_SHARDS:
+        sys.exit(f"board-ops: the database spreads others over {build['data'].get('shards')!r} shards, this script over "
+                 f"{CD_SHARDS} (CD_SHARDS): run board-ops from a checkout whose CD_SHARDS is the board page's; a new "
+                 f"shard count is a change of both constants, then {CD_REINIT}")
     if build["data"].get("state") != "done":
         sys.exit(f"board-ops: a publication did not finish (build state {build['data'].get('state')!r}, writer "
                  f"{build['data'].get('writer')!r}, at {build['data'].get('at')}): the database may not match its "
@@ -3713,7 +3717,7 @@ def cmd_selftest(args):
         return board_row_ids({"candidates.json": [dict(dir="d", repo="o/r", test=t, sig="s", **kw) for t, kw in cands],
                               "others.json": [dict(dir="d", repo="o/r", test=t, sig="s", **kw) for t, kw in others],
                               "groups.json": [dict(dir="d", id=f"d/{t}", **kw) for t, kw in cards]})
-    def cd_synced(rows, version=1, build_state="done", commit="c0", built="b0", lock=None):
+    def cd_synced(rows, version=1, build_state="done", commit="c0", built="b0", lock=None, shards=CD_SHARDS):
         ix = {c: {} for c in CD_COLLECTIONS}
         for n in BOARD_FILES:
             for r in rows[n]:
@@ -3723,7 +3727,7 @@ def cmd_selftest(args):
         if lock:
             sync["lock"] = {"id": "lock", "version": 5, "data": lock}
         return sync, {"current": {"id": "current", "version": 7, "data": {"state": build_state, "commit": commit,
-                                                                           "built": built}}}
+                                                                           "built": built, "shards": shards}}}
     cd_meta = {n: {"commit": "c1", "built": "b1", "dirty": "false"} for n in BOARD_FILES}
     cd_meta["others.json"].update(realsig="2", realsig_by_dir='[{"dir": "d", "repo": "o/r", "entries": 2}]')
     old = cd_rows([("A::keep", {"status": "new"}), ("A::move", {"status": "new"})],
@@ -3812,6 +3816,10 @@ def cmd_selftest(args):
         "refused: no build": "settings view" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", sync, {}, now)) or ""),
         "refused: a publication left unfinished": "re-initialise" in (cd_exit(lambda: cd_plan(
             cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, build_state="publishing"), now)) or ""),
+        "refused: build of another shard count": "over 8 shards" in (cd_exit(lambda: cd_plan(
+            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, shards=8), now)) or "")
+                                                  and "over None shards" in (cd_exit(lambda: cd_plan(
+            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, shards=None), now)) or ""),
         "refused: lock held": "other holds the lock" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *held, now)) or ""),
         "expired lock taken with its version": exp_lock["data"]["holder"] == "w" and exp_lock["ifVersion"] == 5,
         "refused: more than 900 in one collection": "candidates (901)" in (cd_exit(lambda: cd_plan(
