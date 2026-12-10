@@ -216,8 +216,9 @@ def write_stamp(args):
         f.write(inputs_hash(args) + "\n")
 
 
-def ensure_out(args):
-    """Re-classify when out/backlog.json is missing or older than the inputs (STAMP differs)."""
+def ensure_out(args, keep_inputs=False):
+    """Re-classify when out/backlog.json is missing or older than the inputs (STAMP differs).
+    keep_inputs: classify without saving manual.json or the STAMP (rebuild-check reads the state dir only)."""
     try:
         with open(outp(args, "STAMP"), encoding="utf-8") as f:
             fresh = f.read().strip() == inputs_hash(args) and os.path.exists(outp(args, "backlog.json"))
@@ -225,7 +226,7 @@ def ensure_out(args):
         fresh = False
     if not fresh:
         print("out/ is missing or older than the inputs: running classify first", file=sys.stderr)
-        cmd_classify(argparse.Namespace(**{**vars(args), "repo": None}))
+        cmd_classify(argparse.Namespace(**{**vars(args), "repo": None, "keep_inputs": keep_inputs}))
 
 
 def jdump(path, data):
@@ -1652,9 +1653,12 @@ def cmd_classify(args):
     if orphans:
         print(f"warning: {len(orphans)} manual.json ids have no failures.jsonl record (kept in manual.json): "
               f"{', '.join(orphans[:5])}", file=sys.stderr)
-    save_manual(args, backlog)
+    keep = getattr(args, "keep_inputs", False)
+    if not keep:
+        save_manual(args, backlog)
     jdump(outp(args, "backlog.json"), backlog)
-    write_stamp(args)
+    if not keep:  # no STAMP for an unsaved manual.json: the next reader classifies again and saves it
+        write_stamp(args)
     c = {}
     for e in backlog.values():
         k = e.get("classification_override") or e.get("classification")
@@ -2862,7 +2866,7 @@ def cmd_rebuild_check(args):
                              f"{p(args, 'cache')} (the cache is git-ignored: run it where `collect` ran)")
         rest = len(jobs) - len(checked)
         scope = f" ({len(checked)} of {len(jobs)} jobs re-parsed from the cache{f'; {rest} not checked' if rest else ''})"
-    ensure_out(args)
+    ensure_out(args, keep_inputs=True)
     ids = rebuild_diff(os.path.abspath(args.dir), args.from_cache)
     for i in ids:
         print(i)
@@ -3031,6 +3035,32 @@ def cmd_selftest(args):
         jdump(os.path.join(fx, "manual.json"), {**saved, aid: {**saved[aid], "owner": "me"}})
         ensure_out(ns)
         imported = jload(os.path.join(fx, "out", "backlog.json"))[aid]["owner"] == "me"
+    # rebuild-check leaves the inputs as they are: a stale out/ is classified without saving manual.json or the STAMP
+    with tempfile.TemporaryDirectory() as fx:
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(rec(11, "A::t", "boom")) + "\n")
+        jdump(os.path.join(fx, "scan.json"), {})
+        ns = argparse.Namespace(dir=fx, repo=None, from_cache=False)
+        cmd_parse(ns)
+        cmd_classify(ns)
+        aid = next(iter(jload(os.path.join(fx, "out", "backlog.json"))))
+        raw = json.dumps({aid: {"status": "triaged"}}, indent=1)  # no final newline: save_manual would add one
+        with open(os.path.join(fx, "manual.json"), "w", encoding="utf-8") as f:
+            f.write(raw)
+        cmd_rebuild_check(ns)
+        with open(os.path.join(fx, "manual.json"), encoding="utf-8") as f:
+            rc_kept = f.read() == raw
+        with open(os.path.join(fx, "out", "STAMP"), encoding="utf-8") as f:
+            rc_stale = f.read().strip() != inputs_hash(ns)
+        rc_used = jload(os.path.join(fx, "out", "backlog.json"))[aid]["status"] == "triaged"
+        ensure_out(ns)
+        with open(os.path.join(fx, "manual.json"), encoding="utf-8") as f:
+            rc_saved = f.read().endswith("\n")
+    if not (rc_kept and rc_stale and rc_used and rc_saved):
+        failed.append("rebuild_check_read_only")
+        print(f"FAIL rebuild_check_read_only: manual.json kept {rc_kept}, STAMP left stale {rc_stale}, "
+              f"manual.json read {rc_used}, next reader saves {rc_saved}", file=sys.stderr)
+    cases = dict(cases, rebuild_check_read_only=None)
     # candidates: candidates.json and others.json split the backlog (the board concatenates them). One fixer target
     # (A, flaky on a maintained branch); every other entry leaves by a different filter of the candidate list.
     with tempfile.TemporaryDirectory() as fx:
