@@ -170,7 +170,7 @@
   "title": "SupportNavigate html attributes: assertScript after waitForText"
  },
  "livewire-persistent-mw-shared-post": {
-  "board": "",
+  "board": "lw-01",
   "evidence": [
    "src/Mechanisms/PersistentMiddleware/BrowserTest.php:189 and :266 waitForText('Protected Content')",
    "BrowserTest.php:315-316 and :341-342 Post::truncate()/Post::insert() in sibling tests",
@@ -178,6 +178,7 @@
   ],
   "fix_idea": "Reset Post rows in setUp (or restore after the truncating tests), e.g. re-insert the default post in setUp/tearDown, or give the truncating tests their own model.",
   "mechanism": "test_that_authorization_middleware_is_re_applied (and _on_page_components) wait 5s for 'Protected Content' but Post (Sushi sqlite cache) is truncated/re-inserted by the child_component_does_not_404 tests, so post 1 can be absent depending on order.",
+  "ticket": "",
   "title": "PersistentMiddleware authorization tests share Sushi Post state"
  },
  "livewire-querystring-except-race": {
