@@ -1441,6 +1441,7 @@
   const csSleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const csIso = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
   const csNow = () => csIso(new Date());
+  const csBytes = (t) => new TextEncoder().encode(t).length; // the database counts UTF-8 bytes
   const csDs = (col) => 'cd-' + col;
   const S = { edit: false, owner: false, uid: '', files: {}, picked: null, check: null, db: null, busy: false, log: [] };
   // One lock holder per page view, so two views of one user stay apart.
@@ -1480,7 +1481,7 @@
         if (seen.has(key)) { dup++; continue; }
         seen.add(key);
         const data = Object.assign({}, r); delete data._id;
-        if (JSON.stringify(data).length > 250000) big++;
+        if (csBytes(JSON.stringify(data)) > 250000) big++;
         target.get(n === 'others' ? csShard(r._id) : n).set(r._id, { h: r._h, data });
       }
     }
@@ -1635,6 +1636,10 @@
     const db = await claude.use('db');
     let lock = null;
     try {
+      // The role is read again at the action: a hidden button is no check.
+      await csRole();
+      if (!S.edit) throw new Error('only board editors write the Candidates data');
+      if ((mode === 'init' || mode === 'reinit-att') && !S.owner) throw new Error('only the board owner can ' + (mode === 'init' ? 'initialise' : 're-initialise from the attached files'));
       if (!db) throw new Error('the database is not available in this view');
       let chk = S.check, raw = S.files;
       if (mode === 'reinit-att') {
