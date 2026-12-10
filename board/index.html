@@ -184,18 +184,39 @@
   .cd-top { display: flex; align-items: baseline; gap: var(--cds-gap-sm); }
   .cd-top .cd-build { flex: 1; min-width: 0; }
   .cd-gear { font: inherit; padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; }
-  dialog.cd-set { width: min(46rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); padding: var(--cds-pad-md); }
-  dialog.cd-set::backdrop { background: rgba(0, 0, 0, .35); }
-  .cd-set h2 { margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-heading); }
-  .cd-set h3 { margin: var(--cds-gap-sm) 0 4px; font-size: var(--cds-font-size-body); }
-  .cd-set p { margin: 4px 0; font-size: var(--cds-font-size-caption); }
-  .cd-set label { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); margin: 4px 0; }
-  .cd-set .ff-act { margin: var(--cds-gap-sm) 0; }
-  .cd-set button:disabled { opacity: .45; cursor: default; }
+  /* The artifact frame grows to the page's height, so a fixed modal centers on the whole page: when the page does not
+     scroll inside its frame, the gear's handler opens it level with the gear (class cd-anchored, --cd-set-top). */
+  dialog.cd-set { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(42rem, calc(100vw - 2rem)); max-height: min(calc(100vh - 2rem), 48rem); overflow: auto; box-sizing: border-box; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); padding: var(--cds-pad-lg); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+  dialog.cd-set.cd-anchored { bottom: auto; margin-top: 0; top: var(--cd-set-top, 1rem); }
+  dialog.cd-set::backdrop { background: rgba(0, 0, 0, .45); }
+  .cd-set-body { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .cd-set section { display: flex; flex-direction: column; gap: var(--cds-gap-xs); padding-top: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); }
+  .cd-set h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .cd-set h3 { margin: 0; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .cd-set p { margin: 0; font-size: var(--cds-font-size-caption); line-height: 1.5; }
   .cd-set code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
-  .cd-log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; background: var(--color-bg); padding: var(--cds-pad-sm); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); margin: 4px 0 0; }
+  /* Buttons: the page's pill look; the main action filled, a disabled one faded and not clickable. */
+  .cd-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--cds-font-size-caption); min-height: 32px; padding: 0 14px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; white-space: nowrap; }
+  .cd-btn:hover:not(:disabled) { border-color: var(--color-fg); }
+  .cd-btn.cd-main { background: var(--color-fg); border-color: var(--color-fg); color: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+  .cd-btn:disabled, .cd-pick input:disabled + .cd-btn { opacity: .4; cursor: not-allowed; }
+  .cd-btn:focus-visible, .cd-pick input:focus-visible + .cd-btn { outline: 2px solid #3b7dd8; outline-offset: 2px; }
+  .cd-set .cd-acts { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .cd-set .cd-foot { display: flex; justify-content: flex-end; }
+  /* File picker: the native input stays focusable, out of sight; its label is the button. */
+  .cd-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); }
+  .cd-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .cd-pick-hint { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  ul.cd-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); }
+  ul.cd-files:empty { display: none; }
+  ul.cd-files li { display: flex; justify-content: space-between; gap: var(--cds-gap-sm); padding: 6px var(--cds-pad-md); border-top: 1px solid var(--color-border-line); }
+  ul.cd-files li:first-child { border-top: 0; }
+  ul.cd-files .cd-fn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  ul.cd-files .cd-fs { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ul.cd-files li.cd-extra .cd-fn { color: var(--color-fg-muted); text-decoration: line-through; }
+  .cd-log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow: auto; background: var(--color-bg); padding: var(--cds-pad-sm); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); margin: 0; }
   .cd-log:empty { display: none; }
-  ul.cd-checks { margin: 4px 0; padding-inline-start: 18px; font-size: var(--cds-font-size-caption); }
+  ul.cd-checks { margin: 0; padding-inline-start: 18px; font-size: var(--cds-font-size-caption); line-height: 1.5; }
   ul.cd-checks li[data-bad] { color: var(--color-warn); }
   /* Candidates tab: one section per repository, in scan order (state dirs by name); the groups inside keep their boxes. */
   .cd-repos { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
@@ -703,26 +724,38 @@
       <button type="button" class="cd-gear" id="cd-gear" hidden aria-haspopup="dialog" aria-label="Candidates data settings" title="Candidates data settings (Editors)">⚙</button>
     </div>
     <dialog class="cd-set" id="cd-set" aria-labelledby="cd-set-title">
+      <div class="cd-set-body">
       <h2 id="cd-set-title">Candidates data</h2>
       <p>Writes the rows of this tab into the board's database from the three files <code>python3 flaky-scan/flaky_scan.py board-files</code> writes in <code>flaky-scan/out/board/</code>. Nothing is written until you press a button under "Write".</p>
-      <label>candidates.json <input type="file" accept=".json,application/json" data-cd-file="candidates"></label>
-      <label>others.json <input type="file" accept=".json,application/json" data-cd-file="others"></label>
-      <label>groups.json <input type="file" accept=".json,application/json" data-cd-file="groups"></label>
-      <h3>Check</h3>
-      <ul class="cd-checks" data-draw="cd-set-check"></ul>
-      <p>Files built from flaky-kb commit <code data-draw="cd-set-commit">—</code>: compare it with the tip of the analysis branch on origin (KNOWLEDGE.md "This analysis") before writing.</p>
-      <h3>Write</h3>
-      <p data-draw="cd-set-db">—</p>
-      <p id="cd-set-owner" hidden>As the board owner you also attach the picked files to the board, so that a later re-initialisation can start from them.</p>
-      <p id="cd-set-editor" hidden>Your writes copy rows only: attaching the files and the first initialisation are the board owner's.</p>
-      <div class="ff-act">
-        <button type="button" id="cd-do-init" disabled hidden>Initialise from these files</button>
-        <button type="button" id="cd-do-update" disabled hidden>Publish the changes</button>
-        <button type="button" id="cd-do-reinit" disabled hidden>Re-initialise from these files</button>
-        <button type="button" id="cd-do-reinit-att" disabled hidden>Re-initialise from the attached files</button>
+      <section aria-labelledby="cd-set-files-title">
+        <h3 id="cd-set-files-title">Files</h3>
+        <div class="cd-pick">
+          <input type="file" id="cd-files" multiple accept=".json,application/json">
+          <label class="cd-btn" for="cd-files">Choose files…</label>
+          <span class="cd-pick-hint">Select <code>candidates.json</code>, <code>others.json</code> and <code>groups.json</code> together; choosing again replaces them.</span>
+        </div>
+        <ul class="cd-files" data-draw="cd-set-files" aria-label="Picked files"></ul>
+      </section>
+      <section aria-labelledby="cd-set-check-title">
+        <h3 id="cd-set-check-title">Check</h3>
+        <ul class="cd-checks" data-draw="cd-set-check"></ul>
+        <p>Files built from flaky-kb commit <code data-draw="cd-set-commit">—</code>: compare it with the tip of the analysis branch on origin (KNOWLEDGE.md "This analysis") before writing.</p>
+      </section>
+      <section aria-labelledby="cd-set-write-title">
+        <h3 id="cd-set-write-title">Write</h3>
+        <p data-draw="cd-set-db">—</p>
+        <p id="cd-set-owner" hidden>As the board owner you also attach the picked files to the board, so that a later re-initialisation can start from them.</p>
+        <p id="cd-set-editor" hidden>Your writes copy rows only: attaching the files and the first initialisation are the board owner's.</p>
+        <div class="cd-acts">
+          <button type="button" class="cd-btn cd-main" id="cd-do-init" disabled hidden>Initialise from these files</button>
+          <button type="button" class="cd-btn cd-main" id="cd-do-update" disabled hidden>Publish the changes</button>
+          <button type="button" class="cd-btn" id="cd-do-reinit" disabled hidden>Re-initialise from these files</button>
+          <button type="button" class="cd-btn" id="cd-do-reinit-att" disabled hidden>Re-initialise from the attached files</button>
+        </div>
+        <pre class="cd-log" data-draw="cd-set-log"></pre>
+      </section>
+      <div class="cd-foot"><button type="button" class="cd-btn" id="cd-set-close">Close</button></div>
       </div>
-      <pre class="cd-log" data-draw="cd-set-log"></pre>
-      <div class="ff-act"><button type="button" id="cd-set-close">Close</button></div>
     </dialog>
     <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records carry a group this page does not list: add it to board/index.html in the flaky-kb repository.</p>
     <p class="ff-empty" id="cd-none-shown" hidden>No repository shown: press a repository pill above.</p>
@@ -1584,7 +1617,8 @@
   const csNow = () => csIso(new Date());
   const csBytes = (t) => new TextEncoder().encode(t).length; // the database counts UTF-8 bytes
   const csDs = (col) => 'cd-' + col;
-  const S = { edit: false, owner: false, uid: '', files: {}, picked: null, check: null, db: null, busy: false, log: [] };
+  // files: the picked board files by name; list: every file of the last pick, in its order; extra: those left out.
+  const S = { edit: false, owner: false, uid: '', files: {}, list: [], extra: [], picked: null, check: null, db: null, busy: false, log: [] };
   // One lock holder per page view, so two views of one user stay apart.
   const CS_HOLDER = 'page:' + Math.random().toString(36).slice(2, 10);
 
@@ -1669,13 +1703,34 @@
     document.querySelectorAll('#cd-set-owner').forEach((p) => { p.hidden = !S.owner; });
     document.querySelectorAll('#cd-set-editor').forEach((p) => { p.hidden = S.owner; });
     document.querySelectorAll('#cd-set input[type=file]').forEach((i) => { i.disabled = S.busy; });
-    dash.draw('cd-set-check'); dash.draw('cd-set-commit'); dash.draw('cd-set-db');
+    dash.draw('cd-set-check'); dash.draw('cd-set-files'); dash.draw('cd-set-commit'); dash.draw('cd-set-db');
   };
 
+  const csName = (n) => n + '.json';
+  const csSize = (b) => (b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
   dash.draw('cd-set-check', (ul) => {
     ul.replaceChildren();
-    const lines = S.check ? S.check.lines : S.picked ? [[S.picked, true]] : [['Pick the three files.', false]];
+    const lines = [];
+    if (S.list.length) {
+      const got = CS_FILES.filter((n) => S.files[n]), miss = CS_FILES.filter((n) => !S.files[n]);
+      if (got.length) lines.push(['Picked: ' + got.map(csName).join(', ') + '.', false]);
+      if (miss.length) lines.push(['Missing: ' + miss.map(csName).join(', ') + '. Choose the three files together.', true]);
+      if (S.extra.length) lines.push(['Not a board file, left out: ' + S.extra.map((f) => csStr(f.name)).join(', ') + '.', true]);
+    }
+    if (S.check) lines.push(...S.check.lines);
+    else if (S.picked) lines.push([S.picked, true]);
+    else if (!S.list.length) lines.push(['Pick the three files.', false]);
     for (const [t, isBad] of lines) { const li = document.createElement('li'); li.textContent = t; if (isBad) li.dataset.bad = ''; ul.append(li); }
+  });
+  dash.draw('cd-set-files', (ul) => {
+    ul.replaceChildren();
+    for (const f of S.list) {
+      const li = document.createElement('li'), n = document.createElement('span'), z = document.createElement('span');
+      n.className = 'cd-fn'; n.textContent = csStr(f.name);
+      z.className = 'cd-fs'; z.textContent = csSize(Number(f.size) || 0);
+      if (S.extra.includes(f)) { li.className = 'cd-extra'; li.title = 'Not a board file: left out'; }
+      li.append(n, z); ul.append(li);
+    }
   });
   dash.draw('cd-set-commit', (el) => { el.textContent = S.check && S.check.commit ? S.check.commit : '—'; });
   dash.draw('cd-set-db', (el) => {
@@ -1881,9 +1936,13 @@
     }
   };
 
+  // One pick takes the three files at once and files them by name; a new pick replaces the whole set.
   document.querySelectorAll('#cd-set input[type=file]').forEach((inp) => inp.addEventListener('change', async () => {
-    const n = inp.dataset.cdFile, f = inp.files && inp.files[0];
-    if (f) S.files[n] = f; else delete S.files[n];
+    S.list = [...(inp.files || [])]; S.files = {}; S.extra = [];
+    for (const f of S.list) {
+      const n = csStr(f.name).toLowerCase().replace(/\.json$/, '');
+      if (CS_FILES.includes(n) && !S.files[n] && /\.json$/i.test(csStr(f.name))) S.files[n] = f; else S.extra.push(f);
+    }
     S.check = null; S.picked = null;
     try {
       if (CS_FILES.every((x) => S.files[x])) {
@@ -1901,8 +1960,18 @@
   csOn('cd-do-reinit-att', () => csRun('reinit-att'));
   csOn('cd-set-close', () => document.querySelectorAll('#cd-set').forEach((d) => { if (!S.busy) d.close(); }));
   document.querySelectorAll('#cd-set').forEach((d) => d.addEventListener('cancel', (e) => { if (S.busy) e.preventDefault(); }));
+  // When the page does not scroll inside its frame (the frame grows to the page), a centred modal lands mid-page, out of
+  // sight: open it level with the gear the reader just pressed, kept inside the page.
+  const csPlace = (d) => {
+    const de = document.documentElement, framed = !!de && de.scrollHeight <= window.innerHeight + 1;
+    d.classList.toggle('cd-anchored', framed);
+    if (!framed) return;
+    let top = 16;
+    document.querySelectorAll('#cd-gear').forEach((g) => { top = g.getBoundingClientRect().top; });
+    d.style.setProperty('--cd-set-top', Math.max(16, Math.min(top, window.innerHeight - d.offsetHeight - 16)) + 'px');
+  };
   csOn('cd-gear', async () => {
-    document.querySelectorAll('#cd-set').forEach((d) => { if (!d.open) d.showModal(); });
+    document.querySelectorAll('#cd-set').forEach((d) => { if (!d.open) { d.showModal(); csPlace(d); } });
     await csRole();
     await csReadDb();
     csButtons();
