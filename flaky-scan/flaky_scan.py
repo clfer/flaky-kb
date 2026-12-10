@@ -3795,8 +3795,8 @@ def cmd_selftest(args):
     if not all(pk.values()):
         failed.append("parse_cache_key")
         print(f"FAIL parse_cache_key: {[k for k, v in pk.items() if not v]}", file=sys.stderr)
-    # parse prefilter: FATAL searched only on lines holding "Fatal error:", INFRA once per distinct line (parse_infra),
-    # same records
+    # parse prefilter: FATAL searched only on lines holding "Fatal error:", INFRA once per distinct line (parse_infra);
+    # an INFRA line that parse_phpunit would make a timeout or phpunit-error record is parse_infra's only
     class Counted:
         def __init__(self, rx):
             self.rx, self.n = rx, 0
@@ -3815,15 +3815,23 @@ def cmd_selftest(args):
         calls = (FATAL.n, INFRA.n)
     finally:
         globals().update(FATAL=real_fatal, INFRA=real_infra)
+    apply_parser_config({"infra": [["Timeout src/", "INFRA timeout"], ["error occurred inside PHPUnit", "INFRA phpunit"]]})
+    try:
+        owned = sorted((r["kind"], r["key"]) for r in parse_lines(["Timeout src/Symfony/Component/Process", "An error occurred inside PHPUnit."])[0])
+    finally:
+        apply_parser_config({})
     pf = {
         "FATAL searched on the 2 fatal lines only": calls[0] == 2,
         "INFRA searched once per distinct line, plus the Timeout record candidate": calls[1] == len(set(body)) + 1,
-        "same records": got == parse_lines(list(body))[0] and sorted(r["kind"] for r in got) == ["fatal", "test", "timeout"],
+        "records: fatal, test, timeout": sorted(r["kind"] for r in got) == ["fatal", "test", "timeout"],
+        "an INFRA Timeout or PHPUnit error line: an infra record only": owned
+            == [("infra", "INFRA phpunit"), ("infra", "INFRA timeout")],
     }
     cases = dict(cases, parse_prefilter=None)
     if not all(pf.values()):
         failed.append("parse_prefilter")
-        print(f"FAIL parse_prefilter: {[k for k, v in pf.items() if not v]}; calls {calls}, kinds {[r['kind'] for r in got]}",
+        print(f"FAIL parse_prefilter: {[k for k, v in pf.items() if not v]}; calls {calls}, kinds {[r['kind'] for r in got]},"
+              f" owned {owned}",
               file=sys.stderr)
     # resolve without --full-logs: annotations come from cache/annotations/ on the next run (an error is not cached),
     # unless --refetch; the stored log is grepped in one streamed pass, as grep_lines on the whole text
