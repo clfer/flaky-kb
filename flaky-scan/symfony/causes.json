@@ -85,7 +85,7 @@
   "title": "AmpHttpClient DNS-error tests: UncaughtThrowable from amphp weakClosure in unit low-deps"
  },
  "httpclient-amp-windows-loop-stalls": {
-  "board": "",
+  "board": "fix-41",
   "evidence": [
    "job 148638210776 (sha d94356da84, 8.2, 2026-12-09): 'Failed asserting that 2.416 is less than 1.0' testTimeoutOnInitialize; 6 more on 8.1/8.2 12-04..12-09 and 12 PR runs 11-28..12-07, after #68514 (merged 2026-11-28)",
    "job 147669678572 (e2d09e93a7, 8.2, 12-08): TimeoutException 'Idle timeout ... /timeout-header-slow' thrown by AmpResponse destructor after $this->fail() at HttpClientTestCase.php:895 (the 2 s slow endpoint answered inside the stall)",
@@ -94,6 +94,7 @@
   ],
   "fix_idea": "Extend the fix-36 approach: give the Amp test client a 'resolve' => ['localhost' => '127.0.0.1'] default in AmpHttpClientTest::getHttpClient() (keeps DNS out of every timed section) and, for testTimeoutOnInitialize, widen the 1.0 s bound or mark it transient-on-windows if the stall persists.",
   "mechanism": "Amp v4 tests that assert short durations (testTimeoutOnInitialize 4 x 0.25 s timeouts < 1.0 s, testEndOfResponseIsNotDelayed < 0.5 s, testMaxConnectDurationPreservesAsync < 2 s) fail with 1.1-5.4 s measured on the Windows x86 minimal-exts job: amphp/dns v1 finds no nameserver and falls back to the blocking gethostbynamel(), so connection set-up stalls the event loop. #68514 only moved the timeout-header race (50 ms -> 2 s endpoint); the duration bound and the 2 s endpoint still lose to a loop stall.",
+  "ticket": "",
   "title": "AmpHttpClientTest wall-clock bounds fail when the Windows x86 loop stalls (blocking DNS fallback)"
  },
  "httpclient-guzzle-delay-lower-bound": {
