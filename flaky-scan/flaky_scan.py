@@ -3663,13 +3663,17 @@ def cmd_selftest(args):
         with lock:
             busy[0] += 1
             busy[1] = max(busy[1], busy[0])
+            first = gate["calls"] < 4
+            gate["calls"] += 1
+        if gate["barrier"] and first:
+            gate["barrier"].wait()  # the first 4 downloads of the parallel run are in flight together: peak 4
         time.sleep(0.03 if jid % 2 else 0.01)  # odd jobs finish last
         with lock:
             busy[0] -= 1
         if jid == 703:
             raise RuntimeError("410 Gone")
         return f"There was 1 failure:\n\n1) Foo\\BarTest::test{jid}\nboom {jid}\n"
-    res, peaks = {}, {}
+    res, peaks, gate = {}, {}, {"barrier": None, "calls": 0}
     globals().update(gh=fake_gh_resolve,
                      save_job=lambda a, rid, jid, *x, **k: (saved.append(jid), real_save_job(a, rid, jid, *x, **k)))
     try:
@@ -3684,7 +3688,9 @@ def cmd_selftest(args):
                 busy[1] = 0
                 rn = argparse.Namespace(dir=fx, jobs=None, log_urls=None, no_gh=False, full_logs=True,
                                         skip_branches=[], parallel=n, refetch=False)
+                gate.update(barrier=threading.Barrier(4, timeout=5) if n == 4 else None, calls=0)
                 cmd_resolve(rn)
+                gate["barrier"] = None
                 res[n] = (jload(os.path.join(fx, "resolve.json")), open(os.path.join(fx, "RESOLVE.md"), encoding="utf-8").read(),
                           {os.path.relpath(x, fx): open(x, "rb").read() if x.endswith(".json") else read_log(argparse.Namespace(dir=fx), int(os.path.basename(x).split(".")[0]))
                            for x in sorted(glob.glob(os.path.join(fx, "cache", "*", "*")))}, list(saved))
