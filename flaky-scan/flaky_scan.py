@@ -3711,26 +3711,27 @@ def cmd_selftest(args):
             netcalls.append(label)
             busy[0] += 1
             busy[1] = max(busy[1], busy[0])
-        time.sleep(0.01 * (len(label) % 3))  # later labels can finish first
+        time.sleep(0.01 * (2 - "abc".index(label[0])))  # labels come a, b, c: later ones finish first
         with lock:
             busy[0] -= 1
+            finished.append(label)
         if label == "c:x2":
             raise RuntimeError("404 Not Found")
         return "\n".join(json.dumps({"number": n, "base": f"{n}.4", "created_at": f"2026-11-0{n}T00:00:00Z"})
                          for n in (3, 1, 2) if label != "c:x1" or n == 1)
-    prb = {}
+    prb, finished = {}, []
     globals()["gh"] = fake_gh_pulls
     try:
         mk = [{"event": "pull_request", "head_branch": f"x{k % 5}", "head_repository": {"owner": {"login": "abc"[k % 3]}},
                "created_at": f"2026-11-0{1 + k % 4}T12:00:00Z"} for k in range(30)] + [{"event": "push", "head_branch": "7.4"}]
         for n in (1, 4):
             with tempfile.TemporaryDirectory() as fx:
-                del netcalls[:]
+                del netcalls[:], finished[:]
                 busy[:] = [0, 0]
                 got = add_bases(argparse.Namespace(dir=fx, jobs=n), json.loads(json.dumps(mk)))
                 prb[n] = ([r.get("base") for r in got], {os.path.basename(x): open(x, "rb").read()
                                                           for x in sorted(glob.glob(os.path.join(fx, "cache", "prs", "*")))},
-                          sorted(netcalls), busy[1])
+                          sorted(netcalls), busy[1], finished[0])
         with tempfile.TemporaryDirectory() as fx:  # two labels can share a cache/prs/ name: parallel writers of one path
             try:
                 list(ordered_map(lambda k: jdump(os.path.join(fx, "same.json"), [k]), range(400), 8))
@@ -3745,6 +3746,7 @@ def cmd_selftest(args):
         "same bases and cache/prs/ as sequential": prb[1][:3] == prb[4][:3] and len(prb[1][1]) == 14,
         "one call per label": len(prb[4][2]) == len(set(prb[4][2])) == 15,
         "--jobs 4: in parallel, 1: one at a time": (prb[1][3], prb[4][3] > 1) == (1, True),
+        "--jobs 4: a later label finished first": (prb[1][4], prb[4][4]) == ("a:x0", "c:x2"),
         "latest PR opened before the run; None for a failed lookup or a push": prb[1][0][:4] == ["1.4", "2.4", None, "3.4"]
             and prb[1][0][11] == "1.4" and prb[1][0][-1] is None,
     }
