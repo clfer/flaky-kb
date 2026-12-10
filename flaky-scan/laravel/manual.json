@@ -10,6 +10,7 @@
  "Illuminate\\Tests\\Cache\\CacheDynamoDbStoreTest::testTouchMethodCorrectlyCallsDynamoDb#ff17c858": {
   "cause": "laravel-dynamodb-touch-two-clock-reads",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: Second-boundary race: :expiry and :now read from two clock reads, 59 vs 60; 3 unrelated 13.x commits 10-02, 11-14, 11-16 (jobs 110837933070, 132575014946, 133434311490).",
   "status": "triaged"
  },
@@ -130,6 +131,7 @@
    "merged_at": "2026-10-13T03:03:44Z",
    "pr": 61985
   },
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: leftover queue state: only Beanstalkd ^8 job failed (Queue::size() 2 vs 1, Database/Sync same run green), asserted absolute size on a shared tube; test added in 88aadc10c5 (#61974), made relative to initial size by 3c775493cf (#61985) next day, no failure after. Already fixed upstream.",
   "status": "fixed"
  },
@@ -186,6 +188,7 @@
  "Illuminate\\Tests\\Process\\ProcessTest::testOutputCanBeRetrievedViaWaitCallback#dc4abae6": {
   "cause": "laravel-process-wait-callback-race",
   "classification_override": "flaky",
+  "links_searched": "2026-12-10",
   "notes": "2026-12-09: triage 2026-12-09: timing race: process started with start() then wait(callback); 'ls' can finish and its output be consumed before the wait callback is installed so $output stays empty (length 0). Single failure on 13.x 04eb94bb0d, PHP 8.4; weaker evidence (no re-run), watch for recurrence.\n2026-12-10: triage 2026-12-10: Race: ls finishes and output is consumed before the wait callback is installed, output empty (job 137772309071). Single occurrence, weaker evidence.",
   "status": "triaged"
  },

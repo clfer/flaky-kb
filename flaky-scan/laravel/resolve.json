@@ -1,7 +1,7 @@
 [
  {
   "branch": "13.x",
-  "fetch": "gh api repos/laravel/framework/actions/jobs/102290019685/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/laravel/framework/actions/jobs/102290019685/logs failed: gh: Server Error (HTTP 410)",
   "job": "PHP 8.3 - PHPUnit 11.5.50 - prefer-stable - Windows",
   "job_id": 102290019685,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "13.x",
-  "fetch": "gh api repos/laravel/framework/actions/jobs/102858600557/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/laravel/framework/actions/jobs/102858600557/logs failed: gh: Server Error (HTTP 410)",
   "job": "PHP 8.3 - PHPUnit 12.5.8 - prefer-lowest",
   "job_id": 102858600557,
   "lines": [
