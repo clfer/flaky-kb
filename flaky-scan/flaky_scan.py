@@ -91,7 +91,7 @@ CAUSE_SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
 # The sibling's causes.json is read under this directory's (load_causes), so an inherited cause keeps its card.
 DECISION_FIELDS = ("status", "classification_override", "fixed_by", "board", "cause")
 INHERIT_FIELDS = DECISION_FIELDS + ("owner",)
-CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board")
+CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket")
 BOARD_ID = re.compile(r"^[a-z]+-\d+(?:-[a-z0-9]+)*$")  # fix-12, ux-03, mb-01, fix-02-sqlcommon
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
 OPEN_STATUSES = ("new", "triaged", "fix-proposed", "regressed")  # fix-proposed: the reviewer still reads the brief
@@ -2177,8 +2177,8 @@ def cmd_cause(args):
     causes = jload(p(args, "causes.json"), {}) or {}
     c = dict(causes.get(args.slug) or {})
     new = args.slug not in causes
-    for f in ("title", "mechanism", "fix_idea"):
-        if getattr(args, f) is not None:
+    for f in ("title", "mechanism", "fix_idea", "ticket"):
+        if getattr(args, f, None) is not None:
             c[f] = getattr(args, f).strip()
     if args.evidence is not None:
         c["evidence"] = [x.strip() for x in args.evidence if x.strip()]
@@ -2194,7 +2194,8 @@ def cmd_cause(args):
     causes[args.slug] = {f: c.get(f, [] if f == "evidence" else "") for f in CAUSE_FIELDS}
     jdump(p(args, "causes.json"), causes)
     print(f"cause {args.slug}: {'created' if new else 'updated'}"
-          f"{' (board ' + causes[args.slug]['board'] + ')' if causes[args.slug]['board'] else ''}", file=sys.stderr)
+          f"{' (board ' + causes[args.slug]['board'] + ')' if causes[args.slug]['board'] else ''}"
+          f"{' (ticket ' + causes[args.slug]['ticket'] + ')' if causes[args.slug]['ticket'] else ''}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- seen / backfill
@@ -2514,8 +2515,9 @@ def cause_groups(records, causes, template, state_dir):
     """The cards of the Candidates tab (groups.json) from the records of candidates.json and others.json: one per
     board record (id: the cause slug that holds it, else the record id) and one per cause with no board record. Only
     records of the `board` and `analyzed` groups are members, so a card whose members are all fixed is not written.
+    `ticket`: the cause's (the analysis's pre-fix gate; a page may hold the fixer prompt back until it is set).
     `prompt` (cards with no board record): `template` with {slug}, {title}, {mechanism}, {fix_idea}, {evidence},
-    {members}, {entries}, {failures}, {repo}, {dir}."""
+    {members}, {entries}, {failures}, {ticket}, {repo}, {dir}."""
     held = {c["board"]: s for s, c in causes.items() if c.get("board")}
     cards = {}
     for r in records:
@@ -2527,13 +2529,13 @@ def cause_groups(records, causes, template, state_dir):
         ids = sorted(f"{r['test']}#{r['sig']}" for r in members)
         g = {"id": gid, "board": members[0]["board"], "group": ["board" if members[0]["board"] else "analyzed", ""],
              "title": c.get("title", ""), "mechanism": c.get("mechanism", ""), "evidence": c.get("evidence", []),
-             "fix_idea": c.get("fix_idea", ""), "members": ids, "entries": len(ids),
+             "fix_idea": c.get("fix_idea", ""), "ticket": c.get("ticket", ""), "members": ids, "entries": len(ids),
              "failures": sum(r["occurrences"] for r in members), "last_seen": max(r["last_seen"] for r in members),
              "branches": sorted({b for r in members for b in r["branches"]}, key=lambda b: (branch_version(b), b))}
         vals = {"slug": gid, "title": g["title"], "mechanism": g["mechanism"], "fix_idea": g["fix_idea"] or "—",
                 "evidence": "\n".join(f"- {x}" for x in g["evidence"]) or "- —",
                 "members": "\n".join(f"- `{i}`" for i in ids), "entries": str(len(ids)),
-                "failures": str(g["failures"]), "repo": REPO or "", "dir": state_dir}
+                "failures": str(g["failures"]), "ticket": g["ticket"] or "none", "repo": REPO or "", "dir": state_dir}
         g["prompt"] = "" if g["board"] or not c else re.sub(r"\{(\w+)\}", lambda m: vals.get(m.group(1), m.group(0)),
                                                              template).strip() + "\n"
         out.append(g)
@@ -3720,7 +3722,7 @@ def cmd_selftest(args):
 
         def cz(slug, **kw):
             return argparse.Namespace(**{**dict(dir=fx, slug=slug, title=None, mechanism=None, evidence=None,
-                                                fix_idea=None, board=None), **kw})
+                                                fix_idea=None, board=None, ticket=None), **kw})
         def cause_of(slug):
             return (jload(os.path.join(fx, "causes.json"), {}) or {}).get(slug)
         cause_cmd = {k: refused(cmd_cause, ns_) and cause_of(ns_.slug) is None for k, ns_ in (
@@ -3731,10 +3733,14 @@ def cmd_selftest(args):
             ("a new slug needs a title and a mechanism", cz("new-one", title="T")))}
         cmd_cause(cz("new-one", title=" T ", mechanism="M", evidence=["e1", " ", "e2"], fix_idea="F"))
         cause_cmd["creates every field"] = cause_of("new-one") == {"title": "T", "mechanism": "M", "evidence": ["e1", "e2"],
-                                                                   "fix_idea": "F", "board": ""}
+                                                                   "fix_idea": "F", "board": "", "ticket": ""}
         cmd_cause(cz("new-one", fix_idea="G", board="ux-03"))
         cause_cmd["an edit keeps the other fields"] = cause_of("new-one") == {
-            "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03"}
+            "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03", "ticket": ""}
+        cmd_cause(cz("new-one", ticket=" T-7 "))
+        cause_cmd["sets the ticket"] = cause_of("new-one")["ticket"] == "T-7" and cause_of("new-one")["board"] == "ux-03"
+        cmd_cause(cz("new-one", ticket=""))
+        cause_cmd["ticket '' removes it"] = cause_of("new-one")["ticket"] == ""
         cause_cmd["refuses a board another cause holds"] = (refused(cmd_cause, cz("new-one", board="fix-9"))
                                                             and cause_of("new-one")["board"] == "ux-03")
         cause_cmd["refuses a malformed board id"] = (refused(cmd_cause, cz("new-one", board="12"))
@@ -3760,7 +3766,7 @@ def cmd_selftest(args):
     gcs = {"x": {"title": "X", "mechanism": "MX", "evidence": ["ex"], "fix_idea": "FX", "board": ""},
            "y": {"title": "Y", "mechanism": "MY", "evidence": [], "fix_idea": "", "board": "ux-2"},
            "z": {"title": "Z", "mechanism": "MZ", "evidence": [], "fix_idea": "", "board": ""},
-           "w": {"title": "W", "mechanism": "MW", "evidence": [], "fix_idea": "", "board": ""}}
+           "w": {"title": "W", "mechanism": "MW", "evidence": [], "fix_idea": "", "board": "", "ticket": "T-2"}}
     cg = cause_groups([gr("X1", ["analyzed", ""], cause="x", occ=2, last="2026-11-05", br=("b2",)),
                        gr("X2", ["analyzed", ""], cause="x", occ=3, last="2026-11-03", br=("b1", "b2")),
                        gr("X3", ["others", "fixed"], cause="x", occ=9),
@@ -3770,7 +3776,7 @@ def cmd_selftest(args):
                        gr("Z1", ["others", "fixed"], cause="z", occ=4),
                        gr("W1", ["analyzed", ""], cause="w", occ=2, last="2026-11-01"),
                        gr("T1", ["triaged", "flaky"], occ=7)],
-                      gcs, "{slug}|{title}|{members}|{failures}|{dir}|{nope}", "flaky-scan/x")
+                      gcs, "{slug}|{title}|{members}|{failures}|{dir}|{nope}|{ticket}", "flaky-scan/x")
     by = {g["id"]: g for g in cg}
     cause_group = {
         "cause card sums its members": (by.get("x", {}).get("failures"), by.get("x", {}).get("entries"),
@@ -3784,7 +3790,9 @@ def cmd_selftest(args):
         "fixed member left out, card with no member dropped": "z" not in by and "X3#s" not in by.get("x", {}).get("members", []),
         "triaged records make no card": all("T1#s" not in g["members"] for g in cg),
         "order: failures, then last seen": [g["id"] for g in cg] == ["x", "y", "fix-1", "w"],
-        "prompt filled for a cause with no board": by.get("x", {}).get("prompt") == "x|X|- `X1#s`\n- `X2#s`|5|flaky-scan/x|{nope}\n",
+        "prompt filled for a cause with no board": by.get("x", {}).get("prompt") == "x|X|- `X1#s`\n- `X2#s`|5|flaky-scan/x|{nope}|none\n",
+        "card and prompt carry the cause's ticket": (by.get("w", {}).get("ticket"), by.get("x", {}).get("ticket"))
+                                                    == ("T-2", "") and by.get("w", {}).get("prompt", "").endswith("|T-2\n"),
         "no prompt on the board": by.get("y", {}).get("prompt") == "",
     }
     cases = dict(cases, cause_groups=None)
@@ -4829,6 +4837,8 @@ def main():
     ca.add_argument("--evidence", action="append", help="one evidence line (repeatable; replaces the list)")
     ca.add_argument("--fix-idea")
     ca.add_argument("--board", help="board record of the fix, e.g. fix-12 or ux-03 (set at Pick); '' removes it")
+    ca.add_argument("--ticket", help="the ticket that meets the analysis's pre-fix gate (KNOWLEDGE.md \"This analysis\"); "
+                                     "'' removes it")
     se = sub.add_parser("seen", help="run already classified? / error already seen? / already fixed?")
     se.add_argument("--run", type=int)
     se.add_argument("--job", type=int)
