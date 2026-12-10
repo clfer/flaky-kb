@@ -3133,6 +3133,10 @@ def cmd_board_ops(args):
     here = os.path.dirname(os.path.abspath(__file__))
     out = args.out or os.path.join(here, "out", "board-ops")
     if args.step == "plan":
+        kept = sorted(os.path.basename(f) for f in glob.glob(os.path.join(out, "answer-*.json")))
+        if kept and not args.discard_answers:
+            sys.exit(f"board-ops: {out} holds the answers of a publication ({', '.join(kept)}): end it with "
+                     "`board-ops finish`; pass --discard-answers only for a publication you know was abandoned")
         files = args.files or os.path.join(here, "out", "board")
         metas, rows = {}, {}
         for n in BOARD_FILES:
@@ -3934,8 +3938,10 @@ def cmd_selftest(args):
             with open(os.path.join(fx, "build.txt"), "w") as f:
                 f.write(listing(b_))
             out_ = os.path.join(fx, "ops")
-            cmd_board_ops(argparse.Namespace(step="plan", ref="HEAD", writer="w", sync=os.path.join(fx, "sync.txt"),
-                                             build=os.path.join(fx, "build.txt"), files=os.path.join(fx, "board"), out=out_))
+            plan_ns = argparse.Namespace(step="plan", ref="HEAD", writer="w", sync=os.path.join(fx, "sync.txt"),
+                                         build=os.path.join(fx, "build.txt"), files=os.path.join(fx, "board"), out=out_,
+                                         discard_answers=False)
+            cmd_board_ops(plan_ns)
             plan_f = jload(os.path.join(out_, "plan.json"))
             for k, tags in enumerate(plan_f["batches"], 1):
                 with open(os.path.join(out_, f"answer-{k:02d}.json"), "w") as f:
@@ -3945,6 +3951,11 @@ def cmd_selftest(args):
             board_ops["files: batch-NN.json are op arrays, final-NN.json written, a landed answer read"] = (
                 len(plan_f["batches"]) == 2 and jload(os.path.join(out_, "batch-01.json"))[0]["path"] == "data/cd/sync/lock"
                 and jload(os.path.join(out_, "final-01.json"))[0]["path"] == "data/cd/sync/lock")
+            board_ops["files: plan keeps the answers of a publication unless told to discard them"] = (
+                "--discard-answers" in (cd_exit(lambda: cmd_board_ops(plan_ns)) or "")
+                and os.path.isfile(os.path.join(out_, "answer-01.json"))
+                and cd_exit(lambda: cmd_board_ops(argparse.Namespace(**dict(vars(plan_ns), discard_answers=True)))) is None
+                and not glob.glob(os.path.join(out_, "answer-*.json")))
             with open(os.path.join(fx, "page.txt"), "w") as f:
                 f.write('{"count":100,"nextCursor":"abc"}\n')
             board_ops["files: one page of a db_list is refused"] = "limit: 1000" in (cd_exit(
@@ -4738,6 +4749,8 @@ def main():
     bop.add_argument("--build", required=True, help="file holding the answer of db_list data/cd/build")
     bop.add_argument("--files", help="the board files' directory (default: out/board/ next to the script)")
     bop.add_argument("--out", help="batch directory (default: out/board-ops/ next to the script, git-ignored)")
+    bop.add_argument("--discard-answers", action="store_true",
+                     help="empty --out even when it holds answer-NN.json of a publication (one known to be abandoned)")
     bof = bos.add_parser("finish", help="read answer-NN.json, write final-NN.json (index, build done, lock released)")
     bof.add_argument("--out", help="batch directory (default: out/board-ops/ next to the script)")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
