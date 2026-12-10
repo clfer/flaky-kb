@@ -2817,12 +2817,16 @@ def cmd_board_files(args):
     sources = {(jload(os.path.join(d, "scan.json"), {}) or {}).get("inherit_decisions_from") or "" for d in dirs} - {""}
     merged = board_row_ids(merge_across_dirs(merged, names, sources))
     commit, dirty = build_provenance(dirs)
+    r = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "symbolic-ref", "--short", "-q", "HEAD"],
+                       capture_output=True, text=True)
+    branch = r.stdout.strip() if r.returncode == 0 else ""  # empty in a detached checkout
     built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "board")
     os.makedirs(out, exist_ok=True)
     for n in BOARD_FILES:
         meta = [{"label": "commit", "value": commit}, {"label": "dirty", "value": dirty},
-                {"label": "built", "value": built}, {"label": "records", "value": str(len(merged[n]))}]
+                {"label": "built", "value": built}, {"label": "branch", "value": branch},
+                {"label": "records", "value": str(len(merged[n]))}]
         if n == "others.json":
             meta += [{"label": "realsig", "value": str(sum(realsig.values()))},
                      {"label": "realsig_by_dir", "type": "code", "lang": "json", "value": json.dumps(
@@ -3729,7 +3733,10 @@ def cmd_selftest(args):
         "_h changes with the row": board_row_hash(dict(bf["others.json"][0], status="x")) != bf["others.json"][0]["_h"],
         "one _id twice is refused": bf_dup is not None and "share the document id" in bf_dup,
         "realsig not written as rows": not any(r.get("group") == ["others", "realsig"] for r in bf["others.json"]),
-        "meta keys on every file": all(set(m) >= {"commit", "dirty", "built", "records"} for m in bmeta.values()),
+        "meta keys on every file": all(set(m) >= {"commit", "dirty", "built", "branch", "records"} for m in bmeta.values()),
+        "meta branch: the checkout's branch, empty when detached": bmeta["others.json"]["branch"] == (lambda b: "" if b == "HEAD" else b)(
+            subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "rev-parse", "--abbrev-ref", "HEAD"],
+                           capture_output=True, text=True).stdout.strip()),
         "meta records are the row counts": [bmeta[n]["records"] for n in BOARD_FILES] == ["2", "4", "2"],
         "built is UTC ISO": bool(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", bmeta["others.json"]["built"])),
         "dirty unknown outside the repo": bmeta["others.json"]["dirty"] == "unknown",
