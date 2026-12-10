@@ -147,12 +147,17 @@
   "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#0b64fd0f": {
-  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
+  "board": "fix-18",
+  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
   "status": "triaged"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#1ab42895": {
-  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 67790
+  },
+  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: victim of FrameworkBundle CacheClearCommand Fixture dir removal, fixed by #67790 (2026-11-02)",
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#1e04f4c8": {
   "classification_override": "flaky",
@@ -165,8 +170,12 @@
  },
  "PHPUNIT-ERROR Symfony\\Component\\BrowserKit\\Tests\\AbstractBrowserTest#3be31b5e": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a .!!xxx Fixtures dir removed by another suite in the AbstractBrowserTest run (KNOWLEDGE s6, fix-13/fix-18); unrelated PR (job 102019564994, log expired)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 67790
+  },
+  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a .!!xxx Fixtures dir removed by another suite in the AbstractBrowserTest run (KNOWLEDGE s6, fix-13/fix-18); unrelated PR (job 102019564994, log expired)\n2026-12-10: analysis 2026-12-10: victim of FrameworkBundle CacheClearCommand Fixture dir removal, fixed by #67790 (2026-11-02)",
+  "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\Dotenv\\Tests\\Command\\DebugCommandTest#73e5ceb2": {
   "classification_override": "flaky",
@@ -178,7 +187,8 @@
   "status": "fixed"
  },
  "PHPUNIT-ERROR Symfony\\Component\\Mailer\\Tests\\Exception\\UnsupportedSchemeExceptionTest#a0178cda": {
-  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
+  "board": "fix-18",
+  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
   "status": "triaged"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Form\\EntityExistsTypeGuesserTest::testChoicesAreTheDistinctValuesOfTheField#6a134398": {
@@ -336,6 +346,7 @@
   "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on feature/doctrine-collection-normalizer: LogicException: Unable to use the \"Symfony\\Component\\PropertyInfo\\Extractor\\PhpDocExtractor\" class as the \"php (job 111728459227)"
  },
  "Symfony\\Bridge\\PsrHttpMessage\\Tests\\Functional\\CovertTest::testConvertResponseMultipleTimes#9f59d95f": {
+  "cause": "psrhttp-response-age-second-boundary",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: Response::getAge() uses time(): the two assertEquals(getAge()) calls straddle a second boundary (1 vs 0), wall-clock race on Windows x86 (job 138518613723); PR touches DI only",
   "status": "triaged"
@@ -2034,6 +2045,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\BrowserKit\\Tests\\HttpBrowserTest::testMultiPartRequestWithAdditionalParametersOfTheSameName#10145808": {
+  "cause": "browserkit-multipart-boundary-collision",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: HttpBrowserTest asserts the multipart body does not contain \"baz\" but the random 8-char boundary was \"D4FDbazw\" (job 128431496663); unrelated to the PR (micro-kernel), same test green on other commits",
   "status": "triaged"
@@ -2269,6 +2281,7 @@
   "notes": "2026-12-10: triage 2026-12-10: Relay extension drift: RelayProxy->adaptiveCache not modifiable in VarExporter (Integration 8.1, job 138405157213); same as symfony/ RedisProxiesTest::testRelayProxy (11-24, not PR related)"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RedisTagAwareRelayAdapterTest::testRefreshAfterExpires#c070a267": {
+  "cause": "cache-relay-refresh-after-expires",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: item still a hit after sleep(2) with TTL 1 on Relay (TagAwareTestTrait:174, job 120380494021); PR commit only edits a comment; server expiry/Relay local cache timing",
   "status": "triaged"
@@ -2369,12 +2382,14 @@
   "notes": "2026-12-10: triage 2026-12-10: PR own tests mock Predis getConnectionByCommand, absent in low-deps version (job 120307241693); same sha other jobs green; next commit 5146d6ed20 all green"
  },
  "Symfony\\Component\\Clock\\Tests\\DatePointTest::testNativeClockGivesSameResultAsReferenceDate#9f59d95f": {
+  "cause": "clock-datepoint-two-clock-reads",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Wall-clock. 11-01 all 6 jobs of e05d362 at 06:34 UTC: data set ('now','America/New_York'), exactly 3600 s off = US DST fold (NY 01:34 EST, ambiguous hour), next commit green. 10-27: 'now Asia/Tokyo' 4 s apart (>1 s delta), runner stall. Test reads two real clocks.",
   "status": "triaged"
  },
  "Symfony\\Component\\Clock\\Tests\\DatePointTest::testNativeClockGivesSameResultAsReferenceDate#c0e3d45f": {
+  "cause": "clock-datepoint-two-clock-reads",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: DatePointTest::testNativeClockGives... compares two wall-clock reads (reference vs DatePoint, microsecond check) data set 'now Asia/Tokyo'; only unit low-deps of 4b4b2d2 failed, Windows and other jobs of the same sha green (job 145627323283)",
   "status": "triaged"
@@ -2509,7 +2524,7 @@
  },
  "Symfony\\Component\\Console\\Tests\\Messenger\\RunCommandMessageHandlerTest::testIsolatedCommandKilledOnTimeoutDoesNotRunToCompletion#9388e36c": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows: child must write \"started\" within the 0.5 s kill timeout; empty marker when php boot is slower (job 123715249933); same test green in 8 later Windows runs of the branch",
+  "notes": "2026-12-10: triage 2026-12-10: Windows: child must write \"started\" within the 0.5 s kill timeout; empty marker when php boot is slower (job 123715249933); same test green in 8 later Windows runs of the branch\n2026-12-10: analysis 2026-12-10 no cause: test belongs to an unmerged PR branch (absent on 7.4/8.2)",
   "status": "triaged"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\CombinedOutputTest::testSetDecoratedOnAllOutputs#b8d1949c": {
@@ -2558,6 +2573,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testMemoryConsumption#ff17c858": {
+  "cause": "console-symfonystyle-memory-exact",
   "classification_override": "flaky",
   "links": [
    {
@@ -2577,8 +2593,9 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#99d93a60": {
+  "board": "fix-18",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a .xxx Fixtures dir removed by another suite (KNOWLEDGE s6, fix-13/fix-18) in DI AutowirePassTest (job 138540660742); unrelated PR",
+  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a .xxx Fixtures dir removed by another suite (KNOWLEDGE s6, fix-13/fix-18) in DI AutowirePassTest (job 138540660742); unrelated PR\n2026-12-10: analysis 2026-12-10: covered by fix-18",
   "status": "triaged"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\PhpConfigReferenceDumpPassTest::testProcessGeneratesExpectedReferenceFile#208314a1": {
@@ -2853,6 +2870,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#ebd4e8b5": {
+  "cause": "httpclient-amp-backpressure-release-idle",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: HttpClient Amp backpressure timing on Windows x86 (job 145608305769); same family as sig 854d9dfa, fix-36 #68672 open; unrelated to the PR diff",
   "status": "triaged"
@@ -3007,16 +3025,19 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDnsError#1b853d25": {
+  "cause": "httpclient-amp-lowdeps-uncaught-dns",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: AmpHttpClient tests fail in unit low-deps of d574b85 (Amp weakClosure callback: Call to undefined method class@anonymous, job 127310700179) while the PR only touches Tui; next commit 7693e12 green on the same HttpClient code",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testDnsFailure#c38afc13": {
+  "cause": "httpclient-amp-lowdeps-uncaught-dns",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: Amp DNS failure surfaces as Revolt UncaughtThrowable instead of TransportException (job 102843121774, log expired); HttpClient Windows/Amp family, fix-36 #68672 open",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testEndOfResponseIsNotDelayed#2a89d83a": {
+  "cause": "httpclient-amp-windows-loop-stalls",
   "links": [
    {
     "date": "2026-12-02",
@@ -3138,6 +3159,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testInlineAuth#1b853d25": {
+  "cause": "httpclient-amp-lowdeps-uncaught-dns",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: AmpHttpClient tests fail in unit low-deps of d574b85 (Amp weakClosure callback: Call to undefined method class@anonymous, job 127310700179) while the PR only touches Tui; next commit 7693e12 green on the same HttpClient code",
   "status": "triaged"
@@ -3310,8 +3332,12 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPause#6a3b58e7": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KNOWLEDGE row: assertTrue($chunk->isTimeout()) in HttpClientTestCase::testPause (AmpHttpClientTest) on Windows x86 lowest-php, a stall longer than the 1 s pause; PR seb-jean (form) is unrelated, single hit (job 104055110513).",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 67222
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KNOWLEDGE row: assertTrue($chunk->isTimeout()) in HttpClientTestCase::testPause (AmpHttpClientTest) on Windows x86 lowest-php, a stall longer than the 1 s pause; PR seb-jean (form) is unrelated, single hit (job 104055110513).\n2026-12-10: analysis 2026-12-10: already fixed upstream by #67222 (testPause family); single old hit",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseCountsTowardMaxDuration#2a89d83a": {
   "links": [
@@ -3671,8 +3697,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-09-14; watch after #68672",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-09-14; watch after #68672\n2026-12-10: analysis 2026-12-10: test now tagged #[Group('transient-on-windows')] (excluded by windows.yml on 8.2)",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "links": [
@@ -3873,6 +3899,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError#b1dc896a": {
+  "cause": "httpclient-respond-close-url-warning",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86: test URL is 'http://'.$server->getOutput().'/', and the respond-and-close server printed a stream_socket_accept() timeout warning into that same stdout (job 148047402594), i.e. client connected late under 2-core contention. Unrelated PRs/branches, next runs green.",
@@ -4033,6 +4060,10 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseCountsTowardMaxDuration#2a89d83a": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 68202
+  },
   "links": [
    {
     "date": "2026-11-16",
@@ -4044,8 +4075,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: HttpClient Windows duration-bound family (fix-36 PR #68672); watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: HttpClient Windows duration-bound family (fix-36 PR #68672); watch\n2026-12-10: analysis 2026-12-10: already fixed upstream by e2176ac623e (2026-11-16, pause 30 s)",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
@@ -4108,8 +4139,9 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#04e5a358": {
+  "board": "fix-12",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts timing test (AsyncDecoratorTraitTest::testTimeoutOnDestruct, KNOWLEDGE Windows HttpClient contention); PR touches only Tui, other jobs of d591649 green (job 136724136791)",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts timing test (AsyncDecoratorTraitTest::testTimeoutOnDestruct, KNOWLEDGE Windows HttpClient contention); PR touches only Tui, other jobs of d591649 green (job 136724136791)\n2026-12-10: analysis 2026-12-10: covered by fix-12",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#2a89d83a": {
@@ -4169,8 +4201,9 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#854d9dfa": {
+  "board": "fix-12",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: idle timeout on localhost:8077/timeout-header in testTimeoutOnDestruct (KNOWLEDGE Windows HttpClient contention rows); PR dunglas (FrankenPHP) unrelated, next runs green.",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: idle timeout on localhost:8077/timeout-header in testTimeoutOnDestruct (KNOWLEDGE Windows HttpClient contention rows); PR dunglas (FrankenPHP) unrelated, next runs green.\n2026-12-10: analysis 2026-12-10: covered by fix-12",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnStream#263da791": {
@@ -4228,6 +4261,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTransferAfterPauseCountsTowardMaxDuration#101a06bf": {
+  "cause": "httpclient-pause-max-duration-margin",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient timing test (max duration after pause, KNOWLEDGE Windows HttpClient contention), job 134049654806; PR touches Console only, other jobs green",
   "status": "triaged"
@@ -4557,8 +4591,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-09-30; watch after #68672",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-09-30; watch after #68672\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutWithActiveConcurrentStream#ddf07ae6": {
   "classification_override": "real",
@@ -4587,6 +4621,7 @@
   "notes": "2026-12-10: triage 2026-12-10: http-client-same-origin-redirects PR own: option follow_cross_origin_redirects unsupported in low-deps on 862d699, 8166be5, 888b966"
  },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#68361f58": {
+  "board": "fix-27",
   "links": [
    {
     "date": "2026-10-09",
@@ -4598,7 +4633,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: fix-27 (on-hold): live-network test; watch",
+  "notes": "2026-12-04: symfony coordinator pipe review: fix-27 (on-hold): live-network test; watch\n2026-12-10: analysis 2026-12-10: covered by fix-27",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#854d9dfa": {
@@ -4618,6 +4653,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#a1e40f1c": {
+  "board": "fix-27",
   "links": [
    {
     "date": "2026-10-09",
@@ -4629,7 +4665,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: fix-27 (on-hold): live-network test; watch",
+  "notes": "2026-12-04: symfony coordinator pipe review: fix-27 (on-hold): live-network test; watch\n2026-12-10: analysis 2026-12-10: covered by fix-27",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\MockHttpClientTest::testCrossOriginRedirectsCanBeDisabled#ff17c858": {
@@ -4648,6 +4684,7 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testBackpressureDuringInterleavedRequests#bb44804a": {
+  "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).",
@@ -4669,6 +4706,7 @@
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseLongerThanTimeout#bb44804a": {
+  "cause": "httpclient-testserver-restart-race",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).",
@@ -5372,6 +5410,7 @@
   "notes": "2026-12-10: triage 2026-12-10: PR own stub: StubRepository::matching() return type vs low-deps doctrine/collections (job 133442236428); other jobs green, PR WIP"
  },
  "Symfony\\Component\\KeyManagement\\Bridge\\Kmip\\Tests\\StreamTransportTest::testReadFrameRejectsAResponseCompletedAfterTheExchangeDeadline#c66b6fe2": {
+  "cause": "keymgmt-kmip-deadline-race",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: KMIP StreamTransportTest: 10 ms exchange deadline vs 20 ms usleep per chunk, wall-clock race on Windows timers (job 137253066087); PR touches only Tui, other Windows runs of the branch green",
   "status": "triaged"
@@ -5404,43 +5443,75 @@
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#0eab9db4": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest passes raw random_bytes(32) as a service argument; a '%' byte span is parsed as a container parameter (garbage name), as the other pr/ and symfony/ verdicts. garbage binary parameter name in unit (8.6) on bad57f4 (job 114725546789), single job; looks like memory garbage (cf. 137) but Linux and PHP 8.6, no m",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest passes raw random_bytes(32) as a service argument; a '%' byte span is parsed as a container parameter (garbage name), as the other pr/ and symfony/ verdicts. garbage binary parameter name in unit (8.6) on bad57f4 (job 114725546789), single job; looks like memory garbage (cf. 137) but Linux and PHP 8.6, no m\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#b8648843": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a placeholder -> non-existent parameter with garbage name (job 115161725342); next commit green",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a placeholder -> non-existent parameter with garbage name (job 115161725342); next commit green\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#cbdd5bd9": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a %param% placeholder -> non-existent parameter with garbage name (~0.6%/build); same test green on other jobs (job 114742020870)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a %param% placeholder -> non-existent parameter with garbage name (~0.6%/build); same test green on other jobs (job 114742020870)\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#e8b4c173": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a placeholder -> non-existent parameter with garbage name (job 114837168492); other branches same day, ~0.6%/build",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a placeholder -> non-existent parameter with garbage name (job 114837168492); other branches same day, ~0.6%/build\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#f0e55c14": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a %param% placeholder -> non-existent parameter with garbage name (~0.6%/build); same test green on other jobs (job 114742020870)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a %param% placeholder -> non-existent parameter with garbage name (~0.6%/build); same test green on other jobs (job 114742020870)\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#89474ba3": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: test passes random_bytes(32) as a service argument (KeyManagementBundleTest l.354); a percent-delimited span in the bytes is parsed as a parameter: garbled non-existent parameter (job 115246856744)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: test passes random_bytes(32) as a service argument (KeyManagementBundleTest l.354); a percent-delimited span in the bytes is parsed as a parameter: garbled non-existent parameter (job 115246856744)\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#8f6c9d49": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest passes raw random_bytes(32) as a service argument; a '%' byte span is parsed as a container parameter (garbage name), as the other pr/ and symfony/ verdicts. garbage bytes in parameter name on Windows x86 all-extensions lowest-php (job 115220211723, 2026-10-13): same PHP 8.2.0 opcache corruption family, bef",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest passes raw random_bytes(32) as a service argument; a '%' byte span is parsed as a container parameter (garbage name), as the other pr/ and symfony/ verdicts. garbage bytes in parameter name on Windows x86 all-extensions lowest-php (job 115220211723, 2026-10-13): same PHP 8.2.0 opcache corruption family, bef\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#e0ed1758": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a placeholder -> ParameterNotFound with garbage name (job 115083188349); next commit 7433f478fa green",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
+  "notes": "2026-12-10: triage 2026-12-10: KeyManagementBundleTest kernel passes raw random_bytes(32) as a service arg; \"%\" bytes read as a placeholder -> ParameterNotFound with garbage name (job 115083188349); next commit 7433f478fa green\n2026-12-10: analysis 2026-12-10: already fixed upstream by 73602c168 (2026-10-13, random key containing % in KeyManagementBundleTest); failures 10-11..13 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testTheEncryptedTypesAreDeclaredOnTheConnectionOfTheirEntityManager#24bcb2b4": {
   "classification_override": "real",
@@ -5472,11 +5543,13 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Lock\\Tests\\LockTest::testExpiration#c0e3d45f": {
+  "cause": "lock-locktest-short-ttl-provider",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: Lock LockTest::testExpiration [0.1 s ttl] expects not expired but the Windows runner took >100 ms between two reads (job 123768627018); unrelated PR; Windows green next run",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testDenormalizeXml#9f59d95f": {
+  "cause": "lock-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 delta (0.997 vs 0.999); same decision as symfony/ LockKeyNormalizerTest sig 9f59d95f; job 137961001607",
   "status": "triaged"
@@ -5546,11 +5619,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved#0796db64": {
+  "cause": "lock-flock-waiter-removed-file",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: Windows child-process lock waiter got no lock (job 111728457937); same key#sig as symfony/ decision (flaky, process-timing family); PR touches no Lock code",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved#96a8ca66": {
+  "cause": "lock-flock-waiter-removed-file",
   "links_searched": "2026-12-09",
   "notes": "coordinator 2026-12-02: 1 PR hit (11-09, re-run pass), sibling InTurn #f2a26e13 cause unconfirmed; gate not met, watch",
   "status": "triaged"
@@ -5571,12 +5646,14 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
+  "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testDeleteReleasesTheResourceWhenLockIsLost#18d60d28": {
+  "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links": [
    {
@@ -5593,12 +5670,14 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testNativePreparedStatements#18d60d28": {
+  "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testPutOffExpirationWhenLockIsLost#18d60d28": {
+  "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links": [
    {
@@ -5615,6 +5694,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testResourcesDifferingOnlyByCase#18d60d28": {
+  "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links": [
    {
@@ -5631,12 +5711,14 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testStringifiedFetches#18d60d28": {
+  "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testRefreshLock#5872e695": {
+  "board": "fix-24",
   "links": [
    {
     "date": "2018-09-05",
@@ -5648,7 +5730,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: fix-24 (on-hold): Lock store TTL family, testRefreshLock unchanged upstream; watch",
+  "notes": "2026-12-04: symfony coordinator pipe review: fix-24 (on-hold): Lock store TTL family, testRefreshLock unchanged upstream; watch\n2026-12-10: analysis 2026-12-10: covered by fix-24",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
@@ -5676,8 +5758,12 @@
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\RedisArrayStoreTest::testAbortAfterExpiration#2f824bc4": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Lock RedisArrayStore testAbortAfterExpiration puts off a lock with a 1 microsecond TTL: whether Redis ms-resolution expiry has happened gives LockConflicted vs LockExpired; Windows runner timing, PR unrelated (log expired)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 65988
+  },
+  "notes": "2026-12-10: triage 2026-12-10: Lock RedisArrayStore testAbortAfterExpiration puts off a lock with a 1 microsecond TTL: whether Redis ms-resolution expiry has happened gives LockConflicted vs LockExpired; Windows runner timing, PR unrelated (log expired)\n2026-12-10: analysis 2026-12-10: already fixed upstream: Lock/Messenger redis key vanished mid-test because Semaphore/HttpFoundation tests called flushDB (#65988, 54e2b2d9f, 09-11); failures 09-07/08 predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testProjectIdSeparatesLocks#605a9ea1": {
   "links": [
@@ -5958,6 +6044,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpExtIntegrationTest::testItReceivesSignals#c070a267": {
+  "cause": "messenger-amqp-signal-race",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: AmqpExtIntegrationTest::testItReceivesSignals: SIGTERM sent 100 ms after the child printed its banner, handler registration race on loaded runner (job 115725644503); unrelated PR; Integration green on next commit accd5f1bc6",
   "status": "triaged"
@@ -6941,6 +7028,10 @@
  },
  "Symfony\\Component\\Notifier\\Bridge\\Sms77\\Tests\\Sms77TransportFactoryTest::testCreate#23ef04f1": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 67790
+  },
   "links": [
    {
     "date": "2026-09-15",
@@ -6992,8 +7083,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Passed on re-run (job 124864564179 attempt 1): RecursiveDirectoryIterator on FrameworkBundle CacheClearCommand fixture pools/system/<rand> dir vanished: suites run in parallel from the repo root and another suite deleted its temp cache dir during the PHPUnit source scan.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Passed on re-run (job 124864564179 attempt 1): RecursiveDirectoryIterator on FrameworkBundle CacheClearCommand fixture pools/system/<rand> dir vanished: suites run in parallel from the repo root and another suite deleted its temp cache dir during the PHPUnit source scan.\n2026-12-10: analysis 2026-12-10: already fixed upstream by #67790 (96f87c286, 2026-11-02, FrameworkBundle command-test kernels left the source tree); all hits predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\Notifier\\Tests\\Exception\\UnsupportedSchemeExceptionTest::testMessageWhereSchemeIsNotPartOfSchemeToPackageMap#40753d97": {
   "classification_override": "infra",
@@ -7424,6 +7515,7 @@
   "notes": "2026-12-10: triage 2026-12-10: PR/branch own breakage on feature/doctrine-collection-normalizer: Symfony\\Component\\PropertyAccess\\Exception\\NoSuchPropertyException: Could not determine access type for proper (job 105784615124)"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#048c620e": {
+  "board": "fix-18",
   "links": [
    {
     "date": "2026-10-03",
@@ -7435,7 +7527,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
+  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
   "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#58675804": {
@@ -7452,7 +7544,7 @@
  },
  "Symfony\\Component\\Routing\\Tests\\DependencyInjection\\RouterTest::testCacheValidityWithContainerParameters#9c921de5": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows tempnam(\"sf_\") name (65535 values) handed to a parallel process then mkdir() on a file: \"mkdir(): File exists\" in Routing RouterTest (job 115187358664); KNOWLEDGE s6 fix-35 family, unrelated PR",
+  "notes": "2026-12-10: triage 2026-12-10: Windows tempnam(\"sf_\") name (65535 values) handed to a parallel process then mkdir() on a file: \"mkdir(): File exists\" in Routing RouterTest (job 115187358664); KNOWLEDGE s6 fix-35 family, unrelated PR\n2026-12-10: analysis 2026-12-10 no cause: already fixed on 8.2: test uses a deterministic cache dir, no tempnam",
   "status": "triaged"
  },
  "Symfony\\Component\\Scheduler\\Tests\\Command\\DebugCommandTest::testExecuteWithSchedule#d636a3db": {
@@ -7640,7 +7732,7 @@
  },
  "Symfony\\Component\\Security\\Http\\Tests\\Authentication\\DefaultAuthenticationSuccessHandlerTest::testTargetPathWithAbsoluteUrlFromRequest#58675804": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Response Date header compared by assertEquals differs by 1 s (17:08:43 vs 17:08:42): second-boundary wall-clock race on Windows x86 (job 111250193469); PR touches serializer pass",
+  "notes": "2026-12-10: triage 2026-12-10: Response Date header compared by assertEquals differs by 1 s (17:08:43 vs 17:08:42): second-boundary wall-clock race on Windows x86 (job 111250193469); PR touches serializer pass\n2026-12-10: analysis 2026-12-10 no cause: no Date header assertion at 8.2 head; test rewritten, hit 10-03",
   "status": "triaged"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\LoginLink\\LoginLinkNotificationTest::testCustomContentAndSubjectAreNotTranslated#629eefbd": {
@@ -7745,13 +7837,15 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Semaphore\\Tests\\Serializer\\SemaphoreKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
+  "cause": "semaphore-keynormalizer-lifetime-delta",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: LockKeyNormalizerTest compares two real-clock getRemainingLifetime() reads with a 0.001 s delta (0.99845 vs 0.99954, job 147668990986); same decision as in symfony/; unrelated PR",
   "status": "triaged"
  },
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\CompiledClassMetadataCacheWarmerTest::testItImplementsCacheWarmerInterface#048c620e": {
+  "board": "fix-18",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a Tests/Fixtures/.!!xxx dir another suite removes (KNOWLEDGE s6, fix-13/fix-18); unrelated PR, Linux jobs green, next run green (job 121180691571)",
+  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a Tests/Fixtures/.!!xxx dir another suite removes (KNOWLEDGE s6, fix-13/fix-18); unrelated PR, Linux jobs green, next run green (job 121180691571)\n2026-12-10: analysis 2026-12-10: covered by fix-18",
   "status": "triaged"
  },
  "Symfony\\Component\\Serializer\\Tests\\CacheWarmer\\SerializerCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
@@ -8059,7 +8153,7 @@
  "Symfony\\Component\\Tui\\Tests\\Ansi\\AnsiUtilsTest::testSliceByColumnKeepsSlicingMalformedUtf8#9388e36c": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Passed on re-run on the same commit (windows.yml run 34367174684, e4e9796); log expired, mechanism unknown (PR's own new Tui test, 32-bit Windows); weak evidence.",
+  "notes": "2026-12-10: triage 2026-12-10: Passed on re-run on the same commit (windows.yml run 34367174684, e4e9796); log expired, mechanism unknown (PR's own new Tui test, 32-bit Windows); weak evidence.\n2026-12-10: analysis 2026-12-10 no cause: single hit, log expired, mechanism unknown",
   "status": "triaged"
  },
  "Symfony\\Component\\Tui\\Tests\\Css\\CountersTest::testListMarkersAreBounded#c246aeea": {
@@ -8285,8 +8379,9 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Validator\\Tests\\ConstraintTest::testSetProperties#e7320c8c": {
+  "board": "fix-18",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a Tests/Fixtures/.!!xxx dir another suite removes (KNOWLEDGE s6, fix-13/fix-18); unrelated PR, Linux jobs green, next run green (job 121180691571)",
+  "notes": "2026-12-10: triage 2026-12-10: Windows RecursiveDirectoryIterator over a Tests/Fixtures/.!!xxx dir another suite removes (KNOWLEDGE s6, fix-13/fix-18); unrelated PR, Linux jobs green, next run green (job 121180691571)\n2026-12-10: analysis 2026-12-10: covered by fix-18",
   "status": "triaged"
  },
  "Symfony\\Component\\Validator\\Tests\\Constraints\\AudioValidatorTest::testDurationTooLong#58675804": {
@@ -8409,6 +8504,7 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\WebLink\\Tests\\JsonLinksetParserTest::testParseTimeGrowsLinearly#2a89d83a": {
+  "cause": "weblink-parse-time-ratio",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: WebLink testParseTimeGrowsLinearly: wall-clock hrtime ratio (64x) on a shared runner (job 146626251792); unrelated PR; same family as HttpHeaderParserTest decided flaky, hits on 7.4/8.3/8.2 branches",
   "status": "triaged"
@@ -8665,12 +8761,12 @@
  },
  "TIMEOUT src/Symfony/Component/Intl#56d3c949": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).\n2026-12-10: analysis 2026-12-10 no cause: whole-suite no-output timeout on a loaded Windows runner, no test named, single hit each",
   "status": "triaged"
  },
  "TIMEOUT src/Symfony/Component/Tui#56d3c949": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).\n2026-12-10: analysis 2026-12-10 no cause: whole-suite no-output timeout on a loaded Windows runner, no test named, single hit each",
   "status": "triaged"
  },
  "UNATTRIBUTED Integration (8.1)#40b9188f": {

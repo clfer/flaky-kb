@@ -1,0 +1,42 @@
+{
+ "laravel-dynamodb-touch-two-clock-reads": {
+  "board": "",
+  "evidence": [
+   "jobs 110837933070, 132575014946, 133434311490 (3 unrelated 13.x commits 10-02, 11-14, 11-16): :expiry - :now = 59",
+   "tests/Cache/CacheDynamoDbStoreTest.php:26-29 assertSame($ttl, :expiry - :now)"
+  ],
+  "fix_idea": "In the test freeze time with Carbon::setTestNow() before touch() (or make DynamoDbStore::touch read the clock once).",
+  "mechanism": "touch() computes :now and :expiry from separate clock reads; when the second ticks in between the difference is 59 or 61, not the asserted 60.",
+  "title": "CacheDynamoDbStoreTest::testTouchMethodCorrectlyCallsDynamoDb reads the clock twice"
+ },
+ "laravel-process-wait-callback-race": {
+  "board": "",
+  "evidence": [
+   "job 137772309071 (13.x 04eb94bb0d, PHP 8.4): assertStringContainsString on empty output; single occurrence, no re-run",
+   "tests/Process/ProcessTest.php:197-210 start($this->ls()) then wait(callback)"
+  ],
+  "fix_idea": "Weak evidence: start with the callback (`->start($this->ls(), $callback)`) or use a command that outlives the wait() call setup; watch for recurrence.",
+  "mechanism": "The process is started with start() and the output callback is only passed to wait(); a fast `ls` can finish and have its output consumed before the callback is attached, leaving $output empty.",
+  "title": "ProcessTest::testOutputCanBeRetrievedViaWaitCallback loses output of a fast process"
+ },
+ "laravel-request-duration-datetime-clock": {
+  "board": "",
+  "evidence": [
+   "job 140234764712 (13.x 321caf77d6): test fails, single occurrence",
+   "tests/Integration/Http/RequestDurationThresholdTest.php:162-166 threshold at :162 uses real now, setTestNow only at :166"
+  ],
+  "fix_idea": "Move Carbon::setTestNow($now = Carbon::now()) above the whenRequestLifecycleIsLongerThan() call and use $now->copy()->addSecond().",
+  "mechanism": "whenRequestLifecycleIsLongerThan(Carbon::now()->addSecond()) is built with the real clock before Carbon::setTestNow(); if a second ticks, secondsUntil() yields 0 and the handler fires.",
+  "title": "RequestDurationThresholdTest DateTime threshold built before setTestNow"
+ },
+ "laravel-sleep-real-clock-delta": {
+  "board": "",
+  "evidence": [
+   "job 111838853349 (Windows): got 2.4 s",
+   "tests/Support/SleepTest.php:48-55 assertEqualsWithDelta(1.5, round($end-$start,1), 0.03)"
+  ],
+  "fix_idea": "Widen the delta (e.g. assert only >= 1.5 minus epsilon) or sleep less; real-clock upper bounds are unreliable on shared runners.",
+  "mechanism": "Real Sleep::for(1.5) is timed with microtime and compared with delta 0.03; a Windows runner stall of ~0.9 s gives 2.4 s.",
+  "title": "SleepTest::testItSleepsForSecondsWithMilliseconds asserts a real 1.5 s sleep within 0.03 s"
+ }
+}

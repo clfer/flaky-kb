@@ -1,0 +1,33 @@
+{
+ "pss-reader-readthedocs-images": {
+  "board": "",
+  "evidence": [
+   "job 108741705708 (141a082132): HtmlImage2Test::testCanInsertImageGoodProtocolAllowedNoWhitelist 1 of 2 images loaded; attempt 2 green",
+   "job 105257740725 (2ad3b70018): URLImageTest::testURLImageSourceAllowedFlag 0 of 1 images; attempt 2 green",
+   "HtmlImage2Test.php:26-28 and URLImageTest.php:41,70 use https://phpspreadsheet.readthedocs.io/en/..."
+  ],
+  "fix_idea": "Serve the images from a local php -S fixture (as ServerTest) or skip via SKIP_URL_IMAGE_TEST/unreachable check, in both classes.",
+  "mechanism": "Reader tests fetch real images from readthedocs; one of them fails to load (1 of 2, 0 of 1) when the site is slow/unreachable, and neither test has a skip gate.",
+  "title": "HtmlImage2Test / URLImageTest download images from phpspreadsheet.readthedocs.io"
+ },
+ "pss-webserver-test-no-readiness": {
+  "board": "",
+  "evidence": [
+   "jobs 126394974678 and 145847356404 (Windows merge_group, a month apart): file_get_contents localhost:8080 connection refused",
+   "tests/PhpSpreadsheetTests/Calculation/Functions/Web/ServerTest.php setUpBeforeClass: `while (!isRunning()) usleep(1000)`"
+  ],
+  "fix_idea": "After start(), poll with fsockopen(localhost, 8080) (with a deadline) until it connects before running tests.",
+  "mechanism": "setUpBeforeClass waits only for Process::isRunning() (process alive), not for port 8080 to accept connections, so file_get_contents(localhost:8080) can be refused on slow Windows runners.",
+  "title": "ServerTest::testAll starts php -S and connects before it listens"
+ },
+ "pss-webservice-live-example-com": {
+  "board": "",
+  "evidence": [
+   "job 108558136733 (82b8b04c75): testWEBSERVICE@5 got #VALUE!; attempt 2 green",
+   "tests/PhpSpreadsheetTests/Calculation/Functions/Web/WebServiceTest.php:18,40 www.example.com"
+  ],
+  "fix_idea": "Point WEBSERVICE at the local php -S fixture used by ServerTest, or skip when the host is unreachable (SKIP_URL_IMAGE_TEST gate already exists for https at :34).",
+  "mechanism": "The test calls =WEBSERVICE on the real www.example.com; a failed fetch returns #VALUE!.",
+  "title": "WebServiceTest::testWEBSERVICE fetches http(s)://www.example.com live"
+ }
+}

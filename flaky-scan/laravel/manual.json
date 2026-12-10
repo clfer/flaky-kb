@@ -8,6 +8,7 @@
   "notes": "2026-12-09: triage 2026-12-09: PHP 8.5 fatal 'A never-returning method must not return' in jasonmccreary/double ClassGenerator (ContextualAttributeBindingTest:250), deterministic on both master commits dd89c801a4/048ab3ffac; fixed next day by e3461bb24f (composer.json double ^1.1.1)."
  },
  "Illuminate\\Tests\\Cache\\CacheDynamoDbStoreTest::testTouchMethodCorrectlyCallsDynamoDb#ff17c858": {
+  "cause": "laravel-dynamodb-touch-two-clock-reads",
   "classification_override": "flaky",
   "notes": "2026-12-10: triage 2026-12-10: Second-boundary race: :expiry and :now read from two clock reads, 59 vs 60; 3 unrelated 13.x commits 10-02, 11-14, 11-16 (jobs 110837933070, 132575014946, 133434311490).",
   "status": "triaged"
@@ -93,6 +94,7 @@
   "status": "fixed"
  },
  "Illuminate\\Tests\\Integration\\Http\\RequestDurationThresholdTest::testItCanStayUnderThresholdWhenSpecifyingDurationAsDateTime#c070a267": {
+  "cause": "laravel-request-duration-datetime-clock",
   "classification_override": "flaky",
   "links": [
    {
@@ -141,6 +143,10 @@
  },
  "Illuminate\\Tests\\Notifications\\NotificationDatabaseChannelTest::testCustomizeTypeIsSentToDatabase#2733b37b": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 61947
+  },
   "links": [
    {
     "date": "2026-05-31",
@@ -151,11 +157,15 @@
     "title": "[13.x] Fix time-sensitive flaky test in NotificationDatabaseChannelTest"
    }
   ],
-  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes.\n2026-12-10: triage 2026-12-10: Second-boundary race: expected Carbon::now() string built before the channel reads its own now; 2 different 13.x commits 10-07 and 10-17 (jobs 112570683350, 117258488956).",
-  "status": "triaged"
+  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes.\n2026-12-10: triage 2026-12-10: Second-boundary race: expected Carbon::now() string built before the channel reads its own now; 2 different 13.x commits 10-07 and 10-17 (jobs 112570683350, 117258488956).\n2026-12-10: analysis 2026-12-10: already fixed upstream: #61947 (0406274cae, 2026-11-07) freezes the clock with Carbon::setTestNow(); both failures (10-07, 10-17) predate it",
+  "status": "fixed"
  },
  "Illuminate\\Tests\\Notifications\\NotificationDatabaseChannelTest::testCustomizeTypeIsSentToDatabase#8defe70d": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 61947
+  },
   "links": [
    {
     "date": "2026-05-31",
@@ -166,15 +176,17 @@
     "title": "[13.x] Fix time-sensitive flaky test in NotificationDatabaseChannelTest"
    }
   ],
-  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes.\n2026-12-10: triage 2026-12-10: Second-boundary race: expected Carbon::now() string built before the channel reads its own now; 2 different 13.x commits 10-07 and 10-17 (jobs 112570683350, 117258488956).",
-  "status": "triaged"
+  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes.\n2026-12-10: triage 2026-12-10: Second-boundary race: expected Carbon::now() string built before the channel reads its own now; 2 different 13.x commits 10-07 and 10-17 (jobs 112570683350, 117258488956).\n2026-12-10: analysis 2026-12-10: already fixed upstream: #61947 (0406274cae, 2026-11-07) freezes the clock with Carbon::setTestNow(); both failures (10-07, 10-17) predate it",
+  "status": "fixed"
  },
  "Illuminate\\Tests\\Process\\ProcessTest::testOutputCanBeRetrievedViaWaitCallback#dc4abae6": {
+  "cause": "laravel-process-wait-callback-race",
   "classification_override": "flaky",
   "notes": "2026-12-09: triage 2026-12-09: timing race: process started with start() then wait(callback); 'ls' can finish and its output be consumed before the wait callback is installed so $output stays empty (length 0). Single failure on 13.x 04eb94bb0d, PHP 8.4; weaker evidence (no re-run), watch for recurrence.\n2026-12-10: triage 2026-12-10: Race: ls finishes and output is consumed before the wait callback is installed, output empty (job 137772309071). Single occurrence, weaker evidence.",
   "status": "triaged"
  },
  "Illuminate\\Tests\\Support\\SleepTest::testItSleepsForSecondsWithMilliseconds#9f59d95f": {
+  "cause": "laravel-sleep-real-clock-delta",
   "classification_override": "flaky",
   "links": [
    {

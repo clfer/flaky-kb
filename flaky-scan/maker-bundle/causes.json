@@ -1,0 +1,12 @@
+{
+ "maker-entity-field-object-legacy-fixture": {
+  "board": "",
+  "evidence": [
+   "run 45729231633 (1.x, sha 713997f03b): orm 3.0.0 + doctrine-bundle 2.14.0 + symfony 7.4.23 failed; run 45917164168 (job 140239046665) orm 2.17.0 green",
+   "tests/Util/ClassSourceManipulatorTest.php:272,298-302 $isLegacy = !class_exists(FieldMapping::class); entity_add_object"
+  ],
+  "fix_idea": "Choose the fixture from the actual output mode (installed orm/bundle version check) instead of FieldMapping existence, or pin doctrine in the lowest job and fix the fixture for orm 3.0.0.",
+  "mechanism": "The 1.x lowest-deps nightly resolves different doctrine versions per night; with orm 3.0.0 + bundle 2.14.0 the legacy/non-legacy fixture choice (!class_exists(FieldMapping)) mismatches the generated mapping (\"object\" vs Types::OBJECT).",
+  "title": "ClassSourceManipulatorTest entity_add_object picks fixture by class_exists(FieldMapping)"
+ }
+}
