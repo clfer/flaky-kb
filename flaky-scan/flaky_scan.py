@@ -1158,25 +1158,32 @@ def root_name(x):
 
 def parser_source_key(src):
     """sha1 of the code job_records runs, from this script's source `src`: the top-level functions, classes and
-    assignments it reaches by name, transitively; every top-level function that writes a reached global X (`global X`,
-    X at the root of a stored or deleted target, `X[a].b = `, `del X[0]`, or of any method call, `X.m(...)`:
-    apply_parser_config), CFG aside: cmd_parse hashes its value; and every top-level statement that is not a def, a
-    class, an assignment, an import, the docstring or the __main__ guard. Each one is hashed as its ast.dump (a comment
-    does not change the key, a decorator or a Python upgrade does), sorted, so moving code does not change the key; any other edit (collect, classify, report...) leaves it alone. Limit: a write through an alias
-    (`k = INFRA_KEYS; k.pop()` in an unreached function) is not seen."""
+    assignments it reaches by name, transitively; every top-level function, and the __main__ guard, that writes a
+    reached global X (`global X`, X at the root of a stored or deleted target, `X[a].b = `, `del X[0]`, or of any
+    method call, `X.m(...)`: apply_parser_config; in the guard, module scope, also `X = ` and `del X`), CFG aside:
+    cmd_parse hashes its value; and every top-level statement that is not a def, a class, an assignment, an import,
+    the docstring or the __main__ guard. Each one is hashed as its ast.dump (a comment does not change the key, a
+    decorator or a Python upgrade does), sorted, so moving code does not change the key; any other edit (collect,
+    classify, report...) leaves it alone. Limit: a write through an alias (`k = INFRA_KEYS; k.pop()` in an unreached
+    function or in the guard) is not seen."""
     import ast
     import hashlib
     tree = ast.parse(src)
     defs, writers, always = {}, {}, []
     for k, node in enumerate(tree.body):
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            defs.setdefault(node.name, []).append(node)
+        guard = (isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
+                 and isinstance(node.test.left, ast.Name) and node.test.left.id == "__name__")
+        if guard or isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if not guard:
+                defs.setdefault(node.name, []).append(node)
             for x in ast.walk(node):
                 names = x.names if isinstance(x, ast.Global) else []
                 if isinstance(x, (ast.Attribute, ast.Subscript)) and isinstance(x.ctx, (ast.Store, ast.Del)):
                     names = [root_name(x)]
                 elif isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute):
                     names = [root_name(x.func)]
+                elif guard and isinstance(x, ast.Name) and isinstance(x.ctx, (ast.Store, ast.Del)):
+                    names = [x.id]
                 for name in names:
                     if name:
                         writers.setdefault(name, []).append(node)
@@ -1186,9 +1193,7 @@ def parser_source_key(src):
                     if isinstance(x, ast.Name):
                         defs.setdefault(x.id, []).append(node)
         elif not (isinstance(node, (ast.Import, ast.ImportFrom))
-                  or k == 0 and isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
-                  or isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
-                  and isinstance(node.test.left, ast.Name) and node.test.left.id == "__name__"):
+                  or k == 0 and isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)):
             always.append(node)  # e.g. INFRA_KEYS.append(...) between two assignments
     nodes = {id(n): n for n in always}
     seen, todo = set(), ["job_records"] + [x.id for n in always for x in ast.walk(n) if isinstance(x, ast.Name)]
@@ -3803,8 +3808,9 @@ def cmd_selftest(args):
     pk = {
         "kept: classify, report, collect edited": k0 == edited("def cmd_classify(args):\n", "    pass\n")
             == edited("def cmd_report(args):\n", "    pass\n") == edited("def pr_list(args, label):\n", "    pass\n"),
-        "kept: an unrelated constant added, a comment in a parser": k0 == parser_source_key(me + "\n\nX_UNUSED = 1\n")
-            == edited("def clean(line):\n", "    # note\n"),
+        "kept: an unrelated constant added, a comment in a parser, a call in the __main__ guard":
+            k0 == parser_source_key(me + "\n\nX_UNUSED = 1\n") == edited("def clean(line):\n", "    # note\n")
+            == edited('if __name__ == "__main__":\n', "    print('x')\n"),
         "dropped: a parser, a regex, a helper, the config hook edited": len({k0,
             edited("\ndef parse_phpunit(lines, comps, opts):\n", "    pass\n"), edited("\ndef parse_infra(lines, comps, opts):\n", "    pass\n"),
             edited("\nFATAL = re.compile(", "r'x|' + "), edited("def clean(line):\n", "    pass\n"),
@@ -3816,6 +3822,9 @@ def cmd_selftest(args):
                        *(edited("def load_repo_config(args):\n", f"    {w}\n")
                          for w in ("del INFRA_KEYS[0]", "INFRA_KEYS.reverse()", "INFRA_KEYS[0][0].x = 1")),
                        parser_source_key(me.replace("\ndef clean(line):\n", "\n@functools.cache\ndef clean(line):\n", 1))},
+        "dropped: a reached global written in the __main__ guard, by subscript or by name":
+            k0 not in {edited('if __name__ == "__main__":\n', f"    {w}\n")
+                       for w in ("PARSERS['phpunit'] = PARSERS['infra']", "INFRA_KEYS = []")},
     }
     cases = dict(cases, parse_cache_key=None)
     if not all(pk.values()):
