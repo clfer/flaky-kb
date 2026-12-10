@@ -2993,18 +2993,19 @@ def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
     build = build_docs.get("current")
     if missing or not build:
         sys.exit(f"board-ops: the database is not initialised (no {', '.join(missing or ['build/current'])}): {CD_INIT}")
+    lock = sync.get("lock")
+    if lock and lock["data"].get("holder") and cd_epoch(lock["data"].get("expires")) > now:
+        sys.exit(f"board-ops: {lock['data']['holder']} holds the lock until {lock['data'].get('expires')}: another "
+                 "publication may be running; wait until then, list data/cd/sync and data/cd/build again and run "
+                 "`board-ops plan` again")
     if build["data"].get("shards") != CD_SHARDS:
         sys.exit(f"board-ops: the database spreads others over {build['data'].get('shards')!r} shards, this script over "
                  f"{CD_SHARDS} (CD_SHARDS): run board-ops from a checkout whose CD_SHARDS is the board page's; a new "
                  f"shard count is a change of both constants, then {CD_REINIT}")
     if build["data"].get("state") != "done":
-        sys.exit(f"board-ops: a publication did not finish (build state {build['data'].get('state')!r}, writer "
-                 f"{build['data'].get('writer')!r}, at {build['data'].get('at')}): the database may not match its "
-                 f"index; {CD_REINIT}")
-    lock = sync.get("lock")
-    if lock and lock["data"].get("holder") and cd_epoch(lock["data"].get("expires")) > now:
-        sys.exit(f"board-ops: {lock['data']['holder']} holds the lock until {lock['data'].get('expires')}: "
-                 "try again after it")
+        sys.exit(f"board-ops: a publication was interrupted (build state {build['data'].get('state')!r}, writer "
+                 f"{build['data'].get('writer')!r}, at {build['data'].get('at')}; the lock is free or expired): the "
+                 f"database may not match its index; {CD_REINIT}")
     have = {c: cd_index_decode(sync[f"index-{c}"]["data"].get("rows")) for c in CD_COLLECTIONS}
     where = {}
     for c, ix in have.items():
@@ -3859,6 +3860,12 @@ def cmd_selftest(args):
                                                   and "over None shards" in (cd_exit(lambda: cd_plan(
             cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, shards=None), now)) or ""),
         "refused: lock held": "other holds the lock" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *held, now)) or ""),
+        "refused: a live publication says wait, not re-initialise": "wait until then" in (cd_exit(lambda: cd_plan(
+            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, build_state="publishing", lock=held[0]["lock"]["data"]),
+            now)) or ""),
+        "refused: an interrupted publication under an expired lock, re-initialise": "re-initialise" in (cd_exit(
+            lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, build_state="publishing",
+                                                                           lock=expired[0]["lock"]["data"]), now)) or ""),
         "expired lock taken with its version": exp_lock["data"]["holder"] == "w" and exp_lock["ifVersion"] == 5,
         "refused: more than 900 in one collection": "candidates (901)" in (cd_exit(lambda: cd_plan(
             cd_meta, big, "c1", "b1", "r", "w", *empty, now)) or ""),
