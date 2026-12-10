@@ -1758,8 +1758,8 @@
   "notes": "2026-12-10: triage 2026-12-10: low-deps: AuthenticatedVoter::$clock absent from released security-core (job 104001876697); PR needs unreleased code, unit red on 2 later commits too"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\FormLoginTest::testLoginThrottling#81659851": {
-  "notes": "2026-12-10: triage 2026-12-10 watch: high-deps only, unrelated PR: throttle message \"in 9 minutes\" vs expected 8 (job 121110530933); clock/rounding mechanism unproven; other jobs fail other tests",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10 watch: high-deps only, unrelated PR: throttle message \"in 9 minutes\" vs expected 8 (job 121110530933); clock/rounding mechanism unproven; other jobs fail other tests\n2026-12-10: analysis 2 2026-12-10 wontfix: 6.4-only: the run is a PR based on 6.4 (test with @group time-sensitive and 'in 8 minutes' text, ClockMock registration gap of KNOWLEDGE 6b); 7.4/8.2 head asserts no minute count. 6.4 is out of the matrix.",
+  "status": "wontfix"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\FormLoginTest::testLoginThrottling#f28e5f47": {
   "classification_override": "real",
@@ -2450,8 +2450,12 @@
   "notes": "2026-12-10: triage 2026-12-10: X-Coder264 cache-input-freshness PR own: Windows/unit fail on 4c8064b..790c8ae (ConfigCacheFreshness, DirectoryResource symlinks, Translation resources), green on later commits"
  },
  "Symfony\\Component\\Config\\Tests\\Resource\\FileResourceTest::testIsFresh#aa95b73c": {
-  "notes": "2026-12-10: triage 2026-12-10 watch: FileResource same-second hash logic (hash set only if mtime within 1 s of time()); unrelated to PR; single hit, mechanism (slow setUp or ClockMock) unproven (job 111191597656)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66614
+  },
+  "notes": "2026-12-10: triage 2026-12-10 watch: FileResource same-second hash logic (hash set only if mtime within 1 s of time()); unrelated to PR; single hit, mechanism (slow setUp or ClockMock) unproven (job 111191597656)\n2026-12-10: analysis 2 2026-12-10: Flaky proven: PR run, 1 s stall after setUp() touch loses the FileResource hash. #66614 (merged 2026-10-04, day after the hit) put testIsFresh on the mocked clock; no hit since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\Resource\\FileResourceTest::testIsFreshComparesContentWhenModifiedInSameSecondAsLoaded#428cefb5": {
   "classification_override": "real",
@@ -2524,8 +2528,8 @@
  },
  "Symfony\\Component\\Console\\Tests\\Messenger\\RunCommandMessageHandlerTest::testIsolatedCommandKilledOnTimeoutDoesNotRunToCompletion#9388e36c": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows: child must write \"started\" within the 0.5 s kill timeout; empty marker when php boot is slower (job 123715249933); same test green in 8 later Windows runs of the branch\n2026-12-10: analysis 2026-12-10 no cause: test belongs to an unmerged PR branch (absent on 7.4/8.2)",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows: child must write \"started\" within the 0.5 s kill timeout; empty marker when php boot is slower (job 123715249933); same test green in 8 later Windows runs of the branch\n2026-12-10: analysis 2026-12-10 no cause: test belongs to an unmerged PR branch (absent on 7.4/8.2)\n2026-12-10: analysis 2 2026-12-10 wontfix: Test belongs to the unmerged PR #67608 (base 8.3); its current head (2026-12-05) no longer contains RunCommandMessageHandlerTest. Single hit (0.5 s kill timeout vs Windows php boot), no branch left to fix.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\CombinedOutputTest::testSetDecoratedOnAllOutputs#b8d1949c": {
   "classification_override": "real",
@@ -2564,8 +2568,8 @@
   "notes": "2026-12-10: triage 2026-12-10: PR own new CombinedOutput tests: low-deps uses array_first() (PHP 8.5 fn, job 135048814086) and Windows line endings (job 135048813928); next commit 97425587a6 all green"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testRawOutputPreservesNewlinesInContent#d369fbd8": {
-  "notes": "2026-12-10: triage 2026-12-10 watch: StreamOutputTest spawns child 'php' on Windows x86, got empty output (job 140945179727); single occurrence, PR touches Messenger only, cause of the empty child output not visible",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10 watch: StreamOutputTest spawns child 'php' on Windows x86, got empty output (job 140945179727); single occurrence, PR touches Messenger only, cause of the empty child output not visible\n2026-12-10: analysis 2 2026-12-10 wontfix: Single hit: child 'php' returned empty output on Windows x86 (job 140945179727, only failure of the 1627-test Console suite). Test code is deterministic, no mechanism in it; none in the 12-09 re-scan. Runner/child-start only.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testLocalizedConfirmation#ff17c858": {
   "classification_override": "real",
@@ -2658,8 +2662,12 @@
   "notes": "2026-12-10: triage 2026-12-10: 5 DI ValidateEnvPlaceholdersPassTest fail only in low-deps (old symfony/config lacks inlining); PR touches only Messenger AMQP (job 112183769502)"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\ContainerBuilderTest::testVendorPathsAreTrackedByTheInstalledJsonFile#ccf814b8": {
-  "notes": "2026-12-10: triage 2026-12-10 watch: FileResource same-second hash logic (hash set only if mtime within 1 s of time()); unrelated to PR; single hit, mechanism (slow setUp or ClockMock) unproven (job 123582648145)",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 67636
+  },
+  "notes": "2026-12-10: triage 2026-12-10 watch: FileResource same-second hash logic (hash set only if mtime within 1 s of time()); unrelated to PR; single hit, mechanism (slow setUp or ClockMock) unproven (job 123582648145)\n2026-12-10: analysis 2 2026-12-10: Same-second FileResource hash: low-deps composer update touches vendor/ just before the test. #67636 (merged 2026-10-29, same day) runs the test on the mocked clock; no hit since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\CrossCheckTest::testYamlCrossCheck#9e8f98f3": {
   "classification_override": "real",
@@ -3199,6 +3207,8 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testMaxDuration#2a89d83a": {
+  "cause": "httpclient-amp-windows-loop-stalls",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-09-12",
@@ -3210,7 +3220,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-10-19; watch after #68672",
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-10-19; watch after #68672\n2026-12-10: analysis 2 2026-12-10: Single hit, PR 'kernel-shutdown-gc-threshold' (unrelated), Windows x86: max_duration 0.1 s stream returned only after 10.3 s; same Amp Windows loop-stall family (inherited test not tagged transient-on-windows).",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBlockingStream#9388e36c": {
@@ -3340,6 +3350,10 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseCountsTowardMaxDuration#2a89d83a": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68202
+  },
   "links": [
    {
     "date": "2026-11-16",
@@ -3351,8 +3365,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-09; watch after #68672",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-09; watch after #68672\n2026-12-10: analysis 2 2026-12-10: Pause 5.04 s vs bound 2.5 s on a slow runner. #68202 (merged 2026-11-16, 7 days after the hit) pauses 30 s so a stall is never mistaken for the pause; no hit since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
   "board": "fix-11",
@@ -7544,8 +7558,12 @@
  },
  "Symfony\\Component\\Routing\\Tests\\DependencyInjection\\RouterTest::testCacheValidityWithContainerParameters#9c921de5": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows tempnam(\"sf_\") name (65535 values) handed to a parallel process then mkdir() on a file: \"mkdir(): File exists\" in Routing RouterTest (job 115187358664); KNOWLEDGE s6 fix-35 family, unrelated PR\n2026-12-10: analysis 2026-12-10 no cause: already fixed on 8.2: test uses a deterministic cache dir, no tempnam",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 68748
+  },
+  "notes": "2026-12-10: triage 2026-12-10: Windows tempnam(\"sf_\") name (65535 values) handed to a parallel process then mkdir() on a file: \"mkdir(): File exists\" in Routing RouterTest (job 115187358664); KNOWLEDGE s6 fix-35 family, unrelated PR\n2026-12-10: analysis 2026-12-10 no cause: already fixed on 8.2: test uses a deterministic cache dir, no tempnam\n2026-12-10: analysis 2 2026-12-10: tempnam('sf_router_') name reused by a parallel Windows process, mkdir on a file. #68748 (merged 2026-12-05, FrameworkBundle RouterTest moved to a stable per-file dir, same family as board fix-35); single hit 10-13, none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Scheduler\\Tests\\Command\\DebugCommandTest::testExecuteWithSchedule#d636a3db": {
   "links_searched": "2026-12-09"
@@ -7721,19 +7739,31 @@
   "notes": "2026-12-10: triage 2026-12-10: PR new JWKS refetch test fails in low-deps only (InvalidSignatureException, job 146096507001); other jobs green"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\Authentication\\DefaultAuthenticationFailureHandlerTest::testFailurePathCanBeOverwritten#58675804": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66611
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: 2 single hits (09-06 7.4 Linux, 09-18 8.2 Windows) on unrelated PRs, no mechanism found from the message; none since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: 2 single hits (09-06 7.4 Linux, 09-18 8.2 Windows) on unrelated PRs, no mechanism found from the message; none since; watch\n2026-12-10: analysis 2 2026-12-10: Response objects compared with assertEquals including the Date header: a second boundary between the two creations fails. #66611 (merged 2026-10-04) compares target URLs; hit 2026-09-06, none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\Authentication\\DefaultAuthenticationFailureHandlerTest::testFailurePathParameterCanBeOverwritten#58675804": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66611
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: 2 single hits (09-06 7.4 Linux, 09-18 8.2 Windows) on unrelated PRs, no mechanism found from the message; none since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: 2 single hits (09-06 7.4 Linux, 09-18 8.2 Windows) on unrelated PRs, no mechanism found from the message; none since; watch\n2026-12-10: analysis 2 2026-12-10: Same Date-header second-boundary race as its sibling (Windows hit 2026-09-18). Fixed by #66611 (merged 2026-10-04, compares target URLs); none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\Authentication\\DefaultAuthenticationSuccessHandlerTest::testTargetPathWithAbsoluteUrlFromRequest#58675804": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Response Date header compared by assertEquals differs by 1 s (17:08:43 vs 17:08:42): second-boundary wall-clock race on Windows x86 (job 111250193469); PR touches serializer pass\n2026-12-10: analysis 2026-12-10 no cause: no Date header assertion at 8.2 head; test rewritten, hit 10-03",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 66611
+  },
+  "notes": "2026-12-10: triage 2026-12-10: Response Date header compared by assertEquals differs by 1 s (17:08:43 vs 17:08:42): second-boundary wall-clock race on Windows x86 (job 111250193469); PR touches serializer pass\n2026-12-10: analysis 2026-12-10 no cause: no Date header assertion at 8.2 head; test rewritten, hit 10-03\n2026-12-10: analysis 2 2026-12-10: Date header differing by 1 s in assertEquals of redirect responses (attempt 2 also failed). #66611 (merged 2026-10-04, the day after the hit) compares target URLs; none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\LoginLink\\LoginLinkNotificationTest::testCustomContentAndSubjectAreNotTranslated#629eefbd": {
   "classification_override": "real",
@@ -8153,8 +8183,8 @@
  "Symfony\\Component\\Tui\\Tests\\Ansi\\AnsiUtilsTest::testSliceByColumnKeepsSlicingMalformedUtf8#9388e36c": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Passed on re-run on the same commit (windows.yml run 34367174684, e4e9796); log expired, mechanism unknown (PR's own new Tui test, 32-bit Windows); weak evidence.\n2026-12-10: analysis 2026-12-10 no cause: single hit, log expired, mechanism unknown",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Passed on re-run on the same commit (windows.yml run 34367174684, e4e9796); log expired, mechanism unknown (PR's own new Tui test, 32-bit Windows); weak evidence.\n2026-12-10: analysis 2026-12-10 no cause: single hit, log expired, mechanism unknown\n2026-12-10: analysis 2 2026-12-10 wontfix: Flaky (attempt 2 green on the same sha e4e9796) but pure string slicing in the PR's own new Tui test; log expired, no mechanism visible; function rewritten by later PRs (7af42fa96, 8d00f8874); no hit in 3 months.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Tui\\Tests\\Css\\CountersTest::testListMarkersAreBounded#c246aeea": {
   "classification_override": "real",
@@ -8761,13 +8791,13 @@
  },
  "TIMEOUT src/Symfony/Component/Intl#56d3c949": {
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).\n2026-12-10: analysis 2026-12-10 no cause: whole-suite no-output timeout on a loaded Windows runner, no test named, single hit each",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).\n2026-12-10: analysis 2026-12-10 no cause: whole-suite no-output timeout on a loaded Windows runner, no test named, single hit each\n2026-12-10: analysis 2 2026-12-10 wontfix: Whole-suite no-output timeout on a PR based on 6.4 (test code at that sha is the 6.4 form, @group, enable_authenticator_manager), same run as the 6.4-only FormLogin hit; single hit, runner load; 6.4 is out of the matrix.",
+  "status": "wontfix"
  },
  "TIMEOUT src/Symfony/Component/Tui#56d3c949": {
-  "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).\n2026-12-10: analysis 2026-12-10 no cause: whole-suite no-output timeout on a loaded Windows runner, no test named, single hit each",
-  "status": "triaged"
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts: whole component suite (Intl 10-25, Tui 10-03) killed by the per-suite no-output timeout while runner was loaded (previous suite 4 min); unrelated PRs, next commits green (as the Cache row in KNOWLEDGE).\n2026-12-10: analysis 2026-12-10 no cause: whole-suite no-output timeout on a loaded Windows runner, no test named, single hit each\n2026-12-10: analysis 2 2026-12-10: PR phcorp:tui-truncate sha f58d6c13: 3 Tui tests failed on Windows before the suite hung; the next 4 runs of the same branch (53e67e8, 54e71ac, 9b12f64, 36b6ef4 = merged #66581) were green. A defect of that intermediate push, not a flake.",
+  "status": "not-flaky"
  },
  "UNATTRIBUTED Integration (8.1)#40b9188f": {
   "notes": "2026-12-03: apt 503 on security.ubuntu.com (infra); no test attributable",
