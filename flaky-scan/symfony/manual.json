@@ -753,6 +753,21 @@
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 x86/all-extensions/lowest-php, before #68270 (2026-11-19)",
   "status": "fixed"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testNamesWithDashes#10a681d3": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-10",
+    "matched": "testNamesWithDashes",
+    "number": 69194,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][SecurityBundle] Don't turn dashes into underscores in configured names"
+   }
+  ],
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit high-deps and low-deps only, 8.2 and 8.3 pushes of 2026-12-10 (f7acee86, 8928c37c, 9e43b598), no re-run, later pushes green: deps-job branch breakage, not flaky"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testScopedHttpClientWithCachingSendsTheOptionsOfTheScopeOnlyToUrlsInTheScope#263da791": {
   "classification_override": "real",
   "notes": "real — 2026-11-25 security release merge (07:11Z, all branches); deterministic on every job of the same commits; green on the next pushes; not flaky",
@@ -879,6 +894,21 @@
   ],
   "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream\n2026-12-10: analysis 2 2026-12-10: Not flaky: mixed-separator assertion on tracked file (Windows) right after the percent-sign change (09-11 14:46); direct commit d6d565347 (15:06, 'Fix percent-sign translation test on Windows') fixed it, no PR; none since.",
   "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testNamesWithDashes#10a681d3": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-10",
+    "matched": "testNamesWithDashes",
+    "number": 69194,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle][SecurityBundle] Don't turn dashes into underscores in configured names"
+   }
+  ],
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: same runs and verdict as PhpFrameworkExtensionTest::testNamesWithDashes: deps-job branch breakage, not flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testScopedHttpClientWithCachingSendsTheOptionsOfTheScopeOnlyToUrlsInTheScope#263da791": {
   "classification_override": "real",
@@ -1343,6 +1373,21 @@
   "notes": "warmer wrote 0 files, unit (8.4, high-deps) on 8.1/8.2 same day 10-09: likely dependency breakage; gate: pass\n2026-12-10: analysis 2 2026-12-10: #66739 (merged 09-09 15:32Z) broke the warmer on high-deps for 3 pushes (8.2, 8.1) and 4 PR runs; fixed by #66744 (merged 16:09Z), 8.2 green at d977c801.",
   "status": "fixed"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\MessengerTest::testAssertQueuedMessageCountRejectsAnUnknownMessageClass#acee565d": {
+  "classification_override": "real",
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit low-deps only, one 8.3 push (a9dce64b, 2026-12-10): DI RuntimeException instead of the expected exception with the lowest dependencies; later 8.3 pushes green: low-deps breakage, not flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\MessengerTest::testGetMessengerTransportRequiresAConfiguredTransport#e3173450": {
+  "classification_override": "real",
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: same low-deps 8.3 run and verdict as testAssertQueuedMessageCountRejectsAnUnknownMessageClass"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\MessengerTest::testGetMessengerTransportRequiresAnInMemoryTransport#e3173450": {
+  "classification_override": "real",
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: same low-deps 8.3 run and verdict as testAssertQueuedMessageCountRejectsAnUnknownMessageClass"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown#b779733e": {
   "links_searched": "2026-12-09",
   "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail\n2026-12-10: analysis 2026-12-10 no cause: single run, MockClock test, mechanism unknown, no repeat\n2026-12-10: analysis 2 2026-12-10 watch: Test added by #66843 (2026-10-12 13:38); failed once at 13:46 on low-deps only (second run after ensureKernelShutdown got 0 items), never again. Decides: run it on 8.2 low-deps (prefer-lowest) at 0fb88c43; fails every time means real.",
@@ -1434,6 +1479,11 @@
   "notes": "PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "owner": "scan",
   "status": "fixed"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\Kernel\\MicroKernelTraitTest::testPercentSignInProjectDir#6a071d96": {
+  "classification_override": "real",
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: unit low-deps only, 4 pushes on 8.2 and 8.3, 2026-12-09..10 (cd18b2b5, c8b048ed, a93f0dec, 972955dd), no re-run: config/reference.php not generated with the lowest dependencies, low-deps breakage, not flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DataCollector\\SecurityDataCollectorTest::testCollectImpersonationExitPath#a0cef53e": {
   "classification_override": "real",
@@ -2478,6 +2528,12 @@
   "owner": "fix-14",
   "status": "wontfix"
  },
+ "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteGivesUpWhenNothingReadsTheStreamAnymore#0aa27449": {
+  "classification_override": "flaky",
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: single hit, 7.4 windows x86 lowest-php (b87f4340); test added by f0278bfa53 (2026-12-04) waits 10 s of wall clock for a child writing 1 MB to a closed pipe to exit; later 7.4 windows runs green; watch",
+  "status": "triaged"
+ },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate#972074b4": {
   "cause": "console-symfonystyle-progress-throttle",
   "classification_override": "flaky",
@@ -2513,6 +2569,45 @@
   ],
   "notes": "2026-12-04: symfony coordinator pipe review: RecursiveDirectoryIterator vs a Tests dir removed by another suite (KNOWLEDGE section 6; fix-13 #68497, fix-18 #68518, #67790); single hit, watch\n2026-12-10: analysis 2026-12-10: already fixed upstream by #67790 (96f87c286, 2026-11-02, FrameworkBundle command-test kernels left the source tree); all hits predate it",
   "status": "fixed"
+ },
+ "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\PhpConfigReferenceDumpPassTest::testProcessGeneratesExpectedReferenceFile#208314a1": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-07-07",
+    "matched": "testProcessGeneratesExpectedReferenceFile",
+    "number": 64828,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Add supported literal option `not_found` for `imports.[*].ignore_errors` in `services.schema` and "
+   },
+   {
+    "date": "2025-12-03",
+    "matched": "testProcessGeneratesExpectedReferenceFile",
+    "number": 62638,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Add tag decoration support"
+   },
+   {
+    "date": "2025-10-23",
+    "matched": "testProcessGeneratesExpectedReferenceFile",
+    "number": 62139,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Fix test on read-only directory on Windows"
+   },
+   {
+    "date": "2025-10-23",
+    "matched": "testProcessGeneratesExpectedReferenceFile",
+    "number": 62137,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Fix test on read-only directory on Windows"
+   }
+  ],
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: same 2026-12-10 deps-job runs as testNamesWithDashes (generated reference file differs), later pushes green: branch breakage, not flaky"
  },
  "Symfony\\Component\\Filesystem\\Tests\\FilesystemTest::testMakePathRelative#b927e1c4": {
   "classification_override": "flaky",
@@ -4320,6 +4415,12 @@
   },
   "notes": "not flaky (fix-27): PHP 8.6 dev forbade setting CURLOPT_WRITEFUNCTION from the write callback; product fix #66233 (81b5260c2, 09-23); all 3 unit (8.6) failing SHAs predate their branch upmerge (7.4 7e608840b, 8.1 5a0148bc7, 8.2 4d9ba466b).",
   "status": "fixed"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testBackpressureDuringInterleavedRequests#bb44804a": {
+  "cause": "httpclient-testserver-restart-race",
+  "links_searched": "2026-12-10",
+  "notes": "2026-12-10: re-scan triage 2026-12-10: 8.2 windows x86 lowest-php (0fd45f1f), fopen 127.0.0.1:8067 HTTP request failed, the cause card's own example",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
   "cause": "httpclient-pause-body-timeout-margin",
