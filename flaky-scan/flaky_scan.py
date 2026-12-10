@@ -3726,15 +3726,21 @@ def cmd_selftest(args):
             netcalls.append(label)
             busy[0] += 1
             busy[1] = max(busy[1], busy[0])
-        time.sleep(0.01 * (2 - "abc".index(label[0])))  # labels come a, b, c: later ones finish first
+        if label == "a:x0":
+            a_in.set()
+        if label == "c:x2":
+            a_in.wait(5)  # a:x0 is in flight, so the peak is at least 2
+        else:
+            c_done.wait(5)  # the others wait for c:x2, submitted third, to finish first
         with lock:
             busy[0] -= 1
             finished.append(label)
         if label == "c:x2":
+            c_done.set()
             raise RuntimeError("404 Not Found")
         return "\n".join(json.dumps({"number": n, "base": f"{n}.4", "created_at": f"2026-11-0{n}T00:00:00Z"})
                          for n in (3, 1, 2) if label != "c:x1" or n == 1)
-    prb, finished = {}, []
+    prb, finished, a_in, c_done = {}, [], threading.Event(), threading.Event()
     globals()["gh"] = fake_gh_pulls
     try:
         mk = [{"event": "pull_request", "head_branch": f"x{k % 5}", "head_repository": {"owner": {"login": "abc"[k % 3]}},
@@ -3743,6 +3749,8 @@ def cmd_selftest(args):
             with tempfile.TemporaryDirectory() as fx:
                 del netcalls[:], finished[:]
                 busy[:] = [0, 0]
+                for ev in (a_in, c_done):  # sequential: nobody waits
+                    (ev.set if n == 1 else ev.clear)()
                 got = add_bases(argparse.Namespace(dir=fx, jobs=n), json.loads(json.dumps(mk)))
                 prb[n] = ([r.get("base") for r in got], {os.path.basename(x): open(x, "rb").read()
                                                           for x in sorted(glob.glob(os.path.join(fx, "cache", "prs", "*")))},
