@@ -1111,7 +1111,7 @@ def resolve_cut_names(args, recs, old):
 def job_records(args, job):
     """The records one cached job log gives, before the run fields are added: parse_lines, else one UNATTRIBUTED
     record (from the log's last lines), each key + kind once. Depends only on the log, the job meta, the scan.json
-    parser block and this script: what the parse cache (parse_cache_key) keeps."""
+    parser block and the code parser_source_key covers: what the parse cache (parse_cache_key) keeps."""
     failures, lines = parse_lines(log_lines(args, job["id"]))
     if not failures:
         end = next((k for k, l in enumerate(lines) if "Process completed with exit code" in l), len(lines))
@@ -1131,8 +1131,55 @@ def job_records(args, job):
     return out
 
 
+MUTATORS = {"append", "clear", "extend", "insert", "pop", "remove", "setdefault", "sort", "update"}
+
+
+def parser_source_key(src):
+    """sha1 of the code job_records runs, from this script's source `src`: the top-level functions, classes and
+    assignments it reaches by name, transitively, plus every top-level function that rebinds or mutates a reached
+    global (`global X`, `X[...] = `, `X.update(...)`: apply_parser_config), CFG aside: cmd_parse hashes its value.
+    Segments sorted, so moving code does not change the key; any other edit (collect, classify, report...) leaves it
+    alone."""
+    import ast
+    import hashlib
+    tree = ast.parse(src)
+    defs, writers = {}, {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            defs.setdefault(node.name, []).append(node)
+            for x in ast.walk(node):
+                names = x.names if isinstance(x, ast.Global) else []
+                if isinstance(x, (ast.Assign, ast.AugAssign)):
+                    names = [t.value.id for t in (x.targets if isinstance(x, ast.Assign) else [x.target])
+                             if isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name)]
+                elif (isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr in MUTATORS
+                      and isinstance(x.func.value, ast.Name)):
+                    names = [x.func.value.id]
+                for name in names:
+                    writers.setdefault(name, []).append(node)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            for t in node.targets if isinstance(node, ast.Assign) else [node.target]:
+                for x in ast.walk(t):
+                    if isinstance(x, ast.Name):
+                        defs.setdefault(x.id, []).append(node)
+    seen, nodes, todo = set(), {}, ["job_records"]
+    while todo:
+        name = todo.pop()
+        if name in seen or name not in defs:
+            continue
+        seen.add(name)
+        for node in defs[name] + (writers.get(name, []) if name != "CFG" else []):  # CFG's value is in the key
+            if id(node) not in nodes:
+                nodes[id(node)] = node
+                todo += [x.id for x in ast.walk(node) if isinstance(x, ast.Name)]
+    h = hashlib.sha1()
+    for seg in sorted(ast.get_source_segment(src, n) for n in nodes.values()):
+        h.update(seg.encode() + b"\0")
+    return h.hexdigest()
+
+
 def parse_cache_key(args, job_id, code_key):
-    """sha1 of what job_records reads: `code_key` (this script + the scan.json parser block), the job meta and the
+    """sha1 of what job_records reads: `code_key` (parser_source_key + the scan.json parser block), the job meta and the
     cached log's bytes. The parse cache, cache/parse/<job>.json, is reused only under the same key."""
     import hashlib
     h = hashlib.sha1(code_key.encode())
@@ -1153,8 +1200,8 @@ def cmd_parse(args):
     strict = getattr(args, "strict", False)
     use_cache = getattr(args, "parse_cache", True)  # rebuild-check --from-cache: neither read nor write it
     reuse = use_cache and not getattr(args, "full", False)
-    with open(os.path.abspath(__file__), "rb") as f:
-        code_key = hashlib.sha1(f.read() + json.dumps(CFG, sort_keys=True).encode()).hexdigest()
+    with open(os.path.abspath(__file__), encoding="utf-8") as f:
+        code_key = hashlib.sha1((parser_source_key(f.read()) + json.dumps(CFG, sort_keys=True)).encode()).hexdigest()
     out, cached_jobs, tails, reparsed = [], set(), set(), 0
     ledger = load_ledger(args)
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
@@ -3654,6 +3701,27 @@ def cmd_selftest(args):
     if not all(pb.values()):
         failed.append("collect_pr_base")
         print(f"FAIL collect_pr_base: {[k for k, v in pb.items() if not v]}; {prb[1][0][:6]} {prb[4][2]}", file=sys.stderr)
+    # parse cache key: kept across an edit outside the parser code, dropped across one inside it
+    with open(os.path.abspath(__file__), encoding="utf-8") as f:
+        me = f.read()
+    k0 = parser_source_key(me)
+
+    def edited(anchor_, add):
+        assert me.count(anchor_) == 1, anchor_
+        return parser_source_key(me.replace(anchor_, anchor_ + add))
+    pk = {
+        "kept: classify, report, collect edited": k0 == edited("def cmd_classify(args):\n", "    pass\n")
+            == edited("def cmd_report(args):\n", "    pass\n") == edited("def pr_list(args, label):\n", "    pass\n"),
+        "kept: an unrelated constant added": k0 == parser_source_key(me + "\n\nX_UNUSED = 1\n"),
+        "dropped: a parser, a regex, a helper, the config hook edited": len({k0,
+            edited("\ndef parse_phpunit(lines, comps, opts):\n", "    pass\n"), edited("\ndef parse_infra(lines, comps, opts):\n", "    pass\n"),
+            edited("\nFATAL = re.compile(", "r'x|' + "), edited("def clean(line):\n", "    pass\n"),
+            edited("def apply_parser_config(block):\n", "    pass\n")}) == 6,
+    }
+    cases = dict(cases, parse_cache_key=None)
+    if not all(pk.values()):
+        failed.append("parse_cache_key")
+        print(f"FAIL parse_cache_key: {[k for k, v in pk.items() if not v]}", file=sys.stderr)
     # resolve without --full-logs: annotations come from cache/annotations/ on the next run (an error is not cached),
     # unless --refetch; the stored log is grepped in one streamed pass, as grep_lines on the whole text
     def fake_gh_ann(*argv, raw=False):
