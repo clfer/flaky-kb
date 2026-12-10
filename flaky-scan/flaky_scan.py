@@ -1145,38 +1145,50 @@ def job_records(args, job):
     return out
 
 
-MUTATORS = {"append", "clear", "extend", "insert", "pop", "remove", "setdefault", "sort", "update"}
+def root_name(x):
+    """The name an attribute or subscript chain starts from (`X` for `X.a[0].b`), else None."""
+    import ast
+    while isinstance(x, (ast.Attribute, ast.Subscript)):
+        x = x.value
+    return x.id if isinstance(x, ast.Name) else None
 
 
 def parser_source_key(src):
     """sha1 of the code job_records runs, from this script's source `src`: the top-level functions, classes and
-    assignments it reaches by name, transitively, plus every top-level function that rebinds or mutates a reached
-    global (`global X`, `X[...] = `, `X.update(...)`: apply_parser_config), CFG aside: cmd_parse hashes its value.
-    Segments sorted, so moving code does not change the key; any other edit (collect, classify, report...) leaves it
-    alone."""
+    assignments it reaches by name, transitively; every top-level function that writes a reached global X (`global X`,
+    X at the root of a stored or deleted target, `X[a].b = `, `del X[0]`, or of any method call, `X.m(...)`:
+    apply_parser_config), CFG aside: cmd_parse hashes its value; and every top-level statement that is not a def, a
+    class, an assignment, an import, the docstring or the __main__ guard. Segments sorted, so moving code does not
+    change the key; any other edit (collect, classify, report...) leaves it alone. Limit: a write through an alias
+    (`k = INFRA_KEYS; k.pop()` in an unreached function) is not seen."""
     import ast
     import hashlib
     tree = ast.parse(src)
-    defs, writers = {}, {}
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+    defs, writers, always = {}, {}, []
+    for k, node in enumerate(tree.body):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             defs.setdefault(node.name, []).append(node)
             for x in ast.walk(node):
                 names = x.names if isinstance(x, ast.Global) else []
-                if isinstance(x, (ast.Assign, ast.AugAssign)):
-                    names = [t.value.id for t in (x.targets if isinstance(x, ast.Assign) else [x.target])
-                             if isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name)]
-                elif (isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr in MUTATORS
-                      and isinstance(x.func.value, ast.Name)):
-                    names = [x.func.value.id]
+                if isinstance(x, (ast.Attribute, ast.Subscript)) and isinstance(x.ctx, (ast.Store, ast.Del)):
+                    names = [root_name(x)]
+                elif isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute):
+                    names = [root_name(x.func)]
                 for name in names:
-                    writers.setdefault(name, []).append(node)
+                    if name:
+                        writers.setdefault(name, []).append(node)
         elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
             for t in node.targets if isinstance(node, ast.Assign) else [node.target]:
                 for x in ast.walk(t):
                     if isinstance(x, ast.Name):
                         defs.setdefault(x.id, []).append(node)
-    seen, nodes, todo = set(), {}, ["job_records"]
+        elif not (isinstance(node, (ast.Import, ast.ImportFrom))
+                  or k == 0 and isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+                  or isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
+                  and isinstance(node.test.left, ast.Name) and node.test.left.id == "__name__"):
+            always.append(node)  # e.g. INFRA_KEYS.append(...) between two assignments
+    nodes = {id(n): n for n in always}
+    seen, todo = set(), ["job_records"] + [x.id for n in always for x in ast.walk(n) if isinstance(x, ast.Name)]
     while todo:
         name = todo.pop()
         if name in seen or name not in defs:
@@ -3770,6 +3782,11 @@ def cmd_selftest(args):
             edited("\ndef parse_phpunit(lines, comps, opts):\n", "    pass\n"), edited("\ndef parse_infra(lines, comps, opts):\n", "    pass\n"),
             edited("\nFATAL = re.compile(", "r'x|' + "), edited("def clean(line):\n", "    pass\n"),
             edited("def apply_parser_config(block):\n", "    pass\n")}) == 6,
+        "dropped: a top-level statement, a write by del, by any method, by a nested target in an unreached function":
+            k0 not in {parser_source_key(me.replace("\nDEFAULT_INFRA_KEYS, ", '\nINFRA_KEYS.append((r"reset", "INFRA reset"))\n'
+                                                                         "DEFAULT_INFRA_KEYS, ", 1)),
+                       *(edited("def load_repo_config(args):\n", f"    {w}\n")
+                         for w in ("del INFRA_KEYS[0]", "INFRA_KEYS.reverse()", "INFRA_KEYS[0][0].x = 1"))},
     }
     cases = dict(cases, parse_cache_key=None)
     if not all(pk.values()):
