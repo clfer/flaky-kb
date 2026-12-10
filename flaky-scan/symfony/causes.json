@@ -1,0 +1,318 @@
+{
+ "browserkit-multipart-boundary-collision": {
+  "board": "",
+  "evidence": [
+   "job 128431496663 (2026-11-07, PR micro-kernel): boundary 'D4FDbazw' tripped assertStringNotContainsString('baz')",
+   "src/Symfony/Component/BrowserKit/Tests/HttpBrowserTest.php:249-258 and 375-391 (expectClientToNotSendRequestWithFiles)"
+  ],
+  "fix_idea": "Use a marker that cannot occur in a boundary (non-hex, longer, e.g. 'baz-content-marker') or strip the boundary from the body before asserting.",
+  "mechanism": "testMultiPartRequestWithAdditionalParametersOfTheSameName asserts the multipart body does not contain 'baz' (expectClientToNotSendRequestWithFiles), but the 8-char random boundary appears in the body and can contain 'baz' (e.g. 'D4FDbazw').",
+  "title": "HttpBrowserTest multipart tests: random boundary may contain the asserted content"
+ },
+ "cache-relay-refresh-after-expires": {
+  "board": "",
+  "evidence": [
+   "job 120380494021 (sha f929c1a171, PR nicolas-grekas:cache-bounded-tag-invalidation, 2026-10-23, Integration 8.4): Failed asserting that true is false at TagAwareTestTrait:174 (per triage)",
+   "src/Symfony/Component/Cache/Tests/Adapter/TagAwareTestTrait.php:173-200"
+  ],
+  "fix_idea": "Use a longer TTL/sleep margin (TTL 2, sleep 4) or skip the expiry check for Relay like testTagItemExpiry in RedisTagAwareRelayAdapterTest::setUp.",
+  "mechanism": "Unconfirmed: on the Relay adapter (Integration 8.4) the item is still a hit after TTL 1 and sleep(2); server expiry granularity or Relay's client-side cache serving the stale item.",
+  "title": "RedisTagAwareRelayAdapterTest::testRefreshAfterExpires: item still a hit after sleep(2) with TTL 1"
+ },
+ "clock-datepoint-two-clock-reads": {
+  "board": "",
+  "evidence": [
+   "jobs 122485420004 sha 52d6aab1b and 124773269117 sha e05d362ed (11-01 06:34 UTC): 3600 s off, NY ambiguous hour",
+   "job 145627323283 sha 4b4b2d241 (12-05): now Asia/Tokyo, unit low-deps only",
+   "src/Symfony/Component/Clock/Tests/DatePointTest.php l.41-53"
+  ],
+  "fix_idea": "Freeze the clock (mockTime/ClockMock) in this test so reference and DatePoint see the same instant, which also removes the DST-fold dependency.",
+  "mechanism": "The test builds $reference then DatePoint with real clocks and asserts timestamps within 1 s; a runner stall of seconds fails it, and the (now, America/New_York) data set was exactly 3600 s off during the US DST fold",
+  "title": "DatePointTest::testNativeClockGivesSameResultAsReferenceDate reads two real clocks"
+ },
+ "config-cache-same-second-after-load": {
+  "board": "",
+  "evidence": [
+   "job 147736248067 (sha a6da7d8b29, 8.2 push, 2026-12-08): Failed asserting that true is false",
+   "PR run 2026-12-09 on the same test (2 hits)",
+   "src/Symfony/Component/Config/Tests/ResourceCheckerConfigCacheTest.php:234-253 vs lines 255-257 (sibling already time-sensitive)"
+  ],
+  "fix_idea": "Add #[Group('time-sensitive')] (frozen ClockMock) or explicitly touch the .meta file to filemtime($this->cacheFile) before the first assertion.",
+  "mechanism": "The test assumes the cache file and its .meta share one mtime second; when write() straddles a second boundary on a slow Windows runner the meta is later, so isFresh() is true (the mirror image of fix-40; siblings fixed with #[Group('time-sensitive')] by b6f12f03db / 52ae1de7ff, this test still has no group).",
+  "title": "ResourceCheckerConfigCacheTest::testIsNotFreshWhenResourceIsModifiedInSameSecondAfterBeingLoaded: meta lands a second after the cache file"
+ },
+ "console-symfonystyle-memory-exact": {
+  "board": "",
+  "evidence": [
+   "job 120072397230 sha c86d83ec3 (PR console-string-input-quotes, high-deps)",
+   "job 121110530784 sha 7484699e5 (PR mime-escape-quoted-parameters, 4 jobs)",
+   "src/Symfony/Component/Console/Tests/Style/SymfonyStyleTest.php l.452-465"
+  ],
+  "fix_idea": "Call gc_collect_cycles() before measuring and allow a small tolerance (e.g. assertLessThan(1024, delta)) while still catching per-call growth.",
+  "mechanism": "assertSame(0, memory_get_usage() - $start) after 100 writeln; allocator/GC state drifts by 8 bytes",
+  "title": "SymfonyStyleTest::testMemoryConsumption asserts an exact zero memory delta"
+ },
+ "httpclient-amp-backpressure-release-idle": {
+  "board": "",
+  "evidence": [
+   "job 148150429242 (sha 151314c758, 8.3, 2026-12-09): TimeoutException Idle timeout reached for \"http://localhost:8067/\"",
+   "job 145608305769 (2ab9a328d3, PR lazerg:fix/issue-68696-..., 12-05): Failed asserting that a boolean is not empty",
+   "src/Symfony/Component/HttpClient/Tests/AmpHttpClientTest.php:141-166"
+  ],
+  "fix_idea": "Raise the test client's 'timeout' from 2 to 30 (as getHttpClient() does) so only a real deadlock fails; keep delay(0.2) and the bounded-data assertions.",
+  "mechanism": "The test builds its own AmpHttpClient(['timeout' => 2], null, 1) and streams a 4 MiB backpressure body through a single-slot client; on the Windows x86 job a stall makes the 2 s idle timeout fire ('Idle timeout reached for http://localhost:8067/') or the first fread() returns nothing ('a boolean is not empty').",
+  "title": "Amp testBackpressureReleasesAResponseWhenAnotherResponseIsSelected: 2 s idle timeout and 8 KiB read on a stalled runner"
+ },
+ "httpclient-amp-lowdeps-uncaught-dns": {
+  "board": "",
+  "evidence": [
+   "job 127310700179 (sha d574b85362, PR phcorp:tui-fix-stale-rects, 2026-11-05, unit 8.4 low-deps): testDnsError and testInlineAuth, UncaughtThrowable at AmpResponse.php:198 via amphp/amp functions.php:172",
+   "job 102843121774 (25e9376a6b, PR symfony:collapse-aliases, 2026-09-10): testDnsFailure expected TransportException got UncaughtThrowable, same job type (log expired)",
+   "next commit 7693e12 green on the same HttpClient code"
+  ],
+  "fix_idea": "Reproduce locally with composer update --prefer-lowest in src/Symfony/Component/HttpClient and find which lowest amphp release lacks the method; raise the lower bound in HttpClient's composer.json or catch the error in AmpResponse.",
+  "mechanism": "In the HttpClient unit low-deps job (lowest amphp/*), a DNS failure path throws inside an event-loop callback (Amp\\weakClosure, 'Call to undefined method class@anonymous') and surfaces as Revolt UncaughtThrowable instead of a TransportException; passes on the next commit. Mechanism unconfirmed, likely an incompatibility with the lowest amphp/dns or amphp/amp.",
+  "title": "AmpHttpClient DNS-error tests: UncaughtThrowable from amphp weakClosure in unit low-deps"
+ },
+ "httpclient-amp-windows-loop-stalls": {
+  "board": "",
+  "evidence": [
+   "job 148638210776 (sha d94356da84, 8.2, 2026-12-09): 'Failed asserting that 2.416 is less than 1.0' testTimeoutOnInitialize; 6 more on 8.1/8.2 12-04..12-09 and 12 PR runs 11-28..12-07, after #68514 (merged 2026-11-28)",
+   "job 147669678572 (e2d09e93a7, 8.2, 12-08): TimeoutException 'Idle timeout ... /timeout-header-slow' thrown by AmpResponse destructor after $this->fail() at HttpClientTestCase.php:895 (the 2 s slow endpoint answered inside the stall)",
+   "job 138012703691 (2c984d3084) and 141049623534 (0a1f4592f7): testEndOfResponseIsNotDelayed 1.57 / 1.46 s vs 0.5; job 148243920018 (c45dc08ae6, 8.1) testMaxConnectDurationPreservesAsync",
+   "closed PR symfony/symfony#68672 (fix-36) diagnosed the same DNS fallback for testCompletedResponseDoesNotBlockOtherResponses; src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php:877-905 (testTimeoutOnInitialize)"
+  ],
+  "fix_idea": "Extend the fix-36 approach: give the Amp test client a 'resolve' => ['localhost' => '127.0.0.1'] default in AmpHttpClientTest::getHttpClient() (keeps DNS out of every timed section) and, for testTimeoutOnInitialize, widen the 1.0 s bound or mark it transient-on-windows if the stall persists.",
+  "mechanism": "Amp v4 tests that assert short durations (testTimeoutOnInitialize 4 x 0.25 s timeouts < 1.0 s, testEndOfResponseIsNotDelayed < 0.5 s, testMaxConnectDurationPreservesAsync < 2 s) fail with 1.1-5.4 s measured on the Windows x86 minimal-exts job: amphp/dns v1 finds no nameserver and falls back to the blocking gethostbynamel(), so connection set-up stalls the event loop. #68514 only moved the timeout-header race (50 ms -> 2 s endpoint); the duration bound and the 2 s endpoint still lose to a loop stall.",
+  "title": "AmpHttpClientTest wall-clock bounds fail when the Windows x86 loop stalls (blocking DNS fallback)"
+ },
+ "httpclient-guzzle-delay-lower-bound": {
+  "board": "",
+  "evidence": [
+   "job 114875845624 (sha 40021c2f75, 8.2, 2026-10-12): 38.745 is equal to 40 or is greater than 40",
+   "job 141870800773 (e73b008c55, 8.2, 2026-11-30): 38.257",
+   "src/Symfony/Component/HttpClient/Tests/GuzzleHttpHandlerTest.php:454-463"
+  ],
+  "fix_idea": "Use hrtime() and a looser lower bound (e.g. >= 25 ms) or a longer delay (200 ms, >= 150 ms) so timer resolution cannot trip it.",
+  "mechanism": "The test asserts elapsed >= 40 ms for 'delay' => 50 using microtime(); on Windows the timer fires early (38.3-38.7 ms measured), a coarse-clock/early-wake effect of about 12 ms.",
+  "title": "GuzzleHttpHandlerTest::testDelayOptionPausesResponse: 40 ms lower bound for a 50 ms delay"
+ },
+ "httpclient-on-progress-cancel-stall": {
+  "board": "",
+  "evidence": [
+   "job 146989073984 (sha 1f41d821a1, 7.4 push, 2026-12-07): ClientExceptionInterface expected, Windows x86 minimal-exts",
+   "src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php:657-679; Fixtures/web/index.php:153-160 (/timeout-body)",
+   "board fix-39 / PR symfony/symfony#68677 (11a3f9cb638) for the same /timeout-body coalescing"
+  ],
+  "fix_idea": "Make the test independent of the 0.5 s gap: abort on any progress callback (dlNow >= 0 after headers) or use an endpoint that stays open until the client has aborted, like the fix-39 change to testSeekAsyncStream.",
+  "mechanism": "The test relies on /timeout-body sending '<1>', sleeping 0.5 s, then '<2>' and on on_progress throwing at the first dlNow > 0. When the client stalls >= 0.5 s the two parts are read together and nothing is aborted ('ClientExceptionInterface expected'). Same coalescing mechanism as fix-39 (testSeekAsyncStream).",
+  "title": "testOnProgressCancel: body already complete when on_progress first sees dlNow > 0"
+ },
+ "httpclient-pause-max-duration-margin": {
+  "board": "",
+  "evidence": [
+   "job 134049654806 (sha 4977781246, PR nicolas-grekas:console-invocation-no-binary, 2026-11-17), Windows x86 minimal-exts",
+   "src/Symfony/Component/HttpClient/Tests/HttpClientTestCase.php testTransferAfterPauseCountsTowardMaxDuration (pause 1.4 vs max_duration 1.5, /timeout-long)",
+   "precedent: e2176ac623e (2026-11-16) made testPauseCountsTowardMaxDuration pause 30 s for the same reason"
+  ],
+  "fix_idea": "Widen the relationship like e2176ac623e: pause far past max_duration (and make the endpoint slower than the remaining budget) so a stalled runner cannot flip the outcome.",
+  "mechanism": "The test pauses 1.4 s with max_duration 1.5 against an endpoint whose headers come after 1 s; it needs the response not to complete in the 0.1 s left after the pause. A start-up stall shifts the clock so the TransportException is not thrown ('TransportException expected').",
+  "title": "testTransferAfterPauseCountsTowardMaxDuration: 0.1 s margin between pause and max_duration"
+ },
+ "httpclient-respond-close-url-warning": {
+  "board": "",
+  "evidence": [
+   "jobs 148127680222 (sha 9383d67372, 8.3) and 148145635228 (a4ebe2acbf, 8.2): InvalidArgumentException Malformed URL, AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError, 2026-12-09",
+   "jobs 148047402594 (33fbf0f715) and 148323702397 (151c68fdbd), PR runs 2026-12-09: testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError",
+   "src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php:219-226 (startRespondAndCloseServer), lines 171/185/198 build the URL from getOutput(); Fixtures/respond-and-close.php:17 accept timeout 10"
+  ],
+  "fix_idea": "In startRespondAndCloseServer() capture the address once (first line / preg_match of ^127\\.0\\.0\\.1:\\d+) and return it, or keep the Process and use the stored address in the tests; optionally silence the warning with @stream_socket_accept in the fixture.",
+  "mechanism": "NativeHttpClientTest::startRespondAndCloseServer() waits for the first stdout chunk, then each test builds the URL from $server->getOutput() (all output so far). When the 2-core Windows runner stalls so that respond-and-close.php hits its 10 s stream_socket_accept() timeout, the PHP warning is appended to the address and the URL becomes malformed ('Malformed URL \"http://127.0.0.1:51087...\"'). AsyncDecoratorTraitTest extends NativeHttpClientTest, so it inherits both tests.",
+  "title": "HttpClient respond-and-close test server address polluted by its own accept warning"
+ },
+ "httpclient-testserver-restart-race": {
+  "board": "",
+  "evidence": [
+   "job 137645687913 (sha 4b236233cc, PR prateekbhujel:fix/jsonschema-sequentially-valid, 2026-11-23): testBackpressureDuringInterleavedRequests, fopen http://127.0.0.1:8067/ HTTP request failed",
+   "job 134162274157 (2bc2248f87, PR phcorp:tui-markdown-html-comments, 11-17): testPauseLongerThanTimeout, same on 127.0.0.1:8057",
+   "src/Symfony/Contracts/HttpClient/Test/TestHttpServer.php:30-62 (stop of self::$process[$port], @fopen readiness loop)"
+  ],
+  "fix_idea": "In TestHttpServer::start() wait for the old process to be fully stopped (Process::stop returns) and make readiness check the new process (is running plus a request answered by it), or retry the first request once on 'HTTP request failed'.",
+  "mechanism": "Unconfirmed: Native tests fail with 'fopen(http://127.0.0.1:8057|8067/): Failed to open stream: HTTP request failed!' on the Windows x86 job; TestHttpServer::start() stops the previous process on the port and its readiness loop (@fopen succeeds) can be satisfied by the dying old php -S, so the first request hits a closing server.",
+  "title": "TestHttpServer::start() restart on the same port: Native 'HTTP request failed'"
+ },
+ "httpclient-timeout-on-access-margin": {
+  "board": "",
+  "evidence": [
+   "job 145680361843 (sha ef5941e896, PR nicolas-grekas:fu-before-after-aliases, 2026-12-05) Failed asserting that exception of type TransportExceptionInterface is thrown",
+   "jobs 105700107881 (6df7f701eb, 2026-09-18) and 112833395469 (5ea19926f6, 10-07), 8.2 pushes; 8 hits in total",
+   "src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php:759-767; Fixtures/web/index.php:145-151 (/timeout-header 0.3 s, /timeout-header-slow 2 s)"
+  ],
+  "fix_idea": "In testTimeoutOnAccess use '/timeout-header-slow' (2 s) like testTimeoutOnInitialize/Destruct did in #68514; the 0.1 s timeout is kept.",
+  "mechanism": "HttpClientTestCase::testTimeoutOnAccess requests /timeout-header (usleep 300000) with timeout 0.1 and expects a TransportException; under a Windows stall > 0.2 s the headers arrive before the idle timer fires, so no exception is thrown. Same 50 ms-margin family as fix-16, but this test was not moved to the slow endpoint and is not tagged.",
+  "title": "testTimeoutOnAccess: 0.1 s timeout vs 0.3 s endpoint leaves a 0.2 s margin"
+ },
+ "httpkernel-kerneltest-stale-mtime": {
+  "board": "",
+  "evidence": [
+   "job 147736248067 sha a6da7d8b2 (8.2 Windows): waiting kernel should not rebuild the container",
+   "6 hits on 6 commits 12-05..12-09 since the test was added (2deedb52); passed on re-run of PR run 47846831572",
+   "src/Symfony/Component/HttpKernel/Tests/KernelTest.php l.~520: touch($cachePath.'.meta', filemtime(...) + 1)"
+  ],
+  "fix_idea": "Make the test independent of the real second: set explicit mtimes with touch($f, $fixedTime) (e.g. time()-10 for the initial files, +60 for the concurrent rebuild) or use ClockMock.",
+  "mechanism": "The test touches the rebuilt container and meta +1 s after boot; when the second boundary falls between the build and the touches, the waiting kernel sees the meta not newer and rebuilds",
+  "title": "KernelTest::testStaleContainerIsReused... is a second-boundary mtime race"
+ },
+ "keymgmt-datacollector-memory-ceiling": {
+  "board": "",
+  "evidence": [
+   "job 114224257289 sha 95d134f48 (8.2): delta 73192 >= 65536",
+   "PR run 3190b469: 72680",
+   "src/Symfony/Component/KeyManagement/Tests/DataCollector/KeyManagementDataCollectorTest.php l.86-97"
+  ],
+  "fix_idea": "Run gc_collect_cycles() before $before and before the final measure, and/or raise the ceiling to ~1 MiB (a row per call is multiple MiB for 20000 calls).",
+  "mechanism": "The delta of memory_get_usage() over 20000 encrypts includes heap/GC state not held by the collector; 73192 and 72680 bytes seen on green-code commits",
+  "title": "KeyManagementDataCollectorTest asserts a 64 KiB ceiling on a memory_get_usage delta"
+ },
+ "keymgmt-kmip-deadline-race": {
+  "board": "",
+  "evidence": [
+   "job 137253066087 sha 64b9d8b1c (PR tui-html-css-pr, Windows)",
+   "src/Symfony/Component/KeyManagement/Bridge/Kmip/Tests/StreamTransportTest.php l.154-161"
+  ],
+  "fix_idea": "Use a clearly separated deadline/delay (e.g. deadline 0.05 s, chunk delay 0.2 s) or inject the clock into readFrame.",
+  "mechanism": "testReadFrameRejectsAResponseCompletedAfterTheExchangeDeadline uses deadline now+0.01 against a 20 ms usleep per chunk; Windows timer granularity makes the outcome depend on scheduling",
+  "title": "Kmip StreamTransportTest 10 ms deadline vs 20 ms chunk delay is a wall-clock race"
+ },
+ "lock-flock-waiter-removed-file": {
+  "board": "",
+  "evidence": [
+   "job 114879002675 sha af19922a6 and 114889084219 sha f723f7a9d (8.2, same day): false is identical to \"acquired\\n\"",
+   "job 111663669526 sha d9c07f568 / 111673411903: false is identical to \"released\\n\"",
+   "PR jobs 111728457937 (9d0db203d) and 129121334862 (3bf5c295c): same test under its older name",
+   "src/Symfony/Component/Lock/Tests/Store/FlockStoreRemoveOnReleaseTest.php startWaiters(): usleep(100000), pipes only 0/1"
+  ],
+  "fix_idea": "Pass descriptor 2 to proc_open and include the child stderr in the assertion message to pin the failure, replace the 100 ms sleep by a child signal that it is blocked in flock, and raise the 10 s stream timeout on Windows.",
+  "mechanism": "The waiter child (flock_waiter.php, started by proc_open, \"waiting\" then waitAndSave) returns no \"acquired\"/\"released\" line (fgets false) on the loaded Windows runner; the test only sleeps a fixed 100 ms for the waiters to block and the child stderr is not captured, so cause unconfirmed (slow php boot / owner-file race / 10 s stream timeout)",
+  "title": "FlockStoreRemoveOnReleaseTest waiter child gets no lock on Windows"
+ },
+ "lock-keynormalizer-lifetime-delta": {
+  "board": "",
+  "evidence": [
+   "job 105686719769 sha 67591014c (8.1): 0.9964170 vs expected 0.9988489",
+   "job 137961001607 (PR run 11-23): 0.997 vs 0.999 in testDenormalizeXml",
+   "src/Symfony/Component/Lock/Tests/Serializer/LockKeyNormalizerTest.php l.33 and l.50: assertEqualsWithDelta(..., 0.001)"
+  ],
+  "fix_idea": "In LockKeyNormalizerTest freeze the clock (time-sensitive group / ClockMock for Key) or widen the delta to ~0.5 s: the test only checks the lifetime survives the round trip.",
+  "mechanism": "testNormalizeAndDenormalize/testDenormalizeXml assert key and copy getRemainingLifetime() with delta 0.001, but each read uses the real clock; on the Windows runner they were 2.4 ms apart",
+  "title": "LockKeyNormalizerTest compares two real-clock lifetimes within 1 ms"
+ },
+ "lock-locktest-short-ttl-provider": {
+  "board": "",
+  "evidence": [
+   "job 123768627018 sha 38e8c5b03 (PR console-optional-columns): true is identical to false",
+   "src/Symfony/Component/Lock/Tests/LockTest.php provideExpiredDates (l.500-507) used by testExpiration and testExpirationStoreInterface"
+  ],
+  "fix_idea": "Use larger positive lifetimes in the provider (e.g. 10 s, keep negative ones) or freeze the clock; one change fixes both tests.",
+  "mechanism": "provideExpiredDates yields [[0.1], false]; reduceLifetime(0.1) then isExpired() on the real clock fails when the Windows runner stalls over 100 ms between the two",
+  "title": "LockTest::testExpiration(+StoreInterface) data set uses a 0.1 s lifetime that must not be expired"
+ },
+ "lock-mysql-foo-key-leftover": {
+  "board": "",
+  "evidence": [
+   "job 100148566688 sha 81fb59ecb (8.2): DoctrineDbalMysqlStoreTest 5 tests after testOtherConnConflictException: LockConflictedException \"Lock already acquired by other connection.\"",
+   "job 145404534009 sha 04f0101f6 (PR sendly-mailer): 6 MysqlStoreTest tests fail, 2 between them pass",
+   "job 145610079750 / PR jobs 114742022338, 142347177709: single MysqlStoreTest/Dbal tests, neighbours green",
+   "src/Symfony/Component/Lock/Tests/Store/MysqlStoreTest.php: 13 x new Key('foo') (l.76,94,...); DoctrineDbalMysqlStoreTest: same"
+  ],
+  "fix_idea": "In both test classes replace new Key('foo') by a per-test key (new Key(__METHOD__), keeping the lower/upper case pair derived from it) and/or delete()/close the store in a finally so no lock survives into the next test.",
+  "mechanism": "Many tests do new Key(\"foo\") and never release it; MySQL releases a GET_LOCK only after it notices the client disconnect, so the next test on the same server (sha256(\"foo\") lock name, global to the server) gets LockConflictedException; 3-6 consecutive tests fail then one passes",
+  "title": "MysqlStoreTest/DoctrineDbalMysqlStoreTest reuse the literal key \"foo\" whose GET_LOCK outlives the test"
+ },
+ "messenger-ampsql-listing-leftover-rows": {
+  "board": "",
+  "evidence": [
+   "job 121491588289 sha de8d94944 (8.2, Windows minimal-exts): both tests, one hit 10-26",
+   "src/Symfony/Component/Messenger/Bridge/AmpSql/Tests/Transport/AmpSqlTransportTest.php l.336-381 (createTransport busy timeout 1000)"
+  ],
+  "fix_idea": "Reproduce on Windows (fork run) with the diff of the listing printed; likely tag transient-on-windows like #68320 if no deterministic cause is found.",
+  "mechanism": "testListingReadsTheMessagesBatchByBatch and testListingEndsWhenEachListedMessageIsSentAgain fail \"arrays identical\" in the same Windows job; cause unconfirmed (150 messages sent in a batch, listing order/availability with a slow SQLite child)",
+  "title": "AmpSqlTransportTest listing tests see unexpected rows on Windows"
+ },
+ "messenger-amqp-duration-delta": {
+  "board": "",
+  "evidence": [
+   "job 145680536590 sha ea89e3dfb (8.2, Integration 8.4): Duration was not within expected range",
+   "job 140534225433 (12-04, same test)",
+   "src/Symfony/Component/Messenger/Bridge/Amqp/Tests/Transport/AmqpExtIntegrationTest.php l.340,345 assertApproximateDuration(...,2), l.794 delta .5"
+  ],
+  "fix_idea": "In AmqpExtIntegrationTest assert only lower bounds (not early release) and a generous upper bound, or widen the delta of assertApproximateDuration for this test.",
+  "mechanism": "testAnExpirationShorterThanTheDelay... measures the delayed delivery of 2 s with assertEqualsWithDelta(2, d, .5); RabbitMQ delay/TTL queue timing and runner stalls exceed 0.5 s",
+  "title": "AmqpExtIntegrationTest asserts a 2 s delivery within +-0.5 s"
+ },
+ "messenger-amqp-signal-race": {
+  "board": "",
+  "evidence": [
+   "job 115725644503 sha 75a4ed55e (PR key-management-vault-token-provider, Integration 8.4): true is false (assertFalse isRunning)",
+   "src/Symfony/Component/Messenger/Bridge/Amqp/Tests/Transport/AmqpExtIntegrationTest.php l.508-517",
+   "Fixtures/long_receiver.php: handler sleep(30) after banner"
+  ],
+  "fix_idea": "Wait for the \"Get envelope with message\" / \"with stamps\" output (printed just before the handler sleeps) instead of the fixed 100 ms before process->signal(15).",
+  "mechanism": "The test waits for \"Receiving messages...\" then usleep(100ms) and signals; the child may not have fetched the message and entered the handler (sleep(30)) yet on a loaded runner, so the SIGTERM is not honoured and the process is still running after 10 s",
+  "title": "AmqpExtIntegrationTest::testItReceivesSignals sends SIGTERM 100 ms after the banner"
+ },
+ "messenger-worker-batch-idle-timeout": {
+  "board": "",
+  "evidence": [
+   "job 147491852711 sha 81e1fe6ce (8.2 unit 8.7): testFlushMultipleBatchOnStop 1 is identical to 0; testGcCollectCyclesIsCalledOnIdleWorker LogicException \"acknowledger was not called\" in same job",
+   "job 124800039874 sha 99828386f (unit 8.6): testDifferentBatchSizes... ack counts [0,2,2] vs [0,0,2]",
+   "a9596a43b fixed testFlushBatchOnStop the same way (idleTimeout: null)",
+   "src/Symfony/Component/Messenger/Tests/WorkerTest.php l.2976 new DummyBatchHandler(), l.3794 createCoordinatedBatchHandler"
+  ],
+  "fix_idea": "As a9596a43b: give DummyBatchHandler/SecondDummyBatchHandler and the coordinated handler an idleTimeout of null (getIdleTimeout()) in these tests.",
+  "mechanism": "DummyBatchHandler()/SecondDummyBatchHandler/createCoordinatedBatchHandler use the default idle timeout (1 s) on the real clock; across a second boundary flush(false) acknowledges early, and the unacked Acknowledger left by the failed test throws in __destruct during testGcCollectCyclesIsCalledOnIdleWorker",
+  "title": "WorkerTest batch handlers keep BatchHandlerTrait default 1 s idle timeout, compared in whole real seconds"
+ },
+ "process-test-windows-tight-bounds": {
+  "board": "",
+  "evidence": [
+   "job 114823595678 sha 49c010ba5 (8.2) and 4 more hits to 12-08: ProcessTimedOutException from start() (Process.php:432)",
+   "jobs 100994771842 (8.2), 101023195512 (7.4) ... 14 hits to 12-08: 0.2 s write latency, assertLessThan(1)",
+   "src/Symfony/Component/Process/Tests/ProcessTest.php l.242-247 and l.1513-1525"
+  ],
+  "fix_idea": "Call setTimeout() after start() (or use a few seconds) in testIteratorEndsAfterWaitUntilTimedOut and raise the 1 s bound of testIteratorInputDoesNotWaitForOutput to ~10 s; optionally tag transient-on-windows.",
+  "mechanism": "testIteratorEndsAfterWaitUntilTimedOut sets setTimeout(0.5) before start(), so proc_open+updateStatus over 0.5 s makes start() itself throw; testIteratorInputDoesNotWaitForOutput bounds 20 pipe writes under 1 s; both exceed on the loaded 2-core Windows runner (still after #68211)",
+  "title": "ProcessTest tests with sub-second bounds that include php child start on Windows"
+ },
+ "psrhttp-response-age-second-boundary": {
+  "board": "",
+  "evidence": [
+   "job 138518613723 (sha 681dbfc7aa, PR malekkadri:fix/di-parameter-trailing-newline, 2026-11-24): Failed asserting that 1 matches expected 0",
+   "src/Symfony/Bridge/PsrHttpMessage/Tests/Functional/CovertTest.php:151-158"
+  ],
+  "fix_idea": "Mark the class/test #[Group('time-sensitive')] (ClockMock::register(Response::class)) or compare ages with a delta of 1.",
+  "mechanism": "Response::getAge() is computed from time() minus Date; the two assertEquals(getAge()) calls (original vs twice-converted response) straddle a second boundary, giving 1 vs 0.",
+  "title": "PsrHttpMessage CovertTest::testConvertResponseMultipleTimes: getAge() reads time()"
+ },
+ "semaphore-keynormalizer-lifetime-delta": {
+  "board": "",
+  "evidence": [
+   "job 147668990986 sha 88733dd28 (PR run 12-08): 0.99845 vs 0.99954",
+   "src/Symfony/Component/Semaphore/Tests/Serializer/SemaphoreKeyNormalizerTest.php l.34: assertEqualsWithDelta(..., 0.001)"
+  ],
+  "fix_idea": "Same change as lock-keynormalizer-lifetime-delta in SemaphoreKeyNormalizerTest: freeze the clock or widen the delta.",
+  "mechanism": "Same as the Lock normalizer test: getRemainingLifetime() of the key and its copy read the real clock apart, delta 0.001",
+  "title": "SemaphoreKeyNormalizerTest compares two real-clock lifetimes within 1 ms"
+ },
+ "weblink-parse-time-ratio": {
+  "board": "",
+  "evidence": [
+   "jobs 146503600204 (096bdd507) and 147443041981 (d6ed0da73) 7.4: HttpHeaderParserTest, 10 hits to 12-09",
+   "job 146626251792 sha 8219407c1 (PR smtp-size): JsonLinksetParserTest",
+   "src/Symfony/Component/WebLink/Tests/HttpHeaderParserTest.php l.83-101; JsonLinksetParserTest l.166"
+  ],
+  "fix_idea": "Take more samples/min of more runs, make the base input larger (so it is not noise-dominated), or assert a structural property (no quadratic copy) instead of timings; apply to both test classes.",
+  "mechanism": "Best-of-3 hrtime of a 16x larger input must be under 64x the small one; runner noise on the tiny input makes it miss by 1-5% (HttpHeaderParserTest and JsonLinksetParserTest have the same pattern)",
+  "title": "WebLink testParseTimeGrowsLinearly compares wall-clock times with a tight ratio"
+ }
+}

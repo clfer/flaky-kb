@@ -1,0 +1,50 @@
+{
+ "ux-browser-config-no-retries-startup": {
+  "board": "",
+  "evidence": [
+   "3.x d56583ab81 run 33445910929 chrome-lowest: chartjs read ECONNRESET, only failing job of the run",
+   "3.x 1aad130ec9 run 35223770915 firefox-latest: dropzone placeholder read ECONNRESET (1 failed, 1 passed in package)",
+   "job 111378425405 (attempt 2, debug-autowiring-hints): Inspector activity-drawer read ECONNRESET, sibling jobs pass",
+   "3.x 06803d9c90 translator page.goto localhost:9876 target closed; jobs 115027273027 / 110731096792: leaflet map page.goto 30 s timeout",
+   "playwright.config.base.ts (no retries, baseURL localhost:9876); .github/workflows/browser-tests.yml \"Start E2E app: symfony serve --daemon\" then \"Run browser tests\""
+  ],
+  "fix_idea": "In playwright.config.base.ts add `retries: process.env.CI ? 1 : 0` (Toolkit config already has it) and add a readiness poll (curl --retry-connrefused on :9876) between \"Start E2E app\" and \"Run browser tests\" in browser-tests.yml.",
+  "mechanism": "playwright.config.base.ts defines no retries/webServer; the workflow starts the e2e app with `symfony serve --daemon` and runs tests at once, so the first request of a package can hit ECONNRESET / closed target (or a 30 s page.goto timeout on a cold server) and fails with no retry.",
+  "title": "symfony/ux browser tests: shared Playwright config has no retries, e2e server started without readiness wait"
+ },
+ "ux-icons-live-iconify-network": {
+  "board": "",
+  "evidence": [
+   "job 105213445587: LockIconsCommandTest::testImportFoundIcons TransportException Recv failure: Connection reset by peer (api.iconify.design)",
+   "job 105429820503: WarmCacheCommandTest::testCanWarmCache same reset; next commits green",
+   "job 105786427509: RenderIconsInTwigTest::testRenderAliasIcons reset on api.iconify.design/flowbite.json",
+   "src/Icons/tests/Integration/Command/LockIconsCommandTest.php:48,67 and RenderIconsInTwigTest.php:48 carry #[Group('network')]; 3.x job (10-28) idle timeout for testForceImportFoundIcons"
+  ],
+  "fix_idea": "Serve the Iconify responses from a MockHttpClient/fixture JSON in the Icons TestKernel (http_client mock) for these tests, or retry the remote fetch; keep one separate live smoke test.",
+  "mechanism": "Four #[Group(network)] Icons integration tests import icons from the real Iconify API through the kernel HttpClient; a connection reset or idle timeout from the remote fails them.",
+  "title": "symfony/ux Icons tests call the live api.iconify.design"
+ },
+ "ux-shadcn-dropdown-focus-after-open": {
+  "board": "",
+  "evidence": [
+   "3.x a0480b3e48: \"shows icons, shortcuts and a destructive item (dark)\" toBeFocused on first menuitem timed out 5 s; sibling test \"opens on click and focuses the first item (dark)\" flaky-then-passed",
+   "job 114725462509: dropdown-menu.spec.ts \"closes on Tab\" focus/hide timeout, \"1 flaky\" in same job, next commit bd8f4ff9 green",
+   "src/Toolkit/kits/shadcn/dropdown-menu/assets/controllers/dropdown_menu_controller.js:57-74 open(): showPopover(); _focusFirstItem()"
+  ],
+  "fix_idea": "In dropdown_menu_controller.js open(), focus the first/last item after the popover is visible (retry in requestAnimationFrame or on the toggle/transitionend event) instead of synchronously after showPopover(), as da12c43d did for navigation-menu.",
+  "mechanism": "dropdown_menu_controller.open() calls showPopover() then focuses the first item synchronously; while the popover is still in its visibility transition the item cannot take focus, so toBeFocused on Profile times out (same mechanism as ux-03 navigation-menu).",
+  "title": "shadcn dropdown-menu: first-item focus lost right after showPopover"
+ },
+ "ux-toolkit-screenshot-render-flake": {
+  "board": "",
+  "evidence": [
+   "job 147353258631: shadcn/sidebar-12/default dark 66 px diff, reported \"1 flaky\" (retry passed); PR touches only flowbite-5",
+   "3.x 99cb4b7b7b: daisyui-5/drawer icon-only sidebar (light) 24 px then 29 px on retry (varying count)",
+   "10-09 PR branch: shadcn/dropdown-menu nested radio group in a submenu (dark) diff, passed on retry",
+   "src/Toolkit/assets/test/browser/fixtures.ts testState(): `await act(page); await expect(page).toHaveScreenshot(name, { fullPage })`; examples.spec.ts:18 same"
+  ],
+  "fix_idea": "In fixtures.ts add a settle step before toHaveScreenshot (await all document.getAnimations() finished + two rAFs, like settle() in dropdown-menu.spec.ts) and/or set expect.toHaveScreenshot.maxDiffPixels in src/Toolkit/assets/playwright.config.ts.",
+  "mechanism": "Toolkit screenshot tests (examples.spec.ts and testState() in fixtures.ts) compare fullPage screenshots right after gotoExample/act with no wait for transitions/layout to settle and no pixel tolerance, so a few-pixel nondeterministic render (24, 29, 66 px) fails the first attempt.",
+  "title": "symfony/ux Toolkit toHaveScreenshot diffs that pass on retry"
+ }
+}

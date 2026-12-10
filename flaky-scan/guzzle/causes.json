@@ -1,0 +1,44 @@
+{
+ "guzzle-ci-test-server-no-readiness": {
+  "board": "",
+  "evidence": [
+   "job 146922125090 (Windows, e4ae837899): CurlFactoryTest::testEmitsProgressToFunction cURL error 7 Failed to connect to 127.0.0.1:8126 after 0 ms; PR run green",
+   "job 117416744936 (Windows): StreamHandlerTest::testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly fopen to 127.0.0.1:8126 drip-timeout-gzip failed",
+   ".github/workflows/ci.yml (8.6) build-windows: \"Start test servers\" then \"Run tests: vendor/bin/phpunit.bat\"; tests/bootstrap.php Server::start()"
+  ],
+  "fix_idea": "Add a readiness step after \"Start test servers\" in ci.yml (poll 127.0.0.1:8126 until it answers, bash loop with curl --retry-connrefused) for the Windows job, or make tests/bootstrap.php Server::start() wait for the port.",
+  "mechanism": "ci.yml \"Start test servers\" runs `./vendor/bin/http_test_server &` and the next step starts phpunit with no wait for port 8126, so on slow Windows runners the first requests get connection refused / failed fopen.",
+  "title": "guzzle CI starts http_test_server in background and runs phpunit at once"
+ },
+ "guzzle-handler-server-queue-leftover": {
+  "board": "",
+  "evidence": [
+   "job 136327224637 (c6643f800d): CurlMultiHandlerTest::testSendsRequest got 500 instead of 200; re-run passed",
+   "job 146933703837 (fe84311902): testDoesNotTransferANonPrintableAsciiUriHost Server::received() not [] ; attempt 2 passed",
+   "tests/Handler/CurlMultiHandlerTest.php:1558 testSendsRequest has no Server::flush() before Server::enqueue()"
+  ],
+  "fix_idea": "Call Server::flush() in setUp() of the handler test classes (or at the top of testSendsRequest) and find the earlier test whose request completes after its test ends (e.g. unwaited promise).",
+  "mechanism": "All handler tests share one node server queue; CurlMultiHandlerTest::testSendsRequest enqueues without Server::flush() and a leftover queued response/received request from an earlier test gives a 500 or a non-empty Server::received().",
+  "title": "guzzle handler tests leave state in the shared node test server"
+ },
+ "guzzle-interim-response-timeout-margin": {
+  "board": "",
+  "evidence": [
+   "job 145949793367 (Windows 8.5, PR run, sha 9d3290ceed): \"Expected ResponseTimeoutException\" at StreamHandlerTest.php:6479; push run 47607634058 of same sha green",
+   "tests/Handler/StreamHandlerTest.php @9d3290ceed:6470-6485 Server::enqueueRawByteParts([103 x2, 3000])"
+  ],
+  "fix_idea": "Reproduce on Windows/with an injected delay; widen the margin (TIMEOUT 0.5 vs 3000 ms stall) or assert via a deterministic raw-parts server; same family as gz-01 but not covered by its 1.2 s header-block fix.",
+  "mechanism": "Test enqueues two 103 responses then a 3000 ms stall with TIMEOUT 0.5; on one Windows 8.5 run the handler did not raise ResponseTimeoutException (line 6479). Exact mechanism not isolated (timing/stream-select margin on Windows).",
+  "title": "StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse returns instead of timing out on Windows"
+ },
+ "guzzle-tls-chunked-handshake-timeout": {
+  "board": "",
+  "evidence": [
+   "job 147708382662 (c46054fa74, Linux): ConnectTimeoutException fopen(): SSL: Handshake timed out, StreamHandler.php:1063; push run of same sha green",
+   "tests/Handler/StreamHandlerTest.php:6169 (8.6): startTlsHttpServer waits only for the first output line, then connects with READ_TIMEOUT 0.2"
+  ],
+  "fix_idea": "Have the TLS fixture signal readiness only after it is accepting (listen/stream_socket_server done) and give the client connect/handshake a generous timeout (only READ_TIMEOUT 0.2 should be short).",
+  "mechanism": "testReadsStreamedChunkedTlsBodyAsItArrives starts tests/Handler/tls-http-server.php via proc_open, and on a loaded runner the SSL handshake (fopen) times out before the server serves.",
+  "title": "StreamHandlerTest TLS chunked test: handshake timed out against forked TLS server"
+ }
+}

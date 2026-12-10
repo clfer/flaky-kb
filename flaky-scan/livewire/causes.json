@@ -1,0 +1,255 @@
+{
+ "livewire-alpine-ui-cdn": {
+  "board": "",
+  "evidence": [
+   "src/Tests/AlpineUiBrowserTest.php:18 and :74 script src https://unpkg.com/@alpinejs/ui@3.13.4-beta.0",
+   "1 of 32 jobs on ebf5e50f, unrelated diff"
+  ],
+  "fix_idea": "Vendor the alpine/ui script locally (or add waitUntil on window.Alpine ui plugin before clicking).",
+  "mechanism": "test script tag points to unpkg.com; if the CDN is late the listbox button is not interactable.",
+  "title": "AlpineUiBrowserTest loads @alpinejs/ui from unpkg at runtime"
+ },
+ "livewire-data-loading-fixed-pause": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportDataLoading/BrowserTest.php:39-42 pause(10) then data-loading true, pause(350) vs usleep(250ms)",
+   "BrowserTest.php:66-83 pause(6)/pause(350)/pause(10) vs usleep(250ms)",
+   "BrowserTest.php:114-126 pause(10)/50/300 vs usleep(200ms)/usleep(250ms)",
+   "BrowserTest.php:162-167 pause(10)/pause(50) vs usleep(400ms) cancel",
+   "job 106349450033-style single-job failures; passed on re-run (a5a6b585, c3bb7328)"
+  ],
+  "fix_idea": "Replace the fixed pauses with waitUsing/waitFor on the attribute (assertAttribute inside a polling wait) and make the server delay much longer than the poll granularity, or gate the request on a file/flag the test releases instead of usleep.",
+  "mechanism": "pause(6/10/50/300) after click is compared to a usleep(200-400ms) server request: if Chrome or the runner is slow the request ends (or starts) outside the window and data-loading is missing or still set.",
+  "title": "SupportDataLoading BrowserTest: fixed pauses vs usleep request"
+ },
+ "livewire-databinding-dirty-pause": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportDataBinding/BrowserTest.php:143-145 type, pause(50), assertVisible @dirty-indicator",
+   "BrowserTest.php:151-153 same after failed request",
+   "f755c098: 1 of 32 jobs; job 106349450033 passed on re-run"
+  ],
+  "fix_idea": "Replace pause(50)+assertVisible with waitFor('@title-dirty')/waitFor('@dirty-indicator').",
+  "mechanism": "type()/click then fixed pause(50) then assertVisible of an x-show dirty indicator; Alpine update not awaited.",
+  "title": "SupportDataBinding $dirty tests: pause(50) then assertVisible"
+ },
+ "livewire-drawer-random-foo": {
+  "board": "",
+  "evidence": [
+   "src/Drawer/UnitTest.php:70 assertStringNotContainsString('foo', $component->html())",
+   "src/Drawer/UnitTest.php:85 str()->random(5)",
+   "passed on re-run (job 108990439968)"
+  ],
+  "fix_idea": "Render a fixed name (e.g. 'bar') or strip the random id before asserting.",
+  "mechanism": "assertStringNotContainsString('foo', html) while the view renders str()->random(5) and the component id is random: 'foo' can appear by chance.",
+  "title": "Drawer UnitTest: random string can contain 'foo'"
+ },
+ "livewire-echo-presence-leave-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportEvents/EchoBrowserTest.php:115-119 waitForNavigate, waitFor, assertScript leftChannels",
+   "passed on re-run: 4.x 27f83081, codex 3a3e9f6a"
+  ],
+  "fix_idea": "Use waitUntil('window.fakeEchoLeftChannels.includes(\"room\")').",
+  "mechanism": "fakeEchoLeftChannels asserted right after waitFor('@second-page'), channel teardown not awaited.",
+  "title": "EchoBrowserTest presence leave: assertion right after navigate"
+ },
+ "livewire-entangle-debounce-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportLegacyModels/Tests/DataBindingModelsBrowserTest.php:70-71 waitForLivewire()->type then assertSeeIn",
+   "3a89cce6 and 727237e6 (job 107054235982): 1 job of 32 each"
+  ],
+  "fix_idea": "Use waitForTextIn instead of assertSeeIn.",
+  "mechanism": "type() then assertSeeIn immediately after waitForLivewire, without waiting for the debounced entangle sync.",
+  "title": "SupportLegacyModels entangle: assertSeeIn right after waitForLivewire"
+ },
+ "livewire-fileupload-5s-wait": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportFileUploads/BrowserTest.php:265-270 waitUntil photos.length === 1/2",
+   "BrowserTest.php:616-619 pause(250) then waitUntil input value === ''",
+   "main 9c8db0f8, job 136659747360 (Browser 2 L12 only); passed on re-run"
+  ],
+  "fix_idea": "Pass a longer timeout to the upload waitUntil/waitForTextIn calls in these tests.",
+  "mechanism": "waitUntil/waitForText with the default 5s timeout for an upload callback, exceeded in a single slow job (Browser 2 L12).",
+  "title": "SupportFileUploads: upload wait times out in one slow job"
+ },
+ "livewire-fileupload-kind-show-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportFileUploads/BrowserTest.php:123-124 waitForTextIn then assertVisible('@photo-is-image')",
+   "sha 3a89cce6: 1 job; other jobs and later commits green"
+  ],
+  "fix_idea": "Use waitFor('@photo-is-image') instead of assertVisible.",
+  "mechanism": "waitForTextIn('@photo-kind','image') then assertVisible('@photo-is-image'): the wire:show/x-show element updates after the text, race.",
+  "title": "SupportFileUploads rich object kind: assertVisible after waitForTextIn"
+ },
+ "livewire-forms-disabled-fixed-pause": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportDisablingFormsDuringRequest/BrowserTest.php:29-32 click, pause(10), assertAttribute @range disabled; usleep(500ms) at :14",
+   "BrowserTest.php:62-66 same for @color, pause(600) after",
+   "sha 5dc0f2b3 passed runs 34090262764 and 34092511456, failed 34093140432",
+   "61b46ace job 101768391996 passed on re-run"
+  ],
+  "fix_idea": "Use waitUsing/waitFor on the disabled attribute instead of pause(10) and lengthen/gate the server delay.",
+  "mechanism": "click('@submit') then pause(10) then assertAttribute disabled; the 500ms usleep request is short relative to a stalled browser, race with request completion.",
+  "title": "SupportDisablingFormsDuringRequest: pause(10) then assert [disabled]"
+ },
+ "livewire-frontend-assets-alert-race": {
+  "board": "",
+  "evidence": [
+   "src/Mechanisms/FrontendAssets/BrowserTest.php:17-18 visit()->assertDialogOpened('hi mom')",
+   "job 105345083934 (main 3bf96580)"
+  ],
+  "fix_idea": "Wait for the dialog (waitUntil alert present / waitForDialog) before asserting.",
+  "mechanism": "assertDialogOpened right after visit; NoAlertOpenException when the script alert has not fired yet.",
+  "title": "FrontendAssets custom endpoint: dialog asserted before it opens"
+ },
+ "livewire-interceptors-cancel-margin": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportInterceptors/BrowserTest.php:407 setTimeout(() => cancel(), 200)",
+   "BrowserTest.php:~402 pause(250) then intercepts assertion",
+   "job on 0fdbe554 Browser 3 L11"
+  ],
+  "fix_idea": "Replace pause(250) by waitUntil('window.intercepts.length === 3').",
+  "mechanism": "interceptor cancels after setTimeout 200ms while test does pause(250) then asserts intercepts.length == 3: only 50ms of slack.",
+  "title": "SupportInterceptors cancel in flight: 50ms margin"
+ },
+ "livewire-islands-append-source-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportIslands/BrowserTest.php:1222-1225 waitForLivewire()->click then assertSourceHas",
+   "sha b6537521: 1 of 32 jobs in each of 2 runs, next commit 7befd24d green"
+  ],
+  "fix_idea": "Use waitUsing/waitForTextIn or poll the page source instead of a one-shot assertSourceHas.",
+  "mechanism": "assertSourceHas checks an exact DOM string immediately after waitForLivewire, before the morph is applied.",
+  "title": "SupportIslands append mode: assertSourceHas right after waitForLivewire"
+ },
+ "livewire-isolating-lazy-timestamps": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportIsolating/BrowserTest.php:134-144 text(@time-N) comparisons after pause(500)",
+   "job 102286930399 passed on re-run",
+   "b6730559 also a broken PR commit (7 occ)"
+  ],
+  "fix_idea": "Assert on request count/bundling (e.g. a server-side counter or request log) rather than comparing timestamps with tight tolerances.",
+  "mechanism": "assertNotEquals/equals on LARAVEL_START timestamps of lazy vs polling requests, off by 10-40ms depending on request timing.",
+  "title": "SupportIsolating lazy vs polling: wall-clock timestamp assertions"
+ },
+ "livewire-legacy-actions-click-lost": {
+  "board": "",
+  "evidence": [
+   "legacy_tests/Browser/Actions/Test.php:16-40 waitForLivewire()->click chain",
+   "sha 5119c7f8 passed run 34077102147, failed run 34079818080 (1 of 32 jobs)"
+  ],
+  "fix_idea": "Wait for Livewire to be loaded before the first click.",
+  "mechanism": "click then waitForLivewire: request never triggered (click lost); passed in one run and failed in another on sha 5119c7f8.",
+  "title": "legacy_tests Browser/Actions: click before Livewire ready"
+ },
+ "livewire-legacy-loading-visible-race": {
+  "board": "",
+  "evidence": [
+   "legacy_tests/Browser/Loading/Test.php:57-58 and :65-68 waitFor('@targeting') then assertVisible",
+   "sha 707b58ff: island loader tests fail in the same job, other jobs green"
+  ],
+  "fix_idea": "Make the request long enough or hold it with a release flag, and assert all loaders with one waitUntil/waitFor each.",
+  "mechanism": "waitFor('@targeting') then assertVisible('@targeting-both') races a short loading request that may end between the two calls.",
+  "title": "legacy_tests Browser/Loading: assertVisible right after waitFor on a short request"
+ },
+ "livewire-navigate-html-attrs-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportNavigate/BrowserTest.php:790-793 waitForText then assertScript class/attr2/attr1",
+   "1 job per sha on 5 unrelated commits (4.x de2bd6f2)"
+  ],
+  "fix_idea": "Use waitUntil on the html attributes instead of assertScript.",
+  "mechanism": "after waitForText('On second html attributes page') the <html> class/attrs are asserted at once, but they are applied after the text swap.",
+  "title": "SupportNavigate html attributes: assertScript after waitForText"
+ },
+ "livewire-persistent-mw-shared-post": {
+  "board": "",
+  "evidence": [
+   "src/Mechanisms/PersistentMiddleware/BrowserTest.php:189 and :266 waitForText('Protected Content')",
+   "BrowserTest.php:315-316 and :341-342 Post::truncate()/Post::insert() in sibling tests",
+   "fails on many branches incl main 2026-12-09; PR #10824 (setUp reset) closed unmerged"
+  ],
+  "fix_idea": "Reset Post rows in setUp (or restore after the truncating tests), e.g. re-insert the default post in setUp/tearDown, or give the truncating tests their own model.",
+  "mechanism": "test_that_authorization_middleware_is_re_applied (and _on_page_components) wait 5s for 'Protected Content' but Post (Sushi sqlite cache) is truncated/re-inserted by the child_component_does_not_404 tests, so post 1 can be absent depending on order.",
+  "title": "PersistentMiddleware authorization tests share Sushi Post state"
+ },
+ "livewire-querystring-except-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportQueryString/BrowserTest.php:1213-1215 waitForLivewire()->click then assertScript location.search ''",
+   "1 job per sha on 4 unrelated commits"
+  ],
+  "fix_idea": "Use waitUntil('window.location.search === \"\"').",
+  "mechanism": "assertScript on window.location.search right after click/waitForLivewire, pushState/replaceState not yet applied.",
+  "title": "SupportQueryString except: location.search asserted without wait"
+ },
+ "livewire-reactive-props-overlap-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportReactiveProps/BrowserTest.php:883-889 pause(25) then waitForTextIn update-count 2",
+   "fails on 5 unrelated commits (4.x de9abdae, ded1cc70 pass in sibling run); b6730559 excluded"
+  ],
+  "fix_idea": "Make the test deterministic: serialize requests explicitly (hold first request with a flag) and assert the final state with waitUntil.",
+  "mechanism": "debounce 5ms live requests overlap; the 5s wait for update-count '2' depends on request ordering/pause(25).",
+  "title": "SupportReactiveProps overlapping live requests: order-dependent count"
+ },
+ "livewire-redirects-click-lost": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportRedirects/BrowserTest.php:51-52 waitForText then waitForLivewire()->click('@button')",
+   "1 job per sha on 2 unrelated commits over 36 days"
+  ],
+  "fix_idea": "Wait for Livewire to be loaded (waitForLivewireToLoad) before clicking.",
+  "mechanism": "click then waitForLivewire: request is never triggered because the click is lost before Livewire is initialized.",
+  "title": "SupportRedirects test_can_redirect: click before Livewire ready"
+ },
+ "livewire-virtual-props-lazy-race": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportVirtualProperties/BrowserTest.php:127-128 assertSee('Loading...') then waitFor('#loaded')",
+   "3 of 5 main runs on 2026-09-21 in Browser 2 L12 only"
+  ],
+  "fix_idea": "Make the lazy request wait for a release flag so the placeholder is deterministic.",
+  "mechanism": "assertSee('Loading...') right after visit races the lazy-load request that replaces the placeholder.",
+  "title": "SupportVirtualProperties lazy load: assertSee('Loading...') with no wait"
+ },
+ "livewire-wire-loading-fixed-pause": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportWireLoading/BrowserTest.php:977-979 click island then pause(10), loader visible, usleep(500ms) at :945",
+   "BrowserTest.php:1028-1049 pause(10)/pause(300)/pause(300) around two 500ms requests",
+   "BrowserTest.php:1151-1158 cancel after 200ms, pause(300), request 500ms",
+   "passed on re-run, other jobs of same sha green"
+  ],
+  "fix_idea": "Replace pause(N) with waitFor/waitUntil on the loader state and have the server request block until the test releases it (flag file) rather than sleeping 500ms.",
+  "mechanism": "click then pause(10)/pause(300) then assertVisible/assertMissing on wire:loading elements tied to a usleep(500ms) request and a 200ms scheduled cancel; timing margin too small under load.",
+  "title": "SupportWireLoading BrowserTest: pause(10) vs usleep(500ms) loaders"
+ },
+ "livewire-wire-ref-fixed-pause": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportWireRef/BrowserTest.php:181-184 click, pause(50), assertConsoleLogHasNoErrors/assertSeeIn",
+   "912356b5: 1 job, next commit green"
+  ],
+  "fix_idea": "Replace pause(50) with waitForTextIn.",
+  "mechanism": "click then pause(50) 'wait for children to update' then assertSeeIn.",
+  "title": "SupportWireRef dispatch to ref: pause(50)"
+ },
+ "livewire-wire-sort-drag-timing": {
+  "board": "",
+  "evidence": [
+   "src/Features/SupportWireSort/BrowserTest.php:153-155 drag then waitForTextIn @result",
+   "jobs 136664597148, 145503465135 on 2 PR commits"
+  ],
+  "fix_idea": "Use a more robust drag (manual mouse down/move/up with pauses) or retry the drag inside waitUsing.",
+  "mechanism": "drag() then waitForTextIn 5s; drag sometimes not registered by Sortable.",
+  "title": "SupportWireSort item id: drag timing"
+ }
+}
