@@ -2208,53 +2208,41 @@
  "Symfony\\Component\\Cache\\Tests\\Adapter\\ChainAdapterLazyGhostTest::testGetItem#8464a1bf": {
   "fixed_by": {
    "commits": {
-    "6.4": "e6364c2be8f"
+    "6.4": "e6364c2be8f",
+    "7.4": "1500ae9e150"
    },
-   "merged_at": "2026-11-27T13:46:46+01:00",
-   "pr": 68456
+   "merged_at": "2026-11-27T13:53:29Z",
+   "pr": 68475
   },
-  "notes": "real: newLazyGhost() missing on PHP 8.3 (7.4 unit 8.3); fixed by #68456 (merged 2026-11-27 12:46Z)",
+  "notes": "real: newLazyGhost() missing on PHP 8.3 (7.4 unit 8.3); fixed by #68456 (merged 2026-11-27 12:46Z)\n2026-12-10: not a regression: #68456 added the test on 6.4 with a @requires PHP 8.4 annotation, not applied on 7.4 after the upmerge; fixed on 7.4 by #68475 (RequiresPhp attribute, merged 2026-11-27 13:53Z); the 3 runs predate it",
   "owner": "scan",
-  "regressed_runs": [
-   46007041174,
-   46010054737,
-   46010463199
-  ],
-  "status": "regressed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\ChainAdapterLazyGhostTest::testSave#8464a1bf": {
   "fixed_by": {
    "commits": {
-    "6.4": "e6364c2be8f"
+    "6.4": "e6364c2be8f",
+    "7.4": "1500ae9e150"
    },
-   "merged_at": "2026-11-27T13:46:46+01:00",
-   "pr": 68456
+   "merged_at": "2026-11-27T13:53:29Z",
+   "pr": 68475
   },
-  "notes": "real: newLazyGhost() missing on PHP 8.3 (7.4 unit 8.3); fixed by #68456 (merged 2026-11-27 12:46Z)",
+  "notes": "real: newLazyGhost() missing on PHP 8.3 (7.4 unit 8.3); fixed by #68456 (merged 2026-11-27 12:46Z)\n2026-12-10: not a regression: #68456 added the test on 6.4 with a @requires PHP 8.4 annotation, not applied on 7.4 after the upmerge; fixed on 7.4 by #68475 (RequiresPhp attribute, merged 2026-11-27 13:53Z); the 3 runs predate it",
   "owner": "scan",
-  "regressed_runs": [
-   46007041174,
-   46010054737,
-   46010463199
-  ],
-  "status": "regressed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\ChainAdapterLazyGhostTest::testSaveDeferred#8464a1bf": {
   "fixed_by": {
    "commits": {
-    "6.4": "e6364c2be8f"
+    "6.4": "e6364c2be8f",
+    "7.4": "1500ae9e150"
    },
-   "merged_at": "2026-11-27T13:46:46+01:00",
-   "pr": 68456
+   "merged_at": "2026-11-27T13:53:29Z",
+   "pr": 68475
   },
-  "notes": "real: newLazyGhost() missing on PHP 8.3 (7.4 unit 8.3); fixed by #68456 (merged 2026-11-27 12:46Z)",
+  "notes": "real: newLazyGhost() missing on PHP 8.3 (7.4 unit 8.3); fixed by #68456 (merged 2026-11-27 12:46Z)\n2026-12-10: not a regression: #68456 added the test on 6.4 with a @requires PHP 8.4 annotation, not applied on 7.4 after the upmerge; fixed on 7.4 by #68475 (RequiresPhp attribute, merged 2026-11-27 13:53Z); the 3 runs predate it",
   "owner": "scan",
-  "regressed_runs": [
-   46007041174,
-   46010054737,
-   46010463199
-  ],
-  "status": "regressed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testDefaultLifeTime#c070a267": {
   "board": "fix-15",
