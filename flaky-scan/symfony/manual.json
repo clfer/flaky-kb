@@ -3044,7 +3044,8 @@
     "title": "[HttpClient] Let the test suite run on another port so that several runs can work in parallel"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: 2026-12-10 fix-41 step 0-1: DNS fallback refuted (0/6 failing logs carry the amphp/dns warning; amphp/dns v2 loads the Windows config once, async). Starved test process under windows.yml's concurrent HttpClient + 12-suite layout; CPU contention reproduces the message on Amp v4 and v5. testTimeoutOnInitialize failures returned when #68514 removed #66077's tag (8.x: 7.5% -> ~0% -> 2.5%). 7.4 never fails (open). No deterministic fix; tag route waits for the user.",
+  "owner": "fix-41",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBlockingStream#9388e36c": {
@@ -3533,7 +3534,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass",
+  "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass\n2026-12-10: 2026-12-10 fix-41 step 0-1: DNS fallback refuted (0/6 failing logs carry the amphp/dns warning; amphp/dns v2 loads the Windows config once, async). Starved test process under windows.yml's concurrent HttpClient + 12-suite layout; CPU contention reproduces the message on Amp v4 and v5. testTimeoutOnInitialize failures returned when #68514 removed #66077's tag (8.x: 7.5% -> ~0% -> 2.5%). 7.4 never fails (open). No deterministic fix; tag route waits for the user.",
+  "owner": "fix-41",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
@@ -3564,7 +3566,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail",
+  "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail\n2026-12-10: 2026-12-10 fix-41 step 0-1: DNS fallback refuted (0/6 failing logs carry the amphp/dns warning; amphp/dns v2 loads the Windows config once, async). Starved test process under windows.yml's concurrent HttpClient + 12-suite layout; CPU contention reproduces the message on Amp v4 and v5. testTimeoutOnInitialize failures returned when #68514 removed #66077's tag (8.x: 7.5% -> ~0% -> 2.5%). 7.4 never fails (open). No deterministic fix; tag route waits for the user.",
+  "owner": "fix-41",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStream#263da791": {

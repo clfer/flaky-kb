@@ -87,15 +87,15 @@
  "httpclient-amp-windows-loop-stalls": {
   "board": "fix-41",
   "evidence": [
-   "job 148638210776 (sha d94356da84, 8.2, 2026-12-09): 'Failed asserting that 2.416 is less than 1.0' testTimeoutOnInitialize; 6 more on 8.1/8.2 12-04..12-09 and 12 PR runs 11-28..12-07, after #68514 (merged 2026-11-28)",
-   "job 147669678572 (e2d09e93a7, 8.2, 12-08): TimeoutException 'Idle timeout ... /timeout-header-slow' thrown by AmpResponse destructor after $this->fail() at HttpClientTestCase.php:895 (the 2 s slow endpoint answered inside the stall)",
-   "job 138012703691 (2c984d3084) and 141049623534 (0a1f4592f7): testEndOfResponseIsNotDelayed 1.57 / 1.46 s vs 0.5; job 148243920018 (c45dc08ae6, 8.1) testMaxConnectDurationPreservesAsync",
-   "closed PR symfony/symfony#68672 (fix-36) diagnosed the same DNS fallback for testCompletedResponseDoesNotBlockOtherResponses; src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php:877-905 (testTimeoutOnInitialize)"
+   "testTimeoutOnInitialize on Windows 8.x: 56 failures / ~750 runs before #66077's transient-on-windows tag (to 09-14), 1 / ~3800 while tagged (09-15..11-27), 26 / ~1040 after #68514 (fix-16) removed the tag (11-28..12-10); 7.4: 0/85, 0/1009, 0/596",
+   "0 of 6 failing job logs (148638210776, 147669678572, 148243920018, 145359473929, 148752601593, 145601722962) contain the amphp/dns 'falling back to synchronous, blocking resolver' warning; maintainer found none in 494 failed Windows jobs (#68672)",
+   "local (Docker, PHP 8.4.28): baseline 0.30-0.50 s on 8.2/Amp v5 and 0.30-0.44 s on 7.4/Amp v4; with --cpus=0.5 and 4 busy loops: v5 6/10 and v4 10/10 fail with 'Failed asserting that 1.0-2.1 is less than 1.0'",
+   "job 147669678572 (e2d09e93a7, 8.2, 12-08): Idle timeout /timeout-header-slow thrown by the AmpResponse destructor after $this->fail() (the 2 s endpoint answered inside a > 2 s stall); testEndOfResponseIsNotDelayed 3 PR hits, testMaxConnectDurationPreservesAsync 2 push + 2 PR hits, same job"
   ],
-  "fix_idea": "Extend the fix-36 approach: give the Amp test client a 'resolve' => ['localhost' => '127.0.0.1'] default in AmpHttpClientTest::getHttpClient() (keeps DNS out of every timed section) and, for testTimeoutOnInitialize, widen the 1.0 s bound or mark it transient-on-windows if the stall persists.",
-  "mechanism": "Amp v4 tests that assert short durations (testTimeoutOnInitialize 4 x 0.25 s timeouts < 1.0 s, testEndOfResponseIsNotDelayed < 0.5 s, testMaxConnectDurationPreservesAsync < 2 s) fail with 1.1-5.4 s measured on the Windows x86 minimal-exts job: amphp/dns v1 finds no nameserver and falls back to the blocking gethostbynamel(), so connection set-up stalls the event loop. #68514 only moved the timeout-header race (50 ms -> 2 s endpoint); the duration bound and the 2 s endpoint still lose to a loop stall.",
+  "fix_idea": "No deterministic fix found. Maintainer's offer on #68672: transient-on-windows on testFailureBeforeHeadersIsNotDelayed, testCompletedResponseDoesNotBlockOtherResponses, testEndOfResponseIsNotDelayed; extended here to restore the Amp testTimeoutOnInitialize tag #68514 removed (7.4) and testMaxConnectDurationPreservesAsync (8.1). User decision pending (fix-41).",
+  "mechanism": "The HttpClient suite runs as a background job next to up to 12 parallel component suites on the windows-2022 runner (windows.yml, 577d1fa52ad + b78cc10dc); a starved test process stretches 4 x 0.25 s timeouts (baseline 0.30-0.50 s) past the 1.0 s bound. CPU contention reproduces the CI message on Amp v4 and v5 alike; not the amphp/dns fallback (no warning in any failing job; amphp/dns v2 loads the Windows config once per process, async). Open: why only 8.x (Amp v5, PHP 8.4.1) fails and 7.4 (Amp v4, PHP 8.2.0) never does.",
   "ticket": "",
-  "title": "AmpHttpClientTest wall-clock bounds fail when the Windows x86 loop stalls (blocking DNS fallback)"
+  "title": "AmpHttpClientTest wall-clock bounds fail when the Windows x86 test process is starved (DNS fallback refuted)"
  },
  "httpclient-guzzle-delay-lower-bound": {
   "board": "",
