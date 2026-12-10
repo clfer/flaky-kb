@@ -702,6 +702,17 @@
     <p class="cd-sum" id="cd-sum"><b data-draw="cd-n" data-ds="candidates" data-source="cd-candidates">—</b> fixer candidates, <b data-draw="cd-n" data-ds="others" data-source="cd-others-0 cd-others-1 cd-others-2 cd-others-3">—</b> other backlog entries and <b data-draw="cd-n" data-ds="groups" data-source="cd-groups">—</b> cards; <b data-draw="cd-realsig" data-source="cd-build">—</b> real bug signatures are counted per directory, not listed.</p>
     <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records carry a group this page does not list: add it to board/index.html in the flaky-kb repository.</p>
     <div class="cd-groups" data-source="cd-candidates cd-others-0 cd-others-1 cd-others-2 cd-others-3 cd-groups">
+      <details class="cd-g" id="cd-g-regressed" data-g="regressed" open>
+        <summary><span class="cd-gl">Regressed</span> <b class="ff-count" data-draw="cd-count" data-g="regressed">—</b><span class="cd-hint">A fix that did not hold, or does not reach every branch.</span></summary>
+        <details class="cd-sub" id="cd-s-regressed-again" data-g="regressed" data-s="again" open>
+          <summary><span class="cd-gl">Failed again after the fix</span> <b class="ff-count" data-draw="cd-count" data-g="regressed" data-s="again">—</b><span class="cd-hint">Find why the fix did not hold.</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="regressed" data-s="again"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-regressed-open" data-g="regressed" data-s="open" open>
+          <summary><span class="cd-gl">A branch the fix does not reach</span> <b class="ff-count" data-draw="cd-count" data-g="regressed" data-s="open">—</b><span class="cd-hint">Bring the fix to that branch.</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="regressed" data-s="open"></ul>
+        </details>
+      </details>
       <details class="cd-g" id="cd-g-board" data-g="board" data-cards>
         <summary><span class="cd-gl">On the board</span> <b class="ff-count" data-draw="cd-count" data-g="board">—</b><span class="cd-hint">One card per board record; its fix is tracked in the Flaky tests tab.</span></summary>
         <div data-draw="cd-cards" data-g="board"></div>
@@ -711,26 +722,18 @@
         <div data-draw="cd-cards" data-g="analyzed"></div>
       </details>
       <details class="cd-g" id="cd-g-triaged" data-g="triaged" open>
-        <summary><span class="cd-gl">Triaged</span> <b class="ff-count" data-draw="cd-count" data-g="triaged">—</b><span class="cd-hint">A triage set their status.</span></summary>
-        <details class="cd-sub" id="cd-s-triaged-flaky" data-g="triaged" data-s="flaky" open>
-          <summary><span class="cd-gl">Flaky</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="flaky">—</b></summary>
-          <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="flaky"></ul>
-        </details>
-        <details class="cd-sub" id="cd-s-triaged-notflaky" data-g="triaged" data-s="notflaky">
-          <summary><span class="cd-gl">Not flaky</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="notflaky">—</b></summary>
-          <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="notflaky"></ul>
-        </details>
+        <summary><span class="cd-gl">Triaged</span> <b class="ff-count" data-draw="cd-count" data-g="triaged">—</b><span class="cd-hint">Open waits: a triage looked, nothing to fix in the test until they change.</span></summary>
         <details class="cd-sub" id="cd-s-triaged-ci" data-g="triaged" data-s="ci">
-          <summary><span class="cd-gl">CI environment</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="ci">—</b></summary>
+          <summary><span class="cd-gl">CI environment</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="ci">—</b><span class="cd-hint">Fixed in the environment, outside the tests.</span></summary>
           <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="ci"></ul>
         </details>
         <details class="cd-sub" id="cd-s-triaged-inconclusive" data-g="triaged" data-s="inconclusive" open>
-          <summary><span class="cd-gl">Inconclusive</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="inconclusive">—</b></summary>
+          <summary><span class="cd-gl">Watch for a repeat</span> <b class="ff-count" data-draw="cd-count" data-g="triaged" data-s="inconclusive">—</b><span class="cd-hint">No cause found; a new failure reopens it. Expires after 90 days without one.</span></summary>
           <ul class="cd-list" data-draw="cd-rows" data-g="triaged" data-s="inconclusive"></ul>
         </details>
       </details>
       <details class="cd-g" id="cd-g-todo" data-g="todo" open>
-        <summary><span class="cd-gl">To analyze</span> <b class="ff-count" data-draw="cd-count" data-g="todo">—</b><span class="cd-hint">Nobody looked at them yet.</span></summary>
+        <summary><span class="cd-gl">To analyze</span> <b class="ff-count" data-draw="cd-count" data-g="todo">—</b><span class="cd-hint">A triage names their cause or rules them out.</span></summary>
         <details class="cd-sub" id="cd-s-todo-flakysig" data-g="todo" data-s="flakysig" open>
           <summary><span class="cd-gl">Flaky signature</span> <b class="ff-count" data-draw="cd-count" data-g="todo" data-s="flakysig">—</b><span class="cd-hint">The scanner's flaky patterns match; no triage yet.</span></summary>
           <ul class="cd-list" data-draw="cd-rows" data-g="todo" data-s="flakysig"></ul>
@@ -739,9 +742,13 @@
           <summary><span class="cd-gl">Unknown</span> <b class="ff-count" data-draw="cd-count" data-g="todo" data-s="unknown">—</b></summary>
           <ul class="cd-list" data-draw="cd-rows" data-g="todo" data-s="unknown"></ul>
         </details>
+        <details class="cd-sub" id="cd-s-todo-nocause" data-g="todo" data-s="nocause" open>
+          <summary><span class="cd-gl">Flaky, no cause named</span> <b class="ff-count" data-draw="cd-count" data-g="todo" data-s="nocause">—</b><span class="cd-hint">Found flaky before a flaky verdict had to name its cause.</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="todo" data-s="nocause"></ul>
+        </details>
       </details>
       <details class="cd-g" id="cd-g-others" data-g="others">
-        <summary><span class="cd-gl">Others</span> <b class="ff-count" data-draw="cd-count" data-g="others">—</b><span class="cd-hint">Not fix targets: real bugs, CI failures, already fixed, crashed runs.</span></summary>
+        <summary><span class="cd-gl">Others</span> <b class="ff-count" data-draw="cd-count" data-g="others">—</b><span class="cd-hint">Not fix targets: real bugs, CI failures, ruled out, expired watches, already fixed, crashed runs.</span></summary>
         <details class="cd-sub" id="cd-s-others-realsig" data-g="others" data-s="realsig">
           <summary><span class="cd-gl">Real bug signature</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="realsig">—</b><span class="cd-hint">Counted per directory only; the per-directory others.json lists them.</span></summary>
           <table class="cd-rs" data-source="cd-build"><thead><tr><th>Dir</th><th>Repo</th><th class="ff-num">Entries</th></tr></thead><tbody data-draw="cd-realsig-rows"></tbody></table>
@@ -749,6 +756,14 @@
         <details class="cd-sub" id="cd-s-others-cisig" data-g="others" data-s="cisig">
           <summary><span class="cd-gl">CI environment signature</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="cisig">—</b></summary>
           <ul class="cd-list" data-draw="cd-rows" data-g="others" data-s="cisig"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-others-ruled" data-g="others" data-s="ruled">
+          <summary><span class="cd-gl">Ruled not flaky</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="ruled">—</b><span class="cd-hint">A triage ruled them not flaky (not-flaky, wontfix).</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="others" data-s="ruled"></ul>
+        </details>
+        <details class="cd-sub" id="cd-s-others-expired" data-g="others" data-s="expired">
+          <summary><span class="cd-gl">Watch expired</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="expired">—</b><span class="cd-hint">No failure in the 90 days before the scan's end.</span></summary>
+          <ul class="cd-list" data-draw="cd-rows" data-g="others" data-s="expired"></ul>
         </details>
         <details class="cd-sub" id="cd-s-others-fixed" data-g="others" data-s="fixed">
           <summary><span class="cd-gl">Already fixed</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="fixed">—</b></summary>
