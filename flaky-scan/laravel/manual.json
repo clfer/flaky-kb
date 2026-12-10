@@ -7,6 +7,11 @@
   "classification_override": "real",
   "notes": "2026-12-09: triage 2026-12-09: PHP 8.5 fatal 'A never-returning method must not return' in jasonmccreary/double ClassGenerator (ContextualAttributeBindingTest:250), deterministic on both master commits dd89c801a4/048ab3ffac; fixed next day by e3461bb24f (composer.json double ^1.1.1)."
  },
+ "Illuminate\\Tests\\Cache\\CacheDynamoDbStoreTest::testTouchMethodCorrectlyCallsDynamoDb#ff17c858": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Second-boundary race: :expiry and :now read from two clock reads, 59 vs 60; 3 unrelated 13.x commits 10-02, 11-14, 11-16 (jobs 110837933070, 132575014946, 133434311490).",
+  "status": "triaged"
+ },
  "Illuminate\\Tests\\Console\\CommandSignatureTest::testCommandSignatureMatchesFixture@Illuminate\\Foundation\\Console\\KeyGenerateCommand#7d6fb76e": {
   "classification_override": "real",
   "notes": "2026-12-09: triage 2026-12-09: 13.x branch breakage: 13 consecutive failing tests.yml runs 2026-11-02 15:18..11-03 00:15 (fixture mismatch KeyGenerateCommand options), green from 2026-11-03 14:35."
@@ -21,7 +26,9 @@
     "state": "closed",
     "title": "[9.x] Use secure randomness in Arr:random and Arr:shuffle"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10 watch: 9.x prefer-lowest job 120105700891 (faker 1.21.0) seeded fr_FR region() not in expected list; one occurrence, 9.x later commits green; likely faker version data, not proven.",
+  "status": "triaged"
  },
  "Illuminate\\Tests\\Integration\\Console\\CommandSchedulingTest::testExecutionOrder#69da7be3": {
   "board": "lv-01",
@@ -105,7 +112,8 @@
     "title": "Use error output for console components"
    }
   ],
-  "notes": "2026-12-09: triage 2026-12-09: wall-clock second-boundary race: test builds Carbon::now()->addSecond() with the real clock before setTestNow; Kernel::whenRequestLifecycleIsLongerThan turns it into int seconds via secondsUntil() (timestamp - currentTime()), so a second tick in between gives threshold 0 and the handler fires. Single failure on 13.x 321caf77d6, no test change needed to pass elsewhere."
+  "notes": "2026-12-09: triage 2026-12-09: wall-clock second-boundary race: test builds Carbon::now()->addSecond() with the real clock before setTestNow; Kernel::whenRequestLifecycleIsLongerThan turns it into int seconds via secondsUntil() (timestamp - currentTime()), so a second tick in between gives threshold 0 and the handler fires. Single failure on 13.x 321caf77d6, no test change needed to pass elsewhere.\n2026-12-10: triage 2026-12-10: Wall-clock second-boundary race: Carbon::now()->addSecond() before setTestNow; secondsUntil gives 0 when a second ticks (job 140234764712). Single occurrence.",
+  "status": "triaged"
  },
  "Illuminate\\Tests\\Integration\\Queue\\UniqueJobTest::testRolledBackQueuedListenerReleasesItsUniqueLock#ff17c858": {
   "classification_override": "flaky",
@@ -143,7 +151,8 @@
     "title": "[13.x] Fix time-sensitive flaky test in NotificationDatabaseChannelTest"
    }
   ],
-  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes."
+  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes.\n2026-12-10: triage 2026-12-10: Second-boundary race: expected Carbon::now() string built before the channel reads its own now; 2 different 13.x commits 10-07 and 10-17 (jobs 112570683350, 117258488956).",
+  "status": "triaged"
  },
  "Illuminate\\Tests\\Notifications\\NotificationDatabaseChannelTest::testCustomizeTypeIsSentToDatabase#8defe70d": {
   "classification_override": "flaky",
@@ -157,11 +166,13 @@
     "title": "[13.x] Fix time-sensitive flaky test in NotificationDatabaseChannelTest"
    }
   ],
-  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes."
+  "notes": "2026-12-09: triage 2026-12-09: second-boundary race: expectation uses Carbon::now()->toDateTimeString() (seconds) built earlier than the channel's own Carbon::now() read_at compared loosely via __toString; failure logs at xx:59.8 / :08.9 (near tick). Two different 13.x commits (10-07, 10-17), unrelated to the changes.\n2026-12-10: triage 2026-12-10: Second-boundary race: expected Carbon::now() string built before the channel reads its own now; 2 different 13.x commits 10-07 and 10-17 (jobs 112570683350, 117258488956).",
+  "status": "triaged"
  },
  "Illuminate\\Tests\\Process\\ProcessTest::testOutputCanBeRetrievedViaWaitCallback#dc4abae6": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: timing race: process started with start() then wait(callback); 'ls' can finish and its output be consumed before the wait callback is installed so $output stays empty (length 0). Single failure on 13.x 04eb94bb0d, PHP 8.4; weaker evidence (no re-run), watch for recurrence."
+  "notes": "2026-12-09: triage 2026-12-09: timing race: process started with start() then wait(callback); 'ls' can finish and its output be consumed before the wait callback is installed so $output stays empty (length 0). Single failure on 13.x 04eb94bb0d, PHP 8.4; weaker evidence (no re-run), watch for recurrence.\n2026-12-10: triage 2026-12-10: Race: ls finishes and output is consumed before the wait callback is installed, output empty (job 137772309071). Single occurrence, weaker evidence.",
+  "status": "triaged"
  },
  "Illuminate\\Tests\\Support\\SleepTest::testItSleepsForSecondsWithMilliseconds#9f59d95f": {
   "classification_override": "flaky",
@@ -199,6 +210,7 @@
     "title": "[10.x] Prevent encoding of IPv6 brackets in URL from route helper"
    }
   ],
-  "notes": "2026-12-09: triage 2026-12-09: real wall-clock Sleep::for(1.5) asserted within 0.03s; got 2.4 s on a Windows runner (0.9 s stall); timing sensitive."
+  "notes": "2026-12-09: triage 2026-12-09: real wall-clock Sleep::for(1.5) asserted within 0.03s; got 2.4 s on a Windows runner (0.9 s stall); timing sensitive.\n2026-12-10: triage 2026-12-10: Real-clock Sleep::for(1.5) asserted within 0.03s; got 2.4s on a Windows runner stall (job 111838853349).",
+  "status": "triaged"
  }
 }

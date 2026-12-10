@@ -601,7 +601,9 @@
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsAListOfTheScalarsWrappedIntoAListByAcceptAndWrap#263da791": {
-  "links_searched": "2026-12-09"
+  "classification_override": "real",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: High-deps only, 2 consecutive commits 2aeff73, ea89e3d (12-05), green at 571907: test added with the Config JSON schema dumper change, high-deps Config lacks it. Same as sibling testGeneratedSchemaAcceptsTheDocumentedShapesOfRetriedHttpCodes (real)."
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheDocumentedShapesOfRetriedHttpCodes#efbe664c": {
   "classification_override": "real",
@@ -1947,7 +1949,8 @@
     "title": "[AssetMapper] fix tests on Windows"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2)"
+  "notes": "2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2)\n2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2); single hit.",
+  "status": "triaged"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\MapperAwareAssetPackageIntegrationTest::testDefaultAssetPackageIsDecorated#12719404": {
   "board": "fix-18",
@@ -2294,7 +2297,8 @@
     "title": "[Clock] Remove superfluous timezone in constructor."
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: now - before = 1.4999988 < 1.499999 margin: MonotonicClock offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbor runs green (log expired, judged from excerpt and code)"
+  "notes": "2026-12-10: triage 2026-12-10: now - before = 1.4999988 < 1.499999 margin: MonotonicClock offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbor runs green (log expired, judged from excerpt and code)\n2026-12-10: triage 2026-12-10: MonotonicClock: now - before = 1.4999988 < 1.499999 margin: offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbour runs green; no upstream fix yet.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Config\\Tests\\Builder\\GeneratedConfigTest::testLegacyConfig#23ef04f1": {
   "classification_override": "flaky",
@@ -2318,6 +2322,11 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 68678
+  },
   "links": [
    {
     "date": "2026-12-03",
@@ -2327,12 +2336,15 @@
     "state": "closed",
     "title": "[Config] Fix ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded on slow runne"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Same-second mtime race: ResourceCheckerConfigCache::write() measures build time with time() after dumpFile() gave the meta its mtime, a second boundary over-backdates it. Failure 11-30 (b67bb51) predates the fix b6f12f03 (#68678, 12-03).",
+  "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsNotFreshWhenResourceIsModifiedInSameSecondAfterBeingLoaded#c070a267": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: test assumes cache and meta files share an mtime second; on a slow Windows runner the meta file lands a second later so isFresh is true. Siblings fixed for slow runners (b6f12f03db, 52ae1de7ff); also on a PR"
+  "notes": "2026-12-10: triage 2026-12-10: test assumes cache and meta files share an mtime second; on a slow Windows runner the meta file lands a second later so isFresh is true. Siblings fixed for slow runners (b6f12f03db, 52ae1de7ff); also on a PR\n2026-12-10: triage 2026-12-10: Test assumes cache and meta files share an mtime second; on a slow Windows runner the meta lands a second later so isFresh is true (a6da7d8, 12-08, after siblings were fixed by b6f12f03/52ae1de7); other direction, still not fixed.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Console\\Tests\\Helper\\ProcessHelperTest::testVariousProcessRuns#3709182f": {
   "classification_override": "flaky",
@@ -2387,8 +2399,13 @@
  },
  "Symfony\\Component\\CssSelector\\Tests\\XPath\\TranslatorTest::testTranslateLongChain#2a89d83a": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 69096
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: wall-clock assertLessThan(1 s) on Windows x86 minimal-exts (1.02-1.31 s) under CPU contention; 7.4 e3d15f8c53 passed between two failing commits with unrelated diffs (DI, Dotenv)"
+  "notes": "2026-12-10: triage 2026-12-10: wall-clock assertLessThan(1 s) on Windows x86 minimal-exts (1.02-1.31 s) under CPU contention; 7.4 e3d15f8c53 passed between two failing commits with unrelated diffs (DI, Dotenv)\n2026-12-10: triage 2026-12-10: Wall-clock assertLessThan(1 s) on Windows x86 minimal-exts (1.02-1.31 s) under CPU contention; 7.4 e3d15f8 passed between failing commits with unrelated diffs. Limit widened by #69096 (7043ea98, 12-09).",
+  "status": "fixed"
  },
  "Symfony\\Component\\DependencyInjection\\Tests\\Compiler\\AutowirePassTest::testOptionalParameter#36235685": {
   "classification_override": "flaky",
@@ -2580,7 +2597,10 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#854d9dfa": {
-  "links_searched": "2026-12-09"
+  "classification_override": "flaky",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureWhileOtherFibersRun#263da791": {
   "fixed_by": {
@@ -3438,7 +3458,10 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
-  "links_searched": "2026-12-09"
+  "classification_override": "flaky",
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86: test URL is 'http://'.$server->getOutput().'/', and the respond-and-close server printed a stream_socket_accept() timeout warning into that same stdout (job 148047402594), i.e. client connected late under 2-core contention. Unrelated PRs/branches, next runs green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testDestruct#2a89d83a": {
   "links": [
@@ -3538,7 +3561,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts timing on /timeout-body: under 2-core contention the body completed before on_progress saw dlNow>0, so nothing aborted (KNOWLEDGE Windows HttpClient contention); neighbor runs green"
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts timing on /timeout-body: under 2-core contention the body completed before on_progress saw dlNow>0, so nothing aborted (KNOWLEDGE Windows HttpClient contention); neighbor runs green\n2026-12-10: triage 2026-12-10: Windows x86 minimal-exts timing on /timeout-body: under 2-core contention the body completed before on_progress saw dlNow>0, so nothing aborted (KNOWLEDGE Windows HttpClient contention); neighbour runs green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPause#6a3b58e7": {
   "board": "fix-20",
@@ -4142,6 +4166,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-22",
@@ -4151,7 +4176,9 @@
     "state": "closed",
     "title": "[HttpClient] Mark the pause-during-body test of AmpHttpClient as transient on Windows"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NoPrivateNetworkHttpClientTest::testExcludeByHost#9d80d5c5": {
   "classification_override": "real",
@@ -4413,17 +4440,20 @@
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate\n2026-12-10: triage 2026-12-10: Second-boundary race: Expires = time()+3600 but getMaxAge computed later gives '3601' vs '3600' (job 114475936076; '61' vs '60' in 103367956049); 3 single hits on 3 commits Sep-Oct, neighbours green. Not fixed upstream.",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMinimumSharedMaxAgeWins#9388e36c": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate\n2026-12-10: triage 2026-12-10: Second-boundary race: Expires = time()+3600 but getMaxAge computed later gives '3601' vs '3600' (job 114475936076; '61' vs '60' in 103367956049); 3 single hits on 3 commits Sep-Oct, neighbours green. Not fixed upstream.",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testResponseIsExpirableButNotValidateableWhenMainResponseCombinesExpirationAndValidation#9388e36c": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate"
+  "notes": "2026-12-04: symfony coordinator classify: 4 single hits on 4 tests (7.4/8.2, Linux + Windows, push + PR, 09-08..10-11): Age/max-age header strings differ, likely a second-boundary race (time() between response creation and assertion); group candidate\n2026-12-10: triage 2026-12-10: Second-boundary race: Expires = time()+3600 but getMaxAge computed later gives '3601' vs '3600' (job 114475936076; '61' vs '60' in 103367956049); 3 single hits on 3 commits Sep-Oct, neighbours green. Not fixed upstream.",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\SubRequestHandlerTest::testUntrustedHeadersAreRemoved#c070a267": {
   "classification_override": "real",
@@ -4477,7 +4507,8 @@
  "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testStaleContainerIsReusedWhenAConcurrentProcessAlreadyRebuiltIt#e50c8f47": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: same key#sig passed on re-run in PR run 47846831572; 6 commits 12-05..12-09 Linux+Windows since test added (2deedb52f7); a6da7d8b touches no Kernel/Config code, next 8.2 run green. Likely second-boundary mtime race (meta backdating vs +1 s touch)"
+  "notes": "2026-12-10: triage 2026-12-10: same key#sig passed on re-run in PR run 47846831572; 6 commits 12-05..12-09 Linux+Windows since test added (2deedb52f7); a6da7d8b touches no Kernel/Config code, next 8.2 run green. Likely second-boundary mtime race (meta backdating vs +1 s touch)\n2026-12-10: triage 2026-12-10: Same key#sig passed on re-run in PR run 47846831572; 6 commits 12-05..12-09 on Linux+Windows since the test was added (2deedb52); a6da7d8 touches no Kernel/Config code, next 8.2 run green. Second-boundary mtime race (meta backdating vs +1 s touch).",
+  "status": "triaged"
  },
  "Symfony\\Component\\JsonSchema\\Tests\\JsonSchemaBundleTest::testGenericPropertiesAreExtracted#1a70fb86": {
   "classification_override": "real",
@@ -4514,12 +4545,14 @@
  "Symfony\\Component\\KeyManagement\\Tests\\DataCollector\\KeyManagementDataCollectorTest::testWhatIsHeldIsBoundedByTheCallSitesAndTheKeys#13c9a0da": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: fixed 64 KiB ceiling on a memory_get_usage delta (heap/GC state, not what the collector holds): 73192 on 95d134f4 (Config-only commit), 72680 on PR 3190b469 (12-09), ~480 green 8.2 Windows runs between"
+  "notes": "2026-12-10: triage 2026-12-10: fixed 64 KiB ceiling on a memory_get_usage delta (heap/GC state, not what the collector holds): 73192 on 95d134f4 (Config-only commit), 72680 on PR 3190b469 (12-09), ~480 green 8.2 Windows runs between\n2026-12-10: triage 2026-12-10: Fixed 64 KiB ceiling on a memory_get_usage delta (heap/GC state, not what the collector holds): 73192 on 95d134f (Config-only commit), 72680 on PR 3190b469; ~480 green 8.2 Windows runs in between.",
+  "status": "triaged"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnCannotBeReadFromAnEnvVar#8288f286": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: test kernel passes raw random_bytes(32) as an app.kms service arg; two % bytes make DI read a %param% placeholder, hence non-existent parameter with a garbage name (~0.6% per build). Fix: encode the key. Other garbage-name sigs likely same cause"
+  "notes": "2026-12-10: triage 2026-12-10: test kernel passes raw random_bytes(32) as an app.kms service arg; two % bytes make DI read a %param% placeholder, hence non-existent parameter with a garbage name (~0.6% per build). Fix: encode the key. Other garbage-name sigs likely same cause\n2026-12-10: triage 2026-12-10: Test kernel passes raw random_bytes(32) as an app.kms service arg; two % bytes make DI read a %param% placeholder, hence non-existent parameter with a garbage name (~0.6% per build). Fix: encode the key.",
+  "status": "triaged"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#05bff734": {
   "classification_override": "flaky",
@@ -4550,12 +4583,14 @@
  "Symfony\\Component\\Lock\\Tests\\Serializer\\LockKeyNormalizerTest::testNormalizeAndDenormalize#9f59d95f": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner. Same sig on testDenormalizeXml in PR runs (11-23)"
+  "notes": "2026-12-10: triage 2026-12-10: compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner. Same sig on testDenormalizeXml in PR runs (11-23)\n2026-12-10: triage 2026-12-10: Compares two real-clock getRemainingLifetime() reads with a 0.001 s delta; they were 2.4 ms apart on the Windows x86 runner (6759101). Same sig on testDenormalizeXml in PR runs (11-23); no upstream fix.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testDsnConstructor#18d60d28": {
   "classification_override": "flaky",
@@ -4569,12 +4604,14 @@
     "title": "[Lock] Add DoctrineDbalMysqlStore for advisory locking"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testExistsOnKeyClone#18d60d28": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testResourcesDifferingOnlyByCase#18d60d28": {
   "classification_override": "flaky",
@@ -4588,17 +4625,20 @@
     "title": "[Cache][RateLimiter][Scheduler] Let configured pools replace the default pools of other bundles"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): previous test testDeleteReleasesTheResourceWhenLockIsLost ends holding foo, freed only when MySQL ends that session after disconnect; save at line 280 lost the race. FrameworkBundle-only commit, next run green"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): previous test testDeleteReleasesTheResourceWhenLockIsLost ends holding foo, freed only when MySQL ends that session after disconnect; save at line 280 lost the race. FrameworkBundle-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testStoresAreStateless#18d60d28": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalMysqlStoreTest::testStringifiedFetches#18d60d28": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect. 09-02: the 5 tests right after testOtherConnConflictException failed, next passed; Tui-only commit, next run green\n2026-12-10: triage 2026-12-10: Leftover GET_LOCK on sha256(foo): MySQL frees it only when it ends the previous test session, after the client disconnect; several consecutive DoctrineDbalMysqlStoreTest tests fail then the next passes; unrelated commit (Tui/FrameworkBundle only), next run green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testCreatesTableInTransaction#fcda587b": {
   "classification_override": "flaky",
@@ -4663,6 +4703,11 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#6a3b58e7": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 69038
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -4672,7 +4717,9 @@
     "state": "open",
     "title": "[Console] Filter native path completion by file extension"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Test slept 1.2 s then asserted a lock with TTL 1.9 still exists: a >0.7 s stall on the Windows x86 all-extensions runner (jobs 147669679145, 147770627231, 12-08) expires it. Fixed by #69038 (bfee7fbf, 12-08 20:27, reads the stored expiration).",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
   "board": "fix-24",
@@ -4893,7 +4940,8 @@
  "Symfony\\Component\\Mailer\\Tests\\EventListener\\PgpMimeSignedMessageListenerTest::testPgpMimeMessageSigningProcess#0e282aff": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: fix-34 family: gpg detach-sign Corrupted protection (Windows Git gpg). Same test passed on re-run in PR run 47821242319; db8e8a29 touches only a Messenger test, next 8.2 Windows run green"
+  "notes": "2026-12-10: triage 2026-12-10: fix-34 family: gpg detach-sign Corrupted protection (Windows Git gpg). Same test passed on re-run in PR run 47821242319; db8e8a29 touches only a Messenger test, next 8.2 Windows run green\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mailer\\Tests\\Event\\MessageEventsTest::testMessageLeftInTheQueueIsStillReported#6deab2b2": {
   "classification_override": "real",
@@ -6126,12 +6174,14 @@
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testFlushMultipleBatchOnStop#ff17c858": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: same mechanism as testFlushBatchOnStop (#68856) but NOT fixed: still new DummyBatchHandler() with 1 s idle timeout at 81e1fe6c (12-08); next 8.2 unit run green; candidate for the same idleTimeout null fix"
+  "notes": "2026-12-10: triage 2026-12-10: same mechanism as testFlushBatchOnStop (#68856) but NOT fixed: still new DummyBatchHandler() with 1 s idle timeout at 81e1fe6c (12-08); next 8.2 unit run green; candidate for the same idleTimeout null fix\n2026-12-10: triage 2026-12-10: Same mechanism as testFlushBatchOnStop (fixed by #68856/a9596a43): fixture still uses new DummyBatchHandler() with 1 s idle timeout, compared in whole seconds, 81e1fe6 (12-08); next 8.2 unit run green. Not fixed yet.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testGcCollectCyclesIsCalledOnIdleWorker#996886fe": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover state: gc_collect_cycles() at WorkerTest:3128 destroys the unacked Acknowledger left by the failed testFlushMultipleBatchOnStop in the same job (81e1fe6c), __destruct throws; goes with that fix"
+  "notes": "2026-12-10: triage 2026-12-10: leftover state: gc_collect_cycles() at WorkerTest:3128 destroys the unacked Acknowledger left by the failed testFlushMultipleBatchOnStop in the same job (81e1fe6c), __destruct throws; goes with that fix\n2026-12-10: triage 2026-12-10: Leftover state: gc_collect_cycles() in WorkerTest destroys the unacked Acknowledger left by failed testFlushMultipleBatchOnStop in the same job (81e1fe6), __destruct throws; goes with that fix.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\WorkerTest::testParallelExecutionBatchesMessagesOnTheSameTask#263da791": {
   "board": "fix-30",
@@ -6162,7 +6212,8 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testBccRecipientKeyIdIsHiddenWhenTheMessageWasSignedFirst#0e282aff": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (fdc5f6bb, 10-10), fix-34 gpg family; Windows run a1b120e1 green 74 min later"
+  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (fdc5f6bb, 10-10), fix-34 gpg family; Windows run a1b120e1 green 74 min later\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncrypting#6b41b967": {
   "board": "fix-34",
@@ -6196,7 +6247,8 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#0e282aff": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (882358ea, 11-30), fix-34 gpg family; next Windows run c8dfd713 green"
+  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (882358ea, 11-30), fix-34 gpg family; next Windows run c8dfd713 green\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "fix-34",
@@ -6462,7 +6514,8 @@
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorEndsAfterWaitUntilTimedOut#1e4a200d": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: also 3 PR branches 11-13..11-23 (pr dir): Windows x86, sleep(5) process exceeds 0.5 s timeout path; candidate"
+  "notes": "2026-12-04: symfony coordinator classify: also 3 PR branches 11-13..11-23 (pr dir): Windows x86, sleep(5) process exceeds 0.5 s timeout path; candidate\n2026-12-10: triage 2026-12-10: Windows x86: setTimeout(0.5) then $p->start() on c:\\php\\php.exe; proc_open + updateStatus took >0.5 s under contention so start() itself throws via checkTimeout (stack Process.php:432). 5 hits on 5 unrelated commits/PRs 10-12..12-08.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorInputDoesNotWaitForOutput#2a89d83a": {
   "links": [
@@ -6509,7 +6562,8 @@
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testSetStreamAsInput#9f59d95f": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1a (TypeInfo-only diff) green on Process; single hit"
+  "notes": "2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1a (TypeInfo-only diff) green on Process; single hit\n2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1 (TypeInfo-only diff) green on Process; single hit.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking#2a89d83a": {
   "links": [
@@ -6542,6 +6596,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testUpdateStatus#7a2ef224": {
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2019-01-03",
@@ -6551,7 +6606,9 @@
     "state": "closed",
     "title": "Transient tests hunting II"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Passed on re-run (job 141901039485 attempt 1, 7.4 unit 8.2): empty output of trivial child `echo foo`, KNOWLEDGE row (UnixPipes stream_select silent drop), 8 earlier hits, no natural trigger.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
   "links": [
@@ -7179,7 +7236,8 @@
  "Symfony\\Component\\WebLink\\Tests\\HttpHeaderParserTest::testParseTimeGrowsLinearly#2a89d83a": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: wall-clock ratio assertion (best of 3 hrtime, 16x header under 64x time) missed by 1-5% on 3 commits 12-07..09 (7.4, 8.3), green runs around each; runner timing noise"
+  "notes": "2026-12-10: triage 2026-12-10: wall-clock ratio assertion (best of 3 hrtime, 16x header under 64x time) missed by 1-5% on 3 commits 12-07..09 (7.4, 8.3), green runs around each; runner timing noise\n2026-12-10: triage 2026-12-10: Wall-clock ratio assertion (16x header under 64x time, best of 3 hrtime) missed by 1-5% on 3 unrelated commits 12-07..09 (7.4, 8.3), after the 12-05 rework 5ade7643; green runs around each: runner timing noise, no fix yet.",
+  "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#0d17f098": {
   "links_searched": "2026-12-09",
