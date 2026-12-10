@@ -22,7 +22,7 @@
  "repo": "symfony/symfony",
  "since": "2026-09-03",
  "source": "gh",
- "until": "2026-12-09",
+ "until": "2026-12-10",
  "workflows": [
   "integration-tests.yml",
   "unit-tests.yml",
