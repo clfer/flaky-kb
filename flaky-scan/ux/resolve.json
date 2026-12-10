@@ -1,7 +1,7 @@
 [
  {
   "branch": "sa/ux-upload",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/99317830388/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/99317830388/logs failed: gh: Server Error (HTTP 410)",
   "job": "UX Upload PHP E2E",
   "job_id": 99317830388,
   "lines": [
@@ -14,7 +14,7 @@
  },
  {
   "branch": "dependabot/github_actions/github-actions-45ec9c34e0",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/101307154135/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/101307154135/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-lowest)",
   "job_id": 101307154135,
   "lines": [
@@ -27,7 +27,7 @@
  },
  {
   "branch": "ux-image",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/101331044323/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/101331044323/logs failed: gh: Server Error (HTTP 410)",
   "job": "php (dev, 8.5)",
   "job_id": 101331044323,
   "lines": [
@@ -40,7 +40,7 @@
  },
  {
   "branch": "3.x",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102109211363/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102109211363/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-lowest)",
   "job_id": 102109211363,
   "lines": [
@@ -53,7 +53,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102832166709/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832166709/logs failed: gh: Server Error (HTTP 410)",
   "job": "php (8.4, lowest)",
   "job_id": 102832166709,
   "lines": [
@@ -66,7 +66,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102832167960/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832167960/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, chrome-lowest)",
   "job_id": 102832167960,
   "lines": [
@@ -79,7 +79,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168075/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168075/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-latest)",
   "job_id": 102832168075,
   "lines": [
@@ -92,7 +92,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168100/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168100/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, chrome-latest)",
   "job_id": 102832168100,
   "lines": [
@@ -105,7 +105,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168238/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168238/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, chrome-lowest)",
   "job_id": 102832168238,
   "lines": [
@@ -118,7 +118,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168276/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168276/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (8.1, firefox-latest)",
   "job_id": 102832168276,
   "lines": [
@@ -131,7 +131,7 @@
  },
  {
   "branch": "ux-disclose",
-  "fetch": "gh api repos/symfony/ux/actions/jobs/102832168431/logs failed: gh: Server Error (HTTP 410)",
+  "fetch": "gh api --allow-escape-sequences repos/symfony/ux/actions/jobs/102832168431/logs failed: gh: Server Error (HTTP 410)",
   "job": "test (7.4, firefox-latest)",
   "job_id": 102832168431,
   "lines": [
@@ -1359,5 +1359,27 @@
   "run_id": 44701432397,
   "source": "full log",
   "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": "gh api ok",
+  "job": "browser (5/8)",
+  "job_id": 141131853190,
+  "lines": [],
+  "log_host": null,
+  "run_id": 46194277966,
+  "source": "full log",
+  "workflow": "app-toolkit.yaml"
+ },
+ {
+  "branch": "3.x",
+  "fetch": "gh api ok",
+  "job": "test (8.1, chrome-latest)",
+  "job_id": 141134067815,
+  "lines": [],
+  "log_host": null,
+  "run_id": 46194981196,
+  "source": "full log",
+  "workflow": "browser-tests.yml"
  }
 ]
