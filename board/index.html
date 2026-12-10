@@ -138,7 +138,7 @@
   }
 </style>
 <style>
-  /* Candidates tab: the scanner's backlog files (datasets candidates, others, groups), grouped as board_group files them. */
+  /* Candidates tab: the scanner's backlog rows in the board's database (datasets cd-*), grouped as board_group files them. */
   .cd-build, .cd-sum { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .cd-build code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .cd-warn { color: var(--color-warn); }
@@ -181,6 +181,8 @@
   .cd-rs { border-collapse: collapse; font-size: var(--cds-font-size-caption); margin: 0 var(--cds-pad-md) var(--cds-pad-sm) calc(var(--cds-pad-md) + 16px); }
   .cd-rs th, .cd-rs td { padding: 4px 10px; text-align: start; border-top: 1px solid var(--color-border-line); }
   .cd-rs .ff-num { text-align: end; }
+  .cd-top { display: flex; align-items: baseline; gap: var(--cds-gap-sm); }
+  .cd-top .cd-build { flex: 1; min-width: 0; }
 </style>
 
 <div class="ff">
@@ -654,12 +656,15 @@
 
   <section class="ff-tab ff-view" data-tab="candidates" id="candidates" hidden>
     <span data-draw="cd-state"></span>
-    <p class="ff-empty" id="cd-loading" hidden>Loading the scanner files…</p>
-    <p class="ff-empty" id="cd-missing" hidden>Not on this board yet: <span data-draw="cd-missing">—</span>. The board owner attaches the scanner files as described in "Candidates tab data" of PROTOCOL.md in the flaky-kb repository.</p>
-    <p class="cd-build" id="cd-build">Scanner files built <span data-draw="cd-built" data-source="candidates">—</span> from flaky-kb commit <code data-draw="cd-commit" data-source="candidates">—</code><span class="cd-warn" id="cd-dirty" hidden>, with uncommitted scan state</span><span id="cd-dirty-unknown" hidden>; git could not tell whether the scan state was committed</span>.<span class="cd-warn" id="cd-mixed" hidden> The three files come from different builds: upload them together.</span></p>
-    <p class="cd-sum" id="cd-sum"><b data-draw="cd-n" data-ds="candidates" data-source="candidates">—</b> fixer candidates, <b data-draw="cd-n" data-ds="others" data-source="others">—</b> other backlog entries and <b data-draw="cd-n" data-ds="groups" data-source="groups">—</b> cards; <b data-draw="cd-realsig" data-source="others">—</b> real bug signatures are counted per directory, not listed.</p>
+    <p class="ff-empty" id="cd-loading" hidden>Loading the scanner rows…</p>
+    <p class="ff-empty" id="cd-missing" hidden>Not on this board yet: <span data-draw="cd-missing">—</span>. An Editor sets the Candidates data up from the gear of this tab, as described in "Candidates tab data" of PROTOCOL.md in the flaky-kb repository.</p>
+    <p class="ff-empty" id="cd-uninit" hidden>The Candidates data is not initialised on this board yet: an Editor initialises it from the gear of this tab.</p>
+    <div class="cd-top">
+      <p class="cd-build" id="cd-build">Scanner rows built <span data-draw="cd-built" data-source="cd-build">—</span> from flaky-kb commit <code data-draw="cd-commit" data-source="cd-build">—</code>, published <span data-draw="cd-at" data-source="cd-build">—</span><span class="cd-warn" id="cd-dirty" hidden>, with uncommitted scan state</span>.<span class="cd-warn" id="cd-publishing" hidden> A write is in progress, or stopped before its end (state <b data-draw="cd-state-name" data-source="cd-build">—</b>): rows may be partly updated until it ends or an Editor re-initialises the data from the gear.</span><span class="cd-warn" id="cd-truncated" hidden> Some rows are not shown: <span data-draw="cd-truncated">—</span> holds more than the 1 000 rows a dataset reads.</span><span class="cd-warn" id="cd-shards" hidden> The data was written with <b data-draw="cd-shards" data-source="cd-build">—</b> shards of other entries and this page reads <span data-draw="cd-shards-page">—</span>: an Editor re-initialises it from the gear.</span></p>
+    </div>
+    <p class="cd-sum" id="cd-sum"><b data-draw="cd-n" data-ds="candidates" data-source="cd-candidates">—</b> fixer candidates, <b data-draw="cd-n" data-ds="others" data-source="cd-others-0 cd-others-1 cd-others-2 cd-others-3">—</b> other backlog entries and <b data-draw="cd-n" data-ds="groups" data-source="cd-groups">—</b> cards; <b data-draw="cd-realsig" data-source="cd-build">—</b> real bug signatures are counted per directory, not listed.</p>
     <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records carry a group this page does not list: add it to board/index.html in the flaky-kb repository.</p>
-    <div class="cd-groups" data-source="candidates others groups">
+    <div class="cd-groups" data-source="cd-candidates cd-others-0 cd-others-1 cd-others-2 cd-others-3 cd-groups">
       <details class="cd-g" id="cd-g-board" data-g="board" data-cards>
         <summary><span class="cd-gl">On the board</span> <b class="ff-count" data-draw="cd-count" data-g="board">—</b><span class="cd-hint">One card per board record; its fix is tracked in the Flaky tests tab.</span></summary>
         <div data-draw="cd-cards" data-g="board"></div>
@@ -702,7 +707,7 @@
         <summary><span class="cd-gl">Others</span> <b class="ff-count" data-draw="cd-count" data-g="others">—</b><span class="cd-hint">Not fix targets: real bugs, CI failures, already fixed, crashed runs.</span></summary>
         <details class="cd-sub" id="cd-s-others-realsig" data-g="others" data-s="realsig">
           <summary><span class="cd-gl">Real bug signature</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="realsig">—</b><span class="cd-hint">Counted per directory only; the per-directory others.json lists them.</span></summary>
-          <table class="cd-rs" data-source="others"><thead><tr><th>Dir</th><th>Repo</th><th class="ff-num">Entries</th></tr></thead><tbody data-draw="cd-realsig-rows"></tbody></table>
+          <table class="cd-rs" data-source="cd-build"><thead><tr><th>Dir</th><th>Repo</th><th class="ff-num">Entries</th></tr></thead><tbody data-draw="cd-realsig-rows"></tbody></table>
         </details>
         <details class="cd-sub" id="cd-s-others-cisig" data-g="others" data-s="cisig">
           <summary><span class="cd-gl">CI environment signature</span> <b class="ff-count" data-draw="cd-count" data-g="others" data-s="cisig">—</b></summary>
@@ -1128,31 +1133,33 @@
   });
 </script>
 <script>
-  // Candidates tab. Three file datasets written by `flaky_scan.py board-files`, each {meta, rows}: candidates (fixer
-  // targets), others (every other backlog entry; others/realsig only counted in meta) and groups (the cards).
+  // Candidates tab. Rows live in the board's database, one document per row (flaky-kb spec "Candidates tab data in the
+  // board's database"), written by `flaky_scan.py board-ops` or the settings dialog below: store datasets cd-candidates
+  // (fixer targets), cd-others-<k> (every other backlog entry, sharded by _id; real bug signatures only counted in the
+  // build) and cd-groups (the cards), and cd-build (document `current`: the build the rows come from).
   // The scanner picks each record's [group, subgroup]; the page lists the groups its HTML holds.
-  const CD_DS = ['candidates', 'others', 'groups'];
+  const CD_SHARDS = 4;
+  const CD_OTHERS = Array.from({ length: CD_SHARDS }, (_, k) => 'cd-others-' + k);
+  const CD_ROWS = { candidates: ['cd-candidates'], others: CD_OTHERS, groups: ['cd-groups'] };
+  const CD_DS = ['cd-candidates', ...CD_OTHERS, 'cd-groups', 'cd-build'];
+  window.cdConf = { shards: CD_SHARDS };
   const cdOkRepo = (s) => typeof s === 'string' && /^[\w.-]+\/[\w.-]+$/.test(s);
   const cdHttps = (u) => typeof u === 'string' && /^https:\/\//.test(u);
   const cdStr = (v) => (v == null ? '' : String(v));
-  // The type hands a file row's nested arrays (group, jobs, members, evidence) to the page as JSON text.
+  // Store rows keep nested arrays (group, jobs, members, evidence) as arrays; a file dataset would hand them as JSON text.
   const cdList = (v) => { if (Array.isArray(v)) return v; if (typeof v !== 'string' || !v.startsWith('[')) return []; try { const x = JSON.parse(v); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
   const cdDirs = (x) => { const l = cdList(x.dirs).map(cdStr).filter(Boolean); return l.length ? l : [cdStr(x.dir)]; };
   const cdFmt = d3.utcFormat('%Y-%m-%d %H:%M UTC');
-  const cdRows = (id) => {
+  const cdDate = (v) => { const dt = v ? new Date(v) : null; return dt && !isNaN(dt) ? cdFmt(dt) : (cdStr(v) || '—'); };
+  const cdRowsOf = (id) => {
     const d = dash.data(id);
     if (d.status !== 'ok') return null;
     const v = d.data;
     return Array.isArray(v) ? v : (v && Array.isArray(v.rows) ? v.rows : []);
   };
-  const cdMeta = (id, label) => {
-    const d = dash.data(id);
-    if (d.status !== 'ok') return '';
-    const list = Array.isArray(d.meta) ? d.meta : (d.data && Array.isArray(d.data.meta) ? d.data.meta : []);
-    const m = list.find((x) => x && x.label === label);
-    return m ? cdStr(m.value) : '';
-  };
-  const cdFirstOk = () => CD_DS.find((id) => dash.data(id).status === 'ok') || null;
+  // candidates, others (the shards merged) or groups; null until every dataset under it is loaded.
+  const cdRows = (name) => { const parts = CD_ROWS[name].map(cdRowsOf); return parts.some((p) => !p) ? null : [].concat(...parts); };
+  const cdBuild = () => { const r = cdRowsOf('cd-build'); return r ? r.find((x) => x && x.id === 'current') || null : null; };
   const cdByOcc = (a, b) => ((Number(b.occurrences) || 0) - (Number(a.occurrences) || 0)) || cdStr(b.last_seen).localeCompare(cdStr(a.last_seen));
   const cdHide = (sel, on) => document.querySelectorAll(sel).forEach((x) => { x.hidden = on; });
   const cdFix = (id) => { const rows = window.ffRows ? window.ffRows() : null; return (rows && id) ? rows.find((x) => x.id === id) || null : null; };
@@ -1189,10 +1196,10 @@
       if (!cards.has(g)) cards.set(g, []);
       cards.get(g).push(c);
     }
-    let realsig = [];
-    try { const v = JSON.parse(cdMeta('others', 'realsig_by_dir') || '[]'); if (Array.isArray(v)) realsig = v.filter((x) => x && typeof x === 'object'); } catch (e) { realsig = []; }
+    const b = cdBuild() || {};
+    const realsig = cdList(b.realsig_by_dir).filter((x) => x && typeof x === 'object');
     for (const x of realsig) if (x.dir && cdOkRepo(x.repo) && !repoOf.has(x.dir)) repoOf.set(x.dir, x.repo);
-    const total = cdMeta('others', 'realsig');
+    const total = cdStr(b.realsig);
     const realsigTotal = total !== '' && Number.isFinite(Number(total)) ? Number(total) : realsig.reduce((n, x) => n + (Number(x.entries) || 0), 0);
     const m = { recs, buckets, repoOf, cards, unknown, realsig, realsigTotal, hasOthers: !!oth };
     cdMemo = { refs, m };
@@ -1266,7 +1273,7 @@
     if (!tpl || !tpl.content.firstElementChild) return null;
     const det = tpl.content.firstElementChild.cloneNode(true);
     const slot = (n) => det.querySelector(`[data-slot="${n}"]`) || document.createElement('span');
-    const id = cdStr(c.id);
+    const id = cdStr(c.card_id);
     det.id = 'cd-card-' + id.replace(/[^\w-]+/g, '-');
     const rec = cdFix(cdStr(c.board));
     cdBoardChip(det.querySelector('[data-slot="board"]'), cdStr(c.board));
@@ -1313,36 +1320,40 @@
   // Row lists are built when their section is open: the closed ones hold most of the backlog.
   document.querySelectorAll('details.cd-sub').forEach((d) => d.addEventListener('toggle', () => { if (d.open) dash.draw('cd-rows'); }));
 
+  const cdBad = () => CD_DS.map((id) => [id, dash.data(id).status]).filter(([, s]) => s !== 'ok' && s !== 'loading');
   dash.draw('cd-state', () => {
     const st = CD_DS.map((id) => dash.data(id).status);
+    const bad = cdBad(), none = bad.length === CD_DS.length && bad.every(([, s]) => s === 'missing');
+    const b = cdBuild(), bs = dash.data('cd-build').status;
     cdHide('#cd-loading', !st.includes('loading'));
-    cdHide('#cd-missing', !st.some((s) => s !== 'ok' && s !== 'loading'));
-    const src = cdFirstOk();
-    cdHide('#cd-build', !src);
-    cdHide('#cd-sum', !src);
-    const dirty = src ? cdMeta(src, 'dirty') : '';
-    cdHide('#cd-dirty', dirty !== 'true');
-    cdHide('#cd-dirty-unknown', dirty !== 'unknown');
-    const builds = new Set(CD_DS.filter((id) => dash.data(id).status === 'ok').map((id) => cdMeta(id, 'built') + ' ' + cdMeta(id, 'commit')));
-    cdHide('#cd-mixed', builds.size < 2);
+    // No dataset at all is the not-initialised case; a partial setup or a failed load is listed by name.
+    cdHide('#cd-missing', !bad.length || none);
+    cdHide('#cd-uninit', !(none || (bs === 'ok' && !b)));
+    cdHide('#cd-build', !b);
+    cdHide('#cd-sum', !b);
+    cdHide('#cd-dirty', !b || !(b.dirty === true || b.dirty === 'true'));
+    cdHide('#cd-publishing', !b || b.state === 'done');
+    cdHide('#cd-truncated', !CD_DS.some((id) => dash.data(id).truncated));
+    cdHide('#cd-shards', !b || Number(b.shards) === CD_SHARDS);
     const m = window.cdModel();
     cdHide('#cd-unknown', !m || !m.unknown);
     document.querySelectorAll('details.cd-g, details.cd-sub').forEach((d) => { d.hidden = !m || !window.cdCount(m, d.dataset.g, d.dataset.s); });
   });
   dash.draw('cd-missing', (el) => {
-    const bad = CD_DS.map((id) => [id, dash.data(id).status]).filter(([, s]) => s !== 'ok' && s !== 'loading');
-    el.textContent = bad.length ? bad.map(([id, s]) => `${id} (${s === 'missing' ? 'not attached' : s === 'error' ? 'failed to load' : s})`).join(', ') : '—';
+    const bad = cdBad();
+    el.textContent = bad.length ? bad.map(([id, s]) => `${id} (${s === 'missing' ? 'not set up' : s === 'error' ? 'failed to load' : s})`).join(', ') : '—';
   });
-  dash.draw('cd-built', (el) => {
-    const src = cdFirstOk(), v = src ? cdMeta(src, 'built') : '';
-    const dt = v ? new Date(v) : null;
-    el.textContent = dt && !isNaN(dt) ? cdFmt(dt) : (v || '—');
-  });
+  dash.draw('cd-built', (el) => { const b = cdBuild(); el.textContent = b ? cdDate(b.built) : '—'; });
+  dash.draw('cd-at', (el) => { const b = cdBuild(); el.textContent = b ? cdDate(b.at) : '—'; });
   dash.draw('cd-commit', (el) => {
-    const src = cdFirstOk(), v = src ? cdMeta(src, 'commit') : '';
+    const v = cdStr((cdBuild() || {}).commit);
     el.textContent = v ? v.slice(0, 12) : '—';
     el.title = v;
   });
+  dash.draw('cd-state-name', (el) => { const b = cdBuild(); el.textContent = b ? cdStr(b.state) || 'none' : '—'; });
+  dash.draw('cd-shards', (el) => { const b = cdBuild(); el.textContent = b ? cdStr(b.shards) || 'no' : '—'; });
+  dash.draw('cd-shards-page', (el) => { el.textContent = CD_SHARDS; });
+  dash.draw('cd-truncated', (el) => { const t = CD_DS.filter((id) => dash.data(id).truncated); el.textContent = t.length ? t.join(', ') : '—'; });
   dash.draw('cd-n', (el) => { const rows = cdRows(el.dataset.ds); el.textContent = rows ? rows.length : '—'; });
   dash.draw('cd-realsig', (el) => { const m = window.cdModel(); el.textContent = m && m.hasOthers ? m.realsigTotal : '—'; });
   dash.draw('cd-unknown', (el) => { const m = window.cdModel(); el.textContent = m ? m.unknown : '—'; });
