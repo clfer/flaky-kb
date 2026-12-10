@@ -629,3 +629,5 @@
 {"base": "4.x", "branch": "ghabriel25:fix/json-method-exception-mapping", "conclusion": "success", "created_at": "2026-12-09T10:24:34Z", "event": "pull_request", "run_attempt": 1, "run_id": 48280798887, "sha": "92177757bc", "workflow": "test-prs.yml"}
 {"branch": "main", "conclusion": "success", "created_at": "2026-12-09T15:46:31Z", "event": "push", "run_attempt": 1, "run_id": 48340571403, "sha": "282a0f0911", "workflow": "test-main.yml"}
 {"branch": "main", "conclusion": "failure", "created_at": "2026-12-09T15:46:48Z", "event": "push", "run_attempt": 1, "run_id": 48340628052, "sha": "a7ff284ce3", "workflow": "test-main.yml"}
+{"base": "main", "branch": "Godmartinz:fix/malformed-snapshot-checksum", "conclusion": "action_required", "created_at": "2026-12-09T20:36:26Z", "event": "pull_request", "run_attempt": 1, "run_id": 48399600579, "sha": "95da3b5bf8", "workflow": "test-prs.yml"}
+{"base": "4.x", "branch": "SanderMuller:flush-state-when-testing-call-throws", "conclusion": "action_required", "created_at": "2026-12-10T10:05:03Z", "event": "pull_request", "run_attempt": 1, "run_id": 48521254230, "sha": "2c1456f660", "workflow": "test-prs.yml"}
