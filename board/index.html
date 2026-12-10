@@ -183,6 +183,20 @@
   .cd-rs .ff-num { text-align: end; }
   .cd-top { display: flex; align-items: baseline; gap: var(--cds-gap-sm); }
   .cd-top .cd-build { flex: 1; min-width: 0; }
+  .cd-gear { font: inherit; padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; }
+  dialog.cd-set { width: min(46rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); padding: var(--cds-pad-md); }
+  dialog.cd-set::backdrop { background: rgba(0, 0, 0, .35); }
+  .cd-set h2 { margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-heading); }
+  .cd-set h3 { margin: var(--cds-gap-sm) 0 4px; font-size: var(--cds-font-size-body); }
+  .cd-set p { margin: 4px 0; font-size: var(--cds-font-size-caption); }
+  .cd-set label { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); margin: 4px 0; }
+  .cd-set .ff-act { margin: var(--cds-gap-sm) 0; }
+  .cd-set button:disabled { opacity: .45; cursor: default; }
+  .cd-set code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .cd-log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; background: var(--color-bg); padding: var(--cds-pad-sm); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); margin: 4px 0 0; }
+  .cd-log:empty { display: none; }
+  ul.cd-checks { margin: 4px 0; padding-inline-start: 18px; font-size: var(--cds-font-size-caption); }
+  ul.cd-checks li[data-bad] { color: var(--color-warn); }
 </style>
 
 <div class="ff">
@@ -661,7 +675,30 @@
     <p class="ff-empty" id="cd-uninit" hidden>The Candidates data is not initialised on this board yet: an Editor initialises it from the gear of this tab.</p>
     <div class="cd-top">
       <p class="cd-build" id="cd-build">Scanner rows built <span data-draw="cd-built" data-source="cd-build">—</span> from flaky-kb commit <code data-draw="cd-commit" data-source="cd-build">—</code>, published <span data-draw="cd-at" data-source="cd-build">—</span><span class="cd-warn" id="cd-dirty" hidden>, with uncommitted scan state</span>.<span class="cd-warn" id="cd-publishing" hidden> A write is in progress, or stopped before its end (state <b data-draw="cd-state-name" data-source="cd-build">—</b>): rows may be partly updated until it ends or an Editor re-initialises the data from the gear.</span><span class="cd-warn" id="cd-truncated" hidden> Some rows are not shown: <span data-draw="cd-truncated">—</span> holds more than the 1 000 rows a dataset reads.</span><span class="cd-warn" id="cd-shards" hidden> The data was written with <b data-draw="cd-shards" data-source="cd-build">—</b> shards of other entries and this page reads <span data-draw="cd-shards-page">—</span>: an Editor re-initialises it from the gear.</span></p>
+      <button type="button" class="cd-gear" id="cd-gear" hidden aria-haspopup="dialog" aria-label="Candidates data settings" title="Candidates data settings (Editors)">⚙</button>
     </div>
+    <dialog class="cd-set" id="cd-set" aria-labelledby="cd-set-title">
+      <h2 id="cd-set-title">Candidates data</h2>
+      <p>Writes the rows of this tab into the board's database from the three files <code>python3 flaky-scan/flaky_scan.py board-files</code> writes in <code>flaky-scan/out/board/</code>. Nothing is written until you press a button under "Write".</p>
+      <label>candidates.json <input type="file" accept=".json,application/json" data-cd-file="candidates"></label>
+      <label>others.json <input type="file" accept=".json,application/json" data-cd-file="others"></label>
+      <label>groups.json <input type="file" accept=".json,application/json" data-cd-file="groups"></label>
+      <h3>Check</h3>
+      <ul class="cd-checks" data-draw="cd-set-check"></ul>
+      <p>Files built from flaky-kb commit <code data-draw="cd-set-commit">—</code>: compare it with the tip of the analysis branch on origin (KNOWLEDGE.md "This analysis") before writing.</p>
+      <h3>Write</h3>
+      <p data-draw="cd-set-db">—</p>
+      <p id="cd-set-owner" hidden>As the board owner you also attach the picked files to the board, so that a later re-initialisation can start from them.</p>
+      <p id="cd-set-editor" hidden>Your writes copy rows only: attaching the files and the first initialisation are the board owner's.</p>
+      <div class="ff-act">
+        <button type="button" id="cd-do-init" disabled hidden>Initialise from these files</button>
+        <button type="button" id="cd-do-update" disabled hidden>Publish the changes</button>
+        <button type="button" id="cd-do-reinit" disabled hidden>Re-initialise from these files</button>
+        <button type="button" id="cd-do-reinit-att" disabled hidden>Re-initialise from the attached files</button>
+      </div>
+      <pre class="cd-log" data-draw="cd-set-log"></pre>
+      <div class="ff-act"><button type="button" id="cd-set-close">Close</button></div>
+    </dialog>
     <p class="cd-sum" id="cd-sum"><b data-draw="cd-n" data-ds="candidates" data-source="cd-candidates">—</b> fixer candidates, <b data-draw="cd-n" data-ds="others" data-source="cd-others-0 cd-others-1 cd-others-2 cd-others-3">—</b> other backlog entries and <b data-draw="cd-n" data-ds="groups" data-source="cd-groups">—</b> cards; <b data-draw="cd-realsig" data-source="cd-build">—</b> real bug signatures are counted per directory, not listed.</p>
     <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records carry a group this page does not list: add it to board/index.html in the flaky-kb repository.</p>
     <div class="cd-groups" data-source="cd-candidates cd-others-0 cd-others-1 cd-others-2 cd-others-3 cd-groups">
@@ -1387,4 +1424,336 @@
     ul.replaceChildren(...rows.map((r) => window.cdRow(r, m)).filter(Boolean));
     cdFilled.set(ul, rows);
   });
+</script>
+<script>
+  // Candidates data settings (gear, Editors only): checks the three board-files outputs and writes their rows into the
+  // board's database. Contract: flaky-kb spec "Candidates tab data in the board's database", shared with
+  // `flaky_scan.py board-ops`. Writes happen only on the dialog's buttons.
+  const CS_SHARDS = window.cdConf.shards;
+  const CS_COLS = ['candidates', ...Array.from({ length: CS_SHARDS }, (_, k) => 'others-' + k), 'groups'];
+  const CS_FILES = ['candidates', 'others', 'groups'];
+  const CS_MAX = 900; // a store dataset reads 1 000 documents: a writer leaves at most 900 in one collection
+  const CS_LOCK_MS = 15 * 60000;
+  const CS_PAR = 8; // parallel row writes, measured: 1 040 rows in 47 s
+  const csStr = (v) => (v == null ? '' : String(v));
+  const csSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const csIso = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const csNow = () => csIso(new Date());
+  const csDs = (col) => 'cd-' + col;
+  const S = { edit: false, owner: false, uid: '', files: {}, picked: null, check: null, db: null, busy: false, log: [] };
+  // One lease holder per page view: a lease outlives its release by up to its ttl, and the same holder may take it again.
+  const CS_HOLDER = 'page:' + Math.random().toString(36).slice(2, 10);
+
+  const csLog = (line) => { S.log.push(new Date().toISOString().slice(11, 19) + ' ' + line); dash.draw('cd-set-log'); };
+  const csMeta = (f, label) => { const m = (Array.isArray(f.meta) ? f.meta : []).find((x) => x && x.label === label); return m ? m.value : undefined; };
+  const csList = (v) => { if (Array.isArray(v)) return v; try { const x = JSON.parse(csStr(v) || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+  const csShard = (id) => 'others-' + (parseInt(id[0], 16) % CS_SHARDS);
+  // Index documents data/cd/sync/index-<collection>: rows "<_id>:<_h>:<version>" joined by ",", sorted by _id.
+  const csIdxParse = (s) => {
+    const m = new Map();
+    for (const e of csStr(s).split(',')) { const [id, h, v] = e.split(':'); if (id && h && Number(v) > 0) m.set(id, { h, v: Number(v) }); }
+    return m;
+  };
+  const csIdxText = (m) => [...m.keys()].sort().map((id) => `${id}:${m.get(id).h}:${m.get(id).v}`).join(',');
+
+  // Checks the parsed files: one build, a 40-hex commit, dirty false, _id and _h on every row, at most 900 rows per collection.
+  const csCheck = (files) => {
+    const lines = [], bad = (t) => lines.push([t, true]), good = (t) => lines.push([t, false]);
+    if (CS_FILES.some((n) => !files[n])) { bad('Pick the three files.'); return { ok: false, lines }; }
+    const builds = new Set(CS_FILES.map((n) => csStr(csMeta(files[n], 'commit')) + ' ' + csStr(csMeta(files[n], 'built'))));
+    const f0 = files.candidates, commit = csStr(csMeta(f0, 'commit'));
+    const dirty = CS_FILES.map((n) => csMeta(files[n], 'dirty')).filter((d) => d !== false && d !== 'false');
+    if (builds.size === 1) good('One build for the three files, built ' + csStr(csMeta(f0, 'built')) + '.'); else bad('The files come from different builds: run board-files once and pick its three files.');
+    if (/^[0-9a-f]{40}$/.test(commit)) good('Commit ' + commit + '.'); else bad('The commit is not 40 hex characters: ' + (commit || 'none') + '.');
+    if (!dirty.length) good('Built from committed scan state (dirty: false).');
+    else bad('Not built from committed scan state (dirty: ' + dirty.map(csStr).join(', ') + '): commit the scan state and run board-files again.');
+    const target = new Map(CS_COLS.map((c) => [c, new Map()]));
+    const seen = new Set();
+    let rowsBad = 0, dup = 0, big = 0, noCard = 0;
+    for (const n of CS_FILES) {
+      for (const r of files[n].rows) {
+        if (!r || typeof r !== 'object' || !/^[0-9a-f]{16}$/.test(csStr(r._id)) || !/^[0-9a-f]{12}$/.test(csStr(r._h))) { rowsBad++; continue; }
+        if (n === 'groups' && !csStr(r.card_id)) noCard++;
+        const key = (n === 'groups' ? 'g:' : 'r:') + r._id;
+        if (seen.has(key)) { dup++; continue; }
+        seen.add(key);
+        const data = Object.assign({}, r); delete data._id;
+        if (JSON.stringify(data).length > 250000) big++;
+        target.get(n === 'others' ? csShard(r._id) : n).set(r._id, { h: r._h, data });
+      }
+    }
+    if (rowsBad) bad(rowsBad + ' rows lack a 16-hex _id or a 12-hex _h: these files come from a board-files older than the database contract.'); else good('Every row carries _id and _h.');
+    if (dup) bad(dup + ' rows repeat an _id.');
+    if (noCard) bad(noCard + ' cards lack card_id.');
+    if (big) bad(big + ' rows exceed the 256 KB a document holds.');
+    const over = CS_COLS.filter((c) => target.get(c).size > CS_MAX);
+    if (over.length) bad('More than ' + CS_MAX + ' rows in ' + over.join(', ') + ': raise the shard count (page constant) and re-initialise.');
+    good(CS_COLS.map((c) => c + ' ' + target.get(c).size).join(', ') + ' rows.');
+    const others = files.others;
+    const build = {
+      commit, built: csStr(csMeta(f0, 'built')), dirty: false, branch: csStr(csMeta(f0, 'branch')),
+      records: Object.fromEntries(CS_COLS.map((c) => [csDs(c), target.get(c).size])),
+      realsig: Number(csMeta(others, 'realsig')) || 0, realsig_by_dir: csList(csMeta(others, 'realsig_by_dir')), shards: CS_SHARDS,
+    };
+    return { ok: !lines.some((l) => l[1]), lines, target, build, commit };
+  };
+
+  const csParse = async (name, text) => {
+    let j;
+    try { j = JSON.parse(text); } catch (e) { throw new Error(name + '.json is not JSON'); }
+    if (!j || !Array.isArray(j.meta) || !Array.isArray(j.rows)) throw new Error(name + '.json is not {meta, rows}');
+    return j;
+  };
+
+  // What the database holds now: build, attached files, lock. Read on opening and after each write.
+  const csReadDb = async () => {
+    const db = await claude.use('db');
+    if (!db) { S.db = { error: 'the database is not available in this view' }; return; }
+    try {
+      const [b, f, l] = await Promise.all(['data/cd/build/current', 'data/cd/sync/files', 'data/cd/sync/lock'].map((p) => db.doc(p).get()));
+      S.db = { build: b.exists ? b.data() : null, files: f.exists ? f.data() : null, lock: l.exists ? l.data() : null };
+    } catch (e) { S.db = { error: csStr(e && (e.code || e.message)) }; }
+  };
+
+  const csButtons = () => {
+    const init = !!(S.db && S.db.build), ok = !!(S.check && S.check.ok), att = !!(S.db && S.db.files && S.db.files.urls);
+    const set = (id, show, on) => document.querySelectorAll('#' + id).forEach((b) => { b.hidden = !show; b.disabled = !on || S.busy; });
+    set('cd-do-init', S.owner && !init, ok);
+    set('cd-do-update', init, ok);
+    set('cd-do-reinit', init, ok);
+    set('cd-do-reinit-att', S.owner && init, att);
+    document.querySelectorAll('#cd-set-owner').forEach((p) => { p.hidden = !S.owner; });
+    document.querySelectorAll('#cd-set-editor').forEach((p) => { p.hidden = S.owner; });
+    document.querySelectorAll('#cd-set input[type=file]').forEach((i) => { i.disabled = S.busy; });
+    dash.draw('cd-set-check'); dash.draw('cd-set-commit'); dash.draw('cd-set-db');
+  };
+
+  dash.draw('cd-set-check', (ul) => {
+    ul.replaceChildren();
+    const lines = S.check ? S.check.lines : S.picked ? [[S.picked, true]] : [['Pick the three files.', false]];
+    for (const [t, isBad] of lines) { const li = document.createElement('li'); li.textContent = t; if (isBad) li.dataset.bad = ''; ul.append(li); }
+  });
+  dash.draw('cd-set-commit', (el) => { el.textContent = S.check && S.check.commit ? S.check.commit : '—'; });
+  dash.draw('cd-set-db', (el) => {
+    const d = S.db;
+    if (!d) { el.textContent = '—'; return; }
+    if (d.error) { el.textContent = 'Database not readable: ' + d.error + '.'; return; }
+    const b = d.build, l = d.lock;
+    const parts = [b ? `Initialised; rows of commit ${csStr(b.commit).slice(0, 12)} built ${csStr(b.built)}, state ${csStr(b.state) || 'none'}.` : (S.owner ? 'Not initialised yet: initialise it from the picked files.' : 'Not initialised yet: the board owner initialises it.')];
+    if (d.files && d.files.urls) parts.push(`Attached files of commit ${csStr(d.files.commit).slice(0, 12)}.`);
+    if (l && l.holder && Date.parse(l.expires) > Date.now()) parts.push(`Locked by ${csStr(l.holder)} until ${csStr(l.expires)}.`);
+    el.textContent = parts.join(' ');
+  });
+  dash.draw('cd-set-log', (el) => { el.textContent = S.log.join('\n'); el.scrollTop = el.scrollHeight; });
+
+  // A write that failed for a budget or a transient fault is retried; after `unavailable`, read back first, since it may have landed.
+  const csTry = async (fn, landed) => {
+    for (let a = 0; ; a++) {
+      try { await fn(); return; } catch (e) {
+        const c = e && e.code;
+        if (c === 'unavailable' && landed && await landed().catch(() => false)) return;
+        if ((c === 'resource_exhausted' || c === 'unavailable') && a < 6) { await csSleep(500 * 2 ** a + Math.random() * 250); continue; }
+        throw e;
+      }
+    }
+  };
+  const csPool = async (items, fn) => {
+    let i = 0;
+    await Promise.all(Array.from({ length: Math.min(CS_PAR, items.length) }, async () => { while (i < items.length) await fn(items[i++]); }));
+  };
+
+  // The lock: {holder, at, expires}. Another writer may take it once expires is past; a short lease keeps two pages apart.
+  const csLock = async (db) => {
+    const ref = db.doc('data/cd/sync/lock');
+    const s = await ref.get(), d = s.exists ? s.data() : {};
+    if (d.holder && Date.parse(d.expires) > Date.now()) throw new Error(`locked by ${d.holder} until ${d.expires}`);
+    const holder = CS_HOLDER + ':' + S.uid;
+    const at = new Date();
+    const r = await ref.acquire({ holder, ttlMs: 20000, data: { holder, at: csIso(at), expires: csIso(new Date(at.getTime() + CS_LOCK_MS)) } });
+    if (!r.acquired) throw new Error('another page holds the lock until ' + r.expiresAt);
+    const s2 = await ref.get();
+    if (!s2.exists || s2.data().holder !== holder) throw new Error('another writer took the lock');
+    const timer = setInterval(() => { ref.acquire({ holder, ttlMs: 20000 }).catch(() => {}); }, 8000);
+    return { holder, release: async () => { clearInterval(timer); const t = csNow(); await csTry(() => ref.update({ holder: '', at: t, expires: t })); } };
+  };
+
+  // Writes rows: ops of {kind: create|write|delete, col, id, h, data, v}; idx (per collection) follows each landed op.
+  const csRows = async (db, ops, idx) => {
+    let done = 0, failed = 0, firstErr = '';
+    const t0 = performance.now();
+    await csPool(ops, async (op) => {
+      const ref = db.doc(`data/cd/${op.col}/${op.id}`);
+      try {
+        if (op.kind === 'delete') {
+          await csTry(() => ref.delete(), async () => !(await ref.get()).exists);
+          idx.get(op.col).delete(op.id);
+        } else {
+          await csTry(() => ref.set(op.data), async () => { const s = await ref.get(); return s.exists && s.data()._h === op.h; });
+          idx.get(op.col).set(op.id, { h: op.h, v: op.kind === 'create' ? 1 : op.v + 1 });
+        }
+      } catch (e) { failed++; if (!firstErr) firstErr = csStr(e && (e.code || e.message)); }
+      if (++done % 100 === 0) csLog(`${done} of ${ops.length} row writes, ${Math.round((performance.now() - t0) / 1000)} s`);
+    });
+    csLog(`Row writes: ${ops.length - failed} done, ${failed} failed${firstErr ? ' (' + firstErr + ')' : ''}, ${Math.round((performance.now() - t0) / 1000)} s.`);
+    return failed;
+  };
+
+  const csEnsureDatasets = async (db) => {
+    const ds = [['cd-candidates', 'Fixer candidates', 'Backlog entries a fixer can take, one document per row.', 'candidates'],
+      ...CS_COLS.filter((c) => c.startsWith('others-')).map((c) => [csDs(c), 'Other backlog entries, shard ' + c.slice(7), 'Every other backlog entry whose _id falls in this shard.', c]),
+      ['cd-groups', 'Cause cards', 'The Candidates tab cards, one document per card.', 'groups'],
+      ['cd-build', 'Candidates build', 'The build the Candidates rows come from (document current).', 'build']];
+    for (const [id, title, description, col] of ds) {
+      const ref = db.doc('datasets/' + id);
+      if (!(await ref.get()).exists) await csTry(() => ref.set({ title, description, source: { kind: 'store', path: 'data/cd/' + col } }));
+    }
+  };
+
+  const csUpload = async (files) => {
+    const assets = await claude.use('assets');
+    if (!assets) throw new Error('this view cannot attach files');
+    const urls = {};
+    for (const n of CS_FILES) { const r = await assets.upload(files[n]); urls[n] = r.url; csLog(`Attached ${n}.json: ${r.url}`); }
+    return urls;
+  };
+
+  // One write run. mode: init (owner, first time), update (diff against the index), reinit (picked files),
+  // reinit-att (the attached files). Lock first, then build publishing, rows, index, build done, lock release.
+  const csRun = async (mode) => {
+    if (S.busy) return;
+    S.busy = true; S.log = []; csButtons();
+    const db = await claude.use('db');
+    let lock = null;
+    try {
+      if (!db) throw new Error('the database is not available in this view');
+      let chk = S.check, raw = S.files;
+      if (mode === 'reinit-att') {
+        const f = (await db.doc('data/cd/sync/files').get()).data() || {};
+        raw = {}; const parsed = {};
+        for (const n of CS_FILES) {
+          const res = await fetch(csStr((f.urls || {})[n]));
+          if (!res.ok) throw new Error(`attached ${n}.json: HTTP ${res.status}`);
+          parsed[n] = await csParse(n, await res.text());
+        }
+        chk = csCheck(parsed);
+        csLog('Attached files: ' + chk.lines.map((l) => (l[1] ? 'FAIL ' : '') + l[0]).join(' '));
+        if (!chk.ok) throw new Error('the attached files fail the checks');
+      }
+      if (!chk || !chk.ok) throw new Error('the files fail the checks');
+      lock = await csLock(db);
+      csLog('Lock taken.');
+      const bref = db.doc('data/cd/build/current');
+      const prev = (await bref.get()).data() || null;
+      if (mode === 'update' && !prev) throw new Error('not initialised');
+      // The index is trusted only after a complete write with this page's shard count; otherwise start over.
+      if (mode === 'update' && (prev.state !== 'done' || Number(prev.shards) !== CS_SHARDS)) throw new Error(`the last write did not end (state ${csStr(prev.state)}) or used ${csStr(prev.shards)} shards: re-initialise`);
+      if (mode === 'init' && prev) throw new Error('already initialised: re-initialise instead');
+      const writer = 'page:' + S.uid;
+      if (S.owner && mode !== 'reinit-att') {
+        const urls = await csUpload(raw);
+        const fref = db.doc('data/cd/sync/files'), old = (await fref.get()).data() || null;
+        let replaced = old && old.urls ? old.urls : null;
+        if (mode === 'init') {
+          replaced = {};
+          for (const n of CS_FILES) { const s = await db.doc('datasets/' + n).get(); const u = s.exists && s.data().source ? csStr(s.data().source.url) : ''; if (u) replaced[n] = u; }
+        }
+        await csTry(() => fref.set(Object.assign({ commit: chk.commit, built: chk.build.built, urls, at: csNow(), by: writer }, replaced ? { replaced } : {})));
+        csLog('Attached files recorded in data/cd/sync/files' + (replaced ? ' (the replaced urls under replaced)' : '') + '.');
+      }
+      await csTry(() => (prev ? bref.update({ state: 'publishing', writer, at: csNow() }) : bref.set({ state: 'publishing', writer, at: csNow(), shards: CS_SHARDS })));
+      csLog('Build state: publishing.');
+      const idx = new Map();
+      let ops = [];
+      if (mode === 'update') {
+        const snaps = await Promise.all(CS_COLS.map((c) => db.doc('data/cd/sync/index-' + c).get()));
+        const missing = CS_COLS.filter((c, i) => !snaps[i].exists);
+        if (missing.length) throw new Error('no index for ' + missing.join(', ') + ': re-initialise');
+        CS_COLS.forEach((c, i) => idx.set(c, csIdxParse(snaps[i].data().rows)));
+        for (const c of CS_COLS) {
+          const now = idx.get(c), want = chk.target.get(c);
+          for (const [id, r] of want) { const o = now.get(id); if (!o) ops.push({ kind: 'create', col: c, id, h: r.h, data: r.data }); else if (o.h !== r.h) ops.push({ kind: 'write', col: c, id, h: r.h, data: r.data, v: o.v }); }
+          for (const [id] of now) if (!want.has(id)) ops.push({ kind: 'delete', col: c, id });
+        }
+        csLog(`Changes: ${ops.filter((o) => o.kind === 'create').length} new, ${ops.filter((o) => o.kind === 'write').length} changed, ${ops.filter((o) => o.kind === 'delete').length} removed rows.`);
+      } else {
+        await csEnsureDatasets(db);
+        // Shards of an older, larger shard count are emptied too.
+        const cols = new Set(CS_COLS);
+        for (let k = CS_SHARDS; k < (Number(prev && prev.shards) || 0); k++) cols.add('others-' + k);
+        for (const c of cols) {
+          for (let pass = 0; pass < 30; pass++) {
+            const snap = await db.collection('data/cd/' + c).limit(1000).get();
+            if (snap.empty) break;
+            await csPool(snap.docs, (d) => csTry(() => db.doc(`data/cd/${c}/${d.id}`).delete()));
+          }
+          await csTry(() => db.doc('data/cd/sync/index-' + c).delete());
+        }
+        csLog('Row documents and index deleted.');
+        for (const c of CS_COLS) { idx.set(c, new Map()); for (const [id, r] of chk.target.get(c)) ops.push({ kind: 'create', col: c, id, h: r.h, data: r.data }); }
+      }
+      const failed = await csRows(db, ops, idx);
+      for (const c of CS_COLS) {
+        const m = idx.get(c);
+        await csTry(() => db.doc('data/cd/sync/index-' + c).set({ format: 1, collection: c, count: m.size, rows: csIdxText(m), at: csNow(), writer }));
+      }
+      csLog('Index written.');
+      if (failed) {
+        csLog(`Build left in state publishing: ${failed} row writes failed. Re-initialise once the cause is fixed.`);
+      } else {
+        await csTry(() => bref.set(Object.assign({ state: 'done', writer, at: csNow() }, chk.build)));
+        csLog('Build state: done (commit ' + chk.commit.slice(0, 12) + ').');
+      }
+      if (mode === 'init') {
+        for (const n of CS_FILES) {
+          const ref = db.doc('datasets/' + n), s = await ref.get();
+          if (s.exists && s.data().source && s.data().source.kind === 'file') { await csTry(() => ref.delete()); csLog(`File dataset ${n} deleted.`); }
+        }
+      }
+    } catch (e) {
+      csLog('Stopped: ' + csStr(e && (e.message || e.code)) + '.');
+    } finally {
+      if (lock) { try { await lock.release(); csLog('Lock released.'); } catch (e) { csLog('Lock not released: ' + csStr(e && (e.code || e.message)) + '; it expires by itself.'); } }
+      S.busy = false;
+      await csReadDb();
+      csButtons();
+    }
+  };
+
+  document.querySelectorAll('#cd-set input[type=file]').forEach((inp) => inp.addEventListener('change', async () => {
+    const n = inp.dataset.cdFile, f = inp.files && inp.files[0];
+    if (f) S.files[n] = f; else delete S.files[n];
+    S.check = null; S.picked = null;
+    try {
+      if (CS_FILES.every((x) => S.files[x])) {
+        const parsed = {};
+        for (const x of CS_FILES) parsed[x] = await csParse(x, await S.files[x].text());
+        S.check = csCheck(parsed);
+      }
+    } catch (e) { S.picked = csStr(e && e.message); }
+    csButtons();
+  }));
+  const csOn = (id, fn) => document.querySelectorAll('#' + id).forEach((b) => b.addEventListener('click', fn));
+  csOn('cd-do-init', () => csRun('init'));
+  csOn('cd-do-update', () => csRun('update'));
+  csOn('cd-do-reinit', () => csRun('reinit'));
+  csOn('cd-do-reinit-att', () => csRun('reinit-att'));
+  csOn('cd-set-close', () => document.querySelectorAll('#cd-set').forEach((d) => { if (!S.busy) d.close(); }));
+  document.querySelectorAll('#cd-set').forEach((d) => d.addEventListener('cancel', (e) => { if (S.busy) e.preventDefault(); }));
+  csOn('cd-gear', async () => {
+    document.querySelectorAll('#cd-set').forEach((d) => { if (!d.open) d.showModal(); });
+    await csRole();
+    await csReadDb();
+    csButtons();
+  });
+  // The gear shows for Editors only (the user capability's canEdit); the role is read again when the dialog opens.
+  const csRole = async () => {
+    try {
+      const user = await claude.use('user');
+      S.edit = !!(user && await user.canEdit());
+      S.owner = !!(user && await user.isOwner());
+      S.uid = user ? csStr(await user.id()) : '';
+    } catch (e) { S.edit = false; S.owner = false; }
+    document.querySelectorAll('#cd-gear').forEach((b) => { b.hidden = !S.edit; });
+  };
+  csRole();
 </script>
