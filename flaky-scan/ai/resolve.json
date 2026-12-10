@@ -42,5 +42,49 @@
   "run_id": 44807623932,
   "source": "full log",
   "workflow": "ci.yaml"
+ },
+ {
+  "branch": "Gumbraise:cursor-platform",
+  "fetch": "gh api ok",
+  "job": "Code Quality / PHPStan / Demo",
+  "job_id": 147085558537,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47950052172,
+  "source": "full log",
+  "workflow": "ci.yaml"
+ },
+ {
+  "branch": "Gumbraise:cursor-platform",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Demo",
+  "job_id": 147085558597,
+  "lines": [],
+  "log_host": null,
+  "run_id": 47950052172,
+  "source": "full log",
+  "workflow": "ci.yaml"
+ },
+ {
+  "branch": "Gumbraise:cursor-platform",
+  "fetch": "gh api ok",
+  "job": "Code Quality / PHPStan / Demo",
+  "job_id": 148398068134,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48330660218,
+  "source": "full log",
+  "workflow": "ci.yaml"
+ },
+ {
+  "branch": "Gumbraise:cursor-platform",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Demo",
+  "job_id": 148398068279,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48330660218,
+  "source": "full log",
+  "workflow": "ci.yaml"
  }
 ]

@@ -151,6 +151,7 @@
    "commits": {},
    "pr": 2943
   },
+  "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: SurrealDB 3.3.5: clear() races background HNSW compaction -> write conflict; 9 occurrences on 9 commits (main nightly + PRs), fixed by #2943 (merged 2026-11-14, waits for compaction).",
   "status": "fixed"
  },
