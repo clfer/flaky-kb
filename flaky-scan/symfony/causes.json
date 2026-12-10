@@ -52,6 +52,16 @@
   "mechanism": "assertSame(0, memory_get_usage() - $start) after 100 writeln; allocator/GC state drifts by 8 bytes",
   "title": "SymfonyStyleTest::testMemoryConsumption asserts an exact zero memory delta"
  },
+ "console-symfonystyle-progress-throttle": {
+  "board": "",
+  "evidence": [
+   "job 140968473506 (8.3 push, 2026-11-28, sha 4eb6809f, Windows x86 minimal-exts): diff shows an extra line ' 1/10 [==>---] 10%'; run attempt 2 on the same sha was green",
+   "src/Symfony/Component/Console/Tests/Style/SymfonyStyleTest.php:84-97 has no time-sensitive group; Helper/ProgressBar.php:77 default 1/25 s and :426-437 throttling"
+  ],
+  "fix_idea": "Give the test a frozen clock (#[Group('time-sensitive')] and ClockMock::register(ProgressBar::class)) or build the bar with minSecondsBetweenRedraws set high so that intermediate frames can never be drawn.",
+  "mechanism": "The expected output has only the 0/10 and 10/10 frames because ProgressBar skips intermediate redraws closer than minSecondsBetweenRedraws (1/25 s, ProgressBar.php:436) from the last write; a stall of 40 ms or more between the first display and step 1 on a slow Windows runner draws an extra '1/10 10%' frame.",
+  "title": "SymfonyStyleTest::testOutputProgressIterate: progress bar redraw throttle is wall-clock (40 ms)"
+ },
  "httpclient-amp-backpressure-release-idle": {
   "board": "",
   "evidence": [
@@ -108,6 +118,17 @@
   "mechanism": "The test relies on /timeout-body sending '<1>', sleeping 0.5 s, then '<2>' and on on_progress throwing at the first dlNow > 0. When the client stalls >= 0.5 s the two parts are read together and nothing is aborted ('ClientExceptionInterface expected'). Same coalescing mechanism as fix-39 (testSeekAsyncStream).",
   "title": "testOnProgressCancel: body already complete when on_progress first sees dlNow > 0"
  },
+ "httpclient-pause-body-timeout-margin": {
+  "board": "",
+  "evidence": [
+   "job 141873725364 (7.4 push, 2026-11-30, Windows x86 minimal-exts): NativeHttpClientTest 'Idle timeout reached for http://localhost:8057/timeout-body'",
+   "src/Symfony/Component/HttpClient/Tests/HttpClientTestCase.php:668-676 (8.2); AmpHttpClientTest.php:169-173 carries the transient-on-windows group, NativeHttpClientTest.php none",
+   "KNOWLEDGE.md section 6 table row for AmpHttpClientTest::testPauseDuringBodyLongerThanTimeout (same mechanism)"
+  ],
+  "fix_idea": "Widen the margin in the shared test (timeout 2 s, endpoint sleeping 1 s, pause 3 s) or tag the Native override #[Group('transient-on-windows')] like the Amp one.",
+  "mechanism": "The test pauses 0.8 s on /timeout-body (server sends <1>, sleeps 0.5 s, sends <2>) with a 0.3 s timeout; idle time counts from the pause expiry, so a stall of 0.3 s or more of the client right after the pause throws 'Idle timeout reached'. #68318 tagged only the AmpHttpClientTest override transient-on-windows; the shared test still fails for NativeHttpClientTest.",
+  "title": "HttpClientTestCase::testPauseDuringBodyLongerThanTimeout: 0.3 s idle margin after the pause expires (Native/Curl/Amp on Windows)"
+ },
  "httpclient-pause-max-duration-margin": {
   "board": "",
   "evidence": [
@@ -129,6 +150,17 @@
   "fix_idea": "In startRespondAndCloseServer() capture the address once (first line / preg_match of ^127\\.0\\.0\\.1:\\d+) and return it, or keep the Process and use the stored address in the tests; optionally silence the warning with @stream_socket_accept in the fixture.",
   "mechanism": "NativeHttpClientTest::startRespondAndCloseServer() waits for the first stdout chunk, then each test builds the URL from $server->getOutput() (all output so far). When the 2-core Windows runner stalls so that respond-and-close.php hits its 10 s stream_socket_accept() timeout, the PHP warning is appended to the address and the URL becomes malformed ('Malformed URL \"http://127.0.0.1:51087...\"'). AsyncDecoratorTraitTest extends NativeHttpClientTest, so it inherits both tests.",
   "title": "HttpClient respond-and-close test server address polluted by its own accept warning"
+ },
+ "httpclient-retry-dns-real-resolver": {
+  "board": "",
+  "evidence": [
+   "job 114235528801 (sha 82d85548, 8.2 unit 8.5, 2026-10-10): expected 'Try #1 after 0ms: Could not resolve host \"does.not.exists\".', got '... dns_get_record(): A temporary server error occurred.' (RetryableHttpClientTest.php:177)",
+   "job 112841360294 (PR scheduler-schedules-config, Windows x86, 2026-10-07): got 'dns_get_record(): DNS Query failed'",
+   "src/Symfony/Component/HttpClient/Tests/RetryableHttpClientTest.php:369-377: real NativeHttpClient, no DnsMock"
+  ],
+  "fix_idea": "Do not depend on the runner resolver: use DnsMock/a MockHttpClient that throws the TransportException, or only assert that the retry was logged for a TransportException.",
+  "mechanism": "The test sends a request to does.not.exists through NativeHttpClient and asserts 'Could not resolve host \"does.not.exists\".'; on CI runners the resolver sometimes fails differently (SERVFAIL 'dns_get_record(): A temporary server error occurred.' or Windows 'dns_get_record(): DNS Query failed'), so the message differs.",
+  "title": "RetryableHttpClientTest::testRetryWithDnsIssue asserts the exact message of the real resolver"
  },
  "httpclient-testserver-restart-race": {
   "board": "",
@@ -273,6 +305,16 @@
   "mechanism": "DummyBatchHandler()/SecondDummyBatchHandler/createCoordinatedBatchHandler use the default idle timeout (1 s) on the real clock; across a second boundary flush(false) acknowledges early, and the unacked Acknowledger left by the failed test throws in __destruct during testGcCollectCyclesIsCalledOnIdleWorker",
   "title": "WorkerTest batch handlers keep BatchHandlerTrait default 1 s idle timeout, compared in whole real seconds"
  },
+ "process-idle-timeout-startup-stall": {
+  "board": "",
+  "evidence": [
+   "job 109095079977 (8.1, 2026-09-28, Windows x86): 'A general timeout is expected.' (idle timeout fired first); job 112700195873 (8.1, 2026-10-07): ProcessTimedOutException 'exceeded the timeout of 1 seconds' from the polling loop; run attempts 2 and 3 green on the same shas",
+   "src/Symfony/Component/Process/Tests/ProcessTest.php:1131-1155 (8.2 head, still setTimeout(1) before start())"
+  ],
+  "fix_idea": "Raise the timeouts (general 10 s, idle 2 s with the child output continuous) or arm them only after the first 'foo' has been read, keeping the same assertions.",
+  "mechanism": "The test sets setTimeout(1) before start() and then waits for the first 'foo' (so the 1 s general timeout covers proc_open and the php boot) and sets setIdleTimeout(0.5) while the child prints every 1 ms; a stall of the child (idle 0.5 s hit first: 'A general timeout is expected') or a slow boot (general 1 s exceeded in the polling loop) fails it on the 2-core Windows runner.",
+  "title": "ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent: 1 s general and 0.5 s idle timeouts include the php child start-up"
+ },
  "process-test-windows-tight-bounds": {
   "board": "",
   "evidence": [
@@ -293,6 +335,29 @@
   "fix_idea": "Mark the class/test #[Group('time-sensitive')] (ClockMock::register(Response::class)) or compare ages with a delta of 1.",
   "mechanism": "Response::getAge() is computed from time() minus Date; the two assertEquals(getAge()) calls (original vs twice-converted response) straddle a second boundary, giving 1 vs 0.",
   "title": "PsrHttpMessage CovertTest::testConvertResponseMultipleTimes: getAge() reads time()"
+ },
+ "scheduler-debugcommand-next-run-in-width": {
+  "board": "",
+  "evidence": [
+   "job 110284196799 (sha 63f320c2d3, 8.2 Windows x86 minimal-exts, 2026-10-01): row 'every first day of next month stdClass Sun, 01 Nov 2026 01:27:38 -0700 1 mo, -1 d, 24 h'",
+   "PR run 36834772032 (twig-extension-pass-test, same day) fails the same way; no other hit since 10-01",
+   "src/Symfony/Component/Scheduler/Tests/Command/DebugCommandTest.php:148-158 (assertMatchesRegularExpression with fixed 13-dash 'Next Run In' column)"
+  ],
+  "fix_idea": "Freeze the clock of the schedule (MockClock/ClockMock with a fixed date) or match the last column loosely (dashes and spaces as \\s+/-+) instead of hardcoding its width.",
+  "mechanism": "The regex fixes the column at 13 dashes, but 'first day of next month' renders 'Next Run In' from the real clock; run on 2026-10-01 at 01:27 local (Windows runner in America/Los_Angeles) it gave '1 mo, -1 d, 24 h' (16 chars) because Nov 1 01:27 is inside the DST-end hour, so the table widens and the regex fails.",
+  "title": "Scheduler DebugCommandTest::testExecuteWithSchedule hardcodes the width of the 'Next Run In' column"
+ },
+ "security-env-unset-before-reboot": {
+  "board": "",
+  "evidence": [
+   "job 145608094873 (sha 1464090cd6, 8.2 unit 8.5, 2026-12-05): first error EnvNotFoundException RESOURCE_URL via Kernel::initializeContainer from KernelBrowser at AccessTokenTest.php:135, then 221 cascade errors; job 145706007631 (unit 8.6, sha 44e7fa96) same",
+   "same sha green on the other jobs and on the surrounding 8.2 pushes",
+   "src/Symfony/Bundle/SecurityBundle/Tests/Functional/AccessTokenTest.php:122-129 (unset in finally right after createClient)",
+   "the 12-09 PR hits on 8.4 high-deps are a different break (FirewallListener::reset() undefined, PR firewall-reset-listeners) and not counted"
+  ],
+  "fix_idea": "Keep $_ENV[$name] set until the last request of the test (unset in a finally around the whole test, or via a tearDown), so a recompile on reboot still finds it.",
+  "mechanism": "testTheEnvVarsOfTheResourceAreResolvedWhenTheContainerIsCompiled sets $_ENV[RESOURCE_URL], boots with createClient, then unsets it in a finally before the two requests; the KernelBrowser reboots the kernel on the second request (AccessTokenTest.php:135) and if the debug container is recompiled then, the compile-time env var is gone ('Environment variable not found: RESOURCE_URL'), the kernel stays half-booted and 222 later SecurityBundle tests fail with 'Booting the kernel before calling createClient() is not supported'.",
+  "title": "AccessTokenTest env-var resource test unsets $_ENV before the kernel can be rebooted"
  },
  "semaphore-keynormalizer-lifetime-delta": {
   "board": "",

@@ -18,6 +18,10 @@
   "notes": "2026-12-09: triage 2026-12-09: 13.x branch breakage: 13 consecutive failing tests.yml runs 2026-11-02 15:18..11-03 00:15 (fixture mismatch KeyGenerateCommand options), green from 2026-11-03 14:35."
  },
  "Illuminate\\Tests\\Foundation\\FoundationHelpersTest::testFakeUsesLocale#94773b73": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 62188
+  },
   "links": [
    {
     "date": "2023-02-14",
@@ -28,8 +32,8 @@
     "title": "[9.x] Use secure randomness in Arr:random and Arr:shuffle"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10 watch: 9.x prefer-lowest job 120105700891 (faker 1.21.0) seeded fr_FR region() not in expected list; one occurrence, 9.x later commits green; likely faker version data, not proven.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10 watch: 9.x prefer-lowest job 120105700891 (faker 1.21.0) seeded fr_FR region() not in expected list; one occurrence, 9.x later commits green; likely faker version data, not proven.\n2026-12-10: analysis 2 2026-12-10: 9.x prefer-lowest (faker 1.21.0) fr_FR region assertion; 9.x PR #62188 'Fix flaky faker locale test' merged 2026-10-26 (cd9d8a2f), no failure since, 9.x green to 11-27.",
+  "status": "fixed"
  },
  "Illuminate\\Tests\\Integration\\Console\\CommandSchedulingTest::testExecutionOrder#69da7be3": {
   "board": "lv-01",

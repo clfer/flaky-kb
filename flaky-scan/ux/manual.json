@@ -644,9 +644,9 @@
   "status": "wontfix"
  },
  "Symfony\\UX\\Upload\\Tests\\Bundle\\UXUploadBundleExtensionTest::testPrependsFrameworkConfigurationWhenOptionalComponentsAreInstalled#263da791": {
-  "classification_override": "unknown",
-  "notes": "sa/ux-upload PR only, test not on 3.x",
-  "status": "triaged"
+  "classification_override": "real",
+  "notes": "sa/ux-upload PR only, test not on 3.x\n2026-12-10: analysis 2 2026-12-10: Windows failures on PR sa/ux-upload (#3769, new package) on every sha b4b3740d..6bd97e43 until fixed by later commits; merged 2026-11-16, no failure on 3.x since.",
+  "status": "not-flaky"
  },
  "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testApplicationFormThemeCanOverrideOneBlockAndRenderItsParent#b8e65bd1": {
   "classification_override": "real",
@@ -773,9 +773,9 @@
   "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
  },
  "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles#6a3b58e7": {
-  "classification_override": "unknown",
-  "notes": "sa/ux-upload PR only (Windows), test not on 3.x",
-  "status": "triaged"
+  "classification_override": "real",
+  "notes": "sa/ux-upload PR only (Windows), test not on 3.x\n2026-12-10: analysis 2 2026-12-10: Windows failures on PR sa/ux-upload (#3769, new package) on every sha b4b3740d..6bd97e43 until fixed by later commits; merged 2026-11-16, no failure on 3.x since.",
+  "status": "not-flaky"
  },
  "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testReadThrowsWhenFileCannotBeOpened#046301c1": {
   "classification_override": "real",
@@ -1088,8 +1088,9 @@
   "status": "fixed"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
-  "classification_override": "unknown",
-  "notes": "page.goto 30 s timeout, one PR branch only",
+  "cause": "ux-browser-config-no-retries-startup",
+  "classification_override": "flaky",
+  "notes": "page.goto 30 s timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
@@ -1120,13 +1121,15 @@
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#8db81b86": {
-  "classification_override": "unknown",
-  "notes": "page.goto timeout, one PR branch only",
+  "cause": "ux-browser-config-no-retries-startup",
+  "classification_override": "flaky",
+  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86": {
-  "classification_override": "unknown",
-  "notes": "page.goto timeout, one PR branch only",
+  "cause": "ux-browser-config-no-retries-startup",
+  "classification_override": "flaky",
+  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.",
   "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input dark#a4325c4d": {
@@ -1322,9 +1325,9 @@
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark#a4325c4d": {
-  "classification_override": "unknown",
-  "notes": "screenshot diff on 2 PR branches only (Playwright bump, kit change), no retry evidence; likely PR-caused",
-  "status": "triaged"
+  "classification_override": "real",
+  "notes": "screenshot diff on 2 PR branches only (Playwright bump, kit change), no retry evidence; likely PR-caused\n2026-12-10: analysis 2 2026-12-10: Screenshot diff on 2 PR branches (#4061 shadcn Nova, #4086 tooling bump): each next commit green (a41313d3 attempt 2 ok). Snapshot/kit changes in the PRs, merged.",
+  "status": "not-flaky"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default light#a4325c4d": {
   "classification_override": "real",
@@ -1625,12 +1628,20 @@
   "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (dark)#06fffb27": {
-  "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 4071
+  },
+  "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism\n2026-12-10: analysis 2 2026-12-10: submenu x+width measured mid-animation (479.46>479); PR #4071 (cd46c041, merged 2026-10-12) awaits getAnimations().finished in this test; no failure since.",
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (light)#06fffb27": {
-  "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 4071
+  },
+  "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism\n2026-12-10: analysis 2 2026-12-10: submenu x+width measured mid-animation (479.46>479); PR #4071 (cd46c041, merged 2026-10-12) awaits getAnimations().finished in this test; no failure since.",
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/drawer › opens a drawer from the right edge (dark)#a4325c4d": {
   "classification_override": "real",
@@ -1657,8 +1668,12 @@
   "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#7a15d8f1": {
-  "notes": "2026-12-10: triage 2026-12-10 watch: low confidence: Toolkit dropdown-menu toBeFocused timing (focus after click, 5s timeout, job 114939909721, fails with retry); branch fix_comment_parsing touches no Toolkit file, next commit 5040ec8 passes app-toolkit. A second failure, or a passing re-run on the same sha, would decide it.",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {},
+   "pr": 4071
+  },
+  "notes": "2026-12-10: triage 2026-12-10 watch: low confidence: Toolkit dropdown-menu toBeFocused timing (focus after click, 5s timeout, job 114939909721, fails with retry); branch fix_comment_parsing touches no Toolkit file, next commit 5040ec8 passes app-toolkit. A second failure, or a passing re-run on the same sha, would decide it.\n2026-12-10: analysis 2 2026-12-10: toBeFocused after showPopover; failure on sha 4c564bb7 (10-12 17:57), PR #4071 'Fix the focus lost on open in dropdown-menu' merged 21:29 same day; no failure since.",
+  "status": "fixed"
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#a4325c4d": {
   "cause": "ux-toolkit-screenshot-render-flake",

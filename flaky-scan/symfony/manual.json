@@ -765,7 +765,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testValidationPaths#b779733e": {
-  "classification_override": "unknown",
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-16",
@@ -800,8 +800,8 @@
     "title": "[Windows] fixing tests"
    }
   ],
-  "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
-  "status": "triaged"
+  "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass\n2026-12-10: analysis 2 2026-12-10: Low-deps 8.4 only, 3 consecutive 8.2 pushes 10-21 16:29..16:37Z (a48e3a1d, ef8308af, 9b5aeab1) then green from 27813fce (#67271 SerializerPass fix); window after #67266 Validator/Serializer sharing; deterministic break, link to #67271 not proven.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testMailerSmimeEncrypterCipherAsConstantName#17fe69cd": {
   "classification_override": "flaky",
@@ -866,7 +866,7 @@
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\XmlFrameworkExtensionTest::testTranslatorDefaultPathContainingAPercentSign#aa6a5d28": {
-  "classification_override": "flaky",
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-11",
@@ -877,8 +877,8 @@
     "title": "[DoctrineBridge][FrameworkBundle][HttpKernel][TwigBundle] Escape percent signs in kernel path parameters"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream\n2026-12-10: analysis 2 2026-12-10: Not flaky: mixed-separator assertion on tracked file (Windows) right after the percent-sign change (09-11 14:46); direct commit d6d565347 (15:06, 'Fix percent-sign translation test on Windows') fixed it, no PR; none since.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testScopedHttpClientWithCachingSendsTheOptionsOfTheScopeOnlyToUrlsInTheScope#263da791": {
   "classification_override": "real",
@@ -892,7 +892,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testValidationPaths#b779733e": {
-  "classification_override": "unknown",
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-16",
@@ -927,8 +927,8 @@
     "title": "[Windows] fixing tests"
    }
   ],
-  "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass",
-  "status": "triaged"
+  "notes": "size 10 vs 11 validation paths, 2 runs same day in unit (8.4, low-deps) 8.2: breakage or flake?; gate: pass\n2026-12-10: analysis 2 2026-12-10: Low-deps 8.4 only, 3 consecutive 8.2 pushes 10-21 16:29..16:37Z (a48e3a1d, ef8308af, 9b5aeab1) then green from 27813fce (#67271 SerializerPass fix); window after #67266 Validator/Serializer sharing; deterministic break, link to #67271 not proven.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\CachePoolsTest::testRedisCachePools#17fe69cd": {
   "classification_override": "flaky",
@@ -1297,7 +1297,7 @@
     "title": "Use typed properties in tests as much as possible"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch",
+  "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch\n2026-12-10: analysis 2 2026-12-10 watch: One hit (7.4 low-deps 10-03, 721f9dce, next sha green): debug:autowiring hit \"non-existent service asset_mapper.compressor\". A second hit or the cache dir contents of the job would decide.",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\HttpClientTest::testHttpClientAssertions#246cf1eb": {
@@ -1335,13 +1335,17 @@
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\JsonStreamerTest::testWarmupStreamableClasses#b779733e": {
   "classification_override": "unknown",
+  "fixed_by": {
+   "commits": {},
+   "pr": 66744
+  },
   "links_searched": "2026-12-09",
-  "notes": "warmer wrote 0 files, unit (8.4, high-deps) on 8.1/8.2 same day 10-09: likely dependency breakage; gate: pass",
-  "status": "triaged"
+  "notes": "warmer wrote 0 files, unit (8.4, high-deps) on 8.1/8.2 same day 10-09: likely dependency breakage; gate: pass\n2026-12-10: analysis 2 2026-12-10: #66739 (merged 09-09 15:32Z) broke the warmer on high-deps for 3 pushes (8.2, 8.1) and 4 PR runs; fixed by #66744 (merged 16:09Z), 8.2 green at d977c801.",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SchedulerTest::testStatefulScheduleStateIsResetWhenTheKernelIsShutDown#b779733e": {
   "links_searched": "2026-12-09",
-  "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail\n2026-12-10: analysis 2026-12-10 no cause: single run, MockClock test, mechanism unknown, no repeat",
+  "notes": "single run, stateful schedule state 0 vs 1 (leftover state?); gate: fail\n2026-12-10: analysis 2026-12-10 no cause: single run, MockClock test, mechanism unknown, no repeat\n2026-12-10: analysis 2 2026-12-10 watch: Test added by #66843 (2026-10-12 13:38); failed once at 13:46 on low-deps only (second run after ensureKernelShutdown got 0 items), never again. Decides: run it on 8.2 low-deps (prefer-lowest) at 0fb88c43; fails every time means real.",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Functional\\SluggerLocaleAwareTest::testLocalizedSlugger#17fe69cd": {
@@ -1747,6 +1751,10 @@
   "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#ff17c858": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 65871
+  },
   "links": [
    {
     "date": "2026-09-06",
@@ -1773,8 +1781,8 @@
     "title": "[Security] Improve error handling in OIDC access token handlers"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator classify: single high-deps hit 09-06 (401 vs 200), just before the 09-09..13 high-deps breakage; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: single high-deps hit 09-06 (401 vs 200), just before the 09-09..13 high-deps breakage; watch\n2026-12-10: analysis 2 2026-12-10: 401 vs 200 from the at+jwt type check on by default (#65862 merged 09-06 10:53Z, 8.2 push c0ae1394 and 18 PR runs high/low-deps); #65871 (merged 13:25Z) keeps it off by default; green after.",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\GuardedTest::testManualLoginWithAuthenticatorRunsThePostAuthCheckOfTheUserChecker#ff17c858": {
   "classification_override": "real",
@@ -1783,34 +1791,40 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testStartRouteRedirectsToTheProvider#59185595": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch\n2026-12-10: analysis 2 2026-12-10: \"Cannot instantiate abstract class OidcClient\" in low-deps 09-08 12:02Z: 1 push (12ea80e2) + 2 PR runs, right after #65895 made OidcClient abstract; vendored security-http lacked it; green from 13:20Z, no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsNotRenewedWithoutTheOption#59185595": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch\n2026-12-10: analysis 2 2026-12-10: \"Cannot instantiate abstract class OidcClient\" in low-deps 09-08 12:02Z: 1 push (12ea80e2) + 2 PR runs, right after #65895 made OidcClient abstract; vendored security-http lacked it; green from 13:20Z, no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsRenewedOnALazyFirewall#59185595": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch\n2026-12-10: analysis 2 2026-12-10: \"Cannot instantiate abstract class OidcClient\" in low-deps 09-08 12:02Z: 1 push (12ea80e2) + 2 PR runs, right after #65895 made OidcClient abstract; vendored security-http lacked it; green from 13:20Z, no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheAccessTokenIsRenewedOnTheNextRequest#59185595": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch\n2026-12-10: analysis 2 2026-12-10: \"Cannot instantiate abstract class OidcClient\" in low-deps 09-08 12:02Z: 1 push (12ea80e2) + 2 PR runs, right after #65895 made OidcClient abstract; vendored security-http lacked it; green from 13:20Z, no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheUserIsLoggedOutOnALazyFirewallWhenTheProviderRejectsTheRefreshToken#59185595": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch\n2026-12-10: analysis 2 2026-12-10: \"Cannot instantiate abstract class OidcClient\" in low-deps 09-08 12:02Z: 1 push (12ea80e2) + 2 PR runs, right after #65895 made OidcClient abstract; vendored security-http lacked it; green from 13:20Z, no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\OidcLoginRouteLoaderTest::testTheUserIsLoggedOutWhenTheProviderRejectsTheRefreshToken#59185595": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: 6 OidcLoginRouteLoaderTest methods failed in one low-deps job (2026-09-08, 'Cannot instantiate abstract class'): a one-commit low-deps break; no repeat; watch\n2026-12-10: analysis 2 2026-12-10: \"Cannot instantiate abstract class OidcClient\" in low-deps 09-08 12:02Z: 1 push (12ea80e2) + 2 PR runs, right after #65895 made OidcClient abstract; vendored security-http lacked it; green from 13:20Z, no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\PreAuthenticatedTest::testSessionAloneDoesNotAuthenticate#ff17c858": {
   "classification_override": "real",
@@ -1818,8 +1832,10 @@
   "notes": "2026-12-10: triage 2026-12-10: low-deps only, x509_lazy and remote_user_lazy sets: test added by 6843b66618 whose fix is in security-http AbstractPreAuthenticatedAuthenticator; low-deps installs security-http 8.2.1 without it"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityRoutingIntegrationTest::testInvalidIpsInAccessControl#8ae4179f": {
+  "cause": "security-env-unset-before-reboot",
+  "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10 watch: cascade of 222 SecurityBundle errors after AccessTokenTest env-var boot failed (RESOURCE_URL not found), kernel left booted; parent and child commits passed the same job; trigger unknown, a re-run or second cascade decides",
+  "notes": "2026-12-10: triage 2026-12-10 watch: cascade of 222 SecurityBundle errors after AccessTokenTest env-var boot failed (RESOURCE_URL not found), kernel left booted; parent and child commits passed the same job; trigger unknown, a re-run or second cascade decides\n2026-12-10: analysis 2 2026-12-10: Cascade after AccessTokenTest env-var test fails on kernel reboot (2 pushes 12-05, unit 8.5/8.6); 12-09 PR hits are a separate PR break (FirewallListener::reset undefined).",
   "status": "triaged"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Impersonate\\ImpersonateUrlGeneratorTest::testExitPathsEncodeTheHostThatBrowsersReadInTheCurrentUri#9388e36c": {
@@ -2009,8 +2025,8 @@
     "title": "[AssetMapper] fix tests on Windows"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2)\n2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2); single hit.\n2026-12-10: analysis 2026-12-10 no cause: single hit, Windows delayed directory deletion in tearDown; no repeat",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2)\n2026-12-10: triage 2026-12-10: Windows tearDown Filesystem::remove failed, rmdir Directory not empty: delayed deletion of files still held open on Windows; same error in other AssetMapper tests on Windows (7.4/8.2); single hit.\n2026-12-10: analysis 2026-12-10 no cause: single hit, Windows delayed directory deletion in tearDown; no repeat\n2026-12-10: analysis 2 2026-12-10 wontfix: Single Windows hit (10-12): tearDown Filesystem::remove rmdir 'Directory not empty' in the system temp dir (delayed deletion / another process). Test code unchanged since, none in 2 months; environment only.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\MapperAwareAssetPackageIntegrationTest::testDefaultAssetPackageIsDecorated#12719404": {
   "board": "fix-18",
@@ -2358,8 +2374,8 @@
     "title": "[Clock] Remove superfluous timezone in constructor."
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: now - before = 1.4999988 < 1.499999 margin: MonotonicClock offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbor runs green (log expired, judged from excerpt and code)\n2026-12-10: triage 2026-12-10: MonotonicClock: now - before = 1.4999988 < 1.499999 margin: offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbour runs green; no upstream fix yet.\n2026-12-10: analysis 2026-12-10 no cause: already fixed upstream by 12ab3ec47 (2026-09-02) and 3478e51d1 (10-12) in MonotonicClockTest",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: now - before = 1.4999988 < 1.499999 margin: MonotonicClock offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbor runs green (log expired, judged from excerpt and code)\n2026-12-10: triage 2026-12-10: MonotonicClock: now - before = 1.4999988 < 1.499999 margin: offset truncates microseconds and float ULP at 1.7e9 is 0.24 us, so now() can trail microtime by ~1 us; neighbour runs green; no upstream fix yet.\n2026-12-10: analysis 2026-12-10 no cause: already fixed upstream by 12ab3ec47 (2026-09-02) and 3478e51d1 (10-12) in MonotonicClockTest\n2026-12-10: analysis 2 2026-12-10 wontfix: already fixed upstream by direct commit 12ab3ec47 (no PR): nothing left to fix. Float/microsecond truncation edge in the test bound (1788354443.009461 vs ...0094612). Fixed upstream by direct commit 12ab3ec47 (2026-09-02, no PR); no hit since.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Config\\Tests\\Builder\\GeneratedConfigTest::testLegacyConfig#23ef04f1": {
   "classification_override": "flaky",
@@ -2372,6 +2388,10 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testAnUnchangedGeneratedFileNeedsOnlyOneCorrectiveBuild#6a3b58e7": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68317
+  },
   "links": [
    {
     "date": "2026-11-07",
@@ -2382,9 +2402,9 @@
     "title": "[Config] Compare resource freshness with cache build start"
    }
   ],
-  "notes": "test-only ClockMock fix on fix-config-cache-one-corrective-build (8.2); test from #67960 (b2ef39a44a6); cause: time() read after dumpFile() mtime, 1 s over-backdate\n2026-12-10: analysis 2026-12-10 no cause: already fixed on 8.2: test now #[Group('time-sensitive')] with ClockMock",
+  "notes": "test-only ClockMock fix on fix-config-cache-one-corrective-build (8.2); test from #67960 (b2ef39a44a6); cause: time() read after dumpFile() mtime, 1 s over-backdate\n2026-12-10: analysis 2026-12-10 no cause: already fixed on 8.2: test now #[Group('time-sensitive')] with ClockMock\n2026-12-10: analysis 2 2026-12-10: write() reads time() after dumpFile() gave the meta its mtime: a second boundary backdates one second too much. #68317 (merged 2026-11-23) puts the test on ClockMock; hit 11-19, none since.",
   "owner": "fix-03",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
   "classification_override": "flaky",
@@ -2459,8 +2479,10 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate#972074b4": {
+  "cause": "console-symfonystyle-progress-throttle",
+  "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "single run: extra progress redraw in SymfonyStyleTest::testOutputProgressIterate on slow Windows runner (timing-based redraw); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single hit, no confirmed mechanism for the extra progress redraw",
+  "notes": "single run: extra progress redraw in SymfonyStyleTest::testOutputProgressIterate on slow Windows runner (timing-based redraw); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single hit, no confirmed mechanism for the extra progress redraw\n2026-12-10: analysis 2 2026-12-10: Extra '1/10 10%' progress frame: ProgressBar throttle is wall-clock (1/25 s); attempt 2 on the same sha was green (job 140968473506). Fix: freeze the clock in the test.",
   "status": "triaged"
  },
  "Symfony\\Component\\CssSelector\\Tests\\XPath\\TranslatorTest::testTranslateLongChain#2a89d83a": {
@@ -3108,9 +3130,13 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68183
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: analysis 2 2026-12-10: \"tls/redirect-server.php did not listen on port 8059\" on Windows x86 (10-20, 11-14, 11-15); #68183 (merged 11-16) gives the socket servers 30 s to start; no hit after.",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
   "classification_override": "flaky",
@@ -3363,6 +3389,10 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#04e5a358": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68514
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -3389,8 +3419,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: analysis 2 2026-12-10: \"TransportExceptionInterface expected\": 0.25 s timeout vs a 0.3 s endpoint lost to Windows stalls; #68514 (merged 11-28) points the tests at a 2 s endpoint; no such failure after.",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
   "cause": "httpclient-amp-windows-loop-stalls",
@@ -4029,8 +4059,8 @@
     "title": "Transient tests hunting"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: analysis 2 2026-12-10 wontfix: \"<1><2>\" instead of \"<1>\": the 500 ms body gap was swallowed by a Windows x86 runner stall (09-11 PR, 09-28 push); Amp/AsyncDecorator siblings are already wontfix transient-on-windows; nothing left to fix in the test.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testOnProgressError#9388e36c": {
   "classification_override": "real",
@@ -4096,6 +4126,10 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#04e5a358": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68514
+  },
   "links": [
    {
     "date": "2026-09-03",
@@ -4114,8 +4148,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "transient-on-windows on branch fix-curl-timeout-on-destruct-windows (7.4), precedent d6e861ab6",
-  "status": "fix-proposed"
+  "notes": "transient-on-windows on branch fix-curl-timeout-on-destruct-windows (7.4), precedent d6e861ab6\n2026-12-10: analysis 2 2026-12-10: \"TransportExceptionInterface expected\": 0.25 s timeout vs a 0.3 s endpoint lost to Windows stalls; #68514 (merged 11-28) points the tests at a 2 s endpoint; no such failure after.",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "fixed_by": {
@@ -4144,6 +4178,10 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#04e5a358": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68514
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -4170,8 +4208,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-17 #68183, fix-36 PR #68672 open); single hit, watch\n2026-12-10: analysis 2 2026-12-10: \"TransportExceptionInterface expected\": 0.25 s timeout vs a 0.3 s endpoint lost to Windows stalls; #68514 (merged 11-28) points the tests at a 2 s endpoint; no such failure after.",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
   "links": [
@@ -4200,8 +4238,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test (Curl); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: two Curl hits 09-25/09-30, none since; no concrete mechanism",
-  "status": "triaged"
+  "notes": "transient-on-windows: 4 x 0.25 s in 1.0 s test (Curl); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: two Curl hits 09-25/09-30, none since; no concrete mechanism\n2026-12-10: analysis 2 2026-12-10 wontfix: Curl variant: 4 x 0.25 s timeouts took 1.17 s (bound 1.0 s), 2 hits 09-25/09-30, none since. #68514 only moves the endpoint race, not the bound; Windows stall of the runner, sibling testTimeoutOnDestruct is skipped on Windows (c194e94c5).",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
   "fixed_by": {
@@ -4284,6 +4322,7 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
+  "cause": "httpclient-pause-body-timeout-margin",
   "classification_override": "flaky",
   "links": [
    {
@@ -4295,7 +4334,7 @@
     "title": "[HttpClient] Mark the pause-during-body test of AmpHttpClient as transient on Windows"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).\n2026-12-10: analysis 2026-12-10 no cause: single hit, runner stall > 0.3 s timeout margin of Native pause test; no distinct mechanism (Windows contention)",
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (idle timeout on localhost:8057/8067, job 141873725364, 148150429242); unrelated commits, next runs green (KNOWLEDGE Windows HttpClient timeout rows).\n2026-12-10: analysis 2026-12-10 no cause: single hit, runner stall > 0.3 s timeout margin of Native pause test; no distinct mechanism (Windows contention)\n2026-12-10: analysis 2 2026-12-10: Native variant of the shared test: 0.3 s idle margin after the 0.8 s pause; #68318 tagged only the Amp override transient-on-windows. Single hit 11-30 (job 141873725364).",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NoPrivateNetworkHttpClientTest::testExcludeByHost#9d80d5c5": {
@@ -4322,8 +4361,10 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpClient\\Tests\\RetryableHttpClientTest::testRetryWithDnsIssue#9388e36c": {
+  "cause": "httpclient-retry-dns-real-resolver",
+  "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: single hit 10-10; watch",
+  "notes": "2026-12-04: symfony coordinator classify: single hit 10-10; watch\n2026-12-10: analysis 2 2026-12-10: Real resolver message asserted: got \"dns_get_record(): A temporary server error occurred.\" (10-10, 8.2 unit 8.5) and \"DNS Query failed\" (10-07 PR Windows) instead of \"Could not resolve host\".",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\CacheWarmer\\CacheWarmerAggregateTest::testWarmupReadsTheDeprecationLogWithoutInstantiatingObjects#f05ef4b9": {
@@ -4529,8 +4570,8 @@
     "title": "[HttpKernel] Make test more robust"
    }
   ],
-  "notes": "REQUEST_TIME second boundary: ClockMock ineffective for Request::create() in component runs (PHPUnit 9 data providers bind time() before listener registers mock); fix on fix-inline-fragment-renderer-ignore-request-time (6.4)\n2026-12-10: analysis 2026-12-10 no cause: already fixed at 8.2 head (REQUEST_TIME removed in InlineFragmentRendererTest comparison); entry from 6.4 only",
-  "status": "fix-proposed"
+  "notes": "REQUEST_TIME second boundary: ClockMock ineffective for Request::create() in component runs (PHPUnit 9 data providers bind time() before listener registers mock); fix on fix-inline-fragment-renderer-ignore-request-time (6.4)\n2026-12-10: analysis 2026-12-10 no cause: already fixed at 8.2 head (REQUEST_TIME removed in InlineFragmentRendererTest comparison); entry from 6.4 only\n2026-12-10: analysis 2 2026-12-10 wontfix: 6.4-only hit (2026-11-12): REQUEST_TIME second boundary with ClockMock registration gap (PHPUnit 9, KNOWLEDGE 6b); 8.2 head no longer compares it. 6.4 is out of the matrix.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\InlineFragmentRendererTest::testHeadersSetOnTheRequestAreKeptInSubrequest#c28b516e": {
   "classification_override": "flaky",
@@ -4625,6 +4666,7 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testBootThrowsAgainWhenRebuildingStaleContainerFails#5f4b0dec": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-28",
@@ -4635,8 +4677,8 @@
     "title": "[HttpKernel] Move the cache and log dirs of KernelTest kernels out of the source tree"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator classify: single low-deps hit 10-28 on 8.1; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: single low-deps hit 10-28 on 8.1; watch\n2026-12-10: analysis 2 2026-12-10: Test added by #67581 on 7.4 merged up to 8.1 at 10:55Z 10-28 (bd1646cd, low-deps failed: vendored dependency-injection 8.1.0 lacks the fix); direct commit 3d2c99570b (11:09Z, no PR) moved the test to AbstractKernelTest; no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testProjectDirContainingAPercentSign#6495539a": {
   "classification_override": "real",
@@ -4711,9 +4753,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\KeyManagement\\Tests\\KeyManagementBundleTest::testAServiceDsnTakesTheClientTheApplicationRegistered#4e878e93": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66888
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: single hit 10-10 with a garbage parameter name (memory corruption?); sibling #05bff734 is the x86 opcache case; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: single hit 10-10 with a garbage parameter name (memory corruption?); sibling #05bff734 is the x86 opcache case; watch\n2026-12-10: analysis 2 2026-12-10: Garbage parameter name from random_bytes(32) containing \"%\" (same as siblings #89474ba3 etc.); fixed by #66888 (merged 10-13), no hit after.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Ldap\\Tests\\Adapter\\AbstractQueryTest::testSizeLimitIsDeprecated#67fbc46b": {
   "board": "fix-18",
@@ -5273,8 +5319,8 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testKeepaliveExtendsClaim#263da791": {
   "links_searched": "2026-12-09",
-  "notes": "claim (redeliver 4 s) expired on slow Windows run; no occurrence after 2026-09-15, current test leaves 2 s slack; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: claim slack widened upstream (2 s); no occurrence after 2026-09-15",
-  "status": "triaged"
+  "notes": "claim (redeliver 4 s) expired on slow Windows run; no occurrence after 2026-09-15, current test leaves 2 s slack; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: claim slack widened upstream (2 s); no occurrence after 2026-09-15\n2026-12-10: analysis 2 2026-12-10 wontfix: Windows runner stalls of 2 s or more between get() and keepalive() on a 4 s claim; the test already leaves 2 s slack (a80b3fd04), 4 hits 09-02..09-15, none in 12 weeks. Transient-on-windows policy only, nothing more in the test to fix.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingEndsWhenEachListedMessageIsSentAgain#263da791": {
   "cause": "messenger-ampsql-listing-leftover-rows",
@@ -6258,17 +6304,17 @@
  "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testClaimThatCouldNotBeRetrievedIsHandledOnItsOwnBus#263da791": {
   "classification_override": "unknown",
   "links_searched": "2026-12-09",
-  "notes": "5 runs in 2 days (10-03..04) in unit (8.4, low-deps) 8.2 only: likely breakage during the Messenger batch work; gate: pass",
+  "notes": "5 runs in 2 days (10-03..04) in unit (8.4, low-deps) 8.2 only: likely breakage during the Messenger batch work; gate: pass\n2026-12-10: analysis 2 2026-12-10 watch: Low-deps 8.2 unit and PRs 10-03..04 (15 runs) but runs of the same job passed in between (de96277f 10-03, 1a3f210d 10-04); not a clean break and no fix found. A re-run pair or the low-deps log of the dataset would decide.",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\FailureIntegrationTest::testFailureOfATransportThatDoesNotSignIsSignedAsUnverifiedByAFailureTransportThatSignsEveryMessage#38295ef2": {
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10 watch: single hit unit 8.6 at 24809fd9 (10-03), other jobs of that sha green, unit 8.6 green at next commit ed4c60b1 (Messenger diff docblock-only); HandlerFailedException escaped Worker::run, mechanism not identified; a second hit decides",
+  "notes": "2026-12-10: triage 2026-12-10 watch: single hit unit 8.6 at 24809fd9 (10-03), other jobs of that sha green, unit 8.6 green at next commit ed4c60b1 (Messenger diff docblock-only); HandlerFailedException escaped Worker::run, mechanism not identified; a second hit decides\n2026-12-10: analysis 2 2026-12-10 watch: Single hit unit 8.6 24809fd9 (10-03): second Worker::run on the failure transport lets HandlerFailedException (\"Failure from call 2\") escape; no repeat, mechanism not found. Same symptom as the Outbox hit; a second hit decides.",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\OutboxIntegrationTest::testARetryFromTheTargetDoesNotGoThroughTheOutbox#0902621e": {
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10 watch: single Windows hit at dcac66b6 (09-13); next Windows run 58987038 (Translation-only diff) and Linux jobs of same sha green; HandlerFailedException escaped Worker::run, mechanism not identified; a second hit decides",
+  "notes": "2026-12-10: triage 2026-12-10 watch: single Windows hit at dcac66b6 (09-13); next Windows run 58987038 (Translation-only diff) and Linux jobs of same sha green; HandlerFailedException escaped Worker::run, mechanism not identified; a second hit decides\n2026-12-10: analysis 2 2026-12-10 watch: Single Windows hit dcac66b6 (09-13): HandlerFailedException escaped Worker::run in the first \"orders\" run; no later hit, mechanism not found in Worker/listeners. A second hit with its log would decide.",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Tests\\Stamp\\DelayStampTest::testDelayUntil#4af63f9c": {
@@ -6566,6 +6612,8 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#5036ef12": {
+  "cause": "process-idle-timeout-startup-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2015-07-01",
@@ -6616,10 +6664,12 @@
     "title": "Fix volatile tests"
    }
   ],
-  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since",
+  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (1 s general timeout hit during child start-up); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: Idle timeout 0.5 s fired before the 1 s general one ('A general timeout is expected'); attempt 2 green on the same sha; test still sets setTimeout(1) before start().",
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent#ee3ddfce": {
+  "cause": "process-idle-timeout-startup-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2015-07-01",
@@ -6670,7 +6720,7 @@
     "title": "Fix volatile tests"
    }
   ],
-  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since",
+  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: General timeout 1 s exceeded in the polling loop before the first output (php start-up on Windows); attempt 3 green on the same sha; same test code today.",
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIncrementalOutputDoesNotRequireAnotherCall#9388e36c": {
@@ -6735,6 +6785,10 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput#263da791": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66655
+  },
   "links": [
    {
     "date": "2026-10-06",
@@ -6745,22 +6799,28 @@
     "title": "[Process] Fix flaky testIteratorOutput on Windows"
    }
   ],
-  "notes": "single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since",
-  "status": "triaged"
+  "notes": "single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: Chunk order of testIteratorOutput on Windows (10 ms child delay). #66655 (merged 2026-10-06) fixes the test; hit 09-11, none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testPreparedCommandMulti#9388e36c": {
+  "board": "fix-32",
+  "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "WATCH: echo of two escaped args returned empty stdout (7.4 unit 8.2 Linux); no evident mechanism in replacePlaceholders/UnixPipes, no related change since; log (exit code, stderr, concurrent Process failures) needed on a 2nd occurrence",
+  "notes": "WATCH: echo of two escaped args returned empty stdout (7.4 unit 8.2 Linux); no evident mechanism in replacePlaceholders/UnixPipes, no related change since; log (exit code, stderr, concurrent Process failures) needed on a 2nd occurrence\n2026-12-10: analysis 2 2026-12-10: covered by fix-32: Empty stdout of a trivial echo child, Linux unit 8.2/8.4 on 7.4/8.2 and 3 PR runs (11-12..12-05): same symptom as fix-32 (UnixPipes drops data already in the pipe).",
   "owner": "scan",
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testSetStreamAsInput#9f59d95f": {
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1a (TypeInfo-only diff) green on Process; single hit\n2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1 (TypeInfo-only diff) green on Process; single hit.\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1a (TypeInfo-only diff) green on Process; single hit\n2026-12-10: triage 2026-12-10: Windows 7.4 data set 2 got 0 stdout bytes (temp-file output pipes on Windows); next run 03654e1 (TypeInfo-only diff) green on Process; single hit.\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10 wontfix: Single Windows 7.4 hit (09-28): child wrote 0 stdout bytes for a 2 KB input; test code unchanged and deterministic, no recurrence in 10 weeks; same 'empty child output' as the Console StreamOutput hit. Runner/child start only.",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking#2a89d83a": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66608
+  },
   "links": [
    {
     "date": "2026-10-04",
@@ -6787,8 +6847,8 @@
     "title": "[2.3][Process] Make Process::start non-blocking on Windows platform"
    }
   ],
-  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since",
-  "status": "triaged"
+  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: start() bound of 0.4 s with a php child on Windows (0.47 and 0.60 s). #66608 (merged 2026-10-04) replaces the child with sleep(10) and bounds at 5 s; none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testUpdateStatus#7a2ef224": {
   "board": "fix-32",
@@ -6807,6 +6867,10 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66608
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -6841,10 +6905,14 @@
     "title": "[Process] Fix infinite waiting for stopped process"
    }
   ],
-  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since",
-  "status": "triaged"
+  "notes": "ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: Process start-up exceeded the 2 s timeout on slow Windows runners. #66608 (merged 2026-10-04) raises it to 20 s in this test; last of 5 hits 2026-09-30, none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew#9388e36c": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66668
+  },
   "links": [
    {
     "date": "2026-10-07",
@@ -6855,8 +6923,8 @@
     "title": "[Process] Fix flaky testWaitUntilCallbackIsNotCalledAnymoreAfterItThrew"
    }
   ],
-  "notes": "single run, callback output vs child sleep 0.5 s; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since",
-  "status": "triaged"
+  "notes": "single run, callback output vs child sleep 0.5 s; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: ProcessTest Windows timing/start-up failures all predate #68211 (Windows suite parallelism cap, 2026-11-16) or are single unconfirmed hits (#43 0 stdout bytes); none since\n2026-12-10: analysis 2 2026-12-10: Callback output vs 0.5 s child sleep on Windows (attempt 2 green). #66668 (merged 2026-10-07, the next day) makes the test robust; none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\AbstractPropertyInfoExtractorTest::testGetTypes#67fbc46b": {
   "board": "fix-18",
@@ -6918,7 +6986,7 @@
     "title": "[PropertyInfo] Fix resolving the PHPDoc types of trait methods and of classes using traits"
    }
   ],
-  "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single run, cause unconfirmed",
+  "notes": "single run, high-deps: import resolution differs in PhpStanExtractor; cause unconfirmed; gate: pass\n2026-12-10: analysis 2026-12-10 no cause: single run, cause unconfirmed\n2026-12-10: analysis 2 2026-12-10 watch: Flaky (attempt 2 green, sha 4ba61fea, high-deps): 'dummy' resolved to DummyInAnotherNamespace at PhpStanExtractorTest:533, test added by #67948 the same hour; mechanism unproven. Decides: loop the test 30x on 8.1 high-deps; a failure points at import caching.",
   "status": "triaged"
  },
  "Symfony\\Component\\PropertyInfo\\Tests\\Extractor\\PhpStanExtractorTest::testInheritedTypes#98f162cf": {
@@ -6938,9 +7006,9 @@
     "title": "[RateLimiter] Fix CompoundLimiter telling to retry before all its limiters accept the hit again"
    }
   ],
-  "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target",
+  "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target\n2026-12-10: analysis 2 2026-12-10 wontfix: 6.4-only single Windows job (2026-11-10, ClockMock registration hypothesis of PHPUnit 9); #68040 fixed the code on 11-09; 6.4 is out of the matrix, no hit on 7.4+.",
   "owner": "scan",
-  "status": "triaged"
+  "status": "wontfix"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeOfSeveralTokensIsRefusedUntilTheLatestRetryAfter#6a3b58e7": {
   "links": [
@@ -6953,23 +7021,25 @@
     "title": "[RateLimiter] Fix CompoundLimiter telling to retry before all its limiters accept the hit again"
    }
   ],
-  "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target",
+  "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target\n2026-12-10: analysis 2 2026-12-10 wontfix: Same job and cause as its sibling CompoundLimiterTest test: 6.4-only (2026-11-10), out of the matrix.",
   "owner": "scan",
-  "status": "triaged"
+  "status": "wontfix"
  },
  "Symfony\\Component\\RateLimiter\\Tests\\CompoundLimiterTest::testConsumeOfTheLastTokensTellsTheLatestRetryAfter#6a3b58e7": {
   "links_searched": "2026-12-09",
-  "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target",
+  "notes": "NEW (2026-11-10..20 scan): 3 tests in one Windows 6.4 job (sha c34fbefb20) fail \"false is true\" although the class is @group time-sensitive with ClockMock; suspect the PHPUnit 9 ClockMock registration gap of KNOWLEDGE 6b (6.4 only); watch\n2026-12-10: analysis 2026-12-10 no cause: 6.4-only single job, PHPUnit 9 ClockMock registration hypothesis unconfirmed, no PR target\n2026-12-10: analysis 2 2026-12-10 wontfix: Same job and cause as its sibling CompoundLimiterTest test: 6.4-only (2026-11-10), out of the matrix.",
   "owner": "scan",
-  "status": "triaged"
+  "status": "wontfix"
  },
  "Symfony\\Component\\Scheduler\\Tests\\Command\\DebugCommandTest::testExecuteResolvesTheDateWithTheGivenClock#d636a3db": {
   "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch",
   "status": "triaged"
  },
  "Symfony\\Component\\Scheduler\\Tests\\Command\\DebugCommandTest::testExecuteWithSchedule#d636a3db": {
+  "cause": "scheduler-debugcommand-next-run-in-width",
+  "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch",
+  "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch\n2026-12-10: analysis 2 2026-12-10: Windows job at 01:27 America/Los_Angeles on 10-01: row \"Next Run In\" is \"1 mo, -1 d, 24 h\" (DST hour), wider than the hardcoded 13-char column of the regex; 2 hits (push + PR) same day.",
   "status": "triaged"
  },
  "Symfony\\Component\\Scheduler\\Tests\\EventListener\\DispatchSchedulerEventListenerTest::testCanceledMessageIsRejected#6deab2b2": {
@@ -7278,16 +7348,16 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Serializer\\Tests\\DependencyInjection\\AttributeMetadataPassTest::testProcessTracksTheFilesOfInspectedClassesAndOfTheirTraits#aa6a5d28": {
-  "classification_override": "flaky",
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream\n2026-12-10: analysis 2 2026-12-10: Not flaky: test introduced by #66862 (merged 2026-10-12 18:55) asserted mixed-separator tracked paths, failing on Windows; direct commit 396460600 (18:56, 'Fix tests on Windows') fixed it, no PR; none since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Serializer\\Tests\\SerializerBundleTest::testSerializerMappingFilesAreTrackedWhenCacheIsUsed#aa6a5d28": {
-  "classification_override": "flaky",
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream\n2026-12-10: analysis 2 2026-12-10: Not flaky: Windows mixed-separator expectation of the new serializer mapping test (09-16 16:49); direct commit 84a188302 (16:59, compare paths with one separator) fixed it, no PR; none since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Translation\\Tests\\Command\\TranslationExtractCommandTest::testDumpMessagesAndCleanInRootDirectory#d0f4a6e7": {
   "board": "fix-35",
@@ -7306,7 +7376,7 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Translation\\Tests\\TranslationBundleTest::testTranslationResourcesAreDiscovered#aa6a5d28": {
-  "classification_override": "flaky",
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-09-09",
@@ -7317,8 +7387,8 @@
     "title": "[FrameworkBundle][HttpClient][Messenger][Notifier][PropertyInfo][Routing][Translation][TypeInfo][Validator] Fix the legs"
    }
   ],
-  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: Windows path-separator assertion on tracked files; tests now normalise separators upstream\n2026-12-10: analysis 2 2026-12-10: Not flaky: Windows path-separator assertion (mixed '\\' and '/') failed on the 3 Windows runs after TranslationBundle was added (09-09). #65968 (merged 2026-09-10) normalises separators in the test; none since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Translation\\Tests\\Util\\XliffUtilsTest::testSchemaValidationInsideAPharDoesNotLeakTemporaryFiles#7a2ef224": {
   "classification_override": "real",
@@ -7333,18 +7403,26 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Validator\\Tests\\CacheWarmer\\ValidatorCacheWarmerTest::testWarmUpAbsoluteFilePath#6d0541c1": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 68520
+  },
   "links_searched": "2026-12-09",
-  "notes": "single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: already fixed: test now uses sf_validator_<hash> temp dir; failure from the old shared Temp/0 dir (10-14)",
-  "status": "triaged"
+  "notes": "single run: validator cache dir missing (shared temp dir removed concurrently?); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: already fixed: test now uses sf_validator_<hash> temp dir; failure from the old shared Temp/0 dir (10-14)\n2026-12-10: analysis 2 2026-12-10: Shared Temp/0 cache dir removed by a concurrent test (attempt 2 green). #68520 (merged 2026-11-28) gives the test a per-file dir sf_validator_<hash>; hit 09-24, none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Validator\\Tests\\DependencyInjection\\AttributeMetadataPassTest::testProcessTracksTheFilesOfInspectedClassesAndOfTheirTraits#aa6a5d28": {
-  "classification_override": "flaky",
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: single Windows 7.4 pattern, none since 10-12, no mechanism",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator classify: Windows minimal-exts: tracked resource list misses a fixture/temp file (3 runs 09-11..10-12); plausibly the Fixtures-dir races fixed by fix-13/fix-18; none since 10-12; watch\n2026-12-10: analysis 2026-12-10 no cause: single Windows 7.4 pattern, none since 10-12, no mechanism\n2026-12-10: analysis 2 2026-12-10: Same as Serializer sibling: test added by #66862 (merged 2026-10-12 18:55), Windows separator expectation; direct commit 396460600 (18:56) fixed both tests, no PR; none since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Validator\\Tests\\ValidationBundleTest::testMappingPaths#263da791": {
   "classification_override": "unknown",
+  "fixed_by": {
+   "commits": {},
+   "pr": 65968
+  },
   "links": [
    {
     "date": "2026-09-09",
@@ -7355,15 +7433,23 @@
     "title": "[FrameworkBundle][HttpClient][Messenger][Notifier][PropertyInfo][Routing][Translation][TypeInfo][Validator] Fix the legs"
    }
   ],
-  "notes": "arrays differ, 4 runs 09-09..10 on 8.2 Windows x86 only: likely a short breakage (appeared in scope after a re-classification); gate: pass",
-  "status": "triaged"
+  "notes": "arrays differ, 4 runs 09-09..10 on 8.2 Windows x86 only: likely a short breakage (appeared in scope after a re-classification); gate: pass\n2026-12-10: analysis 2 2026-12-10: Test added by #65956 (09-09) failed on Windows (separator) in 4 8.2 pushes and 24 PR runs; 906471c2d4 in #65968 (merged 09-10 09:53Z) added the strtr() on the paths; none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\CurlCasterTest::testCastCurl#208314a1": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 67506
+  },
   "links_searched": "2026-12-09",
-  "notes": "live http://example.com in CurlCasterTest: already fixed upstream by 35bbda97f (2026-10-25); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: already fixed upstream (35bbda97f / 5185bff49)",
-  "status": "triaged"
+  "notes": "live http://example.com in CurlCasterTest: already fixed upstream by 35bbda97f (2026-10-25); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: already fixed upstream (35bbda97f / 5185bff49)\n2026-12-10: analysis 2 2026-12-10: Live http://example.com request in CurlCasterTest. #67506 (merged 2026-10-26) stops sending HTTP requests; last of 9 failures 2026-10-25, none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
+  "fixed_by": {
+   "commits": {},
+   "pr": 66321
+  },
   "links": [
    {
     "date": "2026-09-25",
@@ -7414,8 +7500,8 @@
     "title": "FFICasterTest::testCastNonTrailingCharPointer relies on undefined behaviors"
    }
   ],
-  "notes": "FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: already fixed upstream (35bbda97f / 5185bff49)",
-  "status": "triaged"
+  "notes": "FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass\n2026-12-10: analysis 2026-12-10 no cause: already fixed upstream (35bbda97f / 5185bff49)\n2026-12-10: analysis 2 2026-12-10: FFICaster test read past its buffer. #66321 (merged 2026-09-25, test made independent of the memory after the buffer); 8 failures 09-04..09-25, none since.",
+  "status": "fixed"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\ResourceCasterTest::testCastCurlIsDeprecated#23ef04f1": {
   "classification_override": "flaky",
@@ -7444,9 +7530,10 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#0d17f098": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#1ce74cb1": {
   "classification_override": "real",
@@ -7454,9 +7541,10 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2032aa11": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2b37a391": {
   "classification_override": "real",
@@ -7464,39 +7552,46 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2b977c68": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#2d9c55f0": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#327243bf": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#41928f4d": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#42bdd059": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#48e7d8af": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#49f49a7b": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#50fc1b1e": {
   "classification_override": "real",
@@ -7504,54 +7599,64 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#561481cd": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#588412e5": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#5d1e6f10": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#79000b1e": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#82735f8b": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#8dbbe537": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#95fa8bf1": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#97839e26": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#a8ca4ec9": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#ac46d794": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#b02d6bdd": {
   "classification_override": "real",
@@ -7559,34 +7664,40 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#c4a5f060": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#d7be6b33": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#d7d5c13a": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#d86d9de5": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#e34728ed": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#e5efd4cf": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: one Windows run (2026-10-12) failed ~25 data sets; the temp path in the message splits it into 25 signatures; no repeat since; watch\n2026-12-10: analysis 2 2026-12-10: Test added in c4d98ba26f (10-12) failed on every Windows x86 run (path separators in \"schema ...packages/../schema\"): ~35 push and ~65 PR occurrences, 10-12 only; direct commit ff797a3009 \"Fix the test of a missing schema on Windows\" (no PR); no hit since.",
+  "status": "not-flaky"
  },
  "TIMEOUT src/Symfony/Bridge/Doctrine#56d3c949": {
   "links": [
