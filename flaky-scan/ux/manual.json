@@ -1,5 +1,22 @@
 {
+ "App\\Tests\\Bench\\CheckerTest::testAPageDifferentFromThePreviousModeFails#413d4a77": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new benchmarks app test asserts messages without quotes (\"live/props\" vs live/props), run 44420408243; next commit c1a7d762 green"
+ },
+ "App\\Tests\\Bench\\CheckerTest::testAPageRenderingDifferentHtmlFails#eaa2f869": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new benchmarks app test asserts messages without quotes (\"live/props\" vs live/props), run 44420408243; next commit c1a7d762 green"
+ },
+ "App\\Tests\\Bench\\CheckerTest::testAWrongStatusFails#6064804b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new benchmarks app test asserts messages without quotes (\"live/props\" vs live/props), run 44420408243; next commit c1a7d762 green"
+ },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 3881
+  },
   "links": [
    {
     "date": "2026-09-05",
@@ -25,7 +42,9 @@
     "state": "closed",
     "title": "[Autocomplete] Translate \"Add ...\" text"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Autocomplete FieldAutocompleterTest \"Expected 2 same as 1\" (job 100014064025, branch base before #3881): CategoryFactory Faker LIKE match, fixed on 3.x by #3881 (ed97b93b, 09-16), see ux-05 decision",
+  "status": "fixed"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#de6e415f": {
   "board": "ux-05",
@@ -87,13 +106,124 @@
   "notes": "PHPStan 2.1.39 (prefer-lowest) exceeds the 60 s Process timeout; fixed upstream #4244 (b80f89be, PHPStan >= 2.3), 0 occurrences after; gate: pass",
   "status": "fixed"
  },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\ImportCommandTest::testReportsAnUnreadableInput#ff17c858": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\LintDesignTokensCommandTest::testAResolutionThatFailsIsReportedEvenWhenEveryDocumentIsValid#d9599c89": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\LintDesignTokensCommandTest::testAnInvalidValueALaterSourceOverridesIsStillReported#c1461c94": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\LintDesignTokensCommandTest::testAnUnreadableDocumentIsReported#ff17c858": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\LintDesignTokensCommandTest::testFixReportsADocumentItCannotRewrite#ff17c858": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\LintDesignTokensCommandTest::testTheResolverReportsAReferenceNoSourceDefines#3dc71ff3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testExposesTheConfigurationAsParameters#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
  "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testNothingOutsideConfigTwigTouchesTwig#263da791": {
   "classification_override": "real",
   "notes": "sa/ux-design-tokens PR only; caused by the PR",
   "status": "triaged"
  },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\DependencyInjection\\DesignTokensExtensionTest::testRegistersOnlyConfiguredFilesAsContainerResources#aa6a5d28": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testKeepsServingTheEntryOnceItsSourceIsGone#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testKeepsTheCachedEntryOutsideDebugMode#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testKeepsTwoConfigurationsApart#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testKeysAnInputThatIsNotUtf8#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testRejectsAnEntryItCannotRead#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testResolvesAgainWhenADocumentChangesInDebugMode#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testResolvesAgainWhenAReferencedDocumentChangesInDebugMode#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testResolvesEveryTimeWithoutACache#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testResolvesOncePerDistinctInputSet#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testReusesTheCachedEntry#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverCacheTest::testStoresAnExportedTreeWithItsDocuments#57b00eb3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ConfiguredTokenResolverTest::testRejectsAnUnreadableConfiguredFile#9638adbf": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Resolver\\ResolverDocumentTest::testPreservesSourceReferenceBasePath#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Twig\\DesignTokenExtensionTest::testEachFunctionPointsAtTheRuntimeWithItsEscaping#be048d93": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Validation\\DtcgValidatorTest::testReportsFileErrors#40bec015": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Validation\\NormalizerTest::testReportsFileErrors#40bec015": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
  "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\LockIconsCommandTest::testForceImportFoundIcons#854d9dfa": {
   "notes": "external network: idle timeout on api.iconify.design, 1 occurrence (3.x dev job); gate: fail",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\LockIconsCommandTest::testImportFoundIcons#68361f58": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Network: TransportException 'Recv failure: Connection reset by peer' from api.iconify.design (job 105213445587); real HTTP call in the test, other jobs/commit green.",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Integration\\Command\\WarmCacheCommandTest::testCanWarmCache#68361f58": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: WarmCacheCommandTest fetches real https://api.iconify.design: \"Recv failure: Connection reset by peer\" (job 105429820503); next commits green, no related change",
+  "status": "triaged"
+ },
+ "Symfony\\UX\\Icons\\Tests\\Integration\\RenderIconsInTwigTest::testRenderAliasIcons#203892b9": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Network: 'Recv failure: Connection reset by peer' from api.iconify.design/flowbite.json during Twig render (job 105786427509); live HTTP call, other jobs of the sha pass.",
   "status": "triaged"
  },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#263da791": {
@@ -106,6 +236,10 @@
   "notes": "perf/icons-template-scan-once PR only (Windows dedup); caused by the PR",
   "status": "triaged"
  },
+ "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testATemplateNestedInTwoRegisteredDirectoriesIsScannedOnce#ccf814b8": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: perf/icons-template-scan-once: new test on Windows only (jobs 132531298456/59), result order differs (Windows dir iteration order), fails on 24477b2 and 50db1c2, green at 86d78b4."
+ },
  "Symfony\\UX\\Icons\\Tests\\Unit\\Finder\\TemplateIconFinderTest::testChainLoaderDoesNotScanTheSameTemplateTwice#263da791": {
   "classification_override": "real",
   "notes": "perf/icons-template-scan-once PR only; caused by the PR",
@@ -115,6 +249,106 @@
   "classification_override": "real",
   "notes": "perf/icons-template-scan-once PR only; caused by the PR",
   "status": "triaged"
+ },
+ "Symfony\\UX\\Image\\Bridge\\Glide\\Tests\\ServerFactoryTest::testTheDsnCanSelectImagick#1f75dfc9": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: Glide test needs Imagick, absent on both Windows jobs of 00cf51e5 (run 36330945798): PR test lacks skip; deterministic"
+ },
+ "Symfony\\UX\\Image\\Tests\\Bundle\\MissingOptionalDependencyTest::testBundleBootsAndProcessesWithNoOptionalPackages#8cd4b489": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Bundle\\MissingOptionalDependencyTest::testBundleBootsAndProcessesWithoutInterventionOnGdDriver#8cd4b489": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Bundle\\MissingOptionalDependencyTest::testBundleBootsWithoutFlysystemUsingLocalStorage#8cd4b489": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Command\\RegenerateVariantsCommandTest::testPersistenceFailureStopsAtLastDurableCheckpoint#b018038b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Command\\RegenerateVariantsCommandTest::testProviderFailureAfterBatchPrintsDurableCheckpoint#b018038b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\DependencyInjection\\UXImageExtensionTest::testLoadWithCustomDriver#a4e60d11": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\DependencyInjection\\UXImageExtensionTest::testLoadWithVipsDriverThrowsWhenPackageMissing#4454b1b8": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\GdImageProcessorTest::testSynchronousStreamProcessingDoesNotDownloadStoredOriginal#10582768": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testDeferredProcessingSkipsVariants#b2e653aa": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testGenerateVariantsBuildsCorrectPaths#b2e653aa": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testGenerateVariantsEnforcesActualOutputPixelLimit#b2e653aa": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testImmediateProcessingGeneratesVariants#b2e653aa": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testOneResizeAndOneEncodingDecodeAreSharedAcrossFormats#07046cb1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testOneResizeAndOneEncodingDecodeAreSharedAcrossFormats#10582768": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testProcessPassesDirectoryFromProfile#b2e653aa": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Processor\\InterventionImageProcessorTest::testProcessWithProfile#b2e653aa": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Storage\\LocalStorageTest::testRejectsSymlinkEscapeWhenFinalParentDoesNotExist#c18573bb": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Storage\\LocalStorageTest::testStoreRejectsSymlinkEscape#c18573bb": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Image\\Tests\\Storage\\StorageRouterTest::testGdProcessingUsesFlysystemStreamsEndToEnd#10582768": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Image package PR: 14 consecutive failing runs from c859c5c7 (run 33701388374), no green; deterministic missing driver / TypeError / path errors"
+ },
+ "Symfony\\UX\\Inspector\\Tests\\Integration\\InspectorTest::testDisabledInspectorHasNoRouteOrInjection#fe8f7f59": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: \"did not remove its own exception handlers\": new package PR failing 4+ consecutive runs 2026-09-12 (34715098195...), deterministic PHPUnit risky check"
+ },
+ "Symfony\\UX\\Inspector\\Tests\\Integration\\InspectorTest::testDoesNotRegisterAnAssetMapperPath#fe8f7f59": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: \"did not remove its own exception handlers\": new package PR failing 4+ consecutive runs 2026-09-12 (34715098195...), deterministic PHPUnit risky check"
+ },
+ "Symfony\\UX\\Inspector\\Tests\\Integration\\InspectorTest::testHiddenPullTabIsPassedToTheInjectedElement#fe8f7f59": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: \"did not remove its own exception handlers\": new package PR failing 4+ consecutive runs 2026-09-12 (34715098195...), deterministic PHPUnit risky check"
+ },
+ "Symfony\\UX\\Inspector\\Tests\\Integration\\InspectorTest::testHonorsRoutePrefix#fe8f7f59": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: \"did not remove its own exception handlers\": new package PR failing 4+ consecutive runs 2026-09-12 (34715098195...), deterministic PHPUnit risky check"
+ },
+ "Symfony\\UX\\Inspector\\Tests\\Integration\\InspectorTest::testServesStandaloneModuleAndInjectsItsUrl#fe8f7f59": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: \"did not remove its own exception handlers\": new package PR failing 4+ consecutive runs 2026-09-12 (34715098195...), deterministic PHPUnit risky check"
  },
  "Symfony\\UX\\LiveComponent\\Tests\\Integration\\LiveComponentHydratorTest::testCanDehydrateAndHydrateComponentWithTestCases#2e4c0506": {
   "classification_override": "real",
@@ -211,6 +445,7 @@
   "status": "fix-proposed"
  },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#07f97813": {
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-11-28",
@@ -220,7 +455,9 @@
     "state": "closed",
     "title": "[Map] Fix GridClusteringAlgorithm cell keys colliding"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: wall-clock 2.0 s limit (2.063 s) in ClusteringPerformanceTest on php dev 8.5, job 115799203842; KNOWLEDGE section 6 row, unrelated PR, next runs green",
+  "status": "triaged"
  },
  "Symfony\\UX\\Map\\Tests\\Cluster\\ClusteringPerformanceTest::testScenarioWorld100000#fedfb5a4": {
   "board": "ux-01",
@@ -238,6 +475,22 @@
   "owner": "ux-01",
   "status": "fix-proposed"
  },
+ "Symfony\\UX\\Router\\Tests\\UxRouterBundleTest::testBootKernel#cc204a31": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: feat/router-component db131e4 (run 37913009590): PR's own breakage (Router bundle uses framework.router 'fallbacks' on lowest deps / Router package.json not in split list); next commit c93d8d4 all green."
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Command\\InstallCommandTest::testShouldNotColorDiffWhenOutputIsNotDecorated#5ce536c9": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new install diff output expectation mismatch on 2 consecutive commits (runs 36680614652, 36684484110), green on ae7e785c"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Command\\InstallCommandTest::testShouldShowDiffBeforeAskingToOverwriteFile#a3c7688b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new install diff output expectation mismatch on 2 consecutive commits (runs 36680614652, 36684484110), green on ae7e785c"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Command\\InstallCommandTest::testShouldWarnWhenComponentFileAlreadyExistsInNonInteractiveMode#45b049ae": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new install diff output expectation mismatch on 2 consecutive commits (runs 36680614652, 36684484110), green on ae7e785c"
+ },
  "Symfony\\UX\\Toolkit\\Tests\\Installer\\InstallerTest::testAsksWithTheRewrittenContents#263da791": {
   "classification_override": "real",
   "notes": "toolkit-install-dirs PR only, Windows path separators; caused by the PR",
@@ -248,7 +501,96 @@
   "notes": "toolkit-install-dirs PR only, Windows unresolved references; caused by the PR",
   "status": "triaged"
  },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testAppendsKitStylesheetsAfterTheApplicationTailwindInputs#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testAppendsKitStylesheetsAfterTheApplicationTailwindInputs#6d62bbd3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testDoesNotPublishKitTemplatesNorDocumentation#23f5143b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testDoesNotPublishKitTemplatesNorDocumentation#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testExposesLocalAndExternalKitsByName#23f5143b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testExposesLocalAndExternalKitsByName#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testExposesOneImportmapEntrypointPerKit#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testExposesOneImportmapEntrypointPerKit#6d62bbd3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testGeneratesPreviewFilesForEveryLocalKitAtBoot#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testGeneratesPreviewFilesForEveryLocalKitAtBoot#6d62bbd3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testMapsKitsAndGeneratedFilesInAssetMapper#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testMapsKitsAndGeneratedFilesInAssetMapper#6d62bbd3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testPreviewsExternalKits#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testPreviewsExternalKits#6d62bbd3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testPreviewsKitsWithoutStylesheetWithoutTheTailwindBundle#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testPreviewsKitsWithoutStylesheetWithoutTheTailwindBundle#6d62bbd3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testPreviewsOnlyTheListedKits#23f5143b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testPreviewsOnlyTheListedKits#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testRemovesThePreviewFilesOfKitsNoLongerPreviewed#23f5143b": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testRemovesThePreviewFilesOfKitsNoLongerPreviewed#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testResolvesParametersInTheConfiguration#3dd66197": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
+ "Symfony\\UX\\Toolkit\\Tests\\Preview\\PreviewWiringTest::testResolvesParametersInTheConfiguration#6d62bbd3": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new kit preview: ParameterNotFound / Windows path errors on 17533a09 (run 36530951909); next commits (10 min later) green"
+ },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFrom#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-06-01",
@@ -258,7 +600,8 @@
     "state": "closed",
     "title": "[Turbo] Conflict with Mercure >=0.7.0 <0.7.2"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: twig-4.x branch, job 105575194486 (php dev): Twig 4 drops backslash in string literals, so Mercure topic 'SymfonyUX...' vs expected (3 failing tests); branch's own Twig 4 compat; next commit 1602ce7 green."
  },
  "Symfony\\UX\\Turbo\\Tests\\Bridge\\Mercure\\MercureStreamSourceRendererTest::testRenderTurboStreamFromGrantsTheSubscribedTopics#263da791": {
   "classification_override": "real",
@@ -300,10 +643,142 @@
   "notes": "sa/ux-upload PR only, test not on 3.x",
   "status": "triaged"
  },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testApplicationFormThemeCanOverrideOneBlockAndRenderItsParent#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testApplicationFormThemeCanOverrideOneBlockAndRenderItsParent#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testDropzoneAndFileInputRender#24ba0b75": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testDropzoneAndFileInputRender#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testDropzoneHasAccessibleAttributes#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testDropzoneHasAccessibleAttributes#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testDropzoneRendersASeparatePickerInstruction#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testDropzoneRendersASeparatePickerInstruction#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testFormRowDelegatesToTheActiveApplicationFormTheme#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testFormRowDelegatesToTheActiveApplicationFormTheme#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testFormRowRendersLabelHelpAndTransformationErrorsOnTheNativeInput#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testFormRowRendersLabelHelpAndTransformationErrorsOnTheNativeInput#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testManualUploadButtonIsRenderedInsideControllerScope#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testManualUploadButtonIsRenderedInsideControllerScope#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testOptionalStylesFollowTheApplicationColorScheme#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testOptionalStylesFollowTheApplicationColorScheme#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testPickerMergesAllDropzoneActions#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testPickerMergesAllDropzoneActions#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testRootAttributesUseSymfonyFormEscapingAndBooleanSemantics#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testRootAttributesUseSymfonyFormEscapingAndBooleanSemantics#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testSecondImmediateFormSubmissionIsPrevented#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testSecondImmediateFormSubmissionIsPrevented#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUnstyledActionsUseNativeHiddenState#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUnstyledActionsUseNativeHiddenState#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUploadMultipleFilesCompletes#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUploadMultipleFilesCompletes#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUploadSmallFileCompletes#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUploadSmallFileCompletes#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUploadWorksWhenOptionalPresentationBlocksAreEmpty#b8e65bd1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\E2E\\UploadE2ETest::testUploadWorksWhenOptionalPresentationBlocksAreEmpty#ee892fdc": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testAssemblyWrapsPublicationFailureAndRemovesPartialFile#66a7b108": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
  "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testPruneDeletesOnlyExpiredGeneratedCompletedFiles#6a3b58e7": {
   "classification_override": "unknown",
   "notes": "sa/ux-upload PR only (Windows), test not on 3.x",
   "status": "triaged"
+ },
+ "Symfony\\UX\\Upload\\Tests\\Storage\\LocalStorageTest::testReadThrowsWhenFileCannotBeOpened#046301c1": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "Symfony\\UX\\Upload\\Tests\\Upload\\UploadedFileTest::testMoveWritesTheStoredBytesToTheTarget#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: Windows directory separator in expected path (Temp/x/final.txt vs Temp/x\\final.txt), run 43768067474; fixed 28 min later by da78cc68"
  },
  "UNATTRIBUTED Lint bootstrap#40b9188f": {
   "classification_override": "real",
@@ -485,6 +960,16 @@
   "notes": "2026-12-03 full-log triage (resolve --full-logs + failure excerpts): composer script of the test app 1, download/network 1; 2 of 2 jobs on PR/feature branches. No failing test in the logs: setup step or package failure, not a flaky-test candidate",
   "status": "not-flaky"
  },
+ "src/Autocomplete/assets/test/browser/autocomplete.test.ts › Can display and interact with non-AJAX-based autocomplete field#e26cb916": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts",
+  "status": "triaged"
+ },
+ "src/Autocomplete/assets/test/browser/dynamic-form.test.ts › Autocomplete with Dynamic Forms › should not throw \"Tom Select already initialized\" error when switching between dynamic autocomplete fields#e8baf3a0": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts",
+  "status": "triaged"
+ },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element#970aa571": {
   "classification_override": "real",
   "notes": "dependabot npm-dev-dependencies PR only: fetch URL now absolute (localhost:3000); caused by the bump",
@@ -522,11 +1007,63 @@
  },
  "src/Chartjs/assets/test/browser/chartjs.test.ts › Can display a line chart without options#e8baf3a0": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt."
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.",
+  "status": "triaged"
  },
  "src/Dropzone/assets/test/browser/placeholder.test.ts › Can see homepage#e8baf3a0": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism."
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.",
+  "status": "triaged"
+ },
+ "src/Inspector/assets/test/browser/activity-drawer.test.js › component activity grows with visible events, caps, and preserves manual resizing#e8baf3a0": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright 'read ECONNRESET' on local webserver connection in job 111378425405 (attempt 2); same test passes in sibling jobs 7.4/8.1 chrome and firefox of attempt 2; no code relation (no assertion).",
+  "status": "triaged"
+ },
+ "src/LiveComponent/assets/test/browser/live-component.test.ts › Can filters examples from homepage#e8baf3a0": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts",
+  "status": "triaged"
+ },
+ "src/LiveComponent/assets/test/unit/controller/basic.test.ts › LiveController Basic Tests > creates the Component object#294bc679": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/child.test.ts › Component parent -> child initialization and rendering tests > existing child component gets props & triggers re-render#6541b981": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > keeps the unsynced value of a model field mapped via a form#54f4db74": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/model.test.ts › LiveController data-model Tests > updates model if input value length satisfies min_length#9a51c783": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > conserves cursor position of active model element#da39a3ee": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > conserves the value of an unmapped field that was modified after a render request#da39a3ee": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > conserves the value of model field that was modified after a render request#9a51c783": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > does not render over elements with data-live-ignore#da39a3ee": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > if id changes, data-live-ignore elements ARE re-rendered#da39a3ee": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
+ },
+ "src/LiveComponent/assets/test/unit/controller/render.test.ts › LiveController rendering Tests > uses the new value of an unmapped field that was NOT modified even if active#da39a3ee": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: dependabot dev-deps bump (jest-dom 7, user-event 14, jsdom 30, TS 7) breaks LiveComponent JS tests in job 115195488613 on 2 commits; later reduced bump (b31c8573) green"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#256e1e0f": {
   "fixed_by": {
@@ -546,6 +1083,11 @@
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#e8baf3a0": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts; next commit e850fe5b green",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles#8db81b86": {
@@ -612,10 +1154,166 @@
   "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
   "status": "not-flaky"
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/accordion/card dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/accordion/card light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/calendar/date-and-time-picker dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/calendar/date-and-time-picker light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/calendar/presets dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/calendar/presets light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/image dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/image light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/size dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/card/size light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/api dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/api light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/autoplay dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/autoplay light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/loop dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/loop light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/options dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/options light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/orientation dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/orientation light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/sizes dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/sizes light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/spacing dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/carousel/spacing light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/basic dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/basic light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/file-tree dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/file-tree light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/settings-panel dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/collapsible/settings-panel light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default dark#a4325c4d": {
   "classification_override": "unknown",
   "notes": "screenshot diff on 2 PR branches only (Playwright bump, kit change), no retry evidence; likely PR-caused",
   "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/field/textarea dark#a4325c4d": {
   "classification_override": "real",
@@ -637,9 +1335,255 @@
   "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
   "status": "not-flaky"
  },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/input-otp/form dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/input-otp/form light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/input-otp/invalid dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/input-otp/invalid light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/input/form dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/input/form light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/login-01/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/login-01/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/disabled dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/disabled light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/groups dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/groups light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/invalid dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/invalid light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/native-select/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/pagination/icons-only dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/pagination/icons-only light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/questionnaire/card dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/questionnaire/card light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/sidebar-12/default dark#a4325c4d": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: toHaveScreenshot 66 px diff (retry same) on sidebar-12 default dark, job 147353258631 reports \"1 flaky\"; PR touches only flowbite-5 kit, next commit 497f8e8b green with no shadcn change; same render nondeterminism as daisyui drawer verdict",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/controlled dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/controlled light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/disabled dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/disabled light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/multiple-thumbs dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/multiple-thumbs light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/range dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/range light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/vertical dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/slider/vertical light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/tabs/default dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/tabs/default light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/tabs/rtl dark#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/tabs/rtl light#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/default dark#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/default light#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/position dark#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/position light#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/promise dark#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/promise light#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/rtl dark#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/rtl light#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/server-rendered dark#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/server-rendered light#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/types dark#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/types light#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/with-action dark#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
+ "src/Toolkit/assets/test/browser/examples.spec.ts › shadcn/toast/with-action light#79817616": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (light)#a4325c4d": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after."
+  "notes": "2026-12-09: triage 2026-12-09: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: toHaveScreenshot 24 px then 29 px different on retry (varying count = nondeterministic render) on 3.x 99cb4b7b7b, a dev-deps bump (no rendering dep); same drawer snapshot passes in the 3.x runs of 7bcb661316 and e3a9b08461 right after.",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/carousel › moves to the next slide on a click on the next button (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/carousel › moves to the next slide on a click on the next button (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/carousel › scrolls a vertical carousel with its buttons (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/carousel › scrolls a vertical carousel with its buttons (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/collapsible › expands nested folders (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/collapsible › expands nested folders (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/combobox › opens from a button (dark)#7a15d8f1": {
   "fixed_by": {
@@ -663,9 +1607,49 @@
   "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "status": "fixed"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (dark)#06fffb27": {
+  "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/context-menu › opens a submenu on the other side when it does not fit (light)#06fffb27": {
+  "notes": "2026-12-10: triage 2026-12-10 watch: submenu x+width 479.46 > 479 on both attempts (job 114719670105); PR adds only command recipe, next commit bd8f4ff9 green; sub-pixel layout, no proven mechanism",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/drawer › opens a drawer from the right edge (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/drawer › opens a drawer from the right edge (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/drawer › opens a right-to-left drawer (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/drawer › opens a right-to-left drawer (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/drawer › opens on click (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/drawer › opens on click (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#7a15d8f1": {
+  "notes": "2026-12-10: triage 2026-12-10 watch: low confidence: Toolkit dropdown-menu toBeFocused timing (focus after click, 5s timeout, job 114939909721, fails with retry); branch fix_comment_parsing touches no Toolkit file, next commit 5040ec8 passes app-toolkit. A second failure, or a passing re-run on the same sha, would decide it.",
+  "status": "triaged"
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (dark)#a4325c4d": {
   "notes": "new: screenshot diff passed on Playwright retry, 1 PR-branch occurrence 2026-10-09, none since; cause unconfirmed; gate: pass",
   "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens a nested radio group in a submenu (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#7a15d8f1": {
   "fixed_by": {
@@ -678,9 +1662,54 @@
   "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "status": "fixed"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens on click and focuses the first item (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens the menu aligned to the end of an avatar trigger (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › opens the menu aligned to the end of an avatar trigger (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › shows icons, shortcuts and a destructive item (dark)#7a15d8f1": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: toBeFocused on first menuitem after click timed out (5s, \"inactive\") on 3.x a0480b3e48 (unrelated Router commit); same job: sibling test \"opens on click and focuses the first item (dark)\" failed then passed on Playwright retry (reported \"1 flaky\"): async focus-after-open race."
+  "notes": "2026-12-09: triage 2026-12-09: toBeFocused on first menuitem after click timed out (5s, \"inactive\") on 3.x a0480b3e48 (unrelated Router commit); same job: sibling test \"opens on click and focuses the first item (dark)\" failed then passed on Playwright retry (reported \"1 flaky\"): async focus-after-open race.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: toBeFocused on first menuitem after click timed out (5s, \"inactive\") on 3.x a0480b3e48 (unrelated Router commit); same job: sibling test \"opens on click and focuses the first item (dark)\" failed then passed on Playwright retry (reported \"1 flaky\"): async focus-after-open r",
+  "status": "triaged"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › shows icons, shortcuts and a destructive item (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/dropdown-menu › shows icons, shortcuts and a destructive item (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/input-otp › fills the slots as the code is typed (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/input-otp › fills the slots as the code is typed (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/menubar › opens a submenu on hover (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/menubar › selects a radio item (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/menubar › selects a radio item (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
  },
  "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/navigation-menu › opens on hover (dark)#a4325c4d": {
   "fixed_by": {
@@ -726,6 +1755,110 @@
   "notes": "sub-pixel text antialias screenshot; fixed upstream #4096 (70c016c6); gate: pass",
   "status": "fixed"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/questionnaire › selects a choice with its shortcut key (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/questionnaire › selects a choice with its shortcut key (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/questionnaire › shows an error when a required question has no answer (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/questionnaire › shows an error when a required question has no answer (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sheet › opens from the left edge (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sheet › opens from the left edge (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sheet › opens in right-to-left (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sheet › opens in right-to-left (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sheet › opens on click and focuses the first field (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sheet › opens on click and focuses the first field (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar › opens as a sheet on mobile (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar › opens as a sheet on mobile (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar-08 › opens the user menu (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own change: screenshots differ before fix commit 6c826f45 (shadcn templates + 6 updated PNGs), which is green; run 45144812946"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar-08 › opens the user menu (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own change: screenshots differ before fix commit 6c826f45 (shadcn templates + 6 updated PNGs), which is green; run 45144812946"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar-09 › opens the user menu from the collapsed rail (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own change: screenshots differ before fix commit 6c826f45 (shadcn templates + 6 updated PNGs), which is green; run 45144812946"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar-09 › opens the user menu from the collapsed rail (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own change: screenshots differ before fix commit 6c826f45 (shadcn templates + 6 updated PNGs), which is green; run 45144812946"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar-16 › opens the user menu (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own change: screenshots differ before fix commit 6c826f45 (shadcn templates + 6 updated PNGs), which is green; run 45144812946"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/sidebar-16 › opens the user menu (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own change: screenshots differ before fix commit 6c826f45 (shadcn templates + 6 updated PNGs), which is green; run 45144812946"
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/slider › drags the thumb with the mouse (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/slider › drags the thumb with the mouse (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/slider › updates the displayed values when a thumb moves (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/slider › updates the displayed values when a thumb moves (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/tabs › shows the panel of the clicked tab (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/tabs › shows the panel of the clicked tab (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/tooltip › shrinks to the longest line of a wrapped text (dark)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
+ "src/Toolkit/assets/test/browser/fixtures.ts › shadcn/tooltip › shrinks to the longest line of a wrapped text (light)#a4325c4d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR fix/toolkit-shadcn-nova commit 6e42e91 (run 38001099537, 3 browser shards): screenshot baselines outdated by the Nova restyle; next commit 23f20df updates the PNGs and run 38005351375 is green."
+ },
  "src/Toolkit/assets/test/browser/interactions.spec.ts › every interactive recipe has an interaction spec#12959bb2": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: same-day burst on dependency-bump / feature branches, no re-run pass: caused by those branches, not flaky",
@@ -741,6 +1874,11 @@
   },
   "notes": "focus vs visibility transition; fixed upstream #4071 (cd46c041); gate: pass",
   "status": "fixed"
+ },
+ "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › closes on Tab#7a15d8f1": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: dropdown-menu focus/hide after open timed out (job 114725462509, \"1 flaky\" same job); PR adds only command recipe, next commit bd8f4ff9 green; async focus race as 2026-12-09 verdict for a0480b3e",
+  "status": "triaged"
  },
  "src/Toolkit/kits/shadcn/dropdown-menu/tests/dropdown-menu.spec.ts › shadcn/dropdown-menu › opens from the keyboard on the first or the last item#7a15d8f1": {
   "fixed_by": {
@@ -777,9 +1915,14 @@
   "notes": "fake clock kept running in real time, delay elapsed between assertions on slow runner; fixed upstream #4071 (cd46c041, clock paused); gate: pass",
   "status": "fixed"
  },
+ "src/Toolkit/kits/shadcn/sidebar/tests/sidebar.spec.ts › shadcn/sidebar › closes the mobile sheet on Escape and gives focus back to the trigger#7e61482d": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new sidebar interaction spec added by dbc974b3: Escape does not hide the mobile sheet (toBeHidden, both attempts, job 109552940630); next run cancelled; the PR own new test"
+ },
  "src/Translator/assets/test/browser/translator.test.ts › Can translate message with parameter#e26cb916": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardown), no assertion involved."
+  "notes": "2026-12-09: triage 2026-12-09: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardown), no assertion involved.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardo",
+  "status": "triaged"
  },
  "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652": {
   "fixed_by": {
@@ -800,5 +1943,17 @@
   },
   "notes": "new: same frame-render race (2nd submit before the response renders the id); fixed upstream #4249 (race not reproduced there); 3.x last 2026-11-03; 2026-11-26 6/6 jobs on one PR commit = that PR; gate: pass",
   "status": "triaged"
+ },
+ "src/Upload/assets/test/unit/preview-cache.test.ts › PreviewCache > remove > deletes a cached entry#a5bcb775": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "src/Upload/assets/test/unit/preview-cache.test.ts › PreviewCache > retrieve > returns blob URL for cached token#a5bcb775": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: new Upload package PR: Windows proc_open(/dev/null), Playwright lowest-deps transport failing, JS Blob stream; 12 consecutive failing runs from b4b3740d, green at cf36f04a (run 33334120842)"
+ },
+ "src/Vue/assets/bin/release_packages.test.ts › every package this repository publishes belongs to a subtree splitsh.json declares#055f6718": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: feat/router-component db131e4 (run 37913009590): PR's own breakage (Router bundle uses framework.router 'fallbacks' on lowest deps / Router package.json not in split list); next commit c93d8d4 all green."
  }
 }

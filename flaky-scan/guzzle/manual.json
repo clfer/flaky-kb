@@ -1,5 +1,6 @@
 {
  "GuzzleHttp\\Tests\\Handler\\CurlFactoryTest::testEmitsProgressToFunction#f36fbbd5": {
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2020-06-28",
@@ -9,7 +10,9 @@
     "state": "closed",
     "title": "Update Curl is_resource() to work with PHP 8 CurlHandle and CurlMultiHandle objects"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: cURL error 7: connection refused to local test server 127.0.0.1:8126 on Windows (server not ready); PR run of same sha e4ae837899 green (job 146922125090).",
+  "status": "triaged"
  },
  "GuzzleHttp\\Tests\\Handler\\CurlFactoryTest::testOpensNewConnectionAfterExpectationFailedResponse#4af63f9c": {
   "classification_override": "real",
@@ -20,6 +23,11 @@
   "notes": "2026-12-09: triage 2026-12-09: Build lowest version on expect-417-replay-7.17: lowest guzzlehttp/psr7 Utils::caselessContains() has a string-only signature, CurlFactory.php:485 passes null -> TypeError instead of InvalidArgumentException; push and pull_request runs of the same sha fail identically, dependency-floor incompatibility of the PR code"
  },
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking#2c6c484c": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 3994
+  },
   "links": [
    {
     "date": "2026-10-25",
@@ -29,7 +37,19 @@
     "state": "closed",
     "title": "Time only the attach in the ticking delayed request test"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Elapsed 5.1s vs 2.5s: ticking test waits for sibling select_timeout on Windows; re-run passed; branch carries the pre-fix test, fixed by #3994 (merged 2026-10-25).",
+  "status": "fixed"
+ },
+ "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testDoesNotTransferANonPrintableAsciiUriHost#263da791": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Shared test-server state: leftover received request in Server (expected empty array); PR run attempt 2 on fe84311902 passed (job 146933703837).",
+  "status": "triaged"
+ },
+ "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testSendsRequest#ff17c858": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Shared test-server state: node test server answered 500 instead of 200 (leftover/queue state); re-run passed on c6643f800d (job 136327224637).",
+  "status": "triaged"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testNestedRequestDoesNotClearResponseDeadline#7bbd312f": {
   "board": "gz-01",
@@ -47,7 +67,13 @@
   "owner": "guzzle fixer gz-01",
   "status": "fix-proposed"
  },
+ "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testReadsStreamedChunkedTlsBodyAsItArrives#0a0e801e": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: fopen SSL handshake timed out against local TLS test server on shared runner; push run of same sha c46054fa74 green (job 147708382662).",
+  "status": "triaged"
+ },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutAbortsDrainingWhenGzipBodyArrivesSlowly#c210a822": {
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-07-16",
@@ -65,11 +91,14 @@
     "state": "closed",
     "title": "Widen stream handler test timeout margins for slow runners"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Windows fopen to local test server 127.0.0.1:8126 (drip-timeout-gzip) failed: timing/port on slow runner (job 117416744936); same family as timeout-margin PRs #3818/#3892.",
+  "status": "triaged"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsInterimResponsesWithoutFinalResponse#7bbd312f": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: one Windows 8.5 failure (run 47607636920, pull_request) on 9d3290ceed; the push run 47607634058 of the same sha has Windows 8.5 green, so same code failed then passed. Wall-clock 0.5s TIMEOUT vs raw 103 Early Hints then 3000ms stall on a Windows runner (same timing-margin family as gz-01 header-deadline tests); exact mechanism not isolated"
+  "notes": "2026-12-09: triage 2026-12-09: one Windows 8.5 failure (run 47607636920, pull_request) on 9d3290ceed; the push run 47607634058 of the same sha has Windows 8.5 green, so same code failed then passed. Wall-clock 0.5s TIMEOUT vs raw 103 Early Hints then 3000ms stall on a Windows runner (same timing-margin family as gz-01 header-deadline tests); exact mechanism not isolated\n2026-12-10: triage 2026-12-10: Windows 8.5 timing margin (0.5s timeout vs 3s stall); push run of same sha 9d3290ceed green, PR run failed (job 145949793367).",
+  "status": "triaged"
  },
  "GuzzleHttp\\Tests\\Handler\\StreamHandlerTest::testTimeoutRejectsResponseWhenHeadersExceedDeadline#7bbd312f": {
   "board": "gz-01",
@@ -102,5 +131,9 @@
   "notes": "2026-12-04: test bug: drip-timeout-headers ends its header block 0.8 s after receipt = the 0.8 s deadline; overrun only ms (node ticks can fire ~1 ms early). Repro: 99 ms ticks 10/10. Fix branch fix-stream-header-deadline-overrun-margin (1.2 s raw-parts header block). 7.17 has no such test.",
   "owner": "guzzle fixer gz-01",
   "status": "fix-proposed"
+ },
+ "GuzzleHttp\\Tests\\PoolTest::testPoolHandlesInvalidResponseStatusAsResponseLessRejection#33c7e0b7": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PHP 8.6 nightly deprecation (\"is\" as class name) turned into exception on min-psr7 branch; both runs Build 8.6 on 556a866845/dc1e730aaa, dependency/PHP nightly change."
  }
 }

@@ -1,5 +1,16 @@
 {
+ "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\Web\\ServerTest::testAll#571d370c": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Windows merge_group: file_get_contents localhost:8080 connection refused (built-in PHP server not up yet); 2 commits a month apart (jobs 126394974678, 145847356404).",
+  "status": "triaged"
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Calculation\\Functions\\Web\\WebServiceTest::testWEBSERVICE@5#aace950a": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Network: WEBSERVICE fetches example.com, got #VALUE!; same sha 82b8b04c75 run attempt 2 green (job 108558136733).",
+  "status": "triaged"
+ },
  "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testLiTag#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-14",
@@ -9,9 +20,11 @@
     "state": "closed",
     "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testSTag#ff17c858": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-14",
@@ -21,9 +34,11 @@
     "state": "closed",
     "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@0#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-14",
@@ -33,9 +48,15 @@
     "state": "closed",
     "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@1#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@2#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-14",
@@ -45,9 +66,11 @@
     "state": "closed",
     "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@4#9388e36c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-14",
@@ -57,9 +80,32 @@
     "state": "closed",
     "title": "Breaking Changes in libxml Affecting Helper\\Html and Reader\\Html"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\HtmlTest::testUtf8EncodingSupport@issue2810#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Helper\\SampleTest::testSample@Basic5/53_ImageOpacity.php#fa046cd2": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: Runner libpng/CLDR update (iCCP warning, it_CH apostrophe) broke the suite on 2 commits (jobs 130864760023, 130912301383); fixed by #5108 merged 2026-11-12."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Parallel\\ParallelExecutorTest::testChildKilledMidTaskThrowsInsteadOfCorrupting#aab6df64": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own bug: \"Undefined variable $envelope\" in kemo:multithread; 3 consecutive failing commits 05:02-05:33, green on 5cfcabb135."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlImage2Test::testCanInsertImageGoodProtocolAllowedNoWhitelist#b779733e": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Network: HTML reader downloads external images from readthedocs, 1 of 2 loaded; same sha 141a082132 run attempt 2 green (job 108741705708).",
+  "status": "triaged"
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlLibxmlTest::testLoadInvalidFile#2ac5aa14": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlLibxmlTest::testLoadInvalidString#2ac5aa14": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2023-04-13",
@@ -69,9 +115,11 @@
     "state": "closed",
     "title": "PhpUnit 10 Compatibility Part 1"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlPhpunit10Test::testBadHtml#70ef8986": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2023-04-13",
@@ -81,9 +129,11 @@
     "state": "closed",
     "title": "PhpUnit 10 Compatibility Part 1"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Html\\HtmlPhpunit10Test::testLoadInvalidString#70ef8986": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2023-04-13",
@@ -93,9 +143,11 @@
     "state": "closed",
     "title": "PhpUnit 10 Compatibility Part 1"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Ods\\Issue804Test::testPreliminaries#154b75b2": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-07",
@@ -105,9 +157,11 @@
     "state": "closed",
     "title": "Shift other-sheet references in shared formulas"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Xlsx\\Issue2542Test::testPreliminaries#cdc05164": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-07",
@@ -117,9 +171,11 @@
     "state": "closed",
     "title": "Shift other-sheet references in shared formulas"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
  },
  "PhpOffice\\PhpSpreadsheetTests\\Reader\\Xlsx\\Issue3435Test::testPreliminaries#7c11d0db": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-07",
@@ -129,6 +185,128 @@
     "state": "closed",
     "title": "Shift other-sheet references in shared formulas"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Reader\\Xlsx\\URLImageTest::testURLImageSourceAllowedFlag#b779733e": {
+  "classification_override": "flaky",
+  "notes": "2026-12-10: triage 2026-12-10: Network: test loads image from phpspreadsheet.readthedocs.io, 0 of 1; same sha 2ad3b70018 run attempt 2 green (job 105257740725).",
+  "status": "triaged"
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Shared\\StringHelperLocale2Test::testIntlLocales@3#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: Runner libpng/CLDR update (iCCP warning, it_CH apostrophe) broke the suite on 2 commits (jobs 130864760023, 130912301383); fixed by #5108 merged 2026-11-12."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Html\\HtmlCommentsTest::testComments@multi-line mixed rich text#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Html\\HtmlCommentsTest::testComments@multi-line plain text#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Html\\HtmlCommentsTest::testComments@multi-line simple rich text#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FiveArrows#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FiveArrowsGray#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FiveQuarters#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FiveRating#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FourArrows#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FourArrowsGray#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FourRating#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FourRedToBlack#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@FourTrafficLights#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeArrows#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeArrowsGray#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeFlags#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeSigns#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeSymbols#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeSymbols2#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeTrafficLights1#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@ThreeTrafficLights2#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@null#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@null/custom=0#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@null/custom=1#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@null/reverse=0#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@null/reverse=1#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@null/showValue=0#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\ConditionalFormatIconSetTest::testWriteIconSets@null/showValue=1#7c11d0db": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: oleibman:winci branch, Windows PHP 8.5/nightly: libxml/line-ending breaking changes (PR #5054), failing series 10-13 (4 commits) then green f160a1528c; 86d17df87e nightly fixed by 0347fef1e1."
+ },
+ "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\Streaming\\StreamingLimitsTest::testInvalidWidthsLeaveExistingWidthsUnchanged@NaN#dbca7b0c": {
+  "classification_override": "real",
+  "notes": "2026-12-10: triage 2026-12-10: PR own bug in kemo:streaming-writer: NAN coerced to string in StreamingSheet.php:329; 4 consecutive failing commits 09-08/09, green on 9e7653ca4d."
  }
 }

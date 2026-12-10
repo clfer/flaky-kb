@@ -4,6 +4,7 @@
   "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: PR feat/amp-tool-executor: lowest-deps job resolves an amphp/amp without Amp\\Future\\awaitAll / Revolt EventLoop::createSuspension (Error in the same job, job 131618692828); deterministic constraint too low in the PR's composer.json, not timing."
  },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#042f0c9a": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-28",
@@ -13,7 +14,8 @@
     "state": "open",
     "title": "[Examples][Website] Use Wyatt for ElevenLabs text-to-speech demos"
    }
-  ]
+  ],
+  "notes": "2026-12-10: triage 2026-12-10: Branch own change: JSON schema change altered the recorded request body (cassette signature mismatch, brave.php); sf-json-schema-prototype aa605e736e failed, next commits green; param-description-docblock-parser ff00dbc6a4 same, e469853c5a green."
  },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#4eed93af": {
   "classification_override": "real",
@@ -142,6 +144,15 @@
  "Symfony\\AI\\Store\\Bridge\\Sqlite\\Tests\\VecStoreIntegrationTest::testFindDocumentWithAnIdThatIsNotAUuid#d6d94822": {
   "classification_override": "real",
   "notes": "2026-12-09: triage 2026-12-09: new test of open PR #2982 (symfony/ai) not listed in the #[Depends] of testRemoveDocuments, so under executionOrder=random testDropStore can run first ('no such table test_vectors'); PR head abc67c5587 adds the missing Depends. Not on main, own bug of the PR."
+ },
+ "Symfony\\AI\\Store\\Bridge\\SurrealDb\\Tests\\IntegrationTest::testClearRemovesDocumentsBeyondASingleBatch#0ba78711": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {},
+   "pr": 2943
+  },
+  "notes": "2026-12-10: triage 2026-12-10: SurrealDB 3.3.5: clear() races background HNSW compaction -> write conflict; 9 occurrences on 9 commits (main nightly + PRs), fixed by #2943 (merged 2026-11-14, waits for compaction).",
+  "status": "fixed"
  },
  "UNATTRIBUTED Code Quality / PHPStan / Demo#40b9188f": {
   "classification_override": "real",

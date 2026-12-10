@@ -105,7 +105,8 @@
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\ClassSourceManipulatorTest::testAddEntityField@entity_add_object#9388e36c": {
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: 1.x schedule, same sha 713997f03b green on the other nightly runs 11-20..30. Failed run (45729231633) locked doctrine/orm 3.0.0 + doctrine-bundle 2.14.0 + symfony 7.4.23, green run 45917164168 (job 140239046665) locked orm 2.17.0 + bundle 2.11.0 + 7.4.24: unpinned lowest-deps resolution flips between nights, and test picks legacy fixture via !class_exists(FieldMapping) which mismatches on orm 3.0.0 (expects 'object', gets Types::OBJECT)."
+  "notes": "2026-12-09: triage 2026-12-09: 1.x schedule, same sha 713997f03b green on the other nightly runs 11-20..30. Failed run (45729231633) locked doctrine/orm 3.0.0 + doctrine-bundle 2.14.0 + symfony 7.4.23, green run 45917164168 (job 140239046665) locked orm 2.17.0 + bundle 2.11.0 + 7.4.24: unpinned lowest-deps resolution flips between nights, and test picks legacy fixture via !class_exists(FieldMapping) which mismatches on orm 3.0.0 (expects 'object', gets Types::OBJECT).\n2026-12-10: triage 2026-12-10: Unpinned lowest-deps resolution flips between nights (orm 3.0.0 + bundle 2.14.0 failed in run 45729231633; orm 2.17.0 green on same sha 713997f03b); fixture picked via !class_exists(FieldMapping).",
+  "status": "triaged"
  },
  "Symfony\\Bundle\\MakerBundle\\Tests\\Util\\ClassSourceManipulatorTest::testAddOneToManyRelation@one_to_many_no_duplicate_grouped_use#348c6613": {
   "classification_override": "real",
