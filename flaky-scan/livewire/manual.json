@@ -1259,7 +1259,8 @@
     "title": "[4.x] Use existing component authorization instead Gate facade"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: Waits 5s for [Protected Content]: tests share the Sushi Post sqlite cache, another test deletes/changes post 1 (order/shared state). Fails on many branches incl main 2026-12-09; PR #10824 (setUp reset) closed unmerged, not fixed.",
+  "notes": "2026-12-10: triage 2026-12-10: Waits 5s for [Protected Content]: tests share the Sushi Post sqlite cache, another test deletes/changes post 1 (order/shared state). Fails on many branches incl main 2026-12-09; PR #10824 (setUp reset) closed unmerged, not fixed.\n2026-12-10: lw-01 step 0-2: confirmed retry-pass-only (8/8 logs) caused by Sushi Post cache file outliving phpunit; child_component tests delete post 1. Deterministic repro local; setUp reset fixes it. Final assertDontSee cannot fail (mutation passes): user intent question pending. repro/persistent-mw-shared-post/README.md",
+  "owner": "lw-01 fixer",
   "status": "triaged"
  },
  "Livewire\\Mechanisms\\PersistentMiddleware\\BrowserTest::test_that_authorization_middleware_is_re_applied_on_page_components#d5def3fb": {
@@ -1283,7 +1284,8 @@
     "title": "fix route model binding issue that causes 404 on update route"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: Waits 5s for [Protected Content]: tests share the Sushi Post sqlite cache, another test deletes/changes post 1 (order/shared state). Fails on many branches incl main 2026-12-09; PR #10824 (setUp reset) closed unmerged, not fixed.",
+  "notes": "2026-12-10: triage 2026-12-10: Waits 5s for [Protected Content]: tests share the Sushi Post sqlite cache, another test deletes/changes post 1 (order/shared state). Fails on many branches incl main 2026-12-09; PR #10824 (setUp reset) closed unmerged, not fixed.\n2026-12-10: lw-01 step 0-2: confirmed retry-pass-only (8/8 logs) caused by Sushi Post cache file outliving phpunit; child_component tests delete post 1. Deterministic repro local; setUp reset fixes it. Final assertDontSee cannot fail (mutation passes): user intent question pending. repro/persistent-mw-shared-post/README.md",
+  "owner": "lw-01 fixer",
   "status": "triaged"
  },
  "Livewire\\Tests\\AlpineUiBrowserTest::test_component_with_listbox_and_wire_model_live_should_not_cause_infinite_loop#8d7daccd": {

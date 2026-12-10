@@ -1,0 +1,51 @@
+diff --git a/src/Mechanisms/PersistentMiddleware/BrowserTest.php b/src/Mechanisms/PersistentMiddleware/BrowserTest.php
+index 4dc84f5e..f52c5256 100644
+--- a/src/Mechanisms/PersistentMiddleware/BrowserTest.php
++++ b/src/Mechanisms/PersistentMiddleware/BrowserTest.php
+@@ -22,6 +22,20 @@ use Tests\BrowserTestCase;
+ 
+ class BrowserTest extends BrowserTestCase
+ {
++    public function setUp(): void
++    {
++        parent::setUp();
++
++        // Sushi keeps the Post rows in a SQLite cache file that outlives the PHPUnit process,
++        // and some tests below delete post 1. Reset the rows so no test depends on the order
++        // or on an earlier run (CI re-runs a failed browser shard in the same job).
++        Post::truncate();
++        Post::insert([
++            ['id' => 1, 'title' => 'First', 'user_id' => 1],
++            ['id' => 2, 'title' => 'Second', 'user_id' => 2],
++        ]);
++    }
++
+     protected function getEnvironmentSetUp($app) {
+         parent::getEnvironmentSetUp($app);
+ 
+@@ -312,12 +326,6 @@ JS;
+             $this->markTestSkipped();
+         }
+ 
+-        Post::truncate();
+-        Post::insert([
+-            ['id' => 1, 'title' => 'First', 'user_id' => 1],
+-            ['id' => 2, 'title' => 'Second', 'user_id' => 2],
+-        ]);
+-
+         Livewire::visit(Component::class)
+             ->visit('/page-with-reactive-child/1')
+             ->assertSee('test')
+@@ -338,12 +346,6 @@ JS;
+             $this->markTestSkipped();
+         }
+ 
+-        Post::truncate();
+-        Post::insert([
+-            ['id' => 1, 'title' => 'First', 'user_id' => 1],
+-            ['id' => 2, 'title' => 'Second', 'user_id' => 2],
+-        ]);
+-
+         Livewire::visit(Component::class)
+             ->visit('/page-with-modelable-child/1')
+             ->assertSee('test')

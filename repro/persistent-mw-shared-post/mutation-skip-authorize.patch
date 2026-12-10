@@ -1,0 +1,10 @@
+--- a/src/Mechanisms/PersistentMiddleware/PersistentMiddleware.php
++++ b/src/Mechanisms/PersistentMiddleware/PersistentMiddleware.php
+@@ -267,6 +267,7 @@ class PersistentMiddleware extends Mechanism
+         $persistentMiddleware = collect(app(PersistentMiddleware::class)->getPersistentMiddleware());
+ 
+         return $middleware
++            ->reject(fn ($value) => is_string($value) && str_starts_with($value, \Illuminate\Auth\Middleware\Authorize::class))
+             ->filter(function ($value, $key) use ($persistentMiddleware) {
+                 return $persistentMiddleware->contains(function($iValue, $iKey) use ($value) {
+                     // Some middlewares can be closures.
