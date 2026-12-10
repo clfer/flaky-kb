@@ -2112,6 +2112,8 @@ def cmd_annotate(args):
         e["owner"] = args.owner
     if args.override is not None:
         e["classification_override"] = args.override
+    elif args.status == "not-flaky" and (e.get("classification_override") or e["classification"]) in ("flaky", "unknown"):
+        e["classification_override"] = "real"  # the triage's verdict, so status and class agree; --override wins
     if args.notes is not None:
         e["notes"] = args.notes
     if args.append_notes:
@@ -2135,6 +2137,15 @@ def cmd_annotate(args):
         e["cause"] = args.cause
     elif getattr(args, "cause", None) == "":
         e["cause"] = ""
+    if args.status or args.override is not None or args.board is not None or getattr(args, "cause", None) is not None:
+        # A verdict leaves the entry with a next action: a triaged flaky entry sits on a card (cause or board record).
+        causes = load_causes(args)
+        cls, status = e.get("classification_override") or e["classification"], e.get("status", "new")
+        if status == "triaged" and cls == "real":
+            sys.exit(f"{hits[0]}: status triaged with class real; a real failure is --status not-flaky")
+        if status == "triaged" and cls == "flaky" and e.get("cause") not in causes and not effective_board(e, causes):
+            sys.exit(f"{hits[0]}: a flaky verdict names its cause: add --cause <slug> (create it with `cause`), "
+                     "or claim a board record with --board")
     if args.fixed_by is not None or args.fix_commit:
         fb = dict(e.get("fixed_by") or {})
         if args.fixed_by is not None:
@@ -3616,8 +3627,29 @@ def cmd_selftest(args):
             annotate_cause[k] = refused(cmd_annotate, ns_) and man(k == "refuses an unknown slug" and "A::t#" or "B::t#"
                                                                    if "board" not in k else "C::t#").get("cause", "") == (
                 "dst" if k == "refuses an unknown slug" else "")
-        cmd_annotate(an("^A::t#", cause=""))
-        annotate_cause["'' removes it"] = "cause" not in man("A::t#")
+        annotate_cause["'' refused on a flaky verdict with no board"] = (refused(cmd_annotate, an("^A::t#", cause=""))
+                                                                          and man("A::t#").get("cause") == "dst")
+        cmd_annotate(an("^A::t#", cause="", board="fix-3"))
+        annotate_cause["'' removes it, a board record kept"] = "cause" not in man("A::t#") and man("A::t#").get("board") == "fix-3"
+        # a verdict leaves a next action (flaky: a card; not-flaky: class real); a notes edit is no verdict
+        verdict = {
+            "refuses a flaky verdict with no cause": refused(cmd_annotate, an("^B::t#", status="triaged", override="flaky"))
+                                                     and man("B::t#").get("status", "new") == "new",
+            "refuses triaged with class real": refused(cmd_annotate, an("^B::t#", status="triaged", override="real"))
+                                               and man("B::t#").get("status", "new") == "new"}
+        cmd_annotate(an("^C::t#", status="triaged", override="flaky", board="fix-4"))
+        verdict["a flaky verdict on a board record needs no cause"] = man("C::t#").get("status") == "triaged"
+        bl_ = jload(os.path.join(fx, "out", "backlog.json"))
+        bid = next(k for k in bl_ if k.startswith("B::t#"))
+        bl_[bid].update(status="triaged", classification_override="flaky")  # a verdict older than the rule
+        jdump(os.path.join(fx, "out", "backlog.json"), bl_)
+        cmd_annotate(an("^B::t#", append_notes="seen again"))
+        verdict["a notes edit on an older flaky verdict with no cause passes"] = "seen again" in man("B::t#").get("notes", "")
+        cmd_annotate(an("^B::t#", status="not-flaky"))
+        verdict["not-flaky sets class real"] = (man("B::t#").get("status"), man("B::t#").get("classification_override")) \
+                                               == ("not-flaky", "real")
+        cmd_annotate(an("^C::t#", status="not-flaky", override="infra"))
+        verdict["--override wins over not-flaky's class real"] = man("C::t#").get("classification_override") == "infra"
 
         def cz(slug, **kw):
             return argparse.Namespace(**{**dict(dir=fx, slug=slug, title=None, mechanism=None, evidence=None,
@@ -3644,7 +3676,10 @@ def cmd_selftest(args):
         cause_cmd["accepts a suffixed board id"] = cause_of("new-one")["board"] == "fix-02-sqlcommon"
         cmd_cause(cz("new-one", board=""))
         cause_cmd["board '' removes it"] = cause_of("new-one")["board"] == ""
-    cases = dict(cases, annotate_cause=None, cause_command=None)
+    cases = dict(cases, annotate_cause=None, annotate_verdict=None, cause_command=None)
+    if not all(verdict.values()):
+        failed.append("annotate_verdict")
+        print(f"FAIL annotate_verdict: {[k for k, v in verdict.items() if not v]}", file=sys.stderr)
     if not all(annotate_cause.values()):
         failed.append("annotate_cause")
         print(f"FAIL annotate_cause: {[k for k, v in annotate_cause.items() if not v]}", file=sys.stderr)
@@ -3997,7 +4032,7 @@ def cmd_selftest(args):
         cmd_classify(argparse.Namespace(dir=dst, repo=None))
         cmd_annotate(argparse.Namespace(**{**vars(mk(src, "A::t#")), "status": "triaged", "override": "flaky", "cause": "c1"}))
         cmd_annotate(argparse.Namespace(**{**vars(mk(src, "B::t#")), "status": "wontfix", "owner": "me"}))
-        cmd_annotate(argparse.Namespace(**{**vars(mk(dst, "B::t#")), "status": "triaged", "override": "real"}))
+        cmd_annotate(argparse.Namespace(**{**vars(mk(dst, "B::t#")), "status": "not-flaky", "override": "real"}))
         cmd_classify(argparse.Namespace(dir=dst, repo=None))
         bl = jload(os.path.join(dst, "out", "backlog.json"))
         ea, eb, ec = (bl[sid(dst, k)] for k in ("A::t#", "B::t#", "C::t#"))
@@ -4017,7 +4052,7 @@ def cmd_selftest(args):
     inherit = {
         "no decision here: the sibling's is taken": (ea["status"], ea["classification_override"], ea["cause"], ea.get("inherited_from"))
                                                     == ("triaged", "flaky", "c1", "src"),
-        "an own decision wins": (eb["status"], eb["classification_override"], eb.get("inherited_from")) == ("triaged", "real", None),
+        "an own decision wins": (eb["status"], eb["classification_override"], eb.get("inherited_from")) == ("not-flaky", "real", None),
         "no sibling decision: nothing taken": (ec["status"], ec.get("inherited_from")) == ("new", None),
         "inherited fields are not saved here": not_saved,
         "the sibling's manual.json is in the stamp": stale,

@@ -53,7 +53,7 @@ Session IDs, handovers and the user's waiting list are **not** kept in git. They
   - To analyze: Flaky signature, Unknown.
   - Others: Real bug signature (counts per dir only), CI environment signature, Already fixed, Premature end of PHP process, Unattributed.
 
-  A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechanism, evidence, fix idea, board record), created with `flaky_scan.py --dir flaky-scan/<dir> cause`; a flaky entry joins it with `annotate --cause` (`flaky-scan/README.md`, "Causes"). A card shows the summed failures of its members, which the fixer gate counts (section 1).
+  A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechanism, evidence, fix idea, board record), created with `flaky_scan.py --dir flaky-scan/<dir> cause`; a flaky entry joins it with `annotate --cause` (`flaky-scan/README.md`, "Causes"). A flaky verdict names its cause in the same call (`annotate --status triaged --override flaky --cause <slug>`): `annotate` refuses it otherwise, unless the entry holds a board record. A card shows the summed failures of its members, which the fixer gate counts (section 1).
   Page code and publishing the rows: see "Candidates tab data" below.
 
 - **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** Whether a PR opened from our links may be a draft: `KNOWLEDGE.md` section 5. In order (board colour; *collapsed* = section closed by default):
