@@ -28,6 +28,7 @@ Branch `fix-process-iterator-tests-bounds` (7ca17b222db, test-only, one file):
 - (b) the total bound `assertLessThan(1, end($writes) - $writes[0])` is replaced by a count of the gaps between writes that reach `0.75 * Process::TIMEOUT_PRECISION`, which must stay under 4. No longer checked: the total duration of the 20 writes. Mutation: reverting #65498 (`elseif (!$w)` in `AbstractPipes::write()`) fails the fixed test (`Failed asserting that 8 is less than 4.`), also with a 60 ms per-turn delay; the old test caught it too (1.6 s > 1 s).
 - Process suite on 7.4 (sf-php84, Docker): 223 tests, 18 skipped, 1 failure `testWaitStoppedDeadProcess` (`255 is identical to 0`), the same on unmodified 7.4 in this container.
 - The commit cherry-picks cleanly onto 8.1, 8.2 and 8.3.
+- Independent reviewer (2026-12-12): GREEN. Mutations 3/3 each; repros also with random 20-120 ms per turn; suite also at `--cpus=1`. Not blocking: the fixed test still fails on 4 or more stalls of 150 ms or longer (10% of turns stalled 0.5 s failed it once in 3 runs); the CI values fit evenly stretched turns, but the logs carry no per-gap data. Windows itself was not run.
 
 ## Links
 - Cause `process-test-windows-tight-bounds` (`flaky-scan/symfony/causes.json`).

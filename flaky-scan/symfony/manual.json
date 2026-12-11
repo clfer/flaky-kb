@@ -6851,7 +6851,7 @@
   "cause": "process-test-windows-tight-bounds",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: also 3 PR branches 11-13..11-23 (pr dir): Windows x86, sleep(5) process exceeds 0.5 s timeout path; candidate\n2026-12-10: triage 2026-12-10: Windows x86: setTimeout(0.5) then $p->start() on c:\\php\\php.exe; proc_open + updateStatus took >0.5 s under contention so start() itself throws via checkTimeout (stack Process.php:432). 5 hits on 5 unrelated commits/PRs 10-12..12-08.\n2026-12-11: fix-42 (7.4, fix-process-iterator-tests-bounds 7ca17b222db): setTimeout(0.5) moved after start(); repro usleep(600 ms) before start() final updateStatus/checkTimeout fails base with the CI ProcessTimedOutException (test l.246), fixed passes up to 3 s; mutation (waitUntil finally always restores the callback) still fails the fixed test (10 iterations).",
+  "notes": "2026-12-04: symfony coordinator classify: also 3 PR branches 11-13..11-23 (pr dir): Windows x86, sleep(5) process exceeds 0.5 s timeout path; candidate\n2026-12-10: triage 2026-12-10: Windows x86: setTimeout(0.5) then $p->start() on c:\\php\\php.exe; proc_open + updateStatus took >0.5 s under contention so start() itself throws via checkTimeout (stack Process.php:432). 5 hits on 5 unrelated commits/PRs 10-12..12-08.\n2026-12-11: fix-42 (7.4, fix-process-iterator-tests-bounds 7ca17b222db): setTimeout(0.5) moved after start(); repro usleep(600 ms) before start() final updateStatus/checkTimeout fails base with the CI ProcessTimedOutException (test l.246), fixed passes up to 3 s; mutation (waitUntil finally always restores the callback) still fails the fixed test (10 iterations).\n2026-12-11: fix-42 reviewed GREEN 2026-12-12; branch fix-process-iterator-tests-bounds not pushed yet (user pushes, then opens the PR).",
   "owner": "local fixer-fix-42",
   "status": "fix-proposed"
  },
@@ -6876,7 +6876,7 @@
     "title": "[Process] Do not wait for output when the input iterator has more data"
    }
   ],
-  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (0.2 s write latency); gate: pass\n2026-12-11: fix-42 (7.4, 7ca17b222db): the 1 s total bound replaced by a count of gaps >= 0.75*TIMEOUT_PRECISION (< 4). Reverting #65498 gives 8 gaps of 0.2 s = 1.6 s on 7.4 Linux (not the 3.8 s of #66204 commit message), so widening the bound (triage idea ~10 s, even 3 s) would lose the intent. Repro: 70 ms per UnixPipes::readAndWrite turn fails base \"1.33 is less than 1\"; fixed passes 60/120 ms per turn and 3 stalls of 0.5 s; mutation fails it \"8 is less than 4\".",
+  "notes": "transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (0.2 s write latency); gate: pass\n2026-12-11: fix-42 (7.4, 7ca17b222db): the 1 s total bound replaced by a count of gaps >= 0.75*TIMEOUT_PRECISION (< 4). Reverting #65498 gives 8 gaps of 0.2 s = 1.6 s on 7.4 Linux (not the 3.8 s of #66204 commit message), so widening the bound (triage idea ~10 s, even 3 s) would lose the intent. Repro: 70 ms per UnixPipes::readAndWrite turn fails base \"1.33 is less than 1\"; fixed passes 60/120 ms per turn and 3 stalls of 0.5 s; mutation fails it \"8 is less than 4\".\n2026-12-11: fix-42 reviewed GREEN 2026-12-12; branch fix-process-iterator-tests-bounds not pushed yet (user pushes, then opens the PR).",
   "owner": "local fixer-fix-42",
   "status": "fix-proposed"
  },
