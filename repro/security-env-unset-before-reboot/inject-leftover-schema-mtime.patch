@@ -1,0 +1,12 @@
+diff --git a/src/Symfony/Bundle/SecurityBundle/Tests/Functional/AccessTokenTest.php b/src/Symfony/Bundle/SecurityBundle/Tests/Functional/AccessTokenTest.php
+index b6b4d39931e..542c26a9acd 100644
+--- a/src/Symfony/Bundle/SecurityBundle/Tests/Functional/AccessTokenTest.php
++++ b/src/Symfony/Bundle/SecurityBundle/Tests/Functional/AccessTokenTest.php
+@@ -127,6 +127,7 @@ class AccessTokenTest extends AbstractWebTestCase
+         } finally {
+             unset($_ENV[$name]);
+         }
++        touch(__DIR__.'/app/config/schema.json', time() + 2); // INJECTED: a resource written by the build looks newer than the build start
+ 
+         $client->request('GET', '/foo');
+ 

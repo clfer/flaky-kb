@@ -1882,11 +1882,13 @@
   "notes": "2026-12-10: triage 2026-12-10: low-deps only, x509_lazy and remote_user_lazy sets: test added by 6843b66618 whose fix is in security-http AbstractPreAuthenticatedAuthenticator; low-deps installs security-http 8.2.1 without it"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityRoutingIntegrationTest::testInvalidIpsInAccessControl#8ae4179f": {
+  "board": "fix-43",
   "cause": "security-env-unset-before-reboot",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10 watch: cascade of 222 SecurityBundle errors after AccessTokenTest env-var boot failed (RESOURCE_URL not found), kernel left booted; parent and child commits passed the same job; trigger unknown, a re-run or second cascade decides\n2026-12-10: analysis 2 2026-12-10: Cascade after AccessTokenTest env-var test fails on kernel reboot (2 pushes 12-05, unit 8.5/8.6); 12-09 PR hits are a separate PR break (FirewallListener::reset undefined).",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10 watch: cascade of 222 SecurityBundle errors after AccessTokenTest env-var boot failed (RESOURCE_URL not found), kernel left booted; parent and child commits passed the same job; trigger unknown, a re-run or second cascade decides\n2026-12-10: analysis 2 2026-12-10: Cascade after AccessTokenTest env-var test fails on kernel reboot (2 pushes 12-05, unit 8.5/8.6); 12-09 PR hits are a separate PR break (FirewallListener::reset undefined).\n2026-12-11: 2026-12-12 fix-43: fix proposed on branch fix-security-env-unset-before-reboot (8.2, 43c726e9db7): AccessTokenTest env-var test disables the kernel reboot between its two requests; mechanism and repro in repro/security-env-unset-before-reboot (the 7.4 high-deps hits of 12-09 are another break)",
+  "owner": "local fixer-fix-43",
+  "status": "fix-proposed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Impersonate\\ImpersonateUrlGeneratorTest::testExitPathsEncodeTheHostThatBrowsersReadInTheCurrentUri#9388e36c": {
   "classification_override": "real",

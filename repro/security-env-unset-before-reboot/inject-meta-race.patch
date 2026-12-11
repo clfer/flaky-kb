@@ -1,0 +1,13 @@
+diff --git a/src/Symfony/Component/Config/ResourceCheckerConfigCache.php b/src/Symfony/Component/Config/ResourceCheckerConfigCache.php
+index 29fed0b98e6..22d4189a48d 100644
+--- a/src/Symfony/Component/Config/ResourceCheckerConfigCache.php
++++ b/src/Symfony/Component/Config/ResourceCheckerConfigCache.php
+@@ -122,7 +122,7 @@ class ResourceCheckerConfigCache implements ConfigCacheInterface
+             $filesystem->remove([$this->metaFile, $this->metaFile.'.json']);
+         } elseif (null !== $metadata) {
+             $filesystem->dumpFile($this->metaFile, $ser = serialize($metadata));
+-            if (0 < $elapsed = time() - $this->buildTime) {
++            if (0 < $elapsed = time() - $this->buildTime + 1) { // INJECTED: time() ticked between dumpFile() and time()
+                 // Compare inputs with the build start using the filesystem's clock.
+                 try {
+                     $filesystem->touch($this->metaFile, filemtime($this->metaFile) - $elapsed);
