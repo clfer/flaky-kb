@@ -10,7 +10,7 @@
   "title": "AlpineUiBrowserTest loads @alpinejs/ui from unpkg at runtime"
  },
  "livewire-data-loading-fixed-pause": {
-  "board": "",
+  "board": "lw-03",
   "evidence": [
    "src/Features/SupportDataLoading/BrowserTest.php:39-42 pause(10) then data-loading true, pause(350) vs usleep(250ms)",
    "BrowserTest.php:66-83 pause(6)/pause(350)/pause(10) vs usleep(250ms)",
@@ -20,6 +20,7 @@
   ],
   "fix_idea": "Replace the fixed pauses with waitUsing/waitFor on the attribute (assertAttribute inside a polling wait) and make the server delay much longer than the poll granularity, or gate the request on a file/flag the test releases instead of usleep.",
   "mechanism": "pause(6/10/50/300) after click is compared to a usleep(200-400ms) server request: if Chrome or the runner is slow the request ends (or starts) outside the window and data-loading is missing or still set.",
+  "ticket": "",
   "title": "SupportDataLoading BrowserTest: fixed pauses vs usleep request"
  },
  "livewire-databinding-dirty-pause": {
