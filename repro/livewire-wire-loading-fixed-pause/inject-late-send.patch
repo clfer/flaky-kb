@@ -1,0 +1,11 @@
+--- a/js/request/messageBus.js
++++ b/js/request/messageBus.js
+@@ -82,7 +82,7 @@
+             callback()
+ 
+             this.bufferingMessages.delete(message)
+-        }, 5)
++        }, 300) // INJECTED: a loaded runner fires the send timer late
+     }
+ 
+     addPendingMessage(message) {

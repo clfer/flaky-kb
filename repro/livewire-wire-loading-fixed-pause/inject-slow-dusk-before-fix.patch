@@ -1,0 +1,119 @@
+--- a/src/Features/SupportWireLoading/BrowserTest.php
++++ b/src/Features/SupportWireLoading/BrowserTest.php
+@@ -734,7 +734,7 @@
+ 
+             ->click('@component-slow-request')
+             // Wait for the Livewire request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertMissing('@island-loading')
+ 
+@@ -777,7 +777,7 @@
+ 
+             ->click('@island-slow-request')
+             // Wait for the Livewire request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertMissing('@component-loading')
+             ->assertVisible('@island-loading')
+ 
+@@ -822,7 +822,7 @@
+ 
+             ->click('@component-slow-request')
+             // Wait for the component request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertMissing('@island-loading')
+ 
+@@ -831,7 +831,7 @@
+ 
+             ->click('@island-slow-request')
+             // Wait for the island request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertVisible('@island-loading')
+ 
+@@ -851,7 +851,7 @@
+ 
+             ->click('@island-slow-request')
+             // Wait for the island request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertMissing('@component-loading')
+             ->assertVisible('@island-loading')
+ 
+@@ -860,7 +860,7 @@
+ 
+             ->click('@component-slow-request')
+             // Wait for the component request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertVisible('@island-loading')
+ 
+@@ -917,7 +917,7 @@
+ 
+             ->click('@component-slow-request')
+             // Wait for the component request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertVisible('@component-loading-targeted')
+             ->assertMissing('@component-loading-targeted-other')
+@@ -976,7 +976,7 @@
+ 
+             ->click('@island-slow-request')
+             // Wait for the island request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertMissing('@component-loading')
+             ->assertVisible('@component-loading-targeted')
+             ->assertMissing('@component-loading-targeted-other')
+@@ -1027,7 +1027,7 @@
+ 
+             ->click('@component-slow-request')
+             // Wait for the component request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertMissing('@island-loading')
+ 
+@@ -1036,7 +1036,7 @@
+ 
+             ->click('@component-slow-request')
+             // Wait for the component request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertMissing('@island-loading')
+ 
+@@ -1084,7 +1084,7 @@
+ 
+             ->click('@island-slow-request')
+             // Wait for the island request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertMissing('@component-loading')
+             ->assertVisible('@island-loading')
+ 
+@@ -1093,7 +1093,7 @@
+ 
+             ->click('@island-slow-request')
+             // Wait for the island request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertMissing('@component-loading')
+             ->assertVisible('@island-loading')
+ 
+@@ -1150,7 +1150,7 @@
+ 
+             ->click('@component-slow-request')
+             // Wait for the component request to start...
+-            ->pause(10)
++            ->pause(800) // INJECTED: a slow Dusk round trip after the click
+             ->assertVisible('@component-loading')
+             ->assertMissing('@island-loading')
+ 

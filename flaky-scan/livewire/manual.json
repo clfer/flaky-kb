@@ -1149,53 +1149,60 @@
   "notes": "2026-12-10: triage 2026-12-10: PR ghabriel25:fix/wire-dirty: three consecutive failing runs (d515e6c9, 50ed6633, 4f089fb8, wire_dirty element removed), green from 4398b2e8. Branch own breakage, fixed by later commit."
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_cancelled_component_request_cancels_loading#15904228": {
+  "board": "lw-02",
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_component_can_show_loading_without_showing_island_loading#15904228": {
+  "board": "lw-02",
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_second_component_request_doesnt_cancel_loading#15904228": {
+  "board": "lw-02",
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_a_second_island_request_doesnt_cancel_loading#01ea4f21": {
+  "board": "lw-02",
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_an_island_and_component_can_show_different_loading_states#15904228": {
+  "board": "lw-02",
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_an_island_can_show_loading_without_showing_component_loading#01ea4f21": {
+  "board": "lw-02",
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportWireLoading\\BrowserTest::test_an_island_can_show_targeted_loading#391b97b7": {
+  "board": "lw-02",
   "cause": "livewire-wire-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Loading test clicks then pause(10) and assertVisible on loader shown only while a usleep(500ms) request is in flight; race with request/cancel timing. Passed on re-run / other jobs of same sha green.\n2026-12-11: lw-02 fix-proposed on clfer/livewire-fork fix-wire-loading-fixed-pause (1e747a96, base 4.x), reviewer GREEN: request held on the server until the test releases it, pause(10) -> waitFor(loader); repro/livewire-wire-loading-fixed-pause",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportWireRef\\BrowserTest::test_can_dispatch_an_event_to_a_ref#125bf9fd": {
   "cause": "livewire-wire-ref-fixed-pause",

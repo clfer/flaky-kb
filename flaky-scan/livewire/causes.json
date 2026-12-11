@@ -222,7 +222,7 @@
   "title": "SupportVirtualProperties lazy load: assertSee('Loading...') with no wait"
  },
  "livewire-wire-loading-fixed-pause": {
-  "board": "",
+  "board": "lw-02",
   "evidence": [
    "src/Features/SupportWireLoading/BrowserTest.php:977-979 click island then pause(10), loader visible, usleep(500ms) at :945",
    "BrowserTest.php:1028-1049 pause(10)/pause(300)/pause(300) around two 500ms requests",
@@ -231,6 +231,7 @@
   ],
   "fix_idea": "Replace pause(N) with waitFor/waitUntil on the loader state and have the server request block until the test releases it (flag file) rather than sleeping 500ms.",
   "mechanism": "click then pause(10)/pause(300) then assertVisible/assertMissing on wire:loading elements tied to a usleep(500ms) request and a 200ms scheduled cancel; timing margin too small under load.",
+  "ticket": "",
   "title": "SupportWireLoading BrowserTest: pause(10) vs usleep(500ms) loaders"
  },
  "livewire-wire-ref-fixed-pause": {
