@@ -14,8 +14,7 @@ fail. The replayed request is the `toggleProtected` call, whose successful respo
 never "Protected Content". With `mutation-skip-authorize.patch` (persistent `Authorize` middleware no longer
 re-applied) user 2's replay gets a normal component response instead of the 403 page, and both tests still pass
 (response bodies dumped: 403 "Forbidden" page vs `{"components":[...]}`). Adding `->assertSee('Forbidden')` after it
-passes as is and fails under the mutation (2/2 `Did not see expected text [Forbidden]`). Waiting on the user (Test
-intent rule) before touching the assertion.
+passes as is and fails under the mutation (2/2 `Did not see expected text [Forbidden]`). User decision (2026-12-11): add `->assertSee('Forbidden')` to both tests in the same fix.
 
 ## Mechanism
 `Post` (`BrowserTest.php`, `use Sushi`, `$rows` = 2 posts) keeps its rows in a SQLite cache file,
@@ -47,9 +46,16 @@ with it. After `fix.patch`: full class twice then the filter, 8/8 + 2/2 twice; t
 (injected leftover state) then the filter, 2/2; `--order-by=reverse`, 8/8.
 
 ## Fix and verification
-`fix.patch`: `setUp()` truncates and re-inserts posts 1 and 2 (the seeding the two deleting tests did themselves,
-moved there; same approach as upstream #10824, which its author closed on 2026-12-08 with 20 other PRs of theirs,
-no review). Test-only; no assertion removed or weakened. Mutation check: see Intent (the gap predates the fix).
+`fix.patch` (fork branch `fix-persistent-mw-shared-post`, f7bfcb14, on 4.x 502483cd): `setUp()` truncates and
+re-inserts posts 1 and 2 (the seeding the two deleting tests did themselves, moved there; same approach as upstream
+#10824, which its author closed on 2026-12-08 with 20 other PRs of theirs, no review), and both authorization tests
+gain `->assertSee('Forbidden')` on the replayed request (user decision, see Intent). Test-only; no assertion removed
+or weakened.
+
+Verification 2026-12-11 (local Dusk as above): leftover state (posts table emptied by hand) then the filter, 2/2; full
+class then the filter, 8/8 + 2/2; full class twice more and `--order-by=reverse`, 8/8 each. Mutation
+(`mutation-skip-authorize.patch`): 2/2 fail with `Did not see expected text [Forbidden] within element [body]`. One
+earlier full run errored in its first two tests only while chromedriver was still starting (log not kept).
 
 ## Links
 - Upstream: #10824 (same fix, closed by its author), #10330 (earlier flaky fix of this test, merged)

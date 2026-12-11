@@ -1,5 +1,32 @@
+From f7bfcb14602e97dd0eae0c3fd5b762c2944e4891 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Cl=C3=A9ment=20FERRIER?=
+ <6459155+clfer@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 18:32:16 +0100
+Subject: [PATCH] Fix flaky PersistentMiddleware authorization browser tests
+
+`Post` uses Sushi, which keeps its rows in a SQLite cache file that
+outlives the PHPUnit process. The two "child component does not 404"
+tests delete post 1, so any later run (CI re-runs a failed browser shard
+in the same job) gets a 404 on `/with-authorization/1/...` and
+`test_that_authorization_middleware_is_re_applied` and its
+`_on_page_components` twin time out waiting for "Protected Content".
+
+Reset posts 1 and 2 in `setUp()` instead of in the two deleting tests,
+so no test depends on the order or on an earlier run.
+
+Both authorization tests also gain `->assertSee('Forbidden')` on the
+replayed request: the existing `assertDontSee('Protected Content')`
+could not fail, since the replayed toggle request renders "Still Secure
+Content" even when the authorization middleware is not re-applied. No
+assertion is removed or weakened.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../PersistentMiddleware/BrowserTest.php      | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
 diff --git a/src/Mechanisms/PersistentMiddleware/BrowserTest.php b/src/Mechanisms/PersistentMiddleware/BrowserTest.php
-index 4dc84f5e..f52c5256 100644
+index 4dc84f5e..56a0d17e 100644
 --- a/src/Mechanisms/PersistentMiddleware/BrowserTest.php
 +++ b/src/Mechanisms/PersistentMiddleware/BrowserTest.php
 @@ -22,6 +22,20 @@ use Tests\BrowserTestCase;
@@ -23,7 +50,25 @@ index 4dc84f5e..f52c5256 100644
      protected function getEnvironmentSetUp($app) {
          parent::getEnvironmentSetUp($app);
  
-@@ -312,12 +326,6 @@ JS;
+@@ -230,6 +244,8 @@ JS;
+             })
+             ->waitForText('response-ready: ')
+             ->assertDontSee('Protected Content')
++            // The replayed request must be refused by the re-applied authorization middleware.
++            ->assertSee('Forbidden')
+         ;
+     }
+ 
+@@ -302,6 +318,8 @@ JS;
+             })
+             ->waitForText('response-ready: ')
+             ->assertDontSee('Protected Content')
++            // The replayed request must be refused by the re-applied authorization middleware.
++            ->assertSee('Forbidden')
+         ;
+     }
+ 
+@@ -312,12 +330,6 @@ JS;
              $this->markTestSkipped();
          }
  
@@ -36,7 +81,7 @@ index 4dc84f5e..f52c5256 100644
          Livewire::visit(Component::class)
              ->visit('/page-with-reactive-child/1')
              ->assertSee('test')
-@@ -338,12 +346,6 @@ JS;
+@@ -338,12 +350,6 @@ JS;
              $this->markTestSkipped();
          }
  
@@ -49,3 +94,6 @@ index 4dc84f5e..f52c5256 100644
          Livewire::visit(Component::class)
              ->visit('/page-with-modelable-child/1')
              ->assertSee('test')
+-- 
+2.43.0
+
