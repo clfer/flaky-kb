@@ -317,7 +317,7 @@
   "title": "ProcessTest::testIdleTimeoutNotExceededWhenOutputIsSent: 1 s general and 0.5 s idle timeouts include the php child start-up"
  },
  "process-test-windows-tight-bounds": {
-  "board": "",
+  "board": "fix-42",
   "evidence": [
    "job 114823595678 sha 49c010ba5 (8.2) and 4 more hits to 12-08: ProcessTimedOutException from start() (Process.php:432)",
    "jobs 100994771842 (8.2), 101023195512 (7.4) ... 14 hits to 12-08: 0.2 s write latency, assertLessThan(1)",
@@ -325,6 +325,7 @@
   ],
   "fix_idea": "Call setTimeout() after start() (or use a few seconds) in testIteratorEndsAfterWaitUntilTimedOut and raise the 1 s bound of testIteratorInputDoesNotWaitForOutput to ~10 s; optionally tag transient-on-windows.",
   "mechanism": "testIteratorEndsAfterWaitUntilTimedOut sets setTimeout(0.5) before start(), so proc_open+updateStatus over 0.5 s makes start() itself throw; testIteratorInputDoesNotWaitForOutput bounds 20 pipe writes under 1 s; both exceed on the loaded 2-core Windows runner (still after #68211)",
+  "ticket": "",
   "title": "ProcessTest tests with sub-second bounds that include php child start on Windows"
  },
  "psrhttp-response-age-second-boundary": {
