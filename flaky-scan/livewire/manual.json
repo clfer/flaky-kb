@@ -762,48 +762,55 @@
   "status": "triaged"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_added_to_an_element_when_it_triggers_a_request#20acd96c": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion right after click vs fixed pause/usleep request (SupportDataLoading BrowserTest); passed on re-run, 1 job per sha, same family as sibling sigs.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion right after click vs fixed pause/usleep request (SupportDataLoading BrowserTest); passed on re-run, 1 job per sha, same family as sibling sigs.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_added_to_an_element_when_it_triggers_a_request#ba28234b": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: data-loading unexpectedly still set after fixed pause vs usleep slow request; passed on re-run (a5a6b585, c3bb7328), 1 job per sha.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: data-loading unexpectedly still set after fixed pause vs usleep slow request; passed on re-run (a5a6b585, c3bb7328), 1 job per sha.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_has_finished_but_not_other_elements#00f849d0": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-09: triage 2026-12-09: fixed pause(10/50/300) against usleep-based slow requests (SupportDataLoading BrowserTest.php:126, data-loading still set); same test fails with sibling sig 819a3c6a on 4.x/PRs 2026-09-07..11-30; in-job retry also failed once but other runs of the same code pass. Race between pause and request duration.\n2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
-  "status": "triaged"
+  "notes": "2026-12-09: triage 2026-12-09: fixed pause(10/50/300) against usleep-based slow requests (SupportDataLoading BrowserTest.php:126, data-loading still set); same test fails with sibling sig 819a3c6a on 4.x/PRs 2026-09-07..11-30; in-job retry also failed once but other runs of the same code pass. Race between pause and request duration.\n2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_has_finished_but_not_other_elements#5d624f4f": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_has_finished_but_not_other_elements#819a3c6a": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_attribute_is_removed_from_an_element_when_its_request_is_cancelled#819a3c6a": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute assertion vs fixed pause(10/50/300) against usleep-based slow request (SupportDataLoading BrowserTest); race between pause and request duration. Passed on re-run/other jobs of sha.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_follows_an_event_origin_into_a_different_listener_component#07e6afde": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links": [
@@ -816,10 +823,11 @@
     "title": "Preserve browser event origins for listener requests"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute on toast-action asserted with fixed pause around event-origin listener request; race with request timing. Passed on re-run / 1 job per sha.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute on toast-action asserted with fixed pause around event-origin listener request; race with request timing. Passed on re-run / 1 job per sha.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDataLoading\\BrowserTest::test_data_loading_follows_an_event_origin_into_a_different_listener_component#4ea8c5b4": {
+  "board": "lw-03",
   "cause": "livewire-data-loading-fixed-pause",
   "classification_override": "flaky",
   "links": [
@@ -832,8 +840,8 @@
     "title": "Preserve browser event origins for listener requests"
    }
   ],
-  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute on toast-action asserted with fixed pause around event-origin listener request; race with request timing. Passed on re-run / 1 job per sha.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: data-loading attribute on toast-action asserted with fixed pause around event-origin listener request; race with request timing. Passed on re-run / 1 job per sha.\n2026-12-11: lw-03 fix-proposed on clfer/livewire-fork fix-data-loading-fixed-pause (fb019912, base 4.x 502483cd), review pending: request held on the server until the test releases it, pause() -> wait until the held request reached the server, cancel from the test; repro/livewire-data-loading-fixed-pause/README.md",
+  "status": "fix-proposed"
  },
  "Livewire\\Features\\SupportDisablingFormsDuringRequest\\BrowserTest::test_color_input_is_disabled_not_readonly_during_form_submission#dd2aa6fe": {
   "cause": "livewire-forms-disabled-fixed-pause",

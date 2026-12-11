@@ -74,5 +74,5 @@ shape but no recorded CI failure: left unchanged.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Element [body [dusk="…loading…"]] is not visible.` (Livewire Dusk, fixed pause vs. a timed request)
-- Sibling card `livewire-data-loading-fixed-pause` (SupportDataLoading BrowserTest): same pattern, not included.
+- Sibling card `livewire-data-loading-fixed-pause` (SupportDataLoading BrowserTest): same pattern, fixed separately as lw-03 (`repro/livewire-data-loading-fixed-pause/README.md`).
 - PR: <upstream PR, once opened>
