@@ -1,7 +1,7 @@
 # lw-02: Livewire\Features\SupportWireLoading\BrowserTest::test_an_island_can_show_targeted_loading
 
 - Board record: `lw-02` · cause `livewire-wire-loading-fixed-pause` (7 entries, 27 failures, 2026-09-05..12-09): `test_a_component_can_show_loading_without_showing_island_loading#15904228`, `test_an_island_can_show_loading_without_showing_component_loading#01ea4f21`, `test_an_island_and_component_can_show_different_loading_states#15904228`, `test_an_island_can_show_targeted_loading#391b97b7`, `test_a_second_component_request_doesnt_cancel_loading#15904228`, `test_a_second_island_request_doesnt_cancel_loading#01ea4f21`, `test_a_cancelled_component_request_cancels_loading#15904228` · repository: `livewire/livewire` · base branch: `4.x`
-- CI failures: `Element [body [dusk="<loader>"]] is not visible.` (Browser 2 shards, all Laravel/PHP versions, push and PR runs). The 21 job logs still available all fail on the **first `assertVisible` after `click()` + `pause(10)`**: lines 738, 782, 826, 864, 981, 1031, 1089, 1154 of 4.x/main at the failing SHAs (same file on both). Example: run 48340628052, job 148434116719 (main a7ff284ce3, 2026-12-09), line 981.
+- CI failures: `Element [body [dusk="<loader>"]] is not visible.` (Browser 2 shards, all Laravel/PHP versions, push and PR runs). The 23 failures whose logs are still readable (20 jobs; 4 logs expired) all fail on the **first `assertVisible` after `click()` + `pause(10)`**: lines 738, 782, 826, 864, 981, 1031, 1089, 1154 of 4.x/main at the failing SHAs (same file on both). Example: run 48340628052, job 148434116719 (main a7ff284ce3, 2026-12-09), line 981.
 
 ## Intent
 `wire:loading` is scoped: a component request shows only the component's loaders (and the `wire:target`-matching ones
