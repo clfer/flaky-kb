@@ -75,6 +75,13 @@ Mutation checks (product JS mutated, `dist/` rebuilt, fixed tests run; patches `
 Results: fixed tests 5/5 runs unloaded, 5/5 with `--cpus=1` on both containers (unfixed 4/5 fail there); both
 injections pass. The class has 5 tests (the 5th, `…not_added_to_poll_directives`, unchanged, no CI failure).
 
+## Review and PR
+- Step 5: independent reviewer GREEN (2026-12-11): send-buffer injection fails the base test at :67 with the CI
+  message and passes fixed; the server delay fails 3 base tests; the 5 mutations fail the fixed class; class 1x
+  unloaded and 5x at 1 CPU; base, identity, unsigned commit, trailer, one file, no `dist/` checked.
+- Step 6: upstream 4.x still 502483cd and no duplicate PR (2026-12-11); PR text `pr-body.md` (title
+  `[4.x] Fix flaky data-loading browser tests`); compare link and push command on the board record.
+
 ## Links
 - Sibling fix lw-02 (`SupportWireLoading`, same helper idea; this PR keeps its own copy so each PR stands alone).
 - KNOWLEDGE.md section 6 row: `Did not see expected attribute [data-loading]` (Livewire Dusk, fixed pause vs. a timed request)
