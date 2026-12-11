@@ -1,0 +1,15 @@
+diff --git a/js/request/message.js b/js/request/message.js
+index 34cb7fa6..d996771d 100644
+--- a/js/request/message.js
++++ b/js/request/message.js
+@@ -146,9 +146,7 @@ export default class Message {
+         this.rejectActionPromises({ status: null, body: null, json: null, errors: null })
+ 
+         // Invoke action-level onFinish callbacks
+-        Array.from(this.actions).forEach(action => action.invokeOnFinish())
+-
+-        this.invokeOnFinish()
++        // MUTATION: a cancelled message is not finished
+     }
+ 
+     invokeOnFailure(error) {

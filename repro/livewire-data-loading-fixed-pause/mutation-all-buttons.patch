@@ -1,0 +1,19 @@
+diff --git a/js/features/supportDataLoading.js b/js/features/supportDataLoading.js
+index dee0a8ba..9c6e65b2 100644
+--- a/js/features/supportDataLoading.js
++++ b/js/features/supportDataLoading.js
+@@ -16,10 +16,12 @@ interceptMessage(({ message, onSend, onSuccess, onFinish }) => {
+             // Skip if no element to apply data-loading to
+             if (! el) return
+ 
+-            el.setAttribute('data-loading', 'true')
++            // MUTATION: every wire:click element of the component gets data-loading
++            let els = [el, ...(el.closest('[wire\\:id]')?.querySelectorAll('[wire\\:click]') || [])]
++            els.forEach(e => e.setAttribute('data-loading', 'true'))
+ 
+             undos.push(() => {
+-                el.removeAttribute('data-loading')
++                els.forEach(e => e.removeAttribute('data-loading'))
+             })
+         })
+     })

@@ -1,0 +1,13 @@
+diff --git a/js/features/supportDataLoading.js b/js/features/supportDataLoading.js
+index dee0a8ba..1c657adb 100644
+--- a/js/features/supportDataLoading.js
++++ b/js/features/supportDataLoading.js
+@@ -19,7 +19,7 @@ interceptMessage(({ message, onSend, onSuccess, onFinish }) => {
+             el.setAttribute('data-loading', 'true')
+ 
+             undos.push(() => {
+-                el.removeAttribute('data-loading')
++                // MUTATION: data-loading is never removed
+             })
+         })
+     })

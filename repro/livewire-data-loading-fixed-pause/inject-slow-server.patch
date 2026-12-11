@@ -1,0 +1,13 @@
+diff --git a/src/Mechanisms/HandleRequests/HandleRequests.php b/src/Mechanisms/HandleRequests/HandleRequests.php
+index 04274aa9..0f0d5dea 100644
+--- a/src/Mechanisms/HandleRequests/HandleRequests.php
++++ b/src/Mechanisms/HandleRequests/HandleRequests.php
+@@ -155,6 +155,8 @@ class HandleRequests extends Mechanism
+ 
+     function handleUpdate()
+     {
++        usleep(400 * 1000); // INJECTED: a loaded runner serves the update request slowly
++
+         // When a custom update route is registered, reject requests that arrive
+         // via the default route. This prevents attackers from bypassing middleware
+         // (e.g. auth, tenant scoping) added to the custom route.
