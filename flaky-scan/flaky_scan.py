@@ -1260,7 +1260,7 @@ def resolve_cut_names(args, recs, old):
                     scan.get("base_branch") and f"origin/{scan['base_branch']}"]
             known = next((m for m in (methods(rev, test_path(r["key"])) for rev in revs if rev and rev != "?")
                           if m is not None), [])
-            found = [f"{cut.split('::')[0]}::{m}" for m in known if m.startswith(cut.split("::")[1])]
+            found = [f"{cut.split('::', 1)[0]}::{m}" for m in known if m.startswith(cut.split("::", 1)[1])]
         if len(found) != 1:
             found = [k for k in before.get(r["job_id"], []) if k.startswith(cut) and not k.endswith("…")]
         if len(set(found)) == 1:
@@ -1845,8 +1845,8 @@ def cmd_classify(args):
 # ---------------------------------------------------------------- link (search)
 def search_terms(entry):
     key = entry["key"]
-    if "::" in key:
-        cls, meth = key.split("::")
+    if "::" in key:  # the method without its data set, which may itself hold `::` (`m@Foo::BAR (#3)`)
+        cls, meth = key.split("@", 1)[0].split("::", 1)
         return [meth, cls.rsplit("\\", 1)[-1]]
     if key.startswith("FATAL "):  # file name + first significant word of the message
         base = key.split(" ", 1)[1].rsplit("/", 1)[-1].replace(".php", "")
@@ -2600,7 +2600,7 @@ def candidate_items(args, backlog, scan):
     for eid in sorted(backlog):
         e = backlog[eid]
         for scope, occ in candidate_scopes(e, skip, watch_cutoff(scan)):
-            meth = (e["key"].split("::")[-1] if "::" in e["key"]
+            meth = (e["key"].split("::", 1)[1] if "::" in e["key"]
                     else re.sub(r"\W+", "-", e["key"].split(" › ", 1)[1]).strip("-")[-90:].strip("-") if " › " in e["key"]
                     else re.sub(r"\W+", "-", e["key"]).strip("-"))
             items.append((eid, e, scope, occ, meth))
@@ -4463,6 +4463,9 @@ def cmd_selftest(args):
         "links_searched: a 0-link entry is not searched again": run3 == [] and lk.get("testDone") == ([], "2026-12-01"),
         "links_searched saved in manual.json": sum("links_searched" in m for m in man.values()) == 6,
         "--refresh searches again": run4 == ["repo:o/r testNew"],
+        "a data set holding :: is not searched, nor splits the key": search_terms(
+            {"key": "A\\FooTest::testX@Bar::BAZ (#3)"}) == ["testX", "FooTest"]
+        and search_terms({"key": "A\\FooTest::testX@set"}) == ["testX", "FooTest"],
     }
     cases = dict(cases, link_pacing=None, link_search=None)
     if not all(pace.values()):
