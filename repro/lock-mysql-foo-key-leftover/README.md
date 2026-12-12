@@ -73,4 +73,5 @@ Expected:
 
 ## Links
 - KNOWLEDGE.md section 6 row: `LockConflictedException: Lock already acquired by other connection.`
-- PR: none yet (fix branch `fix-lock-mysql-foo-key-leftover`, 00d566a421d)
+- Review: round 1 CHANGES-NEEDED (case test names over 64 chars), round 2 GREEN (2026-12-12).
+- PR: none yet (fix branch `fix-lock-mysql-foo-key-leftover`, 00d566a421d, not pushed; PR text in the board record)
