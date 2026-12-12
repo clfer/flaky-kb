@@ -54,16 +54,23 @@ Expected:
 
 ## Fix and verification
 - Each test locks a resource named after itself (`new Key(__METHOD__)`, which includes the class, so the two classes
-  differ too); `testResourcesDifferingOnlyByCase` uses `strtolower(__METHOD__)` / `strtoupper(__METHOD__)`. Test-only,
-  no assertion changed. `DoctrineDbalMysqlStoreTest::testInvalidDriver` keeps `foo` (sqlite, no MySQL lock).
+  differ too); `testResourcesDifferingOnlyByCase` uses the lower- and upper-cased `'<short class>::'.__FUNCTION__`
+  (48 and 60 chars). Test-only, no assertion changed. `DoctrineDbalMysqlStoreTest::testInvalidDriver` keeps `foo`
+  (sqlite, no MySQL lock).
+- Review round 1 (CHANGES-NEEDED): the first version used `strtolower/strtoupper(__METHOD__)`, 77-94 chars, over
+  MySQL's 64-char lock-name limit, so the case test only covered hashed names; a store hashing only names over 64
+  chars (shorter ones raw, which MySQL 8.4 compares case-insensitively) failed the base test but passed the fixed
+  one. Lesson: a per-test resource name that replaces a short literal must keep the literal's properties (length,
+  charset) when the test is about the name.
 - Mutations (fixed tests, both classes): lock name hashed from the lowercased resource fails
   `testResourcesDifferingOnlyByCase` (and `testPutOffExpirationWhenLockIsLost`, which hashes the key itself and now has
   upper-case letters); `GET_LOCK` 0 taken as acquired fails `testOtherConnConflictException`; `delete()` without the
   `exists()` guard fails `testDeleteKeyWhileNotOwned`; `delete()` keeping the key in the internal store fails
   `testDeleteReleasesTheResourceWhenLockIsLost`; `putOffExpiration()` without its check fails
-  `testPutOffExpirationWhenLockIsLost` (the last four on `MysqlStore`).
+  `testPutOffExpirationWhenLockIsLost` (the last four on `MysqlStore`); names of at most 64 chars used raw (the
+  reviewer's mutation) fails `testResourcesDifferingOnlyByCase` in both classes.
 - Lock component suite (MySQL env only): 713 tests OK, 290 skipped (other backends).
 
 ## Links
 - KNOWLEDGE.md section 6 row: `LockConflictedException: Lock already acquired by other connection.`
-- PR: none yet (fix branch `fix-lock-mysql-foo-key-leftover`, 151865eb8da)
+- PR: none yet (fix branch `fix-lock-mysql-foo-key-leftover`, 00d566a421d)
