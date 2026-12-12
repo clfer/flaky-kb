@@ -10835,14 +10835,17 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\WebLink\\Tests\\HttpHeaderParserTest::testParseTimeGrowsLinearly#2a89d83a": {
-  "links_searched": "2026-12-09"
+  "links_searched": "2026-12-09",
+  "notes": "2026-12-12: fix-46: mechanism = CPU contention (parallel -j +3) stretches only the long measurement (> 1 scheduler slice); injected repro: busy loops on the test CPU fail it with the CI message; fix: time 16 parses of the short input vs 1 of the long one (x16 both for parameters/attributes), bound 4x = 64x per parse. Branches fix-weblink-parse-time-ratio (7.4, HttpHeaderParserTest), fix-weblink-jsonlinkset-parse-time-ratio (8.2, JsonLinksetParserTest); notes repro/weblink-parse-time-ratio"
  },
  "Symfony\\Component\\WebLink\\Tests\\JsonLinksetParserTest::testParseTimeGrowsLinearly#2a89d83a": {
+  "board": "fix-46",
   "cause": "weblink-parse-time-ratio",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: WebLink testParseTimeGrowsLinearly: wall-clock hrtime ratio (64x) on a shared runner (job 146626251792); unrelated PR; same family as HttpHeaderParserTest decided flaky, hits on 7.4/8.3/8.2 branches",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: WebLink testParseTimeGrowsLinearly: wall-clock hrtime ratio (64x) on a shared runner (job 146626251792); unrelated PR; same family as HttpHeaderParserTest decided flaky, hits on 7.4/8.3/8.2 branches\n2026-12-12: fix-46: mechanism = CPU contention (parallel -j +3) stretches only the long measurement (> 1 scheduler slice); injected repro: busy loops on the test CPU fail it with the CI message; fix: time 16 parses of the short input vs 1 of the long one (x16 both for parameters/attributes), bound 4x = 64x per parse. Branches fix-weblink-parse-time-ratio (7.4, HttpHeaderParserTest), fix-weblink-jsonlinkset-parse-time-ratio (8.2, JsonLinksetParserTest); notes repro/weblink-parse-time-ratio",
+  "owner": "local fixer-fix-46",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Webhook\\Tests\\WebhookBundleTest::testIncomingWebhooksReachTheirConsumer#25dfcbeb": {
   "classification_override": "real",

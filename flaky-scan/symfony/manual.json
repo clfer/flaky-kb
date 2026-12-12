@@ -7646,11 +7646,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\WebLink\\Tests\\HttpHeaderParserTest::testParseTimeGrowsLinearly#2a89d83a": {
+  "board": "fix-46",
   "cause": "weblink-parse-time-ratio",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: wall-clock ratio assertion (best of 3 hrtime, 16x header under 64x time) missed by 1-5% on 3 commits 12-07..09 (7.4, 8.3), green runs around each; runner timing noise\n2026-12-10: triage 2026-12-10: Wall-clock ratio assertion (16x header under 64x time, best of 3 hrtime) missed by 1-5% on 3 unrelated commits 12-07..09 (7.4, 8.3), after the 12-05 rework 5ade7643; green runs around each: runner timing noise, no fix yet.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: wall-clock ratio assertion (best of 3 hrtime, 16x header under 64x time) missed by 1-5% on 3 commits 12-07..09 (7.4, 8.3), green runs around each; runner timing noise\n2026-12-10: triage 2026-12-10: Wall-clock ratio assertion (16x header under 64x time, best of 3 hrtime) missed by 1-5% on 3 unrelated commits 12-07..09 (7.4, 8.3), after the 12-05 rework 5ade7643; green runs around each: runner timing noise, no fix yet.\n2026-12-12: fix-46: mechanism = CPU contention (parallel -j +3) stretches only the long measurement (> 1 scheduler slice); injected repro: busy loops on the test CPU fail it with the CI message; fix: time 16 parses of the short input vs 1 of the long one (x16 both for parameters/attributes), bound 4x = 64x per parse. Branches fix-weblink-parse-time-ratio (7.4, HttpHeaderParserTest), fix-weblink-jsonlinkset-parse-time-ratio (8.2, JsonLinksetParserTest); notes repro/weblink-parse-time-ratio",
+  "owner": "local fixer-fix-46",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#0d17f098": {
   "classification_override": "real",
