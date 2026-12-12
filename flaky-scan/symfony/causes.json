@@ -375,7 +375,7 @@
   "title": "SemaphoreKeyNormalizerTest compares two real-clock lifetimes within 1 ms"
  },
  "weblink-parse-time-ratio": {
-  "board": "",
+  "board": "fix-46",
   "evidence": [
    "jobs 146503600204 (096bdd507) and 147443041981 (d6ed0da73) 7.4: HttpHeaderParserTest, 10 hits to 12-09",
    "job 146626251792 sha 8219407c1 (PR smtp-size): JsonLinksetParserTest",
@@ -383,6 +383,7 @@
   ],
   "fix_idea": "Take more samples/min of more runs, make the base input larger (so it is not noise-dominated), or assert a structural property (no quadratic copy) instead of timings; apply to both test classes.",
   "mechanism": "Best-of-3 hrtime of a 16x larger input must be under 64x the small one; runner noise on the tiny input makes it miss by 1-5% (HttpHeaderParserTest and JsonLinksetParserTest have the same pattern)",
+  "ticket": "",
   "title": "WebLink testParseTimeGrowsLinearly compares wall-clock times with a tight ratio"
  }
 }
