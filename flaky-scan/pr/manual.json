@@ -7817,19 +7817,37 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved#0796db64": {
+  "board": "fix-45",
   "cause": "lock-flock-waiter-removed-file",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "8da170026fb"
+   },
+   "merged_at": "2026-10-06T14:47:08Z",
+   "pr": 66656
+  },
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: Windows child-process lock waiter got no lock (job 111728457937); same key#sig as symfony/ decision (flaky, process-timing family); PR touches no Lock code",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows child-process lock waiter got no lock (job 111728457937); same key#sig as symfony/ decision (flaky, process-timing family); PR touches no Lock code\n2026-12-12: fix-45 triage: already fixed upstream, test-only, by #66656 (27a2bb83100; 8.2 merge 8da170026fb, 10-06): a Windows waiter exiting right after 'released' resets its stdout socket and drops the unread line. The PR run (10-05 10:53Z, 9d0db203d4) predates it. Board already-fixed.",
+  "owner": "symfony fixer fix-45",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessLocksTheNewFileWhenTheLockFileIsRemoved#96a8ca66": {
-  "cause": "lock-flock-waiter-removed-file",
+  "classification_override": "unknown",
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: 1 PR hit (11-09, re-run pass), sibling InTurn #f2a26e13 cause unconfirmed; gate not met, watch",
+  "notes": "coordinator 2026-12-02: 1 PR hit (11-09, re-run pass), sibling InTurn #f2a26e13 cause unconfirmed; gate not met, watch\n2026-12-12: fix-45 triage: not this cause. Another test of the class (still exists, not an older name); 1 PR hit (11-09, 3bf5c295cf, base 8.2, after #66656 and #66856): the waiter printed no 'waiting' line within the 10 s stream timeout and wrote nothing to stderr (inherited, in the job log), so it neither crashed through its catch nor reached waitAndSave(); mechanism unknown (slow child start under load?). Watch: a repeat reopens it.",
   "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#f2a26e13": {
+  "board": "fix-45",
+  "fixed_by": {
+   "commits": {
+    "8.2": "bf548d56c81",
+    "8.3": "a3a7af7f448"
+   },
+   "merged_at": "2026-12-08T19:24:06Z",
+   "pr": 69016
+  },
   "links": [
    {
     "date": "2026-10-12",
@@ -7841,8 +7859,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass\n2026-12-12: fix-45 triage: already fixed upstream (same decision as flaky-scan/symfony). Oct PR hits (8b618d9f0e, 7d89823cfa, dd1430afc2): waiter stderr 'LockStorageException: fopen(...): Permission denied' after 10 open retries, fixed by #66856 (38a29704d85, 10-12: 50 retries when blocking). 12-08 PR hits (a679e1689a 17:04Z, 4f5b906ac1 17:28Z, base 8.3): 'ValueError: usleep(-100663296)', 1000 << retry overflow on 32-bit PHP, fixed by #69016 (b17d8f36526; 8.3 via a3a7af7f448 at 19:45Z, after both runs). Board already-fixed.",
+  "owner": "symfony fixer fix-45",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testDeleteKeyWhileNotOwned#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",

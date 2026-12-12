@@ -5061,8 +5061,16 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#0796db64": {
+  "board": "fix-45",
   "cause": "lock-flock-waiter-removed-file",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "8da170026fb"
+   },
+   "merged_at": "2026-10-06T14:47:08Z",
+   "pr": 66656
+  },
   "links": [
    {
     "date": "2026-10-12",
@@ -5073,11 +5081,21 @@
     "title": "[Lock] Let blocking acquisitions wait longer for a removed lock file to go away"
    }
   ],
-  "notes": "2026-12-03 triage: likely the FlockStoreRemoveOnReleaseTest process-timing family (siblings #f2a26e13 triaged, #96a8ca66 watch); 2 commits on 8.2 the same day; watch",
-  "status": "triaged"
+  "notes": "2026-12-03 triage: likely the FlockStoreRemoveOnReleaseTest process-timing family (siblings #f2a26e13 triaged, #96a8ca66 watch); 2 commits on 8.2 the same day; watch\n2026-12-12: fix-45 triage: already fixed upstream, test-only, by #66656 (27a2bb83100, 'Keep the flock waiter alive until the test reads its last line'; 8.2 merge 8da170026fb, 10-06): on Windows a waiter exiting right after 'released' resets its stdout socket and drops the unread line, so fgets() returned false. Both failing SHAs (d9c07f568f, abf442e714, 10-05) predate it; no 'released' failure in 789 push + 2328 PR Windows 8.2/8.3 runs after. Board already-fixed.",
+  "owner": "symfony fixer fix-45",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\FlockStoreRemoveOnReleaseTest::testWaitingProcessesLockTheNewFilesInTurnWhenTheLockFileIsRemoved#f2a26e13": {
+  "board": "fix-45",
   "cause": "lock-flock-waiter-removed-file",
+  "fixed_by": {
+   "commits": {
+    "8.2": "bf548d56c81",
+    "8.3": "a3a7af7f448"
+   },
+   "merged_at": "2026-12-08T19:24:06Z",
+   "pr": 69016
+  },
   "links": [
    {
     "date": "2026-10-12",
@@ -5088,8 +5106,9 @@
     "title": "[Lock] Let blocking acquisitions wait longer for a removed lock file to go away"
    }
   ],
-  "notes": "FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass",
-  "status": "triaged"
+  "notes": "FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass\n2026-12-12: fix-45 triage: already fixed upstream, in two steps; the waiter's stderr (inherited, in the job log) names the exception. 10-04..10-12 (push af19922a63, f723f7a9d1; PR 8b618d9f0e, 7d89823cfa, dd1430afc2): 'LockStorageException: fopen(...): Permission denied' from FlockStore::openFile() after its 10 retries (~0.4 s): on Windows the removed file stays in the way until the other waiter closes it; #66856 (38a29704d85, 8.2 merge 90b2c158cc2, 10-12) lets blocking acquisitions retry 50 times. 12-08 (PR a679e1689a, 4f5b906ac1, base 8.3): 'ValueError: usleep(): ... (-100663296)': on 32-bit PHP (x86 job) 1000 << retry overflows from retry 22 (~1.6 s of waiting); #69016 (b17d8f36526, 8.2 merge bf548d56c81 12-08 19:24Z, 8.3 via a3a7af7f448 19:45Z) caps the shift. Every failing run predates its fix; 0 failures in 648 push + 2017 PR Windows 8.2/8.3 runs after #66856 other than the two 32-bit ones, 0 in 43 push + 104 PR runs after #69016 (scan ends 12-10). Board already-fixed.",
+  "owner": "symfony fixer fix-45",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
   "board": "fix-24",
