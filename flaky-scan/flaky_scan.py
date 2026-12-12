@@ -43,6 +43,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 DEFAULT_REPO = "symfony/symfony"
@@ -273,19 +274,82 @@ def gh_escape_flag():
     return _GH_ESCAPE_FLAG
 
 
+class GhRetryable(RuntimeError):
+    """A gh call that failed for a reason that passes (rate limit, 5xx) and still failed after the retries: the caller
+    must not record its target as done (fetch_runs does not save the run), so the next collect tries it again.
+    A plain RuntimeError is permanent (404, 410 Gone: logs expired)."""
+
+
+_GH_LOCK = threading.Lock()
+_gh_calls = {}
+GH_MAX_WAIT = 3700  # longest total wait for a primary rate-limit reset in one gh() call, s (a window is one hour)
+
+
+def gh_resource(argv):
+    """The rate-limit resource a `gh api` call counts against: graphql, search or core."""
+    if argv[:1] == ("graphql",):
+        return "graphql"
+    return "search" if any(str(a).startswith("search/") for a in argv) else "core"
+
+
+def rate_limit(resource):
+    """`resources.<resource>` of `gh api rate_limit` ({limit, remaining, reset}); the call costs no quota. It runs gh
+    directly, never through gh(), so it is not counted nor retried. None when it fails."""
+    try:
+        r = subprocess.run(["gh", "api", "rate_limit", "--jq", f".resources.{resource}"], capture_output=True, text=True)
+        return json.loads(r.stdout) if r.returncode == 0 else None
+    except (OSError, ValueError):
+        return None
+
+
+def throttle(resource, every=100, floor=200):
+    """Every `every` gh() calls on `resource` (core or graphql), check its quota and sleep until the reset when fewer
+    than `floor` calls are left. gh() also waits for the reset when a call hits the limit: this only keeps the parallel
+    calls of collect from running into it together."""
+    with _GH_LOCK:
+        _gh_calls[resource] = n = _gh_calls.get(resource, 0) + 1
+    if n % every:
+        return
+    q = rate_limit(resource)
+    if q and q.get("remaining", floor) < floor:
+        wait = max(0, int(q.get("reset", 0)) - int(time.time())) + 5
+        print(f"rate limit ({resource}): {q.get('remaining')} left, sleeping {wait}s", file=sys.stderr)
+        time.sleep(min(wait, GH_MAX_WAIT))
+
+
 def gh(*argv, raw=False):
+    """`gh api <argv>`: stdout (bytes when raw). A primary rate limit waits for the reset of the call's resource (at most
+    GH_MAX_WAIT in all), a secondary one backs off 60 s, 120 s, ...; 5xx answers back off 10 s, 20 s, ... These failing
+    after the retries raise GhRetryable; any other failure RuntimeError (permanent)."""
     # the parser strips the ANSI colours of PHPUnit output
     cmd = ["gh", "api", *gh_escape_flag(), *argv]
-    for attempt in range(4):
+    resource = gh_resource(argv)
+    if resource != "search":  # `link` paces its search calls itself
+        throttle(resource)
+    waited, err = 0, ""
+    for attempt in range(6):
         r = subprocess.run(cmd, capture_output=True, text=not raw)
         if r.returncode == 0:
             return r.stdout
         err = r.stderr if not raw else r.stderr.decode(errors="replace")
-        if "rate limit" in err.lower() or "502" in err or "503" in err:
+        low = err.lower()
+        if "secondary rate limit" in low or "abuse" in low:
+            time.sleep(60 * (attempt + 1))
+            continue
+        if "rate limit" in low:
+            q = rate_limit(resource)
+            wait = max(0, int(q.get("reset", 0)) - int(time.time())) + 5 if q else 60
+            if waited + wait > GH_MAX_WAIT:
+                break
+            print(f"rate limit ({resource}) hit: sleeping {wait}s until the reset", file=sys.stderr)
+            time.sleep(wait)
+            waited += wait
+            continue
+        if re.search(r"HTTP 5\d\d|\b50[234]\b", err):
             time.sleep(10 * (attempt + 1))
             continue
         raise RuntimeError(f"{' '.join(cmd)} failed: {err.strip()[:300]}")
-    raise RuntimeError(f"{' '.join(cmd)} failed after retries")
+    raise GhRetryable(f"{' '.join(cmd)} failed after retries: {err.strip()[:300]}")
 
 
 def clean(line):
@@ -496,22 +560,77 @@ def full_log_marked(args, job_id):
 
 
 # ---------------------------------------------------------------- collect (gh)
-_calls = [0]
+def zip_job_key(name):
+    """A job name as it can be matched with its file in a run's log zip: the zip names a job's whole log
+    `<n>_<job name>.txt` with `/` written `_` (`Unit Tests - PHP 8.2 6/8` -> `39_Unit Tests - PHP 8.2 6_8.txt`); other
+    characters may be changed too, so only letters and digits are compared."""
+    return re.sub(r"[^0-9a-z]+", "", name.lower())
 
 
-def throttle(every=25, floor=200):
-    """Every `every` runs, check the core REST quota and sleep until reset when it is low."""
-    _calls[0] += 1
-    if _calls[0] % every:
-        return
+def log_text(data):
+    """Bytes of a job log as text, the way `gh api …/logs` read with text=True gives it (universal newlines), so a log
+    taken from the run zip is stored byte for byte as the per-job download would be."""
+    return data.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def zip_logs(run_id, attempt, jobs):
+    """The logs of `jobs` (failed jobs of one run attempt) from that attempt's log zip: one REST call for all of them
+    (`runs/<id>/attempts/<n>/logs`) instead of one per job. {job id: text, or the RuntimeError of its fallback}. A job
+    whose file is not found once in the zip's root (name changed, truncated or shared), or every job when the zip call
+    fails, is fetched alone (`jobs/<id>/logs`), here: the caller's worker never waits on another task."""
+    import io
+    import zipfile
+    files = {}
     try:
-        core = json.loads(gh("rate_limit", "--jq", ".resources.core"))
-    except (RuntimeError, ValueError):
-        return
-    if core.get("remaining", floor) < floor:
-        wait = max(0, int(core.get("reset", 0)) - int(time.time())) + 5
-        print(f"rate limit: {core.get('remaining')} left, sleeping {wait}s", file=sys.stderr)
-        time.sleep(wait)
+        z = zipfile.ZipFile(io.BytesIO(gh(f"repos/{REPO}/actions/runs/{run_id}/attempts/{attempt}/logs", raw=True)))
+        root = {}
+        for n in z.namelist():
+            m = re.fullmatch(r"\d+_(.*)\.txt", n)
+            if m:
+                root.setdefault(zip_job_key(m.group(1)), []).append(n)
+        files = {j["id"]: root[k][0] for j in jobs if len(root.get(k := zip_job_key(j["name"]), [])) == 1}
+    except (RuntimeError, zipfile.BadZipFile) as e:
+        print(f"  ! run {run_id} attempt {attempt}: log zip not used, job by job: {scrub(str(e))[:200]}", file=sys.stderr)
+    out = {}
+    for j in jobs:
+        if j["id"] in files:
+            out[j["id"]] = log_text(z.read(files[j["id"]]))
+            continue
+        try:
+            out[j["id"]] = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs")
+        except RuntimeError as e:
+            out[j["id"]] = e
+    return out
+
+
+FAILED_JOBS_GQL = """query($ids: [ID!]!) { nodes(ids: $ids) { ... on WorkflowRun { databaseId checkSuite {
+  checkRuns(first: 100, filterBy: {checkType: LATEST, conclusions: [FAILURE]}) { pageInfo { hasNextPage } nodes { databaseId name } }
+} } } }"""
+
+
+def failed_jobs_graphql(runs, batch=50):
+    """The failed jobs of the latest attempt of `runs` (REST run objects, with their `node_id`), `batch` runs per GraphQL
+    query: {run id: [{id, name, conclusion}]}. A check run's databaseId is its job id, its name the job name. This takes
+    the job lists off the REST quota (GraphQL has its own). A run missing from the result (no node_id, more than 100
+    failed jobs, a query that failed) is listed over REST by the caller."""
+    got, ids = {}, [r for r in runs if r.get("node_id")]
+    for i in range(0, len(ids), batch):
+        argv = ["graphql", "-f", f"query={FAILED_JOBS_GQL}"]
+        for r in ids[i:i + batch]:
+            argv += ["-f", f"ids[]={r['node_id']}"]
+        try:
+            nodes = (json.loads(gh(*argv)).get("data") or {}).get("nodes") or []
+        except (RuntimeError, ValueError) as e:
+            print(f"  ! GraphQL job lists of {len(ids[i:i + batch])} runs failed, REST instead: {scrub(str(e))[:200]}",
+                  file=sys.stderr)
+            continue
+        for n in nodes:
+            cr = ((n or {}).get("checkSuite") or {}).get("checkRuns")
+            if not cr or (cr.get("pageInfo") or {}).get("hasNextPage"):
+                continue
+            got[n["databaseId"]] = [{"id": c["databaseId"], "name": c["name"], "conclusion": "failure"}
+                                    for c in cr.get("nodes") or []]
+    return got
 
 
 def progress(args, line):
@@ -549,18 +668,23 @@ def collect_reruns(args, window, ledger):
             todo = [r for r in sorted(runs, key=lambda r: r["id"]) if args.force or not (
                 r["id"] in ledger or os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))]
             fetch_runs(args, todo, lambda r: [
-                (f"attempt {a}", f"repos/{REPO}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100")
+                (f"attempt {a}", f"repos/{REPO}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100", a)
                 for a in range(1, r["run_attempt"])],
-                lambda r, got, errors: progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} rerun {r['id']} "
-                                                      f"(attempt {r['run_attempt']}): {got} logs, {errors} errors"))
+                lambda r, got, errors, retry=False: progress(
+                    args, f"{r['created_at'][:10]} {wf} {run_branch(r)} rerun {r['id']} (attempt {r['run_attempt']}): "
+                          f"{got} logs, {errors} errors" + (", retry later" if retry else "")))
 
 
 def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
-    """Fetch the failed jobs' logs of `runs` (in this order): `job_lists(r)` gives the [(label, jobs endpoint)] of a run.
-    Up to args.jobs gh calls at a time (job lists and logs), a few runs ahead; but the results are written in run
-    order, logs in job order, and save_run last per run, so an interrupted collect leaves complete runs in cache/runs/
-    and resumes after them. `done(r, got, errors)` writes the progress line of a run. skip_unlisted: a run whose jobs
-    could not be listed is not saved (nor reported), so the next collect tries it again."""
+    """Fetch the failed jobs' logs of `runs` (in this order). `job_lists(r)` gives the [(label, jobs, attempt)] of a run:
+    `jobs` is a jobs endpoint, or the jobs already listed (failed_jobs_graphql); `attempt` the run attempt they belong to
+    (None: no log zip). Two or more failed logs of one attempt come from its log zip in one call (zip_logs), a single
+    one from `jobs/<id>/logs`. Up to args.jobs gh calls at a time (job lists and logs), a few runs ahead; but the results
+    are written in run order, logs in job order, and save_run last per run, so an interrupted collect leaves complete
+    runs in cache/runs/ and resumes after them. `done(r, got, errors, retry=False)` writes the progress line of a run
+    (retry: the run is not saved, the next collect fetches it again). A run with a job list or log that failed for a passing
+    reason (GhRetryable: rate limit, 5xx) is not saved, so the next collect tries it again; skip_unlisted: neither is
+    one whose jobs could not be listed for any reason."""
     from concurrent.futures import ThreadPoolExecutor
     pool = ThreadPoolExecutor(max_workers=max(1, args.jobs))
 
@@ -569,40 +693,51 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
 
     def plan(r):  # in a worker: list the jobs, queue their logs; returns at once (never waits on another task)
         out = []
-        for label, path in job_lists(r):
+        for label, src, attempt in job_lists(r):
             try:
-                jobs = jobs_of(path)
+                jobs = jobs_of(src) if isinstance(src, str) else src
             except RuntimeError as e:  # e.g. a jobs endpoint answering 502 on every retry: skip it
                 out.append((label, e, []))
                 continue
             todo = [j for j in jobs if j.get("conclusion") == "failure" and (args.refresh or not log_file(args, j["id"]))]
-            out.append((label, None, [(j, pool.submit(gh, f"repos/{REPO}/actions/jobs/{j['id']}/logs")) for j in todo]))
+            if len(todo) >= 2 and attempt:
+                fut = pool.submit(zip_logs, r["id"], attempt, todo)
+                out.append((label, None, [(j, fut) for j in todo]))
+            else:
+                out.append((label, None, [(j, pool.submit(gh, f"repos/{REPO}/actions/jobs/{j['id']}/logs")) for j in todo]))
         return out
 
     window, ahead = [], max(2, 2 * args.jobs)
     try:
         for i, r in enumerate(runs):
             while len(window) <= i + ahead and len(window) < len(runs):
-                throttle()
                 window.append(pool.submit(plan, runs[len(window)]))
-            got, errors, listed_err = 0, 0, False
+            got, errors, listed_err, retry = 0, 0, False, False
             for label, err, logs in window[i].result():
                 if err:
                     listed_err = True
+                    retry |= isinstance(err, GhRetryable)
                     print(f"  ! run {r['id']} {label}: jobs not listed, skipped: {scrub(str(err))[:200]}", file=sys.stderr)
                     errors += 1
                     continue
                 for j, fut in logs:
                     try:
                         log = fut.result()
-                    except RuntimeError as e:  # logs expired / proxy blocked
+                        if isinstance(log, dict):  # zip_logs: the logs of the whole attempt
+                            log = log[j["id"]]
+                            if isinstance(log, RuntimeError):
+                                raise log
+                    except RuntimeError as e:  # logs expired / proxy blocked / quota
+                        retry |= isinstance(e, GhRetryable)
                         print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
                         errors += 1
                         continue
                     save_job(args, r["id"], j["id"], j["name"], log, full=True)
                     got += 1
             window[i] = None  # free the logs
-            if skip_unlisted and listed_err:
+            if retry or (skip_unlisted and listed_err):
+                if retry:
+                    done(r, got, errors, retry=True)
                 continue
             save_run(args, r)  # last: marks the run as fetched
             done(r, got, errors)
@@ -671,9 +806,15 @@ def cmd_collect(args):
                     if (args.force or r["id"] not in ledger)  # already processed (runs.jsonl)
                     # fetched by an interrupted earlier collect; `parse` adds it to runs.jsonl
                     and (args.refresh or not os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))]
-            fetch_runs(args, todo, lambda r: [(wf, f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100")],
-                       lambda r, got, errors: progress(args, f"{r['created_at'][:10]} {wf} {run_branch(r)} run {r['id']}: "
-                                                             f"{got} logs, {errors} errors"),
+            listed = failed_jobs_graphql(todo)
+            if todo:
+                print(f"{wf} {event}: failed jobs of {len(listed)} of {len(todo)} runs listed over GraphQL", file=sys.stderr)
+            fetch_runs(args, todo, lambda r: [(wf, listed.get(r["id"]) if r["id"] in listed else
+                                               f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100",
+                                               r.get("run_attempt"))],
+                       lambda r, got, errors, retry=False: progress(
+                           args, f"{r['created_at'][:10]} {wf} {run_branch(r)} run {r['id']}: {got} logs, {errors} errors"
+                                 + (", retry later" if retry else "")),
                        skip_unlisted=True)
 
 
@@ -4401,6 +4542,119 @@ def cmd_selftest(args):
     if not all(col.values()):
         failed.append("collect_parallel")
         print(f"FAIL collect_parallel: {[k for k, v in col.items() if not v]}; order {order}", file=sys.stderr)
+    # collect with GraphQL job lists and log zips: one zip call per run attempt with 2+ failed logs, a job not found once
+    # in the zip fetched alone, a failed zip -> job by job, a GhRetryable log -> run not saved; logs as gh would give them
+    import io
+    import zipfile
+
+    def mkzip(files):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            for n, c in files.items():
+                z.writestr(n, c)
+        return b.getvalue()
+
+    calls = []
+
+    def fake_gh_zip(*argv, raw=False):
+        if argv[0] == "graphql":
+            ids = [a.split("=", 1)[1] for a in argv if a.startswith("ids[]=")]
+            calls.append(("graphql", tuple(ids)))
+            return json.dumps({"data": {"nodes": [
+                {"databaseId": 201, "checkSuite": {"checkRuns": {"pageInfo": {"hasNextPage": False}, "nodes": [
+                    {"databaseId": 2011, "name": "T 1/2"}, {"databaseId": 2012, "name": "T 2/2"},
+                    {"databaseId": 2013, "name": "Other"}]}}},
+                {"databaseId": 202, "checkSuite": {"checkRuns": {"pageInfo": {"hasNextPage": True}, "nodes": []}}}]}})
+        path = next(a for a in argv if a.startswith("repos/"))
+        calls.append(path.split("/actions/", 1)[1])
+        if "/actions/workflows/" in path:
+            return "\n".join(json.dumps({"id": i, "head_branch": "7.4", "event": "push", "path": ".github/workflows/u.yml",
+                                         "head_sha": "abc", "created_at": "2026-11-02T00:00:00Z", "conclusion": "failure",
+                                         "run_attempt": a, **({"node_id": f"N{i}"} if n else {})})
+                             for i, a, n in ((201, 1, True), (202, 2, True), (203, 1, False)))
+        if path.endswith("/attempts/1/logs") and "/runs/201/" in path:
+            return mkzip({"0_T 1_2.txt": b"a\r\nb\rc\n", "T 1_2/system.txt": b"x", "1_T 2_2.txt": b"t2\n",
+                          "2_Other.txt": b"o", "3_Other.txt": b"o"})
+        if path.endswith("/attempts/2/logs"):
+            raise GhRetryable("quota")
+        if path.endswith("/attempts/1/logs"):
+            return b"not a zip"
+        if path.endswith("/logs"):
+            jid = int(path.split("/")[-2])
+            if jid == 2022:
+                raise GhRetryable("rate limit")
+            return f"log {jid}\n"
+        if "/jobs" in path:
+            rid = int(path.split("/runs/")[1].split("/")[0])
+            return "\n".join(json.dumps({"id": rid * 10 + k, "name": f"j{k}", "conclusion": "failure"}) for k in (1, 2))
+        return "{}"
+    zc = {}
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            jdump(os.path.join(fx, "scan.json"), {})
+            globals()["gh"] = fake_gh_zip
+            cmd_collect(argparse.Namespace(**{**vars(cn), "dir": fx}))
+            lg = lambda j: gzip.open(os.path.join(fx, "cache", "logs", f"{j}.log.gz"), "rb").read().decode()  # no newline translation
+            zc["one GraphQL query for the runs with a node_id"] = [c for c in calls if c[0] == "graphql"] == [
+                ("graphql", ("N201", "N202"))]
+            zc["jobs listed over REST only for the rest"] = sorted(c for c in calls if isinstance(c, str) and "/jobs?" in c) == [
+                "runs/202/jobs?filter=latest&per_page=100", "runs/203/jobs?filter=latest&per_page=100"]
+            zc["one zip call per run attempt"] = sorted(c for c in calls if isinstance(c, str) and c.startswith("runs/") and
+                                                        c.endswith("/logs")) == ["runs/201/attempts/1/logs",
+                                                                                "runs/202/attempts/2/logs",
+                                                                                "runs/203/attempts/1/logs"]
+            zc["jobs fetched alone: ambiguous in the zip, failed zips"] = sorted(
+                c for c in calls if isinstance(c, str) and c.startswith("jobs/")) == [
+                "jobs/2013/logs", "jobs/2021/logs", "jobs/2022/logs", "jobs/2031/logs", "jobs/2032/logs"]
+            zc["zip log stored as gh text gives it"] = lg(2011) == "a\nb\nc\n" and lg(2012) == "t2\n"
+            zc["fallback log stored"] = lg(2013) == "log 2013\n" and lg(2031) == "log 2031\n"
+            zc["GhRetryable log: run not saved, the rest is"] = sorted(
+                os.path.basename(x) for x in glob.glob(os.path.join(fx, "cache", "runs", "*"))) == ["201.json", "203.json"]
+            zc["progress says retry later"] = "202: 1 logs, 1 errors, retry later" in open(
+                os.path.join(fx, "cache", "collect-progress.log")).read()
+    finally:
+        globals()["gh"] = real_gh
+    # gh(): a primary rate limit waits for the reset, 5xx retried then GhRetryable, 404 permanent
+    real_run, real_sleep, real_flag = subprocess.run, time.sleep, _GH_ESCAPE_FLAG
+    slept, answers = [], []
+
+    def fake_run(cmd, **k):
+        if cmd[:3] == ["gh", "api", "rate_limit"]:
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"remaining": 0, "reset": int(time.time()) + answers[0]}), "")
+        code, err = answers[1].pop(0)
+        return subprocess.CompletedProcess(cmd, code, "ok" if not code else "", err)
+    try:
+        globals()["_GH_ESCAPE_FLAG"] = []
+        subprocess.run, time.sleep = fake_run, lambda s: slept.append(s)
+        answers[:] = [100, [(1, "gh: API rate limit exceeded for user ID 1. (HTTP 403)"), (0, "")]]
+        zc["primary limit: waits for the reset, then succeeds"] = real_gh("repos/o/r") == "ok" and 100 <= slept[-1] <= 106
+        answers[:] = [GH_MAX_WAIT + 100, [(1, "gh: API rate limit exceeded (HTTP 403)")]]
+        try:
+            real_gh("repos/o/r")
+            zc["reset too far: GhRetryable"] = False
+        except GhRetryable:
+            zc["reset too far: GhRetryable"] = True
+        answers[:] = [0, [(1, "gh: HTTP 502")] * 6]
+        try:
+            real_gh("repos/o/r")
+            zc["5xx: GhRetryable after the retries"] = False
+        except GhRetryable:
+            zc["5xx: GhRetryable after the retries"] = True
+        answers[:] = [0, [(1, "gh: Not Found (HTTP 404)")]]
+        try:
+            real_gh("repos/o/r")
+            zc["404: permanent RuntimeError"] = False
+        except GhRetryable:
+            zc["404: permanent RuntimeError"] = False
+        except RuntimeError:
+            zc["404: permanent RuntimeError"] = True
+    finally:
+        subprocess.run, time.sleep = real_run, real_sleep
+        globals()["_GH_ESCAPE_FLAG"] = real_flag
+    cases = dict(cases, collect_zip=None)
+    if not all(zc.values()):
+        failed.append("collect_zip")
+        print(f"FAIL collect_zip: {[k for k, v in zc.items() if not v]}; calls {calls}", file=sys.stderr)
     # resolve --full-logs --parallel: same resolve.json, RESOLVE.md and cache as a sequential run; logs saved in job order
     saved, busy[:], netcalls = [], [0, 0], []
 
