@@ -220,13 +220,13 @@
  "lock-flock-waiter-removed-file": {
   "board": "fix-45",
   "evidence": [
-   "job 114879002675 sha af19922a6 and 114889084219 sha f723f7a9d (8.2, same day): false is identical to \"acquired\\n\"",
-   "job 111663669526 sha d9c07f568 / 111673411903: false is identical to \"released\\n\"",
-   "PR jobs 111728457937 (9d0db203d) and 129121334862 (3bf5c295c): same test under its older name",
-   "src/Symfony/Component/Lock/Tests/Store/FlockStoreRemoveOnReleaseTest.php startWaiters(): usleep(100000), pipes only 0/1"
+   "push 8.2 111663669526/111673411903 (10-05) + PR 111728457937: 'released' lost; predate #66656 (27a2bb83100, 8.2 8da170026fb 10-06)",
+   "push 8.2 114879002675/114889084219 (10-12) + PR 111409178225, 112794214388, 113419628437: waiter stderr 'LockStorageException: fopen(...): Permission denied'; predate #66856 (38a29704d85, 8.2 90b2c158cc2 10-12 16:09Z)",
+   "PR 147645339216/147663283620 (12-08 17:04Z/17:28Z, base 8.3): waiter stderr 'ValueError: usleep(): ... usleep(-100663296)' at FlockStore.php:206; predate #69016 (b17d8f36526, 8.2 bf548d56c81 19:24Z, 8.3 a3a7af7f448 19:45Z)",
+   "PR 129121334862 (11-09, 'waiting' missing, other test #96a8ca66): no stderr, not this mechanism; moved to watch"
   ],
-  "fix_idea": "Pass descriptor 2 to proc_open and include the child stderr in the assertion message to pin the failure, replace the 100 ms sleep by a child signal that it is blocked in flock, and raise the 10 s stream timeout on Windows.",
-  "mechanism": "The waiter child (flock_waiter.php, started by proc_open, \"waiting\" then waitAndSave) returns no \"acquired\"/\"released\" line (fgets false) on the loaded Windows runner; the test only sleeps a fixed 100 ms for the waiters to block and the child stderr is not captured, so cause unconfirmed (slow php boot / owner-file race / 10 s stream timeout)",
+  "fix_idea": "None needed: fixed upstream by #66656, #66856 and #69016. Lesson: the waiter's stderr is already in the CI job log.",
+  "mechanism": "Confirmed from the waiter's stderr (inherited by proc_open, printed in the job log): 'released' lost by the Windows socket reset at waiter exit (fixed #66656), 'acquired' missing because FlockStore::openFile() gave up after 10 retries with 'Permission denied' on the removed file (fixed #66856), then on 32-bit PHP usleep(1000 << retry) overflowed into a ValueError after ~1.6 s (fixed #69016). All failures predate their fix: already fixed upstream (fix-45).",
   "ticket": "",
   "title": "FlockStoreRemoveOnReleaseTest waiter child gets no lock on Windows"
  },
