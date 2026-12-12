@@ -28,7 +28,9 @@ Patches in this directory, applied on the fix worktree (`symfony-fork-fix-securi
 - Rejected: the triage idea (keep `$_ENV[$name]` set until the last request). It drops the "without the env var at runtime" half of the intent: mutation M3 below passes data set #0 with it.
 - Mutations, fixed test: M1, `->resolvesAtCompileTime()` removed from the `resource` node (`AccessTokenFactory.php:121`): 2/2 fail (`InvalidConfigurationException`, got "" / `http://%env(RESOURCE_HOST)%/foo`). M3, metadata `resource` read from `%env(RESOURCE_URL)%` at runtime: 2/2 fail (`500 is identical to 200`, line 141); with the env kept set (triage idea) data set #0 passes. Reverting the BaseNode hunk of 5418490619d no longer applies on 8.2 (not run).
 - Suite: `src/Symfony/Bundle/SecurityBundle/` 999 tests OK (PHP 8.4, sf-php84).
+- Independent reviewer (2026-12-12): GREEN. Mutations: `resolvesAtCompileTime` removed, and the env placeholder left in the container (BaseNode.php:480), fail both data sets. Repro: meta dated back 2 more seconds, base 3/3 fail with the CI message, whole Functional dir 237 errors + 1 failure of 243; fixed 3/3 pass and 243 OK. AccessTokenTest (74), SecurityRoutingIntegrationTest (15), SecurityBundle (999) green. Not run: PHP 8.5/8.6, the only CI jobs that failed.
+- CI jobs of this cause: push 145608094873, 145706007631 (12-05) and PR 148329173501, 148329173516 (12-09, 70830a0456), all unit 8.5/8.6 on 8.2. Why only those PHP versions: not checked.
 
 ## Links
-- KNOWLEDGE.md section 6 row: `security-env-unset-before-reboot` (added at step 6)
+- KNOWLEDGE.md section 6 row: `Environment variable not found: "RESOURCE_URL"` (fix #43)
 - PR: not opened yet
