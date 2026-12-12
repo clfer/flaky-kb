@@ -28,10 +28,11 @@ Results (2026-12-12, upstream 3.x 6c4ae3c25):
 - Real suites (`run-suites.sh`, e2e app built as in CI and served by `php -S 0.0.0.0:9876 -t public` in `sf-php84`, own network namespace): Autocomplete 6, Chartjs 4, Dropzone 18, Inspector 15, LiveComponent 18, Translator 8 = 69 tests pass on chrome-lowest and on chrome-latest, 0 API requests.
 - Not run: firefox-latest, Map and Turbo packages, `oxfmt`/`oxlint` (their native binaries die with "Illegal instruction" on this laptop).
 - No assertion changed.
+- Independent review (2026-12-12): GREEN. Breaking the h1 of `apps/e2e/templates/home.html.twig` fails `Can see homepage` on chrome-lowest, chrome-latest and firefox-latest; the repro fails on base 3/3 and passes with the fix 3/3; Dropzone browser suite 54/54 on the three projects (Firefox included).
 
 ## Not covered (other causes)
 - `ux-browser-firefox-target-closed`: 2 entries, `page.goto: Target page, context or browser has been closed` mid-run, firefox-latest.
 - `ux-map-firefox-goto-load-timeout`: 6 Map entries, `page.goto` 30 s load timeout mid-run, firefox-latest only.
 
 ## Links
-- PR: not opened yet.
+- PR: not opened yet (branch not pushed; the push command and the prefilled PR link are on board record ux-08).

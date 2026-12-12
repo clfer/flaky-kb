@@ -979,7 +979,7 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
   "status": "fix-proposed"
  },
@@ -1022,7 +1022,7 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
   "status": "fix-proposed"
  },
@@ -1030,7 +1030,7 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
   "status": "fix-proposed"
  },
@@ -1038,7 +1038,7 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright 'read ECONNRESET' on local webserver connection in job 111378425405 (attempt 2); same test passes in sibling jobs 7.4/8.1 chrome and firefox of attempt 2; no code relation (no assertion).\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright 'read ECONNRESET' on local webserver connection in job 111378425405 (attempt 2); same test passes in sibling jobs 7.4/8.1 chrome and firefox of attempt 2; no code relation (no assertion).\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
   "status": "fix-proposed"
  },
@@ -1046,7 +1046,7 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
   "status": "fix-proposed"
  },
@@ -1116,7 +1116,7 @@
   "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts; next commit e850fe5b green\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts; next commit e850fe5b green\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once\n2026-12-12: reviewed GREEN 2026-12-12 (mutation fails on 3 projects, Dropzone 54/54); not pushed, PR not opened",
   "owner": "local fixer ux-08",
   "status": "fix-proposed"
  },
