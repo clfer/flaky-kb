@@ -970,16 +970,18 @@
   "status": "not-flaky"
  },
  "src/Autocomplete/assets/test/browser/autocomplete.test.ts › Can display and interact with non-AJAX-based autocomplete field#e26cb916": {
-  "cause": "ux-browser-config-no-retries-startup",
+  "cause": "ux-browser-firefox-target-closed",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts",
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (failed mid-run in page.goto, Target page closed, firefox-latest); moved to cause ux-browser-firefox-target-closed",
   "status": "triaged"
  },
  "src/Autocomplete/assets/test/browser/dynamic-form.test.ts › Autocomplete with Dynamic Forms › should not throw \"Tom Select already initialized\" error when switching between dynamic autocomplete fields#e8baf3a0": {
+  "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "owner": "local fixer ux-08",
+  "status": "fix-proposed"
  },
  "src/Autocomplete/assets/test/unit/controller.test.ts › AutocompleteController > connect with ajax URL on a select element#970aa571": {
   "classification_override": "real",
@@ -1017,28 +1019,36 @@
   "status": "triaged"
  },
  "src/Chartjs/assets/test/browser/chartjs.test.ts › Can display a line chart without options#e8baf3a0": {
+  "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.",
-  "status": "triaged"
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" on the local test server (chrome-lowest, 3.x d56583ab81, run 33445910929), single failing job of the run, same code passes on next 3.x pushes; localhost connection-reset race, not an assertion. Log expired (410), from excerpt.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "owner": "local fixer ux-08",
+  "status": "fix-proposed"
  },
  "src/Dropzone/assets/test/browser/placeholder.test.ts › Can see homepage#e8baf3a0": {
+  "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.",
-  "status": "triaged"
+  "notes": "2026-12-09: triage 2026-12-09: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright \"read ECONNRESET\" (firefox-latest, 3.x 1aad130ec9, run 35223770915): 1 failed, 1 passed (3.9s) in the same package, only failing job of the run; local server/browser connection reset, no code mechanism.\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "owner": "local fixer ux-08",
+  "status": "fix-proposed"
  },
  "src/Inspector/assets/test/browser/activity-drawer.test.js › component activity grows with visible events, caps, and preserves manual resizing#e8baf3a0": {
+  "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright 'read ECONNRESET' on local webserver connection in job 111378425405 (attempt 2); same test passes in sibling jobs 7.4/8.1 chrome and firefox of attempt 2; no code relation (no assertion).",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Playwright 'read ECONNRESET' on local webserver connection in job 111378425405 (attempt 2); same test passes in sibling jobs 7.4/8.1 chrome and firefox of attempt 2; no code relation (no assertion).\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "owner": "local fixer ux-08",
+  "status": "fix-proposed"
  },
  "src/LiveComponent/assets/test/browser/live-component.test.ts › Can filters examples from homepage#e8baf3a0": {
+  "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "owner": "local fixer ux-08",
+  "status": "fix-proposed"
  },
  "src/LiveComponent/assets/test/unit/controller/basic.test.ts › LiveController Basic Tests > creates the Component object#294bc679": {
   "classification_override": "real",
@@ -1092,30 +1102,32 @@
   "status": "fixed"
  },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
-  "cause": "ux-browser-config-no-retries-startup",
+  "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
-  "notes": "page.goto 30 s timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.",
+  "notes": "page.goto 30 s timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
-  "cause": "ux-browser-config-no-retries-startup",
-  "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail",
+  "cause": "ux-map-firefox-goto-load-timeout",
+  "notes": "page.goto 30 s timeout, single 3.x job (job-level slowness); gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render basic map#e8baf3a0": {
+  "board": "ux-08",
   "cause": "ux-browser-config-no-retries-startup",
   "classification_override": "flaky",
-  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts; next commit e850fe5b green",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Playwright startup race on local test server: first test fails ECONNRESET / page.goto target closed within ms, rest of package passes; unrelated PHP/JS change; same as 3.x 2026-12-09 verdicts; next commit e850fe5b green\n2026-12-12: ux-08 fixer: (0ms) + read ECONNRESET = the worker failed to load playwright.config.base.ts, whose getBrowsers() requests the Chrome for Testing API in every process (not server readiness); injected repro 3/3; fix clfer/ux-fork fix-playwright-browsers-resolve-once 71f089559 (resolve once, UX_BROWSERS, GITHUB_ENV); notes repro/playwright-browsers-resolve-once",
+  "owner": "local fixer ux-08",
+  "status": "fix-proposed"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render circles#8db81b86": {
-  "cause": "ux-browser-config-no-retries-startup",
-  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail",
+  "cause": "ux-map-firefox-goto-load-timeout",
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and fit bounds to marker#8db81b86": {
-  "cause": "ux-browser-config-no-retries-startup",
-  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail",
+  "cause": "ux-map-firefox-goto-load-timeout",
+  "notes": "page.goto 30 s timeout, single 3.x job; gate: fail\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers and info windows#256e1e0f": {
@@ -1125,15 +1137,15 @@
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#8db81b86": {
-  "cause": "ux-browser-config-no-retries-startup",
+  "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
-  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.",
+  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86": {
-  "cause": "ux-browser-config-no-retries-startup",
+  "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
-  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.",
+  "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
   "status": "triaged"
  },
  "src/Toolkit/assets/test/browser/examples.spec.ts › flowbite-4/textarea/chatroom-input dark#a4325c4d": {
@@ -1959,9 +1971,9 @@
   "notes": "2026-12-10: triage 2026-12-10: new sidebar interaction spec added by dbc974b3: Escape does not hide the mobile sheet (toBeHidden, both attempts, job 109552940630); next run cancelled; the PR own new test"
  },
  "src/Translator/assets/test/browser/translator.test.ts › Can translate message with parameter#e26cb916": {
-  "cause": "ux-browser-config-no-retries-startup",
+  "cause": "ux-browser-firefox-target-closed",
   "classification_override": "flaky",
-  "notes": "2026-12-09: triage 2026-12-09: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardown), no assertion involved.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardo",
+  "notes": "2026-12-09: triage 2026-12-09: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardown), no assertion involved.\n2026-12-10: triage 2026-12-10: reused 2026-12-09 verdict: Playwright page.goto http://localhost:9876 \"Target page, context or browser has been closed\" (firefox-latest, 3.x 06803d9c90); 7 other tests of the package passed; chrome-lowest job of same run failed too (same commit, different test class of failure: browser/server teardo\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (failed mid-run in page.goto, Target page closed, firefox-latest); moved to cause ux-browser-firefox-target-closed",
   "status": "triaged"
  },
  "src/Turbo/assets/test/browser/turbo.test.ts › Turbo Broadcast — create, update and remove an entity via Mercure#b860a652": {
