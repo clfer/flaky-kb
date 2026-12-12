@@ -22,7 +22,7 @@ slice, so its best of 3 is a run that was not preempted. The 16 times longer inp
 slice, so each of its 3 runs also waits while the other processes use the CPU. The wall-clock ratio, ~20 on an idle
 machine (16 plus cache effects), then grows with the number of processes sharing the CPU: x3 with 3 processes on one
 CPU. It is not noise on the tiny input: the long measurement is stretched systematically, which is why the CI misses
-are by 1-5% most of the time (and 3x once, on the job where both classes failed).
+are by 0.1-5% on push runs and up to 36% on PR runs (and 3x once, on the job where both classes failed).
 Fingerprint in the job logs: the CI values give ~0.46 ms for the short input and ~30 ms for the long one, while the
 same machine class parses the long one in ~10 ms when idle.
 
