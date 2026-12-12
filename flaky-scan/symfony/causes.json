@@ -218,7 +218,7 @@
   "title": "Kmip StreamTransportTest 10 ms deadline vs 20 ms chunk delay is a wall-clock race"
  },
  "lock-flock-waiter-removed-file": {
-  "board": "",
+  "board": "fix-45",
   "evidence": [
    "job 114879002675 sha af19922a6 and 114889084219 sha f723f7a9d (8.2, same day): false is identical to \"acquired\\n\"",
    "job 111663669526 sha d9c07f568 / 111673411903: false is identical to \"released\\n\"",
@@ -227,6 +227,7 @@
   ],
   "fix_idea": "Pass descriptor 2 to proc_open and include the child stderr in the assertion message to pin the failure, replace the 100 ms sleep by a child signal that it is blocked in flock, and raise the 10 s stream timeout on Windows.",
   "mechanism": "The waiter child (flock_waiter.php, started by proc_open, \"waiting\" then waitAndSave) returns no \"acquired\"/\"released\" line (fgets false) on the loaded Windows runner; the test only sleeps a fixed 100 ms for the waiters to block and the child stderr is not captured, so cause unconfirmed (slow php boot / owner-file race / 10 s stream timeout)",
+  "ticket": "",
   "title": "FlockStoreRemoveOnReleaseTest waiter child gets no lock on Windows"
  },
  "lock-keynormalizer-lifetime-delta": {
