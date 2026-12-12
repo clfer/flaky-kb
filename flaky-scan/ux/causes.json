@@ -1,16 +1,24 @@
 {
  "ux-browser-config-no-retries-startup": {
+  "board": "ux-08",
+  "evidence": [
+   "6 entries, chrome and firefox, one of two workers, 0ms + read ECONNRESET: jobs 105210077325 (Dropzone), 108391660201 (Leaflet basic map), 111378425405 (Inspector), 128661017158 (Autocomplete dynamic-form + LiveComponent), 99664859199 (Chartjs, log expired)",
+   "Injected repro (ux-08): CONNECT proxy resetting the 2nd+ HTTPS connection, 2 probe tests, 2 workers: unfixed 3/3 runs fail one worker's test with (0ms) Error: read ECONNRESET; fixed: 1 request per run, or none with UX_BROWSERS from the install step"
+  ],
+  "fix_idea": "Resolve the browsers once (UX_BROWSERS env shared with the workers; written to GITHUB_ENV by the CI install step): ux-08, branch fix-playwright-browsers-resolve-once",
+  "mechanism": "playwright.config.base.ts awaits getBrowsers() (bin/get_browsers.mjs), whose resolveBuildId(STABLE) GETs googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json; Playwright loads the config in the runner and again in each worker, so a reset request fails the worker's first test before it starts: '(0ms)', 'Error: read ECONNRESET', no call log. The triage's server-readiness idea is refuted (server up 2 s before the first test; failures 30 s to 3 min later).",
+  "ticket": "",
+  "title": "symfony/ux browser tests: Playwright config requests the Chrome for Testing API in every worker"
+ },
+ "ux-browser-firefox-target-closed": {
   "board": "",
   "evidence": [
-   "3.x d56583ab81 run 33445910929 chrome-lowest: chartjs read ECONNRESET, only failing job of the run",
-   "3.x 1aad130ec9 run 35223770915 firefox-latest: dropzone placeholder read ECONNRESET (1 failed, 1 passed in package)",
-   "job 111378425405 (attempt 2, debug-autowiring-hints): Inspector activity-drawer read ECONNRESET, sibling jobs pass",
-   "3.x 06803d9c90 translator page.goto localhost:9876 target closed; jobs 115027273027 / 110731096792: leaflet map page.goto 30 s timeout",
-   "playwright.config.base.ts (no retries, baseURL localhost:9876); .github/workflows/browser-tests.yml \"Start E2E app: symfony serve --daemon\" then \"Run browser tests\""
+   "jobs 108444875228 (Autocomplete non-AJAX, 2.4 s, feat-hook-types) and 110587070212 (Translator, 2.1 s, 3.x 06803d9c90); other tests of the run pass; split from ux-browser-config-no-retries-startup by the ux-08 fixer"
   ],
-  "fix_idea": "In playwright.config.base.ts add `retries: process.env.CI ? 1 : 0` (Toolkit config already has it) and add a readiness poll (curl --retry-connrefused on :9876) between \"Start E2E app\" and \"Run browser tests\" in browser-tests.yml.",
-  "mechanism": "playwright.config.base.ts defines no retries/webServer; the workflow starts the e2e app with `symfony serve --daemon` and runs tests at once, so the first request of a package can hit ECONNRESET / closed target (or a 30 s page.goto timeout on a cold server) and fails with no retry.",
-  "title": "symfony/ux browser tests: shared Playwright config has no retries, e2e server started without readiness wait"
+  "fix_idea": "None yet: the Playwright report artifact (7-day retention) of the next failure may show the browser log; a CI retry would only hide it",
+  "mechanism": "page.goto fails with 'Target page, context or browser has been closed' after earlier tests of the same worker passed (firefox-latest only); likely a Firefox crash, no mechanism yet",
+  "ticket": "",
+  "title": "symfony/ux browser tests: Firefox page closed during page.goto mid-run"
  },
  "ux-icons-live-iconify-network": {
   "board": "",
@@ -23,6 +31,16 @@
   "fix_idea": "Serve the Iconify responses from a MockHttpClient/fixture JSON in the Icons TestKernel (http_client mock) for these tests, or retry the remote fetch; keep one separate live smoke test.",
   "mechanism": "Four #[Group(network)] Icons integration tests import icons from the real Iconify API through the kernel HttpClient; a connection reset or idle timeout from the remote fails them.",
   "title": "symfony/ux Icons tests call the live api.iconify.design"
+ },
+ "ux-map-firefox-goto-load-timeout": {
+  "board": "",
+  "evidence": [
+   "jobs 115027273027, 110731096792, 112649244048, 117810671074, 126462961612 (Leaflet), 109552485468 (Google, 40 s); the other Map tests of the same run pass; no chrome occurrence; split from ux-browser-config-no-retries-startup by the ux-08 fixer"
+  ],
+  "fix_idea": "Check the failing run's trace for pending requests; if external, wait for 'domcontentloaded' or serve tiles locally in the e2e app",
+  "mechanism": "page.goto('/ux-map/basic?...') waits for 'load' and times out at 30 s mid-run on firefox-latest only (6 entries, Leaflet and Google); likely the load event waits on external map resources (Leaflet default tiles from tile.openstreetmap.org, Google Maps API); not reproduced",
+  "ticket": "",
+  "title": "symfony/ux Map browser tests: page.goto load timeout (30 s) on firefox-latest"
  },
  "ux-shadcn-dropdown-focus-after-open": {
   "board": "",
