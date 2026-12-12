@@ -1,0 +1,98 @@
+{
+ "base_branch": "master",
+ "candidate_min_branches": 2,
+ "events": [
+  "pull_request",
+  "push",
+  "workflow_dispatch"
+ ],
+ "maintained_branches": [
+  "master",
+  "6.x"
+ ],
+ "note": "vimeo/psalm first scan (local session, 2026-12-12): workflows ci.yml (Linux, PHP 8.2-8.6 x 8 chunks) and windows-ci.yml (12 chunks), window 2026-09-13..2026-12-12, path A (gh, full logs). Tests run with ParaTest (--max-batch-size=1, --colors=always), one testsuite per chunk generated from bin/ci/test_times.json, so a test's chunk moves: series_any_job. Merges are applied by bin/ci/apply-queued-changes.php, which dispatches the workflows (event workflow_dispatch) instead of a push. Push runs in the window: master and 6.x. The runs API caps a listing at 1000 results: the failed-run collect ran in 2-week windows and --all-runs in 2-day windows (up to ~1700 PR runs a week, most cancelled by the concurrency group). Tuning 2026-12-12: drop_flaky_patterns 'ordering / leftover state' (testValidCode compares the issues found with assertSame on arrays, so 'two arrays are identical' is a plain assertion failure); failed_step rules for the non-test jobs (phpcs, parallel-lint, autoload, phar).",
+ "out_of_scope_branches": [
+  "5.x",
+  "5.23.x",
+  "5.22.x",
+  "5.21.x",
+  "5.7.x",
+  "4.x",
+  "4.18.x",
+  "4.13.x",
+  "3.x",
+  "2.x",
+  "1.x"
+ ],
+ "parser": {
+  "ci_errors": true,
+  "data_set_in_key": true,
+  "drop_flaky_patterns": [
+   "ordering / leftover state"
+  ],
+  "failed_step": {
+   "rules": [
+    [
+     "vendor/bin/phpcs",
+     "",
+     "setup",
+     "code style (phpcs)"
+    ],
+    [
+     "git ls-files",
+     "",
+     "setup",
+     "PHP syntax (parallel-lint)"
+    ],
+    [
+     "composer dump-autoload",
+     "",
+     "setup",
+     "autoload check"
+    ],
+    [
+     "bin/ci/build-phar.sh",
+     "",
+     "setup",
+     "phar build"
+    ],
+    [
+     "bin/ci/test-phar.sh",
+     "",
+     "setup",
+     "phar test"
+    ],
+    [
+     "",
+     "The runner has received a shutdown signal",
+     "infra",
+     "runner shut down"
+    ]
+   ]
+  },
+  "mass_failure_min_tests": 5,
+  "parsers": [
+   "phpunit",
+   "step",
+   "failed_step",
+   "infra"
+  ],
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority",
+  "series_any_job": true,
+  "test_paths": [
+   [
+    "Psalm\\Tests\\",
+    "tests/"
+   ]
+  ]
+ },
+ "repo": "vimeo/psalm",
+ "since": "2026-09-13",
+ "source": "gh",
+ "until": "2026-12-12",
+ "workflows": [
+  "ci.yml",
+  "windows-ci.yml"
+ ]
+}
