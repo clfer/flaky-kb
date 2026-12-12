@@ -350,7 +350,7 @@
   "title": "Scheduler DebugCommandTest::testExecuteWithSchedule hardcodes the width of the 'Next Run In' column"
  },
  "security-env-unset-before-reboot": {
-  "board": "",
+  "board": "fix-43",
   "evidence": [
    "job 145608094873 (sha 1464090cd6, 8.2 unit 8.5, 2026-12-05): first error EnvNotFoundException RESOURCE_URL via Kernel::initializeContainer from KernelBrowser at AccessTokenTest.php:135, then 221 cascade errors; job 145706007631 (unit 8.6, sha 44e7fa96) same",
    "same sha green on the other jobs and on the surrounding 8.2 pushes",
@@ -359,6 +359,7 @@
   ],
   "fix_idea": "Keep $_ENV[$name] set until the last request of the test (unset in a finally around the whole test, or via a tearDown), so a recompile on reboot still finds it.",
   "mechanism": "testTheEnvVarsOfTheResourceAreResolvedWhenTheContainerIsCompiled sets $_ENV[RESOURCE_URL], boots with createClient, then unsets it in a finally before the two requests; the KernelBrowser reboots the kernel on the second request (AccessTokenTest.php:135) and if the debug container is recompiled then, the compile-time env var is gone ('Environment variable not found: RESOURCE_URL'), the kernel stays half-booted and 222 later SecurityBundle tests fail with 'Booting the kernel before calling createClient() is not supported'.",
+  "ticket": "",
   "title": "AccessTokenTest env-var resource test unsets $_ENV before the kernel can be rebooted"
  },
  "semaphore-keynormalizer-lifetime-delta": {
