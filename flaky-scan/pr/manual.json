@@ -7848,8 +7848,9 @@
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes",
+  "owner": "local fixer-fix-44",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testDeleteReleasesTheResourceWhenLockIsLost#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
@@ -7865,15 +7866,17 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes",
+  "owner": "local fixer-fix-44",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testNativePreparedStatements#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes",
+  "owner": "local fixer-fix-44",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testPutOffExpirationWhenLockIsLost#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
@@ -7889,8 +7892,9 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes",
+  "owner": "local fixer-fix-44",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testResourcesDifferingOnlyByCase#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
@@ -7906,15 +7910,17 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: MySQL advisory-lock leftover (GET_LOCK on sha256(foo) freed only when MySQL ends previous session): MysqlStoreTest on 3 unrelated PRs (security-cache, cache-pool, mailer); same mechanism as the 12-10 decision for DoctrineDbalMysqlStoreTest#18d60d28; single tests, neighbours green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: MySQL advisory-lock leftover (GET_LOCK on sha256(foo) freed only when MySQL ends previous session): MysqlStoreTest on 3 unrelated PRs (security-cache, cache-pool, mailer); same mechanism as the 12-10 decision for DoctrineDbalMysqlStoreTest#18d60d28; single tests, neighbours green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes",
+  "owner": "local fixer-fix-44",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\MysqlStoreTest::testStringifiedFetches#18d60d28": {
   "cause": "lock-mysql-foo-key-leftover",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session after disconnect; 6 tests failed, 2 in between passed; Mailer-only PR; as DoctrineDbalMysqlStoreTest#18d60d28\n2026-12-10: triage 2026-12-10: Inherits symfony/ decision for DoctrineDbalMysqlStoreTest#18d60d28: leftover GET_LOCK on sha256(foo), freed only when MySQL ends the previous test session; 6 tests failed in job 145404534009 (Mailer-only PR sendly-mailer), 2 between them passed, next runs green.\n2026-12-12: fix-44 (cause lock-mysql-foo-key-leftover): branch fix-lock-mysql-foo-key-leftover on 8.2 (151865eb8da), each test locks a resource named after itself (__METHOD__; the case test its lower/upper-cased name) instead of the shared \"foo\" whose GET_LOCK outlives the test until MySQL ends the closed session; injected late session end: base fails with the CI message, fixed passes",
+  "owner": "local fixer-fix-44",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testRefreshLock#5872e695": {
   "board": "fix-24",

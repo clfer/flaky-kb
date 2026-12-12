@@ -1,0 +1,50 @@
+diff --git a/src/Symfony/Component/Lock/Store/DoctrineDbalMysqlStore.php b/src/Symfony/Component/Lock/Store/DoctrineDbalMysqlStore.php
+index 678f60f1885..1e1d1aabc14 100644
+--- a/src/Symfony/Component/Lock/Store/DoctrineDbalMysqlStore.php
++++ b/src/Symfony/Component/Lock/Store/DoctrineDbalMysqlStore.php
+@@ -47,6 +47,20 @@ class DoctrineDbalMysqlStore implements BlockingStoreInterface
+     private Connection $conn;
+     private bool $ownsConnection = false;
+ 
++    // INJECTED (repro): the server ends the session of a store dropped at the end of a test only later;
++    // keep the last INJECT_KEEP sessions (default: all) open after the store is gone
++    public static array $injectedLeftovers = [];
++
++    public function __destruct()
++    {
++        if (isset($this->conn)) {
++            self::$injectedLeftovers[] = $this->conn;
++            if ($keep = (int) getenv('INJECT_KEEP')) {
++                self::$injectedLeftovers = \array_slice(self::$injectedLeftovers, -$keep);
++            }
++        }
++    }
++
+     /**
+      * You can either pass an existing database connection a Doctrine DBAL Connection
+      * or a URL that will be used to connect to the database.
+diff --git a/src/Symfony/Component/Lock/Store/MysqlStore.php b/src/Symfony/Component/Lock/Store/MysqlStore.php
+index c19e0a408d9..c89ef7522aa 100644
+--- a/src/Symfony/Component/Lock/Store/MysqlStore.php
++++ b/src/Symfony/Component/Lock/Store/MysqlStore.php
+@@ -50,6 +50,20 @@ class MysqlStore implements BlockingStoreInterface
+ 
+     private \PDOStatement $deleteStmt;
+ 
++    // INJECTED (repro): the server ends the session of a store dropped at the end of a test only later;
++    // keep the last INJECT_KEEP sessions (default: all) open after the store is gone
++    public static array $injectedLeftovers = [];
++
++    public function __destruct()
++    {
++        if (isset($this->conn)) {
++            self::$injectedLeftovers[] = $this->conn;
++            if ($keep = (int) getenv('INJECT_KEEP')) {
++                self::$injectedLeftovers = \array_slice(self::$injectedLeftovers, -$keep);
++            }
++        }
++    }
++
+     /**
+      * You can either pass an existing database connection as PDO instance or
+      * a DSN string that will be used to lazy-connect to the database when the
