@@ -51,7 +51,20 @@ measurements 16 times (new data provider argument `$repeat`), so that they too l
 only the 16-parse change they still failed 25-37% of tight-loop trials under 3 busy loops (original: 25%), and 0/100
 with the repetition. No assertion removed; the bound per short parse is unchanged (64x); `assertCount()` unchanged.
 
-Results: see the board note of fix-46 (filled at the end of the fix).
+Results (PHP 8.4.28, sf-php84, laptop with 4 CPUs):
+- Fixed tests under contention (`contended.sh`, 30 runs each): HttpHeaderParserTest (7.4, e0949a5509a) and
+  JsonLinksetParserTest (8.2, f3b5de3a5ff): 0, 3 and 6 busy loops, 30/30 pass each.
+- Intermediate version without the x16 repetition: `parameters` failed 2/140 phpunit runs at 3 busy loops, and
+  25-37/100 tight-loop trials, as the original did (25-153 out of 100-200); with it, 0/100.
+- Mutation (pre-a6a2c6ae7c9 `HttpHeaderParser.php`: `withLink()` per link, `withRel()`/`withAttribute()` per item):
+  the fixed HttpHeaderParserTest fails both data sets 3/3 (`links` ~5x over the bound, `parameters` ~4.2x), ~50 s per
+  run. Same mutation written into `JsonLinksetParser.php` (`withLink()` per target, `withAttribute()` per attribute):
+  the fixed JsonLinksetParserTest fails both data sets (2 runs captured; `targets` ~5x, `attributes` ~4.5x).
+- WebLink suite: 7.4 36 tests OK, 8.2 140 tests OK. The 7.4 commit merges into 8.3 and the 8.2 branch without a
+  WebLink conflict.
+
+Pitfall: a mutation swapped into a worktree while a contention loop runs on the same worktree spoils that loop; run
+them one after the other.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Failed asserting that N is less than M.` in WebLink `testParseTimeGrowsLinearly`
