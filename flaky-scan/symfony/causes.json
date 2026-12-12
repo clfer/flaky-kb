@@ -251,7 +251,7 @@
   "title": "LockTest::testExpiration(+StoreInterface) data set uses a 0.1 s lifetime that must not be expired"
  },
  "lock-mysql-foo-key-leftover": {
-  "board": "",
+  "board": "fix-44",
   "evidence": [
    "job 100148566688 sha 81fb59ecb (8.2): DoctrineDbalMysqlStoreTest 5 tests after testOtherConnConflictException: LockConflictedException \"Lock already acquired by other connection.\"",
    "job 145404534009 sha 04f0101f6 (PR sendly-mailer): 6 MysqlStoreTest tests fail, 2 between them pass",
@@ -260,6 +260,7 @@
   ],
   "fix_idea": "In both test classes replace new Key('foo') by a per-test key (new Key(__METHOD__), keeping the lower/upper case pair derived from it) and/or delete()/close the store in a finally so no lock survives into the next test.",
   "mechanism": "Many tests do new Key(\"foo\") and never release it; MySQL releases a GET_LOCK only after it notices the client disconnect, so the next test on the same server (sha256(\"foo\") lock name, global to the server) gets LockConflictedException; 3-6 consecutive tests fail then one passes",
+  "ticket": "",
   "title": "MysqlStoreTest/DoctrineDbalMysqlStoreTest reuse the literal key \"foo\" whose GET_LOCK outlives the test"
  },
  "messenger-ampsql-listing-leftover-rows": {
