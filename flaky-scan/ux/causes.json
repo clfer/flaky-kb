@@ -1,6 +1,6 @@
 {
  "ux-browser-config-no-retries-startup": {
-  "board": "",
+  "board": "ux-08",
   "evidence": [
    "3.x d56583ab81 run 33445910929 chrome-lowest: chartjs read ECONNRESET, only failing job of the run",
    "3.x 1aad130ec9 run 35223770915 firefox-latest: dropzone placeholder read ECONNRESET (1 failed, 1 passed in package)",
@@ -10,6 +10,7 @@
   ],
   "fix_idea": "In playwright.config.base.ts add `retries: process.env.CI ? 1 : 0` (Toolkit config already has it) and add a readiness poll (curl --retry-connrefused on :9876) between \"Start E2E app\" and \"Run browser tests\" in browser-tests.yml.",
   "mechanism": "playwright.config.base.ts defines no retries/webServer; the workflow starts the e2e app with `symfony serve --daemon` and runs tests at once, so the first request of a package can hit ECONNRESET / closed target (or a 30 s page.goto timeout on a cold server) and fails with no retry.",
+  "ticket": "",
   "title": "symfony/ux browser tests: shared Playwright config has no retries, e2e server started without readiness wait"
  },
  "ux-icons-live-iconify-network": {
