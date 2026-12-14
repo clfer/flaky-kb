@@ -155,7 +155,7 @@ Prices: claude-api skill, `shared/prompt-caching.md` (cached 2026-11-03; check t
 - **Rules:**
   1. Don't `send_message` to, or fire a scheduled task into, a session idle for more than 55 min unless it must act now. Batch what can wait into the next message that is needed anyway.
   2. **Results only.** Coordinator and fixer replies and reports: verdict, branch, board stage, blocker. At most 5 lines; no recap, no narration, no list of items others own.
-  3. **Keep tool output out of the context:** send phpunit, composer, Docker and CI log output to a file, then `tail`/`grep` it. Never read a whole `out/BACKLOG.md` or `failures.jsonl`.
+  3. **Keep tool output out of the context:** send phpunit, composer, Docker and CI log output to a file, then `tail`/`grep` it. Never read a whole `out/BACKLOG.md` or `failures.jsonl`: `flaky_scan.py --dir <dir> seen --key/--run/--job [--occurrences N]` answers from them.
   4. **Scheduled check-ins.** Test on 2026-11-29 (one-shot task, `create_new_session_on_fire`, a fork environment): the fresh session had **no repos checked out** (the environment's saved repositories aren't cloned), **no `mcp__github__*` tools** (`create_trigger` refuses `connectors` for this organization) and no `create_trigger`; it had the board (Artifact, ArtifactData), `Agent` and `SendMessage`. Cost of the cold check: $0.29, ~60k context. So:
      - read-only checks (board, PR state through `gh api -X GET search/issues`) → a fresh session per fire, with a standalone brief;
      - board PR stages → `/flaky-kb-board-refresh` on demand (section 0, Live status board), not a scheduled task;

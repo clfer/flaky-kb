@@ -398,6 +398,78 @@ def load_ledger(args):
     return {r["run_id"]: r for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())}
 
 
+RUN_FIELDS = ("branch", "workflow", "event", "sha", "date", "base")
+JOB_FIELDS = ("job_id", "run_id", "job")
+FAILURE_HEAD = ("key", "sig", "kind", "section", "component")
+UNKNOWN_RUN_VALUES = (None, "", "?")
+
+
+def load_failures(args):
+    """failures.jsonl as one record per (failure, job). A failure line (it has "jobs") gives one record per job id:
+    its own fields, the job's line and the run's fields from runs.jsonl; the records come sorted as parse sorts
+    them. A line with a key and no "jobs" is a whole record already (the layout before 2026-12-14)."""
+    path = p(args, "failures.jsonl")
+    if not os.path.exists(path):
+        return []
+    whole, failures, jobs = [], {}, {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            o = json.loads(line)
+            if "jobs" in o:
+                ids = o.pop("jobs")
+                failures.setdefault(json.dumps(o, sort_keys=True), (o, set()))[1].update(ids)
+            elif "key" in o:
+                whole.append(o)
+            elif jobs.setdefault(o["job_id"], o) != o:
+                sys.exit(f"{path}: two different lines for job {o['job_id']}")
+    if not failures:
+        return whole
+    ledger, runs, recs = load_ledger(args), {}, whole
+    for fields, ids in failures.values():
+        for jid in ids:
+            job = jobs.get(jid)
+            if job is None:
+                sys.exit(f"{path}: {fields['key']}#{fields['sig']} names job {jid}, which has no job line")
+            rid = job["run_id"]
+            if rid not in runs:
+                row = ledger.get(rid)
+                if row is None:
+                    sys.exit(f"{path}: job {jid} is of run {rid}, which runs.jsonl does not list "
+                             "(the two files go together)")
+                runs[rid] = {k: row[k] for k in RUN_FIELDS if k in row and (k != "base" or row[k])}
+            recs.append({**job, **runs[rid], **fields})
+    recs.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
+    return recs
+
+
+def write_failures(args, recs):
+    """Write failures.jsonl from one record per (failure, job): a line per distinct failure (key, sig, kind,
+    section, component, excerpt) with the ids of its jobs last, then a line per job. The run fields are left to
+    runs.jsonl, written first (write_ledger); a record that knows a run field value runs.jsonl does not hold
+    stops the write."""
+    path = p(args, "failures.jsonl")
+    ledger, jobs, failures = load_ledger(args), {}, {}
+    for r in recs:
+        row = ledger.get(r["run_id"], {})
+        for k in RUN_FIELDS:
+            if r.get(k) not in UNKNOWN_RUN_VALUES and r[k] != row.get(k):
+                sys.exit(f"{path}: job {r['job_id']} has {k} {r[k]!r}, runs.jsonl has {row.get(k)!r} for run "
+                         f"{r['run_id']}: not written")
+        job = {k: r[k] for k in JOB_FIELDS}
+        if jobs.setdefault(r["job_id"], job) != job:
+            sys.exit(f"{path}: job {r['job_id']} has two runs or two names ({jobs[r['job_id']]} and {job}): not written")
+        rest = {k: v for k, v in r.items() if k not in RUN_FIELDS and k not in JOB_FIELDS}
+        fields = {**{k: rest.pop(k) for k in FAILURE_HEAD if k in rest}, **{k: rest[k] for k in sorted(rest)}}
+        failures.setdefault(json.dumps(fields, ensure_ascii=False), (fields, set()))[1].add(r["job_id"])
+    with open(path, "w", encoding="utf-8") as f:
+        for text, (fields, ids) in sorted(failures.items(), key=lambda kv: (kv[1][0]["key"], kv[1][0]["sig"], kv[0])):
+            f.write(json.dumps({**fields, "jobs": sorted(ids)}, ensure_ascii=False) + "\n")
+        for jid in sorted(jobs):
+            f.write(json.dumps(jobs[jid], ensure_ascii=False) + "\n")
+
+
 def short_job(name):
     return name.replace("Unit Tests ", "unit ").strip()
 
@@ -1415,8 +1487,7 @@ def cmd_parse(args):
     # records of jobs whose log is not in this cache (older scans, other agents) are kept, and so are the
     # attributed records of a cached job that now parses as UNATTRIBUTED only (a shorter, tail-only log);
     # strict keeps the latter only where the job's metadata says the cached log is a tail
-    old_path = p(args, "failures.jsonl")
-    old = [json.loads(l) for l in open(old_path, encoding="utf-8") if l.strip()] if os.path.exists(old_path) else []
+    old = load_failures(args)
     resolve_cut_names(args, out, old)
     if old:
         new_kinds = {}
@@ -1432,10 +1503,8 @@ def cmd_parse(args):
         r["sig"] = sig_of(r["kind"], r.get("excerpt", ""))
         r.pop("raw", None)  # the matched log line; dropped 2026-12-03 (unused, 8 of pr's 47 MB)
     out.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
-    with open(old_path, "w", encoding="utf-8") as f:
-        for r in out:
-            f.write(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n")
     write_ledger(args, out, strict)
+    write_failures(args, out)
     args.reparsed = reparsed
     print(f"{len(out)} failure records ({len(cached_jobs)} jobs in cache, {reparsed} parsed, "
           f"{len(cached_jobs) - reparsed} from cache/parse)", file=sys.stderr)
@@ -1778,7 +1847,7 @@ def save_manual(args, backlog):
 
 def cmd_classify(args):
     """failures.jsonl + manual.json -> out/backlog.json (+ manual.json: regressed status). No previous backlog is read."""
-    recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
+    recs = load_failures(args)
     manual = jload(p(args, "manual.json"), {}) or {}
     git = Git(args.repo) if getattr(args, "repo", None) else None
     groups = {}
@@ -2137,7 +2206,7 @@ def ordered_map(fn, items, workers):
 
 def cmd_resolve(args):
     """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none (--full-logs: full log always)."""
-    recs = [json.loads(l) for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()]
+    recs = load_failures(args)
     meta_by_job = {r["job_id"]: r for r in recs}
     jobs = sorted({r["job_id"] for r in recs if r["kind"] == "unattributed"} | set(args.jobs or []))
     urls = jload(args.log_urls, {}) if args.log_urls else {}
@@ -2376,6 +2445,9 @@ def cmd_seen(args):
         print(f"signature {sig_of('test', args.excerpt)}: never seen")
     for e in hits:
         print(entry_line(e))
+        latest = sorted(e["occurrences"], key=lambda o: (o["date"], o["run_id"], o["job_id"]))[-args.occurrences:]
+        for o in latest if args.occurrences else ():
+            print(f"  {o['date']} {o['branch']} {o['sha'][:10]} run {o['run_id']} job {o['job_id']} {o['job']}")
     if not (args.run or args.job or args.excerpt is not None or args.key):
         sys.exit("give --run, --job, --excerpt and/or --key")
 
@@ -3427,8 +3499,10 @@ def rebuild_diff(src, from_cache=False):
     import shutil
     import tempfile
 
-    def lines(path):
-        return {l.strip() for l in open(path, encoding="utf-8") if l.strip()} if os.path.exists(path) else set()
+    def lines(dir_, name):
+        ns_ = argparse.Namespace(dir=dir_)
+        rows = load_failures(ns_) if name == "failures.jsonl" else load_ledger(ns_).values()
+        return {json.dumps(r, sort_keys=True, ensure_ascii=False) for r in rows}
     with tempfile.TemporaryDirectory() as root:
         tmp = os.path.join(root, os.path.basename(os.path.normpath(src)))
         os.makedirs(tmp)
@@ -3450,7 +3524,7 @@ def rebuild_diff(src, from_cache=False):
         files = []
         for name, label in (("failures.jsonl", lambda r: f"job {r['job_id']} {r['key']}#{r['sig']}"),
                             ("runs.jsonl", lambda r: f"run {r['run_id']}")) if from_cache else ():
-            was, now = lines(os.path.join(src, name)), lines(os.path.join(tmp, name))
+            was, now = lines(src, name), lines(tmp, name)
             files += sorted(f"{name} {side}: {label(json.loads(l))}"
                             for side, only in (("committed only", was - now), ("rebuilt only", now - was)) for l in only)
     old = jload(os.path.join(src, "out", "backlog.json"), {}) or {}
@@ -3470,7 +3544,7 @@ def cmd_rebuild_check(args):
         raise SystemExit(f"rebuild-check {args.dir}: missing {', '.join(missing)}")
     scope = ""
     if args.from_cache:
-        jobs = {json.loads(l)["job_id"] for l in open(p(args, "failures.jsonl"), encoding="utf-8") if l.strip()}
+        jobs = {r["job_id"] for r in load_failures(args)}
         tails = {j for j in jobs if (jload(p(args, "cache", "jobs", f"{j}.json"), {}) or {}).get("truncated")}
         checked = {j for j in jobs if log_file(args, j)} - tails
         if not checked:
@@ -3569,8 +3643,7 @@ def cmd_selftest(args):
         with open(os.path.join(fx, "cache", "logs", "71.log"), "w", encoding="utf-8") as f:
             f.write("tail only\n")
         cmd_parse(ns)
-        carried = sorted((r["job_id"], r["key"]) for r in
-                         (json.loads(l) for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8")))
+        carried = sorted((r["job_id"], r["key"]) for r in load_failures(ns))
     # rebuild-check --from-cache: a rule that stops matching leaves failures.jsonl as it is (parse keeps the old
     # records), so only the strict parse shows it. Job 11 is not cached and job 91 is a truncated log: both keep
     # their record. Run 999 and job 82 of run 8 are in runs.jsonl with no record and no log.
@@ -3605,8 +3678,7 @@ def cmd_selftest(args):
         # parse --strict applies the retraction to both files, and still keeps jobs 11 and 91
         cmd_parse(argparse.Namespace(dir=fx, repo=None, strict=True))
         cmd_classify(ns)
-        strict_recs = sorted((r["job_id"], r["key"]) for r in
-                             (json.loads(l) for l in open(os.path.join(fx, "failures.jsonl"), encoding="utf-8")))
+        strict_recs = sorted((r["job_id"], r["key"]) for r in load_failures(ns))
         strict_left = rebuild_diff(fx, from_cache=True)
     strict_want = [(11, "A::t"), (81, "UNATTRIBUTED Unit (8.4)"), (91, "D::t")]
     cases = dict(cases, parse_strict=None)
@@ -3624,6 +3696,65 @@ def cmd_selftest(args):
         failed.append("rebuild_check_from_cache")
         print(f"FAIL rebuild_check_from_cache: identical {fc_same}, stale row {fc_row}, rule gone without the cache "
               f"{fc_plain}, rule gone from the cache {fc_lost}", file=sys.stderr)
+    # failures.jsonl: a line per distinct failure and a line per job give back the records parse was given
+    lay = {}
+    with tempfile.TemporaryDirectory() as fx:
+        ns = argparse.Namespace(dir=fx, repo=None)
+        path = os.path.join(fx, "failures.jsonl")
+        jdump(os.path.join(fx, "scan.json"), {})
+
+        def put(lines, mode="w"):
+            with open(path, mode, encoding="utf-8") as f:
+                f.writelines(json.dumps(o) + "\n" for o in lines)
+
+        def stops(fn):
+            try:
+                fn(ns)
+            except SystemExit:
+                return True
+            return False
+
+        def dumped(recs):
+            return sorted(json.dumps(r, sort_keys=True) for r in recs)
+        given = [rec(11, "A::t", "boom"), rec(21, "A::t", "boom"), dict(rec(31, "A::t", "boom"), component="src/Y"),
+                 rec(11, "B::t", "bang")]
+        put(given)
+        cmd_parse(ns)
+        with open(path, encoding="utf-8") as f:
+            written = [json.loads(l) for l in f]
+        lay["the records come back, run fields included"] = dumped(load_failures(ns)) == dumped(
+            dict(r, sig=sig_of("test", r["excerpt"])) for r in given)
+        lay["a line per distinct failure, then a line per job, no run field"] = (
+            [o.get("jobs") for o in written] == [[11, 21], [31], [11], None, None, None]
+            and [o["job_id"] for o in written[3:]] == [11, 21, 31] and not any(k in o for o in written for k in RUN_FIELDS))
+        import contextlib
+        import io
+        shown = io.StringIO()
+        with contextlib.redirect_stdout(shown):
+            cmd_seen(argparse.Namespace(dir=fx, run=None, job=None, excerpt=None, key="^A::t$", occurrences=2))
+        lay["seen --occurrences lists the latest ones"] = [l for l in shown.getvalue().splitlines() if l[:2] == "  "] == [
+            "  2026-11-04 7.4 sha2 run 2 job 21 Unit (8.4)", "  2026-11-05 7.4 sha3 run 3 job 31 Unit (8.4)"]
+        put([dict(written[0], jobs=[11, 31])], "a")  # the other side of a merge: same failure, another job
+        cmd_parse(ns)
+        with open(path, encoding="utf-8") as f:
+            lay["the lines of both sides of a merge are joined"] = json.loads(f.readline())["jobs"] == [11, 21, 31]
+        put([dict(rec(11, "A::t", "boom"), branch="?", date="")])
+        cmd_parse(ns)
+        lay["a record with unknown run fields takes those of runs.jsonl"] = [
+            (r["branch"], r["date"]) for r in load_failures(ns)] == [("7.4", "2026-11-03")]
+        put([dict(rec(11, "A::t", "boom"), branch="8.0")])
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        with open(path, encoding="utf-8") as f:
+            lay["a record that contradicts runs.jsonl stops the write"] = stops(cmd_parse) and f.read() == text
+        put([dict(written[0], jobs=[11, 51])])
+        lay["a job with no job line stops the load"] = stops(load_failures)
+        put([written[0], written[3], {"job_id": 21, "run_id": 9, "job": "Unit (8.4)"}])
+        lay["a job of a run that runs.jsonl lacks stops the load"] = stops(load_failures)
+    cases = dict(cases, failures_layout=None)
+    if not all(lay.values()):
+        failed.append("failures_layout")
+        print(f"FAIL failures_layout: {[k for k, v in lay.items() if not v]}", file=sys.stderr)
     # manual.json: annotate -> manual.json -> classify without out/
     with tempfile.TemporaryDirectory() as fx:
         with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
@@ -5101,6 +5232,8 @@ def main():
     se.add_argument("--job", type=int)
     se.add_argument("--excerpt", help="first error line; matched by signature")
     se.add_argument("--key", help="regex on the test key")
+    se.add_argument("--occurrences", type=int, default=0, metavar="N",
+                    help="also print the N latest occurrences of each hit: date, branch, sha, run, job")
     bf = sub.add_parser("backfill", help="fixed_by from 'fixed by #NNNN' notes (git log in an upstream clone)")
     bf.add_argument("--repo", required=True)
     bf.add_argument("--remote", default="origin")
