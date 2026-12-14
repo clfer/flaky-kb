@@ -2288,6 +2288,24 @@ def archive_dest(month, dest_dir):
     return dest_dir
 
 
+def archive_path(args, month, dest_dir):
+    return os.path.join(os.path.realpath(dest_dir), f"{os.path.basename(os.path.normpath(args.dir))}-logs-{month}.tar.xz")
+
+
+def archived_members(path):
+    """{member name: bytes} of an existing month archive ({} when there is none), or exit when it is damaged: it is
+    never replaced then, since it may hold logs that can no longer be fetched."""
+    import lzma
+    import tarfile
+    if not os.path.exists(path):
+        return {}
+    try:
+        with tarfile.open(path) as old:
+            return {m.name: old.extractfile(m).read() for m in old.getmembers() if m.isfile()}
+    except (tarfile.TarError, EOFError, lzma.LZMAError, OSError) as e:
+        sys.exit(f"archive: {path} is damaged ({e}): repair or move it by hand; it is not replaced")
+
+
 def archive_logs(args, month, dest_dir):
     """The cached logs (decompressed) and job metas of the jobs whose run was created in `month` -> one
     <dest_dir>/<state dir>-logs-<month>.tar.xz, outside any git work tree. An existing archive of that month is
@@ -2306,15 +2324,12 @@ def archive_logs(args, month, dest_dir):
             continue
         cached[f"jobs/{job['id']}.json"] = open(meta_path, "rb").read()
         cached[f"logs/{job['id']}.log"] = read_log(args, job["id"]).encode("utf-8")
-    path = os.path.join(dest_dir, f"{os.path.basename(os.path.normpath(args.dir))}-logs-{month}.tar.xz")
+    path = archive_path(args, month, dest_dir)
     if not cached:
         print(f"archive: no cached log of a run created in {month}"
               + (f"; {path} left as it is" if os.path.exists(path) else ""), file=sys.stderr)
         return None
-    members = {}
-    if os.path.exists(path):
-        with tarfile.open(path) as old:  # a damaged archive stops here, before anything is replaced
-            members = {m.name: old.extractfile(m).read() for m in old.getmembers() if m.isfile()}
+    members = archived_members(path)
     kept = sum(1 for n in members if n.startswith("logs/") and n not in cached)
     members.update(cached)
     order = lambda n: (int(re.sub(r"\D", "", n) or 0), n.startswith("logs/"), n)  # per job: meta, then log
@@ -3692,6 +3707,7 @@ def cmd_scan(args):
         sys.exit("scan: --archive-month and --archive-dir go together")
     if args.archive_month:
         archive_dest(args.archive_month, args.archive_dir)  # before the scan, not after an hour of it
+        archived_members(archive_path(args, args.archive_month, args.archive_dir))
     if args.until < prev:
         sys.exit(f"scan: --until {args.until} is before the start {prev}")
     overlap = str(dt.date.fromisoformat(prev) - dt.timedelta(days=args.overlap)) if scan.get("until") else prev
@@ -5729,6 +5745,21 @@ def cmd_selftest(args):
             except SystemExit:
                 pass
             sc["an archive dir in a git work tree stops the scan before collect"] = calls == []
+            with tempfile.TemporaryDirectory() as arch_dir:
+                bad = os.path.join(arch_dir, f"{os.path.basename(fx)}-logs-2026-11.tar.xz")
+                with open(bad, "wb") as f:
+                    f.write(b"not an archive")
+                stop = None
+                try:
+                    cmd_scan(argparse.Namespace(**{**vars(sn), "until": "2026-11-30", "archive_month": "2026-11",
+                                                   "archive_dir": arch_dir}))
+                except SystemExit as e:
+                    stop = e
+                except Exception as e:  # a traceback is what this case guards against
+                    stop = e
+                sc["a damaged month archive stops the scan before collect, with a message"] = (
+                    calls == [] and isinstance(stop, SystemExit) and "damaged" in str(stop)
+                    and open(bad, "rb").read() == b"not an archive")
         finally:
             globals().update(saved)
     with tempfile.TemporaryDirectory() as fx:
