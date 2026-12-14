@@ -1,8 +1,9 @@
-# failures.jsonl storage: why every record is kept, and how to keep less (2026-12-12)
+# failures.jsonl storage: why every record is kept, and how it is written (2026-12-12, layout built 2026-12-14)
 
-Study for the psalm/ first scan, whose `failures.jsonl` (90.7 MB, 164,352 records) is too large to commit.
-Code references are to `flaky_scan.py` at 2fb71a3f (`claude/clfer-local`). Every figure below was measured on copies
-of the state dirs in a scratch dir. Nothing in a state dir and no method file was changed.
+Study for the psalm/ first scan, whose `failures.jsonl` (90.7 MB, 164,352 records) is too large to commit, weighing
+three things: keeping every failure, the size of the repository, and what a session spends to use the data.
+Line numbers are those of `flaky_scan.py` at 2fb71a3f (`claude/clfer-local`), before the layout change. Every figure
+was measured on copies of the state dirs in a scratch dir.
 
 ## Summary
 
@@ -11,15 +12,20 @@ of the state dirs in a scratch dir. Nothing in a state dir and no method file wa
   history for good.
 - Most of the size is repetition, not information. Each record repeats its run fields (equal to `runs.jsonl` in
   every dir, one stale symfony record aside), its key, kind, section, component and excerpt (constant within an entry
-  in 99% of entries). A lossless layout with one line per `key#sig` and job ids gives **psalm 90.7 → 14.1 MB, pr
-  40.8 → 8.0 MB, symfony 9.1 → 1.5 MB**. It is plain sorted text, and it round-trips byte for byte to today's records
-  on 9 of the 10 dirs; on symfony/ it corrects one record whose run fields are stale (`?`).
+  in 99% of entries). The layout now written (section 3B) holds each failure once, with the ids of its jobs: **pr
+  40.8 → 8.9 MB, symfony 9.1 → 1.7 MB**, psalm about 14 MB (prototype figure: its file is not on this machine). It
+  is plain sorted text and gives back the same records byte for byte on the nine committed dirs; on symfony/ it
+  corrects one record whose run fields were stale (`?`).
+- It also costs less to use (section 3H): a `grep` of one entry returns a median 423 bytes on pr, against 1,258
+  before, and at most 14 kB against 168 kB. Its lines name jobs by id only, so `seen --occurrences` prints the
+  branch, commit and date of an entry's latest occurrences.
 - Keeping only a verdict for real entries saves almost nothing over that: a verdict-only line per real entry is 10.9
   MB on psalm, because the 32,413 keys dominate. It also loses re-classification and `seen`.
 - `data_set_in_key: false` on psalm is lossy in both directions: 32 of the 83 flaky methods disappear, 28 method
   signatures become false flaky, and 588 signatures vanish. It is also bigger than the lossless layout (26.6 MB).
-- **Recommendation:** switch `failures.jsonl` to the lossless per-entry layout (method change, patch to the user),
-  keep `data_set_in_key: true` for psalm, and keep every real record. Then commit psalm/ (about 14 MB).
+- **State:** `flaky_scan.py` writes the layout of section 3B and still reads the old one; the nine committed dirs
+  are rewritten. psalm keeps `data_set_in_key: true` and every real record; its `failures.jsonl` is still to be
+  rewritten and committed from the machine that holds it (section 4).
 
 ## 0. Why the full list is kept
 
@@ -107,14 +113,14 @@ The only place where `false` would be right is psalm's mass breakage (one PR, hu
 
 Baseline sizes (`failures.jsonl` as committed or, for psalm, as parsed):
 
-| dir | records | v1 (today) | v1 gzip | B: lossless per-entry layout | B gzip |
+| dir | records | v1 (one line per record) | v1 gzip | B as written (section 3B) | B prototype with `var`, gzip |
 |---|---|---|---|---|---|
-| psalm | 164,352 | 90.69 MB | 2.77 MB | **14.14 MB** | 0.85 MB |
-| pr | 70,326 | 40.76 MB | 1.60 MB | **7.96 MB** | 0.34 MB |
-| symfony | 17,165 | 9.13 MB | 0.26 MB | 1.47 MB | 0.10 MB |
-| ux | 4,409 | 2.46 MB | 0.09 MB | 0.48 MB | 0.05 MB |
-| ai | 3,741 | 2.13 MB | 0.04 MB | 0.27 MB | 0.01 MB |
-| livewire, maker-bundle, guzzle, phpspreadsheet, laravel | 318–2,330 | 0.17–1.25 MB | ≤ 0.05 MB | 0.05–0.18 MB | ≤ 0.03 MB |
+| psalm | 164,352 | 90.69 MB | 2.77 MB | not measured: file not on this machine (prototype with `var`: 14.14 MB) | 0.85 MB |
+| pr | 70,326 | 40.76 MB | 1.60 MB | **8.89 MB** | 0.34 MB |
+| symfony | 17,165 | 9.13 MB | 0.26 MB | 1.65 MB | 0.10 MB |
+| ux | 4,409 | 2.46 MB | 0.09 MB | 0.56 MB | 0.05 MB |
+| ai | 3,741 | 2.13 MB | 0.04 MB | 0.33 MB | 0.01 MB |
+| livewire, maker-bundle, guzzle, phpspreadsheet, laravel | 318–2,330 | 0.17–1.25 MB | ≤ 0.05 MB | 0.06–0.21 MB | ≤ 0.03 MB |
 
 Where psalm's bytes go today: excerpt 29%, key 18%, branch 8%, job 5%, then 3–4% for each of event, job_id, run_id,
 workflow, date, section, sha, component, sig, base and kind. 157,326 of the 164,352 records (96%, 86.8 MB) belong to
@@ -132,25 +138,33 @@ the working tree, `git diff`/merge on a 90 MB file, and load time (`classify` ta
   `cache/` are lost. gzip output also depends on the zlib version and level, so the determinism contract would have
   to say which. Little gain in history, where git already compresses (above).
 
-### B. Lossless per-entry layout (recommended)
-One line per job (`{"job": id, "run": run_id, "name": job name}`), then one line per `key#sig`:
-`{"key", "sig", "kind", "section", "component", "excerpt", "j": [job ids], "var": [[{fields that differ}, [job ids]], …]}`.
-The run fields (`branch, workflow, event, sha, date, base`) come from `runs.jsonl`, which `write_ledger` writes for
-every run that has a record. 0 records disagree with it in 9 of the 10 dirs. The exception is symfony run
-46007483567: its one record still has `branch "?"`, `date ""` (the pre-2026-11-30 bug), and runs.jsonl has `8.2`,
-`2026-11-27`. Migration fixes that record.
-- Prototype round trip (`v2_roundtrip.py` in the shared notes folder): records → layout → records is byte-identical
-  on ai, guzzle, laravel, livewire, maker-bundle, phpspreadsheet, ux, pr and psalm. On symfony it differs only by that
-  one record.
-- Keeps everything: occurrences of every entry, excerpts that differ, so classify, `seen`, carry-over and
-  `rebuild-check` work unchanged once a loader expands the file into today's records in memory. Still plain sorted
-  text: diff, grep and the merge-then-reparse rule keep working. A new run adds a few job lines and appends job ids
-  to entry lines.
+### B. Each failure once, with its job ids (built)
+Two kinds of line in `failures.jsonl`, both plain JSON, sorted:
+- a failure line, `{"key", "sig", "kind", "section", "component", "excerpt", "jobs": [job ids]}`, one per distinct
+  set of those six fields. The same `key#sig` with another excerpt or component is another line (psalm: the excerpt
+  varies in 427 of 35,987 entries; pr: 21,067 lines for 17,913 entries);
+- a job line, `{"job_id", "run_id", "job"}`, one per job.
+
+A record is a failure line, the line of one of its jobs, and the run fields (`branch, workflow, event, sha, date,
+base`) of that job's run in `runs.jsonl`, which `write_ledger` writes for every run that has a record.
+- Nothing is dropped silently: `parse` stops when a record knows a run field value that `runs.jsonl` does not hold,
+  and every reader stops on a job with no job line or a run missing from `runs.jsonl`. 0 records disagree with
+  `runs.jsonl` in the committed dirs, except the record of symfony run 46007483567, which had `branch "?"`,
+  `date ""` (the pre-2026-11-30 bug) where `runs.jsonl` has `8.2`, `2026-11-27`: an unknown value takes the run's.
+- Same records: `parse` without a cache on a copy of each of the nine committed dirs gives the same records, the
+  same `out/backlog.json`, an unchanged `runs.jsonl`, the same file on a second run and `rebuild-check` identical;
+  on symfony the one record above and its entry change.
+- Readers are unchanged: `load_failures` gives parse, classify, resolve and `rebuild-check` today's records in
+  memory. `rebuild-check --from-cache` compares records, not file lines.
+- Still plain sorted text: diff and grep work. A new run adds a few job lines and adds job ids to failure lines, so
+  two branches that scan the same dir now conflict on the lines of the failures they share, where whole records
+  merged side by side. The rule is unchanged and tested: keep the lines of both sides, run `parse`, which joins them.
+- Variant with the differing fields nested under `"var"` on one line per `key#sig` (the study's prototype): 10%
+  smaller (pr 8.06 MB, symfony 1.51 MB) for a format that needs a merge rule per field. Not built.
 - Variant B': one line per (method, sig, excerpt, job set) listing its data sets. Psalm drops to 6.2 MB because one
   breaking PR fails hundreds of data cases in the same jobs. pr rises to 8.8 MB (no data sets; the per-record
-  component splits lines), so B' would only make sense as an option for `data_set_in_key` dirs.
-- Cost: a loader and a writer in `flaky_scan.py` (see migration), and `rebuild-check --from-cache` must diff the
-  expanded records, not file lines.
+  component splits lines), so B' would only make sense as an option for `data_set_in_key` dirs. Not built: psalm is
+  under the 50 MB warning without it.
 
 ### C. Excerpts once per signature, nothing else
 - Excerpts are 29% of psalm, so this alone gives about 66 MB: still over 50 MB. It is a subset of B (B stores the
@@ -194,48 +208,48 @@ every run that has a record. 0 records disagree with it in 9 of the 10 dirs. The
 - Outside the repository: breaks the core rule that a session with no `cache/` rebuilds the backlog from committed
   files alone (README "Files", PROTOCOL.md "Scan data"). `rebuild-check` in the cloud would have nothing to check.
 
+### H. What a session spends to use the data
+Sessions are told never to read the file whole (PROTOCOL.md), so the cost is what a lookup returns.
+
+| lookup | one line per record | B |
+|---|---|---|
+| `grep` of one entry, pr (17,913 entries) | median 1,258 bytes, p99 19,694, max 168,524 | median 423, p99 1,059, max 14,081 |
+| `grep` of one entry, symfony (2,773 entries) | median 2,532 bytes, p99 20,256, max 77,436 | median 471, p99 1,083, max 6,841 |
+| what a hit shows | branch, commit, date and job name of every occurrence | the failure and its job ids |
+| `seen --key/--run/--job`, `out/`, the candidate files, the board | same output | same output |
+
+- No failure line is over 10 kB in the nine committed dirs; 11 are over 2 kB, the longest 5,849 bytes (guzzle).
+  psalm's lines are not measured.
+- The branch, commit and date of an occurrence are no longer on the line a `grep` returns. `seen --occurrences N`
+  prints them for the N latest occurrences of each hit, one short line each, from `out/backlog.json`.
+- The other options do not read cheaper: A is binary (every lookup goes through `zcat`), D answers for a real entry
+  with its aggregate only, E drops occurrences, F and G return today's whole records.
+
 ### What keeps `rebuild-check` meaningful
 It stays a real check only if the committed input holds every occurrence of every entry, as A, B and F do. Then
 "parse (no cache) + classify gives `out/backlog.json`" still covers real entries. D and E turn it into "the stored
 verdict equals itself" for the entries they compress.
 
-## 4. Recommendation and migration
+## 4. What is left
 
-**Do B. Keep `data_set_in_key: true` on psalm. Keep every real record.** B meets the user's two goals without a
-trade-off. The data flaky fixes need (records of flaky/unknown entries, all excerpts) stays as it is. The fact that
-every other failure was classified not flaky stays re-derivable, not just recorded: the occurrences that decided it are
-kept, so a later run can still overturn it, as 7 psalm verdicts did. It is also smaller than any lossy option (psalm
-14 MB, versus 17 MB for D and 27 MB for `data_set_in_key: false`). If psalm or pr ever goes past about 40 MB in B,
-add F (shards) on top, not compression.
+B meets the three goals without a trade-off between them: every record of every entry is kept, so a verdict can
+still be overturned by a later run (as 7 psalm verdicts were); the file is smaller than any lossy option (psalm about
+14 MB, against 17 MB for D and 27 MB for `data_set_in_key: false`); and a lookup returns less. If a dir ever goes
+past about 40 MB in B, add F (shards) on top, not compression.
 
-Migration (method change: delivered as a patch on a branch, never pushed by a session):
-1. **Method.** In `flaky_scan.py`, add `load_failures(dir)` and `write_failures(dir, records)`:
-   - `load_failures` reads both layouts: a line with `"j"` is an entry line, a line with `"job"` and no `"key"` is
-     the job table, anything else is a v1 record. It expands to today's records, with run fields from `runs.jsonl`,
-     sorted as now.
-   - `write_failures` writes B. Use them in `cmd_parse` (old records, l. 1418; write, l. 1435), `cmd_classify`
-     (l. 1781), `cmd_resolve` (l. 2140) and `cmd_rebuild_check` (l. 3473).
-   - `rebuild_diff --from-cache` compares expanded record lines, not file lines.
-   - `write_ledger` already runs after the records are built, so `runs.jsonl` holds every run before the file is
-     written.
-   - `selftest`: fixtures that write v1 records keep working through the dual loader. Add a round-trip case
-     (v1 → B → v1 identical, including a `var` entry and a record whose run is missing from `runs.jsonl`, which must
-     fail loudly).
-   - README "Files" and the determinism contract describe the layout. PROTOCOL.md's "never read a whole
-     `failures.jsonl`" still applies.
-2. **Each state dir**, smallest first, then symfony, pr, psalm: save `out/backlog.json`, run `parse` (rewrites in B),
-   `classify`, and check `out/backlog.json` is byte-identical. symfony is the one expected difference: run
-   46007483567 gets its real branch and date. Run `rebuild-check` (and `--from-cache` where `cache/` exists), then
-   commit the dir's `failures.jsonl` alone, one commit per dir.
-3. **psalm/**: commit its `failures.jsonl` for the first time, in B (about 14 MB), with `runs.jsonl` and the rest of
-   the scan.
-4. **Coordination**: a dir whose `failures.jsonl` is rewritten conflicts with any in-flight branch that touches it.
-   Migrate a dir only when its coordinator says no collect or parse is in flight, as in MIGRATION-PLAN's gate.
-   Another session is editing `collect` in `flaky_scan.py` (8bbd3f33, f25d72b0): base the patch on their tip.
+1. **psalm/**, on the machine that holds its `failures.jsonl` and `cache/`, with the method that writes B:
+   `python3 flaky_scan.py --dir psalm all`, then `rebuild-check --from-cache`. Check that `out/backlog.json` is the
+   one from before the rewrite, then commit `failures.jsonl` for the first time with `runs.jsonl` and the rest of the
+   scan.
+2. **Any other branch that touches a `failures.jsonl`**: after merging, keep the lines of both sides on a conflict
+   and run `parse` in that dir.
 
 ## Method of measurement (scripts in the shared notes folder)
-- Field shares, class split, mass jobs, gzip: `stats.py`. Layout B and its round trip on all 10 dirs: `v2_roundtrip.py`.
-  B' size: `norm2.py`. D sizes: `agg.py`.
+- Field shares, class split, mass jobs, gzip: `stats.py`. Prototype of B with `var` and its round trip on all 10
+  dirs: `v2_roundtrip.py`. B' size: `norm2.py`. D sizes: `agg.py`.
+- B as written, and section 3H: each committed dir copied with its inputs, `classify`, `parse`, `classify`, `parse`,
+  `rebuild-check`, comparing the records (`load_failures`), `out/backlog.json`, `runs.jsonl` and the file of the two
+  parses. Lookup sizes: bytes of the lines of each `key#sig`, in the old file and in the new one.
 - `data_set_in_key: false`: full re-parse of psalm's 17,790 cached logs in a scratch dir (logs symlinked read-only,
   own empty `cache/parse/`), with `scan.json` `parser.data_set_in_key` set to false, then `all`. The control run with
   `true` gives the same 164,352 records.
