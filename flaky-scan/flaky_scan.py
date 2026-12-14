@@ -3840,12 +3840,12 @@ def rebuilt_state(root, src, rev=None):
     return tmp
 
 
-def record_lines(d):
-    """Second source of the failure records: each failures.jsonl failure line, per job id, joined by hand with its
-    job line and its runs.jsonl row (RUN_FIELDS), as text; a whole-record line (older layout) counts as itself."""
+def record_lines(read):
+    """Second source of the failure records, from the state dir's own files (`read(name)` -> bytes or None: at a commit
+    or on disk), not from the rebuilt copy: each failure line, per job id, joined by hand with its job line and its
+    runs.jsonl row (RUN_FIELDS), as text; a whole-record line (older layout) counts as itself."""
     def lines(name):
-        path = os.path.join(d, name)
-        return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()] if os.path.exists(path) else []
+        return [json.loads(l) for l in (read(name) or b"").decode("utf-8").splitlines() if l.strip()]
     runs = {r["run_id"]: {k: r[k] for k in RUN_FIELDS if k in r and (k != "base" or r[k])} for r in lines("runs.jsonl")}
     rows = lines("failures.jsonl")
     jobs = {o["job_id"]: o for o in rows if "jobs" not in o and "key" not in o}
@@ -3975,9 +3975,11 @@ def cmd_scan_report(args):
             return {json.dumps(r, sort_keys=True, ensure_ascii=False) for r in load_failures(argparse.Namespace(dir=d))}
 
         ro, rn = recs(was), recs(now)
-        lo, ln = record_lines(was), record_lines(now)
+        on_disk = lambda name: open(p(args, name), "rb").read() if os.path.exists(p(args, name)) else None
+        lo, ln = record_lines(lambda name: git_show(src, rev, name)), record_lines(on_disk)
         out.append(f"- Failure records: {len(ro)} -> {len(rn)}, added {len(rn - ro)}, lost {len(ro - rn)}. Second method, "
-                   f"failure lines joined by hand with their job lines and runs.jsonl rows: {len(lo)} -> {len(ln)}, added "
+                   f"the state dir's own failures.jsonl and runs.jsonl lines (at {rev}, on disk), joined by hand: "
+                   f"{len(lo)} -> {len(ln)}, added "
                    f"{len(ln - lo)}, lost {len(lo - ln)} ({agree((len(ln - lo), len(lo - ln)) == (len(rn - ro), len(ro - rn)))}).")
         bo = jload(os.path.join(was, "out", "backlog.json"), {}) or {}
         bn = jload(os.path.join(now, "out", "backlog.json"), {}) or {}
@@ -4001,7 +4003,8 @@ def cmd_scan_report(args):
             totals[cls(e)] = totals.get(cls(e), 0) + 1
         out.append(f"- Backlog: {len(bo)} -> {len(bn)}, added {len(added)} {dict(sorted(by_cls.items()))}, reclassified "
                    f"{len(moved)}, status changed {len(status)}, lost {len(set(bo) - set(bn))}; now "
-                   f"{', '.join(f'{k} {v}' for k, v in sorted(totals.items()))}. Second method, the rows of BACKLOG.md: "
+                   f"{', '.join(f'{k} {v}' for k, v in sorted(totals.items()))}. Consistency check, same source (BACKLOG.md is "
+                   f"rendered from backlog.json): "
                    f"{len(mo)} -> {len(mn)}, added {second[0]} {dict(sorted(by_cls2.items()))}, reclassified {second[2]}, "
                    f"status changed {second[3]}, lost {second[4]} ("
                    f"{agree(second == (len(added), by_cls, len(moved), len(status), len(set(bo) - set(bn))))}).")
@@ -4011,8 +4014,9 @@ def cmd_scan_report(args):
         fo, fn = briefs(was), briefs(now)
         named = lambda d: {r["file"] for r in jload(os.path.join(d, "out", "candidates", "candidates.json"), []) or []}
         jo, jn = named(was), named(now)
-        out.append(f"- Candidate files: {len(fo)} -> {len(fn)}, added {len(fn - fo)}, removed {len(fo - fn)}. Second "
-                   f"method, the files candidates.json names: {len(jo)} -> {len(jn)}, added {len(jn - jo)}, removed "
+        out.append(f"- Candidate files: {len(fo)} -> {len(fn)}, added {len(fn - fo)}, removed {len(fo - fn)}. "
+                   f"Consistency check, same source (candidates writes both): the files candidates.json names: "
+                   f"{len(jo)} -> {len(jn)}, added {len(jn - jo)}, removed "
                    f"{len(jo - jn)} ({agree((len(jn - jo), len(jo - jn)) == (len(fn - fo), len(fo - fn)))}).")
         out += [f"  - added `{f}`" for f in sorted(fn - fo)] + [f"  - removed `{f}`" for f in sorted(fo - fn)]
     errs = fetch_errors(args)
@@ -5780,12 +5784,13 @@ def cmd_selftest(args):
             "`allruns.jsonl`: 2 -> 4 rows, added 2, lost 0, changed 0. Duplicate-id check, not an independent count (with "
             "unique run ids it always agrees), lines only one side has: +2 -0 (agree)" in text)
         rep["records added, with the record-level second count"] = (
-            "Failure records: 1 -> 3, added 2, lost 0. Second method, failure lines joined by hand with their job lines "
-            "and runs.jsonl rows: 1 -> 3, added 2, lost 0 (agree)" in text)
-        rep["backlog entries added, each count from BACKLOG.md too"] = (
-            "Backlog: 1 -> 2, added 1 {'flaky': 1}" in text and "Second method, the rows of BACKLOG.md: 1 -> 2, added 1 "
+            "Failure records: 1 -> 3, added 2, lost 0. Second method, the state dir's own failures.jsonl and runs.jsonl "
+            "lines (at HEAD, on disk), joined by hand: 1 -> 3, added 2, lost 0 (agree)" in text)
+        rep["backlog entries added, each count checked against BACKLOG.md"] = (
+            "Backlog: 1 -> 2, added 1 {'flaky': 1}" in text and "BACKLOG.md is rendered from backlog.json): 1 -> 2, added 1 "
             "{'flaky': 1}, reclassified 0, status changed 0, lost 0 (agree)" in text)
-        rep["candidate files, with the files candidates.json names"] = "Second method, the files candidates.json names: " in text
+        rep["candidate files, checked against the files candidates.json names"] = (
+            "(candidates writes both): the files candidates.json names: " in text)
         rep["collect fetch errors after the last scan marker only, by status, with the jobs still missing"] = (
             "Collect fetch errors since the last `scan` marker: 1 (410: 1); 1 job named there still has no cached log "
             "(no independent second count: the per-run `N errors` come from the same counter)." in text)
@@ -5806,8 +5811,34 @@ def cmd_selftest(args):
             cmd_scan_report(argparse.Namespace(dir=fx, base="HEAD", since=None, no_gh=True))
         text = buf.getvalue()
         rep["a replaced record is counted on both sides, not netted"] = (
-            "Failure records: 3 -> 3, added 1, lost 1. Second method, failure lines joined by hand with their job lines "
-            "and runs.jsonl rows: 3 -> 3, added 1, lost 1 (agree)" in text)
+            "Failure records: 3 -> 3, added 1, lost 1. Second method, the state dir's own failures.jsonl and runs.jsonl "
+            "lines (at HEAD, on disk), joined by hand: 3 -> 3, added 1, lost 1 (agree)" in text)
+        rep["backlog and candidates say their second count shares its source"] = (
+            "Consistency check, same source (BACKLOG.md is rendered from backlog.json): " in text
+            and "Consistency check, same source (candidates writes both): " in text)
+        # a rebuild that loses a record: only a second count read from the state dir's own files sees it
+        real_parse, parses = cmd_parse, []
+
+        def lossy_parse(a):  # the second rebuild is the state dir now
+            real_parse(a)
+            parses.append(a.dir)
+            if len(parses) != 2:
+                return
+            path = os.path.join(a.dir, "failures.jsonl")
+            with open(path, encoding="utf-8") as f:
+                lines = f.readlines()
+            lines.remove(next(l for l in lines if '"jobs"' in l))
+            with open(path, "w", encoding="utf-8") as f:
+                f.writelines(lines)
+        buf = io_.StringIO()
+        try:
+            globals()["cmd_parse"] = lossy_parse
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io_.StringIO()):
+                cmd_scan_report(argparse.Namespace(dir=fx, base="HEAD", since=None, no_gh=True))
+        finally:
+            globals()["cmd_parse"] = real_parse
+        rep["a record lost by the rebuild is a DISAGREE"] = any(
+            l.startswith("- Failure records:") and "DISAGREE" in l for l in buf.getvalue().splitlines())
     weeks = []
     try:
         globals()["gh"] = lambda *a, **k: weeks.append(next(x for x in a if x.startswith("created="))) or "2026-11\n2026-12"
