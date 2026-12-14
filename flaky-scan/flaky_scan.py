@@ -59,6 +59,7 @@ REPO = DEFAULT_REPO  # overridden by scan.json "repo"
 #   real_patterns / flaky_patterns   classify: extra [regex, label] rules, appended to the built-in lists
 #   pr_commit_identity / same_commit_rule / single_job_real_commits / single_job_real_jobs   classify (see classify)
 #   mass_failure_min_tests   classify: default 5, 0 = off (see classify)
+#   recurrence_min_branches  classify: default 4, 0 = off (see classify)
 #   drop_flaky_patterns  classify: labels of built-in FLAKY_PATTERNS to drop (too generic for this repo's tests)
 #   series_any_job       classify: a series spans jobs (tests sharded across jobs whose split moves)
 #   test_paths           candidates: [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
@@ -67,8 +68,8 @@ REPO = DEFAULT_REPO  # overridden by scan.json "repo"
 PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
                   "real_patterns", "flaky_patterns", "test_paths", "component_regex",
                   "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs",
-                  "series_min_runs", "recurrence_min_hours", "maintained_branches_regex", "mass_failure_min_tests",
-                  "series_any_job", "drop_flaky_patterns")
+                  "series_min_runs", "recurrence_min_hours", "recurrence_min_branches", "maintained_branches_regex",
+                  "mass_failure_min_tests", "series_any_job", "drop_flaky_patterns")
 DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained branches (7.4, 1.x, 3.x, main)
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
@@ -1582,7 +1583,9 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     flaky = fails, then passes on the same code. Evidence, strongest first:
       - a failure in a run that passed after a re-run (same commit): one is enough;
       - >= 2 failures outside a series, on different commits, >= `recurrence_min_hours` / 24 UTC days apart
-        (48 h: the first and the last two calendar days apart or more, e.g. Monday and Wednesday).
+        (48 h: the first and the last two calendar days apart or more, e.g. Monday and Wednesday), and at least
+        one of them on a maintained branch or on >= `recurrence_min_branches` distinct branches (default 4, 0 = off):
+        two PR branches that each broke the test are not a flake; such an entry falls through to mass_reason / unknown.
     A *series* (`o["_series"]` = its length, set by cmd_classify from allruns.jsonl) is the same key#sig failing
     in the same job on >= `series_min_runs` consecutive runs of a branch with no green run in between:
     a branch breakage, never flaky evidence. A failure the same UTC day, the day before or the day after a series
@@ -1657,7 +1660,14 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
         times = sorted(o.get("_t", 0) for o in free)
         days = round((times[-1] - times[0]) / 86400)
         if days * 24 >= (rules.get("recurrence_min_hours") or 48):
-            return "flaky", f"fails intermittently on {len(ids)} unrelated commits over {days} days"
+            min_br = rules.get("recurrence_min_branches")
+            min_br = 4 if min_br is None else min_br
+            if (not min_br or len(branches) >= min_br
+                    or any(maintained.search(o.get("branch") or "") for o in free)):
+                return "flaky", f"fails intermittently on {len(ids)} unrelated commits over {days} days"
+            return ("real", mass) if mass else (
+                "unknown", f"fails on {len(ids)} commits over {days} days, only on feature/PR branches "
+                           f"({len(branches)} branches, fewer than {min_br}): breakage or flake?")
         return ("real", mass) if mass else (
             "unknown", f"fails on {len(ids)} commits within {days} day{'' if days == 1 else 's'} (breakage or flake?)")
     return ("real", mass) if mass else ("unknown", "single occurrence, no flaky signature")
@@ -4148,6 +4158,16 @@ def cmd_selftest(args):
         "real pattern without a re-run pass": (classify("A::t", "test", [
             dict(mo("s1", 1, (0, 0)), excerpt='Class "Vendor\\Missing" not found')]), "real"),
     }
+    # recurrence_min_branches: a recurrence on feature/PR branches only needs that many branches, or a maintained one
+    def ro(*branches):
+        return [dict(mo(f"s{i}", i, (0, 0), i * 2 * 86400), branch=b) for i, b in enumerate(branches)]
+    rec_cases = {
+        "two PR branches, 2 days apart: unknown": (classify("A::t", "test", ro("a:fix", "b:feat")), "unknown"),
+        "one occurrence on a maintained branch: flaky": (classify("A::t", "test", ro("a:fix", "7.4")), "flaky"),
+        "4 feature branches: flaky": (classify("A::t", "test", ro("a:x", "b:x", "c:x", "d:x")), "flaky"),
+        "recurrence_min_branches 0: flaky as before": (
+            classify("A::t", "test", ro("a:fix", "b:feat"), rules={"recurrence_min_branches": 0}), "flaky"),
+    }
     # fix_check date fallback: no fix commit, a merge date and scan.json base_branch
     def fo(rid, branch, date, base=None):
         return dict({"run_id": rid, "job_id": rid, "branch": branch, "sha": f"s{rid}", "date": date},
@@ -4246,6 +4266,11 @@ def cmd_selftest(args):
     if bad:
         failed.append("mass_failure")
         print(f"FAIL mass_failure: {bad}", file=sys.stderr)
+    cases = dict(cases, recurrence_branches=None)
+    bad = {k: got[0] for k, (got, exp) in rec_cases.items() if got[0] != exp}
+    if bad:
+        failed.append("recurrence_branches")
+        print(f"FAIL recurrence_branches: {bad}", file=sys.stderr)
     # rebuild-check on a small fixture: identical, then one occurrence that exists only in out/backlog.json
     import tempfile
     with tempfile.TemporaryDirectory() as fx:
