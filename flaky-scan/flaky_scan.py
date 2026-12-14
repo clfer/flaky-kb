@@ -3937,7 +3937,8 @@ def extra_workflow_reruns(args, scan, since, until):
 def cmd_scan_report(args):
     """The totals of a SCAN-<date>.md, each with a second count: the state dir as it is against `--base` (default HEAD).
     Both sides are rebuilt from their inputs alone in a temp dir (no --repo), so the backlog and candidate counts are
-    like for like; nothing in the state dir is written."""
+    like for like. In the state dir only the git-ignored out/ is written, when stale (rebuild-check reads it), never
+    an input, manual.json or out/STAMP."""
     import tempfile
     src = os.path.abspath(args.dir)
     rev = args.base
