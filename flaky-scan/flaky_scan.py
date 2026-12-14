@@ -857,6 +857,17 @@ def collect_all_runs(args):
     print(f"all-runs: {len(rows)} runs in allruns.jsonl", file=sys.stderr)
 
 
+def failed_runs(args, wf, event, window):
+    """Failed runs of one workflow and event created in `window` (`since..until`), branch filters applied."""
+    out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
+             "-f", f"event={event}", "-f", "status=failure", "-f", f"created={window}",
+             "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | tojson")
+    runs = [json.loads(x) for x in out.splitlines() if x.strip()]
+    if args.branches:
+        runs = [r for r in runs if r["head_branch"] in args.branches]
+    return [r for r in add_bases(args, runs) if not skip_run(args, r)]
+
+
 def cmd_collect(args):
     window = f"{args.since}..{args.until}"
     ledger = load_ledger(args)
@@ -866,13 +877,7 @@ def cmd_collect(args):
         return collect_reruns(args, window, ledger)
     for wf in args.workflows:
         for event in args.events:
-            out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
-                     "-f", f"event={event}", "-f", "status=failure", "-f", f"created={window}",
-                     "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | tojson")
-            runs = [json.loads(x) for x in out.splitlines() if x.strip()]
-            if args.branches:
-                runs = [r for r in runs if r["head_branch"] in args.branches]
-            runs = [r for r in add_bases(args, runs) if not skip_run(args, r)]
+            runs = failed_runs(args, wf, event, window)
             print(f"{wf} {event}: {len(runs)} failed runs in {window}", file=sys.stderr)
             todo = [r for r in sorted(runs, key=lambda r: r["id"])
                     if (args.force or r["id"] not in ledger)  # already processed (runs.jsonl)
@@ -3506,6 +3511,83 @@ def cmd_all(args):
     cmd_candidates(args)
 
 
+def set_scan_value(path, key, value):
+    """Write one top-level string value of scan.json and leave every other byte of the file as it is (a hand-kept
+    layout survives); a missing key is added before the closing brace. Stops when the text and its JSON disagree."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    want = {**json.loads(text), key: value}
+    rx = re.compile(r'(\n\s*"' + re.escape(key) + r'"\s*:\s*)"[^"\\]*"')
+    hits = rx.findall(text)
+    if len(hits) > 1:
+        sys.exit(f"{path}: {key!r} appears {len(hits)} times: not written")
+    if hits:
+        new = rx.sub(lambda m: m.group(1) + json.dumps(value), text)
+    else:
+        i = text.rstrip().rfind("}")
+        m = re.search(r'\n(\s*)"', text)
+        body = text[:i].rstrip()
+        new = (body + ("" if body.endswith("{") else ",") + f'\n{m.group(1) if m else " "}"{key}": {json.dumps(value)}\n'
+               + text[i:])
+    if json.loads(new) != want:
+        sys.exit(f"{path}: could not set {key!r} without changing other values: not written")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
+
+
+def missing_failed_runs(args, window):
+    """Failed runs created in `window` that neither runs.jsonl nor cache/runs/ holds: what the last collect missed."""
+    ledger, n = load_ledger(args), 0
+    for wf in args.workflows:
+        for event in args.events:
+            n += sum(1 for r in failed_runs(args, wf, event, window)
+                     if r["id"] not in ledger and not os.path.exists(p(args, "cache", "runs", f"{r['id']}.json")))
+    return n
+
+
+def cmd_scan(args):
+    """The scan recipe, in order: collect (failed runs), collect --all-runs and --reruns over an overlap window before the
+    previous scan.json `until` (a re-run keeps its run's creation date), all, resolve --full-logs (after `all`, so the
+    unattributed jobs of the new runs are in failures.jsonl), all, link --quick, all. Only `until` (and `since` on a
+    first scan) is written into scan.json, the file's layout kept."""
+    import datetime as dt
+    scan_path = p(args, "scan.json")
+    scan = jload(scan_path, {}) or {}
+    prev = args.since or scan.get("until")
+    if not prev:
+        sys.exit("scan: scan.json has no `until` (a first scan): give --since")
+    if args.until < prev:
+        sys.exit(f"scan: --until {args.until} is before the start {prev}")
+    overlap = str(dt.date.fromisoformat(prev) - dt.timedelta(days=args.overlap)) if scan.get("until") else prev
+    if scan.get("since"):
+        overlap = max(overlap, scan["since"])
+    base = {**vars(args), "branches": [], "refresh": False, "force": False, "all_runs": False, "reruns": False,
+            "workflows": scan.get("workflows") or WORKFLOWS, "events": scan.get("events") or ["push"]}
+    before = str(dt.date.fromisoformat(prev) - dt.timedelta(days=1))
+    missing = missing_failed_runs(argparse.Namespace(**base), f"{overlap}..{before}") if overlap <= before else 0
+    start = overlap if missing else prev
+    print(f"scan: {missing} failed runs of {overlap}..{before} in neither runs.jsonl nor cache/runs/; failed runs from "
+          f"{start}, all-runs and re-runs from {overlap}, to {args.until}", file=sys.stderr)
+    steps = [("collect", cmd_collect, {"since": start, "until": args.until}),
+             ("collect --all-runs", cmd_collect, {"since": overlap, "until": args.until, "all_runs": True}),
+             ("collect --reruns", cmd_collect, {"since": overlap, "until": args.until, "reruns": True})]
+    for label, fn, extra in steps:
+        print(f"scan: {label} {extra['since']}..{extra['until']}", file=sys.stderr)
+        fn(argparse.Namespace(**{**base, **extra}))
+    if not scan.get("since"):
+        set_scan_value(scan_path, "since", start)
+    set_scan_value(scan_path, "until", max(args.until, scan.get("until") or ""))
+    plain = {**vars(args), "kb": args.kb, "full": False}
+    resolve = {**plain, "log_urls": None, "jobs": None, "no_gh": False, "refetch": False, "full_logs": True,
+               "parallel": args.jobs}
+    link = {**plain, "classes": ["flaky", "unknown"], "refresh": False, "quick": True, "match": None, "sleep": None,
+            "all_entries": False, "dry_run": False}
+    for label, fn, ns in (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
+                          ("link --quick", cmd_link, link), ("all", cmd_all, plain)):
+        print(f"scan: {label}", file=sys.stderr)
+        fn(argparse.Namespace(**ns))
+
+
 # ---------------------------------------------------------------- rebuild-check
 REBUILD_INPUTS = ("failures.jsonl", "runs.jsonl", "allruns.jsonl", "scan.json", "manual.json")
 
@@ -5156,6 +5238,52 @@ def cmd_selftest(args):
     if not all(inc.values()):
         failed.append("incremental_parse")
         print(f"FAIL incremental_parse: {[k for k, v in inc.items() if not v]}", file=sys.stderr)
+    # scan: the recipe's order and windows, the missed-runs count, scan.json written as kept; resolve on a new dir
+    sc, calls = {}, []
+    saved = {n: globals()[n] for n in ("cmd_collect", "cmd_all", "cmd_resolve", "cmd_link", "failed_runs")}
+    missed = []
+    with tempfile.TemporaryDirectory() as fx:
+        layout = ('{\n "events": ["push"],\n "parser": {"real_patterns": [["x", "y"]]},\n "repo": "o/r",\n'
+                  ' "since": "2026-09-01",\n "until": "2026-11-20",\n "workflows": ["u.yml"]\n}\n')
+        with open(os.path.join(fx, "scan.json"), "w", encoding="utf-8") as f:
+            f.write(layout)
+        try:
+            globals().update(
+                cmd_collect=lambda a: calls.append(("collect", a.since, a.until, a.all_runs, a.reruns, a.workflows)),
+                cmd_all=lambda a: calls.append(("all", a.repo)),
+                cmd_resolve=lambda a: calls.append(("resolve", a.full_logs, a.jobs, a.parallel)),
+                cmd_link=lambda a: calls.append(("link", a.quick)),
+                failed_runs=lambda a, wf, ev, window: calls.append(("list", wf, ev, window)) or [{"id": r} for r in missed])
+            sn = argparse.Namespace(dir=fx, until="2026-11-27", since=None, overlap=14, repo="/clone", kb=None, jobs=3,
+                                    skip_branches=[])
+            cmd_scan(sn)
+            sc["recipe in order, windows from the previous until"] = calls == [
+                ("list", "u.yml", "push", "2026-11-06..2026-11-19"),
+                ("collect", "2026-11-20", "2026-11-27", False, False, ["u.yml"]),
+                ("collect", "2026-11-06", "2026-11-27", True, False, ["u.yml"]),
+                ("collect", "2026-11-06", "2026-11-27", False, True, ["u.yml"]),
+                ("all", "/clone"), ("resolve", True, None, 3), ("all", "/clone"), ("link", True), ("all", "/clone")]
+            with open(os.path.join(fx, "scan.json"), encoding="utf-8") as f:
+                sc["scan.json: only until changes, layout kept"] = f.read() == layout.replace("2026-11-20", "2026-11-27")
+            del calls[:]
+            missed[:] = [5]
+            cmd_scan(argparse.Namespace(**{**vars(sn), "until": "2026-11-30"}))
+            sc["a missed failed run: failed runs collected from the overlap start"] = calls[1][:3] == (
+                "collect", "2026-11-13", "2026-11-30")
+        finally:
+            globals().update(saved)
+    with tempfile.TemporaryDirectory() as fx:
+        with open(os.path.join(fx, "scan.json"), "w", encoding="utf-8") as f:
+            f.write("{}\n")
+        set_scan_value(os.path.join(fx, "scan.json"), "until", "2026-12-01")
+        sc["a missing key is added"] = jload(os.path.join(fx, "scan.json")) == {"until": "2026-12-01"}
+        cmd_resolve(argparse.Namespace(dir=fx, log_urls=None, jobs=None, no_gh=True, refetch=False, parallel=1,
+                                       full_logs=True, skip_branches=[]))
+        sc["resolve on a new state dir (no failures.jsonl)"] = jload(os.path.join(fx, "resolve.json")) == []
+    cases = dict(cases, scan_command=None)
+    if not all(sc.values()):
+        failed.append("scan_command")
+        print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
     print(f"selftest: {len(cases) - len(failed)}/{len(cases)} passed" + (" (expected files rewritten)" if args.update else ""),
           file=sys.stderr)
     if failed:
@@ -5316,6 +5444,16 @@ def main():
                      help="empty --out even when it holds answer-NN.json of a publication (one known to be abandoned)")
     bof = bos.add_parser("finish", help="read answer-NN.json, write final-NN.json (index, build done, lock released)")
     bof.add_argument("--out", help="batch directory (default: out/board-ops/ next to the script)")
+    sc = sub.add_parser("scan", help="the scan recipe: three collects, all, resolve --full-logs, all, link --quick, all")
+    sc.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive), the new end of the window")
+    sc.add_argument("--since", help="YYYY-MM-DD: start of a first scan (default: scan.json until)")
+    sc.add_argument("--overlap", type=int, default=14,
+                    help="days before the previous until that --all-runs and --reruns list again (default 14: a re-run "
+                         "keeps its run's creation date; the longest delay measured was 9.81 days)")
+    sc.add_argument("--repo", help="clone of the repository, passed to every `all`")
+    sc.add_argument("--kb", help="path to KNOWLEDGE.md")
+    sc.add_argument("--jobs", type=int, default=4, help="gh calls at a time in collect and resolve (default 4)")
+    sc.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
@@ -5353,7 +5491,7 @@ def main():
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
      "backfill": cmd_backfill, "candidates": cmd_candidates, "pipe": cmd_pipe, "selftest": cmd_selftest, "all": cmd_all,
      "rebuild-check": cmd_rebuild_check, "cause": cmd_cause,
-     "extract": cmd_extract}[args.cmd](args)
+     "extract": cmd_extract, "scan": cmd_scan}[args.cmd](args)
 
 
 if __name__ == "__main__":

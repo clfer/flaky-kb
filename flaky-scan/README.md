@@ -22,6 +22,7 @@ board-files          ──► out/board/{candidates,others,groups}.json   the C
 board-ops plan       ──► out/board-ops/batch-NN.json   db_write calls that publish out/board/ to the board's database (no --dir)
 board-ops finish     ──► out/board-ops/final-NN.json   the last calls: index documents, build done, lock released
 all [--repo] = parse + classify + report + candidates
+scan --until D [--repo] = collect, collect --all-runs, collect --reruns, all, resolve --full-logs, all, link --quick, all; writes only `until` into scan.json
 ```
 
 ### Files (commit the inputs and `manual.json`; `cache/` and `out/` are git-ignored)
@@ -132,6 +133,17 @@ Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--r
 ## Quick start
 
 ### A. Agent with `gh` and full API access (normal laptop / CI)
+A scan that extends a state dir's window is one command:
+```bash
+python3 flaky_scan.py --dir symfony scan --until 2026-11-27 --repo ../../symfony   # --since D for a first scan
+```
+**`scan`** runs the recipe below in order, `--repo` passed to every `all`:
+1. Counts the failed runs created in the overlap window (`--overlap`, default 14 days before scan.json `until`, not before `since`) that neither `runs.jsonl` nor `cache/runs/` holds, and prints the count; failed runs are collected from the previous `until`, or from the overlap start when that count is not 0.
+2. `collect --all-runs` and `collect --reruns` over the overlap window to `--until`: `--all-runs` overwrites the row of every run it lists and the runs API filters on the run's creation date, which a re-run keeps (longest delay measured from creation to the latest attempt: 9.81 days).
+3. Writes `until` (and `since` on a first scan) into scan.json and changes no other byte of the file, so a hand-kept layout stays; `collect` alone still rewrites scan.json through `jdump`.
+4. `all`, then `resolve --full-logs` (after `all`, so the unattributed jobs of the new runs are in `failures.jsonl`), `all`, `link --quick`, `all`.
+
+The same steps by hand:
 ```bash
 cd flaky-scan   # symfony/collect90.sh does this for a long window
 python3 flaky_scan.py --dir symfony collect --since 2026-11-20 --until 2026-11-27            # push runs, 3 workflows
