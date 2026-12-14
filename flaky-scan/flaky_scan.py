@@ -3910,12 +3910,19 @@ RESOLVE_FETCH_OK = (None, "gh api ok", "HTTP 200", "no URL and --no-gh")
 
 
 def resolve_fetch_errors(args):
-    """(fetch errors, jobs with no log found) of the last `resolve` (resolve.json), or None without one."""
+    """(fetch errors of the last `resolve`, from resolve.json; its jobs that have no full log in cache/, or None
+    without a cache: the second count, read from the files a fetch writes), or None without resolve.json."""
     rows = jload(p(args, "resolve.json"), None)
     if rows is None:
         return None
-    return (sum(1 for r in rows if r.get("fetch") not in RESOLVE_FETCH_OK),
-            sum(1 for r in rows if r.get("source") == "none"))
+
+    def full(jid):
+        path = p(args, "cache", "full", f"{jid}.log")
+        return (os.path.exists(path) and os.path.getsize(path) > 0) or (jload(p(args, "cache", "jobs", f"{jid}.json"), {})
+                                                                         or {}).get("full")
+    missing = (sum(1 for r in rows if r.get("fetch") != "no URL and --no-gh" and not full(r["job_id"]))
+               if os.path.isdir(p(args, "cache", "jobs")) else None)
+    return sum(1 for r in rows if r.get("fetch") not in RESOLVE_FETCH_OK), missing
 
 
 def extra_workflow_reruns(args, scan, since, until):
@@ -4021,8 +4028,9 @@ def cmd_scan_report(args):
     if rerr is None:
         out.append("- Resolve fetch errors: not counted (no resolve.json).")
     else:
-        out.append(f"- Resolve fetch errors (resolve.json): {rerr[0]}. Second method, its jobs with no log found "
-                   f"(source none): {rerr[1]} ({agree(rerr[0] == rerr[1])}).")
+        out.append(f"- Resolve fetch errors (resolve.json): {rerr[0]}. " + (
+            "Second method: not counted (no cache/ here; run it where `resolve` ran)." if rerr[1] is None else
+            f"Second method, its jobs with no full log in cache/: {rerr[1]} ({agree(rerr[0] == rerr[1])})."))
     out.append("## Checks")
     if any(log_file(args, r["job_id"]) for r in load_failures(args)):
         ensure_out(args, keep_inputs=True)
@@ -5759,7 +5767,9 @@ def cmd_selftest(args):
             f.write("10:00:00 error job 9: old\n10:00:01 scan start 2026-11-30..2026-12-01, overlap from 2026-11-16\n"
                     "10:00:02 error job 7: gh api failed: HTTP 410: Gone\n10:00:03 2026-11-06 u.yml 7.4 run 3: 0 logs, 1 errors\n")
         jdump(os.path.join(fx, "resolve.json"), [{"job_id": 8, "fetch": "gh api failed: HTTP 410", "source": "none"},
+                                                 {"job_id": 10, "fetch": "gh api failed: HTTP 410", "source": "annotations"},
                                                  {"job_id": 9, "fetch": "gh api ok", "source": "full log"}])
+        save_job(argparse.Namespace(dir=fx), 1, 9, "Unit", "full\n", full=True)
         import contextlib
         import io as io_
         buf = io_.StringIO()
@@ -5779,8 +5789,8 @@ def cmd_selftest(args):
         rep["collect fetch errors after the last scan marker only, by status, with the jobs still missing"] = (
             "Collect fetch errors since the last `scan` marker: 1 (410: 1); 1 job named there still has no cached log "
             "(no independent second count: the per-run `N errors` come from the same counter)." in text)
-        rep["resolve fetch errors from resolve.json, second count its jobs left with no log"] = (
-            "Resolve fetch errors (resolve.json): 1. Second method, its jobs with no log found (source none): 1 (agree)."
+        rep["resolve fetch errors, second count the jobs with no full log in cache/ (annotations too)"] = (
+            "Resolve fetch errors (resolve.json): 2. Second method, its jobs with no full log in cache/: 2 (agree)."
             in text)
         rep["monthly rates from allruns.jsonl"] = "| 2026-11 | 4 | 1 (25.0 %) | 2 (50.0 %) |" in text
         rep["nothing disagrees"] = "DISAGREE" not in text
