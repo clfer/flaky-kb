@@ -1607,11 +1607,12 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
         return "flaky", RETRIED_REASON
     if kind == "setup":
         return "real", "CI step fails outside the test runner (setup / toolchain)"
+    # a pass on the same commit outweighs an error text that looks like a code break (an environment's missing class)
+    if any(o.get("_rerun") for o in occ):
+        return "flaky", "passed on re-run (same commit)"
     for pat, why in REAL_PATTERNS:
         if re.search(pat, text, re.I):
             return "real", why
-    if any(o.get("_rerun") for o in occ):
-        return "flaky", "passed on re-run (same commit)"
     in_series = [o.get("_t", 0) for o in occ if o.get("_series")]
     # the same breakage reaches the other branches through upmerges: an isolated failure within 24 h of a
     # series of the same key#sig (any branch) belongs to that breakage
@@ -3604,6 +3605,11 @@ def cmd_selftest(args):
         "recurrence stays flaky": (classify("A::t", "test", [mo("s1", 1, (5, 2)), mo("s2", 2, (5, 2), 3 * 86400)]), "flaky"),
         "owned": (classify("A::t", "test", [mo("s1", 1, (5, 2))], manual={"owner": "x"}), "unknown"),
         "off": (classify("A::t", "test", [mo("s1", 1, (5, 2))], rules={"mass_failure_min_tests": 0}), "unknown"),
+        "re-run pass wins over a real pattern": (classify("A::t", "test", [
+            dict(mo("s1", 1, (0, 0)), excerpt='Class "Vendor\\Missing" not found', _rerun=True),
+            dict(mo("s2", 2, (0, 0)), excerpt='Class "Vendor\\Missing" not found')]), "flaky"),
+        "real pattern without a re-run pass": (classify("A::t", "test", [
+            dict(mo("s1", 1, (0, 0)), excerpt='Class "Vendor\\Missing" not found')]), "real"),
     }
     cases = dict(cases, mass_failure=None)
     bad = {k: got[0] for k, (got, exp) in mass_cases.items() if got[0] != exp}

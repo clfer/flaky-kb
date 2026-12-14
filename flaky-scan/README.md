@@ -190,9 +190,10 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
 | result | rule |
 |---|---|
 | unknown | `UNATTRIBUTED` (the failing test isn't visible in the log) |
-| real | PHPUnit deprecation entry; `cannot extend final class`; `is deprecated`; class not found / undefined method |
+| real | PHPUnit deprecation entry |
 | infra | CI infrastructure (`INFRA …` keys: apt, composer download, Docker Hub, npm…): shown apart, not a test |
-| flaky | **passed on re-run**: one failure in a run whose re-run passed on the same commit is enough (`collect --reruns`) |
+| flaky | **passed on re-run**: one failure in a run whose re-run passed on the same commit is enough (`collect --reruns`); it wins over the error text of the next row (a class missing from the CI environment reads like an API break) |
+| real | `REAL_PATTERNS` + scan.json `real_patterns`: `cannot extend final class`; `is deprecated`; class not found / undefined method |
 | real | **branch breakage**: every occurrence is in a *series*, i.e. the same `key#sig` fails in the same job on ≥ `series_min_runs` (3) consecutive runs of a branch with no green run in between (needs `allruns.jsonl`); an isolated failure within 24 h of such a series on another branch belongs to it (upmerge) |
 | | *rules below only look at occurrences outside a series* |
 | real | the same key fails in ≥ 3 jobs of one commit (breaks across PHP versions/OSes) |
