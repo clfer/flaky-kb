@@ -790,6 +790,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
                     listed_err = True
                     retry |= isinstance(err, GhRetryable)
                     print(f"  ! run {r['id']} {label}: jobs not listed, skipped: {scrub(str(err))[:200]}", file=sys.stderr)
+                    progress(args, f"error run {r['id']} {label}: {scrub(str(err))[:200]}")
                     errors += 1
                     continue
                 for j, fut in logs:
@@ -802,6 +803,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
                     except RuntimeError as e:  # logs expired / proxy blocked / quota
                         retry |= isinstance(e, GhRetryable)
                         print(f"  ! job {j['id']}: {scrub(str(e))[:300]}", file=sys.stderr)
+                        progress(args, f"error job {j['id']}: {scrub(str(e))[:200]}")
                         errors += 1
                         continue
                     save_job(args, r["id"], j["id"], j["name"], log, full=True)
@@ -3545,6 +3547,9 @@ def missing_failed_runs(args, window):
     return n
 
 
+SCAN_MARK = "scan start "  # cache/collect-progress.log: scan-report counts the fetch errors after the last one
+
+
 def cmd_scan(args):
     """The scan recipe, in order: collect (failed runs), collect --all-runs and --reruns over an overlap window before the
     previous scan.json `until` (a re-run keeps its run's creation date), all, resolve --full-logs (after `all`, so the
@@ -3568,6 +3573,7 @@ def cmd_scan(args):
     start = overlap if missing else prev
     print(f"scan: {missing} failed runs of {overlap}..{before} in neither runs.jsonl nor cache/runs/; failed runs from "
           f"{start}, all-runs and re-runs from {overlap}, to {args.until}", file=sys.stderr)
+    progress(args, f"{SCAN_MARK}{start}..{args.until}, overlap from {overlap}")
     steps = [("collect", cmd_collect, {"since": start, "until": args.until}),
              ("collect --all-runs", cmd_collect, {"since": overlap, "until": args.until, "all_runs": True}),
              ("collect --reruns", cmd_collect, {"since": overlap, "until": args.until, "reruns": True})]
@@ -3661,6 +3667,215 @@ def cmd_rebuild_check(args):
     print(f"rebuild-check {args.dir}: {'identical' if not ids else f'{len(ids)} entries differ'}{scope}", file=sys.stderr)
     if ids:
         raise SystemExit(1)
+
+
+# ---------------------------------------------------------------- scan-report
+REPORT_INPUTS = REBUILD_INPUTS + ("causes.json",)
+
+
+def git_show(dir_, rev, name):
+    """Bytes of <dir>/<name> at `rev`, or None when the file is not in that commit."""
+    r = subprocess.run(["git", "-C", dir_, "show", f"{rev}:./{name}"], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def rebuilt_state(root, src, rev=None):
+    """Copy the inputs of state dir `src` (at git `rev`, else as on disk) into root/<name>, the sibling's decisions
+    beside it, then parse (no cache), classify and candidates there. Returns the copy's path."""
+    def read(dir_, name):
+        if rev:
+            return git_show(dir_, rev, name)
+        path = os.path.join(dir_, name)
+        return open(path, "rb").read() if os.path.exists(path) else None
+    sib = sibling_dir(argparse.Namespace(dir=src))
+    for dir_, names in ((src, REPORT_INPUTS), (sib, ("manual.json", "causes.json"))):
+        if not dir_:
+            continue
+        dest = os.path.join(root, os.path.basename(os.path.normpath(dir_)))
+        os.makedirs(dest, exist_ok=True)
+        for name in names:
+            data = read(dir_, name)
+            if data is not None:
+                with open(os.path.join(dest, name), "wb") as f:
+                    f.write(data)
+    tmp = os.path.join(root, os.path.basename(os.path.normpath(src)))
+    if not os.path.exists(os.path.join(tmp, "scan.json")):
+        with open(os.path.join(tmp, "scan.json"), "w", encoding="utf-8") as f:
+            f.write("{}\n")
+    ns = argparse.Namespace(dir=tmp, repo=None, strict=False, full=True, parse_cache=False, kb=None)
+    load_repo_config(ns)
+    cmd_parse(ns)
+    cmd_classify(ns)
+    cmd_candidates(ns)
+    return tmp
+
+
+def month_rates(rows):
+    """{YYYY-MM: (completed, green after a re-run, failed)} of allruns.jsonl rows; completed = success or failure."""
+    out = {}
+    for r in rows:
+        if r.get("conclusion") not in ("success", "failure"):
+            continue
+        m = out.setdefault((r.get("created_at") or "")[:7], [0, 0, 0])
+        m[0] += 1
+        m[1] += r["conclusion"] == "success" and (r.get("run_attempt") or 1) > 1
+        m[2] += r["conclusion"] == "failure"
+    return {k: tuple(v) for k, v in sorted(out.items())}
+
+
+def fetch_errors(args):
+    """Fetch errors of the last `scan` (cache/collect-progress.log after its last SCAN_MARK line): by HTTP status from
+    the `error` lines, and the sum of the progress lines' "N errors" (the second count). None without a marker."""
+    path = p(args, "cache", "collect-progress.log")
+    lines = open(path, encoding="utf-8", errors="replace").read().splitlines() if os.path.exists(path) else []
+    start = max((i for i, l in enumerate(lines) if l[9:].startswith(SCAN_MARK)), default=None)
+    if start is None:
+        return None
+    by, summed = {}, 0
+    for l in lines[start + 1:]:
+        body = l[9:]
+        if body.startswith("error "):
+            m = re.search(r"HTTP (\d{3})|\((\d{3})\)", body)
+            code = (m.group(1) or m.group(2)) if m else "no HTTP status"
+            by[code] = by.get(code, 0) + 1
+        m = re.search(r": \d+ logs, (\d+) errors", body)
+        summed += int(m.group(1)) if m else 0
+    return by, summed
+
+
+def extra_workflow_reruns(args, scan, since, until):
+    """{workflow: {YYYY-MM: runs green after a re-run}} of scan.json `report_workflows`, listed a week at a time (the
+    runs API returns at most 1000 results per query); no log is fetched."""
+    out = {}
+    for wf in scan.get("report_workflows") or []:
+        months = out.setdefault(wf, {})
+        for week in week_slices(since, until):
+            for event in scan.get("events") or ["push"]:
+                got = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
+                         "-f", "status=success", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
+                         "--jq", ".workflow_runs[] | select(.run_attempt > 1) | .created_at[0:7]")
+                for m in got.split():
+                    months[m] = months.get(m, 0) + 1
+    return out
+
+
+def cmd_scan_report(args):
+    """The totals of a SCAN-<date>.md, each with a second count: the state dir as it is against `--base` (default HEAD).
+    Both sides are rebuilt from their inputs alone in a temp dir (no --repo), so the backlog and candidate counts are
+    like for like; nothing in the state dir is written."""
+    import tempfile
+    src = os.path.abspath(args.dir)
+    rev = args.base
+    scan = jload(p(args, "scan.json"), {}) or {}
+    out = [f"## Totals (against {rev}; each count, then its second method)"]
+
+    def agree(ok):
+        return "agree" if ok else "DISAGREE: investigate before writing it down"
+    for name, idf in (("runs.jsonl", "run_id"), ("allruns.jsonl", "run_id")):
+        old_b, new_b = git_show(src, rev, name) or b"", open(p(args, name), "rb").read() if os.path.exists(p(args, name)) else b""
+        old = {json.loads(l)[idf]: l for l in old_b.decode().splitlines() if l.strip()}
+        new = {json.loads(l)[idf]: l for l in new_b.decode().splitlines() if l.strip()}
+        added, lost = sorted(set(new) - set(old)), sorted(set(old) - set(new))
+        changed = sorted(i for i in set(old) & set(new) if old[i] != new[i])
+        plus = len(set(new_b.decode().splitlines()) - set(old_b.decode().splitlines()) - {""})
+        minus = len(set(old_b.decode().splitlines()) - set(new_b.decode().splitlines()) - {""})
+        out.append(f"- `{name}`: {len(old)} -> {len(new)} rows, added {len(added)}, lost {len(lost)}, changed {len(changed)}"
+                   + (f" ({', '.join(map(str, changed[:5]))}{'…' if len(changed) > 5 else ''})" if changed else "")
+                   + f". Second method, lines only one side has: +{plus} -{minus} "
+                     f"({agree(plus == len(added) + len(changed) and minus == len(lost) + len(changed))}).")
+    with tempfile.TemporaryDirectory() as r1, tempfile.TemporaryDirectory() as r2:
+        was, now = rebuilt_state(r1, src, rev), rebuilt_state(r2, src)
+        load_repo_config(args)
+
+        def recs(d):
+            return {json.dumps(r, sort_keys=True, ensure_ascii=False) for r in load_failures(argparse.Namespace(dir=d))}
+
+        def line_count(d):  # second method: job ids summed over the failure lines, whole records counted once
+            n = 0
+            path = os.path.join(d, "failures.jsonl")
+            for l in (open(path, encoding="utf-8") if os.path.exists(path) else []):
+                o = json.loads(l) if l.strip() else {}
+                n += len(o["jobs"]) if "jobs" in o else 1 if "key" in o else 0
+            return n
+        ro, rn = recs(was), recs(now)
+        co, cn = line_count(was), line_count(now)
+        out.append(f"- Failure records: {len(ro)} -> {len(rn)}, added {len(rn - ro)}, lost {len(ro - rn)}. Second method, "
+                   f"job ids summed over the failure lines: {co} -> {cn} ({agree(cn - co == len(rn - ro) - len(ro - rn))}).")
+        bo = jload(os.path.join(was, "out", "backlog.json"), {}) or {}
+        bn = jload(os.path.join(now, "out", "backlog.json"), {}) or {}
+        cls = lambda e: e.get("classification_override") or e["classification"]
+        both = set(bo) & set(bn)
+        moved = sorted(i for i in both if cls(bo[i]) != cls(bn[i]))
+        status = sorted(i for i in both if bo[i].get("status") != bn[i].get("status"))
+        added = sorted(set(bn) - set(bo))
+        by_cls = {}
+        for i in added:
+            by_cls[cls(bn[i])] = by_cls.get(cls(bn[i]), 0) + 1
+        keys = lambda d: {f"{r['key']}#{r.get('sig') or sig_of(r['kind'], r.get('excerpt', ''))}"
+                          for r in load_failures(argparse.Namespace(dir=d))}
+        ko, kn = keys(was), keys(now)
+        totals = {}
+        for e in bn.values():
+            totals[cls(e)] = totals.get(cls(e), 0) + 1
+        out.append(f"- Backlog: {len(bo)} -> {len(bn)}, added {len(added)} {dict(sorted(by_cls.items()))}, reclassified "
+                   f"{len(moved)}, status changed {len(status)}, lost {len(set(bo) - set(bn))}; now "
+                   f"{', '.join(f'{k} {v}' for k, v in sorted(totals.items()))}. Second method, distinct key#sig of the "
+                   f"failure records: {len(ko)} -> {len(kn)} ({agree(len(kn) - len(ko) == len(added) - len(set(bo) - set(bn)))}).")
+        for i in moved:
+            out.append(f"  - reclassified `{i}`: {cls(bo[i])} -> {cls(bn[i])} ({bn[i]['reason']})")
+        briefs = lambda d: {f for f in os.listdir(os.path.join(d, "out", "candidates")) if f.endswith(".md")} - {"README.md"}
+        fo, fn = briefs(was), briefs(now)
+        jo = len(jload(os.path.join(was, "out", "candidates", "candidates.json"), []) or [])
+        jn = len(jload(os.path.join(now, "out", "candidates", "candidates.json"), []) or [])
+        out.append(f"- Candidate files: {len(fo)} -> {len(fn)}, added {len(fn - fo)}, removed {len(fo - fn)}. Second "
+                   f"method, candidates.json records: {jo} -> {jn} ({agree(jn - jo == len(fn) - len(fo))}).")
+        out += [f"  - added `{f}`" for f in sorted(fn - fo)] + [f"  - removed `{f}`" for f in sorted(fo - fn)]
+    errs = fetch_errors(args)
+    if errs is None:
+        out.append("- Fetch errors: not counted (no `scan` marker in cache/collect-progress.log).")
+    else:
+        by, summed = errs
+        out.append(f"- Fetch errors of the last `scan`: {sum(by.values())}"
+                   + (f" ({', '.join(f'{k}: {v}' for k, v in sorted(by.items()))})" if by else "")
+                   + f". Second method, the progress lines' error counts summed: {summed} "
+                     f"({agree(summed == sum(by.values()))}).")
+    out.append("## Checks")
+    if any(log_file(args, r["job_id"]) for r in load_failures(args)):
+        ensure_out(args, keep_inputs=True)
+        fc = rebuild_diff(src, from_cache=True)
+        plain = rebuild_diff(src)
+        out.append(f"- `rebuild-check --from-cache`: {'identical' if not fc else f'{len(fc)} differ'}; second method, "
+                   f"`rebuild-check` (the inputs alone): {'identical' if not plain else f'{len(plain)} differ'}.")
+        out += [f"  - {l}" for l in (fc or plain)[:20]]
+    else:
+        out.append("- `rebuild-check --from-cache`: not run (no cached log of failures.jsonl here; run it where `collect` ran).")
+    out.append("## Outcome, by month of the run's creation (allruns.jsonl)")
+    out.append("| month | completed runs | green after a re-run | failed | runs.jsonl: green after a re-run, failed |")
+    out.append("|---|---|---|---|---|")
+    ledger = {}
+    for r in load_ledger(args).values():
+        m = ledger.setdefault((r.get("date") or "")[:7], [0, 0])
+        m[0] += r.get("conclusion") == "success"
+        m[1] += r.get("conclusion") == "failure"
+    rates = month_rates(load_allruns(args).values())
+    for m in sorted(set(rates) | set(ledger)):
+        (n, g, f), (lg, lf) = rates.get(m, (0, 0, 0)), ledger.get(m, [0, 0])
+        gap = " (allruns.jsonl misses runs of this month)" if lg > g or lf > f else ""
+        pct = lambda x: f"{x} ({100 * x / n:.1f} %)" if n else "-"
+        out.append(f"| {m} | {n} | {pct(g)} | {pct(f)} | {lg}, {lf}{gap} |")
+    out.append("Second method: the last column counts runs.jsonl rows (a green-after-re-run row needs a failed earlier "
+               "attempt with a log; a failed row, a fetched log), so it is at most the allruns.jsonl figure; more means "
+               "`collect --all-runs` did not cover that month.")
+    if scan.get("report_workflows"):
+        if args.no_gh:
+            out.append("- scan.json report_workflows: not counted (--no-gh).")
+        else:
+            since = args.since or scan.get("since") or scan.get("until")
+            for wf, months in extra_workflow_reruns(args, scan, since, scan["until"]).items():
+                out.append(f"- `{wf}`, runs green after a re-run, {since}..{scan['until']}: "
+                           + (", ".join(f"{m} {n}" for m, n in sorted(months.items())) or "none")
+                           + " (weekly API listings, no second method).")
+    print("\n".join(out))
 
 
 # ---------------------------------------------------------------- selftest
@@ -5280,6 +5495,62 @@ def cmd_selftest(args):
         cmd_resolve(argparse.Namespace(dir=fx, log_urls=None, jobs=None, no_gh=True, refetch=False, parallel=1,
                                        full_logs=True, skip_branches=[]))
         sc["resolve on a new state dir (no failures.jsonl)"] = jload(os.path.join(fx, "resolve.json")) == []
+    # scan-report: totals against a commit, each with its second count; fetch errors after the last scan marker
+    rep = {}
+    with tempfile.TemporaryDirectory() as gitroot:
+        fx = os.path.join(gitroot, "st")
+        os.makedirs(fx)
+        git = lambda *a: subprocess.run(["git", "-C", gitroot, "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                                        capture_output=True, check=True)
+
+        def row(rid, concl="failure", day="05", attempt=1):
+            return {"run_id": rid, "workflow": "u.yml", "event": "push", "branch": "7.4", "sha": f"s{rid}",
+                    "created_at": f"2026-11-{day}T00:00:00Z", "conclusion": concl, "run_attempt": attempt}
+
+        def write(runs, recs):
+            with open(os.path.join(fx, "allruns.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps(r, sort_keys=True) + "\n" for r in runs)
+            with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps(r) + "\n" for r in recs)
+            cmd_parse(argparse.Namespace(dir=fx, repo=None))
+        jdump(os.path.join(fx, "scan.json"), {"until": "2026-11-30"})
+        write([row(1), row(2, "success")], [rec(11, "A::t", "boom")])
+        git("init", "-q")
+        git("add", "-A")
+        git("commit", "-qm", "base")
+        write([row(1), row(2, "success"), row(3, day="06"), row(4, "success", "06", 2)],
+              [rec(11, "A::t", "boom"), rec(31, "B::t", "Idle timeout reached"), rec(41, "B::t", "Idle timeout reached")])
+        os.makedirs(os.path.join(fx, "cache"))
+        with open(os.path.join(fx, "cache", "collect-progress.log"), "w", encoding="utf-8") as f:
+            f.write("10:00:00 error job 9: old\n10:00:01 scan start 2026-11-30..2026-12-01, overlap from 2026-11-16\n"
+                    "10:00:02 error job 7: gh api failed: HTTP 410: Gone\n10:00:03 2026-11-06 u.yml 7.4 run 3: 0 logs, 1 errors\n")
+        import contextlib
+        import io as io_
+        buf = io_.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io_.StringIO()):
+            cmd_scan_report(argparse.Namespace(dir=fx, base="HEAD", since=None, no_gh=True))
+        text = buf.getvalue()
+        rep["allruns.jsonl rows and the line count agree"] = "`allruns.jsonl`: 2 -> 4 rows, added 2, lost 0, changed 0. " \
+            "Second method, lines only one side has: +2 -0 (agree)" in text
+        rep["records added, with the job-id count"] = "Failure records: 1 -> 3, added 2, lost 0." in text and \
+            "1 -> 3 (agree)" in text
+        rep["backlog entries added"] = "Backlog: 1 -> 2, added 1 {'flaky': 1}" in text
+        rep["fetch errors after the last scan marker only, by status"] = "Fetch errors of the last `scan`: 1 (410: 1). " \
+            "Second method, the progress lines' error counts summed: 1 (agree)" in text
+        rep["monthly rates from allruns.jsonl"] = "| 2026-11 | 4 | 1 (25.0 %) | 2 (50.0 %) |" in text
+        rep["nothing disagrees"] = "DISAGREE" not in text
+    weeks = []
+    try:
+        globals()["gh"] = lambda *a, **k: weeks.append(next(x for x in a if x.startswith("created="))) or "2026-11\n2026-12"
+        got = extra_workflow_reruns(None, {"report_workflows": ["f.yml"], "events": ["push"]}, "2026-11-25", "2026-12-08")
+    finally:
+        globals()["gh"] = real_gh
+    rep["report_workflows: weekly listings summed by month"] = (got, weeks) == (
+        {"f.yml": {"2026-11": 2, "2026-12": 2}}, ["created=2026-11-25..2026-12-01", "created=2026-12-02..2026-12-08"])
+    cases = dict(cases, scan_report=None)
+    if not all(rep.values()):
+        failed.append("scan_report")
+        print(f"FAIL scan_report: {[k for k, v in rep.items() if not v]}\n{text}", file=sys.stderr)
     cases = dict(cases, scan_command=None)
     if not all(sc.values()):
         failed.append("scan_command")
@@ -5420,6 +5691,10 @@ def main():
     pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates) as JSON")
     cd = sub.add_parser("candidates", help="write candidates/*.md, candidates.json, others.json and groups.json")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
+    sr = sub.add_parser("scan-report", help="the totals of a SCAN-<date>.md against a commit, each with a second count")
+    sr.add_argument("--base", default="HEAD", help="commit to compare with (default HEAD: before committing the scan)")
+    sr.add_argument("--since", help="start of the report_workflows count (default scan.json since)")
+    sr.add_argument("--no-gh", action="store_true", help="skip the scan.json report_workflows count (gh calls)")
     rc = sub.add_parser("rebuild-check", help="rebuild backlog.json from the inputs alone in a temp dir; print differing ids")
     rc.add_argument("--from-cache", action="store_true",
                     help="also re-parse the cached job logs: print the failures.jsonl records and runs.jsonl rows "
@@ -5491,7 +5766,7 @@ def main():
      "link": cmd_link, "report": cmd_report, "annotate": cmd_annotate, "resolve": cmd_resolve, "seen": cmd_seen,
      "backfill": cmd_backfill, "candidates": cmd_candidates, "pipe": cmd_pipe, "selftest": cmd_selftest, "all": cmd_all,
      "rebuild-check": cmd_rebuild_check, "cause": cmd_cause,
-     "extract": cmd_extract, "scan": cmd_scan}[args.cmd](args)
+     "extract": cmd_extract, "scan": cmd_scan, "scan-report": cmd_scan_report}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ board-files          ──► out/board/{candidates,others,groups}.json   the C
 board-ops plan       ──► out/board-ops/batch-NN.json   db_write calls that publish out/board/ to the board's database (no --dir)
 board-ops finish     ──► out/board-ops/final-NN.json   the last calls: index documents, build done, lock released
 all [--repo] = parse + classify + report + candidates
+scan-report [--base REV] ──► stdout  the Totals, Checks and Outcome of a SCAN-<date>.md against a commit, each count with a second one
 scan --until D [--repo] = collect, collect --all-runs, collect --reruns, all, resolve --full-logs, all, link --quick, all; writes only `until` into scan.json
 ```
 
@@ -142,6 +143,16 @@ python3 flaky_scan.py --dir symfony scan --until 2026-11-27 --repo ../../symfony
 2. `collect --all-runs` and `collect --reruns` over the overlap window to `--until`: `--all-runs` overwrites the row of every run it lists and the runs API filters on the run's creation date, which a re-run keeps (longest delay measured from creation to the latest attempt: 9.81 days).
 3. Writes `until` (and `since` on a first scan) into scan.json and changes no other byte of the file, so a hand-kept layout stays; `collect` alone still rewrites scan.json through `jdump`.
 4. `all`, then `resolve --full-logs` (after `all`, so the unattributed jobs of the new runs are in `failures.jsonl`), `all`, `link --quick`, `all`.
+
+**`scan-report [--base REV] [--no-gh] [--since D]`** prints, before the scan is committed, what a `SCAN-<date>.md` needs, each count followed by a second, independent one and `agree` or `DISAGREE` (a disagreement is investigated before the figure is written down). Both sides, the state dir now and its inputs at `--base` (default `HEAD`), are rebuilt in temp dirs from their inputs alone (no `--repo`, no cache), so backlog and candidate counts are like for like; the state dir is not written.
+- `runs.jsonl` and `allruns.jsonl`: rows added, lost and changed by run id; second, the lines only one side has (a changed row is one line on each side).
+- Failure records added and lost (record by record); second, the job ids summed over the failure lines.
+- Backlog entries added (by class), reclassified (listed), status changed and lost; second, the distinct `key#sig` of the records.
+- Candidate files added and removed (listed); second, the `candidates.json` records.
+- Fetch errors of the last `scan`, by HTTP status: `collect` writes each failed job list or log as an `error` line of `cache/collect-progress.log`, `scan` a `scan start` line; second, the progress lines' `N errors` summed.
+- `rebuild-check --from-cache` where the cache holds logs; second, `rebuild-check` on the inputs alone.
+- Outcome: per month of run creation, from `allruns.jsonl`, the completed runs (conclusion success or failure), the share green after a re-run (success, `run_attempt` > 1) and the share failed; second, the `runs.jsonl` rows of the month, which can only be fewer (a month where they are more is flagged: `collect --all-runs` did not cover it).
+- scan.json `report_workflows` (optional list of workflow files not scanned): runs green after a re-run per month, listed a week at a time from `--since` (default scan.json `since`) to `until`, no log fetched, no second method; `--no-gh` skips it.
 
 The same steps by hand:
 ```bash
