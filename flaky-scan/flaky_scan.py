@@ -3956,7 +3956,8 @@ def cmd_scan_report(args):
         minus = len(set(old_b.decode().splitlines()) - set(new_b.decode().splitlines()) - {""})
         out.append(f"- `{name}`: {len(old)} -> {len(new)} rows, added {len(added)}, lost {len(lost)}, changed {len(changed)}"
                    + (f" ({', '.join(map(str, changed[:5]))}{'…' if len(changed) > 5 else ''})" if changed else "")
-                   + f". Second method, lines only one side has: +{plus} -{minus} "
+                   + f". Duplicate-id check, not an independent count (with unique run ids it always agrees), lines only "
+                     f"one side has: +{plus} -{minus} "
                      f"({agree(plus == len(added) + len(changed) and minus == len(lost) + len(changed))}).")
     with tempfile.TemporaryDirectory() as r1, tempfile.TemporaryDirectory() as r2:
         was, now = rebuilt_state(r1, src, rev), rebuilt_state(r2, src)
@@ -5764,8 +5765,9 @@ def cmd_selftest(args):
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io_.StringIO()):
             cmd_scan_report(argparse.Namespace(dir=fx, base="HEAD", since=None, no_gh=True))
         text = buf.getvalue()
-        rep["allruns.jsonl rows and the line count agree"] = "`allruns.jsonl`: 2 -> 4 rows, added 2, lost 0, changed 0. " \
-            "Second method, lines only one side has: +2 -0 (agree)" in text
+        rep["allruns.jsonl rows, with a duplicate-id check that says what it is"] = (
+            "`allruns.jsonl`: 2 -> 4 rows, added 2, lost 0, changed 0. Duplicate-id check, not an independent count (with "
+            "unique run ids it always agrees), lines only one side has: +2 -0 (agree)" in text)
         rep["records added, with the record-level second count"] = (
             "Failure records: 1 -> 3, added 2, lost 0. Second method, failure lines joined by hand with their job lines "
             "and runs.jsonl rows: 1 -> 3, added 2, lost 0 (agree)" in text)
