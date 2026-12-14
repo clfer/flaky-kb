@@ -2264,8 +2264,9 @@ def run_months(args):
 
 def archive_logs(args, month, dest_dir):
     """The cached logs (decompressed) and job metas of the jobs whose run was created in `month` -> one
-    <dest_dir>/<state dir>-logs-<month>.tar.xz, outside any git work tree. Members sorted, times and owners zeroed:
-    the same cache gives the same bytes."""
+    <dest_dir>/<state dir>-logs-<month>.tar.xz, outside any git work tree. An existing archive of that month is
+    merged, never shrunk: a member no longer cached is kept, a cached one replaces its archived copy. Members sorted,
+    times and owners zeroed: the same members give the same bytes."""
     import io
     import lzma
     import tarfile
@@ -2274,24 +2275,32 @@ def archive_logs(args, month, dest_dir):
                          text=True).stdout.strip()
     if top and os.path.commonpath([dest_dir, os.path.abspath(top)]) == os.path.abspath(top):
         sys.exit(f"archive: {dest_dir} is inside the git work tree {top}: give a directory outside it")
-    months, members = run_months(args), []
-    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json")), key=lambda x: int(os.path.basename(x)[:-5])):
+    months, cached = run_months(args), {}
+    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
         rid = job.get("run_id")
         if not log_file(args, job["id"]) or months.get(rid, (jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {})
                                                         .get("created_at", "")[:7]) != month:
             continue
-        members.append((f"jobs/{job['id']}.json", open(meta_path, "rb").read()))
-        members.append((f"logs/{job['id']}.log", read_log(args, job["id"]).encode("utf-8")))
-    if not members:
-        print(f"archive: no cached log of a run created in {month}", file=sys.stderr)
-        return None
-    os.makedirs(dest_dir, exist_ok=True)
+        cached[f"jobs/{job['id']}.json"] = open(meta_path, "rb").read()
+        cached[f"logs/{job['id']}.log"] = read_log(args, job["id"]).encode("utf-8")
     path = os.path.join(dest_dir, f"{os.path.basename(os.path.normpath(args.dir))}-logs-{month}.tar.xz")
+    if not cached:
+        print(f"archive: no cached log of a run created in {month}"
+              + (f"; {path} left as it is" if os.path.exists(path) else ""), file=sys.stderr)
+        return None
+    members = {}
+    if os.path.exists(path):
+        with tarfile.open(path) as old:  # a damaged archive stops here, before anything is replaced
+            members = {m.name: old.extractfile(m).read() for m in old.getmembers() if m.isfile()}
+    kept = sum(1 for n in members if n.startswith("logs/") and n not in cached)
+    members.update(cached)
+    order = lambda n: (int(re.sub(r"\D", "", n) or 0), n.startswith("logs/"), n)  # per job: meta, then log
+    os.makedirs(dest_dir, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=dest_dir, suffix=".tmp")
     try:
         with open(fd, "wb") as raw, lzma.open(raw, "wb", preset=6) as xz, tarfile.open(fileobj=xz, mode="w") as tar:
-            for name, data in members:
+            for name, data in sorted(members.items(), key=lambda kv: order(kv[0])):
                 info = tarfile.TarInfo(name)
                 info.size, info.mtime, info.mode = len(data), 0, 0o644
                 tar.addfile(info, io.BytesIO(data))
@@ -2299,7 +2308,8 @@ def archive_logs(args, month, dest_dir):
         os.unlink(tmp)
         raise
     os.replace(tmp, path)
-    print(f"archive: {len(members) // 2} job logs of {month} -> {path} ({os.path.getsize(path)} bytes)", file=sys.stderr)
+    print(f"archive: {sum(1 for n in members if n.startswith('logs/'))} job logs of {month} ({kept} kept from the "
+          f"existing archive, no longer cached) -> {path} ({os.path.getsize(path)} bytes)", file=sys.stderr)
     return path
 
 
@@ -5709,6 +5719,27 @@ def cmd_selftest(args):
                 body = tar.extractfile("logs/70.log").read().decode()
             xt["archive: that month's logs and metas, decompressed, same bytes twice"] = (
                 names == ["jobs/70.json", "logs/70.log"] and body == read_log(en, 70) and a1 == a2)
+            # a pruned cache must not shrink the month's archive: union, the cached copy wins
+            save_job(en, 7, 71, "Unit", "second log\n", full=True)
+            archive_logs(en, "2026-11", out)
+            os.unlink(log_file(en, 70))
+            save_job(en, 7, 71, "Unit", "second log\nfetched again\n", full=True)
+            arch = archive_logs(en, "2026-11", out)
+            merged = open(arch, "rb").read()
+            with tarfile.open(arch) as tar:
+                names = {n: tar.extractfile(n).read().decode() for n in tar.getnames()}
+            xt["archive: a member no longer cached is kept, the cached copy wins"] = (
+                list(names) == ["jobs/70.json", "logs/70.log", "jobs/71.json", "logs/71.log"]
+                and names["logs/70.log"] == body and names["logs/71.log"] == "second log\nfetched again\n")
+            os.unlink(p(en, "cache", "jobs", "70.json"))
+            save_job(en, 7, 70, "Unit", "\n".join(log) + "\n", full=True)
+            with tempfile.TemporaryDirectory() as out2:
+                xt["archive: a merge gives the bytes of one write from a full cache"] = (
+                    open(archive_logs(en, "2026-11", out2), "rb").read() == merged)
+            os.unlink(log_file(en, 70))
+            os.unlink(log_file(en, 71))
+            xt["archive: nothing cached for the month leaves the archive as it is"] = (
+                archive_logs(en, "2026-11", out) is None and open(arch, "rb").read() == merged)
     cases = dict(cases, extract_archive=None)
     if not all(xt.values()):
         failed.append("extract_archive")
