@@ -2183,31 +2183,124 @@ def fetch_url(url, dest):
     return (r.stdout.strip() or "000"), scrub(r.stderr.strip())[:300]
 
 
-EXTRACT_HIT = re.compile(r"^\d+\) [\w\\]+::|KO src[\\/]|Fatal error|PHP Fatal|Process completed with exit code")
+# extract: what triage, fixer and reviewer read of a failed job (failure output and its surroundings, never the whole log)
+EXTRACT_DIR = "extracts"  # <state dir>/extracts/<job>.txt, committable: the logs themselves stay in the git-ignored cache/
+EXTRACT_LISTED = re.compile(r"^\s+[⨯!]\s")  # Collision listing: a failed or warned test
+EXTRACT_BLOCK = re.compile(r"^\s+FAILED\s|^\d+\) [\w\\]+::")  # Collision failure block, PHPUnit numbered failure
+EXTRACT_BLOCK_END = re.compile(r"^\s+FAILED\s|^\d+\) [\w\\]+::|^\s*Tests:\s")
+EXTRACT_SUMMARY = re.compile(r"^\s*(?:Tests:|Duration:|Time:|ERRORS!|FAILURES!|OK \(|There (?:was|were) \d+ )")
+EXTRACT_ERROR = re.compile(r"##\[error\]|Fatal error|Segmentation fault|Premature end of PHP process|KO src[\\/]")
+EXTRACT_VERSION = 1  # the header names it: a rule change raises it, and `extract` rewrites the files of an older one
+
+
+def extract_text(raw_lines, head, before=25, block=60):
+    """The extract of one job log: its failing and warned tests with 3 lines before, 1 after and their class header
+    (Collision listing), each
+    failure block up to `block` lines or the next block (Collision `FAILED`, PHPUnit `N) Class::method`), the summary
+    lines, the `before` lines ahead of each `##[error]` / fatal / segfault line and 2 after, the step headers. Kept lines
+    are `<line number>: <line>` with their timestamps, colours stripped, URLs cut to their host; `...` marks a gap."""
+    raw = [scrub(ANSI.sub("", l)) for l in raw_lines]
+    body = [TS.sub("", l) for l in raw]
+    keep, header = set(), None
+
+    def add(a, b):
+        keep.update(range(max(0, a), min(len(raw), b)))
+    for i, l in enumerate(body):
+        if COLLISION_CLASS.match(l):
+            header = i
+        if EXTRACT_LISTED.match(l):
+            add(i - 3, i + 2)
+            if header is not None:
+                add(header, header + 1)
+        elif EXTRACT_BLOCK.match(l):
+            j = i + 1
+            while j < len(body) and j < i + block and not EXTRACT_BLOCK_END.match(body[j]):
+                j += 1
+            add(i, j)
+        elif EXTRACT_SUMMARY.match(l) or l.startswith("##[group]Run "):
+            add(i, i + 1)
+        if EXTRACT_ERROR.search(l):
+            add(i - before, i + 3)
+    out, prev = [f"{head} ({len(raw)} lines; extract v{EXTRACT_VERSION})"], -1
+    for i in sorted(keep):
+        if i != prev + 1:
+            out.append("...")
+        out.append(f"{i + 1}: {raw[i][:600]}")
+        prev = i
+    return "\n".join(out) + "\n"
 
 
 def cmd_extract(args):
-    """cache/logs -> cache/extract/<job>.txt: grep_lines() + `--context` lines after each failure header,
-    capped at `--max-lines`. Agents read these, never the full logs."""
-    n = 0
+    """cache/logs -> <dir>/extracts/<job>.txt (extract_text). A file of the current EXTRACT_VERSION is kept unless
+    --refresh; the content depends on the log alone, so a rebuild gives the same bytes."""
+    n = kept = 0
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
-        src, dest = log_file(args, job["id"]), p(args, "cache", "extract", f"{job['id']}.txt")
-        if not src or (os.path.exists(dest) and os.path.getmtime(dest) >= os.path.getmtime(src) and not args.refresh):
+        dest = p(args, EXTRACT_DIR, f"{job['id']}.txt")
+        if not log_file(args, job["id"]):
             continue
-        lines = [scrub(clean(x)) for x in read_log(args, job["id"]).splitlines()]
-        keep = set()
-        for i, l in enumerate(lines):
-            if EXTRACT_HIT.search(l):
-                keep.update(range(i, min(len(lines), i + 1 + args.context)))
-        body = [f"{i + 1}: {lines[i][:300]}" for i in sorted(keep)][:args.max_lines]
-        head = [f"# job {job['id']} run {job['run_id']} {job.get('name', '')} ({len(lines)} lines)", "## grep",
-                *grep_lines("\n".join(lines)), "## context"]
+        if os.path.exists(dest) and not args.refresh:
+            with open(dest, encoding="utf-8") as f:
+                if f.readline().rstrip().endswith(f"extract v{EXTRACT_VERSION})"):
+                    kept += 1
+                    continue
+        text = extract_text(raw_log_lines(args, job["id"]),
+                            f"# job {job['id']} run {job.get('run_id')} {job.get('name', '')}".rstrip())
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w", encoding="utf-8") as f:
-            f.write("\n".join(head + body) + "\n")
+            f.write(text)
         n += 1
-    print(f"extract: {n} files written to cache/extract", file=sys.stderr)
+    print(f"extract: {n} files written to {p(args, EXTRACT_DIR)}, {kept} already there (--refresh rewrites them)",
+          file=sys.stderr)
+
+
+def run_months(args):
+    """run id -> YYYY-MM of its creation: allruns.jsonl, else runs.jsonl's date, else cache/runs/<run>.json."""
+    months = {rid: (r.get("created_at") or "")[:7] for rid, r in load_allruns(args).items()}
+    for rid, r in load_ledger(args).items():
+        months.setdefault(rid, (r.get("date") or "")[:7])
+    return months
+
+
+def archive_logs(args, month, dest_dir):
+    """The cached logs (decompressed) and job metas of the jobs whose run was created in `month` -> one
+    <dest_dir>/<state dir>-logs-<month>.tar.xz, outside any git work tree. Members sorted, times and owners zeroed:
+    the same cache gives the same bytes."""
+    import io
+    import lzma
+    import tarfile
+    dest_dir = os.path.abspath(dest_dir)
+    top = subprocess.run(["git", "-C", os.path.abspath(args.dir), "rev-parse", "--show-toplevel"], capture_output=True,
+                         text=True).stdout.strip()
+    if top and os.path.commonpath([dest_dir, os.path.abspath(top)]) == os.path.abspath(top):
+        sys.exit(f"archive: {dest_dir} is inside the git work tree {top}: give a directory outside it")
+    months, members = run_months(args), []
+    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json")), key=lambda x: int(os.path.basename(x)[:-5])):
+        job = jload(meta_path)
+        rid = job.get("run_id")
+        if not log_file(args, job["id"]) or months.get(rid, (jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {})
+                                                        .get("created_at", "")[:7]) != month:
+            continue
+        members.append((f"jobs/{job['id']}.json", open(meta_path, "rb").read()))
+        members.append((f"logs/{job['id']}.log", read_log(args, job["id"]).encode("utf-8")))
+    if not members:
+        print(f"archive: no cached log of a run created in {month}", file=sys.stderr)
+        return None
+    os.makedirs(dest_dir, exist_ok=True)
+    path = os.path.join(dest_dir, f"{os.path.basename(os.path.normpath(args.dir))}-logs-{month}.tar.xz")
+    fd, tmp = tempfile.mkstemp(dir=dest_dir, suffix=".tmp")
+    try:
+        with open(fd, "wb") as raw, lzma.open(raw, "wb", preset=6) as xz, tarfile.open(fileobj=xz, mode="w") as tar:
+            for name, data in members:
+                info = tarfile.TarInfo(name)
+                info.size, info.mtime, info.mode = len(data), 0, 0o644
+                tar.addfile(info, io.BytesIO(data))
+    except BaseException:
+        os.unlink(tmp)
+        raise
+    os.replace(tmp, path)
+    print(f"archive: {len(members) // 2} job logs of {month} -> {path} ({os.path.getsize(path)} bytes)", file=sys.stderr)
+    return path
 
 
 def ordered_map(fn, items, workers):
@@ -3561,6 +3654,8 @@ def cmd_scan(args):
     prev = args.since or scan.get("until")
     if not prev:
         sys.exit("scan: scan.json has no `until` (a first scan): give --since")
+    if bool(args.archive_month) != bool(args.archive_dir):
+        sys.exit("scan: --archive-month and --archive-dir go together")
     if args.until < prev:
         sys.exit(f"scan: --until {args.until} is before the start {prev}")
     overlap = str(dt.date.fromisoformat(prev) - dt.timedelta(days=args.overlap)) if scan.get("until") else prev
@@ -3592,6 +3687,11 @@ def cmd_scan(args):
                           ("link --quick", cmd_link, link), ("all", cmd_all, plain)):
         print(f"scan: {label}", file=sys.stderr)
         fn(argparse.Namespace(**ns))
+    if args.extract:
+        print("scan: extract", file=sys.stderr)
+        cmd_extract(argparse.Namespace(**{**plain, "refresh": False}))
+    if args.archive_month:
+        archive_logs(args, args.archive_month, args.archive_dir)
 
 
 # ---------------------------------------------------------------- rebuild-check
@@ -5470,7 +5570,7 @@ def cmd_selftest(args):
                 cmd_link=lambda a: calls.append(("link", a.quick)),
                 failed_runs=lambda a, wf, ev, window: calls.append(("list", wf, ev, window)) or [{"id": r} for r in missed])
             sn = argparse.Namespace(dir=fx, until="2026-11-27", since=None, overlap=14, repo="/clone", kb=None, jobs=3,
-                                    skip_branches=[])
+                                    skip_branches=[], extract=False, archive_month=None, archive_dir=None)
             cmd_scan(sn)
             sc["recipe in order, windows from the previous until"] = calls == [
                 ("list", "u.yml", "push", "2026-11-06..2026-11-19"),
@@ -5551,6 +5651,68 @@ def cmd_selftest(args):
     if not all(rep.values()):
         failed.append("scan_report")
         print(f"FAIL scan_report: {[k for k, v in rep.items() if not v]}\n{text}", file=sys.stderr)
+    # extract: Collision listing, failure block, summary, the lines before ##[error]; a committable file per job
+    ts = "2026-11-02T10:00:{:02d}.0000000Z "
+    log = [ts.format(i % 60) + l for i, l in enumerate(
+        ["##[group]Run php artisan test", "setup noise"] + [f"noise {k}" for k in range(40)] +
+        ["   PASS  Tests\\Unit\\OkTest", "  ✓ it works", "", "   FAIL  Tests\\Unit\\BadTest", "  ✓ first",
+         "  \x1b[31m⨯\x1b[39m it breaks                0.10s", "  ✓ last", "", "  ──────", "   FAILED  Tests\\Unit\\BadTest > it breaks",
+         "  Failed asserting that false is true. See https://example.test/x?sig=secret", "", "  at tests/Unit/BadTest.php:12"] +
+        [f"filler {k}" for k in range(30)] +
+        ["  Tests:    1 failed, 2 passed (3 assertions)", "  Duration: 1.00s", "##[error]Process completed with exit code 1."])]
+    ext = extract_text(log, "# job 5")
+    xl = ext.splitlines()
+    xt = {
+        "header with the line count and the version": xl[0] == f"# job 5 ({len(log)} lines; extract v{EXTRACT_VERSION})",
+        "step header kept, its noise not": xl[1].startswith("1: ") and "Run php artisan test" in xl[1] and xl[2] == "...",
+        "failed test with 3 lines before, 1 after, timestamps kept": any(
+            l.startswith(f"{46}: 2026-11-02T10:00:45") and l.endswith("FAIL  Tests\\Unit\\BadTest") for l in xl)
+            and any(l.startswith("47: ") for l in xl) and any(l.startswith("49: ") for l in xl)
+            and not any(l.startswith("43: ") for l in xl),
+        "colours stripped": not any("\x1b" in l for l in xl),
+        "failure block until the next header, URL cut to its host": any(
+            "Failed asserting that false is true. See example.test" in l for l in xl) and "secret" not in ext,
+        "summary kept": any("Tests:    1 failed" in l for l in xl) and any("Duration: 1.00s" in l for l in xl),
+        "the 25 lines before ##[error] and 2 after": [l.split(":")[0] for l in extract_text(
+            [f"n{k}" for k in range(40)] + ["##[error]boom", "a", "b", "c"], "#").splitlines()[1:]]
+            == ["..."] + [str(k) for k in range(16, 44)],
+        "a far class header is kept with its failed test": "1: " + "   FAIL  Tests\\Unit\\FarTest" in extract_text(
+            ["   FAIL  Tests\\Unit\\FarTest"] + ["  ✓ ok"] * 10 + ["  ⨯ breaks"], "#"),
+        "PHPUnit numbered failure is a block": extract_text(["1) A\\BTest::testC", "boom", "x"], "#").splitlines()[1:]
+            == ["1: 1) A\\BTest::testC", "2: boom", "3: x"],
+    }
+    with tempfile.TemporaryDirectory() as fx:
+        en = argparse.Namespace(dir=fx, refresh=False)
+        save_job(en, 7, 70, "Unit", "\n".join(log) + "\n", full=True)
+        cmd_extract(en)
+        path = os.path.join(fx, EXTRACT_DIR, "70.txt")
+        first = open(path, encoding="utf-8").read()
+        xt["one file per job in <dir>/extracts/"] = first == extract_text(log, "# job 70 run 7 Unit")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(first.replace(f"extract v{EXTRACT_VERSION})", "extract v0)", 1))
+        cmd_extract(en)
+        xt["a file of an older version is rewritten"] = open(path, encoding="utf-8").read() == first
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("kept\n")
+        cmd_extract(en)
+        xt["a current file is kept without --refresh"] = open(path, encoding="utf-8").read().endswith("kept\n")
+        # archive: the logs of one month, outside any git work tree, same bytes twice
+        save_job(en, 8, 80, "Unit", "december log\n", full=True)
+        with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f:
+            f.write(json.dumps({"run_id": 7, "date": "2026-11-02"}) + "\n" + json.dumps({"run_id": 8, "date": "2026-12-01"}) + "\n")
+        with tempfile.TemporaryDirectory() as out:
+            import tarfile
+            a1 = open(archive_logs(en, "2026-11", out), "rb").read()
+            a2 = open(archive_logs(en, "2026-11", out), "rb").read()
+            with tarfile.open(os.path.join(out, f"{os.path.basename(fx)}-logs-2026-11.tar.xz")) as tar:
+                names = tar.getnames()
+                body = tar.extractfile("logs/70.log").read().decode()
+            xt["archive: that month's logs and metas, decompressed, same bytes twice"] = (
+                names == ["jobs/70.json", "logs/70.log"] and body == read_log(en, 70) and a1 == a2)
+    cases = dict(cases, extract_archive=None)
+    if not all(xt.values()):
+        failed.append("extract_archive")
+        print(f"FAIL extract_archive: {[k for k, v in xt.items() if not v]}\n{ext}", file=sys.stderr)
     cases = dict(cases, scan_command=None)
     if not all(sc.values()):
         failed.append("scan_command")
@@ -5611,10 +5773,9 @@ def main():
                    help="list every completed run, green ones included (no logs) -> allruns.jsonl")
     c.add_argument("--reruns", action="store_true",
                    help="runs green after a re-run: fetch the failed jobs of their earlier attempts")
-    ex = sub.add_parser("extract", help="cache/logs -> cache/extract/<job>.txt (failure context for agents)")
-    ex.add_argument("--context", type=int, default=20)
-    ex.add_argument("--max-lines", type=int, default=200)
-    ex.add_argument("--refresh", action="store_true")
+    ex = sub.add_parser("extract", help="cache/logs -> <dir>/extracts/<job>.txt, committable (the failure output of "
+                                        "each job and its surroundings)")
+    ex.add_argument("--refresh", action="store_true", help="rewrite the extracts already there")
 
     i = sub.add_parser("ingest-mcp", help="load GitHub MCP JSON dumps into the cache")
     i.add_argument("files", nargs="+", help="files or globs")
@@ -5729,6 +5890,10 @@ def main():
     sc.add_argument("--kb", help="path to KNOWLEDGE.md")
     sc.add_argument("--jobs", type=int, default=4, help="gh calls at a time in collect and resolve (default 4)")
     sc.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
+    sc.add_argument("--extract", action="store_true", help="last: `extract` (writes <dir>/extracts/, to commit)")
+    sc.add_argument("--archive-month", metavar="YYYY-MM",
+                    help="last: archive the cached logs of the runs created that month into one .tar.xz (--archive-dir)")
+    sc.add_argument("--archive-dir", help="directory of the archive, outside any git work tree")
     al = sub.add_parser("all", help="parse + classify + report + candidates")
     al.add_argument("--repo", help="upstream clone for fix checks and for cut test names")
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
