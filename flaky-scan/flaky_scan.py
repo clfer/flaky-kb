@@ -2262,6 +2262,22 @@ def run_months(args):
     return months
 
 
+def archive_dest(month, dest_dir):
+    """The archive directory, symlinks resolved, or exit: `month` is YYYY-MM and no git work tree holds the directory
+    (any repository, not only the state dir's: one `git add` would publish the logs)."""
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month or ""):
+        sys.exit(f"archive: month {month!r} is not YYYY-MM")
+    dest_dir = os.path.realpath(dest_dir)
+    probe = dest_dir
+    while not os.path.isdir(probe):
+        probe = os.path.dirname(probe)
+    top = subprocess.run(["git", "-C", probe, "rev-parse", "--show-toplevel"], capture_output=True,
+                         text=True).stdout.strip()
+    if top:
+        sys.exit(f"archive: {dest_dir} is inside the git work tree {top}: give a directory outside any")
+    return dest_dir
+
+
 def archive_logs(args, month, dest_dir):
     """The cached logs (decompressed) and job metas of the jobs whose run was created in `month` -> one
     <dest_dir>/<state dir>-logs-<month>.tar.xz, outside any git work tree. An existing archive of that month is
@@ -2270,11 +2286,7 @@ def archive_logs(args, month, dest_dir):
     import io
     import lzma
     import tarfile
-    dest_dir = os.path.abspath(dest_dir)
-    top = subprocess.run(["git", "-C", os.path.abspath(args.dir), "rev-parse", "--show-toplevel"], capture_output=True,
-                         text=True).stdout.strip()
-    if top and os.path.commonpath([dest_dir, os.path.abspath(top)]) == os.path.abspath(top):
-        sys.exit(f"archive: {dest_dir} is inside the git work tree {top}: give a directory outside it")
+    dest_dir = archive_dest(month, dest_dir)
     months, cached = run_months(args), {}
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
@@ -3666,6 +3678,8 @@ def cmd_scan(args):
         sys.exit("scan: scan.json has no `until` (a first scan): give --since")
     if bool(args.archive_month) != bool(args.archive_dir):
         sys.exit("scan: --archive-month and --archive-dir go together")
+    if args.archive_month:
+        archive_dest(args.archive_month, args.archive_dir)  # before the scan, not after an hour of it
     if args.until < prev:
         sys.exit(f"scan: --until {args.until} is before the start {prev}")
     overlap = str(dt.date.fromisoformat(prev) - dt.timedelta(days=args.overlap)) if scan.get("until") else prev
@@ -5595,6 +5609,14 @@ def cmd_selftest(args):
             cmd_scan(argparse.Namespace(**{**vars(sn), "until": "2026-11-30"}))
             sc["a missed failed run: failed runs collected from the overlap start"] = calls[1][:3] == (
                 "collect", "2026-11-13", "2026-11-30")
+            del calls[:]
+            subprocess.run(["git", "init", "-q", os.path.join(fx, "repo")], check=True)
+            try:
+                cmd_scan(argparse.Namespace(**{**vars(sn), "until": "2026-11-30", "archive_month": "2026-11",
+                                               "archive_dir": os.path.join(fx, "repo", "logs")}))
+            except SystemExit:
+                pass
+            sc["an archive dir in a git work tree stops the scan before collect"] = calls == []
         finally:
             globals().update(saved)
     with tempfile.TemporaryDirectory() as fx:
@@ -5740,6 +5762,21 @@ def cmd_selftest(args):
             os.unlink(log_file(en, 71))
             xt["archive: nothing cached for the month leaves the archive as it is"] = (
                 archive_logs(en, "2026-11", out) is None and open(arch, "rb").read() == merged)
+        with tempfile.TemporaryDirectory() as other, tempfile.TemporaryDirectory() as outside:
+            subprocess.run(["git", "init", "-q", other], check=True)
+            os.symlink(other, os.path.join(outside, "link"))
+            refused = []
+            for dest in (os.path.join(other, "new", "dir"), os.path.join(outside, "link", "x")):
+                try:
+                    archive_dest("2026-11", dest)
+                except SystemExit:
+                    refused.append(dest)
+            xt["archive: refused in any git work tree, through a symlink too"] = len(refused) == 2
+            try:
+                archive_dest("2026-13", outside)
+                xt["archive: a month that is not YYYY-MM is refused"] = False
+            except SystemExit:
+                xt["archive: a month that is not YYYY-MM is refused"] = True
     cases = dict(cases, extract_archive=None)
     if not all(xt.values()):
         failed.append("extract_archive")
