@@ -3881,23 +3881,37 @@ def month_rates(rows):
 
 
 def fetch_errors(args):
-    """Fetch errors of the last `scan` (cache/collect-progress.log after its last SCAN_MARK line): by HTTP status from
-    the `error` lines, and the sum of the progress lines' "N errors" (the second count). None without a marker."""
+    """`collect` fetch errors since the last `scan` (cache/collect-progress.log after its last SCAN_MARK line): by HTTP
+    status from the `error` lines, and the jobs those lines name that still have no cached log. None without a marker.
+    The progress lines' "N errors" come from the counter that writes the `error` lines: no second count."""
     path = p(args, "cache", "collect-progress.log")
     lines = open(path, encoding="utf-8", errors="replace").read().splitlines() if os.path.exists(path) else []
     start = max((i for i, l in enumerate(lines) if l[9:].startswith(SCAN_MARK)), default=None)
     if start is None:
         return None
-    by, summed = {}, 0
+    by, jobs = {}, set()
     for l in lines[start + 1:]:
         body = l[9:]
         if body.startswith("error "):
             m = re.search(r"HTTP (\d{3})|\((\d{3})\)", body)
             code = (m.group(1) or m.group(2)) if m else "no HTTP status"
             by[code] = by.get(code, 0) + 1
-        m = re.search(r": \d+ logs, (\d+) errors", body)
-        summed += int(m.group(1)) if m else 0
-    return by, summed
+            j = re.match(r"error job (\d+):", body)
+            if j:
+                jobs.add(int(j.group(1)))
+    return by, sum(1 for j in jobs if not log_file(args, j))
+
+
+RESOLVE_FETCH_OK = (None, "gh api ok", "HTTP 200", "no URL and --no-gh")
+
+
+def resolve_fetch_errors(args):
+    """(fetch errors, jobs with no log found) of the last `resolve` (resolve.json), or None without one."""
+    rows = jload(p(args, "resolve.json"), None)
+    if rows is None:
+        return None
+    return (sum(1 for r in rows if r.get("fetch") not in RESOLVE_FETCH_OK),
+            sum(1 for r in rows if r.get("source") == "none"))
 
 
 def extra_workflow_reruns(args, scan, since, until):
@@ -3992,11 +4006,17 @@ def cmd_scan_report(args):
     if errs is None:
         out.append("- Fetch errors: not counted (no `scan` marker in cache/collect-progress.log).")
     else:
-        by, summed = errs
-        out.append(f"- Fetch errors of the last `scan`: {sum(by.values())}"
+        by, missing = errs
+        out.append(f"- Collect fetch errors since the last `scan` marker: {sum(by.values())}"
                    + (f" ({', '.join(f'{k}: {v}' for k, v in sorted(by.items()))})" if by else "")
-                   + f". Second method, the progress lines' error counts summed: {summed} "
-                     f"({agree(summed == sum(by.values()))}).")
+                   + f"; {missing} job{'' if missing == 1 else 's'} named there still ha{'s' if missing == 1 else 've'} "
+                     "no cached log (no independent second count: the per-run `N errors` come from the same counter).")
+    rerr = resolve_fetch_errors(args)
+    if rerr is None:
+        out.append("- Resolve fetch errors: not counted (no resolve.json).")
+    else:
+        out.append(f"- Resolve fetch errors (resolve.json): {rerr[0]}. Second method, its jobs with no log found "
+                   f"(source none): {rerr[1]} ({agree(rerr[0] == rerr[1])}).")
     out.append("## Checks")
     if any(log_file(args, r["job_id"]) for r in load_failures(args)):
         ensure_out(args, keep_inputs=True)
@@ -5723,6 +5743,8 @@ def cmd_selftest(args):
         with open(os.path.join(fx, "cache", "collect-progress.log"), "w", encoding="utf-8") as f:
             f.write("10:00:00 error job 9: old\n10:00:01 scan start 2026-11-30..2026-12-01, overlap from 2026-11-16\n"
                     "10:00:02 error job 7: gh api failed: HTTP 410: Gone\n10:00:03 2026-11-06 u.yml 7.4 run 3: 0 logs, 1 errors\n")
+        jdump(os.path.join(fx, "resolve.json"), [{"job_id": 8, "fetch": "gh api failed: HTTP 410", "source": "none"},
+                                                 {"job_id": 9, "fetch": "gh api ok", "source": "full log"}])
         import contextlib
         import io as io_
         buf = io_.StringIO()
@@ -5738,8 +5760,12 @@ def cmd_selftest(args):
             "Backlog: 1 -> 2, added 1 {'flaky': 1}" in text and "Second method, the rows of BACKLOG.md: 1 -> 2, added 1 "
             "{'flaky': 1}, reclassified 0, status changed 0, lost 0 (agree)" in text)
         rep["candidate files, with the files candidates.json names"] = "Second method, the files candidates.json names: " in text
-        rep["fetch errors after the last scan marker only, by status"] = "Fetch errors of the last `scan`: 1 (410: 1). " \
-            "Second method, the progress lines' error counts summed: 1 (agree)" in text
+        rep["collect fetch errors after the last scan marker only, by status, with the jobs still missing"] = (
+            "Collect fetch errors since the last `scan` marker: 1 (410: 1); 1 job named there still has no cached log "
+            "(no independent second count: the per-run `N errors` come from the same counter)." in text)
+        rep["resolve fetch errors from resolve.json, second count its jobs left with no log"] = (
+            "Resolve fetch errors (resolve.json): 1. Second method, its jobs with no log found (source none): 1 (agree)."
+            in text)
         rep["monthly rates from allruns.jsonl"] = "| 2026-11 | 4 | 1 (25.0 %) | 2 (50.0 %) |" in text
         rep["nothing disagrees"] = "DISAGREE" not in text
         # a run's sha changes: its records are replaced, which a net count (3 -> 3) cannot see

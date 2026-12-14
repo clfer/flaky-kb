@@ -153,7 +153,8 @@ python3 flaky_scan.py --dir symfony scan --until 2026-11-27 --repo ../../symfony
 - Failure records added and lost (record by record, so a replaced record is one of each, never netted); second, the same from the raw files: each failure line, per job id, joined by hand with its job line and its `runs.jsonl` row.
 - Backlog entries added (by class), reclassified (listed), status changed and lost, from `out/backlog.json`; second, each of the five from the rows of `out/BACKLOG.md` (written by `report`).
 - Candidate files added and removed (listed); second, the files `candidates.json` names.
-- Fetch errors of the last `scan`, by HTTP status: `collect` writes each failed job list or log as an `error` line of `cache/collect-progress.log`, `scan` a `scan start` line; second, the progress lines' `N errors` summed.
+- `collect` fetch errors since the last `scan`, by HTTP status: `collect` writes each failed job list or log as an `error` line of `cache/collect-progress.log`, `scan` a `scan start` line; with them, how many of the jobs they name still have no cached log. No second count: the progress lines' `N errors` come from the same counter.
+- `resolve` fetch errors, from `resolve.json` (its `fetch` field); second, its jobs with no log found (`source` none).
 - `rebuild-check --from-cache` where the cache holds logs; second, `rebuild-check` on the inputs alone.
 - Outcome: per month of run creation, from `allruns.jsonl`, the completed runs (conclusion success or failure), the share green after a re-run (success, `run_attempt` > 1) and the share failed; second, the `runs.jsonl` rows of the month, which can only be fewer (a month where they are more is flagged: `collect --all-runs` did not cover it).
 - scan.json `report_workflows` (optional list of workflow files not scanned): runs green after a re-run per month, listed a week at a time from `--since` (default scan.json `since`) to `until`, no log fetched, no second method; `--no-gh` skips it.
