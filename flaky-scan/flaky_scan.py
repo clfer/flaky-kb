@@ -1709,7 +1709,7 @@ def fix_check(entry, git, prev_check, base_branch="", created=None):
     regressed: occurrences whose commit already contains the fix (needs --repo; kept from the
     previous run otherwise, so `all` without --repo stays deterministic).
     No commit recorded but fixed_by.merged_at set: regressed = push runs on scan.json `base_branch` created after the
-    merge (`created`: run id -> created_at), with or without --repo."""
+    merge (`created`: run id -> allruns.jsonl created_at, else the occurrence's date), with or without --repo."""
     fb = entry.get("fixed_by") or {}
     commits = fb.get("commits") or {}
     if not commits:
@@ -1882,6 +1882,7 @@ def cmd_classify(args):
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     ctx = RunContext(args, recs, scan)
+    listed = {rid: r.get("created_at") or "" for rid, r in load_allruns(args).items()}  # not ctx.created: no cache/
     sib = sibling_dir(args)
     sib_manual = (jload(os.path.join(sib, "manual.json"), {}) or {}) if sib else {}
     backlog = {}
@@ -1912,7 +1913,7 @@ def cmd_classify(args):
                 entry[f] = sib_manual[eid].get(f, MANUAL_DEFAULTS.get(f, ""))
             entry["inherited_from"] = os.path.basename(sib)
         entry["fix_check"] = fix_check(entry, git, {"regressed_runs": m.get("regressed_runs", [])},
-                                       scan.get("base_branch") or "", ctx.created)
+                                       scan.get("base_branch") or "", listed)
         if entry["fix_check"].get("regressed_runs"):
             entry["status"] = "regressed"
         backlog[eid] = entry
@@ -4071,6 +4072,24 @@ def cmd_selftest(args):
             fix_check(dict(fe, fixed_by={"merged_at": "2026-11-10", "commits": {"develop": "abc"}}), None,
                       {"regressed_runs": [9]}, "develop", when), {"open_branches": [], "regressed_runs": [9]}),
     }
+    # end to end: a push on the base branch at 13:00 on the merge day (12:00), its run in runs.jsonl only
+    import tempfile
+    with tempfile.TemporaryDirectory() as fx:
+        ns = argparse.Namespace(dir=fx, repo=None)
+        jdump(os.path.join(fx, "scan.json"), {"base_branch": "develop"})
+        run = {"date": "2026-11-10", "conclusion": "failure", "branch": "develop", "workflow": "u.yml", "event": "push"}
+        with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(dict(run, run_id=3, failed_job_ids=[31], parsed_job_ids=[31])) + "\n")
+        with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(dict(run, run_id=3, job_id=31, job="Unit", sha="s3", key="A::t", kind="test",
+                                    section="failure", excerpt="boom", component="src/X")) + "\n")
+        jdump(os.path.join(fx, "cache", "runs", "3.json"), {"id": 3, "created_at": "2026-11-10T13:00:00Z"})
+        cmd_classify(ns)
+        eid = next(iter(jload(os.path.join(fx, "out", "backlog.json"))))
+        jdump(os.path.join(fx, "manual.json"), {eid: {"fixed_by": {"pr": 7, "merged_at": "2026-11-10T12:00:00Z"}}})
+        cmd_classify(ns)
+        fix_cases["the git-ignored cache/runs/ does not feed the date check"] = (
+            jload(os.path.join(fx, "out", "backlog.json"))[eid]["fix_check"], {})
     cases = dict(cases, fix_check_date=None)
     bad = {k: got for k, (got, exp) in fix_cases.items() if got != exp}
     if bad:
