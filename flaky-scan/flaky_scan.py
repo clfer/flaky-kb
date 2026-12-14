@@ -77,8 +77,8 @@ MANUAL_FIELDS = ("status", "owner", "notes", "classification_override", "fixed_b
 MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
 # manual.json (one object per entry id, defaults left out): MANUAL_FIELDS + search links + links_searched (UTC date of
 # the last `link` search of the entry: an entry whose search found nothing is not searched again, `link --refresh`
-# does) + fix_check.regressed_runs (regressed runs need an upstream clone to recompute; open_branches is recomputed
-# by every classify).
+# does) + fix_check.regressed_runs of the commit check (it needs an upstream clone to recompute; open_branches and the
+# date fallback's runs are recomputed by every classify).
 MANUAL_KEYS = MANUAL_FIELDS + ("links", "links_searched")
 MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": [], "links_searched": ""}
 # causes.json (committed, per state directory): cause slug -> CAUSE_FIELDS. A flaky entry names its cause in
@@ -1852,7 +1852,7 @@ def manual_of(e):
     skip = set(INHERIT_FIELDS) if e.get("inherited_from") else set()
     m = {f: e[f] for f in MANUAL_KEYS if f in e and f not in skip and e[f] != MANUAL_KEY_DEFAULTS.get(f, "")}
     regressed = (e.get("fix_check") or {}).get("regressed_runs")
-    if regressed:
+    if regressed and (e.get("fixed_by") or {}).get("commits"):  # date-fallback runs are recomputed by every classify
         m["regressed_runs"] = regressed
     return m
 
@@ -4090,6 +4090,21 @@ def cmd_selftest(args):
         cmd_classify(ns)
         fix_cases["the git-ignored cache/runs/ does not feed the date check"] = (
             jload(os.path.join(fx, "out", "backlog.json"))[eid]["fix_check"], {})
+        # a later push run: regressed by date; a fix commit recorded afterwards must not inherit it, unchecked
+        with open(os.path.join(fx, "runs.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(dict(run, run_id=4, date="2026-11-12", failed_job_ids=[41], parsed_job_ids=[41])) + "\n")
+        with open(os.path.join(fx, "failures.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(dict(run, run_id=4, job_id=41, date="2026-11-12", job="Unit", sha="s4", key="A::t",
+                                    kind="test", section="failure", excerpt="boom", component="src/X")) + "\n")
+        cmd_classify(ns)
+        by_date = jload(os.path.join(fx, "out", "backlog.json"))[eid]["fix_check"]
+        man = jload(os.path.join(fx, "manual.json"))
+        man[eid]["fixed_by"] = dict(man[eid]["fixed_by"], commits={"develop": "abc"})
+        jdump(os.path.join(fx, "manual.json"), man)
+        cmd_classify(ns)
+        fix_cases["date runs never pass for a commit check (no --repo)"] = (
+            (by_date, jload(os.path.join(fx, "out", "backlog.json"))[eid]["fix_check"]),
+            ({"open_branches": [], "regressed_runs": [4]}, {"open_branches": [], "regressed_runs": []}))
     cases = dict(cases, fix_check_date=None)
     bad = {k: got for k, (got, exp) in fix_cases.items() if got != exp}
     if bad:
