@@ -1581,11 +1581,12 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
 
     flaky = fails, then passes on the same code. Evidence, strongest first:
       - a failure in a run that passed after a re-run (same commit): one is enough;
-      - >= 2 failures outside a series, on different commits, >= `recurrence_min_hours` apart.
+      - >= 2 failures outside a series, on different commits, >= `recurrence_min_hours` / 24 UTC days apart
+        (48 h: the first and the last two calendar days apart or more, e.g. Monday and Wednesday).
     A *series* (`o["_series"]` = its length, set by cmd_classify from allruns.jsonl) is the same key#sig failing
     in the same job on >= `series_min_runs` consecutive runs of a branch with no green run in between:
-    a branch breakage, never flaky evidence. A failure within 24 h of a series of the same key#sig on another
-    branch belongs to it (upmerge). A non-maintained branch (feature / PR branch, see
+    a branch breakage, never flaky evidence. A failure the same UTC day, the day before or the day after a series
+    of the same key#sig on another branch belongs to it (upmerge). Days come from committed dates, never cache/. A non-maintained branch (feature / PR branch, see
     `maintained_branches_regex`) counts as one commit, and a failure seen on one such branch only stays unknown.
 
     Optional repository rules (scan.json "parser"):
@@ -1621,8 +1622,8 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
         if re.search(pat, text, re.I):
             return "real", why
     in_series = [o.get("_t", 0) for o in occ if o.get("_series")]
-    # the same breakage reaches the other branches through upmerges: an isolated failure within 24 h of a
-    # series of the same key#sig (any branch) belongs to that breakage
+    # the same breakage reaches the other branches through upmerges: an isolated failure the same day, the day
+    # before or the day after a series of the same key#sig (any branch) belongs to that breakage
     free = [o for o in occ if not o.get("_series")
             and not any(abs(o.get("_t", 0) - t) <= 86400 for t in in_series)]
     if not free:
@@ -1654,10 +1655,11 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     ids = {ident(o) for o in free}
     if len(ids) >= 2:
         times = sorted(o.get("_t", 0) for o in free)
-        hours = (times[-1] - times[0]) / 3600
-        if hours >= (rules.get("recurrence_min_hours") or 48):
-            return "flaky", f"fails intermittently on {len(ids)} unrelated commits over {int(hours // 24)} days"
-        return ("real", mass) if mass else ("unknown", f"fails on {len(ids)} commits within {int(hours)} h (breakage or flake?)")
+        days = round((times[-1] - times[0]) / 86400)
+        if days * 24 >= (rules.get("recurrence_min_hours") or 48):
+            return "flaky", f"fails intermittently on {len(ids)} unrelated commits over {days} days"
+        return ("real", mass) if mass else (
+            "unknown", f"fails on {len(ids)} commits within {days} day{'' if days == 1 else 's'} (breakage or flake?)")
     return ("real", mass) if mass else ("unknown", "single occurrence, no flaky signature")
 
 
@@ -1750,7 +1752,8 @@ class RunContext:
     _rerun  - the run passed after a re-run (runs.jsonl conclusion "success");
     _series - length of the run of consecutive failures of this key#sig in this job on this branch
               (0 if shorter than `series_min_runs`), from allruns.jsonl (green runs included);
-    _t      - run creation time (epoch seconds), for the recurrence gap."""
+    _t      - the run's UTC day (epoch of its midnight), from allruns.jsonl created_at else the runs.jsonl date, for
+              the upmerge and recurrence rules; the series order keeps created_at."""
 
     def __init__(self, args, recs, scan):
         import datetime as dt
@@ -1762,17 +1765,16 @@ class RunContext:
         for r in recs:
             if r["kind"] != "test":
                 self.unsure_jobs.setdefault(r["run_id"], set()).add(r["job"])
+        # committed dates only (never cache/): allruns.jsonl created_at, else the runs.jsonl date
         self.created = {}
         for rid, r in allruns.items():
             self.created[rid] = r.get("created_at") or ""
         for rid in ledger:
-            cached = jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {}
-            self.created.setdefault(rid, cached.get("created_at") or ((ledger[rid].get("date") or "") + "T00:00:00Z"))
-        self.epoch = {}
+            self.created.setdefault(rid, (ledger[rid].get("date") or "") + "T00:00:00Z")
+        self.epoch = {}  # the run's UTC day, as the epoch of its midnight
         for rid, c in self.created.items():
             try:
-                self.epoch[rid] = dt.datetime.strptime(c[:19], "%Y-%m-%dT%H:%M:%S").replace(
-                    tzinfo=dt.timezone.utc).timestamp()
+                self.epoch[rid] = dt.datetime.strptime(c[:10], "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp()
             except ValueError:
                 self.epoch[rid] = 0
         # sequences of runs per (workflow, branch), oldest first; only pairs listed in allruns.jsonl
@@ -4199,6 +4201,41 @@ def cmd_selftest(args):
         fix_cases["date runs never pass for a commit check (no --repo)"] = (
             (by_date, jload(os.path.join(fx, "out", "backlog.json"))[eid]["fix_check"]),
             ({"open_branches": [], "regressed_runs": [4]}, {"open_branches": [], "regressed_runs": []}))
+    # time rules in UTC days, from committed dates only: upmerge = a series the same day, the day before or after;
+    # recurrence = >= recurrence_min_hours / 24 days between the first and the last free failure
+    def day_class(runs, cache=None):
+        """runs: (run id, branch, created_at or None for a run in runs.jsonl only, date) -> class of A::t"""
+        with tempfile.TemporaryDirectory() as fx:
+            jdump(os.path.join(fx, "scan.json"), {})
+            with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f, \
+                    open(os.path.join(fx, "allruns.jsonl"), "w", encoding="utf-8") as fa, \
+                    open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as ff:
+                for rid, branch, created, date in runs:
+                    row = {"run_id": rid, "branch": branch, "workflow": "u.yml", "event": "push", "sha": f"s{rid}",
+                           "date": date, "conclusion": "failure"}
+                    f.write(json.dumps(dict(row, failed_job_ids=[rid * 10], parsed_job_ids=[rid * 10])) + "\n")
+                    if created:
+                        fa.write(json.dumps(dict(row, created_at=created, run_attempt=1)) + "\n")
+                    ff.write(json.dumps(dict(row, job_id=rid * 10, job="Unit", key="A::t", kind="test", section="failure",
+                                             excerpt="boom", component="src/X")) + "\n")
+            for rid, created in (cache or {}).items():
+                jdump(os.path.join(fx, "cache", "runs", f"{rid}.json"), {"id": rid, "created_at": created})
+            ns = argparse.Namespace(dir=fx, repo=None)
+            cmd_classify(ns)
+            return next(iter(jload(os.path.join(fx, "out", "backlog.json")).values()))["classification"]
+    series = [(11, "7.4", "2026-11-10T21:00:00Z", "2026-11-10"), (12, "7.4", "2026-11-10T22:00:00Z", "2026-11-10"),
+              (13, "7.4", "2026-11-10T23:00:00Z", "2026-11-10")]
+    fix_cases["upmerge: a failure the next day within 24 h of a series belongs to it"] = (
+        day_class(series + [(20, "7.3", "2026-11-11T22:00:00Z", "2026-11-11")]), "real")
+    fix_cases["upmerge: a failure the next day beyond 24 h of a series belongs to it too"] = (
+        day_class(series + [(20, "7.3", "2026-11-11T23:30:00Z", "2026-11-11")]), "real")
+    rec_runs = [(1, "7.4", "2026-11-10T23:00:00Z", "2026-11-10"), (3, "7.4", None, "2026-11-12")]
+    fix_cases["recurrence: 2 days apart, a run known by its date only, with or without cache/runs"] = (
+        (day_class(rec_runs), day_class(rec_runs, {3: "2026-11-12T00:30:00Z"}),
+         day_class(rec_runs, {3: "2026-11-12T23:30:00Z"})), ("flaky", "flaky", "flaky"))
+    fix_cases["recurrence: the next day is not 2 days"] = (
+        day_class([(1, "7.4", "2026-11-10T00:30:00Z", "2026-11-10"), (3, "7.4", "2026-11-11T23:30:00Z", "2026-11-11")]),
+        "unknown")
     cases = dict(cases, fix_check_date=None)
     bad = {k: got for k, (got, exp) in fix_cases.items() if got != exp}
     if bad:

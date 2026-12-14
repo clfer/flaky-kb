@@ -223,16 +223,16 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
 | infra | CI infrastructure (`INFRA …` keys: apt, composer download, Docker Hub, npm…): shown apart, not a test |
 | flaky | **passed on re-run**: one failure in a run whose re-run passed on the same commit is enough (`collect --reruns`); it wins over the error text of the next row (a class missing from the CI environment reads like an API break) |
 | real | `REAL_PATTERNS` + scan.json `real_patterns`: `cannot extend final class`; `is deprecated`; class not found / undefined method |
-| real | **branch breakage**: every occurrence is in a *series*, i.e. the same `key#sig` fails in the same job on ≥ `series_min_runs` (3) consecutive runs of a branch with no green run in between (needs `allruns.jsonl`); an isolated failure within 24 h of such a series on another branch belongs to it (upmerge) |
+| real | **branch breakage**: every occurrence is in a *series*, i.e. the same `key#sig` fails in the same job on ≥ `series_min_runs` (3) consecutive runs of a branch with no green run in between (needs `allruns.jsonl`); an isolated failure the same UTC day, the day before or the day after such a series on another branch belongs to it (upmerge) |
 | | *rules below only look at occurrences outside a series* |
 | real | the same key fails in ≥ 3 jobs of one commit (breaks across PHP versions/OSes) |
 | flaky | timeout / idle timeout / `Timeout src/…`; localhost port / connection refused; `Could not set up/count/…`; filesystem timing (`false is true`); ordering/leftover state |
 | real | **commit-wide breakage** (only for entries the rules below would leave unknown, and never for one with an owner, board or notes): every occurrence is in a job where ≥ `mass_failure_min_tests` (5; 0 = off) test methods (data sets folded) of ≥ 2 test classes failed with the same signature |
 | unknown | seen on one feature/PR branch only (a branch outside `maintained_branches_regex` counts as one commit) |
-| flaky | fails on ≥ 2 different commits at least `recurrence_min_hours` (48 h) apart |
-| unknown | fails on ≥ 2 commits within 48 h (breakage or flake?); single occurrence, no signature |
+| flaky | fails on ≥ 2 different commits at least `recurrence_min_hours` / 24 UTC days apart (48 h: the first and the last failure two calendar days apart or more, e.g. Monday and Wednesday) |
+| unknown | fails on ≥ 2 commits less than two days apart (breakage or flake?); single occurrence, no signature |
 
-Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence_min_hours` (48), `mass_failure_min_tests` (5),
+Days in these rules are UTC calendar days of each run, from `allruns.jsonl` `created_at`, else the `runs.jsonl` date, never the git-ignored `cache/`, so `classify` gives the same result on every machine; `recurrence_min_hours` keeps its name and unit and is read as whole days (hours / 24). Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence_min_hours` (48), `mass_failure_min_tests` (5),
 `maintained_branches_regex` (default `^(main|master|\d+\.(\d+|x))$`; `maintained_branches` at the top level of scan.json also works).
 Data: `collect --all-runs` lists every completed run (green included, no logs) into `allruns.jsonl` (commit it);
 without it for a workflow/branch pair, series detection is off there and `all` prints a warning.
