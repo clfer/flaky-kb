@@ -3831,8 +3831,40 @@ def rebuilt_state(root, src, rev=None):
     load_repo_config(ns)
     cmd_parse(ns)
     cmd_classify(ns)
+    cmd_report(ns)
     cmd_candidates(ns)
     return tmp
+
+
+def record_lines(d):
+    """Second source of the failure records: each failures.jsonl failure line, per job id, joined by hand with its
+    job line and its runs.jsonl row (RUN_FIELDS), as text; a whole-record line (older layout) counts as itself."""
+    def lines(name):
+        path = os.path.join(d, name)
+        return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()] if os.path.exists(path) else []
+    runs = {r["run_id"]: {k: r[k] for k in RUN_FIELDS if k in r and (k != "base" or r[k])} for r in lines("runs.jsonl")}
+    rows = lines("failures.jsonl")
+    jobs = {o["job_id"]: o for o in rows if "jobs" not in o and "key" not in o}
+    out = set()
+    for o in rows:
+        if "jobs" in o:
+            fields = {k: v for k, v in o.items() if k != "jobs"}
+            for jid in o["jobs"]:
+                out.add(json.dumps([fields, jobs.get(jid), runs.get((jobs.get(jid) or {}).get("run_id"))], sort_keys=True))
+        elif "key" in o:
+            out.add(json.dumps(o, sort_keys=True))
+    return out
+
+
+def backlog_rows(d):
+    """Second source of the backlog: out/BACKLOG.md (written by `report`) as {(test, sig): (class, status)}."""
+    path = os.path.join(d, "out", "BACKLOG.md")
+    out = {}
+    for l in (open(path, encoding="utf-8") if os.path.exists(path) else []):
+        if re.match(r"\| \d+ \| ", l):
+            c = [x.strip() for x in re.split(r"(?<!\\)\|", l.rstrip("\n"))[1:-1]]
+            out[(c[1].strip("`"), c[2])] = (c[3].strip("*"), (c[-1].split() or [""])[0])
+    return out
 
 
 def month_rates(rows):
@@ -3915,17 +3947,11 @@ def cmd_scan_report(args):
         def recs(d):
             return {json.dumps(r, sort_keys=True, ensure_ascii=False) for r in load_failures(argparse.Namespace(dir=d))}
 
-        def line_count(d):  # second method: job ids summed over the failure lines, whole records counted once
-            n = 0
-            path = os.path.join(d, "failures.jsonl")
-            for l in (open(path, encoding="utf-8") if os.path.exists(path) else []):
-                o = json.loads(l) if l.strip() else {}
-                n += len(o["jobs"]) if "jobs" in o else 1 if "key" in o else 0
-            return n
         ro, rn = recs(was), recs(now)
-        co, cn = line_count(was), line_count(now)
+        lo, ln = record_lines(was), record_lines(now)
         out.append(f"- Failure records: {len(ro)} -> {len(rn)}, added {len(rn - ro)}, lost {len(ro - rn)}. Second method, "
-                   f"job ids summed over the failure lines: {co} -> {cn} ({agree(cn - co == len(rn - ro) - len(ro - rn))}).")
+                   f"failure lines joined by hand with their job lines and runs.jsonl rows: {len(lo)} -> {len(ln)}, added "
+                   f"{len(ln - lo)}, lost {len(lo - ln)} ({agree((len(ln - lo), len(lo - ln)) == (len(rn - ro), len(ro - rn)))}).")
         bo = jload(os.path.join(was, "out", "backlog.json"), {}) or {}
         bn = jload(os.path.join(now, "out", "backlog.json"), {}) or {}
         cls = lambda e: e.get("classification_override") or e["classification"]
@@ -3936,24 +3962,31 @@ def cmd_scan_report(args):
         by_cls = {}
         for i in added:
             by_cls[cls(bn[i])] = by_cls.get(cls(bn[i]), 0) + 1
-        keys = lambda d: {f"{r['key']}#{r.get('sig') or sig_of(r['kind'], r.get('excerpt', ''))}"
-                          for r in load_failures(argparse.Namespace(dir=d))}
-        ko, kn = keys(was), keys(now)
+        mo, mn = backlog_rows(was), backlog_rows(now)
+        both2 = set(mo) & set(mn)
+        by_cls2 = {}
+        for k in set(mn) - set(mo):
+            by_cls2[mn[k][0]] = by_cls2.get(mn[k][0], 0) + 1
+        second = (len(set(mn) - set(mo)), by_cls2, sum(mo[k][0] != mn[k][0] for k in both2),
+                  sum(mo[k][1] != mn[k][1] for k in both2), len(set(mo) - set(mn)))
         totals = {}
         for e in bn.values():
             totals[cls(e)] = totals.get(cls(e), 0) + 1
         out.append(f"- Backlog: {len(bo)} -> {len(bn)}, added {len(added)} {dict(sorted(by_cls.items()))}, reclassified "
                    f"{len(moved)}, status changed {len(status)}, lost {len(set(bo) - set(bn))}; now "
-                   f"{', '.join(f'{k} {v}' for k, v in sorted(totals.items()))}. Second method, distinct key#sig of the "
-                   f"failure records: {len(ko)} -> {len(kn)} ({agree(len(kn) - len(ko) == len(added) - len(set(bo) - set(bn)))}).")
+                   f"{', '.join(f'{k} {v}' for k, v in sorted(totals.items()))}. Second method, the rows of BACKLOG.md: "
+                   f"{len(mo)} -> {len(mn)}, added {second[0]} {dict(sorted(by_cls2.items()))}, reclassified {second[2]}, "
+                   f"status changed {second[3]}, lost {second[4]} ("
+                   f"{agree(second == (len(added), by_cls, len(moved), len(status), len(set(bo) - set(bn))))}).")
         for i in moved:
             out.append(f"  - reclassified `{i}`: {cls(bo[i])} -> {cls(bn[i])} ({bn[i]['reason']})")
         briefs = lambda d: {f for f in os.listdir(os.path.join(d, "out", "candidates")) if f.endswith(".md")} - {"README.md"}
         fo, fn = briefs(was), briefs(now)
-        jo = len(jload(os.path.join(was, "out", "candidates", "candidates.json"), []) or [])
-        jn = len(jload(os.path.join(now, "out", "candidates", "candidates.json"), []) or [])
+        named = lambda d: {r["file"] for r in jload(os.path.join(d, "out", "candidates", "candidates.json"), []) or []}
+        jo, jn = named(was), named(now)
         out.append(f"- Candidate files: {len(fo)} -> {len(fn)}, added {len(fn - fo)}, removed {len(fo - fn)}. Second "
-                   f"method, candidates.json records: {jo} -> {jn} ({agree(jn - jo == len(fn) - len(fo))}).")
+                   f"method, the files candidates.json names: {len(jo)} -> {len(jn)}, added {len(jn - jo)}, removed "
+                   f"{len(jo - jn)} ({agree((len(jn - jo), len(jo - jn)) == (len(fn - fo), len(fo - fn)))}).")
         out += [f"  - added `{f}`" for f in sorted(fn - fo)] + [f"  - removed `{f}`" for f in sorted(fo - fn)]
     errs = fetch_errors(args)
     if errs is None:
@@ -5698,13 +5731,31 @@ def cmd_selftest(args):
         text = buf.getvalue()
         rep["allruns.jsonl rows and the line count agree"] = "`allruns.jsonl`: 2 -> 4 rows, added 2, lost 0, changed 0. " \
             "Second method, lines only one side has: +2 -0 (agree)" in text
-        rep["records added, with the job-id count"] = "Failure records: 1 -> 3, added 2, lost 0." in text and \
-            "1 -> 3 (agree)" in text
-        rep["backlog entries added"] = "Backlog: 1 -> 2, added 1 {'flaky': 1}" in text
+        rep["records added, with the record-level second count"] = (
+            "Failure records: 1 -> 3, added 2, lost 0. Second method, failure lines joined by hand with their job lines "
+            "and runs.jsonl rows: 1 -> 3, added 2, lost 0 (agree)" in text)
+        rep["backlog entries added, each count from BACKLOG.md too"] = (
+            "Backlog: 1 -> 2, added 1 {'flaky': 1}" in text and "Second method, the rows of BACKLOG.md: 1 -> 2, added 1 "
+            "{'flaky': 1}, reclassified 0, status changed 0, lost 0 (agree)" in text)
+        rep["candidate files, with the files candidates.json names"] = "Second method, the files candidates.json names: " in text
         rep["fetch errors after the last scan marker only, by status"] = "Fetch errors of the last `scan`: 1 (410: 1). " \
             "Second method, the progress lines' error counts summed: 1 (agree)" in text
         rep["monthly rates from allruns.jsonl"] = "| 2026-11 | 4 | 1 (25.0 %) | 2 (50.0 %) |" in text
         rep["nothing disagrees"] = "DISAGREE" not in text
+        # a run's sha changes: its records are replaced, which a net count (3 -> 3) cannot see
+        git("add", "-A")
+        git("commit", "-qm", "scan")
+        with open(os.path.join(fx, "runs.jsonl"), encoding="utf-8") as f:
+            rows = [json.loads(l) for l in f if l.strip()]
+        with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(dict(r, sha="other") if r["run_id"] == 3 else r) + "\n" for r in rows)
+        buf = io_.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io_.StringIO()):
+            cmd_scan_report(argparse.Namespace(dir=fx, base="HEAD", since=None, no_gh=True))
+        text = buf.getvalue()
+        rep["a replaced record is counted on both sides, not netted"] = (
+            "Failure records: 3 -> 3, added 1, lost 1. Second method, failure lines joined by hand with their job lines "
+            "and runs.jsonl rows: 3 -> 3, added 1, lost 1 (agree)" in text)
     weeks = []
     try:
         globals()["gh"] = lambda *a, **k: weeks.append(next(x for x in a if x.startswith("created="))) or "2026-11\n2026-12"
