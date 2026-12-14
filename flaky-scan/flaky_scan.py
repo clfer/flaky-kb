@@ -2232,23 +2232,30 @@ def extract_text(raw_lines, head, before=25, block=60):
 
 
 def cmd_extract(args):
-    """cache/logs -> <dir>/extracts/<job>.txt (extract_text). A file of the current EXTRACT_VERSION whose header gives
-    the cached log's line count is kept unless --refresh; the content depends on the log alone, so a rebuild gives the
-    same bytes."""
+    """cache/logs -> <dir>/extracts/<job>.txt (extract_text). A file of the current EXTRACT_VERSION newer than its
+    cached log is kept unless --refresh; an older one is rebuilt and rewritten only when its bytes change. The content
+    depends on the log alone, so a rebuild gives the same bytes."""
     n = kept = 0
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
         dest = p(args, EXTRACT_DIR, f"{job['id']}.txt")
         if not log_file(args, job["id"]):
             continue
-        raw = list(raw_log_lines(args, job["id"]))
+        old = None
         if os.path.exists(dest) and not args.refresh:
-            with open(dest, encoding="utf-8") as f:  # same version and same log length: the same log
-                if f.readline().rstrip().endswith(f"({len(raw)} lines; extract v{EXTRACT_VERSION})"):
-                    kept += 1
-                    continue
-        text = extract_text(raw,
+            with open(dest, encoding="utf-8") as f:
+                old = f.read()
+            # the log is read again only when it changed after the extract; the bytes still come from the log alone
+            if (old.split("\n", 1)[0].endswith(f"extract v{EXTRACT_VERSION})")
+                    and os.path.getmtime(log_file(args, job["id"])) <= os.path.getmtime(dest)):
+                kept += 1
+                continue
+        text = extract_text(raw_log_lines(args, job["id"]),
                             f"# job {job['id']} run {job.get('run_id')} {job.get('name', '')}".rstrip())
+        if text == old:
+            os.utime(dest)
+            kept += 1
+            continue
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w", encoding="utf-8") as f:
             f.write(text)
@@ -5900,6 +5907,20 @@ def cmd_selftest(args):
         cmd_extract(en)
         xt["a file whose log was replaced is rewritten"] = open(path, encoding="utf-8").read() == extract_text(
             log + ["one more line"], "# job 70 run 7 Unit")
+        same_len = log + ["one other line"]
+        os.unlink(p(en, "cache", "jobs", "70.json"))
+        save_job(en, 7, 70, "Unit", "\n".join(same_len) + "\n", full=True)
+        os.utime(path, (0, 0))  # the extract predates the replaced log
+        cmd_extract(en)
+        xt["a log replaced with the same line count rewrites its extract"] = (
+            open(path, encoding="utf-8").read() == extract_text(same_len, "# job 70 run 7 Unit"))
+        reads, real_raw = [], raw_log_lines
+        try:
+            globals()["raw_log_lines"] = lambda a, j: reads.append(j) or real_raw(a, j)
+            cmd_extract(en)
+        finally:
+            globals()["raw_log_lines"] = real_raw
+        xt["an extract newer than its log is kept without reading the log"] = reads == []
         # archive: the logs of one month, outside any git work tree, same bytes twice
         save_job(en, 8, 80, "Unit", "december log\n", full=True)
         with open(os.path.join(fx, "runs.jsonl"), "w", encoding="utf-8") as f:
@@ -5926,7 +5947,7 @@ def cmd_selftest(args):
                 list(names) == ["jobs/70.json", "logs/70.log", "jobs/71.json", "logs/71.log"]
                 and names["logs/70.log"] == body and names["logs/71.log"] == "second log\nfetched again\n")
             os.unlink(p(en, "cache", "jobs", "70.json"))
-            save_job(en, 7, 70, "Unit", "\n".join(log + ["one more line"]) + "\n", full=True)
+            save_job(en, 7, 70, "Unit", "\n".join(same_len) + "\n", full=True)
             with tempfile.TemporaryDirectory() as out2:
                 xt["archive: a merge gives the bytes of one write from a full cache"] = (
                     open(archive_logs(en, "2026-11", out2), "rb").read() == merged)
