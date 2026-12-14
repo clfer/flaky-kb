@@ -1688,14 +1688,30 @@ class Git:
         return self.cache[(a, b)]
 
 
-def fix_check(entry, git, prev_check):
+def after_merge(created, merged_at):
+    """Is a run created at `created` (ISO, or a bare date) later than `merged_at` (ISO, or a bare date)? With a bare date
+    on either side only a later day counts: a run of the merge day may predate the merge."""
+    if len(merged_at) <= 10 or created.endswith("T00:00:00Z") or len(created) <= 10:
+        return created[:10] > merged_at[:10]
+    return created[:19] > merged_at[:19]
+
+
+def fix_check(entry, git, prev_check, base_branch="", created=None):
     """Compare each occurrence with fixed_by.commits {branch: sha}.
     open_branches: occurrences on a branch below every fix branch (the fix never reaches it).
     regressed: occurrences whose commit already contains the fix (needs --repo; kept from the
-    previous run otherwise, so `all` without --repo stays deterministic)."""
-    commits = (entry.get("fixed_by") or {}).get("commits") or {}
+    previous run otherwise, so `all` without --repo stays deterministic).
+    No commit recorded but fixed_by.merged_at set: regressed = push runs on scan.json `base_branch` created after the
+    merge (`created`: run id -> created_at), with or without --repo."""
+    fb = entry.get("fixed_by") or {}
+    commits = fb.get("commits") or {}
     if not commits:
-        return {}
+        if not (fb.get("merged_at") and base_branch):
+            return {}
+        created = created or {}
+        runs = sorted({o["run_id"] for o in entry["occurrences"] if o.get("branch") == base_branch and not o.get("base")
+                       and after_merge(created.get(o["run_id"]) or o.get("date") or "", fb["merged_at"])})
+        return {"open_branches": [], "regressed_runs": runs} if runs else {}
     open_b, regressed = set(), set()
     for o in entry["occurrences"]:
         relevant = [c for b, c in sorted(commits.items()) if branch_version(b) <= branch_version(o.get("base") or o["branch"])]
@@ -1888,7 +1904,8 @@ def cmd_classify(args):
             for f in INHERIT_FIELDS:
                 entry[f] = sib_manual[eid].get(f, MANUAL_DEFAULTS.get(f, ""))
             entry["inherited_from"] = os.path.basename(sib)
-        entry["fix_check"] = fix_check(entry, git, {"regressed_runs": m.get("regressed_runs", [])})
+        entry["fix_check"] = fix_check(entry, git, {"regressed_runs": m.get("regressed_runs", [])},
+                                       scan.get("base_branch") or "", ctx.created)
         if entry["fix_check"].get("regressed_runs"):
             entry["status"] = "regressed"
         backlog[eid] = entry
@@ -2817,7 +2834,9 @@ def cmd_candidates(args):
         if chk.get("open_branches"):
             lines.append(f"- The fix does not reach: {', '.join(chk['open_branches'])} (lower than every fix commit).")
         if chk.get("regressed_runs"):
-            lines.append(f"- REGRESSED after the fix in runs {', '.join(map(str, chk['regressed_runs']))}.")
+            lines.append(f"- REGRESSED after the fix in runs {', '.join(map(str, chk['regressed_runs']))}"
+                         + ("." if fb.get("commits") else " (pushes on the base branch after the merge date: no fix "
+                            "commit is recorded, so no commit was checked; `annotate --fix-commit` to check them)."))
         if not fb.get("pr"):
             lines.append("- No upstream fix recorded.")
         lines.append("- Pattern rows (PATTERNS.md, KNOWLEDGE.md section 6): " + (
@@ -3611,6 +3630,31 @@ def cmd_selftest(args):
         "real pattern without a re-run pass": (classify("A::t", "test", [
             dict(mo("s1", 1, (0, 0)), excerpt='Class "Vendor\\Missing" not found')]), "real"),
     }
+    # fix_check date fallback: no fix commit, a merge date and scan.json base_branch
+    def fo(rid, branch, date, base=None):
+        return dict({"run_id": rid, "job_id": rid, "branch": branch, "sha": f"s{rid}", "date": date},
+                    **({"base": base} if base else {}))
+    fe = {"fixed_by": {"pr": 7, "merged_at": "2026-11-10T12:00:00Z"}, "occurrences": [
+        fo(1, "develop", "2026-11-09"), fo(2, "develop", "2026-11-10"), fo(3, "develop", "2026-11-10"),
+        fo(4, "develop", "2026-11-12"), fo(5, "feature/x", "2026-11-12", base="develop"), fo(6, "master", "2026-11-12")]}
+    when = {2: "2026-11-10T11:00:00Z", 3: "2026-11-10T13:00:00Z"}
+    fix_cases = {
+        "after the merge on the base branch, PR and other branches apart": (
+            fix_check(fe, None, {}, "develop", when), {"open_branches": [], "regressed_runs": [3, 4]}),
+        "a bare merge date counts from the next day": (
+            fix_check(dict(fe, fixed_by={"merged_at": "2026-11-10"}), None, {}, "develop", when),
+            {"open_branches": [], "regressed_runs": [4]}),
+        "no base_branch: nothing to check": (fix_check(fe, None, {}, "", when), {}),
+        "no merge date: nothing to check": (fix_check(dict(fe, fixed_by={"pr": 7}), None, {}, "develop", when), {}),
+        "a fix commit: the commit check, unchanged": (
+            fix_check(dict(fe, fixed_by={"merged_at": "2026-11-10", "commits": {"develop": "abc"}}), None,
+                      {"regressed_runs": [9]}, "develop", when), {"open_branches": [], "regressed_runs": [9]}),
+    }
+    cases = dict(cases, fix_check_date=None)
+    bad = {k: got for k, (got, exp) in fix_cases.items() if got != exp}
+    if bad:
+        failed.append("fix_check_date")
+        print(f"FAIL fix_check_date: {bad}", file=sys.stderr)
     cases = dict(cases, mass_failure=None)
     bad = {k: got[0] for k, (got, exp) in mass_cases.items() if got[0] != exp}
     if bad:
