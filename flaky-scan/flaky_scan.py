@@ -3641,6 +3641,8 @@ def set_scan_value(path, key, value):
         sys.exit(f"{path}: {key!r} appears {len(hits)} times: not written")
     if hits:
         new = rx.sub(lambda m: m.group(1) + json.dumps(value), text)
+    elif key in json.loads(text):  # on one line, or not a string: adding it would leave two
+        sys.exit(f"{path}: {key!r} is there but not on its own line with a string value: set it by hand")
     else:
         i = text.rstrip().rfind("}")
         m = re.search(r'\n(\s*)"', text)
@@ -5711,6 +5713,15 @@ def cmd_selftest(args):
             f.write("{}\n")
         set_scan_value(os.path.join(fx, "scan.json"), "until", "2026-12-01")
         sc["a missing key is added"] = jload(os.path.join(fx, "scan.json")) == {"until": "2026-12-01"}
+        for body in ('{"repo": "o/r", "until": "2026-11-20"}\n', '{\n "until": null\n}\n'):
+            with open(os.path.join(fx, "scan.json"), "w", encoding="utf-8") as f:
+                f.write(body)
+            try:
+                set_scan_value(os.path.join(fx, "scan.json"), "until", "2026-11-27")
+            except SystemExit:
+                pass
+            with open(os.path.join(fx, "scan.json"), encoding="utf-8") as f:
+                sc[f"a key the text edit cannot reach is refused, not added twice: {body[:12]!r}"] = f.read() == body
         cmd_resolve(argparse.Namespace(dir=fx, log_urls=None, jobs=None, no_gh=True, refetch=False, parallel=1,
                                        full_logs=True, skip_branches=[]))
         sc["resolve on a new state dir (no failures.jsonl)"] = jload(os.path.join(fx, "resolve.json")) == []
