@@ -782,12 +782,12 @@
           <summary><span class="cd-gl">Analyzed</span> <span class="ff-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">One card per cause with no board record yet; open a card for its fixer prompt.</span></summary>
           <div data-cards></div>
         </details>
+        <details class="cd-g" data-g="ci" data-cards open>
+          <summary><span class="cd-gl">CI environment</span> <span class="ff-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">One card per CI cause, fixed outside the tests; those without a verdict, or failing again after a "no", come first.</span></summary>
+          <div data-cards></div>
+        </details>
         <details class="cd-g" data-g="triaged" open>
           <summary><span class="cd-gl">Triaged</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Open waits: a triage looked, nothing to fix in the test until they change.</span></summary>
-          <details class="cd-sub" data-g="triaged" data-s="ci">
-            <summary><span class="cd-gl">CI environment</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Fixed in the environment, outside the tests.</span></summary>
-            <ul class="cd-list" data-rows></ul>
-          </details>
           <details class="cd-sub" data-g="triaged" data-s="inconclusive" open>
             <summary><span class="cd-gl">Watch for a repeat</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">No cause found; a new failure reopens it. Expires after 90 days without one.</span></summary>
             <ul class="cd-list" data-rows></ul>
@@ -803,23 +803,23 @@
             <summary><span class="cd-gl">Unknown</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
+          <details class="cd-sub" data-g="todo" data-s="ci" open>
+            <summary><span class="cd-gl">CI failure with no card</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">A CI environment failure or a crashed run: attach it to a CI environment card.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
           <details class="cd-sub" data-g="todo" data-s="nocause" open>
             <summary><span class="cd-gl">Flaky, no cause named</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Found flaky before a flaky verdict had to name its cause.</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
         </details>
         <details class="cd-g" data-g="others">
-          <summary><span class="cd-gl">Others</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets: real bugs, CI failures, ruled out, expired watches, already fixed, crashed runs.</span></summary>
+          <summary><span class="cd-gl">Others</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets: real bugs, ruled out, expired watches, already fixed, unattributed.</span></summary>
           <details class="cd-sub" data-g="others" data-s="realsig">
             <summary><span class="cd-gl">Real bug signature</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Counted per directory only; the per-directory others.json lists them.</span></summary>
             <table class="cd-rs"><thead><tr><th>Dir</th><th class="ff-num">Entries</th></tr></thead><tbody data-realsig></tbody></table>
           </details>
-          <details class="cd-sub" data-g="others" data-s="cisig">
-            <summary><span class="cd-gl">CI environment signature</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></summary>
-            <ul class="cd-list" data-rows></ul>
-          </details>
           <details class="cd-sub" data-g="others" data-s="ruled">
-            <summary><span class="cd-gl">Ruled not flaky</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">A triage ruled them not flaky (not-flaky, wontfix).</span></summary>
+            <summary><span class="cd-gl">Ruled not flaky</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">A triage ruled them not flaky, or closed a CI failure (not-flaky, wontfix).</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
           <details class="cd-sub" data-g="others" data-s="expired">
@@ -830,10 +830,6 @@
             <summary><span class="cd-gl">Already fixed</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
-          <details class="cd-sub" data-g="others" data-s="premature">
-            <summary><span class="cd-gl">Premature end of PHP process</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The run ended early; no single test to blame.</span></summary>
-            <ul class="cd-list" data-rows></ul>
-          </details>
           <details class="cd-sub" data-g="others" data-s="unattributed">
             <summary><span class="cd-gl">Unattributed</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The failing test was not found in the log.</span></summary>
             <ul class="cd-list" data-rows></ul>
@@ -841,7 +837,7 @@
         </details>
       </div>
     </details></template>
-    <template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-head"><a class="ff-chip" data-slot="board" hidden></a><span class="ff-pill" data-slot="stage" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="failures"></span> failures · <span data-slot="entries"></span> tests · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="ticketwrap" hidden><h4>Ticket</h4><p data-slot="ticket"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="ff-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
+    <template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-head"><a class="ff-chip" data-slot="board" hidden></a><span class="ff-pill" data-slot="stage" hidden></span><span class="ff-pill" data-slot="type" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="failures"></span> failures · <span data-slot="entries"></span> tests · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="verdictwrap" hidden><h4>Verdict</h4><p data-slot="verdict"></p></div><div data-slot="ticketwrap" hidden><h4>Ticket</h4><p data-slot="ticket"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="ff-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
     <template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="ff-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="ff-chip" data-slot="where"></span><a class="ff-chip" data-slot="board" hidden></a><a class="ff-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
   </section>
 
@@ -1327,6 +1323,11 @@
   const cdRows = (name) => { const parts = CD_ROWS[name].map(cdRowsOf); return parts.some((p) => !p) ? null : [].concat(...parts); };
   const cdBuild = () => { const r = cdRowsOf('cd-build'); return r ? r.find((x) => x && x.id === 'current') || null : null; };
   const cdByOcc = (a, b) => ((Number(b.occurrences) || 0) - (Number(a.occurrences) || 0)) || cdStr(b.last_seen).localeCompare(cdStr(a.last_seen));
+  // CI card states (subgroup of a `ci` card, flaky_scan.py ci_state): [label, tone]; the first two come first.
+  const CD_CI_STATES = { torule: ['Needs a verdict', 'warn'], repeat: ['Failed again after a no', 'bad'], fix: ['Actionable', 'ok'], parked: ['Parked', 'muted'] };
+  const cdCiLate = (c) => { const g = cdList(c.group).map(cdStr); return g[0] === 'ci' && g[1] !== 'torule' && g[1] !== 'repeat' ? 1 : 0; };
+  // Cards in the scanner's order (sort_cards), which the database does not keep.
+  const cdByCard = (a, b) => (cdCiLate(a) - cdCiLate(b)) || ((Number(b.failures) || 0) - (Number(a.failures) || 0)) || cdStr(b.last_seen).localeCompare(cdStr(a.last_seen));
   const cdHide = (sel, on) => document.querySelectorAll(sel).forEach((x) => { x.hidden = on; });
   const cdFix = (id) => { const rows = window.ffRows ? window.ffRows() : null; return (rows && id) ? rows.find((x) => x.id === id) || null : null; };
 
@@ -1383,6 +1384,7 @@
     // Real bug signatures are counted per dir in the build, not written as rows.
     if (oth) for (const x of realsig) { const rm = rmOf(x); rm.realsig += Number(x.entries) || 0; rm.realsigRows.push(x); }
     for (const rm of repos.values()) for (const list of rm.buckets.values()) list.sort(cdByOcc);
+    for (const rm of repos.values()) for (const list of rm.cards.values()) list.sort(cdByCard);
     const first = (repo) => [...repos.get(repo).dirs].sort()[0] || '\uffff';
     const order = [...repos.keys()].sort((x, y) => first(x).localeCompare(first(y)) || x.localeCompare(y));
     const m = { recs, repoOf, repos, order, unknown, cardG };
@@ -1468,6 +1470,13 @@
     slot('last').textContent = cdStr(c.last_seen);
     slot('where').textContent = cdWhere(c);
     slot('mech').textContent = cdStr(c.mechanism);
+    const grp = cdList(c.group).map(cdStr), ty = slot('type');
+    if (grp[0] === 'ci' && CD_CI_STATES[grp[1]]) { ty.hidden = false; [ty.textContent, ty.dataset.tone] = CD_CI_STATES[grp[1]]; }
+    else if (cdStr(c.type) === 'state-leak') { ty.hidden = false; ty.textContent = 'State leak'; ty.dataset.tone = 'info'; }
+    if (grp[0] === 'ci' && cdStr(c.actionable)) {
+      slot('verdictwrap').hidden = false;
+      slot('verdict').textContent = `${c.actionable === 'yes' ? 'Actionable' : 'Not actionable'}, by ${cdStr(c.actionable_by)} on ${cdStr(c.actionable_on)}: ${cdStr(c.actionable_why)}`;
+    }
     const ev = cdList(c.evidence).map(cdStr).filter(Boolean);
     if (ev.length) { slot('evwrap').hidden = false; for (const x of ev) { const li = document.createElement('li'); li.textContent = x; slot('ev').append(li); } }
     if (cdStr(c.fix_idea).trim()) { slot('fixwrap').hidden = false; slot('fix').textContent = c.fix_idea; }
