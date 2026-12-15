@@ -1024,6 +1024,9 @@
   "notes": "2026-12-10: triage 2026-12-10: Same sha ded1cc70 failed in run 34150975059 and passed in 34151628945 and 34315957665 (1 of 32 jobs failed). Navigate prefetch protected-route timing.\n2026-12-10: analysis 2026-12-10 no cause: single failure on ded1cc70 (1 of 32 jobs), no mechanism identified in the test\n2026-12-10: analysis 2 2026-12-10 wontfix: PR ghabriel25:fix/stale-navigate-prefetch (#10669, closed unmerged); sha ded1cc70e9 failed 1 of 32 jobs, green in runs 34151628945 and 34315957665. Branch gone.",
   "status": "wontfix"
  },
+ "Livewire\\Features\\SupportNavigate\\BrowserTest::test_livewire_before_navigate_event_is_fired_when_click#7e693531": {
+  "links_searched": "2026-12-15"
+ },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_named_elements_visibly_transition_between_pages#50361849": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: Waits 5s for callback (view transition) in Navigate Browser 1 job on 4.x 48d4e1bb/27f83081/ed788716; passed on re-run. Chrome transition timing / job stall.\n2026-12-10: analysis 2026-12-10 no cause: Navigate burst: whole Browser 1 L10/PHP8.2 job stalls (runner/Chrome), 7-10 tests time out together, no per-test fix\n2026-12-10: analysis 2 2026-12-10: main broken since a7ff284ce3 (12-09, navigate non-HTML responses): every Browser job fails; Sept failures were job stalls. Sept 4.x bursts: one Browser 1 job stalls ~100 s (76e1b051 log '.EE.EEEE.E'), 5 s waits expire; other jobs green, re-runs pass (48d4e1bb att.4, ed788716 att.2). 12-09 main failu",
@@ -1302,6 +1305,9 @@
   "notes": "2026-12-10: triage 2026-12-10: Waits 5s for [Protected Content]: tests share the Sushi Post sqlite cache, another test deletes/changes post 1 (order/shared state). Fails on many branches incl main 2026-12-09; PR #10824 (setUp reset) closed unmerged, not fixed.\n2026-12-10: lw-01 step 0-2: confirmed retry-pass-only (8/8 logs) caused by Sushi Post cache file outliving phpunit; child_component tests delete post 1. Deterministic repro local; setUp reset fixes it. Final assertDontSee cannot fail (mutation passes): user intent question pending. repro/persistent-mw-shared-post/README.md\n2026-12-11: lw-01 fix f7bfcb14 on fork branch fix-persistent-mw-shared-post: setUp() resets Sushi posts 1-2; assertSee(Forbidden) added on the replay (user decision 2026-12-11; mutation now fails 2/2). In review.\n2026-12-11: lw-01 reviewer GREEN 2026-12-11; PR prepared (fork branch fix-persistent-mw-shared-post f7bfcb14), waiting for the user to push and open it.",
   "owner": "lw-01 fixer",
   "status": "fix-proposed"
+ },
+ "Livewire\\Tests\\AlpineUiBrowserTest::test_component_with_combobox_and_wire_model_live_should_not_cause_infinite_loop#8d7daccd": {
+  "links_searched": "2026-12-15"
  },
  "Livewire\\Tests\\AlpineUiBrowserTest::test_component_with_listbox_and_wire_model_live_should_not_cause_infinite_loop#8d7daccd": {
   "cause": "livewire-alpine-ui-cdn",
