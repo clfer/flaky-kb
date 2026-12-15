@@ -79,3 +79,9 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 146752498440 | 13.x | Facade DocBlocks | [47854721341](https://github.com/laravel/framework/actions/runs/47854721341) | **full log** | - | gh api ok |  |
 | 146752749763 | 13.x | Facade DocBlocks | [47854790468](https://github.com/laravel/framework/actions/runs/47854790468) | **full log** | - | gh api ok |  |
 | 146764899613 | 13.x | Facade DocBlocks | [47858227586](https://github.com/laravel/framework/actions/runs/47858227586) | **full log** | - | gh api ok |  |
+| 151776309627 | 13.x | Source Code | [49324438645](https://github.com/laravel/framework/actions/runs/49324438645) | **full log** | - | gh api ok |  |
+| 151778036641 | 13.x | Source Code | [49324923425](https://github.com/laravel/framework/actions/runs/49324923425) | **full log** | - | gh api ok |  |
+| 151784036464 | 13.x | Source Code | [49326599396](https://github.com/laravel/framework/actions/runs/49326599396) | **full log** | - | gh api ok |  |
+| 151785831472 | 13.x | Source Code | [49327104828](https://github.com/laravel/framework/actions/runs/49327104828) | **full log** | - | gh api ok |  |
+| 151786280631 | 13.x | Source Code | [49327229328](https://github.com/laravel/framework/actions/runs/49327229328) | **full log** | - | gh api ok |  |
+| 151907106666 | 13.x | Source Code | [49360814406](https://github.com/laravel/framework/actions/runs/49360814406) | **full log** | - | gh api ok |  |

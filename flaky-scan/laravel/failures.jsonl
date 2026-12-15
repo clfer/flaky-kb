@@ -21,7 +21,7 @@
 {"key": "Illuminate\\Tests\\Notifications\\NotificationDatabaseChannelTest::testCustomizeTypeIsSentToDatabase", "sig": "8defe70d", "kind": "test", "section": "error", "component": null, "excerpt": "Mockery\\Exception\\NoMatchingExpectationException: No matching handler found for Mockery_188__demeter_83db761ca514e896fe6f3f9434bd8c1e_routeNotificationFor::create(['id' => 1, 'type' => 'MONTHLY', 'dat", "jobs": [112570683350]}
 {"key": "Illuminate\\Tests\\Process\\ProcessTest::testOutputCanBeRetrievedViaWaitCallback", "sig": "dc4abae6", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that '' [ASCII](length: 0) contains \"ProcessTest.php\" [ASCII](length: 15).", "jobs": [137772309071]}
 {"key": "Illuminate\\Tests\\Support\\SleepTest::testItSleepsForSecondsWithMilliseconds", "sig": "9f59d95f", "kind": "test", "section": "failure", "component": null, "excerpt": "Failed asserting that 2.4 matches expected 1.5.", "jobs": [111838853349]}
-{"key": "STEP composer: requirements could not be resolved", "sig": "80437a44", "kind": "setup", "section": "setup", "component": null, "excerpt": "Your requirements could not be resolved to an installable set of packages.", "jobs": [133404110028, 133480325326]}
+{"key": "STEP composer: requirements could not be resolved", "sig": "80437a44", "kind": "setup", "section": "setup", "component": null, "excerpt": "Your requirements could not be resolved to an installable set of packages.", "jobs": [133404110028, 133480325326, 151167850204, 151167850361, 151167850469, 151167850472, 151167850754, 151167850764, 151167850822, 151167850997, 151167851217, 151767219274, 151767219503, 151767219745, 151767219818, 151767220091, 151767220180, 151767220470, 151767222471, 151767222477]}
 {"key": "UNATTRIBUTED Beanstalkd Driver (pda/pheanstalk:^7)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir: | [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote", "jobs": [116481186283]}
 {"key": "UNATTRIBUTED Beanstalkd Driver (pda/pheanstalk:^7)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "gzip: stdin: not in gzip format | tar: Child returned status 1 | tar: Error is not recoverable: exiting now", "jobs": [104023431573]}
 {"key": "UNATTRIBUTED Beanstalkd Driver (pda/pheanstalk:^8)", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir: | [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote", "jobs": [116480927299, 116483555492]}
@@ -71,6 +71,7 @@
 {"key": "UNATTRIBUTED SQL Server 2022", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Remove container network: github_network_16aec65381634b3d93582411137ff1f4 | github_network_16aec65381634b3d93582411137ff1f4 | Cleaning up orphan processes", "jobs": [116481185336]}
 {"key": "UNATTRIBUTED SQL Server 2022", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Remove container network: github_network_c6a085f41c79444f95400b161c012cb3 | github_network_c6a085f41c79444f95400b161c012cb3 | Cleaning up orphan processes", "jobs": [146749008601]}
 {"key": "UNATTRIBUTED Source Code", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "         🪪  nullCoalesce.variable                                             |  ------ ---------------------------------------------------------------------  |  [ERROR] Found 2 errors                ", "jobs": [103754947041, 104003566618]}
+{"key": "UNATTRIBUTED Source Code", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "         🪪  nullCoalesce.variable                                           |  ------ -------------------------------------------------------------------  |  [ERROR] Found 3 errors                    ", "jobs": [151776309627, 151778036641, 151784036464, 151785831472, 151786280631, 151907106666]}
 {"key": "UNATTRIBUTED Sync Driver", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir: | [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote", "jobs": [116482126040, 116484612104]}
 {"key": "UNATTRIBUTED Types", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "         🪪  phpstan.type (non-ignorable)                                    |  ------ -------------------------------------------------------------------  |  [ERROR] Found 7 errors                    ", "jobs": [107207513979, 107224398536, 107224717654, 107225344471, 107226265757, 107781782579, 107784408014, 107784917571]}
 {"key": "vendor/league/mime-type-detection/src/FinfoMimeTypeDetector.php:26", "sig": "88dd8faa", "kind": "deprecation", "section": "error", "component": null, "excerpt": "League\\MimeTypeDetection\\FinfoMimeTypeDetector::__construct(): Implicitly marking parameter $extensionMap as nullable is deprecated, the explicit nullable type must be used instead", "jobs": [112570683350]}
@@ -359,3 +360,27 @@
 {"job_id": 146752498440, "run_id": 47854721341, "job": "Facade DocBlocks"}
 {"job_id": 146752749763, "run_id": 47854790468, "job": "Facade DocBlocks"}
 {"job_id": 146764899613, "run_id": 47858227586, "job": "Facade DocBlocks"}
+{"job_id": 151167850204, "run_id": 49141683982, "job": "Database Driver"}
+{"job_id": 151167850361, "run_id": 49141683983, "job": "Facade DocBlocks"}
+{"job_id": 151167850469, "run_id": 49141683982, "job": "Beanstalkd Driver (pda/pheanstalk:^5)"}
+{"job_id": 151167850472, "run_id": 49141683982, "job": "Sync Driver"}
+{"job_id": 151167850754, "run_id": 49141684029, "job": "Redis Cluster (phpredis) Driver"}
+{"job_id": 151167850764, "run_id": 49141684029, "job": "Redis (predis) Driver"}
+{"job_id": 151167850822, "run_id": 49141684044, "job": "Source Code"}
+{"job_id": 151167850997, "run_id": 49141684000, "job": "PHP 8.2 - PHPUnit 11.5.3 - prefer-lowest"}
+{"job_id": 151167851217, "run_id": 49141684000, "job": "PHP 8.2 - PHPUnit 10.5.35 - prefer-lowest - Windows"}
+{"job_id": 151767219274, "run_id": 49321904647, "job": "Database Driver"}
+{"job_id": 151767219503, "run_id": 49321904628, "job": "Types"}
+{"job_id": 151767219745, "run_id": 49321904647, "job": "Sync Driver"}
+{"job_id": 151767219818, "run_id": 49321904647, "job": "Beanstalkd Driver (pda/pheanstalk:^5)"}
+{"job_id": 151767220091, "run_id": 49321904661, "job": "PHP 8.2 - PHPUnit 11.5.3 - prefer-stable - Windows"}
+{"job_id": 151767220180, "run_id": 49321904914, "job": "Facade DocBlocks"}
+{"job_id": 151767220470, "run_id": 49321904661, "job": "PHP 8.2 - PHPUnit 11.5.3 - prefer-stable"}
+{"job_id": 151767222471, "run_id": 49321905091, "job": "Redis (phpredis) Driver"}
+{"job_id": 151767222477, "run_id": 49321905091, "job": "Redis Cluster (predis) Driver"}
+{"job_id": 151776309627, "run_id": 49324438645, "job": "Source Code"}
+{"job_id": 151778036641, "run_id": 49324923425, "job": "Source Code"}
+{"job_id": 151784036464, "run_id": 49326599396, "job": "Source Code"}
+{"job_id": 151785831472, "run_id": 49327104828, "job": "Source Code"}
+{"job_id": 151786280631, "run_id": 49327229328, "job": "Source Code"}
+{"job_id": 151907106666, "run_id": 49360814406, "job": "Source Code"}
