@@ -11,6 +11,9 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: new benchmarks app test asserts messages without quotes (\"live/props\" vs live/props), run 44420408243; next commit c1a7d762 green"
  },
+ "FATAL Declaration of Symfony\\UX\\DesignTokens\\Tests\\Fixtures\\RecordingLogger::log($leve#14120725": {
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1": {
   "classification_override": "flaky",
   "fixed_by": {
