@@ -12,3 +12,5 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 146968852941 | guzzle:classify-curl-cut-off-responses-8.7 | Build lowest version | [47916816773](https://github.com/guzzle/guzzle/actions/runs/47916816773) | **full log** | - | gh api ok |  |
 | 147707334298 | guzzle:redact-stream-request-body-in-traces-8.7 | Build on Windows (8.6) | [48131148855](https://github.com/guzzle/guzzle/actions/runs/48131148855) | **full log** | - | gh api ok |  |
 | 148030365593 | stop-keeping-earlier-curl-responses-8.7 | Build on Windows (8.6) | [48223803345](https://github.com/guzzle/guzzle/actions/runs/48223803345) | **full log** | - | gh api ok |  |
+| 149351859376 | 8.7 | Build on Windows (8.5) | [48602319547](https://github.com/guzzle/guzzle/actions/runs/48602319547) | **full log** | - | gh api ok |  |
+| 150885080795 | 8.8 | Build on Windows (8.3) | [49052642493](https://github.com/guzzle/guzzle/actions/runs/49052642493) | **full log** | - | gh api ok |  |

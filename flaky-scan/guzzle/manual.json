@@ -29,6 +29,9 @@
   "classification_override": "real",
   "notes": "2026-12-09: triage 2026-12-09: Build lowest version on expect-417-replay-7.17: lowest guzzlehttp/psr7 Utils::caselessContains() has a string-only signature, CurlFactory.php:485 passes null -> TypeError instead of InvalidArgumentException; push and pull_request runs of the same sha fail identically, dependency-floor incompatibility of the PR code"
  },
+ "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testCloseFromPrematureRemovalCallbackDefersClose#6423a604": {
+  "links_searched": "2026-12-15"
+ },
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking#2c6c484c": {
   "classification_override": "flaky",
   "fixed_by": {

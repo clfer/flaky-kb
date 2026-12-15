@@ -86,5 +86,27 @@
   "run_id": 48223803345,
   "source": "full log",
   "workflow": "ci.yml"
+ },
+ {
+  "branch": "8.7",
+  "fetch": "gh api ok",
+  "job": "Build on Windows (8.5)",
+  "job_id": 149351859376,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48602319547,
+  "source": "full log",
+  "workflow": "ci.yml"
+ },
+ {
+  "branch": "8.8",
+  "fetch": "gh api ok",
+  "job": "Build on Windows (8.3)",
+  "job_id": 150885080795,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49052642493,
+  "source": "full log",
+  "workflow": "ci.yml"
  }
 ]
