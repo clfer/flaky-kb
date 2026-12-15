@@ -1,8 +1,56 @@
 {
+ "FATAL Declaration of Symfony\\Bridge\\Doctrine\\DependencyInjection\\CompilerPass\\Register#586564d7": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Declaration of Symfony\\Component\\PropertyInfo\\DependencyInjection\\PropertyInfoPa#a89bdba8": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Bridge\\PsrHttpMessage\\Tests\\Fu#79f31905": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Bridge\\Twig\\Tests\\Extension\\Fo#e85f15cb": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Bridge\\Twig\\Tests\\Extension\\Tr#0f0b0e1d": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Bundle\\SecurityBundle\\Tests\\Fu#c8345251": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Bundle\\SecurityBundle\\Tests\\Fu#e7ddd0d2": {
+  "links_searched": "2026-12-15"
+ },
  "FATAL Premature end of PHP process when running Symfony\\Bundle\\TwigBundle\\Tests\\Functi#084c2e16": {
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: re-scan triage 2026-12-10: 2 hits 17 days apart on unrelated PRs (low-deps, Windows x86), child PHP died in AttributeExtensionTest::testExtensionWithAttributes, no mechanism; watch",
   "status": "triaged"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Bundle\\WebProfilerBundle\\Tests#de61d686": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\AssetMapper\\Tests\\As#4b560cfb": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Form\\Tests\\Extension#403fdfff": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\KeyManagement\\Tests\\#a685cf9e": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Messenger\\Bridge\\Doc#e8d370d6": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Messenger\\Bridge\\Doc#ed3ccbc5": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Serializer\\Tests\\Nor#44675f51": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Translation\\Tests\\Co#637249ab": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Tui\\Tests\\Css\\CssPar#faa748c5": {
+  "links_searched": "2026-12-15"
  },
  "FATAL Readonly class PHPUnit\\Framework\\TestStatus\\Error cannot extend non-readonly cla#a8872d5f": {
   "fixed_by": {
@@ -14,11 +62,176 @@
   "notes": "2026-12-04: symfony coordinator pipe review: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern): 7.4 Windows x86/all-extensions/lowest-php only, all hits before #68270 (2026-11-19)",
   "status": "fixed"
  },
+ "FATAL Symfony\\Component\\Cache\\Traits\\Redis6Proxy cannot implement _ح�\b�\u0016\u0002_خ�\b�\u0017\u0002_د�\b�\u0018#2e4ec07b": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Bridge/Twig/Tests/Extension/Fixtures/StubTranslator.php#e20b607c": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Bridge/Twig/vendor/symfony/translation/Translator.php#e20b607c": {
+  "links": [
+   {
+    "date": "2026-11-14",
+    "matched": "Translator Trait",
+    "number": 68166,
+    "pr": false,
+    "state": "open",
+    "title": "[RFC] Configure more component services with PHP attributes"
+   },
+   {
+    "date": "2026-10-07",
+    "matched": "Translator Trait",
+    "number": 66690,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation][TwigBridge][TwigBundle] Add `HtmlTranslator` and the `trans_html` filter"
+   },
+   {
+    "date": "2026-09-14",
+    "matched": "Translator Trait",
+    "number": 66044,
+    "pr": false,
+    "state": "closed",
+    "title": "[RFC][Translation] Extract finite sets of dynamic translation IDs"
+   },
+   {
+    "date": "2026-09-10",
+    "matched": "Translator Trait",
+    "number": 65983,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Move the passes and commands that act on another package to that package"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "Translator Trait",
+    "number": 64143,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Use Loco import API to push translations"
+   },
+   {
+    "date": "2025-02-13",
+    "matched": "Translator Trait",
+    "number": 59770,
+    "pr": true,
+    "state": "closed",
+    "title": "[RFC][Validator] Allow to set the translation domain or disable translations on a per-constraint level"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php#1e9599da": {
   "links_searched": "2026-12-09"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Routing/AttributeRouteControllerLoader.php#1e9599da": {
   "links_searched": "2026-12-09"
+ },
+ "FATAL src/Symfony/Bundle/FrameworkBundle/Test/WebTestAssertionsTrait.php#1c5465aa": {
+  "links": [
+   {
+    "date": "2026-01-26",
+    "matched": "WebTestAssertionsTrait Symfony",
+    "number": 63186,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Allow BrowserKit objects in assertions trait"
+   },
+   {
+    "date": "2026-01-26",
+    "matched": "WebTestAssertionsTrait Symfony",
+    "number": 63185,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Allow BrowserKit objects in assertions trait"
+   },
+   {
+    "date": "2025-12-03",
+    "matched": "WebTestAssertionsTrait Symfony",
+    "number": 62632,
+    "pr": false,
+    "state": "closed",
+    "title": "[Tests] Cannot use HttpBrowser and BrowserKitAssertions  together"
+   },
+   {
+    "date": "2023-06-14",
+    "matched": "WebTestAssertionsTrait Symfony",
+    "number": 50662,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Add `HttpClientAssertionsTrait` which provide shortcuts to assert HTTP calls was triggered"
+   },
+   {
+    "date": "2022-09-16",
+    "matched": "WebTestAssertionsTrait Symfony",
+    "number": 47603,
+    "pr": false,
+    "state": "closed",
+    "title": "[Framework][Testing][DX] Encourage functional testing through progressive smoke testing behavior"
+   },
+   {
+    "date": "2021-09-14",
+    "matched": "WebTestAssertionsTrait Symfony",
+    "number": 43021,
+    "pr": false,
+    "state": "closed",
+    "title": "[META] Symfony 6 return type declarations"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Bundle/FrameworkBundle/Tests/Functional/app/ConfigCacheFreshness/run.php#814a6989": {
+  "links": [
+   {
+    "date": "2026-12-15",
+    "matched": "run Uncaught",
+    "number": 69500,
+    "pr": false,
+    "state": "closed",
+    "title": "[Process] \"Call to undefined function\" error when proc_get_status() or proc_close() is disabled"
+   },
+   {
+    "date": "2026-12-10",
+    "matched": "run Uncaught",
+    "number": 69154,
+    "pr": false,
+    "state": "closed",
+    "title": "[Console] Interactive question crashes on Windows when the project path contains non-ASCII characters"
+   },
+   {
+    "date": "2026-12-07",
+    "matched": "run Uncaught",
+    "number": 68868,
+    "pr": true,
+    "state": "closed",
+    "title": "[Tui] Stop watching STDIN once it is at EOF or closed"
+   },
+   {
+    "date": "2026-11-20",
+    "matched": "run Uncaught",
+    "number": 68298,
+    "pr": false,
+    "state": "closed",
+    "title": "[Console][Messenger] Async signal handler still fails with \"Class not found\" when it needs a class the main code is auto"
+   },
+   {
+    "date": "2026-11-17",
+    "matched": "run Uncaught",
+    "number": 68225,
+    "pr": false,
+    "state": "closed",
+    "title": "[Console] Default value are not detected with constructor promotion on DTO using MapInput"
+   },
+   {
+    "date": "2026-11-09",
+    "matched": "run Uncaught",
+    "number": 68045,
+    "pr": true,
+    "state": "closed",
+    "title": "[Messenger] Fix parallel workers crashing or hanging on errors in their child processes"
+   }
+  ],
+  "links_searched": "2026-12-15"
  },
  "FATAL src/Symfony/Bundle/SecurityBundle/Tests/Functional/SecurityTest.php#ae7e52c7": {
   "links": [
@@ -73,6 +286,62 @@
   ],
   "links_searched": "2026-12-10"
  },
+ "FATAL src/Symfony/Component/Cache/Adapter/AbstractAdapter.php#b2bd9eb5": {
+  "links": [
+   {
+    "date": "2026-11-01",
+    "matched": "AbstractAdapter Symfony",
+    "number": 67744,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Mark connection options as #[\\SensitiveParameter]"
+   },
+   {
+    "date": "2026-09-02",
+    "matched": "AbstractAdapter Symfony",
+    "number": 65824,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Add MongoDB cache adapters"
+   },
+   {
+    "date": "2026-08-20",
+    "matched": "AbstractAdapter Symfony",
+    "number": 65468,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Add a MongoDB cache bridge"
+   },
+   {
+    "date": "2026-07-29",
+    "matched": "AbstractAdapter Symfony",
+    "number": 65045,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache][FrameworkBundle] Configure the app cache with a DSN"
+   },
+   {
+    "date": "2026-05-27",
+    "matched": "AbstractAdapter Symfony",
+    "number": 64377,
+    "pr": true,
+    "state": "closed",
+    "title": " Release v8.1.0-RC1"
+   },
+   {
+    "date": "2026-05-27",
+    "matched": "AbstractAdapter Symfony",
+    "number": 64374,
+    "pr": true,
+    "state": "closed",
+    "title": " Release v8.0.13"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/Config/Definition/Builder/IntegerNodeDefinition.php#1e9599da": {
+  "links_searched": "2026-12-15"
+ },
  "FATAL src/Symfony/Component/Config/Resource/SelfCheckingResourceInterface.php#1f6f12b0": {
   "classification_override": "infra",
   "fixed_by": {
@@ -82,6 +351,59 @@
   },
   "notes": "coordinator 2026-12-02: PHP 8.2.0 x86 opcache class-table corruption (KNOWLEDGE section 6, fix-06 pattern), same 7.4 Windows all-extensions lowest-php job; 3 hits 09-27..11-09, all before #68270 (11-19); skipped",
   "status": "fixed"
+ },
+ "FATAL src/Symfony/Component/DependencyInjection/Argument/ServiceLocatorArgument.php#8c9c95e8": {
+  "links": [
+   {
+    "date": "2026-08-20",
+    "matched": "ServiceLocatorArgument Symfony",
+    "number": 65474,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection] Fix compiling nested service locators"
+   },
+   {
+    "date": "2026-08-16",
+    "matched": "ServiceLocatorArgument Symfony",
+    "number": 65370,
+    "pr": true,
+    "state": "closed",
+    "title": "[DependencyInjection][FrameworkBundle] Add `#[AutowireClassMap]` to inject a class map built from resource tags"
+   },
+   {
+    "date": "2025-11-27",
+    "matched": "ServiceLocatorArgument Symfony",
+    "number": 62534,
+    "pr": true,
+    "state": "closed",
+    "title": " Release v7.4.0"
+   },
+   {
+    "date": "2025-11-27",
+    "matched": "ServiceLocatorArgument Symfony",
+    "number": 62531,
+    "pr": true,
+    "state": "closed",
+    "title": " Release v8.0.0"
+   },
+   {
+    "date": "2025-08-05",
+    "matched": "ServiceLocatorArgument Symfony",
+    "number": 61341,
+    "pr": false,
+    "state": "closed",
+    "title": "[DependencyInjection] ServiceLocator provides unexpected service id"
+   },
+   {
+    "date": "2025-07-05",
+    "matched": "ServiceLocatorArgument Symfony",
+    "number": 61040,
+    "pr": true,
+    "state": "closed",
+    "title": "chore: PHP CS Fixer fixes"
+   }
+  ],
+  "links_searched": "2026-12-15"
  },
  "FATAL src/Symfony/Component/DependencyInjection/Compiler/AttributeAutoconfigurationPass.php#1e9599da": {
   "fixed_by": {
@@ -145,6 +467,203 @@
    }
   ],
   "links_searched": "2026-12-09"
+ },
+ "FATAL src/Symfony/Component/Form/vendor/symfony/translation/Translator.php#e20b607c": {
+  "links": [
+   {
+    "date": "2026-11-14",
+    "matched": "Translator Trait",
+    "number": 68166,
+    "pr": false,
+    "state": "open",
+    "title": "[RFC] Configure more component services with PHP attributes"
+   },
+   {
+    "date": "2026-10-07",
+    "matched": "Translator Trait",
+    "number": 66690,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation][TwigBridge][TwigBundle] Add `HtmlTranslator` and the `trans_html` filter"
+   },
+   {
+    "date": "2026-09-14",
+    "matched": "Translator Trait",
+    "number": 66044,
+    "pr": false,
+    "state": "closed",
+    "title": "[RFC][Translation] Extract finite sets of dynamic translation IDs"
+   },
+   {
+    "date": "2026-09-10",
+    "matched": "Translator Trait",
+    "number": 65983,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Move the passes and commands that act on another package to that package"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "Translator Trait",
+    "number": 64143,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Use Loco import API to push translations"
+   },
+   {
+    "date": "2025-02-13",
+    "matched": "Translator Trait",
+    "number": 59770,
+    "pr": true,
+    "state": "closed",
+    "title": "[RFC][Validator] Allow to set the translation domain or disable translations on a per-constraint level"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/KeyManagement/Bridge/Kmip/Tests/AesGcmSivEncryptionSchemeTest.php#57f973d1": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/KeyManagement/KeyManagementBundle.php#f5ba3800": {
+  "links": [
+   {
+    "date": "2026-04-27",
+    "matched": "KeyManagementBundle float",
+    "number": 64052,
+    "pr": true,
+    "state": "closed",
+    "title": "[KeyManagement] Add a new component for Key Management Systems"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/Mailer/Transport/Smtp/Stream/ProcessStream.php#b1989c91": {
+  "links": [
+   {
+    "date": "2024-06-18",
+    "matched": "ProcessStream Uncaught",
+    "number": 57441,
+    "pr": false,
+    "state": "closed",
+    "title": "OVH - shared hosting - Error is triggered but mail is sent symfony/mailer 5.4.21"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/Messenger/Bridge/Doctrine/Tests/EventListener/PostgreSqlNotifyOnIdleListenerTest.php#857fbeed": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/Messenger/Bridge/Doctrine/Tests/Transport/DoctrineIntegrationTest.php#857fbeed": {
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/Serializer/Tests/Normalizer/ObjectNormalizerTest.php#656e55fb": {
+  "links": [
+   {
+    "date": "2026-11-25",
+    "matched": "ObjectNormalizerTest Symfony",
+    "number": 68428,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Read the current value with deep_object_to_populate when there is no property type extractor"
+   },
+   {
+    "date": "2026-08-20",
+    "matched": "ObjectNormalizerTest Symfony",
+    "number": 65511,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Fix SerializedName being ignored on denormalization when the attribute has groups"
+   },
+   {
+    "date": "2026-08-11",
+    "matched": "ObjectNormalizerTest Symfony",
+    "number": 65281,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Fix low-deps tests"
+   },
+   {
+    "date": "2026-06-27",
+    "matched": "ObjectNormalizerTest Symfony",
+    "number": 64738,
+    "pr": false,
+    "state": "closed",
+    "title": "[PropertyInfo] `PhpDocTypeHelper` assumes arrays are lists"
+   },
+   {
+    "date": "2026-06-09",
+    "matched": "ObjectNormalizerTest Symfony",
+    "number": 64576,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Fix denormalization of already-instantiated nested objects"
+   },
+   {
+    "date": "2025-10-06",
+    "matched": "ObjectNormalizerTest Symfony",
+    "number": 61969,
+    "pr": true,
+    "state": "closed",
+    "title": "[Serializer] Fix unexpected type in denormalization errors when float|int union type used in constructor with non numeri"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/Translation/Translator.php#e20b607c": {
+  "links": [
+   {
+    "date": "2026-11-14",
+    "matched": "Translator Trait",
+    "number": 68166,
+    "pr": false,
+    "state": "open",
+    "title": "[RFC] Configure more component services with PHP attributes"
+   },
+   {
+    "date": "2026-10-07",
+    "matched": "Translator Trait",
+    "number": 66690,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation][TwigBridge][TwigBundle] Add `HtmlTranslator` and the `trans_html` filter"
+   },
+   {
+    "date": "2026-09-14",
+    "matched": "Translator Trait",
+    "number": 66044,
+    "pr": false,
+    "state": "closed",
+    "title": "[RFC][Translation] Extract finite sets of dynamic translation IDs"
+   },
+   {
+    "date": "2026-09-10",
+    "matched": "Translator Trait",
+    "number": 65983,
+    "pr": true,
+    "state": "closed",
+    "title": "[FrameworkBundle] Move the passes and commands that act on another package to that package"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "Translator Trait",
+    "number": 64143,
+    "pr": true,
+    "state": "closed",
+    "title": "[Translation] Use Loco import API to push translations"
+   },
+   {
+    "date": "2025-02-13",
+    "matched": "Translator Trait",
+    "number": 59770,
+    "pr": true,
+    "state": "closed",
+    "title": "[RFC][Validator] Allow to set the translation domain or disable translations on a per-constraint level"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "FATAL src/Symfony/Component/Tui/Tests/Fixtures/CollectingLogger.php#4372812f": {
+  "links_searched": "2026-12-15"
  },
  "PHPUNIT-ERROR ?#02fe4e0d": {
   "classification_override": "real",
@@ -1998,6 +2517,12 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: welcoMattic oidc-login-profiler PR own: serialized profiler data mismatch in unit low-deps on 48a01bc, still failing after a re-run on 9690753 (job 107150837607)"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Debug\\TraceableFirewallListenerTest::testOnKernelRequestDoesNotWrapTheDeferredListenersOfALazyContextTwice#d5deaef8": {
+  "links_searched": "2026-12-15"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Debug\\TraceableFirewallListenerTest::testOnKernelRequestDoesNotWrapTheListenersOfALazyContextTwice#d5deaef8": {
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\Compiler\\AddSessionDomainConstraintPassTest::testSessionAutoSecure#01b8bf9e": {
   "classification_override": "real",
   "notes": "2026-12-04: symfony coordinator classify: high-deps dependency breakage 2026-09-09..13 (8 PR branches on 7.4/8.1/8.2, every high-deps run of that window; same runs as FormLoginTest 'framework.lock handled by lock extension')",
@@ -2052,6 +2577,19 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAnonymousAccessIsGranted#cf53fd32": {
   "classification_override": "real",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAnonymousAccessIsGranted#d5deaef8": {
+  "links": [
+   {
+    "date": "2022-05-21",
+    "matched": "testAnonymousAccessIsGranted",
+    "number": 46428,
+    "pr": true,
+    "state": "closed",
+    "title": "[Security] Access Token Authenticator"
+   }
+  ],
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testBearerFirewallRefusesADpopBoundToken#cf53fd32": {
   "classification_override": "real",
@@ -2552,6 +3090,9 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AutowiringTypesTest::testAccessDecisionManagerAutowiring#d5deaef8": {
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginAndLogoutWithCsrfTokens#cf53fd32": {
   "classification_override": "real",
   "links": [
@@ -2903,6 +3444,9 @@
   "classification_override": "real",
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\JsonLoginLdapTest::testKernelBoot#d5deaef8": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\JsonLoginLdapTest::testLdapUsersOnlyAppliesToItsOwnAuthenticator#cf53fd32": {
   "classification_override": "real",
@@ -3470,6 +4014,9 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testExpressionsDecideForTheTokenPassedToTheAccessDecisionManager#d5deaef8": {
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testFirewallOfAnUnfinishedRequestDoesNotHandleTheExceptionsOfLaterRequests#cf53fd32": {
   "classification_override": "real",
   "links_searched": "2026-12-10",
@@ -3582,6 +4129,15 @@
   "classification_override": "real",
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testServiceIsFunctional#d5deaef8": {
+  "links_searched": "2026-12-15"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testTokenStorageCanBeReplacedByOneWithoutUsageTracking#d5deaef8": {
+  "links_searched": "2026-12-15"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testUserAuthorizationChecker#d5deaef8": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testUserWillBeMarkedAsChangedIfRolesHasChanged#cf53fd32": {
   "classification_override": "real",
@@ -4486,6 +5042,9 @@
  "Symfony\\Component\\Console\\Tests\\Output\\CombinedOutputTest::testWriteToAllOutputs#9388e36c": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own new CombinedOutput tests: low-deps uses array_first() (PHP 8.5 fn, job 135048814086) and Windows line endings (job 135048813928); next commit 97425587a6 all green"
+ },
+ "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#a87dfd38": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testRawOutputPreservesNewlinesInContent#d369fbd8": {
   "links_searched": "2026-12-10",
@@ -5931,6 +6490,9 @@
   "notes": "2026-12-10: triage 2026-12-10: Windows x86: test URL is 'http://'.$server->getOutput().'/', and the respond-and-close server printed a stream_socket_accept() timeout warning into that same stdout (job 148047402594), i.e. client connected late under 2-core contention. Unrelated PRs/branches, next runs green.",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testCrossOriginRedirectsCanBeDisabled#ff17c858": {
   "classification_override": "real",
   "links": [
@@ -5968,6 +6530,9 @@
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): unknown/wontfix; Rejected: 7.38s > 4s budget, Windows x86/minimal-exts/lowest-php load at job start, pre-#68211 (b78cc10dc, 11-16); SHA lacks #68211/#68183/#68198; no recurrence 11-08..11-28",
   "status": "wontfix"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",
@@ -6163,6 +6728,19 @@
    }
   ],
   "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnAccess#06f63396": {
+  "links": [
+   {
+    "date": "2022-09-12",
+    "matched": "testTimeoutOnAccess",
+    "number": 47551,
+    "pr": false,
+    "state": "closed",
+    "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
+   }
+  ],
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#04e5a358": {
   "board": "fix-12",
@@ -6502,6 +7080,22 @@
    }
   ],
   "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
+  "links": [
+   {
+    "date": "2026-11-22",
+    "matched": "testPauseDuringBodyLongerThanTimeout",
+    "number": 68318,
+    "pr": true,
+    "state": "closed",
+    "title": "[HttpClient] Mark the pause-during-body test of AmpHttpClient as transient on Windows"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-16",
@@ -6843,6 +7437,9 @@
   ],
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: PR's own feature: follow_cross_origin_redirects option added in http-client-contracts + http-client; high-deps job (vendored released contracts) gets 200 instead of 302 on 8166be5, 888b966, b0e1f3b (job 117629960409, 146080045408), all 5 HttpClient classes; deterministic."
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseLongerThanTimeout#bb44804a": {
   "cause": "httpclient-testserver-restart-race",
@@ -7764,6 +8361,51 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fixed; PHP 8.2.0 x86 opcache class-table corruption (7.4 all-extensions job, garbage types / empty class names); fixed in CI by #68270; predates it",
   "status": "fixed"
  },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testExpiration#2fa47e92": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExpiration",
+    "number": 68517,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix the timing-sensitive Couchbase expiration tests"
+   },
+   {
+    "date": "2021-11-15",
+    "matched": "testExpiration",
+    "number": 44060,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix calculate ttl in couchbase sdk 3.0"
+   },
+   {
+    "date": "2021-11-14",
+    "matched": "testExpiration",
+    "number": 44049,
+    "pr": false,
+    "state": "closed",
+    "title": "[Cache] Failure with couchbase collection"
+   },
+   {
+    "date": "2016-12-10",
+    "matched": "testExpiration",
+    "number": 20858,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Simple Memcached Adapter"
+   },
+   {
+    "date": "2016-01-17",
+    "matched": "testExpiration",
+    "number": 17408,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Symfony PSR-6 implementation"
+   }
+  ],
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#6a3b58e7": {
   "links": [
    {
@@ -7776,6 +8418,19 @@
    }
   ],
   "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#987b3c8e": {
+  "links": [
+   {
+    "date": "2026-12-02",
+    "matched": "testPutOffExpirationKeepsTheFractionalPartOfTheTtl",
+    "number": 68664,
+    "pr": true,
+    "state": "open",
+    "title": "[Console] Filter native path completion by file extension"
+   }
+  ],
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
   "board": "fix-24",
@@ -8294,6 +8949,15 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: triage 2026-12-10: AmqpExtIntegrationTest::testItReceivesSignals: SIGTERM sent 100 ms after the child printed its banner, handler registration race on loaded runner (job 115725644503); unrelated PR; Integration green on next commit accd5f1bc6",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpReceiverTest::testItThrowsATransportExceptionIfItCannotAcknowledgeMessage#05d73be6": {
+  "links_searched": "2026-12-15"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpReceiverTest::testItThrowsATransportExceptionIfItCannotKeepMessageAlive#05d73be6": {
+  "links_searched": "2026-12-15"
+ },
+ "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpReceiverTest::testItThrowsATransportExceptionIfItCannotRejectMessage#05d73be6": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Beanstalkd\\Tests\\Transport\\BeanstalkdSenderTest::testSendWithSpecificTubeName#2773677f": {
   "classification_override": "real",
@@ -9215,6 +9879,9 @@
   "owner": "fixer-fix-34",
   "status": "triaged"
  },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#81f84ab5": {
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
@@ -9237,6 +9904,9 @@
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged fix-34; watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked",
   "owner": "fixer-fix-34",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSigningWithPublicKey#81f84ab5": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSigningWithoutPublicKey#81f84ab5": {
   "board": "fix-34",
@@ -10664,6 +11334,9 @@
  "Symfony\\Component\\Tui\\Tests\\Widget\\ImageWidgetTest::testTheSelectorsOfThePageDoNotSeeHowAPictureSwitchesItsSources#6b421f69": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: tui-html-css-pr is the PR's own new Tui/TuiHtml code: fails on 0b1e7a6 and cdab1fc (unit 8.4 + Windows jobs 131844856347/131844856755/131847639859/131847640228), unit green from fdbc9de on; several need gd (imagecreatetruecolor undefined on minimal-exts) or fail deterministically"
+ },
+ "Symfony\\Component\\Tui\\Tests\\Widget\\LoaderTest::testAnimationResumesWhenAStoppedTuiStartsAgain#ecfb8bba": {
+  "links_searched": "2026-12-15"
  },
  "Symfony\\Component\\Tui\\Tests\\Widget\\MarqueeWidgetTest::testMarqueeElement#25d52043": {
   "classification_override": "real",

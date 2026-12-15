@@ -79,19 +79,6 @@
   "workflow": "windows.yml"
  },
  {
-  "branch": "Spomky:kms",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 103909593198,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 34823306925,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "seb-jean:feat/form-between-type",
   "fetch": "gh api ok",
   "job": "Integration (8.4)",
@@ -164,19 +151,6 @@
   "run_id": 35225259887,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:httpfoundation-string-keys",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 105584736028,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 35340399835,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "prateekbhujel:fix-security-controller-expression-test",
@@ -567,19 +541,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "nicolas-grekas:compiled-controller-expressions",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 112288982969,
-  "lines": [
-   "KO src\\Symfony/Component/Process"
-  ],
-  "log_host": null,
-  "run_id": 37469506455,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "HypeMC:rate-limit-condition",
   "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
@@ -604,19 +565,6 @@
   "run_id": 37569608125,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "nicolas-grekas:varexporter-deepclone-array-object",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 112681226456,
-  "lines": [
-   "KO src\\Symfony/Component/Process"
-  ],
-  "log_host": null,
-  "run_id": 37587589505,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "imenezzine:AddRecorder",
@@ -666,19 +614,6 @@
   ],
   "log_host": null,
   "run_id": 37898740122,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "phcorp:form-guess-entity-exists-field",
-  "fetch": "gh api ok",
-  "job": "unit (8.4, low-deps)",
-  "job_id": 113918966073,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/Doctrine"
-  ],
-  "log_host": null,
-  "run_id": 37959663797,
   "source": "full log",
   "workflow": "unit-tests.yml"
  },
@@ -881,45 +816,6 @@
   "workflow": "windows.yml"
  },
  {
-  "branch": "nicolas-grekas:messenger-sign-all-headers",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 115214378262,
-  "lines": [
-   "KO src\\Symfony/Component/Process"
-  ],
-  "log_host": null,
-  "run_id": 38373010633,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "nicolas-grekas:form-type-info-guesser-cache",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 115490176599,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 38453509550,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "daFish:key-management-vault-token-provider",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 115763780823,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 38537478648,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "lyrixx:process-passthru",
   "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
@@ -931,19 +827,6 @@
   "run_id": 38596030272,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "javiereguiluz:faster_console_helper_length",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 116367325747,
-  "lines": [
-   "KO src\\Symfony/Component/Process"
-  ],
-  "log_host": null,
-  "run_id": 38718611254,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "nicolas-grekas:sevenio-101-failure",
@@ -1667,72 +1550,6 @@
   "workflow": "unit-tests.yml"
  },
  {
-  "branch": "andreybolonin:http-foundation-request-stack-array-last",
-  "fetch": "gh api ok",
-  "job": "unit (8.7)",
-  "job_id": 124137145224,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/Monolog",
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
-   "##[error]KO src/Symfony/Bridge/Twig",
-   "##[error]KO src/Symfony/Component/AssetMapper",
-   "##[error]KO src/Symfony/Component/Security/Csrf",
-   "##[error]KO src/Symfony/Component/VarDumper",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Component/HttpFoundation",
-   "##[error]KO src/Symfony/Component/HttpKernel",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
-  ],
-  "log_host": null,
-  "run_id": 41077191432,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:http-foundation-request-stack-array-last",
-  "fetch": "gh api ok",
-  "job": "unit (8.5)",
-  "job_id": 124137145674,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/Monolog",
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
-   "##[error]KO src/Symfony/Bridge/Twig",
-   "##[error]KO src/Symfony/Component/AssetMapper",
-   "##[error]KO src/Symfony/Component/Security/Csrf",
-   "##[error]KO src/Symfony/Component/VarDumper",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Component/HttpFoundation",
-   "##[error]KO src/Symfony/Component/HttpKernel",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
-  ],
-  "log_host": null,
-  "run_id": 41077191432,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "andreybolonin:http-foundation-request-stack-array-last",
-  "fetch": "gh api ok",
-  "job": "unit (8.6)",
-  "job_id": 124137145745,
-  "lines": [
-   "##[error]KO src/Symfony/Bridge/Monolog",
-   "##[error]KO src/Symfony/Bridge/PsrHttpMessage",
-   "##[error]KO src/Symfony/Bridge/Twig",
-   "##[error]KO src/Symfony/Component/AssetMapper",
-   "##[error]KO src/Symfony/Component/Security/Csrf",
-   "##[error]KO src/Symfony/Component/VarDumper",
-   "##[error]KO src/Symfony/Component/HttpFoundation",
-   "##[error]KO src/Symfony/Bundle/SecurityBundle",
-   "##[error]KO src/Symfony/Component/HttpKernel",
-   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
-  ],
-  "log_host": null,
-  "run_id": 41077191432,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
   "branch": "denzyldick:fix/tui-division-by-zero",
   "fetch": "gh api ok",
   "job": "unit (8.4, high-deps)",
@@ -1920,19 +1737,6 @@
   "run_id": 42243668570,
   "source": "full log",
   "workflow": "unit-tests.yml"
- },
- {
-  "branch": "X-Coder264:fix/cache-input-freshness-8.2",
-  "fetch": "gh api ok",
-  "job": "x86 / all extensions / lowest-php",
-  "job_id": 128359808384,
-  "lines": [
-   "KO src\\Symfony/Component/Translation"
-  ],
-  "log_host": null,
-  "run_id": 42357854752,
-  "source": "full log",
-  "workflow": "windows.yml"
  },
  {
   "branch": "KalimeroMK:security-token-handlers",
@@ -2134,19 +1938,6 @@
   "lines": [],
   "log_host": null,
   "run_id": 43453030447,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "andreybolonin:debug-container-resolve-env",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 132519089424,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 43618619290,
   "source": "full log",
   "workflow": "windows.yml"
  },
@@ -5383,6 +5174,184 @@
   "lines": [],
   "log_host": null,
   "run_id": 48286843370,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "Neirda24:feature/security-granted-and-veto-voters",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 150115477780,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48822673006,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "binaryfire:fix/process-unix-pipes-error-handler",
+  "fetch": "gh api ok",
+  "job": "Integration (8.2)",
+  "job_id": 150273848526,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48867262673,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "HypeMC:object-mapper-closure-callables",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 150379833604,
+  "lines": [
+   "PHP Fatal error:  Constant expression contains invalid operations in /home/runner/work/symfony/symfony/src/Symfony/Component/ObjectMapper/Tests/Fixtures/ClosureCallable/Source.php on line 21"
+  ],
+  "log_host": null,
+  "run_id": 48897535646,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:debug-container-resolve-env",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 150486938825,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48929170856,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:jsonpath-stream-reduction",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 151040018460,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49101369839,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "kevinonthebit:notifier-jira-bridge",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 151109430743,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49123344065,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "kremnyi:fix-retry-after-overflow",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 151553720479,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49260721311,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "prateekbhujel:fix/config-enum-node-int-validation",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 151568164639,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49264906115,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "mackrais:feat/sendpulse-mailer",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 151584663183,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49269753994,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:serializer-flat-csv-rows",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 151594466407,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49272606372,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:jsonpath-selection-filters",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 151637623870,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49285107994,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "kevinonthebit:notifier-github-bridge",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 151706496780,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49304862074,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "andreybolonin:var-dumper-copy-property-path",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 151728850332,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49311183316,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "OskarStark:di-not-empty-env-processor",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 151751389087,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49317491863,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "mtarld:jsonstreamer-stream-scalar-root",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 151801003596,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49331330077,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "nicolas-grekas:lossy-bool-74-rfc",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 152422922250,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49510277333,
   "source": "full log",
   "workflow": "unit-tests.yml"
  }
