@@ -86,5 +86,16 @@
   "run_id": 48330660218,
   "source": "full log",
   "workflow": "ci.yaml"
+ },
+ {
+  "branch": "wachterjohannes:mate-1994-delete-plugin",
+  "fetch": "gh api ok",
+  "job": "Tests / Integration / Examples / PHP 8.2 / Symfony 7.4.*",
+  "job_id": 151445705357,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49228097337,
+  "source": "full log",
+  "workflow": "ci.yaml"
  }
 ]

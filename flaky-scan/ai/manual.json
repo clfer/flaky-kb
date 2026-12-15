@@ -3,6 +3,9 @@
   "classification_override": "real",
   "notes": "Lowest-deps job, one PR branch each, no re-run pass: likely PR-caused; \"ordering\" rule too broad here\n2026-12-09: triage 2026-12-09: PR feat/amp-tool-executor: lowest-deps job resolves an amphp/amp without Amp\\Future\\awaitAll / Revolt EventLoop::createSuspension (Error in the same job, job 131618692828); deterministic constraint too low in the PR's composer.json, not timing."
  },
+ "Symfony\\AI\\AiBundle\\Tests\\DependencyInjection\\AiBundleTest::testPlatformWithCustomHttpClient#56413192": {
+  "links_searched": "2026-12-15"
+ },
  "Symfony\\AI\\Examples\\Tests\\ExamplesReplayTest::testExampleReplaysDeterministically#042f0c9a": {
   "classification_override": "real",
   "links": [
