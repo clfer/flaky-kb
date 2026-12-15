@@ -1,0 +1,58 @@
+[
+ {
+  "component": null,
+  "excerpt": "Failed asserting that 3 matches expected 4.",
+  "key": "App\\Tests\\CartTest::testTotal",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Socket disconnected",
+  "key": "App\\Tests\\QueueTest::testConsume",
+  "kind": "test",
+  "section": "warning"
+ },
+ {
+  "component": null,
+  "excerpt": "This test did not perform any assertions",
+  "key": "App\\Tests\\MailerTest::testSend",
+  "kind": "test",
+  "section": "risky"
+ },
+ {
+  "component": null,
+  "excerpt": "No expectations were configured for the mock object for App\\Clock. You should refactor your test code and use a test stub instead.",
+  "key": "App\\Tests\\InvoiceTest::testIssue",
+  "kind": "notice",
+  "section": "notice"
+ },
+ {
+  "component": null,
+  "excerpt": "No expectations were configured for the mock object for App\\Clock. You should refactor your test code and use a test stub instead.",
+  "key": "App\\Tests\\InvoiceTest::testCancel",
+  "kind": "notice",
+  "section": "notice"
+ },
+ {
+  "component": null,
+  "excerpt": "Undefined array key \"total\"",
+  "key": "/home/runner/work/app/app/src/Report.php:55",
+  "kind": "deprecation",
+  "section": "warning"
+ },
+ {
+  "component": null,
+  "excerpt": "Only variables should be passed by reference",
+  "key": "/home/runner/work/app/app/src/Legacy.php:8",
+  "kind": "notice",
+  "section": "notice"
+ },
+ {
+  "component": null,
+  "excerpt": "Implicitly marking parameter $x as nullable is deprecated",
+  "key": "/home/runner/work/app/app/src/Parser.php:12",
+  "kind": "deprecation",
+  "section": "deprecation"
+ }
+]
