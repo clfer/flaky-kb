@@ -225,8 +225,15 @@
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\PageBreakTest::testRowsNoPrintArea", "sig": "590db587", "kind": "test", "section": "error", "component": null, "excerpt": "Exception: Undefined variable $fontName /home/runner/work/PhpSpreadsheet/PhpSpreadsheet/src/PhpSpreadsheet/Worksheet/Worksheet.php 826", "jobs": [133434878712, 133434878869]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\PageBreakTest::testRowsNoPrintArea", "sig": "590db587", "kind": "test", "section": "error", "component": null, "excerpt": "Exception: Undefined variable $fontName D:\\a\\PhpSpreadsheet\\PhpSpreadsheet\\src\\PhpSpreadsheet\\Worksheet\\Worksheet.php 826", "jobs": [133434878897]}
 {"key": "PhpOffice\\PhpSpreadsheetTests\\Writer\\Xlsx\\Streaming\\StreamingLimitsTest::testInvalidWidthsLeaveExistingWidthsUnchanged@NaN", "sig": "dbca7b0c", "kind": "test", "section": "error", "component": null, "excerpt": "Exception: unexpected NAN value was coerced to string /home/runner/work/PhpSpreadsheet/PhpSpreadsheet/src/PhpSpreadsheet/Writer/Xlsx/Streaming/StreamingSheet.php 329", "jobs": [102244000767]}
+{"key": "STEP composer: requirements could not be resolved", "sig": "80437a44", "kind": "setup", "section": "setup", "component": null, "excerpt": "Your requirements could not be resolved to an installable set of packages.", "jobs": [150646139165, 150646195985, 150742139788, 150742165887, 150743573198, 150743599272, 150747951782, 150747976362, 150750019990, 150750043137, 150752892665, 150752926138, 150752987023, 150753257225, 150812164609]}
+{"key": "UNATTRIBUTED PHP 8.2", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Reading state information... | E: Unable to locate package language-pack-fr | E: Unable to locate package language-pack-de", "jobs": [149408720030]}
 {"key": "UNATTRIBUTED PHP 8.3", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "upload_tmp_dir setting unusable for this test | ERRORS! | Tests: 22896, Assertions: 43118, Errors: 1, Skipped: 3, Incomplete: 9.", "jobs": [139742414442]}
+{"key": "UNATTRIBUTED PHP 8.4", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Reading state information... | E: Unable to locate package language-pack-fr | E: Unable to locate package language-pack-de", "jobs": [149512436422]}
+{"key": "UNATTRIBUTED PHP 8.5", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Reading package lists... | E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  403  Forbidden [IP: 13.107.246.70 443] | E: The repository 'https://packages.mi", "jobs": [150257531102]}
+{"key": "UNATTRIBUTED PHP 8.6", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Reading state information... | E: Unable to locate package language-pack-fr | E: Unable to locate package language-pack-de", "jobs": [149427784352]}
 {"key": "UNATTRIBUTED PHP nightly", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "  The \"https://codeload.github.com/mpdf/mpdf/legacy.zip/d4e195a353fadecac99be   |   69d9458007cc719acc5\" file could not be downloaded (HTTP/2 429 )               | install [--prefer-source] [--prefer-", "jobs": [142771436934]}
+{"key": "UNATTRIBUTED PHP nightly", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Reading package lists... | E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  403  Forbidden [IP: 13.107.213.40 443] | E: The repository 'https://packages.mi", "jobs": [150296630106]}
+{"key": "UNATTRIBUTED PHP nightly", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "Reading state information... | E: Unable to locate package language-pack-fr | E: Unable to locate package language-pack-de", "jobs": [149415686650]}
 {"key": "UNATTRIBUTED PHPWin 8.5", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "[command]\"C:\\Program Files\\Git\\bin\\git.exe\" submodule foreach --recursive \"git config --local --show-origin --name-only --get-regexp remote.origin.url\" | Removing credentials config 'D:\\a\\_temp\\git-cr", "jobs": [115125445631]}
 {"key": "UNATTRIBUTED PHPWin 8.5", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "chmod does not work reliably on Windows | ERRORS! | Tests: 22896, Assertions: 43125, Errors: 1, Skipped: 3, Incomplete: 9.", "jobs": [139742414407]}
 {"key": "UNATTRIBUTED PHPWin 8.6", "sig": "40b9188f", "kind": "unattributed", "section": "no numbered failure in log", "component": null, "excerpt": "  The \"https://codeload.github.com/mpdf/mpdf/legacy.zip/2a454ec334109911fdb323a284c19dbf3f049810\" file could not be d   |   ownloaded (HTTP/2 429 )                                                     ", "jobs": [140689865515]}
@@ -370,3 +377,24 @@
 {"job_id": 146588271001, "run_id": 47807250692, "job": "PHP 8.2"}
 {"job_id": 146588271115, "run_id": 47807250692, "job": "coverage"}
 {"job_id": 146588271228, "run_id": 47807250692, "job": "PHPWin 8.6"}
+{"job_id": 149408720030, "run_id": 48618150904, "job": "PHP 8.2"}
+{"job_id": 149415686650, "run_id": 48620094799, "job": "PHP nightly"}
+{"job_id": 149427784352, "run_id": 48623483473, "job": "PHP 8.6"}
+{"job_id": 149512436422, "run_id": 48647191035, "job": "PHP 8.4"}
+{"job_id": 150257531102, "run_id": 48862675419, "job": "PHP 8.5"}
+{"job_id": 150296630106, "run_id": 48873687239, "job": "PHP nightly"}
+{"job_id": 150646139165, "run_id": 48978716513, "job": "PHP nightly"}
+{"job_id": 150646195985, "run_id": 48978733772, "job": "PHP nightly"}
+{"job_id": 150742139788, "run_id": 49008632076, "job": "PHP nightly"}
+{"job_id": 150742165887, "run_id": 49008640197, "job": "PHP nightly"}
+{"job_id": 150743573198, "run_id": 49009077648, "job": "PHP nightly"}
+{"job_id": 150743599272, "run_id": 49009085396, "job": "PHP nightly"}
+{"job_id": 150747951782, "run_id": 49010421624, "job": "PHP nightly"}
+{"job_id": 150747976362, "run_id": 49010429431, "job": "PHP nightly"}
+{"job_id": 150750019990, "run_id": 49011013184, "job": "PHP nightly"}
+{"job_id": 150750043137, "run_id": 49011019957, "job": "PHP nightly"}
+{"job_id": 150752892665, "run_id": 49011886318, "job": "PHP nightly"}
+{"job_id": 150752926138, "run_id": 49011896946, "job": "PHP nightly"}
+{"job_id": 150752987023, "run_id": 49011917117, "job": "PHP nightly"}
+{"job_id": 150753257225, "run_id": 49012002239, "job": "PHP nightly"}
+{"job_id": 150812164609, "run_id": 49030216376, "job": "PHP nightly"}

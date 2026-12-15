@@ -74,3 +74,9 @@ Order: stored tail -> check-run annotations -> full log (signed URL / gh) -> non
 | 146516719827 | viftode4:fix-ods-empty-part-and-bad-date | php-cs-fixer | [47786141737](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/47786141737) | **full log** | - | gh api ok |  |
 | 146518017550 | viftode4:fix-xmlscanner-bad-encoding | php-cs-fixer | [47786533722](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/47786533722) | **full log** | - | gh api ok |  |
 | 146531098239 | viftode4:fix-xls-negative-offset | phpstan | [47790447233](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/47790447233) | **full log** | - | gh api ok |  |
+| 149408720030 | raymondelooff:fix-xls-lowercase-tab-color | PHP 8.2 | [48618150904](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/48618150904) | **full log** | - | gh api ok |  |
+| 149415686650 | gh-readonly-queue/master/pr-5193-82e8227b998ce856b7dc379e70a25409e5f43c64 | PHP nightly | [48620094799](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/48620094799) | **full log** | - | gh api ok |  |
+| 149427784352 | gh-readonly-queue/master/pr-5180-7e85291426b669410ee7d684c8639e72b2c85d29 | PHP 8.6 | [48623483473](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/48623483473) | **full log** | - | gh api ok |  |
+| 149512436422 | gh-readonly-queue/master/pr-5177-5aadaca8baa1dc184f3f661ac35b0cc7366909b1 | PHP 8.4 | [48647191035](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/48647191035) | **full log** | - | gh api ok |  |
+| 150257531102 | HawkForge:value-percent-text | PHP 8.5 | [48862675419](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/48862675419) | **full log** | - | gh api ok |  |
+| 150296630106 | master | PHP nightly | [48873687239](https://github.com/PHPOffice/PhpSpreadsheet/actions/runs/48873687239) | **full log** | - | gh api ok |  |
