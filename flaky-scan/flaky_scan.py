@@ -99,6 +99,7 @@ ACTIONABLE_FIELDS = ("actionable", "actionable_by", "actionable_why", "actionabl
 CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket") + ACTIONABLE_FIELDS
 # Classes fixed in the test code: a state leak takes a flaky entry's path (candidate file, cause card, fixer gate).
 TEST_CLASSES = ("flaky", "state-leak")
+LINK_CLASSES = TEST_CLASSES + ("unknown",)  # link --classes default: the entries a fixer may take
 BOARD_ID = re.compile(r"^[a-z]+-\d+(?:-[a-z0-9]+)*$")  # fix-12, ux-03, mb-01, fix-02-sqlcommon
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
 OPEN_STATUSES = ("new", "triaged", "fix-proposed", "regressed")  # fix-proposed: the reviewer still reads the brief
@@ -2218,8 +2219,8 @@ def cached_search(dirs, term):
 
 
 def cmd_link(args):
-    """Related issues/PRs of the flaky/unknown entries: one search per term (the method name; also the class without
-    --quick), issues and PRs together (`pr` comes from the item's pull_request field)."""
+    """Related issues/PRs of the flaky, state-leak and unknown entries (--classes): one search per term (the method
+    name; also the class without --quick), issues and PRs together (`pr` comes from the item's pull_request field)."""
     # Skipped: entries with links or a `links_searched` date (unless --refresh), and entries that get no candidate
     # file (single_branch_noise; unless --all-entries).
     ensure_out(args)
@@ -4043,7 +4044,7 @@ def cmd_scan(args):
     plain = {**vars(args), "kb": args.kb, "full": False}
     resolve = {**plain, "log_urls": None, "jobs": None, "no_gh": False, "refetch": False, "full_logs": True,
                "parallel": args.jobs}
-    link = {**plain, "classes": ["flaky", "unknown"], "refresh": False, "quick": True, "match": None, "sleep": None,
+    link = {**plain, "classes": list(LINK_CLASSES), "refresh": False, "quick": True, "match": None, "sleep": None,
             "all_entries": False, "dry_run": False}
     for label, fn, ns in (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
                           ("link --quick", cmd_link, link), ("all", cmd_all, plain)):
@@ -5629,11 +5630,14 @@ def cmd_selftest(args):
         with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
             for r in (lrec(1, "N\\ATest::testOld", "7.4"), lrec(2, "N\\BTest::testShared", "8.0"), lrec(3, "N\\CTest::testNew", "7.4"),
                       lrec(4, "N\\DTest::testNoise", "x:p"), lrec(5, "N\\ETest::testDone", "7.4"),
-                      lrec(6, "N\\FTest::testMore", "7.4"), lrec(7, "N\\GTest::testNew", "8.0")):
+                      lrec(6, "N\\FTest::testMore", "7.4"), lrec(7, "N\\GTest::testNew", "8.0"),
+                      lrec(8, "N\\HTest::testMore", "7.4")):
                 f.write(json.dumps(r) + "\n")
         done_id = "N\\ETest::testDone#" + sig_of("test", "boom")
+        leak_id = "N\\HTest::testMore#" + sig_of("test", "boom")
         jdump(os.path.join(fx, "scan.json"), {"repo": "o/r", "candidate_min_branches": 2})
-        jdump(os.path.join(fx, "manual.json"), {done_id: {"links_searched": "2026-12-01"}})
+        jdump(os.path.join(fx, "manual.json"), {done_id: {"links_searched": "2026-12-01"},
+                                                leak_id: {"classification_override": "state-leak"}})
         jdump(os.path.join(sib, "scan.json"), {"repo": "o/r"})
         jdump(os.path.join(oth, "scan.json"), {"repo": "o/z"})
         it_ = {"number": 11, "title": "old issue", "state": "open", "created_at": "2026-10-01T0", "pr": False}
@@ -5642,7 +5646,7 @@ def cmd_selftest(args):
               [dict(it_, number=12, pr=True)])
         jdump(search_cache_file(os.path.join(sib, "cache", "search"), "repo:o/r testShared"), [dict(it_, number=21)])
         jdump(search_cache_file(os.path.join(oth, "cache", "search"), "repo:o/r testNew"), [dict(it_, number=41)])
-        ns = argparse.Namespace(dir=fx, repo=None, classes=["flaky", "unknown"], refresh=False, quick=True, match=None,
+        ns = argparse.Namespace(dir=fx, repo=None, classes=list(LINK_CLASSES), refresh=False, quick=True, match=None,
                                 sleep=None, all_entries=False, dry_run=False)
         globals().update(gh_search=fake_search, Pacer=lambda floor: real_pacer(floor, clock=lambda: clock[0], sleep=fake_sleep))
         global REPO
@@ -5654,6 +5658,7 @@ def cmd_selftest(args):
             run1, waited = list(calls), clock[0] - t0
             bl = jload(os.path.join(fx, "out", "backlog.json"))
             lk = {e["key"].split("::")[1]: ([l["number"] for l in e["links"]], e.get("links_searched")) for e in bl.values()}
+            leak_searched = bl[leak_id].get("links_searched")
             run1_shared = sorted(os.listdir(os.path.join(root, ".cache", "search", "o_r")))
             cmd_link(argparse.Namespace(**{**vars(ns), "all_entries": True}))
             run2 = calls[len(run1):]
@@ -5671,6 +5676,7 @@ def cmd_selftest(args):
     today = time.strftime("%Y-%m-%d", time.gmtime())
     link = {
         "one query per term, no is: qualifier": run1 == ["repo:o/r testNew", "repo:o/r testMore"],
+        "a state-leak entry is searched by default": leak_searched == today,
         "old two-query cache read (issue + PR)": lk.get("testOld") == ([12, 11], today),
         "old cache of a sibling dir of the same repo read": lk.get("testShared") == ([21], today),
         "another repo's dir not read": lk.get("testNew") == ([], today),
@@ -5679,7 +5685,7 @@ def cmd_selftest(args):
         "no candidate file: skipped unless --all-entries": "testNoise" not in [q[-9:] for q in run1] and run2 == ["repo:o/r testNoise"],
         "paced from the headers (0 left: waits for the reset)": 30 < waited < 40,
         "links_searched: a 0-link entry is not searched again": run3 == [] and lk.get("testDone") == ([], "2026-12-01"),
-        "links_searched saved in manual.json": sum("links_searched" in m for m in man.values()) == 7,
+        "links_searched saved in manual.json": sum("links_searched" in m for m in man.values()) == 8,
         "--refresh searches again past the cache, a term shared by two entries once": run4 == ["repo:o/r testNew"],
         "--refresh --dry-run searches nothing": dry == [],
         "a data set holding :: is not searched, nor splits the key": search_terms(
@@ -6922,7 +6928,8 @@ def main():
     cl = sub.add_parser("classify")
     cl.add_argument("--repo", help="upstream clone for fix checks (git merge-base --is-ancestor)")
     l = sub.add_parser("link", help="attach related issues/PRs via the search API")
-    l.add_argument("--classes", nargs="+", default=["flaky", "unknown"])
+    l.add_argument("--classes", nargs="+", default=list(LINK_CLASSES),
+                   help="classes whose entries are searched (default: %(default)s)")
     l.add_argument("--refresh", action="store_true", help="also entries already searched (links or links_searched); "
                    "each term is searched again, not read from the search cache")
     l.add_argument("--quick", action="store_true", help="search only the method name")
