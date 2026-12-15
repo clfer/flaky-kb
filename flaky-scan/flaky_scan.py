@@ -93,7 +93,11 @@ CAUSE_SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
 # The sibling's causes.json is read under this directory's (load_causes), so an inherited cause keeps its card.
 DECISION_FIELDS = ("status", "classification_override", "fixed_by", "board", "cause")
 INHERIT_FIELDS = DECISION_FIELDS + ("owner",)
-CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket")
+# actionable*: the verdict of a CI environment card (`cause --actionable`); actionable_on is set by the command, never typed.
+ACTIONABLE_FIELDS = ("actionable", "actionable_by", "actionable_why", "actionable_on")
+CAUSE_FIELDS = ("title", "mechanism", "evidence", "fix_idea", "board", "ticket") + ACTIONABLE_FIELDS
+# Classes fixed in the test code: a state leak takes a flaky entry's path (candidate file, cause card, fixer gate).
+TEST_CLASSES = ("flaky", "state-leak")
 BOARD_ID = re.compile(r"^[a-z]+-\d+(?:-[a-z0-9]+)*$")  # fix-12, ux-03, mb-01, fix-02-sqlcommon
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
 OPEN_STATUSES = ("new", "triaged", "fix-proposed", "regressed")  # fix-proposed: the reviewer still reads the brief
@@ -188,6 +192,18 @@ def load_causes(args):
     sib = sibling_dir(args)
     base = (jload(os.path.join(sib, "causes.json"), {}) or {}) if sib else {}
     return {**base, **(jload(p(args, "causes.json"), {}) or {})}
+
+
+def is_ci(e):
+    """A CI entry: class `infra` (override included) or kind `fatal`. It joins a CI environment card, fixed outside the
+    tests."""
+    return (e.get("classification_override") or e["classification"]) == "infra" or e["kind"] == "fatal"
+
+
+def card_type(e):
+    """What a cause holds when this entry joins it: `ci`, `flaky` or `state-leak`; None for an entry no card holds."""
+    cls = e.get("classification_override") or e["classification"]
+    return "ci" if is_ci(e) else cls if cls in TEST_CLASSES else None
 
 
 def outp(args, *parts):
@@ -2116,7 +2132,7 @@ def md(s):
 def cmd_report(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {})
-    order = {"flaky": 0, "unknown": 1, "infra": 2, "real": 3}
+    order = {"flaky": 0, "state-leak": 0, "unknown": 1, "infra": 2, "real": 3}
     rows = sorted(backlog.values(), key=lambda e: (
         order.get(e.get("classification_override") or e["classification"], 9),
         -len(e["occurrences"]), e["id"]))
@@ -2499,7 +2515,7 @@ def cmd_annotate(args):
         e["owner"] = args.owner
     if args.override is not None:
         e["classification_override"] = args.override
-    elif args.status == "not-flaky" and (e.get("classification_override") or e["classification"]) in ("flaky", "unknown"):
+    elif args.status == "not-flaky" and (e.get("classification_override") or e["classification"]) in TEST_CLASSES + ("unknown",):
         e["classification_override"] = "real"  # the triage's verdict, so status and class agree; --override wins
     if args.notes is not None:
         e["notes"] = args.notes
@@ -2515,8 +2531,12 @@ def cmd_annotate(args):
         cls = e.get("classification_override") or e["classification"]
         if args.cause not in causes:
             sys.exit(f"--cause {args.cause}: no such slug in {p(args, 'causes.json')} (create it with `cause`)")
-        if cls != "flaky" or e.get("status", "new") in ("new", "not-flaky"):
-            sys.exit(f"--cause: {hits[0]} has no flaky verdict (class {cls}, status {e.get('status', 'new')}); "
+        status = e.get("status", "new")
+        if is_ci(e) and status != "triaged":
+            sys.exit(f"--cause: {hits[0]} is a CI entry (class infra or kind fatal) with status {status}; a CI card takes "
+                     "status triaged, e.g. --status triaged")
+        if not is_ci(e) and (cls not in TEST_CLASSES or status in ("new", "not-flaky")):
+            sys.exit(f"--cause: {hits[0]} has no flaky or state-leak verdict (class {cls}, status {status}); "
                      "set it first, e.g. --status triaged --override flaky")
         cb = causes[args.cause].get("board") or ""
         if e.get("board") and cb and e["board"] != cb:
@@ -2528,10 +2548,23 @@ def cmd_annotate(args):
         # A verdict leaves the entry with a next action: a triaged flaky entry sits on a card (cause or board record).
         causes = load_causes(args)
         cls, status = e.get("classification_override") or e["classification"], e.get("status", "new")
-        if status == "triaged" and cls == "real":
+        mine = card_type(e)
+        if e.get("cause") in causes and mine:  # checked here so that --override alone cannot mix a cause either
+            mixed = sorted(k for k, o in backlog.items()
+                           if k != hits[0] and o.get("cause") == e["cause"] and card_type(o) not in (None, mine))
+            if mixed:
+                sys.exit(f"{hits[0]}: cause {e['cause']} holds {card_type(backlog[mixed[0]])} entries ({mixed[0]}), "
+                         f"this entry is {mine}; a cause holds CI entries only, flaky entries only or state-leak "
+                         "entries only")
+            if mine != "ci" and causes[e["cause"]].get("actionable"):
+                sys.exit(f"{hits[0]}: cause {e['cause']} has an actionable verdict, which only a CI card takes")
+        if status == "triaged" and is_ci(e) and e.get("cause") not in causes:
+            sys.exit(f"{hits[0]}: a triaged CI entry names its CI card: add --cause <slug> (create it with `cause`)")
+        if status == "triaged" and cls == "real" and not is_ci(e):
             sys.exit(f"{hits[0]}: status triaged with class real; a real failure is --status not-flaky")
-        if status == "triaged" and cls == "flaky" and e.get("cause") not in causes and not effective_board(e, causes):
-            sys.exit(f"{hits[0]}: a flaky verdict names its cause: add --cause <slug> (create it with `cause`), "
+        if (status == "triaged" and cls in TEST_CLASSES and not is_ci(e) and e.get("cause") not in causes
+                and not effective_board(e, causes)):
+            sys.exit(f"{hits[0]}: a {cls} verdict names its cause: add --cause <slug> (create it with `cause`), "
                      "or claim a board record with --board")
     if args.fixed_by is not None or args.fix_commit:
         fb = dict(e.get("fixed_by") or {})
@@ -2576,13 +2609,30 @@ def cmd_cause(args):
         if args.board and held:
             sys.exit(f"cause --board {args.board}: already held by cause {held[0]}")
         c["board"] = args.board
+    actionable = getattr(args, "actionable", None)
+    if (getattr(args, "by", None) is not None or getattr(args, "why", None) is not None) and actionable not in ("yes", "no"):
+        sys.exit(f"cause {args.slug}: --by and --why go with --actionable yes|no")
+    if actionable:
+        if not ((args.by or "").strip() and (args.why or "").strip()):
+            sys.exit(f"cause {args.slug}: --actionable {actionable} needs --by <who> and --why '<text>'")
+        backlog = jload(outp(args, "backlog.json"), {}) or {}
+        tests = sorted(k for k, o in backlog.items() if o.get("cause") == args.slug and not is_ci(o))
+        if tests:
+            sys.exit(f"cause {args.slug}: --actionable is for CI cards, and {tests[0]} is a test entry; a flaky entry "
+                     "the team will not fix takes status wontfix")
+        import datetime as dt
+        c.update(actionable=actionable, actionable_by=args.by.strip(), actionable_why=args.why.strip(),
+                 actionable_on=dt.datetime.now(dt.timezone.utc).date().isoformat())
+    elif actionable == "":
+        c.update({f: "" for f in ACTIONABLE_FIELDS})
     if new and not (c.get("title") and c.get("mechanism")):
         sys.exit(f"cause {args.slug}: a new cause needs --title and --mechanism")
     causes[args.slug] = {f: c.get(f, [] if f == "evidence" else "") for f in CAUSE_FIELDS}
     jdump(p(args, "causes.json"), causes)
     print(f"cause {args.slug}: {'created' if new else 'updated'}"
           f"{' (board ' + causes[args.slug]['board'] + ')' if causes[args.slug]['board'] else ''}"
-          f"{' (ticket ' + causes[args.slug]['ticket'] + ')' if causes[args.slug]['ticket'] else ''}", file=sys.stderr)
+          f"{' (ticket ' + causes[args.slug]['ticket'] + ')' if causes[args.slug]['ticket'] else ''}"
+          f"{' (actionable ' + causes[args.slug]['actionable'] + ')' if causes[args.slug]['actionable'] else ''}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- seen / backfill
@@ -2762,7 +2812,7 @@ def candidate_scopes(e, skip=(), cutoff=""):
     """(scope suffix, occurrences) pairs that make this entry a candidate.
     Occurrences on out-of-scope branches (scan.json out_of_scope_branches) never count. `cutoff`: watch_cutoff."""
     cls = e.get("classification_override") or e["classification"]
-    if cls not in ("flaky", "unknown") or e["kind"] in ("infra", "unattributed", "setup", "fatal"):
+    if cls not in TEST_CLASSES + ("unknown",) or e["kind"] in ("infra", "unattributed", "setup", "fatal"):
         return []
     occ = in_scope(e, skip)
     if not occ or watch_expired(e, occ, cutoff):
@@ -2878,22 +2928,21 @@ def board_group(e, causes=None, skip=(), cutoff=""):
         return ["regressed", "again"]
     if status == "fixed":
         return ["regressed", "open"] if candidate_scopes(e, skip, cutoff) else ["others", "fixed"]
+    if is_ci(e) and e.get("cause") in causes:
+        return ["ci", ""]
     if effective_board(e, causes):
         return ["board", ""]
     if e.get("cause") in causes:
         return ["analyzed", ""]
-    if e["kind"] == "fatal":
-        return ["others", "premature"]
+    if is_ci(e):
+        return ["others", "ruled"] if status in ("not-flaky", "wontfix") else ["todo", "ci"]
     if e["kind"] == "unattributed":
         return ["others", "unattributed"]
     if status == "new":
-        return (["others", "realsig" if cls == "real" else "cisig"] if cls in ("real", "infra")
-                else ["todo", "flakysig" if cls == "flaky" else "unknown"])
+        return ["others", "realsig"] if cls == "real" else ["todo", "flakysig" if cls in TEST_CLASSES else "unknown"]
     if status in ("not-flaky", "wontfix") or cls == "real":
         return ["others", "ruled"]
-    if cls == "infra":
-        return ["triaged", "ci"]
-    if cls == "flaky":  # a flaky verdict with no cause: annotate refuses one since 2026-12-10, older ones remain
+    if cls in TEST_CLASSES:  # a verdict with no cause: annotate refuses one since 2026-12-10, older ones remain
         return ["todo", "nocause"]
     return ["others", "expired"] if watch_expired(e, in_scope(e, skip), cutoff) else ["triaged", "inconclusive"]
 
@@ -2901,23 +2950,60 @@ def board_group(e, causes=None, skip=(), cutoff=""):
 FIXER_PROMPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixer-prompt.md")
 
 
-def cause_groups(records, causes, template, state_dir):
+def fixer_template():
+    """(template, type notes) of fixer-prompt.md for cause_groups. The file's parts, split by `---` lines: what it
+    documents, the template, the sentence {type_note} takes on a state-leak card."""
+    with open(FIXER_PROMPT, encoding="utf-8") as f:
+        _, template, leak_note = f.read().split("\n---\n", 2)
+    return template, {"state-leak": " ".join(leak_note.split())}
+
+
+CI_FIRST = ("torule", "repeat")  # CI card states shown first: a verdict to give, a "no" that failed again
+
+
+def ci_state(card):
+    """State of a CI environment card from its cause's verdict: `torule` (none), `fix` (yes), `repeat` (no, and a
+    member failed on a UTC day strictly after `actionable_on`), `parked` (no, no failure since)."""
+    v = card.get("actionable") or ""
+    if v == "yes":
+        return "fix"
+    if v == "no":
+        return "repeat" if (card.get("last_seen") or "")[:10] > (card.get("actionable_on") or "") else "parked"
+    return "torule"
+
+
+def sort_cards(cards):
+    """Failures, then last failure; CI cards to rule or failing again after a "no" before the other CI cards."""
+    cards.sort(key=lambda g: g.get("last_seen") or "", reverse=True)
+    cards.sort(key=lambda g: -int(g.get("failures") or 0))
+    cards.sort(key=lambda g: (g.get("group") or [""])[0] == "ci" and (g["group"] + [""])[1] not in CI_FIRST)
+
+
+def cause_groups(records, causes, template, type_notes=None, state_dir=""):
     """The cards of the Candidates tab (groups.json) from the records of candidates.json and others.json: one per
-    board record (id: the cause slug that holds it, else the record id) and one per cause with no board record. Only
-    records of the `board` and `analyzed` groups are members, so a card whose members are all fixed is not written.
-    `ticket`: the cause's (the analysis's pre-fix gate; a page may hold the fixer prompt back until it is set).
-    `prompt` (cards with no board record): `template` with {slug}, {title}, {mechanism}, {fix_idea}, {evidence},
-    {members}, {entries}, {failures}, {ticket}, {repo}, {dir}."""
+    board record (id: the cause slug that holds it, else the record id), one per cause with no board record, and one
+    per CI cause (group `ci`, its board record shown on it). Only records of the `board`, `analyzed` and `ci` groups
+    are members, so a card whose members are all fixed is not written. `type`: `ci`, `state-leak` (a member of class
+    state-leak) or `flaky`. `ticket`: the cause's (the analysis's pre-fix gate; a page may hold the fixer prompt back
+    until it is set). A CI card carries the cause's ACTIONABLE_FIELDS and its state (ci_state) as subgroup.
+    `prompt` (test cards with no board record): `template` with {slug}, {title}, {mechanism}, {fix_idea}, {evidence},
+    {members}, {entries}, {failures}, {ticket}, {repo}, {dir}, and {type_note}: `type_notes[type]` after a space,
+    empty for a type with none."""
     held = {c["board"]: s for s, c in causes.items() if c.get("board")}
     cards = {}
     for r in records:
-        if r["group"][0] in ("board", "analyzed"):
+        if r["group"][0] == "ci":
+            cards.setdefault(r["cause"], []).append(r)
+        elif r["group"][0] in ("board", "analyzed"):
             cards.setdefault(held.get(r["board"], r["board"]) if r["board"] else r["cause"], []).append(r)
     out = []
     for gid in sorted(cards):
         members, c = cards[gid], causes.get(gid) or {}
         ids = sorted(f"{r['test']}#{r['sig']}" for r in members)
+        ci = any(r["group"][0] == "ci" for r in members)
+        typ = "ci" if ci else "state-leak" if any(r.get("class") == "state-leak" for r in members) else "flaky"
         g = {"id": gid, "board": members[0]["board"], "group": ["board" if members[0]["board"] else "analyzed", ""],
+             "type": typ,
              "title": c.get("title", ""), "mechanism": c.get("mechanism", ""), "evidence": c.get("evidence", []),
              "fix_idea": c.get("fix_idea", ""), "ticket": c.get("ticket", ""), "members": ids, "entries": len(ids),
              "failures": sum(r["occurrences"] for r in members), "last_seen": max(r["last_seen"] for r in members),
@@ -2925,12 +3011,15 @@ def cause_groups(records, causes, template, state_dir):
         vals = {"slug": gid, "title": g["title"], "mechanism": g["mechanism"], "fix_idea": g["fix_idea"] or "—",
                 "evidence": "\n".join(f"- {x}" for x in g["evidence"]) or "- —",
                 "members": "\n".join(f"- `{i}`" for i in ids), "entries": str(len(ids)),
-                "failures": str(g["failures"]), "ticket": g["ticket"] or "none", "repo": REPO or "", "dir": state_dir}
-        g["prompt"] = "" if g["board"] or not c else re.sub(r"\{(\w+)\}", lambda m: vals.get(m.group(1), m.group(0)),
-                                                             template).strip() + "\n"
+                "failures": str(g["failures"]), "ticket": g["ticket"] or "none", "repo": REPO or "", "dir": state_dir,
+                "type_note": (" " + (type_notes or {})[typ]) if (type_notes or {}).get(typ) else ""}
+        if ci:
+            g.update({f: c.get(f, "") for f in ACTIONABLE_FIELDS})
+            g["group"] = ["ci", ci_state(g)]
+        g["prompt"] = "" if ci or g["board"] or not c else re.sub(r"\{(\w+)\}", lambda m: vals.get(m.group(1), m.group(0)),
+                                                                   template).strip() + "\n"
         out.append(g)
-    out.sort(key=lambda g: g["last_seen"], reverse=True)
-    out.sort(key=lambda g: g["failures"], reverse=True)
+    sort_cards(out)
     return out
 
 
@@ -3081,10 +3170,9 @@ def cmd_candidates(args):
                                  "job": o["job"], "excerpt": o["excerpt"][:160]} for o in occ[:3]]})
     others.sort(key=lambda r: (-r["occurrences"], r["test"], r["sig"]))
     write_records(os.path.join(outdir, "others.json"), others)
-    with open(FIXER_PROMPT, encoding="utf-8") as f:
-        template = f.read().split("\n---\n", 1)[1]  # the part above the line documents the template
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    groups = cause_groups(recs + others, causes, template, os.path.relpath(os.path.abspath(args.dir), root).replace(os.sep, "/"))
+    groups = cause_groups(recs + others, causes, *fixer_template(),
+                          state_dir=os.path.relpath(os.path.abspath(args.dir), root).replace(os.sep, "/"))
     write_records(os.path.join(outdir, "groups.json"), groups)
     print(f"candidates: {len(index)} files in {outdir}, {len(noise)} not listed (single branch), "
           f"{len(others)} other backlog entries in others.json, {len(groups)} cards in groups.json", file=sys.stderr)
@@ -3187,9 +3275,10 @@ def merge_across_dirs(files, order, sources):
                  failures=sum(int(r.get("occurrences") or 0) for r in uniq) if uniq else sum(int(s_.get("failures") or 0) for s_ in same))
         if len(same) > 1:
             g["dirs"] = [prim["dir"]] + sorted((s_["dir"] for s_ in same if s_ is not prim), key=order.index)
+        if (g.get("group") or [""])[0] == "ci":
+            g["group"] = ["ci", ci_state(g)]  # a member of another dir may have failed after the verdict
         groups.append(g)
-    groups.sort(key=lambda g: g.get("last_seen") or "", reverse=True)
-    groups.sort(key=lambda g: -int(g.get("failures") or 0))
+    sort_cards(groups)
     return {**out, "groups.json": groups}
 
 
@@ -3653,7 +3742,7 @@ def cmd_pipe(args):
             continue
         if cls == "unknown" and status == "new":
             n["to_classify"] += 1
-        elif cls == "flaky" and status in ("new", "regressed"):
+        elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
     print(json.dumps({**n, "until": scan.get("until") or ""}, sort_keys=True))
 
@@ -4497,7 +4586,7 @@ def cmd_selftest(args):
     # candidates: every record of both files carries its board group
     want_g = {"candidates.json": {"A::t": "analyzed/"},
               "others.json": {"B::t": "others/realsig", "C::t": "others/fixed", "D::t": "todo/unknown", "E::t": "todo/unknown",
-                              "INFRA x": "others/cisig", "UNATTRIBUTED Unit (8.4)": "others/unattributed"}}
+                              "INFRA x": "todo/ci", "UNATTRIBUTED Unit (8.4)": "others/unattributed"}}
     cases = dict(cases, candidates_group=None)
     if split_g != want_g:
         failed.append("candidates_group")
@@ -4534,7 +4623,16 @@ def cmd_selftest(args):
         "not flaky by status": (be("not-flaky"), "others/ruled"),
         "not flaky by class": (be("triaged", cls="real"), "others/ruled"),
         "wontfix is ruled": (be("wontfix", cls="flaky"), "others/ruled"),
-        "triaged ci": (be("triaged", kind="infra", cls="infra"), "triaged/ci"),
+        "triaged ci entry with no card": (be("triaged", kind="infra", cls="infra"), "todo/ci"),
+        "infra override on a test entry": (be(classification_override="infra"), "todo/ci"),
+        "closed ci entry: not-flaky": (be("not-flaky", kind="infra", cls="infra"), "others/ruled"),
+        "closed crash: wontfix": (be("wontfix", kind="fatal", cls="real"), "others/ruled"),
+        "ci entry with a cause: ci card": (be("triaged", kind="infra", cls="infra", cause="dst"), "ci/"),
+        "a ci card stays in ci when its cause holds a board": (be("triaged", kind="fatal", cause="pinned"), "ci/"),
+        "fixed ci entry": (be("fixed", kind="infra", cls="infra", cause="dst"), "others/fixed"),
+        "state leak, new": (be(classification_override="state-leak"), "todo/flakysig"),
+        "state leak with a cause": (be("triaged", classification_override="state-leak", cause="dst"), "analyzed/"),
+        "state leak with no cause": (be("triaged", classification_override="state-leak"), "todo/nocause"),
         "inconclusive": (be("triaged"), "triaged/inconclusive"),
         "watch failing on the cutoff day": (be("triaged", occurrences=[oc("2026-09-01")]), "triaged/inconclusive"),
         "watch expired": (be("triaged", occurrences=old), "others/expired"),
@@ -4546,7 +4644,7 @@ def cmd_selftest(args):
         "flaky signature": (be(cls="flaky"), "todo/flakysig"),
         "unknown": (be(), "todo/unknown"),
         "real signature": (be(cls="real"), "others/realsig"),
-        "ci signature": (be(kind="infra", cls="infra"), "others/cisig"),
+        "new ci entry": (be(kind="infra", cls="infra"), "todo/ci"),
         "fixed": (be("fixed", cls="flaky"), "others/fixed"),
         "regressed": (be("regressed", cls="flaky"), "regressed/again"),
         "regressed before board": (be("regressed", "fix-1", cls="flaky"), "regressed/again"),
@@ -4557,13 +4655,14 @@ def cmd_selftest(args):
                                             "others/fixed"),
         "fixed real, a branch the fix does not reach": (be("fixed", cls="real", fix_check={"open_branches": ["main"]}),
                                                         "others/fixed"),
-        "premature end": (be(kind="fatal", key="FATAL boom"), "others/premature"),
-        "premature end flaky": (be(kind="fatal", cls="flaky", key="FATAL boom"), "others/premature"),
+        "crash": (be(kind="fatal", key="FATAL boom"), "todo/ci"),
+        "crash of class flaky": (be(kind="fatal", cls="flaky", key="FATAL boom"), "todo/ci"),
+        "crash of class real": (be(kind="fatal", cls="real", key="FATAL boom"), "todo/ci"),
         "unattributed": (be(kind="unattributed"), "others/unattributed"),
         "fixed before board": (be("fixed", "fix-1"), "others/fixed"),
-        "board before premature end": (be(board="fix-1", kind="fatal"), "board/"),
+        "own board before ci with no card": (be(board="fix-1", kind="fatal"), "board/"),
         "board before unattributed": (be(board="fix-1", kind="unattributed"), "board/"),
-        "premature end before triaged": (be("triaged", kind="fatal"), "others/premature"),
+        "crash before triaged": (be("triaged", kind="fatal"), "todo/ci"),
         "unattributed before triaged": (be("triaged", kind="unattributed"), "others/unattributed"),
         "no status": ({k: v for k, v in be().items() if k != "status"}, "todo/unknown"),
         "class override": (be(classification_override="real"), "others/realsig"),
@@ -4571,13 +4670,15 @@ def cmd_selftest(args):
         "cause on the board": (be("triaged", cls="flaky", cause="pinned"), "board/"),
         "unknown cause slug": (be("triaged", cls="flaky", cause="gone"), "todo/nocause"),
         "fixed before cause": (be("fixed", cls="flaky", cause="dst"), "others/fixed"),
-        "cause before premature end": (be("triaged", kind="fatal", cls="flaky", cause="dst"), "analyzed/"),
+        "crash with a cause: ci card": (be("triaged", kind="fatal", cls="flaky", cause="dst"), "ci/"),
     }
     cases = dict(cases, board_group=None)
     cs, gskip, gcut = {"dst": {"board": ""}, "pinned": {"board": "fix-9"}}, ("chore/skip",), "2026-09-01"
     got_g = {k: "/".join(board_group(e, cs, gskip, gcut)) for k, (e, exp) in group_cases.items()}
     bad = {k: got_g[k] for k, (e, exp) in group_cases.items() if got_g[k] != exp}
-    for k, got, exp in (("cause board wins", effective_board(be(board="fix-1", cause="pinned"), cs), "fix-9"),
+    for k, got, exp in (("a state leak is a candidate", bool(candidate_scopes(be(classification_override="state-leak"))), True),
+                        ("a ci entry is no candidate", bool(candidate_scopes(be(classification_override="infra"))), False),
+                        ("cause board wins", effective_board(be(board="fix-1", cause="pinned"), cs), "fix-9"),
                         ("own board when the cause has none", effective_board(be(board="fix-1", cause="dst"), cs), "fix-1"),
                         ("cutoff 90 days before until", watch_cutoff({"until": "2026-12-10"}), "2026-09-11"),
                         ("no until, no expiry", watch_cutoff({}), "")):
@@ -4606,7 +4707,8 @@ def cmd_selftest(args):
         return False
     with tempfile.TemporaryDirectory() as fx:
         with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
-            for r in (rec(11, "A::t", "boom"), rec(21, "B::t", "boom"), rec(31, "C::t", "boom")):
+            for r in (rec(11, "A::t", "boom"), rec(21, "B::t", "boom"), rec(31, "C::t", "boom"), rec(41, "D::t", "boom"),
+                      dict(rec(51, "FATAL x", "boom"), kind="fatal")):
                 f.write(json.dumps(r) + "\n")
         jdump(os.path.join(fx, "scan.json"), {})
         jdump(os.path.join(fx, "causes.json"), {"dst": {"board": ""}, "pinned": {"board": "fix-9"}})
@@ -4655,7 +4757,8 @@ def cmd_selftest(args):
 
         def cz(slug, **kw):
             return argparse.Namespace(**{**dict(dir=fx, slug=slug, title=None, mechanism=None, evidence=None,
-                                                fix_idea=None, board=None, ticket=None), **kw})
+                                                fix_idea=None, board=None, ticket=None, actionable=None, by=None,
+                                                why=None), **kw})
         def cause_of(slug):
             return (jload(os.path.join(fx, "causes.json"), {}) or {}).get(slug)
         cause_cmd = {k: refused(cmd_cause, ns_) and cause_of(ns_.slug) is None for k, ns_ in (
@@ -4665,11 +4768,13 @@ def cmd_selftest(args):
             ("refuses a slug shaped like a suffixed board id", cz("fix-02-sqlcommon", title="T", mechanism="M")),
             ("a new slug needs a title and a mechanism", cz("new-one", title="T")))}
         cmd_cause(cz("new-one", title=" T ", mechanism="M", evidence=["e1", " ", "e2"], fix_idea="F"))
+        no_verdict = {f: "" for f in ACTIONABLE_FIELDS}
         cause_cmd["creates every field"] = cause_of("new-one") == {"title": "T", "mechanism": "M", "evidence": ["e1", "e2"],
-                                                                   "fix_idea": "F", "board": "", "ticket": ""}
+                                                                   "fix_idea": "F", "board": "", "ticket": "", **no_verdict}
         cmd_cause(cz("new-one", fix_idea="G", board="ux-03"))
         cause_cmd["an edit keeps the other fields"] = cause_of("new-one") == {
-            "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03", "ticket": ""}
+            "title": "T", "mechanism": "M", "evidence": ["e1", "e2"], "fix_idea": "G", "board": "ux-03", "ticket": "",
+            **no_verdict}
         cmd_cause(cz("new-one", ticket=" T-7 "))
         cause_cmd["sets the ticket"] = cause_of("new-one")["ticket"] == "T-7" and cause_of("new-one")["board"] == "ux-03"
         cmd_cause(cz("new-one", ticket=""))
@@ -4682,7 +4787,66 @@ def cmd_selftest(args):
         cause_cmd["accepts a suffixed board id"] = cause_of("new-one")["board"] == "fix-02-sqlcommon"
         cmd_cause(cz("new-one", board=""))
         cause_cmd["board '' removes it"] = cause_of("new-one")["board"] == ""
-    cases = dict(cases, annotate_cause=None, annotate_verdict=None, cause_command=None)
+        # CI cards: a CI entry (class infra, override included, or kind fatal) joins a cause with status triaged; a
+        # cause holds CI, flaky or state-leak entries only; the actionable verdict is for CI cards only
+        for slug in ("env-x", "env-y", "leak-x"):
+            cmd_cause(cz(slug, title="T", mechanism="M"))
+        annotate_ci = {
+            "refuses a CI entry not triaged": refused(cmd_annotate, an("^FATAL x#", cause="env-x"))
+                                              and "cause" not in man("FATAL x#"),
+            "refuses a triaged CI entry with no cause": refused(cmd_annotate, an("^FATAL x#", status="triaged"))
+                                                        and man("FATAL x#").get("status", "new") == "new"}
+        cmd_annotate(an("^FATAL x#", status="triaged", cause="env-x"))
+        annotate_ci["a crash joins with status triaged in the same call"] = man("FATAL x#").get("cause") == "env-x"
+        cmd_annotate(an("^C::t#", status="triaged", cause="env-x"))
+        annotate_ci["an infra override on a test entry joins"] = man("C::t#").get("cause") == "env-x"
+        annotate_ci["refuses an override alone that mixes the cause"] = (
+            refused(cmd_annotate, an("^C::t#", override="flaky"))
+            and man("C::t#").get("classification_override") == "infra")
+        cmd_annotate(an("^A::t#", cause="dst"))
+        annotate_ci["refuses a flaky entry in a CI cause"] = (refused(cmd_annotate, an("^A::t#", cause="env-x"))
+                                                              and man("A::t#").get("cause") == "dst")
+        annotate_ci["refuses a CI entry in a flaky cause"] = (
+            refused(cmd_annotate, an("^D::t#", status="triaged", override="infra", cause="dst"))
+            and "cause" not in man("D::t#"))
+        annotate_ci["refuses a state leak in a flaky cause"] = (
+            refused(cmd_annotate, an("^D::t#", status="triaged", override="state-leak", cause="dst"))
+            and "cause" not in man("D::t#"))
+        annotate_ci["refuses a triaged state leak with no cause"] = (
+            refused(cmd_annotate, an("^D::t#", status="triaged", override="state-leak"))
+            and man("D::t#").get("status", "new") == "new")
+        cmd_annotate(an("^D::t#", status="triaged", override="state-leak", cause="leak-x"))
+        annotate_ci["a state leak joins its own cause"] = man("D::t#").get("cause") == "leak-x"
+        annotate_ci["refuses a flaky entry in a state-leak cause"] = (refused(cmd_annotate, an("^A::t#", cause="leak-x"))
+                                                                      and man("A::t#").get("cause") == "dst")
+        cmd_annotate(an("^D::t#", status="not-flaky"))
+        annotate_ci["not-flaky on a state leak sets class real"] = man("D::t#").get("classification_override") == "real"
+        actionable = {k: refused(cmd_cause, ns_) and cause_of(ns_.slug).get("actionable", "") == "" for k, ns_ in (
+            ("refuses a flaky cause", cz("dst", actionable="no", by="me", why="w")),
+            ("refuses yes without --why", cz("env-x", actionable="yes", by="me")),
+            ("refuses no without --by", cz("env-x", actionable="no", why="w")),
+            ("refuses --by without a verdict", cz("env-x", by="me")),
+            ("refuses --why with the clear", cz("env-x", actionable="", why="w")))}
+        import datetime as dt
+        cmd_cause(cz("env-x", actionable="no", by=" me ", why=" runner image "))
+        actionable["sets the four fields, the date by the command"] = {f: cause_of("env-x")[f] for f in ACTIONABLE_FIELDS} == {
+            "actionable": "no", "actionable_by": "me", "actionable_why": "runner image",
+            "actionable_on": dt.datetime.now(dt.timezone.utc).date().isoformat()}
+        cmd_cause(cz("env-x", title="T2"))
+        actionable["an edit keeps the verdict"] = cause_of("env-x")["actionable"] == "no"
+        cmd_cause(cz("env-x", actionable=""))
+        actionable["'' clears the four"] = {f: cause_of("env-x")[f] for f in ACTIONABLE_FIELDS} == no_verdict
+        cmd_cause(cz("env-y", actionable="yes", by="me", why="w"))
+        actionable["refuses a test entry in a cause with a verdict"] = (refused(cmd_annotate, an("^A::t#", cause="env-y"))
+                                                                        and man("A::t#").get("cause") == "dst")
+    cases = dict(cases, annotate_cause=None, annotate_verdict=None, cause_command=None, annotate_ci=None,
+                 cause_actionable=None)
+    if not all(annotate_ci.values()):
+        failed.append("annotate_ci")
+        print(f"FAIL annotate_ci: {[k for k, v in annotate_ci.items() if not v]}", file=sys.stderr)
+    if not all(actionable.values()):
+        failed.append("cause_actionable")
+        print(f"FAIL cause_actionable: {[k for k, v in actionable.items() if not v]}", file=sys.stderr)
     if not all(verdict.values()):
         failed.append("annotate_verdict")
         print(f"FAIL annotate_verdict: {[k for k, v in verdict.items() if not v]}", file=sys.stderr)
@@ -4709,7 +4873,7 @@ def cmd_selftest(args):
                        gr("Z1", ["others", "fixed"], cause="z", occ=4),
                        gr("W1", ["analyzed", ""], cause="w", occ=2, last="2026-11-01"),
                        gr("T1", ["triaged", "flaky"], occ=7)],
-                      gcs, "{slug}|{title}|{members}|{failures}|{dir}|{nope}|{ticket}", "flaky-scan/x")
+                      gcs, "{slug}|{title}|{members}|{failures}|{dir}|{nope}|{ticket}", state_dir="flaky-scan/x")
     by = {g["id"]: g for g in cg}
     cause_group = {
         "cause card sums its members": (by.get("x", {}).get("failures"), by.get("x", {}).get("entries"),
@@ -4732,6 +4896,57 @@ def cmd_selftest(args):
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
+    # CI cards and state-leak cards: a CI card's state from its cause's verdict, the order, no fixer prompt; a
+    # state-leak card's prompt gets the sentence of fixer-prompt.md; classify never sets class state-leak
+    def cv(v="", on=""):
+        return {"title": "C", "mechanism": "M", "board": "", "actionable": v, "actionable_by": "me" if v else "",
+                "actionable_why": "w" if v else "", "actionable_on": on}
+    ccs = {"rule": cv(), "fix": cv("yes", "2026-11-01"), "same-day": cv("no", "2026-11-05"),
+           "after": cv("no", "2026-11-04"), "boarded": dict(cv(), board="fix-7"),
+           "leak": {"title": "L", "mechanism": "M", "board": ""}, "flk": {"title": "F", "mechanism": "M", "board": ""}}
+    ccg = cause_groups([gr("R1", ["ci", ""], cause="rule", occ=1, last="2026-11-01"),
+                        gr("F1", ["ci", ""], cause="fix", occ=9, last="2026-11-05"),
+                        gr("S1", ["ci", ""], cause="same-day", occ=8, last="2026-11-05T10:00:00Z"),
+                        gr("A1", ["ci", ""], cause="after", occ=2, last="2026-11-05"),
+                        gr("B1", ["ci", ""], board="fix-7", cause="boarded", occ=3, last="2026-11-02"),
+                        dict(gr("L1", ["analyzed", ""], cause="leak", occ=1), **{"class": "state-leak"}),
+                        dict(gr("K1", ["analyzed", ""], cause="flk", occ=1), **{"class": "flaky"})],
+                       ccs, *fixer_template(), state_dir="flaky-scan/x")
+    cby = {g["id"]: g for g in ccg}
+    leak_sentence = fixer_template()[1]["state-leak"]
+    ci_cards = {
+        "no verdict: torule": cby.get("rule", {}).get("group") == ["ci", "torule"],
+        "yes: fix": cby.get("fix", {}).get("group") == ["ci", "fix"],
+        "no, last failure the verdict's day: parked": cby.get("same-day", {}).get("group") == ["ci", "parked"],
+        "no, a failure the day after: repeat": cby.get("after", {}).get("group") == ["ci", "repeat"],
+        "a ci card stays in ci with its board shown": cby.get("boarded", {}).get("group") == ["ci", "torule"]
+                                                      and cby.get("boarded", {}).get("board") == "fix-7",
+        "torule and repeat first, then failures": [g["id"] for g in ccg if g["group"][0] == "ci"]
+                                                  == ["boarded", "after", "rule", "fix", "same-day"],
+        "a ci card carries the verdict": {f: cby.get("after", {}).get(f) for f in ACTIONABLE_FIELDS}
+                                         == {"actionable": "no", "actionable_by": "me", "actionable_why": "w",
+                                             "actionable_on": "2026-11-04"},
+        "no fixer prompt on a ci card": all(g["prompt"] == "" for g in ccg if g["group"][0] == "ci"),
+        "card types": [cby.get(k, {}).get("type") for k in ("rule", "leak", "flk")] == ["ci", "state-leak", "flaky"],
+        "the state-leak sentence is in the template file": "state leak" in leak_sentence and "{" not in leak_sentence,
+        "a state-leak prompt gets the sentence": leak_sentence in cby.get("leak", {}).get("prompt", ""),
+        "a flaky prompt does not": leak_sentence not in cby.get("flk", {}).get("prompt", leak_sentence)
+                                   and "{type_note}" not in cby.get("flk", {}).get("prompt", "{type_note}"),
+    }
+    mci = merge_across_dirs({"candidates.json": [], "others.json": [
+        dict(gr("S1", ["ci", ""], cause="same-day", last=last), dir=d, repo="o/r")
+        for d, last in (("symfony", "2026-11-05"), ("pr", "2026-11-06"))], "groups.json": [
+        dict(cby["same-day"], dir="symfony", id="symfony/same-day"), dict(cby["same-day"], dir="pr", id="pr/same-day",
+                                                                          last_seen="2026-11-06")]},
+                            ["pr", "symfony"], {"symfony"})["groups.json"]
+    ci_cards["merged ci card: a failure in another dir after the verdict is a repeat"] = (
+        [(g["id"], g["group"]) for g in mci] == [("symfony/same-day", ["ci", "repeat"])])
+    leftover = classify("A::t", "test", [dict(mo("s1", 1, (0, 0)), excerpt="Failed asserting that two arrays are identical")])
+    ci_cards["classify files leftover state as flaky, never state-leak"] = leftover == ("flaky", "ordering / leftover state")
+    cases = dict(cases, ci_cards=None)
+    if not all(ci_cards.values()):
+        failed.append("ci_cards")
+        print(f"FAIL ci_cards: {[k for k, v in ci_cards.items() if not v]}; got {ccg}", file=sys.stderr)
     # board-files: two state dirs merged; others/realsig counted in meta, not written as rows; a dir with no
     # out/candidates files is refused with the command to run
     with tempfile.TemporaryDirectory() as fx:
@@ -6172,7 +6387,8 @@ def main():
     a.add_argument("match", help="regex selecting exactly one key")
     a.add_argument("--status", choices=STATUSES)
     a.add_argument("--owner")
-    a.add_argument("--override", choices=["", "flaky", "real", "unknown", "infra"])
+    a.add_argument("--override", choices=["", "flaky", "real", "unknown", "infra", "state-leak"],
+                   help="state-leak: a test fails from state another test or a helper left behind (set by a triage only)")
     a.add_argument("--notes", help="replace the notes")
     a.add_argument("--append-notes", help="add a line '<UTC date>: <text>' to the notes")
     a.add_argument("--board", help="board record, e.g. fix-12")
@@ -6181,7 +6397,8 @@ def main():
     a.add_argument("--fix-commit", action="append", metavar="BRANCH=SHA",
                    help="merge commit of the fix on a branch (repeatable)")
     a.add_argument("--all-sigs", action="store_true", help="apply to every entry the regex matches")
-    a.add_argument("--cause", help="cause slug of causes.json (flaky verdict only); '' removes it")
+    a.add_argument("--cause", help="cause slug of causes.json (a flaky or state-leak verdict, or a triaged CI entry); "
+                                   "'' removes it")
     ca = sub.add_parser("cause", help="create or edit a cause of causes.json (the cards of the board's Candidates tab)")
     ca.add_argument("slug", help="lowercase letters, digits, hyphens; 40 characters at most")
     ca.add_argument("--title")
@@ -6191,6 +6408,10 @@ def main():
     ca.add_argument("--board", help="board record of the fix, e.g. fix-12 or ux-03 (set at Pick); '' removes it")
     ca.add_argument("--ticket", help="the ticket that meets the analysis's pre-fix gate (KNOWLEDGE.md \"This analysis\"); "
                                      "'' removes it")
+    ca.add_argument("--actionable", choices=["yes", "no", ""],
+                    help="verdict of a CI card: will the team fix the environment? Needs --by and --why; '' clears it")
+    ca.add_argument("--by", help="who gave the --actionable verdict")
+    ca.add_argument("--why", help="why, in one line")
     se = sub.add_parser("seen", help="run already classified? / error already seen? / already fixed?")
     se.add_argument("--run", type=int)
     se.add_argument("--job", type=int)
