@@ -8,8 +8,9 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 - **Only when the reviewer answered `GREEN`** (`PROTOCOL.md` section 1, Fixer protocol step 6; the board stage
   becomes `green` in the write that sets `review_url`). Not for `investigating`, `fix-proposed`, `rework`, `on-hold`
   or rejected candidates. A fix that goes back to `rework` and returns to `green` republishes the same page.
-- One page per board record, published by the fixer as a **private artifact** (the `Artifact` tool in a cloud
-  session, the claude-artifacts tools in a local one, `LOCAL.md`). Title: `<board id> <TestClass>::<testMethod>`.
+- One page per board record, published by the fixer as a **private artifact** (the session's artifact tools,
+  `PROTOCOL.md` section 0 **Board tools**: `publish_version`, or the `Artifact` tool). Title:
+  `<board id> <TestClass>::<testMethod>`.
 - Its URL goes in the board record's `review_url` and nowhere else: never in a repository, a commit, a PR or a
   handover. The page is for the user's review; the PR text follows the stack's checklist and does not link it.
 - Everything on the page comes from the fixer's verified material (job logs, the diff, the repro and mutation

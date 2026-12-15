@@ -9,7 +9,7 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 ## 1. Local or cloud: which work goes where
 | Work | Local | Cloud |
 |---|---|---|
-| KB edits, candidate triage from committed data, board writes | yes (board tools: section 3) | yes (ArtifactData) |
+| KB edits, candidate triage from committed data, board writes | yes (board tools: `PROTOCOL.md` section 0) | yes, with board tools (`PROTOCOL.md` section 0) |
 | Scan (`collect`, `resolve`: Actions runs and job logs) | yes: path A of `flaky-scan/README.md` with `gh` on the laptop. Actions logs of a public repository are readable with any authenticated `gh`, so no CI helper sub-session | CI helper session sourced from the upstream repo (`KNOWLEDGE.md` section 2) |
 | Fixer steps 0-3 (triage, mechanism, injected repro, fix) | yes: a worktree of the local fork clone, tests through the analysis's test runner (section 2) | yes |
 | Reviewer (Fixer protocol step 5) | a separate local session (`PROTOCOL.md` section 1, "Reviewer") | reviewer subagent |
@@ -43,12 +43,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   Commits stay local until the user pushes: a claim or a `manual.json` change is visible to other sessions only once
   pushed, so the board record is the claim (`PROTOCOL.md` section 1 step 1).
 - **Where handovers live** is an analysis setting: `KNOWLEDGE.md` "This analysis", key **Handovers**.
-- **Board tools:** the claude-artifacts tools instead of ArtifactData. Find the board with `list_artifacts`
-  (`query`: the board title, `KNOWLEDGE.md` "This analysis") and use its slug; never write it in this repository. `get` → `db_get`
-  (`path: "data/flaky/fixes/fix-NN"`); `query` → `db_query` (`where` as a list of `{field, op, value}`, `orderBy`);
-  `list` → `db_list`; `set` / `update` / `batch` → `db_write` with one or several `ops` (`ifVersion` = the version
-  read; several ops commit all or none); `str_replace` → `db_str_replace`. There is no `out_dir`: query with a
-  `where` and a `limit` narrow enough to keep the result small.
+- **Board tools:** `PROTOCOL.md` section 0, **Board tools**: the desktop app's local sessions have the
+  `claude-artifacts` tools (since 2026-12-08), with the action names mapped there.
 - **The local session's account must be an editor of the board** (or its owner). A refused write means it is not:
   stop and ask the user, don't route the write through another session.
 - **Candidates tab data, any editor account:** a session publishes the rows with `board-ops` and `db_write` from any
