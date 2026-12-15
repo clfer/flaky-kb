@@ -36,7 +36,7 @@ On 8.2 without the fixes, through `php84.sh`:
 
 All zones, all offset changes 2015-2030 (`sweep.php <DatePoint.php> <worktree>`), PHP 8.4: 4019 of 35376 instants wrong
 before, 123 after (8.3: 3914 and 18). The rest has no string form in PHP, with or without the fix: negative DST
-(Africa/Casablanca, Africa/Windhoek before 2018) and changes of the standard offset.
+(Europe/Dublin, Africa/Casablanca, Africa/Windhoek before 2018) and changes of the standard offset.
 
 ## Fix and verification
 - **7.4, product** (`fix-clock-datepoint-fold-first-occurrence`): try `Y-m-d\TH:i:s.uP e` after `Y-m-d H:i:s.u e`, each
@@ -47,17 +47,27 @@ before, 123 after (8.3: 3914 and 18). The rest has no string form in PHP, with o
   fast path (zone of `$datetime` not re-read, fraction kept for `10:00`, microseconds lost, clock timezone ignored, 1 h
   late) fail the old and the new test; 1 s late fails only the new one. Passes with the stall and microsecond 0 injected.
 - The 8.2 test still fails in the US fall-back hour until the 7.4 fix is merged up.
-- Independent reviews: GREEN for both branches (2026-12-15, PHP 8.4).
+- Independent reviews: GREEN for both branches (2026-12-15, PHP 8.4); the 7.4 one twice, the second time on 37fbd1c814d
+  with the alias change.
 
 ## Not fixed, never seen in CI
 For 30 minutes a year (23:00-23:30 UTC on the eve of the European fall-back), data set #2 `('+90 minutes', null)` fails:
 the fast path returns the second occurrence (native constructor), `modify()` the first. 8.2+ only, watch.
 
-## Not fixed: alias zone IDs throw (found by the review)
-In the repeated hour, `new parent($date)` throws `DateMalformedStringException` for 16 IDs PHP cannot parse in a date
-string: CST6CDT EST5EDT GB-Eire MST7MDT NZ-CHAT Portugal PST8PDT US/Alaska US/Aleutian US/Central US/East-Indiana
-US/Eastern US/Indiana-Starke US/Michigan US/Mountain US/Pacific. Same before and after the 7.4 fix: the string parse came
-with #66833 (ff09c17c24f). `sweep.php` misses them, `listIdentifiers()` leaves out the aliases; use `ALL_WITH_BC`.
+## Alias zone IDs: no more exception, still one hour off
+In the repeated hour, `new parent($date)` of #66833 (ff09c17c24f) threw `DateMalformedStringException` for the IDs PHP
+cannot parse in a date string: CST6CDT EST5EDT GB-Eire MST7MDT NZ-CHAT Portugal PST8PDT US/Alaska US/Aleutian US/Central
+US/East-Indiana US/Eastern US/Indiana-Starke US/Michigan US/Mountain US/Pacific (W-SU before 2015). First review's finding;
+the 7.4 fix uses `date_create_immutable()`, which returns false there, and keeps the copied local time: right zone and
+local time, instant still one hour off in one of the two occurrences. `ALL_WITH_BC`, 2015-2030, PHP 8.4: 976 of 52720
+instants threw before, 0 after. `listIdentifiers()` leaves out these aliases: sweep with `ALL_WITH_BC`.
+
+Tried, none gives the other occurrence with the right zone name: relative hours, seconds or microseconds from an earlier
+local time (the constructor applies them to the local time), the zone as an object, the zone in parentheses, another case
+(`Us/eastern` parses but renames the zone; EST5EDT and Portugal still fail). The offset alone (`Y-m-d\TH:i:s.uP`) gives
+the right instant but drops the zone: left to the maintainers.
+
+Still off every year among the usual zones, as before the fix: Europe/Dublin (first occurrence, negative DST).
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Failed asserting that N matches expected M.` in `DatePointTest`
