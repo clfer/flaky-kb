@@ -757,7 +757,7 @@
       <div class="cd-foot"><button type="button" class="cd-btn" id="cd-set-close">Close</button></div>
       </div>
     </dialog>
-    <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records carry a group this page does not list: add it to board/index.html in the flaky-kb repository.</p>
+    <p class="ff-empty" id="cd-unknown" hidden><span data-draw="cd-unknown">—</span> records or cards carry a group this page does not list (<span data-draw="cd-unknown-pairs">—</span>): the records are under Group not listed; add the group to board/index.html in the flaky-kb repository.</p>
     <p class="ff-empty" id="cd-none-shown" hidden>No repository shown: press a repository pill above.</p>
     <div class="cd-repos" data-draw="cd-repos" data-source="cd-candidates cd-others-0 cd-others-1 cd-others-2 cd-others-3 cd-groups cd-build fixes"></div>
     <template id="cd-repo-tpl"><details class="cd-repo">
@@ -834,6 +834,10 @@
             <summary><span class="cd-gl">Unattributed</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The failing test was not found in the log.</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
+        </details>
+        <details class="cd-g" data-g="unlisted" open>
+          <summary><span class="cd-gl">Group not listed</span> <span class="ff-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Records whose group this page does not list (the warning above names them), kept here rather than dropped.</span></summary>
+          <ul class="cd-list" data-rows></ul>
         </details>
       </div>
     </details></template>
@@ -1345,6 +1349,8 @@
     const all = [...(cand || []).map((r) => [r, true]), ...(oth || []).map((r) => [r, false])].filter(([r]) => r && typeof r === 'object');
     const recs = new Map(), repoOf = new Map(), repos = new Map();
     let unknown = 0;
+    const unknownPairs = new Map();
+    const unlisted = (pair) => { unknown++; unknownPairs.set(pair, (unknownPairs.get(pair) || 0) + 1); };
     for (const [r] of all) {
       // A signature seen in several state dirs of one repo is one record (board-files), found from each of its dirs.
       for (const d of cdDirs(r)) {
@@ -1369,14 +1375,15 @@
       if (isCand && g[0] !== 'others') rm.fixers++;
       if (cardG.has(g[0])) continue;
       const k = g[0] + '/' + cdStr(g[1]);
-      if (!known.has(k)) { unknown++; continue; }
-      if (!rm.buckets.has(k)) rm.buckets.set(k, []);
-      rm.buckets.get(k).push(r);
+      const key = known.has(k) ? k : 'unlisted/';
+      if (key !== k) unlisted(k);
+      if (!rm.buckets.has(key)) rm.buckets.set(key, []);
+      rm.buckets.get(key).push(r);
     }
     for (const c of grp || []) {
       if (!c || typeof c !== 'object') continue;
       const g = cdStr(cdList(c.group)[0]);
-      if (!cardG.has(g)) { unknown++; continue; }
+      if (!cardG.has(g)) { unlisted('card ' + g); continue; }
       const rm = rmOf(c);
       if (!rm.cards.has(g)) rm.cards.set(g, []);
       rm.cards.get(g).push(c);
@@ -1387,7 +1394,7 @@
     for (const rm of repos.values()) for (const list of rm.cards.values()) list.sort(cdByCard);
     const first = (repo) => [...repos.get(repo).dirs].sort()[0] || '\uffff';
     const order = [...repos.keys()].sort((x, y) => first(x).localeCompare(first(y)) || x.localeCompare(y));
-    const m = { recs, repoOf, repos, order, unknown, cardG };
+    const m = { recs, repoOf, repos, order, unknown, unknownPairs, cardG };
     cdMemo = { refs, m };
     return m;
   };
@@ -1557,7 +1564,7 @@
         }
       });
       d.querySelectorAll(':scope > ul[data-rows]').forEach((ul) => {
-        const rows = rm.buckets.get(g + '/' + s) || [];
+        const rows = rm.buckets.get(g + '/' + (s || '')) || [];
         let filled = false;
         fills.push(() => { if (filled || !cdOpenUp(d)) return; filled = true; ul.replaceChildren(...rows.map((r) => window.cdRow(r, m)).filter(Boolean)); });
       });
@@ -1603,6 +1610,7 @@
   dash.draw('cd-shards-page', (el) => { el.textContent = CD_SHARDS; });
   dash.draw('cd-truncated', (el) => { const t = CD_DS.filter((id) => dash.data(id).truncated); el.textContent = t.length ? t.join(', ') : '—'; });
   dash.draw('cd-unknown', (el) => { const m = window.cdModel(); el.textContent = m ? m.unknown : '—'; });
+  dash.draw('cd-unknown-pairs', (el) => { const m = window.cdModel(); el.textContent = m && m.unknownPairs.size ? [...m.unknownPairs].map(([k, n]) => `${k} ${n}`).join(', ') : '—'; });
   dash.draw('cd-repos', (el) => {
     const m = window.cdModel(), tpl = document.getElementById('cd-repo-tpl');
     const fx = dash.data('fixes').data, hid = window.ffHiddenKey();
