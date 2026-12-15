@@ -282,7 +282,7 @@ Open leads:
 | 2 | status `fixed` and still a candidate: a branch the fix does not reach (`fix_check.open_branches`, out-of-scope branches apart) | `regressed` / `open` | bring the fix to that branch |
 | 3 | status `fixed` | `others` / `fixed` | none |
 | 4 | a CI entry (class `infra`, override included, or kind `fatal`) with a cause that `causes.json` holds | `ci` (card group) | give the card its verdict (`cause --actionable`), or fix the environment |
-| 5 | a board record: its cause's (`causes.json` `board`), else the entry's own | `board` | the fix's record on the Fixes tab |
+| 5 | a board record: its cause's (`causes.json` `board`), else the entry's own | `board` | the fix's record on the Flaky tests tab |
 | 6 | a cause that `causes.json` holds | `analyzed` | start a fixer from the card (its `ticket` first where the analysis has a pre-fix gate) |
 | 7 | a CI entry with status `not-flaky` or `wontfix` | `others` / `ruled` | none: closed by a triage |
 | 8 | a CI entry (any other status) | `todo` / `ci` | attach it to a CI card (`annotate --status triaged --cause`) |
@@ -294,7 +294,9 @@ Open leads:
 
 A watch is an entry with status `triaged`, class `unknown` and no board record. It expires when none of its failures, out-of-scope branches apart, falls in the `WATCH_DAYS` (90) days before scan.json `until` (the end of the scan, so a rebuild on another day files it the same way; no `until`, no expiry): it then leaves the candidates. GitHub keeps job logs about that long (`PROTOCOL.md` section 0, log retention). `candidate_scopes` and `board_group` share these rules, so no fixer target sits in Others and the fixed entries a fix does not reach are the only candidates of status `fixed`.
 
-A board page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and against `board/index.html`, and an analysis's own board page keeps its list in step with it by hand. On `board/index.html`, a record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen; an analysis's own board page copies that pattern.
+This table is the matching order. `board/index.html` shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, On the board (`board`), Others; only To fix is open by default (`PROTOCOL.md` section 0, "Candidates tab").
+
+A board page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and against `board/index.html`, and an analysis's own board page keeps its list in step with it by hand. On `board/index.html`, a record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen; an analysis's own board page copies that pattern. `board/index.html` also files three pairs of rows written before 2026-12-15 (`triaged/ci`, `others/cisig`, `others/premature`) under `todo/ci`.
 
 ## Causes
 A cause groups the entries one mechanism explains, so one fix covers them all and the fixer gate counts their failures together. It holds one type of entry only: flaky entries, state-leak entries (a state-leak card), or CI entries (a CI environment card, fixed outside the tests).
