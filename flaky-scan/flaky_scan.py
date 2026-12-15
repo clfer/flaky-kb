@@ -3136,6 +3136,13 @@ def effective_board(e, causes):
     return (causes.get(e.get("cause") or "") or {}).get("board") or e.get("board") or ""
 
 
+# The [group, subgroup] pairs board_group returns; a board page lists each (selftest board_groups checks both).
+BOARD_GROUPS = (("regressed", "again"), ("regressed", "open"), ("board", ""), ("analyzed", ""), ("ci", ""),
+                ("triaged", "inconclusive"), ("todo", "flakysig"), ("todo", "unknown"), ("todo", "ci"),
+                ("todo", "nocause"), ("others", "realsig"), ("others", "ruled"), ("others", "expired"),
+                ("others", "fixed"), ("others", "unattributed"))
+
+
 def board_group(e, causes=None, skip=(), cutoff=""):
     """[group, subgroup] of a backlog entry on the board's Candidates tab, by its next action. First match wins. A
     cause slug that `causes` does not hold counts as no cause. `skip` and `cutoff` as for candidate_scopes, whose
@@ -6518,7 +6525,7 @@ def cmd_selftest(args):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
-                   subject_kind=selftest_subject_kind())
+                   subject_kind=selftest_subject_kind(), board_groups=selftest_board_groups())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6667,6 +6674,37 @@ def selftest_notice():
                                                             and candidate_scopes(dict(e, classification_override="flaky")) == [])
         c["board: new real in others/realsig, ruled in others/ruled"] = (
             board_group(e) == ["others", "realsig"] and board_group(dict(e, status="not-flaky")) == ["others", "ruled"])
+    return c
+
+
+def returned_pairs(fn):
+    """Every [group, subgroup] literal `fn` returns, both sides of a conditional expression taken: {(g, s)}."""
+    import ast
+    import inspect
+    import itertools
+    import textwrap
+
+    def alts(node):
+        if isinstance(node, ast.IfExp):
+            return alts(node.body) + alts(node.orelse)
+        if isinstance(node, ast.List):
+            return [tuple(p) for p in itertools.product(*(alts(x) for x in node.elts))]
+        return [node.value] if isinstance(node, ast.Constant) else [None]
+    tree = ast.parse(textwrap.dedent(inspect.getsource(fn)))
+    return {p for r in ast.walk(tree) if isinstance(r, ast.Return) and r.value is not None for p in alts(r.value)}
+
+
+def selftest_board_groups():
+    """BOARD_GROUPS against what board_group returns and what board/index.html lists: {check: passed}."""
+    c = {}
+    returned = returned_pairs(board_group)
+    c["board_group returns only BOARD_GROUPS pairs, each of them"] = returned == set(BOARD_GROUPS)
+    page = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html")
+    with open(page, encoding="utf-8") as f:
+        html = f.read()
+    subs = set(re.findall(r'<details class="cd-sub" data-g="([^"]+)" data-s="([^"]+)"', html))
+    cards = {(g, "") for g in re.findall(r'<details class="cd-g" data-g="([^"]+)" data-cards', html)}
+    c["board/index.html lists every BOARD_GROUPS pair"] = set(BOARD_GROUPS) <= subs | cards
     return c
 
 
