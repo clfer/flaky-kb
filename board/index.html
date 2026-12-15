@@ -838,7 +838,7 @@
       </div>
     </details></template>
     <template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-head"><a class="ff-chip" data-slot="board" hidden></a><span class="ff-pill" data-slot="stage" hidden></span><span class="ff-pill" data-slot="type" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="failures"></span> failures · <span data-slot="entries"></span> tests · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="verdictwrap" hidden><h4>Verdict</h4><p data-slot="verdict"></p></div><div data-slot="ticketwrap" hidden><h4>Ticket</h4><p data-slot="ticket"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="ff-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
-    <template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="ff-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="ff-chip" data-slot="where"></span><a class="ff-chip" data-slot="board" hidden></a><a class="ff-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
+    <template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="ff-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="ff-chip" data-slot="where"></span><a class="ff-chip" data-slot="board" hidden></a><a class="ff-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span class="ff-chip" data-slot="suggested" hidden></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
   </section>
 
   <section class="ff-tab" data-tab="fixes">
@@ -1429,6 +1429,13 @@
     slot('last').textContent = cdStr(r.last_seen);
     if (r.first_seen && r.first_seen !== r.last_seen) { slot('firstwrap').hidden = false; slot('first').textContent = cdStr(r.first_seen); }
     slot('state').textContent = [r.class, r.status].filter(Boolean).map(cdStr).join(' · ') + (cdStr(r.inherited) ? ` (decided in ${cdStr(r.inherited)})` : '');
+    // flaky_scan.py suggested verdicts (rule T: the branch changes the test file; D: an engine error), not yet confirmed
+    const sug = cdList(r.suggested).filter((s) => s && typeof s === 'object' && cdStr(s.rule));
+    if (sug.length) {
+      const chip = slot('suggested'); chip.hidden = false;
+      chip.textContent = 'suggested real: ' + sug.map((s) => 'rule ' + cdStr(s.rule)).join(' + ');
+      chip.title = sug.map((s) => `rule ${cdStr(s.rule)}: ${cdStr(s.evidence)}`).join('\n');
+    }
     slot('sig').textContent = cdStr(r.sig);
     slot('sig').title = 'Failure signature';
     const jobs = cdList(r.jobs).filter((j) => j && typeof j === 'object');
