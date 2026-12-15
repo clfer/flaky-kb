@@ -127,7 +127,12 @@ IGNORED_SECTIONS = ("skipped test", "incomplete test")  # PHPUnit -v lists them;
 SECTION_KINDS = {"deprecation": "deprecation", "notice": "notice"}
 DEPRECATION_WORDING = re.compile(r"deprecat|should either be compatible", re.I)
 NOTICE_REASON = "PHPUnit or PHP notice: raised by the test's code on every run, not a failure"
-DATA_SET = re.compile(r' with data set (?:"((?:[^"\\]|\\.)*)"|#(\d+))')
+# the data set after the test name, read from the end of TEST_ID; the name may hold quotes, so it runs up to the data
+# dump or the end of the line:
+#   ` with data set "name" ('arg', …)`, ` with data set #3 (…)`   PHPUnit up to 12.4
+#   `@name with data ('arg', …)`, `#3 with data (…)`              PHPUnit 12.5 and later
+DATA_SET = re.compile(r' with data set (?:"(?P<old>.*?)"(?= \(|\s*$)|"(?P<cut>(?:[^"\\]|\\.)*)"|#(?P<old_n>\d+))'
+                      r'|@(?P<new>\S.*?)(?= with data \(|\s*$)|#(?P<new_n>\d+)(?= with data \(|\s*$)')
 DATA_PROVIDER = re.compile(r"The data provider specified for (?P<cls>[\w\\]+)::(?P<meth>\w+) is invalid")
 # `php artisan test` (nunomaduro/collision): class state header, failed test line of the listing, failure block header
 COLLISION_CLASS = re.compile(r"^\s+(?:PASS|FAIL|WARN|TODO|DEPR|RISK|NOTI|SKIP)\w*\s+([A-Za-z_]\w*\\[\w\\]+)\s*$")
@@ -1066,9 +1071,9 @@ def parse_phpunit(lines, comps, opts):
                 detail = f"{detail} {last_request_exception(lines, i + 1)}".strip()
             if t:
                 key = f"{t['cls']}::{t['meth']}"
-                ds = DATA_SET.search(subject) if opts.get("data_set_in_key") and not dp else None
+                ds = DATA_SET.match(subject, t.end()) if opts.get("data_set_in_key") and not dp else None
                 if ds:
-                    key += "@" + (ds.group(1) if ds.group(1) is not None else ds.group(2))
+                    key += "@" + next(g for g in ds.groups() if g is not None)
                 kind = SECTION_KINDS.get(section, "test")
             else:  # e.g. "1) /path/vendor/x.php:96" deprecation sources, a .phpt file, a test class
                 key = re.sub(r"^.*?/vendor/", "vendor/", subject.replace("\\", "/"))
