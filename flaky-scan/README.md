@@ -180,7 +180,9 @@ python3 flaky_scan.py --dir symfony all
 
 **`link` speed and what it skips.** `link` searches `repo:<repo> <term>` once per term: the method name, plus the test class without `--quick`. That one query returns issues and PRs together; the `pr` flag comes from the item. Its pace follows GitHub's answer: the time left in the rate-limit window is spread over the calls left (`x-ratelimit-remaining`, `x-ratelimit-reset`), with at least 2.1 s between calls (30/min). When no call is left, it waits for the reset, so another process searching with the same token slows it down instead of failing it. `--sleep S` raises that minimum. Its last line says how many calls it made, how many the cache answered, and how long it waited. `--dry-run` counts without searching.
 - **Cache:** `flaky-scan/.cache/search/<owner>_<repo>/` (git-ignored), one per repository, shared by the state dirs of that repository (`symfony/` and `pr/`). The older per-dir `<dir>/cache/search/` of this dir and of the other dirs of the same repo are still read, including their two-query files (`is:issue` + `is:pull-request`). What is found there is copied into the shared cache.
-- **Already searched:** an entry with `links`, or with `links_searched` (the UTC date of its last search, kept in `manual.json` even when nothing was found), is not searched again on any machine. `--refresh` searches it anyway.
+- **Already searched:** an entry with `links`, or with `links_searched` (the UTC date of its last search, kept in `manual.json` even when nothing was found), is not searched again on any machine. `--refresh` searches it anyway, past the cache: each of its terms is searched again
+once per run (the entries that share a term read that new answer) and the cache file rewritten, so issues and PRs opened
+since the last search are found.
 - **No candidate file:** an entry that gets no candidate file is skipped. That is the single-branch noise of `candidates` (scan.json `candidate_min_branches`, no re-run pass, not annotated): in `pr/`, about 480 of 770 entries. `--all-entries` searches them too.
 
 ### B. Agent with only the GitHub MCP tools

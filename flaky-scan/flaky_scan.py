@@ -2241,7 +2241,7 @@ def cmd_link(args):
     dirs = search_cache_dirs(args)
     pacer = Pacer(SEARCH_FLOOR if args.sleep is None else args.sleep)
     today = time.strftime("%Y-%m-%d", time.gmtime())
-    calls, hits, planned = 0, 0, set()
+    calls, hits, planned, fresh = 0, 0, set(), set()  # fresh: terms searched by this run (--refresh: once each)
     print(f"link: {len(todo)} entries to search, {skipped} skipped (no candidate file: candidate_min_branches; "
           f"--all-entries searches them)", file=sys.stderr)
     try:  # an interrupted link keeps the entries it finished (and the cache all its searches)
@@ -2249,7 +2249,7 @@ def cmd_link(args):
             links = {}
             terms = search_terms(backlog[key])[:1 if args.quick else 2]
             for term in terms:
-                items_ = cached_search(dirs, term)
+                items_ = None if args.refresh and term not in fresh else cached_search(dirs, term)
                 if items_ is None:
                     if args.dry_run:
                         calls += term not in planned
@@ -2259,6 +2259,7 @@ def cmd_link(args):
                     items_, headers = gh_search(f"repo:{REPO} {term}")
                     pacer.update(headers)
                     jdump(search_cache_file(dirs[0], f"repo:{REPO} {term}"), items_)
+                    fresh.add(term)
                     calls += 1
                 else:
                     hits += 1
@@ -5628,7 +5629,7 @@ def cmd_selftest(args):
         with open(os.path.join(fx, "failures.jsonl"), "w", encoding="utf-8") as f:
             for r in (lrec(1, "N\\ATest::testOld", "7.4"), lrec(2, "N\\BTest::testShared", "8.0"), lrec(3, "N\\CTest::testNew", "7.4"),
                       lrec(4, "N\\DTest::testNoise", "x:p"), lrec(5, "N\\ETest::testDone", "7.4"),
-                      lrec(6, "N\\FTest::testMore", "7.4")):
+                      lrec(6, "N\\FTest::testMore", "7.4"), lrec(7, "N\\GTest::testNew", "8.0")):
                 f.write(json.dumps(r) + "\n")
         done_id = "N\\ETest::testDone#" + sig_of("test", "boom")
         jdump(os.path.join(fx, "scan.json"), {"repo": "o/r", "candidate_min_branches": 2})
@@ -5658,9 +5659,11 @@ def cmd_selftest(args):
             run2 = calls[len(run1):]
             cmd_link(ns)
             run3 = calls[len(run1) + len(run2):]
-            os.remove(search_cache_file(os.path.join(root, ".cache", "search", "o_r"), "repo:o/r testNew"))
+            calls_before_dry = len(calls)
+            cmd_link(argparse.Namespace(**{**vars(ns), "refresh": True, "match": "testNew", "dry_run": True}))
+            dry = calls[calls_before_dry:]
             cmd_link(argparse.Namespace(**{**vars(ns), "refresh": True, "match": "testNew"}))
-            run4 = calls[len(run1) + len(run2) + len(run3):]
+            run4 = calls[calls_before_dry:]
             man = jload(os.path.join(fx, "manual.json"))
         finally:
             globals().update(gh_search=real_search, Pacer=real_pacer)
@@ -5676,8 +5679,9 @@ def cmd_selftest(args):
         "no candidate file: skipped unless --all-entries": "testNoise" not in [q[-9:] for q in run1] and run2 == ["repo:o/r testNoise"],
         "paced from the headers (0 left: waits for the reset)": 30 < waited < 40,
         "links_searched: a 0-link entry is not searched again": run3 == [] and lk.get("testDone") == ([], "2026-12-01"),
-        "links_searched saved in manual.json": sum("links_searched" in m for m in man.values()) == 6,
-        "--refresh searches again": run4 == ["repo:o/r testNew"],
+        "links_searched saved in manual.json": sum("links_searched" in m for m in man.values()) == 7,
+        "--refresh searches again past the cache, a term shared by two entries once": run4 == ["repo:o/r testNew"],
+        "--refresh --dry-run searches nothing": dry == [],
         "a data set holding :: is not searched, nor splits the key": search_terms(
             {"key": "A\\FooTest::testX@Bar::BAZ (#3)"}) == ["testX", "FooTest"]
         and search_terms({"key": "A\\FooTest::testX@set"}) == ["testX", "FooTest"],
@@ -6919,7 +6923,8 @@ def main():
     cl.add_argument("--repo", help="upstream clone for fix checks (git merge-base --is-ancestor)")
     l = sub.add_parser("link", help="attach related issues/PRs via the search API")
     l.add_argument("--classes", nargs="+", default=["flaky", "unknown"])
-    l.add_argument("--refresh", action="store_true", help="also entries already searched (links or links_searched)")
+    l.add_argument("--refresh", action="store_true", help="also entries already searched (links or links_searched); "
+                   "each term is searched again, not read from the search cache")
     l.add_argument("--quick", action="store_true", help="search only the method name")
     l.add_argument("--match", help="only entries whose key matches this regex")
     l.add_argument("--sleep", type=float, help=f"minimum seconds between two searches (default {SEARCH_FLOOR}; the "
