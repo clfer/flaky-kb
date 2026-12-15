@@ -4295,11 +4295,91 @@ def extra_workflow_reruns(args, scan, since, until):
     return out
 
 
+def api_failed_runs(scan, since, until):
+    """{run_id: {date, created_at, event, branch, base}} of the runs of scan.json `workflows` and `events` that the
+    runs API lists as failed now (their latest attempt), created from `since` to `until`, a week at a time (at most
+    1000 results per query); `branch` as run_branch labels it, `base` None (api_bases sets the ones needed)."""
+    out = {}
+    for wf in scan.get("workflows") or []:
+        for week in week_slices(since, until):
+            for event in scan.get("events") or ["push"]:
+                got = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
+                         "-f", "status=failure", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
+                         "--jq", '.workflow_runs[] | [.id, .created_at, .event, .head_branch, '
+                                 '(.head_repository.owner.login // "")] | @tsv')
+                for line in got.splitlines():
+                    rid, created, ev, head, owner = (line.split("\t") + [""] * 5)[:5]
+                    out[int(rid)] = {"date": created[:10], "created_at": created, "event": ev, "base": None,
+                                     "branch": run_branch({"head_branch": head, "event": ev, "head_owner": owner})}
+    return out
+
+
+def api_bases(args, api, ledger, listed):
+    """Set, as collect does (add_bases), the PR base of the pull_request runs of `api` that runs.jsonl does not hold
+    and allruns.jsonl gives no base: the ones a base out of scope may explain. Returns them."""
+    return add_bases(args, [a for rid, a in api.items() if a["event"] == "pull_request" and rid not in ledger
+                            and not (listed.get(rid) or {}).get("base")])
+
+
+FAILED_RUN_EXPECTED = ("out_of_scope_branches", "not failed in the runs API now",
+                       "created after the last run allruns.jsonl lists")
+
+
+def failed_runs_by_day(api, ledger, listed, scan, since, until):
+    """Report lines: per UTC day of since..until, the failed runs `api` lists (api_failed_runs) against the runs.jsonl
+    rows of conclusion failure of the same workflows and events, each difference named by run. Expected differences:
+    a branch out of scope (collect skips it), a run re-run green since `collect` (the API reports its latest attempt)
+    and a run created after the last one allruns.jsonl lists; any other is a gap of the collect."""
+    wfs, evs = set(scan.get("workflows") or []), set(scan.get("events") or ["push"])
+    skip = scan.get("out_of_scope_branches") or []
+    mine = {rid for rid, r in ledger.items() if r.get("conclusion") == "failure" and r.get("workflow") in wfs
+            and r.get("event") in evs and since <= (r.get("date") or "")[:10] <= until}
+    last_listed = max((r.get("created_at") or "" for r in listed.values()), default="")
+
+    def why(rid):
+        a, own = api.get(rid), listed.get(rid) or {}
+        if a is None:
+            return "not failed in the runs API now"
+        if out_of_scope(skip, a["branch"], a.get("base") or own.get("base")):
+            return "out_of_scope_branches"
+        if rid in ledger:
+            return f"runs.jsonl conclusion {ledger[rid].get('conclusion')}"
+        if not own and a.get("created_at", "") > last_listed:
+            return "created after the last run allruns.jsonl lists"
+        return f"in allruns.jsonl ({own.get('conclusion')}), no runs.jsonl row" if own else "not in allruns.jsonl"
+    days = {}
+    for rid, a in api.items():
+        days.setdefault(a["date"], (set(), set()))[0].add(rid)
+    for rid in mine:
+        days.setdefault(ledger[rid]["date"][:10], (set(), set()))[1].add(rid)
+    rows, unexplained = [], 0
+    for d in sorted(days):
+        a, m = days[d]
+        if a == m:
+            continue
+        reasons = {}
+        for rid in sorted(a ^ m):
+            reasons.setdefault(why(rid), []).append(rid)
+        unexplained += sum(len(v) for k, v in reasons.items() if k not in FAILED_RUN_EXPECTED)
+        rows.append(f"| {d} | {len(a)} | {len(m)} | " + "; ".join(
+            f"{'API' if v[0] in a else 'runs.jsonl'} only, {k}: {len(v)} ({', '.join(map(str, v[:3]))}{' ...' if len(v) > 3 else ''})"
+            for k, v in sorted(reasons.items())) + " |")
+    verdict = ("agree: every difference is expected" if not unexplained
+               else f"DISAGREE: {unexplained} runs not explained, investigate before writing it down")
+    out = [f"- {since}..{until}, scan.json workflows and events: runs API {len(api)} failed runs, runs.jsonl {len(mine)} "
+           f"rows of conclusion failure; {len(days) - len(rows)} days agree, {len(rows)} differ ({verdict}). Second "
+           "method: the runs API queried now; expected differences are a branch in out_of_scope_branches, a run "
+           "re-run green since `collect` and a run created after the last one allruns.jsonl lists."]
+    if rows:
+        out += ["| day | runs API | runs.jsonl | differences |", "|---|---|---|---|"] + rows
+    return out
+
+
 def cmd_scan_report(args):
     """The totals of a SCAN-<date>.md, each with a second count: the state dir as it is against `--base` (default HEAD).
     Both sides are rebuilt from their inputs alone in a temp dir (no --repo), so the backlog and candidate counts are
     like for like. In the state dir only the git-ignored out/ is written, when stale (rebuild-check reads it), never
-    an input, manual.json or out/STAMP."""
+    an input, manual.json or out/STAMP; the runs API count adds PR lookups to cache/prs/, as collect does."""
     import tempfile
     src = os.path.abspath(args.dir)
     rev = args.base
@@ -4416,15 +4496,24 @@ def cmd_scan_report(args):
     out.append("Second method: the last column counts runs.jsonl rows (a green-after-re-run row needs a failed earlier "
                "attempt with a log; a failed row, a fetched log), so it is at most the allruns.jsonl figure; more means "
                "`collect --all-runs` did not cover that month.")
+    since = args.since or scan.get("since") or scan.get("until")
     if scan.get("report_workflows"):
         if args.no_gh:
             out.append("- scan.json report_workflows: not counted (--no-gh).")
         else:
-            since = args.since or scan.get("since") or scan.get("until")
             for wf, months in extra_workflow_reruns(args, scan, since, scan["until"]).items():
                 out.append(f"- `{wf}`, runs green after a re-run, {since}..{scan['until']}: "
                            + (", ".join(f"{m} {n}" for m, n in sorted(months.items())) or "none")
                            + " (weekly API listings, no second method).")
+    out.append("## Failed runs by day: runs API against runs.jsonl")
+    if args.no_gh:
+        out.append("- not counted (--no-gh).")
+    elif not (since and scan.get("until") and scan.get("workflows")):
+        out.append("- not counted: scan.json has no since/until or no workflows.")
+    else:
+        api, ledger, listed = api_failed_runs(scan, since, scan["until"]), load_ledger(args), load_allruns(args)
+        api_bases(args, api, ledger, listed)
+        out += failed_runs_by_day(api, ledger, listed, scan, since, scan["until"])
     print("\n".join(out))
 
 
@@ -6352,6 +6441,8 @@ def cmd_selftest(args):
             in text)
         rep["monthly rates from allruns.jsonl"] = "| 2026-11 | 4 | 1 (25.0 %) | 2 (50.0 %) |" in text
         rep["nothing disagrees"] = "DISAGREE" not in text
+        rep["failed runs by day skipped by --no-gh"] = (
+            "## Failed runs by day: runs API against runs.jsonl\n- not counted (--no-gh)." in text)
         # a run's sha changes: its records are replaced, which a net count (3 -> 3) cannot see
         git("add", "-A")
         git("commit", "-qm", "scan")
@@ -6400,6 +6491,53 @@ def cmd_selftest(args):
         globals()["gh"] = real_gh
     rep["report_workflows: weekly listings summed by month"] = (got, weeks) == (
         {"f.yml": {"2026-11": 2, "2026-12": 2}}, ["created=2026-11-25..2026-12-01", "created=2026-12-02..2026-12-08"])
+    # failed runs by day: the runs API listing (a week and an event a call), then each day against runs.jsonl
+    calls = []
+    lines = {("created=2026-11-01..2026-11-07", "event=pull_request"): "5\t2026-11-03T10:00:00Z\tpull_request\tfeat\tfork\n",
+             ("created=2026-11-01..2026-11-07", "event=push"): "6\t2026-11-03T11:00:00Z\tpush\t5.4\t\n"}
+    try:
+        globals()["gh"] = lambda *a, **k: calls.append(a) or lines.get(
+            (next(x for x in a if x.startswith("created=")), next(x for x in a if x.startswith("event="))), "")
+        got = api_failed_runs({"workflows": ["u.yml"], "events": ["push", "pull_request"]}, "2026-11-01", "2026-11-09")
+    finally:
+        globals()["gh"] = real_gh
+    rep["failed runs: a week and an event a call, branch labelled as run_branch"] = (
+        len(calls) == 4 and all("status=failure" in a for a in calls)
+        and got == {5: {"date": "2026-11-03", "created_at": "2026-11-03T10:00:00Z", "event": "pull_request",
+                        "base": None, "branch": "fork:feat"},
+                    6: {"date": "2026-11-03", "created_at": "2026-11-03T11:00:00Z", "event": "push", "base": None,
+                        "branch": "5.4"}})
+    pr = lambda rid: {"date": "2026-11-03", "created_at": "", "event": "pull_request", "base": None, "branch": f"f:b{rid}"}
+    api_ = {1: pr(1), 2: pr(2), 3: pr(3), 4: dict(pr(4), event="push")}
+    real_bases = add_bases
+    try:
+        globals()["add_bases"] = lambda a, runs: [r.update(base="5.4") for r in runs] and runs
+        looked = api_bases(None, api_, {1: {}}, {2: {"base": "main"}})
+    finally:
+        globals()["add_bases"] = real_bases
+    rep["failed runs: bases looked up as collect does, only for PR runs neither file explains"] = (
+        [r["branch"] for r in looked] == ["f:b3"] and api_[3]["base"] == "5.4" and api_[1]["base"] is None)
+    day = lambda d, b="7.4": {"date": f"2026-11-0{d}", "event": "push", "branch": b, "base": None}
+    led = lambda d, wf="u.yml": {"conclusion": "failure", "workflow": wf, "event": "push", "date": f"2026-11-0{d}"}
+    sc = {"workflows": ["u.yml"], "events": ["push"], "out_of_scope_branches": ["5.4"]}
+    api_, ledger_ = {1: day(3), 2: day(3, "5.4"), 3: day(4), 4: day(4)}, {1: led(3), 7: led(5), 8: led(5, "other.yml")}
+    listed_ = {3: {"conclusion": "failure", "created_at": "2026-11-08T00:00:00Z"}}
+    got = failed_runs_by_day(api_, ledger_, listed_, sc, "2026-11-01", "2026-11-09")
+    rep["failed runs by day: each difference named, a collect gap is a DISAGREE"] = got == [
+        "- 2026-11-01..2026-11-09, scan.json workflows and events: runs API 4 failed runs, runs.jsonl 2 rows of "
+        "conclusion failure; 0 days agree, 3 differ (DISAGREE: 2 runs not explained, investigate before writing it "
+        "down). Second method: the runs API queried now; expected differences are a branch in out_of_scope_branches, "
+        "a run re-run green since `collect` and a run created after the last one allruns.jsonl lists.",
+        "| day | runs API | runs.jsonl | differences |", "|---|---|---|---|",
+        "| 2026-11-03 | 2 | 1 | API only, out_of_scope_branches: 1 (2) |",
+        "| 2026-11-04 | 2 | 0 | API only, in allruns.jsonl (failure), no runs.jsonl row: 1 (3); API only, not in "
+        "allruns.jsonl: 1 (4) |",
+        "| 2026-11-05 | 0 | 1 | runs.jsonl only, not failed in the runs API now: 1 (7) |"]
+    late = dict(day(9), created_at="2026-11-09T18:00:00Z")
+    got = failed_runs_by_day({1: day(3), 2: day(3, "5.4"), 9: late}, {1: led(3)}, listed_, sc, "2026-11-01", "2026-11-09")
+    rep["failed runs by day: expected differences only (out of scope, created after the listing) agree"] = (
+        "(agree: every difference is expected)" in got[0]
+        and "API only, created after the last run allruns.jsonl lists: 1 (9)" in got[-1])
     cases = dict(cases, scan_report=None)
     if not all(rep.values()):
         failed.append("scan_report")
@@ -7091,8 +7229,8 @@ def main():
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
     sr = sub.add_parser("scan-report", help="the totals of a SCAN-<date>.md against a commit, each with a second count")
     sr.add_argument("--base", default="HEAD", help="commit to compare with (default HEAD: before committing the scan)")
-    sr.add_argument("--since", help="start of the report_workflows count (default scan.json since)")
-    sr.add_argument("--no-gh", action="store_true", help="skip the scan.json report_workflows count (gh calls)")
+    sr.add_argument("--since", help="start of the runs API counts: failed runs by day, report_workflows (default scan.json since)")
+    sr.add_argument("--no-gh", action="store_true", help="skip the runs API counts (gh calls)")
     rc = sub.add_parser("rebuild-check", help="rebuild backlog.json from the inputs alone in a temp dir; print differing ids")
     rc.add_argument("--from-cache", action="store_true",
                     help="also re-parse the cached job logs: print the failures.jsonl records and runs.jsonl rows "
