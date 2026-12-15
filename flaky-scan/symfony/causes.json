@@ -20,7 +20,7 @@
   "title": "RedisTagAwareRelayAdapterTest::testRefreshAfterExpires: item still a hit after sleep(2) with TTL 1"
  },
  "clock-datepoint-two-clock-reads": {
-  "board": "",
+  "board": "fix-47",
   "evidence": [
    "jobs 122485420004 sha 52d6aab1b and 124773269117 sha e05d362ed (11-01 06:34 UTC): 3600 s off, NY ambiguous hour",
    "job 145627323283 sha 4b4b2d241 (12-05): now Asia/Tokyo, unit low-deps only",
@@ -28,6 +28,7 @@
   ],
   "fix_idea": "Freeze the clock (mockTime/ClockMock) in this test so reference and DatePoint see the same instant, which also removes the DST-fold dependency.",
   "mechanism": "The test builds $reference then DatePoint with real clocks and asserts timestamps within 1 s; a runner stall of seconds fails it, and the (now, America/New_York) data set was exactly 3600 s off during the US DST fold",
+  "ticket": "",
   "title": "DatePointTest::testNativeClockGivesSameResultAsReferenceDate reads two real clocks"
  },
  "config-cache-same-second-after-load": {
