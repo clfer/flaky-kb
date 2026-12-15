@@ -1,0 +1,30 @@
+[
+ {
+  "component": "src/Symfony/Component/Mailer",
+  "excerpt": "Failed to remove directory /tmp/FooMailerTest",
+  "key": "Symfony/Component/Mailer/Tests/Transport/FooMailerTest",
+  "kind": "test",
+  "section": "error"
+ },
+ {
+  "component": "src/Symfony/Component/Mailer",
+  "excerpt": "mkdir(): File exists",
+  "key": "src/Symfony/Component/Mailer/Tests/Store.php:40",
+  "kind": "test",
+  "section": "error"
+ },
+ {
+  "component": "src/Symfony/Component/Mailer",
+  "excerpt": "Failed asserting that string matches format description.",
+  "key": "src/Symfony/Component/Mailer/Tests/Fixtures/send.phpt",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": "src/Symfony/Component/Mailer",
+  "excerpt": "Declaration of Old::run() should either be compatible with Base::run(): void",
+  "key": "vendor/acme/lib/Old.php:12",
+  "kind": "deprecation",
+  "section": "warning"
+ }
+]

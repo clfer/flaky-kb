@@ -38,7 +38,7 @@
   "component": null,
   "excerpt": "Undefined array key \"total\"",
   "key": "/home/runner/work/app/app/src/Report.php:55",
-  "kind": "deprecation",
+  "kind": "test",
   "section": "warning"
  },
  {

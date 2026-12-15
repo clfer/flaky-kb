@@ -17,6 +17,7 @@
  "maker-nested": "selftest/configs/maker-bundle",
  "maker-skipped": "selftest/configs/maker-bundle",
  "phpunit-notice": "selftest/configs/generic",
+ "phpunit-subject-kind": "selftest/configs/symfony",
  "phpunit-symfony": "selftest/configs/symfony",
  "ux-infra-config": "selftest/configs/ux",
  "ux-phpunit": "selftest/configs/ux",

@@ -1,0 +1,18 @@
+2026-11-28T10:00:00.0000000Z Testing src/Symfony/Component/Mailer
+2026-11-28T10:00:00.0000000Z There were 2 errors:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) Symfony\Component\Mailer\Tests\Transport\FooMailerTest
+2026-11-28T10:00:00.0000000Z Failed to remove directory /tmp/FooMailerTest
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 2) /home/runner/work/symfony/symfony/src/Symfony/Component/Mailer/Tests/Store.php:40
+2026-11-28T10:00:00.0000000Z mkdir(): File exists
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z There was 1 failure:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) /home/runner/work/symfony/symfony/src/Symfony/Component/Mailer/Tests/Fixtures/send.phpt
+2026-11-28T10:00:00.0000000Z Failed asserting that string matches format description.
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z There was 1 warning:
+2026-11-28T10:00:00.0000000Z 
+2026-11-28T10:00:00.0000000Z 1) /home/runner/work/symfony/symfony/vendor/acme/lib/Old.php:12
+2026-11-28T10:00:00.0000000Z Declaration of Old::run() should either be compatible with Base::run(): void

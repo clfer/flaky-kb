@@ -125,6 +125,7 @@ SECTION = re.compile(r"^(?:There (?:was|were) \d+|\d+ tests? triggered \d+(?: PH
 IGNORED_SECTIONS = ("skipped test", "incomplete test")  # PHPUnit -v lists them; they are not failures
 # sections that list no test failure: the kind of each of their records, read from `section` in failures.jsonl too
 SECTION_KINDS = {"deprecation": "deprecation", "notice": "notice"}
+DEPRECATION_WORDING = re.compile(r"deprecat|should either be compatible", re.I)
 NOTICE_REASON = "PHPUnit or PHP notice: raised by the test's code on every run, not a failure"
 DATA_SET = re.compile(r' with data set (?:"((?:[^"\\]|\\.)*)"|#(\d+))')
 DATA_PROVIDER = re.compile(r"The data provider specified for (?P<cls>[\w\\]+)::(?P<meth>\w+) is invalid")
@@ -410,6 +411,18 @@ def normalise(text):
     return text.strip()
 
 
+def subject_kind(key, section, excerpt):
+    """Kind of a record whose subject is not Class::method: its section's kind, else `test` for a .phpt file, a test
+    class (setUpBeforeClass, tearDown) or a PHP warning at file.php:line not worded as a deprecation, else
+    `deprecation` (a deprecation source)."""
+    if section in SECTION_KINDS:
+        return SECTION_KINDS[section]
+    if key.endswith(".phpt") or re.fullmatch(r"[\w/]+Test", key) or (
+            re.search(r"\.php:\d+$", key) and not DEPRECATION_WORDING.search(excerpt or "")):
+        return "test"
+    return "deprecation"
+
+
 def sig_of(kind, excerpt):
     """Error signature: sha1 of the normalised excerpt (constant for noisy kinds)."""
     import hashlib
@@ -452,8 +465,8 @@ def load_failures(args):
             if not line.strip():
                 continue
             o = json.loads(line)
-            if o.get("section") in SECTION_KINDS:  # records stored before a section had its own kind
-                o["kind"] = SECTION_KINDS[o["section"]]
+            if o.get("section") in SECTION_KINDS or o.get("kind") == "deprecation":  # stored before these kinds
+                o["kind"] = subject_kind(o["key"], o.get("section"), o.get("excerpt"))
             if "jobs" in o:
                 ids = o.pop("jobs")
                 failures.setdefault(json.dumps(o, sort_keys=True), (o, set()))[1].update(ids)
@@ -1057,10 +1070,10 @@ def parse_phpunit(lines, comps, opts):
                 if ds:
                     key += "@" + (ds.group(1) if ds.group(1) is not None else ds.group(2))
                 kind = SECTION_KINDS.get(section, "test")
-            else:  # e.g. "1) /path/vendor/x.php:96" deprecation sources
+            else:  # e.g. "1) /path/vendor/x.php:96" deprecation sources, a .phpt file, a test class
                 key = re.sub(r"^.*?/vendor/", "vendor/", subject.replace("\\", "/"))
                 key = re.sub(r"^.*?/src/Symfony/", "src/Symfony/", key)
-                kind = SECTION_KINDS.get(section, "deprecation")
+                kind = subject_kind(key, section, detail[:200])
             out.append((i, {"key": key, "kind": kind, "section": section,
                             "excerpt": detail[:200], "component": component}))
             continue
@@ -6504,7 +6517,8 @@ def cmd_selftest(args):
     if not all(sc.values()):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
-    groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing())
+    groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
+                   subject_kind=selftest_subject_kind())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6653,6 +6667,42 @@ def selftest_notice():
                                                             and candidate_scopes(dict(e, classification_override="flaky")) == [])
         c["board: new real in others/realsig, ruled in others/ruled"] = (
             board_group(e) == ["others", "realsig"] and board_group(dict(e, status="not-flaky")) == ["others", "ruled"])
+    return c
+
+
+def selftest_subject_kind():
+    """Cases of a subject that is not Class::method outside a deprecation or notice section, stored with kind
+    `deprecation` before 2026-12-15: the kind it is read with, and its class: {check: passed}."""
+    import contextlib
+    import io
+    c = {}
+    eq = "Failed asserting that string matches format description."
+    rows = [("src/X/send.phpt", "failure", eq), ("N/XTest", "error", "Failed to remove directory /tmp/XTest"),
+            ("src/X/Store.php:40", "error", "mkdir(): File exists"),
+            ("vendor/l/Old.php:12", "warning", "Declaration of Old::run() should either be compatible with Base::run(): void"),
+            ("vendor/l/New.php:3", "deprecation", "Method x() is deprecated")]
+    as_test, as_deprecation = {k for k, _, _ in rows[:3]}, {k for k, _, _ in rows[3:]}
+    with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()):
+        ns = argparse.Namespace(dir=sd, repo=None)
+        jdump(os.path.join(sd, "scan.json"), {})
+        jdump(os.path.join(sd, "manual.json"), {})
+        recs = [{"run_id": i, "job_id": i * 10, "job": "Unit", "branch": "main", "workflow": "u.yml", "event": "push",
+                 "sha": f"s{i}", "date": f"2026-11-0{i}", "key": k, "kind": "deprecation", "section": s, "excerpt": x,
+                 "component": "src/X"} for i, (k, s, x) in enumerate(rows, 1)]
+        with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
+            f.writelines(json.dumps({k: r[k] for k in ("run_id",) + RUN_FIELDS if k in r}) + "\n" for r in recs)
+        write_failures(ns, [dict(r, sig=sig_of("deprecation", r["excerpt"])) for r in recs])
+        kinds = {r["key"]: r["kind"] for r in load_failures(ns)}
+        c["read: a stored .phpt, test class or PHP warning at file:line of kind deprecation is read as test"] = all(
+            kinds.get(k) == "test" for k in as_test)
+        c["read: deprecation wording or section keeps kind deprecation"] = all(
+            kinds.get(k) == "deprecation" for k in as_deprecation)
+        c["id: key#sig unchanged"] = sig_of("test", eq) == sig_of("deprecation", eq)
+        cmd_classify(ns)
+        bl = jload(os.path.join(sd, "out", "backlog.json"))
+        reasons = {e["key"]: e.get("reason") for e in bl.values()}
+        c["classify: reason deprecation only on the deprecation ones"] = (
+            {k for k, r in reasons.items() if r == "deprecation"} == as_deprecation)
     return c
 
 
