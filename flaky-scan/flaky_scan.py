@@ -79,7 +79,8 @@ MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
 # manual.json (one object per entry id, defaults left out): MANUAL_FIELDS + search links + links_searched (UTC date of
 # the last `link` search of the entry: an entry whose search found nothing is not searched again, `link --refresh`
 # does) + fix_check.regressed_runs of the commit check (it needs an upstream clone to recompute; open_branches and the
-# date fallback's runs are recomputed by every classify).
+# date fallback's runs are recomputed by every classify) + `suggested`, rule T's result (it needs a clone too; see
+# suggestions).
 MANUAL_KEYS = MANUAL_FIELDS + ("links", "links_searched")
 MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": [], "links_searched": ""}
 # causes.json (committed, per state directory): cause slug -> CAUSE_FIELDS. A flaky entry names its cause in
@@ -163,6 +164,19 @@ FLAKY_PATTERNS = [
     (r"two arrays are identical|actual size \d+ matches expected size", "ordering / leftover state"),
 ]
 DEFAULT_INFRA_KEYS, DEFAULT_REAL_PATTERNS, DEFAULT_FLAKY_PATTERNS = tuple(INFRA_KEYS), tuple(REAL_PATTERNS), tuple(FLAKY_PATTERNS)
+# Rule D of the suggested verdicts (suggest_d): PHP and SQL engine errors, which a code change makes and a rerun does
+# not cure. An assertion message alone matches none; scan.json `suggest_real_patterns` adds [regex, label] rows.
+SUGGEST_REAL_PATTERNS = [
+    (r"\b(?:Class|Interface|Trait|Enum) \"?[\w\\]+\"? not found", "class, interface, trait or enum not found"),
+    (r"Call to undefined (?:function|method)|Undefined (?:class )?constant", "undefined function, method or constant"),
+    (r"Unknown named parameter|Too few arguments to (?:function|method)", "unknown named parameter or too few arguments"),
+    # PHP's TypeError names the function (`Foo::bar(): `); a JS TypeError does not
+    (r"\bTypeError\b.*?\w\(\): |must be of type .+? given", "type error"),
+    (r"is not a valid backing value for enum", "invalid enum value"),
+    (r"SQLSTATE\[(?:42S02|42S22|42P01|42703)\]|no such (?:table|column)", "missing table or column"),
+    (r"\bParseError\b|syntax error, unexpected|SQLSTATE\[42601\]|SQL syntax|near \"[^\"]*\": syntax error",
+     "PHP or SQL syntax error"),
+]
 # Playwright summary statuses: a test listed under "N flaky" failed, then passed on retry.
 RETRIED_REASON = "passed on Playwright retry (listed as flaky)"
 
@@ -1712,15 +1726,34 @@ def migrate_legacy(old):
 
 
 class Git:
-    """`git merge-base --is-ancestor` with a cache; None when a commit is unknown to the clone."""
+    """Read-only git queries on a clone, cached; None when a commit or a branch is unknown to the clone."""
     def __init__(self, repo):
         self.repo, self.cache = repo, {}
+
+    def _out(self, *argv):
+        if argv not in self.cache:
+            r = subprocess.run(["git", "-C", self.repo, *argv], capture_output=True, text=True)
+            self.cache[argv] = r.stdout if r.returncode == 0 else None
+        return self.cache[argv]
 
     def is_ancestor(self, a, b):
         if (a, b) not in self.cache:
             r = subprocess.run(["git", "-C", self.repo, "merge-base", "--is-ancestor", a, b], capture_output=True)
             self.cache[(a, b)] = {0: True, 1: False}.get(r.returncode)
         return self.cache[(a, b)]
+
+    def branch_ref(self, name):
+        """The first of upstream/<name>, origin/<name>, <name> the clone knows."""
+        return next((ref for ref in (f"upstream/{name}", f"origin/{name}", name)
+                     if self._out("rev-parse", "--verify", "--quiet", ref + "^{commit}") is not None), None)
+
+    def merge_base(self, a, b):
+        out = self._out("merge-base", a, b)
+        return out.strip() if out else None
+
+    def changed_files(self, a, b):
+        out = self._out("diff", "--name-only", a, b)
+        return None if out is None else set(out.splitlines())
 
 
 def after_merge(created, merged_at):
@@ -1758,6 +1791,70 @@ def fix_check(entry, git, prev_check, base_branch="", created=None):
     check = {"open_branches": sorted(open_b)}
     check["regressed_runs"] = sorted(regressed) if git else list(prev_check.get("regressed_runs", []))
     return check
+
+
+SUGGEST_RULES = ("T", "D")
+
+
+def suggest_scope(e, maintained):
+    """Does the entry get suggested verdicts: status new, class unknown (override included), kind test, every failure
+    on one branch that `maintained` (compiled maintained_branches_regex) does not match?"""
+    branches = {o.get("branch") or "" for o in e["occurrences"]}
+    return ((e.get("status") or "new") == "new" and (e.get("classification_override") or e["classification"]) == "unknown"
+            and e["kind"] == "test" and len(branches) == 1 and not maintained.search(next(iter(branches))))
+
+
+def suggest_t(e, git, base_branch):
+    """Rule T, "the branch changes this test file": for every failure, `git diff --name-only` from the merge-base of its
+    base (scan.json `base_branch`, else the PR's base when the record gives it) and its commit lists the test's file.
+    {rule, evidence, verified (the commits checked)} when it holds; None when it does not or cannot be checked."""
+    tp = test_path(e["key"])
+    if not tp or not git:
+        return None
+    seen = {}
+    for o in sorted(e["occurrences"], key=lambda o: (o["sha"], o.get("base") or "")):
+        base = base_branch or o.get("base")  # a step PR into a project branch counts the project's changes too
+        if not base:
+            return None
+        if (o["sha"], base) in seen:
+            continue
+        ref = git.branch_ref(base)
+        mb = git.merge_base(ref, o["sha"]) if ref else None
+        files = git.changed_files(mb, o["sha"]) if mb else None
+        if not files or not any(f == tp or f.endswith("/" + tp) for f in files):
+            return None
+        seen[(o["sha"], base)] = mb
+    return {"rule": "T", "evidence": f"{tp} changed by every failing commit since its merge-base: " + ", ".join(
+                f"{sha} (merge-base {mb[:10]} with {base})" for (sha, base), mb in seen.items()),
+            "verified": sorted({sha for sha, _ in seen})}
+
+
+def suggest_d(occurrences, patterns):
+    """Rule D, "deterministic code error": every failure's excerpt matches one of `patterns` ([regex, label]).
+    {rule, evidence} or None."""
+    hits = {}
+    for o in occurrences:
+        hit = next(((label, m.group(0)) for pat, label in patterns
+                    for m in [re.search(pat, o.get("excerpt") or "")] if m), None)
+        if not hit:
+            return None
+        hits.setdefault(hit[0], hit[1])
+    return {"rule": "D", "evidence": "engine error in every failure: " + "; ".join(
+        f"{label} (`{text[:80]}`)" for label, text in sorted(hits.items()))} if hits else None
+
+
+def suggestions(e, git, stored, base_branch, patterns, maintained):
+    """(shown, kept): the suggested verdicts of an entry, rules T then D, and rule T's result to keep in manual.json
+    `suggested`. T is computed with a clone only, again when a failure's commit is not among its verified ones;
+    without a clone the stored result is kept and shown when it covers every failure. D is computed every time."""
+    if not suggest_scope(e, maintained):
+        return [], None
+    shas = {o["sha"] for o in e["occurrences"]}
+    covered = lambda t: bool(t) and shas <= set(t.get("verified") or [])
+    kept = stored if covered(stored) or not git else suggest_t(e, git, base_branch)
+    shown = [{"rule": "T", "evidence": kept["evidence"]}] if covered(kept) else []
+    d = suggest_d(e["occurrences"], patterns)
+    return shown + ([d] if d else []), kept or None
 
 
 def method_of(key):
@@ -1882,6 +1979,8 @@ def manual_of(e):
     regressed = (e.get("fix_check") or {}).get("regressed_runs")
     if regressed and (e.get("fixed_by") or {}).get("commits"):  # date-fallback runs are recomputed by every classify
         m["regressed_runs"] = regressed
+    if e.get("suggest_check"):
+        m["suggested"] = e["suggest_check"]
     return m
 
 
@@ -1913,6 +2012,8 @@ def cmd_classify(args):
     listed = {rid: r.get("created_at") or "" for rid, r in load_allruns(args).items()}  # not ctx.created: no cache/
     sib = sibling_dir(args)
     sib_manual = (jload(os.path.join(sib, "manual.json"), {}) or {}) if sib else {}
+    patterns = SUGGEST_REAL_PATTERNS + [tuple(x) for x in scan.get("suggest_real_patterns") or []]
+    maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     backlog = {}
     for eid in sorted(groups):
         occ = groups[eid]
@@ -1944,6 +2045,11 @@ def cmd_classify(args):
                                        scan.get("base_branch") or "", listed)
         if entry["fix_check"].get("regressed_runs"):
             entry["status"] = "regressed"
+        shown, kept = suggestions(entry, git, m.get("suggested"), scan.get("base_branch") or "", patterns, maintained)
+        if shown:
+            entry["suggested"] = shown
+        if kept:
+            entry["suggest_check"] = kept
         backlog[eid] = entry
     orphans = sorted(set(manual) - set(backlog))
     if orphans:
@@ -2496,13 +2602,59 @@ def cmd_resolve(args):
           f"(--refetch downloads them); wrote RESOLVE.md (run `all` next)", file=sys.stderr)
 
 
+ACCEPT_ALONE = ("status", "override", "notes", "append_notes", "board", "fixed_by", "merged_at", "fix_commit", "all_sigs",
+                "cause")
+
+
+def accept_suggested(args, backlog):
+    """`annotate --accept-suggested T|D --owner <who> [--match <regex>]`: every open entry that carries that suggested
+    verdict (and whose id the regex matches) takes status not-flaky, override real on a flaky, state-leak or unknown
+    class, the owner, and a dated note naming the rule, the confirmer and the evidence. Returns the entries touched."""
+    import datetime as dt
+    rule, who = args.accept_suggested, args.owner
+    if not who:
+        sys.exit("--accept-suggested needs --owner <who>: the note names who confirmed the rule")
+    extra = [f for f in ACCEPT_ALONE if getattr(args, f, None) not in (None, False, [])]
+    if extra:
+        sys.exit(f"--accept-suggested takes --owner and --match only, got {', '.join('--' + f.replace('_', '-') for f in extra)}")
+    rx = getattr(args, "match_flag", None) or args.match
+    day = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    hits = []
+    for eid in sorted(backlog):
+        e = backlog[eid]
+        s = next((x for x in e.get("suggested") or [] if x["rule"] == rule), None)
+        if not s or e.get("status", "new") not in OPEN_STATUSES or (rx and not re.search(rx, eid)):
+            continue
+        e["status"], e["owner"] = "not-flaky", who
+        if (e.get("classification_override") or e["classification"]) in TEST_CLASSES + ("unknown",):
+            e["classification_override"] = "real"
+        line = f"{day}: rule {rule} suggested, confirmed by {who}: {s['evidence']}"
+        e["notes"] = f"{e['notes']}\n{line}" if e.get("notes") else line
+        e.pop("inherited_from", None)
+        e.pop("suggested")
+        e.pop("suggest_check", None)
+        hits.append(eid)
+    jdump(outp(args, "backlog.json"), backlog)
+    save_manual(args, backlog)
+    write_stamp(args)
+    print(f"accept-suggested {rule}: {len(hits)} entries set not-flaky (override real)", file=sys.stderr)
+    return hits
+
+
 def cmd_annotate(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {})
+    if getattr(args, "accept_suggested", None):
+        return accept_suggested(args, backlog)
+    if getattr(args, "match_flag", None):
+        args.match = args.match_flag
+    if args.match is None:
+        sys.exit("annotate: give the regex selecting the entry")
     hits = [k for k in sorted(backlog) if re.search(args.match, k)]
     if len(hits) > 1 and args.all_sigs:
         for h in hits:
-            sub_args = argparse.Namespace(**{**vars(args), "match": "^" + re.escape(h) + "$", "all_sigs": False})
+            sub_args = argparse.Namespace(**{**vars(args), "match": "^" + re.escape(h) + "$", "match_flag": None,
+                                             "all_sigs": False})
             cmd_annotate(sub_args)
         return
     if len(hits) != 1:
@@ -3059,7 +3211,9 @@ def cmd_candidates(args):
             "| field | value |", "|---|---|",
             f"| test | `{md(e['key'])}` |",
             f"| signature | `{e['sig']}` (entry id `{md(eid)}`) |",
-            f"| class | {cls} ({md(e['reason'])}) |",
+            f"| class | {cls} ({md(e['reason'])}) |"] + [
+            f"| suggested verdict | real, rule {s['rule']}: {md(s['evidence'])}. Confirm: `flaky_scan.py annotate "
+            f"--accept-suggested {s['rule']} --owner <you> --match '^{re.escape(eid)}$'` |" for s in e.get("suggested") or []] + [
             f"| status | {e.get('status', 'new')}{' (scope: branches ' + ', '.join(branches) + ' not reached by the fix)' if scope else ''} |",
             f"| owner | {md(e.get('owner')) or '—'} |",
             f"| board record | {md(effective_board(e, causes)) or '— (not picked)'} |",
@@ -3143,6 +3297,7 @@ def cmd_candidates(args):
              "group": board_group(e, causes, skip, cutoff), "board": effective_board(e, causes),
              "cause": e["cause"] if e.get("cause") in causes else "", "branches": branches, "occurrences": len(occ),
              "inherited": e.get("inherited_from") or "",
+             **({"suggested": e["suggested"]} if e.get("suggested") else {}),
              "last_seen": max(o["date"] for o in occ),
              "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
                        "job": o["job"], "excerpt": o["excerpt"][:160]}
@@ -3163,6 +3318,7 @@ def cmd_candidates(args):
                        "class": e.get("classification_override") or e["classification"], "status": e.get("status", "new"),
                        "board": effective_board(e, causes), "reason": e.get("reason") or "", "notes": (e.get("notes") or "")[:400],
                        "inherited": e.get("inherited_from") or "",
+                       **({"suggested": e["suggested"]} if e.get("suggested") else {}),
                        "fixed_pr": (e.get("fixed_by") or {}).get("pr") or 0,
                        "branches": sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b)),
                        "occurrences": len(occ), "first_seen": occ[-1]["date"], "last_seen": occ[0]["date"],
@@ -6286,10 +6442,220 @@ def cmd_selftest(args):
     if not all(sc.values()):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
+    groups_ = selftest_suggested()
+    for name, checks in groups_.items():
+        cases = dict(cases, **{name: None})
+        if not all(checks.values()):
+            failed.append(name)
+            print(f"FAIL {name}: {[k for k, v in checks.items() if not v]}", file=sys.stderr)
     print(f"selftest: {len(cases) - len(failed)}/{len(cases)} passed" + (" (expected files rewritten)" if args.update else ""),
           file=sys.stderr)
     if failed:
         raise SystemExit(1)
+
+
+def selftest_suggested():
+    """Cases of the suggested verdicts (rules T and D, accept-suggested) on a synthetic state dir and git clone:
+    {case group: {check: passed}}."""
+    import contextlib
+    import io
+    out = {g: {} for g in ("suggest_scope", "suggest_t", "suggest_d", "suggest_fields", "accept_suggested",
+                           "suggest_both")}
+    d = out["suggest_d"]
+    family = {
+        "class, interface, trait or enum not found": ('Interface "App\\Contract" not found', 'Trait "App\\T" not found'),
+        "undefined function, method or constant": ("Call to undefined method App\\Foo::bar()",
+                                                   "Undefined constant App\\Foo::BAR"),
+        "unknown named parameter or too few arguments": ("Unknown named parameter $limit",
+                                                         "Too few arguments to function App\\Foo::__construct(), 1 passed"),
+        "type error": ("TypeError: App\\Foo::bar(): Argument #1 ($id) must be of type int, string given",),
+        "invalid enum value": ('"draft" is not a valid backing value for enum App\\Status',),
+        "missing table or column": ("SQLSTATE[42S02]: Base table or view not found: 1146 Table 'db.t' doesn't exist",
+                                    "SQLSTATE[42S22]: Column not found: 1054 Unknown column 'x'"),
+        "PHP or SQL syntax error": ('syntax error, unexpected token "}"', "SQLSTATE[42000]: Syntax error or access "
+                                    "violation: 1064 You have an error in your SQL syntax"),
+    }
+    for label, texts in family.items():
+        for t in texts:
+            got = suggest_d([{"excerpt": t}], SUGGEST_REAL_PATTERNS)
+            d[f"{label}: {t[:40]}"] = bool(got) and label in got["evidence"]
+    for t in ("Failed asserting that false is true.", 'Failed asserting that 3 is not of expected type "string".',
+              "Expected status code 200 but received 500.", "TypeError: Cannot read properties of undefined (reading 'x')"):
+        d[f"no D: {t[:40]}"] = suggest_d([{"excerpt": t}], SUGGEST_REAL_PATTERNS) is None
+    d["every failure must match"] = suggest_d([{"excerpt": "Undefined constant X"}, {"excerpt": "Failed asserting"}],
+                                              SUGGEST_REAL_PATTERNS) is None
+
+    eng, eq = "Call to undefined function App\\helper()", "Failed asserting that two strings are equal."
+    http500 = "Expected status code 200 but received 500. Error: Undefined constant App\\Foo::BAR"
+
+    def rec(rid, job, key, branch, sha, excerpt, base=None, kind="test"):
+        r = {"run_id": rid, "job_id": job, "job": "Unit", "branch": branch, "workflow": "u.yml",
+             "event": "pull_request" if base else "push", "sha": sha, "date": f"2026-11-0{rid % 9 + 1}", "key": key,
+             "kind": kind, "section": "failure", "excerpt": excerpt, "component": "src/X"}
+        return dict(r, base=base) if base else r
+
+    with tempfile.TemporaryDirectory() as fx, contextlib.redirect_stderr(io.StringIO()) as err:
+        repo = os.path.join(fx, "clone")
+
+        def git_(*argv):
+            return subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                                   "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", *argv],
+                                  check=True, capture_output=True, text=True).stdout.strip()
+
+        def commit(branch, start, files):
+            if start:
+                git_("checkout", "-q", "-B", branch, start)
+            for f_, body in files.items():
+                os.makedirs(os.path.dirname(os.path.join(repo, f_)), exist_ok=True)
+                with open(os.path.join(repo, f_), "w", encoding="utf-8") as f:
+                    f.write(body)
+            git_("add", "-A")
+            git_("commit", "-q", "-m", branch)
+            return git_("rev-parse", "HEAD")[:10]
+        os.makedirs(repo)
+        subprocess.run(["git", "init", "-q", "-b", "main", repo], check=True)
+        base = commit("main", None, {f"src/{n}.php": n for n in ("A", "B", "C", "P", "Q", "x")})
+        c1 = commit("feat", base, {"src/A.php": "a1", "src/B.php": "b1"})
+        c1b = commit("feat", c1, {"src/z.php": "z"})
+        c2 = commit("feat2", base, {"src/x.php": "x2"})
+        c3 = commit("feat2", c2, {"src/C.php": "c3"})
+        c4 = commit("other", base, {"src/y.php": "y"})
+        c5 = commit("featp", base, {"src/P.php": "p5"})
+        commit("proj", base, {"src/Q.php": "q1"})
+        c6 = commit("step", "proj", {"src/s.php": "s"})
+        sd = os.path.join(fx, "state")
+        os.makedirs(sd)
+        recs = [rec(1, 11, "A::t", "o:feat", c1, eng, "main"), rec(1, 12, "B::t", "o:feat", c1, eq, "main"),
+                rec(2, 21, "C::t", "o:feat2", c2, eq, "main"), rec(3, 31, "C::t", "o:feat2", c3, eq, "main"),
+                rec(5, 51, "P::t", "feature/p", c5, eq), rec(7, 71, "Q::t", "o:step", c6, eq, "proj"),
+                rec(41, 411, "S1::t", "o:s1", "41", eng), rec(42, 421, "S2::t", "o:s2", "42", eng),
+                rec(43, 431, "S3::t", "o:s3", "43", eng), rec(44, 441, "FATAL x", "o:s4", "44", eng, kind="fatal"),
+                rec(45, 451, "S5::t", "main", "45", eng), rec(46, 461, "S6::t", "o:s6a", "46", eng),
+                rec(47, 471, "S6::t", "o:s6b", "47", eng), rec(48, 481, "X::t", "o:x", "48", "Widget registry mismatch"),
+                rec(52, 521, "H::t", "o:h", "52", http500),
+                rec(53, 531, "H2::t", "o:h2", "53", "Expected status code 200 but received 500.")]
+
+        def write(rows):
+            with open(os.path.join(sd, "failures.jsonl"), "w", encoding="utf-8") as f:
+                f.writelines(json.dumps(r) + "\n" for r in rows)
+        write(recs)
+        scan_ = {"suggest_real_patterns": [["Widget registry mismatch", "widget registry mismatch"]]}
+        jdump(os.path.join(sd, "scan.json"), scan_)
+        sid = lambda key, ex: f"{key}#{sig_of('test', ex)}"
+        jdump(os.path.join(sd, "manual.json"), {sid("S2::t", eng): {"status": "triaged"},
+                                                 sid("S3::t", eng): {"classification_override": "flaky"}})
+        ns, nr = argparse.Namespace(dir=sd, repo=None), argparse.Namespace(dir=sd, repo=repo)
+
+        def bl():
+            return jload(os.path.join(sd, "out", "backlog.json"))
+
+        def rules(key):
+            e = next(e for e in bl().values() if e["key"] == key)
+            return [s["rule"] for s in e.get("suggested") or []]
+
+        def man(key):
+            return next((v for k, v in (jload(os.path.join(sd, "manual.json"), {}) or {}).items()
+                         if k.split("#")[0] == key), {})
+        cmd_classify(ns)
+        sc = out["suggest_scope"]
+        sc["status new, class unknown, kind test, one feature branch: D"] = rules("S1::t") == ["D"]
+        sc["status triaged: none"] = rules("S2::t") == []
+        sc["class flaky (override): none"] = rules("S3::t") == []
+        fatal = next(e for e in bl().values() if e["key"] == "FATAL x")
+        sc["kind fatal, class unknown: none"] = rules("FATAL x") == [] and fatal["classification"] == "unknown"
+        sc["a maintained branch: none"] = rules("S5::t") == []
+        sc["two branches: none"] = rules("S6::t") == []
+        d["scan.json suggest_real_patterns"] = (rules("X::t") == ["D"]
+                                                and "widget registry mismatch" in bl()[sid("X::t", "Widget registry mismatch")]["suggested"][0]["evidence"])
+        d["HTTP 500 with an engine exception: D"] = rules("H::t") == ["D"]
+        d["HTTP 500 alone: no D"] = rules("H2::t") == []
+        t = out["suggest_t"]
+        t["no clone: no T"] = rules("A::t") == ["D"] and rules("B::t") == [] and "suggested" not in man("A::t")
+        cmd_classify(nr)
+        t["every failure changes the file: T"] = rules("A::t") == ["T", "D"] and rules("B::t") == ["T"]
+        t["a failure whose diff lacks the file: no T"] = rules("C::t") == []
+        t["no PR base, no base_branch: no T"] = rules("P::t") == []
+        t["no base_branch: the PR's base, a step that leaves the file alone: no T"] = rules("Q::t") == []
+        st = man("A::t").get("suggested") or {}
+        t["manual.json keeps rule, evidence (file, sha, merge-base), verified commits"] = (
+            st.get("rule") == "T" and st.get("verified") == [c1]
+            and all(x in st.get("evidence", "") for x in ("src/A.php", c1, f"merge-base {base}", "with main")))
+        jdump(os.path.join(sd, "scan.json"), dict(scan_, base_branch="main"))
+        cmd_classify(nr)
+        t["scan.json base_branch stands in for a missing PR base"] = rules("P::t") == ["T"]
+        t["base_branch before the PR's base: the project's change counts"] = rules("Q::t") == ["T"]
+        cmd_classify(ns)
+        t["kept without --repo"] = rules("A::t") == ["T", "D"] and rules("B::t") == ["T"] and rules("P::t") == ["T"]
+        mj = jload(os.path.join(sd, "manual.json"))
+        mj[sid("A::t", eng)]["suggested"]["evidence"] = "kept"
+        jdump(os.path.join(sd, "manual.json"), mj)
+        cmd_classify(nr)
+        t["verified commits are not checked again"] = bl()[sid("A::t", eng)]["suggested"][0]["evidence"] == "kept"
+        write(recs + [rec(6, 61, "A::t", "o:feat", c1b, eng, "main")])
+        cmd_classify(ns)
+        t["a new commit, no clone: T hidden, kept in manual.json"] = (
+            rules("A::t") == ["D"] and (man("A::t").get("suggested") or {}).get("evidence") == "kept")
+        cmd_classify(nr)
+        st = man("A::t").get("suggested") or {}
+        t["a new commit with a clone: checked again"] = (rules("A::t") == ["T", "D"] and st.get("verified") == sorted([c1, c1b])
+                                                         and st.get("evidence") != "kept")
+        recs += [rec(6, 61, "A::t", "o:feat", c1b, eng, "main"), rec(8, 81, "P::t", "feature/p", c4, eq)]
+        write(recs)
+        cmd_classify(nr)
+        t["a new commit that lacks the file: T and its manual.json record gone"] = (
+            rules("P::t") == [] and "suggested" not in man("P::t"))
+
+        f_ = out["suggest_fields"]
+        cmd_candidates(argparse.Namespace(dir=sd, repo=None, kb=None))
+        cands = jload(os.path.join(sd, "out", "candidates", "candidates.json"))
+        ra = next(r for r in cands if r["test"] == "A::t")
+        f_["candidates.json: suggested, T then D"] = [s["rule"] for s in ra.get("suggested") or []] == ["T", "D"]
+        f_["candidates.json: no field without a suggestion"] = "suggested" not in next(r for r in cands if r["test"] == "C::t")
+        text = open(os.path.join(sd, "out", "candidates", ra["file"]), encoding="utf-8").read()
+        f_["candidate file: a suggested verdict line per rule, with evidence and the confirm command"] = (
+            "| suggested verdict | real, rule T: src/A.php changed" in text and "| suggested verdict | real, rule D: engine" in text
+            and "--accept-suggested T --owner <you>" in text)
+        f_["the entry stays in todo/unknown"] = ra["group"] == ["todo", "unknown"]
+
+        def an(**kw):
+            return argparse.Namespace(**{**dict(dir=sd, match=None, match_flag=None, status=None, owner=None,
+                                                override=None, notes=None, append_notes=None, board=None, fixed_by=None,
+                                                merged_at=None, fix_commit=None, all_sigs=False, cause=None,
+                                                accept_suggested=None), **kw})
+        a = out["accept_suggested"]
+        before = jload(os.path.join(sd, "manual.json"))
+        for k, ns_ in (("no --owner: refused", an(accept_suggested="T")),
+                       ("with --status: refused", an(accept_suggested="T", owner="me", status="triaged"))):
+            try:
+                cmd_annotate(ns_)
+                a[k] = False
+            except SystemExit:
+                a[k] = jload(os.path.join(sd, "manual.json")) == before
+        err.seek(0)
+        err.truncate(0)
+        hits = cmd_annotate(an(accept_suggested="T", owner="me", match_flag="^B::"))
+        a["--match narrows, count printed"] = hits == [sid("B::t", eq)] and "accept-suggested T: 1 entries" in err.getvalue()
+        mb_ = man("B::t")
+        a["status not-flaky, override real, owner"] = (mb_.get("status"), mb_.get("classification_override"),
+                                                       mb_.get("owner")) == ("not-flaky", "real", "me")
+        a["dated note naming rule, confirmer and evidence"] = bool(re.fullmatch(
+            r"\d{4}-\d\d-\d\d: rule T suggested, confirmed by me: src/B\.php changed by every failing commit .*",
+            mb_.get("notes") or ""))
+        after = jload(os.path.join(sd, "manual.json"))
+        a["entries not accepted are untouched"] = {k: v for k, v in after.items() if not k.startswith("B::")} == {
+            k: v for k, v in before.items() if not k.startswith("B::")}
+        a["the accepted entry leaves the suggestions"] = rules("B::t") == [] and "suggested" not in mb_
+        b = out["suggest_both"]
+        b["an entry with T and D shows both"] = rules("A::t") == ["T", "D"]
+        hits = cmd_annotate(an(accept_suggested="D", owner="me", match_flag="^A::"))
+        ma = man("A::t")
+        b["confirming D alone closes it, the note names D"] = (
+            hits == [sid("A::t", eng)] and ma.get("status") == "not-flaky"
+            and "rule D suggested, confirmed by me: engine error" in ma.get("notes", "") and "rule T" not in ma.get("notes", ""))
+        b["it no longer counts for T"] = cmd_annotate(an(accept_suggested="T", owner="me", match_flag="^A::")) == []
+        a["every open entry carrying D"] = sorted(cmd_annotate(an(accept_suggested="D", owner="me"))) == sorted(
+            [sid("S1::t", eng), sid("X::t", "Widget registry mismatch"), sid("H::t", http500)])
+    return out
 
 
 # ---------------------------------------------------------------- main
@@ -6384,7 +6750,11 @@ def main():
                          "attribute a job to a test from a log in cache/")
     rs.add_argument("--skip-branches", nargs="*", help="default: scan.json out_of_scope_branches")
     a = sub.add_parser("annotate", help="set manual fields on one backlog entry")
-    a.add_argument("match", help="regex selecting exactly one key")
+    a.add_argument("match", nargs="?", help="regex selecting exactly one key")
+    a.add_argument("--match", dest="match_flag", metavar="REGEX", help="the same regex, as an option")
+    a.add_argument("--accept-suggested", choices=SUGGEST_RULES,
+                   help="confirm a suggested verdict: every open entry carrying it (--match narrows them) takes status "
+                        "not-flaky and a dated note; needs --owner")
     a.add_argument("--status", choices=STATUSES)
     a.add_argument("--owner")
     a.add_argument("--override", choices=["", "flaky", "real", "unknown", "infra", "state-leak"],
