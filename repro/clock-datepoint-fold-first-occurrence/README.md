@@ -47,10 +47,17 @@ before, 123 after (8.3: 3914 and 18). The rest has no string form in PHP, with o
   fast path (zone of `$datetime` not re-read, fraction kept for `10:00`, microseconds lost, clock timezone ignored, 1 h
   late) fail the old and the new test; 1 s late fails only the new one. Passes with the stall and microsecond 0 injected.
 - The 8.2 test still fails in the US fall-back hour until the 7.4 fix is merged up.
+- Independent reviews: GREEN for both branches (2026-12-15, PHP 8.4).
 
 ## Not fixed, never seen in CI
 For 30 minutes a year (23:00-23:30 UTC on the eve of the European fall-back), data set #2 `('+90 minutes', null)` fails:
 the fast path returns the second occurrence (native constructor), `modify()` the first. 8.2+ only, watch.
+
+## Not fixed: alias zone IDs throw (found by the review)
+In the repeated hour, `new parent($date)` throws `DateMalformedStringException` for 16 IDs PHP cannot parse in a date
+string: CST6CDT EST5EDT GB-Eire MST7MDT NZ-CHAT Portugal PST8PDT US/Alaska US/Aleutian US/Central US/East-Indiana
+US/Eastern US/Indiana-Starke US/Michigan US/Mountain US/Pacific. Same before and after the 7.4 fix: the string parse came
+with #66833 (ff09c17c24f). `sweep.php` misses them, `listIdentifiers()` leaves out the aliases; use `ALL_WITH_BC`.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Failed asserting that N matches expected M.` in `DatePointTest`
