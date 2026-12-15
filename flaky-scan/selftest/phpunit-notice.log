@@ -1,0 +1,68 @@
+2026-12-01T10:00:00.0000000Z PHPUnit 11.5.0 by Sebastian Bergmann and contributors.
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z There was 1 failure:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1) App\Tests\CartTest::testTotal
+2026-12-01T10:00:00.0000000Z Failed asserting that 3 matches expected 4.
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z /home/runner/work/app/app/tests/CartTest.php:21
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1 test triggered 1 PHPUnit warning:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1) App\Tests\QueueTest::testConsume
+2026-12-01T10:00:00.0000000Z Socket disconnected
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z /home/runner/work/app/app/tests/QueueTest.php:30
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z There was 1 risky test:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1) App\Tests\MailerTest::testSend
+2026-12-01T10:00:00.0000000Z This test did not perform any assertions
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z /home/runner/work/app/app/tests/MailerTest.php:12
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 2 tests triggered 2 PHPUnit notices:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1) App\Tests\InvoiceTest::testIssue
+2026-12-01T10:00:00.0000000Z No expectations were configured for the mock object for App\Clock. You should refactor your test code and use a test stub instead.
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z /home/runner/work/app/app/tests/InvoiceTest.php:17
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 2) App\Tests\InvoiceTest::testCancel
+2026-12-01T10:00:00.0000000Z No expectations were configured for the mock object for App\Clock. You should refactor your test code and use a test stub instead.
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z /home/runner/work/app/app/tests/InvoiceTest.php:40
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1 test triggered 1 PHP warning:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1) /home/runner/work/app/app/src/Report.php:55
+2026-12-01T10:00:00.0000000Z Undefined array key "total"
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z Triggered by:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z * App\Tests\ReportTest::testBuild
+2026-12-01T10:00:00.0000000Z   /home/runner/work/app/app/tests/ReportTest.php:9
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1 test triggered 1 PHP notice:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1) /home/runner/work/app/app/src/Legacy.php:8
+2026-12-01T10:00:00.0000000Z Only variables should be passed by reference
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z Triggered by:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z * App\Tests\LegacyTest::testRun
+2026-12-01T10:00:00.0000000Z   /home/runner/work/app/app/tests/LegacyTest.php:5
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1 test triggered 1 PHP deprecation:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z 1) /home/runner/work/app/app/src/Parser.php:12
+2026-12-01T10:00:00.0000000Z Implicitly marking parameter $x as nullable is deprecated
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z Triggered by:
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z * App\Tests\ParserTest::testParse
+2026-12-01T10:00:00.0000000Z   /home/runner/work/app/app/tests/ParserTest.php:7
+2026-12-01T10:00:00.0000000Z 
+2026-12-01T10:00:00.0000000Z FAILURES!
+2026-12-01T10:00:00.0000000Z Tests: 9, Assertions: 12, Failures: 1, Warnings: 1, PHPUnit Notices: 2, Risky: 1.
+2026-12-01T10:00:00.0000000Z ##[error]Process completed with exit code 1.
