@@ -237,7 +237,12 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
 Days in these rules are UTC calendar days of each run, from `allruns.jsonl` `created_at`, else the `runs.jsonl` date, never the git-ignored `cache/`, so `classify` gives the same result on every machine; `recurrence_min_hours` keeps its name and unit and is read as whole days (hours / 24). Per-repository settings (scan.json `parser`): `series_min_runs` (3), `recurrence_min_hours` (48), `recurrence_min_branches` (4), `mass_failure_min_tests` (5),
 `maintained_branches_regex` (default `^(main|master|\d+\.(\d+|x))$`; `maintained_branches` at the top level of scan.json also works).
 Data: `collect --all-runs` lists every completed run (green included, no logs) into `allruns.jsonl` (commit it);
-without it for a workflow/branch pair, series detection is off there and `all` prints a warning.
+without it for a workflow/branch pair, series detection is off there and `all` prints a warning with the cause: runs
+the listing lacks, with the `collect --all-runs` window that lists them, or out-of-scope branches, which it never lists.
+`parse` completes each run's fields from its `allruns.jsonl` row, in `runs.jsonl` and in the records: a field stored
+`?` or empty takes the listing's, and a pull_request branch stored bare (collected before 2026-12-02, when PR runs got
+their `<head owner>:<head branch>` label) takes the listing's label. An older state directory is migrated by `all`
+after a `collect --all-runs` over its window; `cache/runs/` files keep the bare name and are completed on each read.
 Run `collect --reruns` after every `collect`: the failed first attempts of runs that passed after a re-run enter the scan only through it, and they are where the flakes people re-run are. `collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run; it lists the green runs 7 days at a time, because the runs API returns at most 1000 results per query.
 
 ## Suggested verdicts

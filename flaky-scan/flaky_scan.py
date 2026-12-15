@@ -866,6 +866,26 @@ def load_allruns(args):
     return {r["run_id"]: r for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())}
 
 
+def with_listing(fields, listed):
+    """A run's fields (RUN_FIELDS, of a record or a runs.jsonl row) completed from `listed`, its allruns.jsonl row.
+    A value the fields do not know takes the listing's; a pull_request branch stored bare (collected before
+    2026-12-02, when run_branch added the head owner) takes the listing's `<owner>:<branch>`, so that runs.jsonl and
+    allruns.jsonl name the same workflow/branch pair. Never the other way: a bare listing leaves an owner label."""
+    if not listed:
+        return fields
+    out = dict(fields)
+    for k, v in (("branch", listed.get("branch")), ("workflow", listed.get("workflow")),
+                 ("event", listed.get("event")), ("sha", listed.get("sha")),
+                 ("date", (listed.get("created_at") or "")[:10]), ("base", listed.get("base"))):
+        if v and out.get(k) in UNKNOWN_RUN_VALUES:
+            out[k] = v
+    head = listed.get("branch") or ""
+    if (out.get("event") == listed.get("event") == "pull_request" and ":" not in (out.get("branch") or ":")
+            and head.split(":", 1)[-1] == out["branch"] and ":" in head):
+        out["branch"] = head
+    return out
+
+
 def collect_all_runs(args):
     """Every completed run of the window, green ones included (no logs) -> allruns.jsonl.
     Listed 7 days at a time: the runs API returns at most 1000 results per query."""
@@ -1542,21 +1562,25 @@ def cmd_parse(args):
     # a job with attributed records (e.g. found later by `resolve`) drops its UNATTRIBUTED record
     attributed = {r["job_id"] for r in out if r["kind"] != "unattributed"}
     out = [r for r in out if r["kind"] != "unattributed" or r["job_id"] not in attributed]
+    listing = load_allruns(args)
     for r in out:
         r["sig"] = sig_of(r["kind"], r.get("excerpt", ""))
         r.pop("raw", None)  # the matched log line; dropped 2026-12-03 (unused, 8 of pr's 47 MB)
+        r.update(with_listing({k: r[k] for k in RUN_FIELDS if k in r}, listing.get(r["run_id"])))
     out.sort(key=lambda r: (r["key"], r["sig"], r["run_id"], r["job_id"]))
-    write_ledger(args, out, strict)
+    write_ledger(args, out, strict, listing)
     write_failures(args, out)
     args.reparsed = reparsed
     print(f"{len(out)} failure records ({len(cached_jobs)} jobs in cache, {reparsed} parsed, "
           f"{len(cached_jobs) - reparsed} from cache/parse)", file=sys.stderr)
 
 
-def write_ledger(args, recs, strict=False):
+def write_ledger(args, recs, strict=False, listing=None):
     """runs.jsonl: one line per processed run (a run with at least one parsed job log). strict: rows and job ids
-    come from the cache and the records only; the previous file still fills the fields of a run that is not cached."""
+    come from the cache and the records only; the previous file still fills the fields of a run that is not cached.
+    `listing` (allruns.jsonl rows by run id) completes each row's run fields (with_listing), as parse does its records."""
     ledger = load_ledger(args)
+    listing = listing or {}
     runs = {}
     for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
         job = jload(meta_path)
@@ -1576,14 +1600,17 @@ def write_ledger(args, recs, strict=False):
         rec = first.get(rid, {})
         e = runs.get(rid, {"failed": set(), "parsed": set(), "unattributed": set()})
         pr_base_ = cached.get("base") or old.get("base") or rec.get("base")
-        rows.append({
+        fields = with_listing({
             **({"base": pr_base_} if pr_base_ else {}),
-            "run_id": rid,
             "workflow": cached.get("workflow") or old.get("workflow") or rec.get("workflow", "?"),
             "event": cached.get("event") or old.get("event") or rec.get("event", "?"),
             "branch": cached.get("branch") or old.get("branch") or rec.get("branch", "?"),
             "sha": cached.get("sha") or old.get("sha") or rec.get("sha", "?"),
             "date": (cached.get("created_at") or "")[:10] or old.get("date") or rec.get("date", "?"),
+        }, listing.get(rid))
+        rows.append({
+            **fields,
+            "run_id": rid,
             "conclusion": cached.get("conclusion") or old.get("conclusion") or "failure",
             "failed_job_ids": sorted(e["failed"] | set(kept.get("failed_job_ids", []))),
             "parsed_job_ids": sorted(e["parsed"] | set(kept.get("parsed_job_ids", []))),
@@ -1918,7 +1945,7 @@ class RunContext:
         self.seq = {k: sorted(set(v), key=lambda x: (self.created.get(x, ""), x)) for k, v in seq.items()}
         self.pos = {k: {rid: i for i, rid in enumerate(v)} for k, v in self.seq.items()}
         self.ledger, self.allruns, self._ok = ledger, allruns, {}
-        self.missing = set()
+        self.missing = {}  # (workflow, branch) with no allruns.jsonl row -> its occurrences
         # commit-wide breakage: (job_id, sig) -> distinct test methods (data sets folded) and test classes
         meth, klass = {}, {}
         for r in recs:
@@ -1959,7 +1986,7 @@ class RunContext:
             groups.setdefault(((o.get("workflow"), o.get("branch")), job), []).append(o)
         for (pair, job), os_ in groups.items():
             if pair not in self.seq:
-                self.missing.add(pair)
+                self.missing.setdefault(pair, []).extend(os_)
                 continue
             pos, pre = self.pos[pair], self.ok_prefix(pair, job)
             os_ = sorted((o for o in os_ if o["run_id"] in pos), key=lambda o: pos[o["run_id"]])
@@ -2073,9 +2100,27 @@ def cmd_classify(args):
         k = e.get("classification_override") or e.get("classification")
         c[k] = c.get(k, 0) + 1
     print(f"backlog: {len(backlog)} entries {dict(sorted(c.items()))}", file=sys.stderr)
-    if ctx.missing:
-        print(f"warning: no allruns.jsonl data for {len(ctx.missing)} workflow/branch pairs: series detection off "
-              f"there (run `collect --all-runs`)", file=sys.stderr)
+    warning = missing_pairs_warning(ctx.missing, scan.get("out_of_scope_branches") or [])
+    if warning:
+        print(warning, file=sys.stderr)
+
+
+def missing_pairs_warning(missing, skip):
+    """The classify warning for workflow/branch pairs with no allruns.jsonl row ((workflow, branch) -> occurrences),
+    by cause: runs the listing lacks (the window to list again), or out-of-scope branches, never listed. None if none."""
+    if not missing:
+        return None
+    scoped = {pair: os_ for pair, os_ in missing.items()
+              if not all(out_of_scope(skip, o["branch"], o.get("base")) for o in os_)}
+    parts = []
+    if scoped:
+        days = sorted(o["date"][:10] for os_ in scoped.values() for o in os_ if o.get("date"))
+        window = f"--since {days[0]} --until {days[-1]}" if days else "over their dates"
+        parts.append(f"{len(scoped)} with runs allruns.jsonl does not list (run `collect --all-runs {window}`)")
+    if len(missing) > len(scoped):
+        parts.append(f"{len(missing) - len(scoped)} on out_of_scope_branches only, which collect --all-runs skips")
+    return (f"warning: no allruns.jsonl data for {len(missing)} workflow/branch pairs: series detection off there: "
+            + "; ".join(parts))
 
 
 # ---------------------------------------------------------------- link (search)
@@ -6449,7 +6494,7 @@ def cmd_selftest(args):
     if not all(sc.values()):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
-    groups_ = dict(selftest_suggested(), notice_kind=selftest_notice())
+    groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6459,6 +6504,87 @@ def cmd_selftest(args):
           file=sys.stderr)
     if failed:
         raise SystemExit(1)
+
+
+def selftest_listing():
+    """parse completes run fields from allruns.jsonl (a bare PR branch, a `?` row), in runs.jsonl and the records, and
+    the classify warning names the cause of each pair left without allruns.jsonl data: {check: passed}."""
+    import contextlib
+    import io
+    c = {}
+    pr = {"event": "pull_request", "workflow": "u.yml"}
+    c["unit: a bare PR branch takes the listing's owner label"] = with_listing(
+        dict(pr, branch="fix"), dict(pr, branch="a:fix"))["branch"] == "a:fix"
+    c["unit: an owner label is kept against a bare listing"] = with_listing(
+        dict(pr, branch="a:fix"), dict(pr, branch="fix"))["branch"] == "a:fix"
+    c["unit: another branch's label is not taken"] = with_listing(
+        dict(pr, branch="fix"), dict(pr, branch="a:fix2"))["branch"] == "fix"
+    c["unit: a push branch is not relabelled"] = with_listing(
+        {"event": "push", "branch": "fix"}, {"event": "push", "branch": "a:fix"})["branch"] == "fix"
+    c["unit: no listing, no change"] = with_listing(dict(pr, branch="fix"), None) == dict(pr, branch="fix")
+    log = ("There was 1 failure:\n\n1) A\\BTest::testX\nFailed asserting that false is true.\n\n"
+           "/src/tests/BTest.php:12\n\nFAILURES!\nTests: 1, Assertions: 1, Failures: 1.\n")
+    unknown = {"branch": "?", "workflow": "?", "event": "?", "sha": "?", "date": ""}
+    ledger = [  # run id, runs.jsonl fields (as an older collect stored them), allruns.jsonl row or None
+        (1, dict(pr, branch="fix", sha="s1", date="2026-11-01"), dict(pr, branch="a:fix", base="main")),
+        (2, unknown, dict(pr, branch="b:feat")),
+        (3, {"event": "push", "workflow": "u.yml", "branch": "main", "sha": "s3", "date": "2026-11-03"},
+         {"event": "push", "workflow": "u.yml", "branch": "main"}),
+        (4, {"event": "push", "workflow": "u.yml", "branch": "5.4", "sha": "s4", "date": "2026-11-04"}, None),
+        (5, dict(pr, branch="c:plain", sha="s5", date="2026-11-05"), dict(pr, branch="plain")),
+        (6, {"event": "push", "workflow": "u.yml", "branch": "dev", "sha": "s6", "date": "2026-10-20"}, None),
+    ]
+    with tempfile.TemporaryDirectory() as sd:
+        ns = argparse.Namespace(dir=sd, repo=None, full=False)
+        jdump(os.path.join(sd, "scan.json"), {"out_of_scope_branches": ["5.4"]})
+        jdump(os.path.join(sd, "manual.json"), {})
+        with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f, \
+                open(os.path.join(sd, "allruns.jsonl"), "w", encoding="utf-8") as fa:
+            for rid, fields, listed in ledger:
+                f.write(json.dumps(dict(fields, run_id=rid, conclusion="failure", failed_job_ids=[rid * 10],
+                                        parsed_job_ids=[rid * 10])) + "\n")
+                if listed:
+                    fa.write(json.dumps(dict(listed, run_id=rid, sha=f"s{rid}", conclusion="failure", run_attempt=1,
+                                             created_at=f"2026-11-0{rid}T10:00:00Z")) + "\n")
+        write_failures(ns, [dict(fields, run_id=rid, job_id=rid * 10, job="Unit", key="A\\BTest::testX", kind="test",
+                                 section="failure", excerpt="Failed asserting that false is true.", component=None,
+                                 sig=sig_of("test", "Failed asserting that false is true."))
+                            for rid, fields, _ in ledger])
+        cached_run = {"id": 1, "branch": "fix", "event": "pull_request", "workflow": "u.yml",
+                      "created_at": "2026-11-01T10:00:00Z"}
+        jdump(os.path.join(sd, "cache", "runs", "1.json"), cached_run)
+        save_job(ns, 1, 11, "Unit", log, full=True)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            cmd_classify(ns)
+            before = err.getvalue()
+            cmd_parse(ns)
+            first = open(os.path.join(sd, "runs.jsonl"), encoding="utf-8").read()
+            cmd_parse(ns)
+            again = open(os.path.join(sd, "runs.jsonl"), encoding="utf-8").read()
+            err.truncate(0)
+            err.seek(0)
+            cmd_classify(ns)
+            after = err.getvalue()
+        rows = load_ledger(ns)
+        c["runs.jsonl: the bare PR branch gets the owner label and the listing's base"] = (
+            rows[1]["branch"], rows[1].get("base")) == ("a:fix", "main")
+        c["runs.jsonl: a ? row takes every field of the listing"] = {k: rows[2][k] for k in unknown} == {
+            "branch": "b:feat", "workflow": "u.yml", "event": "pull_request", "sha": "s2", "date": "2026-11-02"}
+        c["runs.jsonl: push rows and an owner label unchanged"] = (
+            rows[3]["branch"], rows[5]["branch"], rows[6]["branch"]) == ("main", "c:plain", "dev")
+        recs = load_failures(ns)
+        c["records: the cached job and the stored one of the run both relabelled"] = sorted(
+            (r["job_id"], r["branch"]) for r in recs if r["run_id"] == 1) == [(10, "a:fix"), (11, "a:fix")]
+        c["cache/runs/ file left as stored"] = jload(os.path.join(sd, "cache", "runs", "1.json")) == cached_run
+        c["a second parse writes the same runs.jsonl"] = first == again
+        c["warning before: 5 pairs, the bare label and the ? row among them"] = (
+            "no allruns.jsonl data for 5 workflow/branch pairs" in before)
+        c["warning after: unlisted runs with their window, out-of-scope apart"] = after.strip().endswith(
+            "no allruns.jsonl data for 3 workflow/branch pairs: series detection off there: 2 with runs "
+            "allruns.jsonl does not list (run `collect --all-runs --since 2026-10-20 --until 2026-11-05`); "
+            "1 on out_of_scope_branches only, which collect --all-runs skips")
+    return c
 
 
 def selftest_notice():
