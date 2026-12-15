@@ -25,8 +25,8 @@ Constraints: usable from several accounts, few tokens per update, no duplicated 
 ## Step 1: the artifact page (this session)
 - [x] `board/index.html`: decisions 1 to 5. No row is republished: the 104 cards already in the database are enough.
 - [x] Local test with the rows of the published build (rebuilt at `88878499`: 256 candidates, 1,048 others, 104 cards; fix records were samples), then shown to the user.
-- [ ] After the user's go: page written to the board (`PROTOCOL.md` section 0, "Candidates tab data" (a)).
-- [ ] After the user's go: `data/flaky/repos` counters (`pipe`) of symfony/symfony and vimeo/psalm, and a new record for symfony/ai.
+- [x] Page written to the board on 2026-12-15 (`files/index.html`, version 134, the `board/index.html` of `01433478`). The sent replacements, replayed on version 95, give that file exactly.
+- [ ] Postponed by the user on 2026-12-15: `data/flaky/repos` counters (`pipe`) of symfony/symfony and vimeo/psalm, and a new record for symfony/ai.
 - [ ] `PROTOCOL.md` section 0 and `flaky-scan/README.md`: describe the new layout. Not done here: outside the agreed scope.
 
 The published page predates `35c5e79b` and `9a77f358`, so the CI environment cards and the "Group not listed" fallback go live with this write too. The rows on the board still carry three older groups (`triaged/ci`, `others/cisig`, `others/premature`): the page shows them under "CI failure with no card" (`CD_OLD`), to remove once no such row is left.
