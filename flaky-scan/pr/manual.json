@@ -1,56 +1,113 @@
 {
  "FATAL Declaration of Symfony\\Bridge\\Doctrine\\DependencyInjection\\CompilerPass\\Register#586564d7": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66273 (GromNaN:dbal-type-provider-config) changes KeyManagement/Doctrine bridge composer.json; RegisterEventListenersAndSubscribersPass::process declaration fatal on low-deps, single job 133256509263, no other branch",
+  "status": "not-flaky"
  },
  "FATAL Declaration of Symfony\\Component\\PropertyInfo\\DependencyInjection\\PropertyInfoPa#a89bdba8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #65981 (symfony:remove-if-missing, changes DI passes and bundle composer.json) PropertyInfoPass::process declaration fatal on low-deps, single job 102927921322 (2026-09-10), merged same day, never seen elsewhere",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bridge\\PsrHttpMessage\\Tests\\Fu#79f31905": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: FrameworkBundle requires KeyManagementBundle (#[RequiredBundle], since 6a54f1040bf), so every kernel boot hits the #66368 float-const fatal on x86; run 36303249231, job 108574804063",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bridge\\Twig\\Tests\\Extension\\Fo#e85f15cb": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #66690 HtmlTranslatorTrait-not-found fatal (job 113036046614)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bridge\\Twig\\Tests\\Extension\\Tr#0f0b0e1d": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #66690 HtmlTranslatorTrait-not-found fatal (job 113036046708)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bundle\\SecurityBundle\\Tests\\Fu#c8345251": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: kernel boot loads KeyManagementBundle with the #66368 float-const fatal on x86; run 36303249231, job 108574804063",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bundle\\SecurityBundle\\Tests\\Fu#e7ddd0d2": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: kernel boot loads KeyManagementBundle with the #66368 float-const fatal on x86; run 36303249231, job 108574804107",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bundle\\TwigBundle\\Tests\\Functi#084c2e16": {
+  "classification_override": "real",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: 2 hits 17 days apart on unrelated PRs (low-deps, Windows x86), child PHP died in AttributeExtensionTest::testExtensionWithAttributes, no mechanism; watch",
-  "status": "triaged"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: 2 hits 17 days apart on unrelated PRs (low-deps, Windows x86), child PHP died in AttributeExtensionTest::testExtensionWithAttributes, no mechanism; watch\n2026-12-16: re-scan triage 2026-12-15: PR-caused, ends the 12-10 watch: both hits are child crashes on a PR fatal in the same job: #65981 PropertyInfoPass declaration (job 102927921322) and #66368 x86 float const (job 108574804063)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Bundle\\WebProfilerBundle\\Tests#de61d686": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: kernel boot loads KeyManagementBundle with the #66368 float-const fatal on x86; run 36303249231, job 108574804063",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\AssetMapper\\Tests\\As#4b560cfb": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: kernel boot loads KeyManagementBundle with the #66368 float-const fatal on x86; run 36303249231, job 108574804063",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Form\\Tests\\Extension#403fdfff": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #66690 HtmlTranslatorTrait-not-found fatal (job 113036046708)",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\KeyManagement\\Bridge#951cbe64": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #64052 AbstractLogger declaration fatal (same 6 low-deps jobs, e.g. 103880963397)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\KeyManagement\\Tests\\#a685cf9e": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: KeyManagementBundleTest (changed by #66273) child crash on the low-deps declaration fatal of the same job 133256509263",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Messenger\\Bridge\\Doc#e8d370d6": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #62600 AbstractLogger declaration fatal (same 2 low-deps jobs)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Messenger\\Bridge\\Doc#ed3ccbc5": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #66962 AbstractLogger declaration fatal (job 116457021197)",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Symfony\\Component\\Notifier\\Bridge\\Jira#98b14958": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #69311 TestLogger declaration fatal (same 3 low-deps jobs)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Serializer\\Tests\\Nor#44675f51": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash in the #68363 test testDenormalizePropertyPathWithLegacyPropertyTypeExtractor on the anonymous-class fatal (job 138230253730)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Translation\\Tests\\Co#637249ab": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #66690 HtmlTranslatorTrait-not-found fatal (job 113036046614)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Symfony\\Component\\Tui\\Tests\\Css\\CssPar#faa748c5": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: child crash on the #68146 CollectingLogger declaration fatal (same 2 low-deps jobs)",
+  "status": "not-flaky"
  },
  "FATAL Readonly class PHPUnit\\Framework\\TestStatus\\Error cannot extend non-readonly cla#a8872d5f": {
   "fixed_by": {
@@ -63,12 +120,19 @@
   "status": "fixed"
  },
  "FATAL Symfony\\Component\\Cache\\Traits\\Redis6Proxy cannot implement _ح�\b�\u0016\u0002_خ�\b�\u0017\u0002_د�\b�\u0018#2e4ec07b": {
-  "links_searched": "2026-12-15"
+  "cause": "win-x86-php820-opcache-corruption",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Redis6Proxy implements garbage interface names, 7.4 x86 / all extensions / lowest-php job 108617740840 (2026-09-27), before #68270",
+  "status": "triaged"
  },
  "FATAL src/Symfony/Bridge/Twig/Tests/Extension/Fixtures/StubTranslator.php#e20b607c": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66690 (Kocal:twig-trans-html) adds Contracts HtmlTranslatorTrait; deps jobs install released contracts without it; run 37692538961 (jobs 113036046614 low, 113036046708 high); branch green from 81ccae5028",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Bridge/Twig/vendor/symfony/translation/Translator.php#e20b607c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-14",
@@ -119,7 +183,9 @@
     "title": "[RFC][Validator] Allow to set the translation domain or disable translations on a per-constraint level"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66690 (Kocal:twig-trans-html) adds Contracts HtmlTranslatorTrait; deps jobs install released contracts without it; run 37692538961 (jobs 113036046614 low, 113036046708 high); branch green from 81ccae5028",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Command/YamlLintCommand.php#1e9599da": {
   "links_searched": "2026-12-09"
@@ -128,6 +194,7 @@
   "links_searched": "2026-12-09"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Test/WebTestAssertionsTrait.php#1c5465aa": {
+  "cause": "win-x86-php820-opcache-corruption",
   "links": [
    {
     "date": "2026-01-26",
@@ -178,9 +245,12 @@
     "title": "[META] Symfony 6 return type declarations"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: WebTestAssertionsTrait \"cannot use  - it is not a trait\" (empty name), 7.4 x86 all-ext lowest-php job 114696326104 (2026-10-12), before #68270",
+  "status": "triaged"
  },
  "FATAL src/Symfony/Bundle/FrameworkBundle/Tests/Functional/app/ConfigCacheFreshness/run.php#814a6989": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-12-15",
@@ -231,7 +301,9 @@
     "title": "[Messenger] Fix parallel workers crashing or hanging on errors in their child processes"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #67960 commit 4c8064bc39 adds FrameworkBundle Tests/Functional/app/ConfigCacheFreshness/run.php (dropped before merge); RuntimeException in job 128359808229 only",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Bundle/SecurityBundle/Tests/Functional/SecurityTest.php#ae7e52c7": {
   "links": [
@@ -287,6 +359,7 @@
   "links_searched": "2026-12-10"
  },
  "FATAL src/Symfony/Component/Cache/Adapter/AbstractAdapter.php#b2bd9eb5": {
+  "cause": "win-x86-php820-opcache-corruption",
   "links": [
    {
     "date": "2026-11-01",
@@ -337,10 +410,15 @@
     "title": " Release v8.0.13"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: AbstractAdapter \"cannot use  - it is not a trait\" (empty name), 7.4 x86 all-ext lowest-php job 101490473497 (2026-09-06), before #68270",
+  "status": "triaged"
  },
  "FATAL src/Symfony/Component/Config/Definition/Builder/IntegerNodeDefinition.php#1e9599da": {
-  "links_searched": "2026-12-15"
+  "cause": "win-x86-php820-opcache-corruption",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: OOM trying 2.7 GB at a class line, 7.4 x86 all-ext lowest-php job 114570833336 (2026-10-11), before #68270",
+  "status": "triaged"
  },
  "FATAL src/Symfony/Component/Config/Resource/SelfCheckingResourceInterface.php#1f6f12b0": {
   "classification_override": "infra",
@@ -353,6 +431,7 @@
   "status": "fixed"
  },
  "FATAL src/Symfony/Component/DependencyInjection/Argument/ServiceLocatorArgument.php#8c9c95e8": {
+  "cause": "win-x86-php820-opcache-corruption",
   "links": [
    {
     "date": "2026-08-20",
@@ -403,7 +482,9 @@
     "title": "chore: PHP CS Fixer fixes"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: ServiceLocatorArgument \"cannot use  - it is not a trait\" (empty name), 7.4 x86 all-ext lowest-php job 131281318896 (2026-11-12), before #68270",
+  "status": "triaged"
  },
  "FATAL src/Symfony/Component/DependencyInjection/Compiler/AttributeAutoconfigurationPass.php#1e9599da": {
   "fixed_by": {
@@ -468,7 +549,13 @@
   ],
   "links_searched": "2026-12-09"
  },
+ "FATAL src/Symfony/Component/Form/Tests/Extension/Core/DataMapper/DataMapperTest.php#6b3e31b9": {
+  "cause": "win-x86-php820-opcache-corruption",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: SubmittedForm \"cannot extend final class  \" (empty parent), 7.4 x86 all-ext lowest-php job 107641009167 (2026-09-24), before #68270",
+  "status": "triaged"
+ },
  "FATAL src/Symfony/Component/Form/vendor/symfony/translation/Translator.php#e20b607c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-14",
@@ -519,12 +606,22 @@
     "title": "[RFC][Validator] Allow to set the translation domain or disable translations on a per-constraint level"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66690 (Kocal:twig-trans-html) adds Contracts HtmlTranslatorTrait; deps jobs install released contracts without it; run 37692538961 (jobs 113036046614 low, 113036046708 high); branch green from 81ccae5028",
+  "status": "not-flaky"
+ },
+ "FATAL src/Symfony/Component/KeyManagement/Bridge/DoctrineDbal/Tests/DataKeyStoreTest.php#857fbeed": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #64052 (Spomky:kms) anonymous AbstractLogger declares log(Stringable|string $message), incompatible with psr/log 1 on low-deps; 6 runs 2026-09-14 before merge; merged file is untyped (DataKeyStoreTest.php:908)",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/KeyManagement/Bridge/Kmip/Tests/AesGcmSivEncryptionSchemeTest.php#57f973d1": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66368 (X-Coder264:feature/kmip-key-management) int-typed const EVIDEN_BLOCK_CIPHER_MODE overflows to float on x86; run 36303249231 (jobs 108574804063, 108574804107) only; same PR green at f835558718",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/KeyManagement/KeyManagementBundle.php#f5ba3800": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-04-27",
@@ -535,9 +632,18 @@
     "title": "[KeyManagement] Add a new component for Key Management Systems"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66368 commit 2e8c94402f added int const KeyManagementBundle::MIN_KMIP_VENDOR_BLOCK_CIPHER_MODE, a float on x86; run 36303249231 only; merged PR no longer touches KeyManagementBundle.php",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/Mailer/Transport/Smtp/Stream/ProcessStream.php#b1989c91": {
+  "fixed_by": {
+   "commits": {
+    "6.4": "b11a81f389f"
+   },
+   "merged_at": "2026-10-22T16:38:12Z",
+   "pr": 67317
+  },
   "links": [
    {
     "date": "2024-06-18",
@@ -548,15 +654,28 @@
     "title": "OVH - shared hosting - Error is triggered but mail is sent symfony/mailer 5.4.21"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: sendmail_without_proc_open.phpt (new in #67264, 10-21) died with undefined proc_open() on x86 minimal-exts while opcache stayed on; #67317 adds opcache.enable=0 (6.4 b11a81f389f, 2026-10-22T16:38Z); both hits 10-22 09:43/12:50 predate it",
+  "status": "fixed"
  },
  "FATAL src/Symfony/Component/Messenger/Bridge/Doctrine/Tests/EventListener/PostgreSqlNotifyOnIdleListenerTest.php#857fbeed": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66962 (neothone:messenger-doctrine-reconnect) changes this test; typed AbstractLogger::log() vs psr/log 1 on low-deps, job 116457021197; merged file untyped (line 450)",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/Messenger/Bridge/Doctrine/Tests/Transport/DoctrineIntegrationTest.php#857fbeed": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #62600 (JoppeDC:batch-messenger-poc, unmerged) changes DoctrineIntegrationTest; typed AbstractLogger::log() vs psr/log 1 on low-deps, jobs 111650783751, 111655871943",
+  "status": "not-flaky"
+ },
+ "FATAL src/Symfony/Component/Notifier/Bridge/Jira/Tests/TestLogger.php#884b3b2c": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69311 (kevinonthebit:notifier-jira-bridge) adds Jira Tests/TestLogger.php with typed log(), incompatible with psr/log 1 on low-deps; jobs 150604394180, 151101722851",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/Serializer/Tests/Normalizer/ObjectNormalizerTest.php#656e55fb": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-25",
@@ -607,9 +726,12 @@
     "title": "[Serializer] Fix unexpected type in denormalization errors when float|int union type used in constructor with non numeri"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68363 changes ObjectNormalizerTest; its anonymous PropertyTypeExtractorInterface misses a method of the high-deps property-info; job 138230253730 (8.3, high-deps) only",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/Translation/Translator.php#e20b607c": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-11-14",
@@ -660,10 +782,15 @@
     "title": "[RFC][Validator] Allow to set the translation domain or disable translations on a per-constraint level"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66690 (Kocal:twig-trans-html) adds Contracts HtmlTranslatorTrait; deps jobs install released contracts without it; run 37692538961 (jobs 113036046614 low, 113036046708 high); branch green from 81ccae5028",
+  "status": "not-flaky"
  },
  "FATAL src/Symfony/Component/Tui/Tests/Fixtures/CollectingLogger.php#4372812f": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68146 (phcorp:tui-html-css-pr, unmerged) Tui CollectingLogger fixture with typed log() vs psr/log 1 on low-deps, jobs 131844856331, 131847640449",
+  "status": "not-flaky"
  },
  "PHPUNIT-ERROR ?#02fe4e0d": {
   "classification_override": "real",
@@ -764,6 +891,32 @@
  "PHPUNIT-ERROR Symfony\\Component\\Mailer\\Tests\\Exception\\UnsupportedSchemeExceptionTest#a0178cda": {
   "board": "fix-18",
   "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-10: analysis 2026-12-10: covered by fix-18",
+  "status": "triaged"
+ },
+ "Symfony/Bundle/FrameworkBundle/Tests/Functional/MailerTest#49d4581f": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: single Linux hit (unit 8.5, job 117099812145, nicolas-grekas:di-reset-on-shutdown) rmdir(/tmp/FBMailerTest): Directory not empty; the Windows card does not apply",
+  "status": "triaged"
+ },
+ "Symfony/Bundle/FrameworkBundle/Tests/Functional/ObjectMapperTest#fb330b0f": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: single Linux hit (unit 8.6, job 116329203494, HypeMC:messenger-transport-cooldown) rmdir(/tmp/FBObjectMapperTest): Directory not empty; the Windows card does not apply",
+  "status": "triaged"
+ },
+ "Symfony/Bundle/SecurityBundle/Tests/Functional/AccessTokenTest#c57b3c8c": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: Filesystem::remove of the kernel cache dir fails on a container file just written (still held), 4 hits on 4 PRs 10-02..10-25 (jobs 110808082893, 115725645010, 121171197569, 120782059978)",
+  "status": "triaged"
+ },
+ "Symfony/Bundle/SecurityBundle/Tests/Functional/AuthenticatorTest#c57b3c8c": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: Filesystem::remove of the kernel cache dir fails on a container file just written (still held), 4 hits on 4 PRs 10-02..10-25 (jobs 110808082893, 115725645010, 121171197569, 120782059978)",
+  "status": "triaged"
+ },
+ "Symfony/Bundle/SecurityBundle/Tests/Functional/SecurityTest#3889718d": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 teardown: FilesystemIterator on a profiler subdir of the cache dir being removed (pending delete), job 121752849440",
   "status": "triaged"
  },
  "Symfony\\Bridge\\Doctrine\\Tests\\Form\\EntityExistsTypeGuesserTest::testChoicesAreTheDistinctValuesOfTheField#6a134398": {
@@ -1190,8 +1343,9 @@
   "status": "fixed"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
+  "board": "fix-18",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them",
+  "notes": "2026-12-04: symfony coordinator pipe review: Windows RecursiveDirectoryIterator vs Tests dir removal under src/ (KNOWLEDGE section 6; fix-13 #68497 and fix-18 #68518 merged, #67790); watch for hits on PR bases that contain them\n2026-12-16: re-scan triage 2026-12-15: board fix-18 as in symfony: RecursiveDirectoryIterator on a Tests dir removed by another suite; 1 hit 09-08 (7.4, Windows x86)",
   "status": "triaged"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeEventDispatcher#1d644e40": {
@@ -1227,6 +1381,41 @@
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsAListOfTheScalarsWrappedIntoAListByAcceptAndWrap#263da791": {
   "links_searched": "2026-12-09"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsAListOfTheScalarsWrappedIntoAListByAcceptAndWrap#c968cd3d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsImportsParametersAndServicesInTheBlockOfAnEnvironment#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheCollectionOfASectionGivenDirectlyUnderItsRoot#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheConfigOfTheRecipes#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheDocumentedPlacesAndTransitionsOfWorkflows#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheDocumentedShapesOfProfilerExcludedHttpCodes#c968cd3d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheDocumentedShapesOfRetriedHttpCodes#c968cd3d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsTheDocumentedShapesOfRetriedHttpCodes#efbe664c": {
   "links_searched": "2026-12-09"
  },
@@ -1234,6 +1423,26 @@
   "classification_override": "real",
   "links_searched": "2026-12-09",
   "notes": "2026-12-10: triage 2026-12-10: PR own WIP: generated schema test fails on high-deps only (job 146594639677); next commit 5fbac5888d all green"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaAcceptsWhatNormalizationOrAnotherFileCompletes#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaKeepsTheListFormOfNormalizedKeyedMaps#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaRejectsTheListFormOfPlainKeyedMaps#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaRejectsUnknownKeysInPlacesAndTransitionsGivenAsMaps#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaRejectsUnknownKeysNextToTheCollectionOfASection#2a821a84": {
   "classification_override": "flaky",
@@ -1245,13 +1454,33 @@
   "notes": "2026-12-10: triage 2026-12-10: Windows Filesystem::remove() race in shared TEMP (.!! rename name collision; job 119756133013): fixed by #67778 (11-02), hit predates it",
   "status": "fixed"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testGeneratedSchemaRejectsUnknownKeysNextToTheCollectionOfASection#7fb7d7e5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testProcessCreatesWhenEnvProperties#e3753ecf": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testProcessGeneratesSchemaFile#1a70fb86": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own change: testProcessGeneratesSchemaFile fails in all unit jobs + Windows of 336d60c1a4 and 45f1f9c5c2 (7 jobs); green at a6a223c195"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testProcessGeneratesSchemaFile#566d6fe0": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testProcessMixedEnvs#1a70fb86": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own change: testProcessGeneratesSchemaFile fails in all unit jobs + Windows of 336d60c1a4 and 45f1f9c5c2 (7 jobs); green at a6a223c195"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\JsonSchemaConfigDumpPassTest::testProcessWhenEnvNotNested#e3753ecf": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\Compiler\\PhpConfigReferenceDumpPassTest::testProcessGeneratesExpectedReferenceFile#208314a1": {
   "classification_override": "real",
@@ -2518,10 +2747,16 @@
   "notes": "2026-12-10: triage 2026-12-10: welcoMattic oidc-login-profiler PR own: serialized profiler data mismatch in unit low-deps on 48a01bc, still failing after a re-run on 9690753 (job 107150837607)"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Debug\\TraceableFirewallListenerTest::testOnKernelRequestDoesNotWrapTheDeferredListenersOfALazyContextTwice#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Debug\\TraceableFirewallListenerTest::testOnKernelRequestDoesNotWrapTheListenersOfALazyContextTwice#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\Compiler\\AddSessionDomainConstraintPassTest::testSessionAutoSecure#01b8bf9e": {
   "classification_override": "real",
@@ -2539,6 +2774,16 @@
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\Compiler\\RegisterCallableVotersPassTest::testThrowsOnAnAttributeItCannotHonor#3103335e": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: low-deps: CallableVoter class absent from released security-core (job 140973203711), PR needs unreleased code; next commit 5a2a20a0b6 all green"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testAccessControlRuleIsGrantedCannotBeEmpty#e37e4405": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: Neirda24:rename-access-control-keys adds the security.access_control is_granted key and these tests; message mismatch in unit 8.4 low-deps only, job 150602336056 (2026-12-12)",
+  "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testAccessControlRuleIsGrantedRejectsManyAttributes#d8602967": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: Neirda24:rename-access-control-keys adds the security.access_control is_granted key and these tests; message mismatch in unit 8.4 low-deps only, job 150602336056 (2026-12-12)",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\DependencyInjection\\MainConfigurationTest::testExposeSecurityErrorsWithLegacyConfig#23ef04f1": {
   "links_searched": "2026-12-09",
@@ -2579,6 +2824,7 @@
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testAnonymousAccessIsGranted#d5deaef8": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2022-05-21",
@@ -2589,7 +2835,9 @@
     "title": "[Security] Access Token Authenticator"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testBearerFirewallRefusesADpopBoundToken#cf53fd32": {
   "classification_override": "real",
@@ -2818,9 +3066,16 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#92959620": {
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff"
+   },
+   "merged_at": "2026-11-19T10:02:58Z",
+   "pr": 68270
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; PhpArrayAdapter class not found at container build, 7.4 x86 all-ext 11-01: likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; PhpArrayAdapter class not found at container build, 7.4 x86 all-ext 11-01: likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass\n2026-12-16: re-scan triage 2026-12-15: Windows x86 all-extensions lowest-php (PHP 8.2.0) opcache class-table corruption (\"class PhpArrayAdapter does not exist\"), as decided in symfony/ for this sig; 4 PR hits 09-05..10-23 on 7.4 predate #68270",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailure#a5945fc5": {
   "links_searched": "2026-12-09"
@@ -2846,9 +3101,16 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#92959620": {
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff"
+   },
+   "merged_at": "2026-11-19T10:02:58Z",
+   "pr": 68270
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass\n2026-12-16: re-scan triage 2026-12-15: Windows x86 all-extensions lowest-php (PHP 8.2.0) opcache class-table corruption (\"class PhpArrayAdapter does not exist\"), as decided in symfony/ for this sig; 4 PR hits 09-05..10-23 on 7.4 predate #68270",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcFailureWithJweEnforced#a5945fc5": {
   "links_searched": "2026-12-09"
@@ -2900,6 +3162,13 @@
   "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#92959620": {
+  "fixed_by": {
+   "commits": {
+    "7.4": "c912ac79ff"
+   },
+   "merged_at": "2026-11-19T10:02:58Z",
+   "pr": 68270
+  },
   "links": [
    {
     "date": "2026-09-06",
@@ -2927,8 +3196,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; likely opcache class-table corruption, 7.4 x86 all-ext (PHP 8.2.0), before c912ac79 (#68270): already fixed in CI; gate: pass\n2026-12-16: re-scan triage 2026-12-15: Windows x86 all-extensions lowest-php (PHP 8.2.0) opcache class-table corruption (\"class PhpArrayAdapter does not exist\"), as decided in symfony/ for this sig; 4 PR hits 09-05..10-23 on 7.4 predate #68270",
+  "status": "fixed"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AccessTokenTest::testOidcSuccess#a5945fc5": {
   "links": [
@@ -3091,7 +3360,10 @@
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\AutowiringTypesTest::testAccessDecisionManagerAutowiring#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\CsrfFormLoginTest::testFormLoginAndLogoutWithCsrfTokens#cf53fd32": {
   "classification_override": "real",
@@ -3446,7 +3718,10 @@
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\JsonLoginLdapTest::testKernelBoot#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\JsonLoginLdapTest::testLdapUsersOnlyAppliesToItsOwnAuthenticator#cf53fd32": {
   "classification_override": "real",
@@ -4015,7 +4290,10 @@
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testExpressionsDecideForTheTokenPassedToTheAccessDecisionManager#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testFirewallOfAnUnfinishedRequestDoesNotHandleTheExceptionsOfLaterRequests#cf53fd32": {
   "classification_override": "real",
@@ -4131,13 +4409,22 @@
   "notes": "2026-12-10: re-scan triage 2026-12-10: SecurityBundle functional cascade 'Booting the kernel before calling WebTestCase::createClient()' in unit 8.4 high-deps (and 8.5/8.6 on one 8.3 PR): all 9 PR runs into 7.4 of 2026-12-09 failed the same way, as the symfony/ push runs of 12-05 and 12-09 (165 entries, real by rule); the one green re-run (48419439277) came once it cleared: deps-job breakage, not flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testServiceIsFunctional#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testTokenStorageCanBeReplacedByOneWithoutUsageTracking#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testUserAuthorizationChecker#d5deaef8": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69127 (merged 7.4 2026-12-09T21:24Z) makes TraceableFirewallListener call Firewall::reset(); high-deps installed security-http 8.1.x-dev 528ab08 without it until merge-up c3288a419f (22:36Z). 9 runs 18:27-22:22Z; 48419439277 green on attempt 2",
+  "status": "not-flaky"
  },
  "Symfony\\Bundle\\SecurityBundle\\Tests\\Functional\\SecurityTest::testUserWillBeMarkedAsChangedIfRolesHasChanged#cf53fd32": {
   "classification_override": "real",
@@ -4277,6 +4564,13 @@
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testAssetsAreCompiled#12719404": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "f77d2bda59"
+   },
+   "merged_at": "2026-11-28T15:38:23Z",
+   "pr": 68518
+  },
   "links": [
    {
     "date": "2024-04-27",
@@ -4288,8 +4582,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; RecursiveDirectoryIterator vs Tests dir removal on Windows (section 6 row, fixes #13/#18, #67790); gate: pass\n2026-12-16: re-scan triage 2026-12-15: Windows rmdir of Tests/Fixtures/.!!* under src/; #68518 (7.4, 2026-11-28) moved test-written files out of the source tree; single PR hit 2026-10-06 on 7.4 (job 112462843036) predates it, as sibling testEventIsDispatched",
+  "status": "fixed"
  },
  "Symfony\\Component\\AssetMapper\\Tests\\Command\\AssetMapperCompileCommandTest::testEventIsDispatched#12719404": {
   "fixed_by": {
@@ -4597,7 +4891,7 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\CouchbaseCollectionAdapterTest::testExpiration#c070a267": {
-  "classification_override": "flaky",
+  "classification_override": "unknown",
   "links": [
    {
     "date": "2026-11-28",
@@ -4641,7 +4935,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; Couchbase whole-second expiry (section 6 row, fix #15); gate: pass",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; Couchbase whole-second expiry (section 6 row, fix #15); gate: pass\n2026-12-16: re-scan triage 2026-12-15: watch: single hit 2026-09-15 7.4 Integration 8.2 (job 104331853674); symfony/ files it as Couchbase whole-second expiry (fix-15), no cause card yet",
   "status": "triaged"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\DoctrineDbalAdapterTest::testGetReportsFailedSaves#3887aac1": {
@@ -4740,6 +5034,7 @@
   "board": "fix-26",
   "fixed_by": {
    "commits": {
+    "6.4": "95166de0c88",
     "8.2": "8008fa52c"
    },
    "merged_at": "2026-10-15T11:56:41Z",
@@ -4756,7 +5051,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-26; Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua sc\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-26; Already fixed upstream (fix-26): the failing assertion is assertFalse(isHit()) after invalidateTags() (trait line 40), not prune(). Relay's client-side cache kept serving items the invalidation Lua sc\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)\n2026-12-16: re-scan triage 2026-12-15: open on 8.1 only because fixed_by held no commit below 8.2; #66991 merged on 6.4 (95166de0c88, 2026-10-15T11:56Z) reaches 8.1, whose single hit (09-09) predates it; the last 8.2 hits (10-15 09:28-13:46Z) predate the 8.2 merge-up 8008fa52c",
   "status": "fixed"
  },
  "Symfony\\Component\\Cache\\Tests\\Adapter\\RelayAdapterTest::testCreateHostConnection#45f9bdef": {
@@ -4853,6 +5148,13 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testAnUnchangedGeneratedFileNeedsOnlyOneCorrectiveBuild#6a3b58e7": {
+  "fixed_by": {
+   "commits": {
+    "8.2": "636c8a702d1"
+   },
+   "merged_at": "2026-11-23T10:37:58Z",
+   "pr": 68317
+  },
   "links": [
    {
     "date": "2026-11-22",
@@ -4872,8 +5174,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed; test-only ClockMock fix on fix-config-cache-one-corrective-build (8.2); test from #67960 (b2ef39a44a6); cause: time() read after dumpFile() mtime, 1 s over-backdate",
-  "status": "fix-proposed"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed; test-only ClockMock fix on fix-config-cache-one-corrective-build (8.2); test from #67960 (b2ef39a44a6); cause: time() read after dumpFile() mtime, 1 s over-backdate\n2026-12-16: re-scan triage 2026-12-15: the proposed fix is #68317 (test on ClockMock, merged on 8.2 2026-11-23), already fixed in symfony/; all 4 pr hits (11-13 to 11-18, 8.2 and 8.3) predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\Config\\Tests\\ResourceCheckerConfigCacheTest::testIsFreshWhenResourceIsWrittenInSameSecondBeforeBeingLoaded#6a3b58e7": {
   "board": "fix-40",
@@ -5044,7 +5346,14 @@
   "notes": "2026-12-10: triage 2026-12-10: PR own new CombinedOutput tests: low-deps uses array_first() (PHP 8.5 fn, job 135048814086) and Windows line endings (job 135048813928); next commit 97425587a6 all green"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#a87dfd38": {
-  "links_searched": "2026-12-15"
+  "cause": "console-streamoutput-win-child-deadline",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: test added by f0278bfa53 (8.3, 12-04); php child writing 1 MB exceeds Process timeout 10 s (StreamOutputTest.php:85), 6 hits on 6 branches 12-10..12-15, Windows x86 minimal-exts only; 565 green Windows 8.3 PR runs since 12-05",
+  "status": "triaged"
+ },
+ "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#ec336605": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: wontfix by precedent #7cca2ed5: Windows x86 \"Can't initialize heap\" (runner memory), job 152637399742 (7.4, 12-15)",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testRawOutputPreservesNewlinesInContent#d369fbd8": {
   "links_searched": "2026-12-10",
@@ -5180,6 +5489,12 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: native-interface-lazy-ghosts PR own: PhpDumper expected output differs in unit high-deps and Windows of 8c7a103 (job 119763118279); later commit green"
  },
+ "Symfony\\Component\\DomCrawler\\Tests\\CrawlerTest::testFilterXPathWithManyContextNodesUnderManyNamespacesInLinearTime#2a89d83a": {
+  "cause": "domcrawler-xpath-linear-time-ratio",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: cause domcrawler-xpath-linear-time-ratio; 1 hit, Windows x86, job 151878802426 on #68546 (Notifier only); wall-clock ratio, like weblink-parse-time-ratio",
+  "status": "triaged"
+ },
  "Symfony\\Component\\Dotenv\\Tests\\Command\\DebugCommandTest::testCompletion#40753d97": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
@@ -5276,6 +5591,16 @@
   "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\DataTransformer\\NumberToLocalizedStringTransformerTest::testDecimalStringsAreNotKeptByDefault#689bbfe6": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69448 tests (absent from upstream) on x86 32-bit: infinity TransformationFailedException at NumberToLocalizedStringTransformer.php:116 and NumericString roundings; jobs 152353911774, 152487017191; PR later squashed to 472732e6",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\DataTransformer\\NumberToLocalizedStringTransformerTest::testExactDecimalStringsAreRounded#689bbfe6": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69448 tests (absent from upstream) on x86 32-bit: infinity TransformationFailedException at NumberToLocalizedStringTransformer.php:116 and NumericString roundings; jobs 152353911774, 152487017191; PR later squashed to 472732e6",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Form\\Tests\\Extension\\Core\\DataTransformer\\NumberToLocalizedStringTransformerTest::testReverseTransformIntegerLimits#763d74ae": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own integer-bounds change fails on 32-bit/low-php jobs (2 commits, job 135746274116)"
@@ -5284,6 +5609,21 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: perf-form-shared-intl-formatters PR own: Windows lowest-php uses polyfill-intl ICU lacking the shared formatter argument (MethodArgumentValueNotImplementedException), next commit 07a78c3 green"
  },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\DataTransformer\\NumericStringToLocalizedStringTransformerTest::testDecimalStringsThatAFloatCannotHold#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69448 tests (absent from upstream) on x86 32-bit: infinity TransformationFailedException at NumberToLocalizedStringTransformer.php:116 and NumericString roundings; jobs 152353911774, 152487017191; PR later squashed to 472732e6",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\DataTransformer\\NumericStringToLocalizedStringTransformerTest::testRoundings#9388e36c": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69448 tests (absent from upstream) on x86 32-bit: infinity TransformationFailedException at NumberToLocalizedStringTransformer.php:116 and NumericString roundings; jobs 152353911774, 152487017191; PR later squashed to 472732e6",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\DataTransformer\\PercentToLocalizedStringTransformerTest::testReverseTransformWithRounding#009ef178": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69404 (kremnyi:fix-percent-negative-exponent) changes PercentToLocalizedStringTransformer(+Test); x86 job 151894229812: \"unrecognized characters e-2\"",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\Form\\Tests\\Extension\\Core\\Type\\IntegerTypeTest::testTooGreatIntegersAreNotValid#c070a267": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own integer-bounds change fails on 32-bit/low-php jobs (2 commits, job 135746274116)"
@@ -5291,6 +5631,11 @@
  "Symfony\\Component\\Form\\Tests\\Extension\\Core\\Type\\IntegerTypeTest::testTooSmallIntegersAreNotValid#c070a267": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own integer-bounds change fails on 32-bit/low-php jobs (2 commits, job 135739084447)"
+ },
+ "Symfony\\Component\\Form\\Tests\\Extension\\Core\\Type\\LocaleTypeTest::testLocalesWithTheSameTranslatedName#6a3b58e7": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69407 adds this test (absent on 7.4) and changes LocaleType; fails in the low-deps job 151894585305 only (older intl data)",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Form\\Tests\\Extension\\DataCollector\\FormDataCollectorTest::testSerializeLinksTypeExtensionsToTheirSource#24e32f4f": {
   "classification_override": "real",
@@ -5347,8 +5692,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed; marked transient on Windows by #68183 (merged 2026-11-15); confirm no new failure after that date",
-  "status": "fix-proposed"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed; marked transient on Windows by #68183 (merged 2026-11-15); confirm no new failure after that date\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows by #68183 (11-16 11:44Z); 13 hits, last run 43854893301 created 11-16 11:07Z",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureLimitsUnreadChunkedResponseData#9388e36c": {
   "board": "fix-39",
@@ -5377,8 +5722,9 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#854d9dfa": {
+  "cause": "httpclient-amp-backpressure-release-idle",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-27; watch after #68672",
+  "notes": "2026-12-04: symfony coordinator pipe review: HttpClient Windows timing family (fix-01/16 merged, fix-36 PR #68672 open: Amp DNS fallback, idle timeout #854d9dfa / duration bound #2a89d83a); last hit 2026-11-27; watch after #68672\n2026-12-16: re-scan triage 2026-12-15: cause as in symfony; 4 hits Windows x86 minimal-exts (8.3:3, 8.2:1), 11-27..12-15",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBackpressureReleasesAResponseWhenAnotherResponseIsSelected#ebd4e8b5": {
@@ -5419,6 +5765,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testBufferSink#854d9dfa": {
+  "fixed_by": {
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T14:42:06Z",
+   "pr": 66612
+  },
   "links": [
    {
     "date": "2022-09-12",
@@ -5430,8 +5783,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66612 (581f1e7fc51, 10-04); 6 hits Windows x86 minimal-exts 8.2, last 09-30; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testCompletedResponseDoesNotBlockOtherResponses#2a89d83a": {
   "board": "fix-36",
@@ -5603,6 +5956,13 @@
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testGetRequest#854d9dfa": {
+  "fixed_by": {
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T14:42:06Z",
+   "pr": 66612
+  },
   "links": [
    {
     "date": "2026-01-26",
@@ -5638,8 +5998,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66612 (581f1e7fc51 on 8.1, 10-04 14:42Z); 104 hits on 79 PR branches, all Windows x86 minimal-exts lowest-php, last 10-03, none after; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHandleIsRemovedOnException#b779733e": {
   "fixed_by": {
@@ -5664,6 +6024,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHeadRequest#854d9dfa": {
+  "fixed_by": {
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T14:42:06Z",
+   "pr": 66612
+  },
   "links": [
    {
     "date": "2026-01-18",
@@ -5683,13 +6050,20 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66612 (581f1e7fc51, 10-04); 34 hits Windows x86 minimal-exts, last 10-01, none after; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testHttp2WithPriorKnowledge#57196144": {
+  "fixed_by": {
+   "commits": {
+    "8.2": "a1c117f0027"
+   },
+   "merged_at": "2026-11-16T11:44:42Z",
+   "pr": 68183
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; server.php did not listen on port: already fixed upstream by #68183 (2026-11-16); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; server.php did not listen on port: already fixed upstream by #68183 (2026-11-16); gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #68183 (a1c117f0027, 11-16): h2c/server.php start-up wait 10 s -> 30 s; 7 hits Windows x86, last 11-12; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testInlineAuth#1b853d25": {
   "cause": "httpclient-amp-lowdeps-uncaught-dns",
@@ -5811,10 +6185,17 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test now in transient-on-windows group; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test now in transient-on-windows group; gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: test in transient-on-windows group; 8 hits, last 10-03",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNonBufferedGetRequest#854d9dfa": {
+  "fixed_by": {
+   "commits": {
+    "8.1": "581f1e7fc51"
+   },
+   "merged_at": "2026-10-04T14:42:06Z",
+   "pr": 66612
+  },
   "links": [
    {
     "date": "2026-01-18",
@@ -5842,8 +6223,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; first-request idle timeout: amphp/dns ran PowerShell on first use; already fixed upstream by c88591f96 (2026-10-04), no occurrence after; gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66612 (581f1e7fc51, 10-04); 10 hits Windows x86 minimal-exts 8.2, last 09-30; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testNotATimeout#854d9dfa": {
   "links": [
@@ -5881,8 +6262,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 0.1 s margin); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 0.1 s margin); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: test tagged transient-on-windows (excluded by windows.yml); 20 hits Windows x86, last 09-14",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPause#6a3b58e7": {
   "classification_override": "flaky",
@@ -5974,9 +6355,16 @@
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testRedirectFromHttpsToHttpIsNotFollowed#caac60d5": {
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "a1c117f0027"
+   },
+   "merged_at": "2026-11-16T11:44:42Z",
+   "pr": 68183
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-03 triage: AmpHttpClient test server \"did not listen on port\" on Windows x86 (2 PR branches, 11-14..15); likely the start-up timeout family of fix-17 (#68183, #68211); watch",
-  "status": "triaged"
+  "notes": "2026-12-03 triage: AmpHttpClient test server \"did not listen on port\" on Windows x86 (2 PR branches, 11-14..15); likely the start-up timeout family of fix-17 (#68183, #68211); watch\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #68183 (11-16): tls/redirect-server.php did not listen on 8059; jobs 132543020974 (11-14), 132850446053 (11-15), none after; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testSeekAsyncStream#9388e36c": {
   "board": "fix-39",
@@ -6047,8 +6435,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows by 192982a39 (10-04); 13 hits, last 09-13",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutIsNotAFatalError#c621145b": {
   "links": [
@@ -6102,10 +6490,11 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows by 192982a39 (10-04); 2 hits, last 09-14",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnAccess#06f63396": {
+  "cause": "httpclient-timeout-on-access-margin",
   "links": [
    {
     "date": "2022-09-12",
@@ -6117,7 +6506,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-timeout-on-access-margin as in symfony; 6 hits Windows x86 minimal-exts 8.2, last job 145680361843 (12-05)",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#04e5a358": {
@@ -6227,8 +6616,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test (row testTimeoutOnDestruct); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test (row testTimeoutOnDestruct); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows (#66077, 09-15 11:57Z); 8 hits, last run created 09-15 05:18Z",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
   "links": [
@@ -6317,6 +6706,7 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#2a89d83a": {
+  "cause": "httpclient-amp-windows-loop-stalls",
   "links": [
    {
     "date": "2026-11-28",
@@ -6344,10 +6734,11 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test; gate: pass\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-amp-windows-loop-stalls as in symfony; 73 hits on 63 branches, all Windows x86 minimal-exts lowest-php (8.2:41, 8.3:30, 8.1:2), last 12-14",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
+  "cause": "httpclient-amp-windows-loop-stalls",
   "links": [
    {
     "date": "2026-11-28",
@@ -6375,7 +6766,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header 50 ms margin); gate: fail\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-amp-windows-loop-stalls as in symfony; 1 hit 09-08 Windows x86 minimal-exts (Idle timeout on timeout-header)",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnStream#263da791": {
@@ -6406,8 +6797,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: contract test tagged transient-on-windows by 192982a39 (10-04); 8 hits, last 09-14",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#06f63396": {
   "links": [
@@ -6429,8 +6820,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: 500 ms-pause tests tagged transient-on-windows by 192982a39 (10-04); 16 hits, last 09-29",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutWithActiveConcurrentStream#854d9dfa": {
   "links": [
@@ -6452,8 +6843,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: fail",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: fail\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows by 192982a39 (10-04); 3 hits, last 09-30",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTrailersAreExposedOnceTheResponseIsComplete#6cd69431": {
   "board": "fix-17",
@@ -6532,7 +6923,10 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
-  "links_searched": "2026-12-15"
+  "classification_override": "unknown",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch, as symfony Native sibling: \"HTTP request failed!\" instead of the idle timeout; jobs 150963515748 (12-13), 151729157927 (12-14), 8.3 Windows x86",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testMaxDuration#9d80d5c5": {
   "board": "fix-12",
@@ -6594,8 +6988,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test in transient-on-windows group; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); test in transient-on-windows group; gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: test in transient-on-windows group (192982a39, 10-04 14:00Z); 9 hits, last run 37207915557 created 10-04 14:04Z on 8.2",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPause#6a3b58e7": {
   "board": "fix-20",
@@ -6676,6 +7070,11 @@
   "owner": "fix-38 fixer",
   "status": "fix-proposed"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testSensitiveQueryParametersAreNotReportedWhenTheConnectionFails#18afcdb5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: new test of PR #68884 (OskarStark:http-client-redact-query-params, open, 8.3); 4 jobs of 2 SHAs on that branch only (151726165609, 151747733045...), message without token=REDACTED",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutIsNotAFatalError#c621145b": {
   "links": [
    {
@@ -6730,6 +7129,8 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnAccess#06f63396": {
+  "cause": "httpclient-timeout-on-access-margin",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2022-09-12",
@@ -6740,7 +7141,9 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: same shared HttpClientTestCase::testTimeoutOnAccess, no TransportException; jobs 151067100433 (8.1, 12-13), 152483516185 (8.3, 12-15), Windows x86 minimal-exts",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#04e5a358": {
   "board": "fix-12",
@@ -6940,8 +7343,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows by 192982a39 (10-04); 4 hits, last 09-30",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutWithActiveConcurrentStream#06f63396": {
   "links": [
@@ -6963,8 +7366,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony: tagged transient-on-windows by 192982a39 (10-04); 5 hits, last 09-14",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTransferAfterPauseCountsTowardMaxDuration#101a06bf": {
   "cause": "httpclient-pause-max-duration-margin",
@@ -7003,6 +7406,13 @@
   "notes": "2026-12-10: triage 2026-12-10: PR own test uses a 2099 date: Windows x86 32-bit \"Epoch doesn't fit in a PHP integer\" (job 131236931949); Windows red on 76acb74c44 and 0dceacf012"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CachingHttpClientTest::testRevalidationRetainsStoredFreshnessWhen304OmitsCacheDirectives#9388e36c": {
+  "fixed_by": {
+   "commits": {
+    "7.4": "505942c638d"
+   },
+   "merged_at": "2026-10-04T06:34:55Z",
+   "pr": 66588
+  },
   "links": [
    {
     "date": "2026-10-03",
@@ -7014,8 +7424,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; sleep(61) freshness vs max-age=60 on Linux; already fixed upstream by 694c35889 (2026-10-03), no occurrence after; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; sleep(61) freshness vs max-age=60 on Linux; already fixed upstream by 694c35889 (2026-10-03), no occurrence after; gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66588 (505942c638d on 7.4, 10-04 06:34Z): sleep(61) vs max-age=60; 7 hits Linux unit and Windows, last 10-03; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testCrossOriginRedirectsCanBeDisabled#ff17c858": {
   "classification_override": "real",
@@ -7082,6 +7492,7 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
+  "cause": "httpclient-pause-body-timeout-margin",
   "links": [
    {
     "date": "2026-11-22",
@@ -7092,10 +7503,15 @@
     "title": "[HttpClient] Mark the pause-during-body test of AmpHttpClient as transient on Windows"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Idle timeout on /timeout-body after the pause, job 150661575544 (8.3, 12-12, Windows x86 all-extensions); card names Native/Curl",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testPauseLongerThanTimeout#854d9dfa": {
-  "links_searched": "2026-12-15"
+  "cause": "httpclient-pause-body-timeout-margin",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: same job 150661575544 as testPauseDuringBodyLongerThanTimeout: Idle timeout on :8057/ right after a pause longer than the timeout",
+  "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#2a89d83a": {
   "board": "fix-16",
@@ -7159,6 +7575,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnDestruct#854d9dfa": {
+  "fixed_by": {
+   "commits": {
+    "7.4": "26912f3541"
+   },
+   "merged_at": "2026-11-28T15:16:52Z",
+   "pr": 68514
+  },
   "links": [
    {
     "date": "2026-12-02",
@@ -7210,8 +7633,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed; transient-on-windows on branch fix-curl-timeout-on-destruct-windows (7.4), precedent d6e861ab6",
-  "status": "fix-proposed"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed; transient-on-windows on branch fix-curl-timeout-on-destruct-windows (7.4), precedent d6e861ab6\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #68514 (11-28); 1 hit 09-18 (7.4, Windows x86 all-extensions); as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#04e5a358": {
   "links": [
@@ -7270,10 +7693,17 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test (Curl); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows: 4 x 0.25 s in 1.0 s test (Curl); gate: pass\n2026-12-16: re-scan triage 2026-12-15: wontfix as in symfony (runner stall, bound 1.0 s); 5 hits Windows x86 all-extensions, 2 after #68514: jobs 151950501593 (12-14, 1.39 s), 152680091040 (12-15, 2.14 s) on 7.4",
+  "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutOnInitialize#854d9dfa": {
+  "fixed_by": {
+   "commits": {
+    "7.4": "26912f3541"
+   },
+   "merged_at": "2026-11-28T15:16:52Z",
+   "pr": 68514
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -7301,8 +7731,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header); gate: fail",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner) (timeout-header); gate: fail\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #68514 (11-28, /timeout-header-slow endpoint); 7 hits Windows x86 all-extensions 7.4/8.2, last 11-23; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\CurlHttpClientTest::testTimeoutWithActiveConcurrentStream#06f63396": {
   "links": [
@@ -7448,6 +7878,11 @@
   "notes": "2026-12-10: triage 2026-12-10: Windows x86 minimal-exts HttpClient test servers under 2-core contention (fopen 'HTTP request failed' / idle timeout on localhost:80x7); PRs and neighbour commits unrelated to HttpClient, next runs green (KNOWLEDGE Windows HttpClient rows).",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testSensitiveQueryParametersAreNotReportedWhenTheConnectionFails#18afcdb5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: new test of PR #68884 (OskarStark:http-client-redact-query-params, open, 8.3); 4 jobs of 2 SHAs on that branch only (151726165609, 151747733045...), message without token=REDACTED",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\QueueingHttpClientIntegrationTest::testProxy#db241162": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: queueing PR own: testProxy fails on Windows on 342bcc5, c243c3b and 944fb88 (Invalid address: localhost), green on 18dd557"
@@ -7489,6 +7924,11 @@
  "Symfony\\Component\\HttpFoundation\\Tests\\ParameterBagTest::testFilterArrayWithNullOnFailure#a8d28965": {
   "classification_override": "real",
   "notes": "2026-12-03 triage: fails on several PR branches of the same base within 48 h, no re-run pass: base-branch breakage (or a stacked-PR bug), not flaky",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpFoundation\\Tests\\ParameterBagTest::testGetEnumThrowsExceptionOnOutOfRangeFloatValue#f5d0a952": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69352 adds this test (absent on 7.4); on x86 32-bit the value clamps to 2147483647, so the expected message differs; job 151564424448",
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\Handler\\AbstractSessionHandlerTest::testSession#972074b4": {
@@ -7673,6 +8113,11 @@
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\NativeSessionStorageTest::testSessionGlobalIsUpToDateAfterIdRegeneration#7cca2ed5": {
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows x86 PHP 8.2.0 \"Can not initialize heap\" (runner memory), wontfix as #7cca2ed5 precedent; job 152552711373 on #69423 (Dotenv only)",
+  "status": "wontfix"
+ },
  "Symfony\\Component\\HttpFoundation\\Tests\\Session\\Storage\\NativeSessionStorageTest::testSetSaveHandler#40753d97": {
   "classification_override": "infra",
   "notes": "2026-12-04: symfony coordinator pipe review: runner glitch: 'Failed loading Zend extension xdebug.so' failed ~100 tests of one run (33749597426, 2026-09-03) that passed on re-run; not a test (pr/SCAN-2026-12-02.md, Noise)",
@@ -7814,9 +8259,24 @@
   "notes": "2026-12-03 triage: as on push: real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testMapRequestPayloadDoesNotGiveUploadedFilesToPropertiesNotTypedForFiles#7c06f64a": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69155 changes RequestPayloadValueResolver(+Test), adds UploadedFileDenormalizer; the new tests need PhpStanExtractor and phpdocumentor/type-resolver is absent in the deps jobs 148947165920, 148947166271",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testMapRequestPayloadGivesUploadedFilesToPropertiesTypedForFiles#7c06f64a": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69155 changes RequestPayloadValueResolver(+Test), adds UploadedFileDenormalizer; the new tests need PhpStanExtractor and phpdocumentor/type-resolver is absent in the deps jobs 148947165920, 148947166271",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testMapRequestPayloadMapsUploadedFilesToCollectionsAndNestedObjects#7c06f64a": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR own test: phpdocumentor/type-resolver absent in low/high-deps (job 148620709713), unit green on next commit de6ccb1c3c"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testMapRequestPayloadRefusesUploadedFilesForOtherTypes#7c06f64a": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69155 changes RequestPayloadValueResolver(+Test), adds UploadedFileDenormalizer; the new tests need PhpStanExtractor and phpdocumentor/type-resolver is absent in the deps jobs 148947165920, 148947166271",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\Controller\\ArgumentResolver\\RequestPayloadValueResolverTest::testMapRequestPayloadRefusesUploadedFilesNotTypedForFiles#7c06f64a": {
   "classification_override": "real",
@@ -7889,15 +8349,17 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresDefaultValuesIfSessionStarted#9388e36c": {
+  "board": "fix-25",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
+  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)\n2026-12-16: re-scan triage 2026-12-15: same DST fall-back hour as symfony/ (fix-25, branch fix-dst-fallback-hour-tests): 2026-11-01 09:38Z Windows x86, jobs 124802930918, 124811078543 on 2 unrelated PRs",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testResponseHeadersMaxAgeAndExpiresNotBeOverriddenIfSessionStarted#9388e36c": {
+  "board": "fix-25",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
+  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)\n2026-12-16: re-scan triage 2026-12-15: same DST fall-back hour as symfony/ (fix-25, branch fix-dst-fallback-hour-tests): 2026-11-01 09:38Z Windows x86, jobs 124802930918, 124811078543 on 2 unrelated PRs",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\EventListener\\SessionListenerTest::testSessionCookieClearedWhenInvalidated#40753d97": {
@@ -7983,15 +8445,37 @@
   ],
   "links_searched": "2026-12-09"
  },
+ "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\FragmentUriGeneratorTest::testExpirationIsNotShorterThanTheInterval#331d70a5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69418 adds these tests (absent on 8.2) and changes FragmentUriGenerator; x86 32-bit: DateRangeError \"Epoch does not fit in a PHP integer\"; job 151933323132",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\FragmentUriGeneratorTest::testIntervalTooLongToBeRoundedIsKept#331d70a5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69418 adds these tests (absent on 8.2) and changes FragmentUriGenerator; x86 32-bit: DateRangeError \"Epoch does not fit in a PHP integer\"; job 151933323132",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\HttpKernel\\Tests\\Fragment\\FragmentUriGeneratorTest::testSignedUriIsValidForASignerOnTheGlobalClock#331d70a5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69418 adds these tests (absent on 8.2) and changes FragmentUriGenerator; x86 32-bit: DateRangeError \"Epoch does not fit in a PHP integer\"; job 151933323132",
+  "status": "not-flaky"
+ },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testExpiresHeaderUpdatedFromMaxAge#9388e36c": {
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
   "status": "triaged"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeAndSharedMaxAgeUpdatedFromExpiresHeader#9388e36c": {
+  "fixed_by": {
+   "commits": {
+    "6.4": "1ccbe6b25b"
+   },
+   "merged_at": "2026-10-18T13:35:04Z",
+   "pr": 67120
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; second boundary: ResponseCacheStrategyTest compares time()+3600 with Date header + max-age; already fixed upstream by 22b9348a5 (2026-10-18), no occurrence after; gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #67120 (6.4, 2026-10-18), as in symfony/; 4 PR hits 09-03..10-15 (8.1, 8.2, 7.4, 8.2) all predate it",
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpKernel\\Tests\\HttpCache\\ResponseCacheStrategyTest::testMaxAgeUpdatedFromExpiresHeader#9388e36c": {
   "classification_override": "flaky",
@@ -8021,6 +8505,16 @@
  },
  "Symfony\\Component\\HttpKernel\\Tests\\KernelTest::testStaleContainerIsReusedWhenAConcurrentProcessAlreadyRebuiltIt#e50c8f47": {
   "links_searched": "2026-12-09"
+ },
+ "Symfony\\Component\\JsonPath\\Tests\\JsonCrawlerTest::testAbsoluteQueryInFilterDoesNotReadTheStreamForEachNode#fbd78660": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69332 changes JsonCrawler.php, JsonPathUtils.php and JsonCrawlerTest (one test new); read-byte bounds exceeded (5492>4610, 203969>168040) in job 150718043057, PR branch only",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\JsonPath\\Tests\\JsonCrawlerTest::testStreamIsNotScannedOnceForEachSegmentOfTheQuery#fbd78660": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69332 changes JsonCrawler.php, JsonPathUtils.php and JsonCrawlerTest (one test new); read-byte bounds exceeded (5492>4610, 203969>168040) in job 150718043057, PR branch only",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\JsonSchema\\Tests\\SchemaGeneratorTest::testGeneratesTheExpectedSchema#0ba423ed": {
   "classification_override": "real",
@@ -8420,6 +8914,8 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testPutOffExpirationKeepsTheFractionalPartOfTheTtl#987b3c8e": {
+  "cause": "lock-dbal-fractional-ttl-windows-stall",
+  "classification_override": "flaky",
   "links": [
    {
     "date": "2026-12-02",
@@ -8430,7 +8926,9 @@
     "title": "[Console] Filter native path completion by file extension"
    }
   ],
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: 3 hits Windows x86 all-extensions after #69038 (bfee7fbf47, 12-08) fixed sibling #6a3b58e7: LockExpiredException in putOffExpiration(1.9)",
+  "status": "triaged"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\DoctrineDbalStoreTest::testRefreshLock#5872e695": {
   "board": "fix-24",
@@ -8656,6 +9154,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testProjectIdSeparatesLocks#605a9ea1": {
+  "fixed_by": {
+   "commits": {
+    "8.2": "999f367e018"
+   },
+   "merged_at": "2026-10-19T16:33:28Z",
+   "pr": 67190
+  },
   "links": [
    {
     "date": "2026-10-19",
@@ -8667,8 +9172,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; likely SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; likely SemaphoreStoreTest counted all system semaphores (other jobs/processes on the runner): already fixed upstream by 88a6359ad (2026-10-19); gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #67190 (999f367e018, 10-19): no more system-wide semaphore count; 4 hits Linux unit 8.2, last 10-12; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\SemaphoreStoreTest::testResourceRemoval#44bdbf60": {
   "links": [
@@ -8714,6 +9219,16 @@
  "Symfony\\Component\\Mailer\\Bridge\\Resend\\Tests\\Transport\\ResendApiTransportTest::testSendQuotesTheNamesOfAddresses#263da791": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PR's own fix (resend-quote-addresses): low-deps job fails (backslash quoting in names, job 145628435439) and next commit 9a81e8 failed too; deterministic."
+ },
+ "Symfony\\Component\\Mailer\\Bridge\\SendPulse\\Tests\\Transport\\SendPulseTransportFactoryTest::testDefaultFactoryRegistrationDoesNotMakeHttpRequests#e9c9fccb": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #67273 adds the SendPulse bridge and registers it in Mailer/Transport.php; low-deps installs a mailer without it (sendpulse+api not supported); job 151584662740",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Mailer\\Bridge\\Sendora\\Tests\\Transport\\SendoraApiTransportTest::testTheCcAndBccRecipientsThatTheEnvelopeKeepsGetTheMessage#263da791": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68309 adds the Sendora bridge; low-deps job 151708297484: the vendor mailer keeps an extra recipient (bo@example.com) at SendoraApiTransportTest.php:173; deterministic against the old mailer",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Mailer\\Tests\\EventListener\\PgpMimeEncryptedMessageListenerTest::testPgpMessageEncryptionProcess#04472eea": {
   "fixed_by": {
@@ -8843,6 +9358,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testTheTransportCanBeUsedAgainAfterBeingClosed#ed00ea84": {
+  "fixed_by": {
+   "commits": {
+    "8.2": "37f89e19d"
+   },
+   "merged_at": "2026-11-23T10:37:00Z",
+   "pr": 68320
+  },
   "links": [
    {
     "date": "2026-11-22",
@@ -8862,12 +9384,13 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail",
-  "status": "triaged"
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail\n2026-12-16: re-scan triage 2026-12-15: \"Could not set up the AMPHP SQL transport\" on Windows x86 only (jobs 121110138676, 131088474572, 132704310218, 10-25..11-15), before #68320 (transient-on-windows, 8.2, 2026-11-23), as pr sig #a461e859",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testConcurrentConsumersClaimMessageOnlyOnce#ed00ea84": {
+  "classification_override": "unknown",
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail",
+  "notes": "coordinator 2026-12-02: all PR hits <= 11-17, before #68320 (11-23); rest at maintainers (fix-08 #68322, amphp/sql-common#10); skipped\n2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; AmpSql \"Starting the process failed\": known, KNOWLEDGE fix log #2 cause (b); #68320 grouped sibling tests transient-on-windows on 8.2 (11-23); last failure 10-22; gate: fail\n2026-12-16: re-scan triage 2026-12-15: watch: \"Could not set up the AMPHP SQL transport\" on Windows x86 (09-27, 11-03) and on Linux unit 8.4/8.6 (09-27, 10-24); #68320 is transient-on-windows only, so it does not explain the Linux hits",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testDelayedDelivery#263da791": {
@@ -8887,10 +9410,11 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testKeepaliveExtendsClaim#263da791": {
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; claim (redeliver 4 s) expired on slow Windows run; no occurrence after 2026-09-15, current test leaves 2 s slack; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; claim (redeliver 4 s) expired on slow Windows run; no occurrence after 2026-09-15, current test leaves 2 s slack; gate: pass\n2026-12-16: re-scan triage 2026-12-15: as symfony/ (wontfix): Windows runner stall of 2 s or more between get() and keepalive() on a 4 s claim; 2 PR hits 2026-09-09 (jobs 102525278076, 102630127106)",
+  "status": "wontfix"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingEndsWhenEachListedMessageIsSentAgain#263da791": {
+  "cause": "messenger-ampsql-listing-leftover-rows",
   "links": [
    {
     "date": "2026-10-26",
@@ -8902,12 +9426,13 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail\n2026-12-16: re-scan triage 2026-12-15: Windows x86 \"arrays identical\" in listing, same cause as symfony/ (jobs 121473694814, 121529095465)",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testListingReadsTheMessagesBatchByBatch#263da791": {
+  "cause": "messenger-ampsql-listing-leftover-rows",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single Windows occurrence, leftover rows in listing (cause unconfirmed); gate: fail\n2026-12-16: re-scan triage 2026-12-15: Windows x86 \"arrays identical\" in listing, same cause as symfony/ (jobs 121473694814, 121529095465)",
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportTest::testSetupIsIdempotent#ed00ea84": {
@@ -8951,13 +9476,22 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpReceiverTest::testItThrowsATransportExceptionIfItCannotAcknowledgeMessage#05d73be6": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69428 (8.2 30facf83c1, 2026-12-15T13:04Z) makes AmqpReceiver implement the new Messenger ConnectionKeepaliveReceiverInterface; high-deps messenger split lacked it: PR own run 12-14 + 10 PR runs 13:05-13:46Z, green from 14:09Z (49559371238)",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpReceiverTest::testItThrowsATransportExceptionIfItCannotKeepMessageAlive#05d73be6": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69428 (8.2 30facf83c1, 2026-12-15T13:04Z) makes AmqpReceiver implement the new Messenger ConnectionKeepaliveReceiverInterface; high-deps messenger split lacked it: PR own run 12-14 + 10 PR runs 13:05-13:46Z, green from 14:09Z (49559371238)",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Amqp\\Tests\\Transport\\AmqpReceiverTest::testItThrowsATransportExceptionIfItCannotRejectMessage#05d73be6": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deps-job breakage: #69428 (8.2 30facf83c1, 2026-12-15T13:04Z) makes AmqpReceiver implement the new Messenger ConnectionKeepaliveReceiverInterface; high-deps messenger split lacked it: PR own run 12-14 + 10 PR runs 13:05-13:46Z, green from 14:09Z (49559371238)",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Messenger\\Bridge\\Beanstalkd\\Tests\\Transport\\BeanstalkdSenderTest::testSendWithSpecificTubeName#2773677f": {
   "classification_override": "real",
@@ -9880,11 +10414,22 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#81f84ab5": {
-  "links_searched": "2026-12-15"
+  "cause": "mime-pgp-gpg-corrupted-protection",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: \"gpg: signing failed: Corrupted protection\", job 151741797941 (8.3, 12-14, unit 8.4 low-deps) log l.5811, PgpSigner.php:54",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
+  "board": "fix-34",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-16: re-scan triage 2026-12-15: board fix-34 as in symfony: gpg --import ProcessTimedOutException on Windows x86 before b78cc10dc (#68211, 11-16); 7 hits 09-11..10-07",
+  "status": "triaged"
+ },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#0c347085": {
+  "cause": "mime-pgp-gpg-corrupted-protection",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: gpg --decrypt \"Corrupted protection\", job 150115478386 (8.3, 12-11, Windows x86) log l.2938, PgpTestingProcess.php:105 via :82",
   "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#6b41b967": {
@@ -9906,7 +10451,11 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSigningWithPublicKey#81f84ab5": {
-  "links_searched": "2026-12-15"
+  "cause": "mime-pgp-gpg-corrupted-protection",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: \"gpg: signing failed: Corrupted protection\", job 152625235908 (8.3, 12-15, unit 8.7) log l.2849, PgpSigner.php:54",
+  "status": "triaged"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSigningWithoutPublicKey#81f84ab5": {
   "board": "fix-34",
@@ -9975,6 +10524,21 @@
   "links_searched": "2026-12-09",
   "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/fix-proposed fix-25; DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branc",
   "status": "fix-proposed"
+ },
+ "Symfony\\Component\\Notifier\\Bridge\\Jira\\Tests\\JiraTransportTest::testSendAttachmentWithErrorResponseThrowsTransportException#55ffd726": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69311 adds the Jira bridge; its attachment tests need a MIME guesser and the x86 minimal-exts job has no php_fileinfo (Mime LogicException instead of TransportException); jobs 151147374706, 151150984502",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Notifier\\Bridge\\Jira\\Tests\\JiraTransportTest::testSendAttachmentWithUnreachableServerThrowsTransportException#55ffd726": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69311 adds the Jira bridge; its attachment tests need a MIME guesser and the x86 minimal-exts job has no php_fileinfo (Mime LogicException instead of TransportException); jobs 151147374706, 151150984502",
+  "status": "not-flaky"
+ },
+ "Symfony\\Component\\Notifier\\Bridge\\Ntfy\\Tests\\NtfyTransportFactoryTest::testCreateUsesGivenHttpClientAndEventDispatcher#19dbfc56": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: PR #69343 (Roman3349:ntfy-http-client, 7.4) adds the test mocking EventDispatcherInterface, absent from the bridge deps; low- and high-deps jobs 150836774167/150836774327 of one run (12-12)",
+  "status": "not-flaky"
  },
  "Symfony\\Component\\Notifier\\Bridge\\Sms77\\Tests\\Sms77TransportFactoryTest::testCreate#23ef04f1": {
   "classification_override": "flaky",
@@ -10185,6 +10749,7 @@
   "board": "fix-23",
   "fixed_by": {
    "commits": {
+    "6.4": "f39804c832f",
     "8.2": "a8d3bad95"
    },
    "merged_at": "2026-10-04T14:41:16Z",
@@ -10209,7 +10774,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-23; Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loade\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)",
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/wontfix fix-23; Already fixed upstream (fix-23): #66608 (dfe6e3072, \"[Process] Fix flaky tests on slow Windows runners\") raised the read-loop limit of this test from 3 s to 30 s (starting php takes seconds on a loade\n2026-12-08: wontfix -> fixed (already fixed upstream; board already-fixed)\n2026-12-16: re-scan triage 2026-12-15: open only because the fix record had no 8.1 commit; the 8.1 hit (job 101434290137, 09-06) predates f39804c832f (#66608, in 8.1); all 39 hits end 10-03",
   "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorEndsAfterWaitUntilTimedOut#1e4a200d": {
@@ -10239,6 +10804,13 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testIteratorOutput#263da791": {
+  "fixed_by": {
+   "commits": {
+    "8.2": "bbbdf8b3a7a"
+   },
+   "merged_at": "2026-10-06T14:47:32Z",
+   "pr": 66655
+  },
   "links": [
    {
     "date": "2026-10-06",
@@ -10250,8 +10822,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; single run, stdout/stderr chunk order vs 10 ms child delay; gate: fail\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66655 (bbbdf8b3a7a, 10-06): chunk order of testIteratorOutput; 3 hits 8.2 (2 Windows x86, 1 unit 8.4 high-deps), last 09-28; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testMustRun#972074b4": {
   "board": "fix-32",
@@ -10340,6 +10912,13 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStartIsNonBlocking#2a89d83a": {
+  "fixed_by": {
+   "commits": {
+    "6.4": "f39804c832f"
+   },
+   "merged_at": "2026-10-04T14:41:16Z",
+   "pr": 66608
+  },
   "links": [
    {
     "date": "2026-10-04",
@@ -10367,8 +10946,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Process wall-clock bound on Windows x86 2-core runner) (start() 0.47 s vs 0.4 s); gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66608 (f39804c832f, 10-04): php child replaced by sleep, bound 5 s; 4 hits Windows x86 8.2/7.4, last 09-30; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testStderrNotMixedWithStdout#9388e36c": {
   "board": "fix-32",
@@ -10379,6 +10958,13 @@
   "status": "triaged"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitStoppedDeadProcess#073c82a5": {
+  "fixed_by": {
+   "commits": {
+    "6.4": "f39804c832f"
+   },
+   "merged_at": "2026-10-04T14:41:16Z",
+   "pr": 66608
+  },
   "links": [
    {
     "date": "2026-11-28",
@@ -10414,8 +11000,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; ProcessTimedOutException for a trivial child, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed upstream by #66608 (f39804c832f, 10-04 14:41Z, timeout 2 s -> 20 s); 7 hits Windows x86 8.2, last run 37186785617 created 10-04 07:45Z; as in symfony",
+  "status": "fixed"
  },
  "Symfony\\Component\\Process\\Tests\\ProcessTest::testWaitUntilSpecificOutput#830d46ea": {
   "classification_override": "infra",
@@ -10797,6 +11383,7 @@
   "notes": "2026-12-10: triage 2026-12-10: Spomky privacy-pass PR own new IssuerDirectoryTest: MockClock/ArrayAdapter expiry test fails deterministically (1 !== 2) in low-deps and Windows jobs of 9a8218f (job 120646772421)"
  },
  "Symfony\\Component\\Security\\Http\\Tests\\RememberMe\\PersistentRememberMeHandlerTest::testConsumeRememberMeCookieValidByValidatorWithoutUpdate#c070a267": {
+  "board": "fix-25",
   "classification_override": "flaky",
   "links": [
    {
@@ -10809,7 +11396,7 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)",
+  "notes": "2026-12-03 triage: as on push: DST fall-back hour (2026-11-01 09:38 UTC = second 01:38 PST, Windows date.timezone=America/Los_Angeles). Deterministic repro: LD_PRELOAD clock shim at that instant fails with the CI message. Fix branch fix-dst-fallback-hour-tests (7.4)\n2026-12-16: re-scan triage 2026-12-15: same DST fall-back hour as symfony/ (fix-25, branch fix-dst-fallback-hour-tests): both PR hits 2026-11-01, Windows x86 7.4, jobs 124802930918, 124811078543",
   "status": "fix-proposed"
  },
  "Symfony\\Component\\Semaphore\\Tests\\DependencyInjection\\SemaphoreBundleExtensionTest::testSemaphoreFromARootLevelDsn#5f695bbd": {
@@ -11443,6 +12030,13 @@
   "status": "fixed"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Caster\\FFICasterTest::testCastNonTrailingCharPointer#208314a1": {
+  "fixed_by": {
+   "commits": {
+    "6.4": "49ccff3683d"
+   },
+   "merged_at": "2026-09-25T10:09:16Z",
+   "pr": 66321
+  },
   "links": [
    {
     "date": "2026-09-25",
@@ -11494,8 +12088,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; FFICaster read past the buffer: already fixed upstream by 5185bff49 (2026-09-25); gate: pass\n2026-12-16: re-scan triage 2026-12-15: fixed by #66321 (6.4 49ccff3683d, 2026-09-25T10:09Z). 10 PR hits 09-08..09-25T08:42Z, all before the fix commit (5185bff4, 08:46Z); symfony/ entry already fixed",
+  "status": "fixed"
  },
  "Symfony\\Component\\VarDumper\\Tests\\Dumper\\ServerDumperTest::testDump#c2f3c541": {
   "classification_override": "infra",
@@ -11878,5 +12472,545 @@
  "UNATTRIBUTED x86 / minimal-exts / lowest-php#40b9188f": {
   "notes": "2026-12-03: Windows x86 OK-but-issues / KO only, test name not in log",
   "status": "triaged"
+ },
+ "src/Symfony/Bridge/Doctrine/Form/DoctrineOrmTypeGuesser.php:177#521862c5": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66709 (unmerged) adds EntityExistsTypeGuesser and its test; foreach over a null getManagers() at DoctrineOrmTypeGuesser.php:177 in low-deps job 113918966073",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/baseline.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/baseline2.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/baseline3.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/debug_class_loader_autoload.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/debug_class_loader_deprecation.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/default.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/deprecated_regexp.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/disabled.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/disabled_1.phpt#c64dd0d1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/eval_not_self.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/fallback_psr0_dir_as_self.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/fallback_psr4_dir_as_self.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/generate_baseline.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/ignore.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/lagging_vendor.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/multiple_autoloads.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/partially_quiet.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/partially_quiet2.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/php_deprecation_from_vendor_class.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/quiet.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/quiet_but_failing.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/self_on_non_vendor.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/shutdown_deprecations.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/trigger_deprecation_types.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/trigger_error_types.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/weak.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/weak_vendors_on_eval_d_deprecation.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/weak_vendors_on_non_vendor.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/weak_vendors_on_phar_deprecation.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bridge/PhpUnit/Tests/DeprecationErrorHandler/weak_vendors_on_vendor.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:108#352f2f4d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:109#0aabc76d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:126#352f2f4d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:128#0aabc76d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:130#0c560339": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69061 changes JsonSchemaDumper.php/BaseNode.php; jobs 148110876714, 148110876967 (sha 45f1f9c5c2, run 48247912764) fail, green at a6a223c195; same verdict as testProcessGeneratesSchemaFile#1a70fb86",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:152#352f2f4d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:154#0aabc76d": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69083 changes JsonSchemaConfigDumpPass.php and this test; job 152536467533 (8.3 high-deps): schema.json / framework_schema.json not generated (14 errors); test exists on 8.2 since 26bd8ee5b56 and passes on other PRs",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:50#845f17da": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "6.4": "23cf114355f"
+   },
+   "merged_at": "2026-11-02T08:15:31Z",
+   "pr": 67778
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: setUp mkdir(sys_get_temp_dir()/sf_test_json_schema) \"File exists\" in job 119756133013 (8.2, 10-22): leftover from the Filesystem::remove() .!! race, same job as #2a821a84 already fixed by #67778 (11-02)",
+  "status": "fixed"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:53#845f17da": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "6.4": "23cf114355f"
+   },
+   "merged_at": "2026-11-02T08:15:31Z",
+   "pr": 67778
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: setUp mkdir(sys_get_temp_dir()/sf_test_json_schema) \"File exists\" in job 119756133013 (8.2, 10-22): leftover from the Filesystem::remove() .!! race, same job as #2a821a84 already fixed by #67778 (11-02)",
+  "status": "fixed"
+ },
+ "src/Symfony/Bundle/FrameworkBundle/Tests/DependencyInjection/Compiler/JsonSchemaConfigDumpPassTest.php:92#0c560339": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #69061 changes JsonSchemaDumper.php/BaseNode.php; jobs 148110876714, 148110876967 (sha 45f1f9c5c2, run 48247912764) fail, green at a6a223c195; same verdict as testProcessGeneratesSchemaFile#1a70fb86",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Config/Tests/Resource/DirectoryResourceTest.php:292#ef058b6f": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: WIP sha 4c8064bc39 of #67960 added symlink tests to DirectoryResourceTest (upstream 8.2 file has 275 lines, no symlink); job 128359808229 Windows; later commits green, lines absent from the merged PR",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Config/Tests/Resource/DirectoryResourceTest.php:309#ec533bd7": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: WIP sha 4c8064bc39 of #67960 added symlink tests to DirectoryResourceTest (upstream 8.2 file has 275 lines, no symlink); job 128359808229 Windows; later commits green, lines absent from the merged PR",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/ErrorHandler/Tests/phpt/debug_class_loader.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/ErrorHandler/Tests/phpt/decorate_exception_handler.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/ErrorHandler/Tests/phpt/exception_rethrown.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/ErrorHandler/Tests/phpt/fatal_with_nested_handlers.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/HttpClient/Response/StreamWrapper.php:188#504d2e5f": {
+  "cause": "httpclient-amp-backpressure-release-idle",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: job 145608305769 (8.2, 12-05): stray Idle timeout on :8067/body from StreamWrapper.php:188 in the job where testBackpressureReleasesAResponseWhenAnotherResponseIsSelected failed",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/HttpClient/Tests/HttpClientTraitTest.php:162#dbe703fd": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: fopen(): SSL: Connection reset by peer on Linux deps jobs 101475769406 (09-06) and 106195174460 (09-21), 8.2; external TLS fetch likely, line not checked at SHA",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/HttpFoundation/Tests/HeaderBagTest.php:93#b79c5f26": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68121 (HTTP dates, merged 2026-11-12) changes HeaderBag(+Test); x86 32-bit gmmktime(): \"Epoch does not fit in a PHP integer\"; job 131257102789, PR branch only",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/HttpKernel/Tests/Attribute/AsControllerAttributeListenerTest.php:35#6c9401f8": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66012 (merged 2026-09-23) adds AsControllerAttributeListener::$before (HttpKernel) and its test; low-deps jobs 106653184112, 106674984653 on the PR only, no push hit",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/JsonStreamer/Mapping/GenericTypePropertyMetadataLoader.php:49#fe495a8c": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #67856 makes JsonStreamer read TypeContext::$inheritedTemplateTypes, which TypeInfo gets in the same PR; low-deps installs the older type-info; jobs 127958792436, 127971976463",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Mailer/Bridge/Amazon/Tests/Transport/SesApiAsyncAwsTransportTest.php:136#a5361c34": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66086 (SES tenant, merged 2026-09-18) changes these tests and transports; low-deps job 104374566441: Undefined array key TenantName; PR branch only",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Mailer/Bridge/Amazon/Tests/Transport/SesHttpAsyncAwsTransportTest.php:125#a5361c34": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #66086 (SES tenant, merged 2026-09-18) changes these tests and transports; low-deps job 104374566441: Undefined array key TenantName; PR branch only",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Mailer/Tests/Transport/phpt/sendmail_without_proc_open.phpt#972074b4": {
+  "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "6.4": "b11a81f389f"
+   },
+   "merged_at": "2026-10-22T16:38:12Z",
+   "pr": 67317
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: new phpt of #67264 (10-21) crashed with undefined proc_open() (FATAL ProcessStream.php#b1989c91, same jobs 119753731282, 119834118090) on x86 minimal-exts while opcache stayed on; #67317 adds opcache.enable=0 (2026-10-22T16:38Z); both hits predate it",
+  "status": "fixed"
+ },
+ "src/Symfony/Component/Process/Tests/ProcessTest.php:220#6977aa20": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: unlink(...\\Temp\\sf_9804.tmp): Resource temporarily unavailable, job 112681226456 (8.1, 10-07, Windows x86 minimal-exts)",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:547#845f17da": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:548#845f17da": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:573#be21c1e0": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/Routing/Tests/DependencyInjection/RouterTest.php:574#0190a969": {
+  "cause": "windows-tempfile-held-after-create",
+  "classification_override": "flaky",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testCacheValidityWithContainerParameters tempnam(sf_router_)+unlink+mkdir: \"mkdir(): File exists\" on Windows x86 (jobs 105584736028, 115187358664, 115490176599, 115763780823, 132519089424; 4 PRs, 8.2 and 8.3); :573/:574 are the finally cleanup of the same run",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/application.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/command.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/command2.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/command_list.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_app_project_dir.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_extra_load.phpt#208314a1": {
+  "classification_override": "unknown",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: watch: hit 1 = xdebug runner glitch (job 100629849874); hit 2 = job 138230254309 (8.3 x86 minimal-exts, 2026-11-24), the only failure of that job, next run of the PR green 30 min later; log expired",
+  "status": "triaged"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_extra_overload.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_overload.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_overload_command_debug_exists_0_to_1.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_overload_command_debug_exists_1_to_0.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_overload_command_env_conflict.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_overload_command_env_exists.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/dotenv_overload_command_no_debug.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/generic-request.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/hello.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/kernel.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/request.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Runtime/Tests/phpt/runtime-options.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Security/Http/Tests/Oidc/CacheOidcSessionRegistryTest.php:114#844ab603": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: Spomky:oidc-backchannel-logout test fixture InMemorySessionHandler lacks create_sid() (PHP 8.6-dev warning), both runs (jobs 106343098774, 106349708986), as the #b7325c12 entries of the same file",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Translation/Tests/Loader/IcuResFileLoaderTest.php:85#846c73f6": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: WIP sha 4c8064bc39 of #67960 added the sf-icu-capture temp dir code to IcuResFileLoaderTest (absent on upstream 8.2); job 128359808384 Windows; later commits green, code absent from the merged PR",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Translation/Tests/Loader/IcuResFileLoaderTest.php:87#0190a969": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: WIP sha 4c8064bc39 of #67960 added the sf-icu-capture temp dir code to IcuResFileLoaderTest (absent on upstream 8.2); job 128359808384 Windows; later commits green, code absent from the merged PR",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Tui/Html/Element/ImageElement.php:256#eb5255d1": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68146 (phcorp:tui-html-css-pr, unmerged) adds Tui/Html and Tui/Style/VectorImage (absent from upstream 8.2); its code reads Dom\\Element::$children, undefined on the PHP 8.4 jobs; jobs 131844856347, 131847640228, 131844856331",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Tui/Style/VectorImage.php:658#eb5255d1": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68146 (phcorp:tui-html-css-pr, unmerged) adds Tui/Html and Tui/Style/VectorImage (absent from upstream 8.2); its code reads Dom\\Element::$children, undefined on the PHP 8.4 jobs; jobs 131844856347, 131847640228, 131844856331",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Tui/Tests/Style/VectorImageTest.php:112#79e29fe6": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68146 (phcorp:tui-html-css-pr, unmerged) adds Tui/Html and Tui/Style/VectorImage (absent from upstream 8.2); its code reads Dom\\Element::$children, undefined on the PHP 8.4 jobs; jobs 131844856347, 131847640228, 131844856331",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/Tui/Tests/Style/VectorImageTest.php:137#79e29fe6": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68146 (phcorp:tui-html-css-pr, unmerged) adds Tui/Html and Tui/Style/VectorImage (absent from upstream 8.2); its code reads Dom\\Element::$children, undefined on the PHP 8.4 jobs; jobs 131844856347, 131847640228, 131844856331",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dd_with_accept_header_json_array.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dd_with_multiple_args.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dd_with_named_args.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dd_with_null.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dd_with_single_arg.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_data_collector_with_spl_array.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_accept_header_json_array.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_accept_header_json_multiple_args.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_accept_header_json_string.phpt#208314a1": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_multiple_args.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_named_args.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_null.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_with_single_arg.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "src/Symfony/Component/VarDumper/Tests/Dumper/functions/dump_without_args.phpt#972074b4": {
+  "classification_override": "infra",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: runner glitch: job 100629849874 (run 33749597426, 8.4 high-deps) printed \"Failed loading Zend extension xdebug.so\" in every PHP child, so the phpt output did not match; the run passed on re-run. Same as the 94 #40753d97 entries",
+  "status": "not-flaky"
+ },
+ "vendor/symfony/form/FormView.php:105#8a6007b0": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68991 adds flow layouts to the Twig form themes + FormExtensionFlowLayoutTest; low-deps job 147505938243: vendor form has no reset child (FormView::offsetGet)",
+  "status": "not-flaky"
+ },
+ "vendor/symfony/security-core/Authorization/ExpressionLanguageProvider.php:31#8170f374": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #65821 (current_user()) changes Security/Core ExpressionLanguageProvider and its callers; low-deps vendor security-core lacks the auth_checker variable; jobs 100953491684, 100954811785",
+  "status": "not-flaky"
+ },
+ "vendor/symfony/tui/Html/Element/SelectElement.php:85#a104fd6b": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68146 (phcorp:tui-html-css-pr, unmerged) adds Tui/Html and Tui/Style/VectorImage (absent from upstream 8.2); its code reads Dom\\Element::$children, undefined on the PHP 8.4 jobs; jobs 131844856347, 131847640228, 131844856331",
+  "status": "not-flaky"
+ },
+ "vendor/symfony/tui/Html/Element/TextElement.php:53#a104fd6b": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: PR-caused: #68146 (phcorp:tui-html-css-pr, unmerged) adds Tui/Html and Tui/Style/VectorImage (absent from upstream 8.2); its code reads Dom\\Element::$children, undefined on the PHP 8.4 jobs; jobs 131844856347, 131847640228, 131844856331",
+  "status": "not-flaky"
  }
 }
