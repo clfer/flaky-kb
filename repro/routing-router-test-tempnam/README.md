@@ -28,13 +28,15 @@ mechanism is likely, not proven, for these two jobs.
 Before the fix, 13/13 tests report `mkdir(): File exists`; after it (`git apply --recount -C1`), 13 OK.
 
 ## Fix and verification
-Branch `fix-routing-router-test-tempnam` (35dbca57367), test-only: stable per-file dir
-(`sys_get_temp_dir().'/sf_routing_'.hash('xxh32', __FILE__)`, the #68520 convention), emptied in `setUp()`.
+Branch `fix-routing-router-test-tempnam` (35dbca57367, d14adb19744), test-only: stable per-file dir
+(`sys_get_temp_dir().'/sf_routing_'.hash('xxh32', __FILE__)`, the #68520 convention), emptied in `setUp()`. `setUp()` does not
+create it: the `Router` does when it writes the cache, and only one test needs it (no `@mkdir()` to hide real errors).
 - The cleanup is needed: with a cache file left by an interrupted run, the cache dir test run alone fails without it
   (`load()` never invoked) and passes with it.
 - Mutations of `Router::getGenerator()`: default locale not passed, or cache written without loading the routes: the
   fixed test fails on both. No assertion removed or weakened.
-- Routing suite: 1678 OK (7.4, PHP 8.4). No Routing conflict when merged into 8.1-8.3.
+- Routing suite with the fix (PHP 8.4): 1678 OK on 7.4, 1846 on 8.2, 1947 on 8.3. Not run on Windows.
+- Two independent reviews GREEN, the second on both commits.
 - Same pattern, no failure seen, not changed: `GeneratedConfigTest` (Config, 7.4 only), `ManagerRegistryTest` (Doctrine
   bridge, prefix `sym`).
 
