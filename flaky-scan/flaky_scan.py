@@ -595,12 +595,17 @@ def pr_base(prs, created_at=""):
     return before[-1]["base"] if before else None
 
 
+def own_head(branch):
+    """The run's branch with the `<owner>:` of a PR opened from this repository dropped; a fork's head keeps its owner,
+    so its name is never one of this repo's branches."""
+    own = REPO.split("/")[0] + ":" if REPO else None
+    return branch[len(own):] if own and (branch or "").startswith(own) else branch
+
+
 def out_of_scope(skip, branch, base=None):
     """scan.json out_of_scope_branches: the PR base is listed, or the run's own branch is (a push, or the head of a
     PR opened from this repository, `<owner>:<branch>`). A fork's head never matches: its name is not this repo's."""
-    own = REPO.split("/")[0] + ":" if REPO else None
-    head = branch[len(own):] if own and (branch or "").startswith(own) else branch
-    return (base is not None and base in skip) or head in skip
+    return (base is not None and base in skip) or own_head(branch) in skip
 
 
 def skip_run(args, r):
@@ -1691,6 +1696,29 @@ def write_ledger(args, recs, strict=False, listing=None):
 
 
 # ---------------------------------------------------------------- classify
+BROKEN_RUN_MAX_ENTRIES = 200  # scan.json broken_run_max_entries when the key is absent; 0 turns the filter off
+
+
+def entry_id(r):
+    """The backlog id (`key#sig`) of a failures.jsonl record."""
+    return f"{r['key']}#{r.get('sig') or sig_of(r['kind'], r.get('excerpt', ''))}"
+
+
+def broken_runs(recs, limit, maintained):
+    """{run_id: distinct entries} of the runs broken as a whole (scan.json broken_run_max_entries; 0 = off): more than
+    `limit` distinct entries (key#sig, every kind) failed in the run, and its own branch (own_head) does not match
+    `maintained`, a compiled regex: a break on a maintained branch stays in the backlog. classify leaves the records of
+    these runs out of the backlog; failures.jsonl keeps them."""
+    if not limit:
+        return {}
+    ids, branch = {}, {}
+    for r in recs:
+        ids.setdefault(r["run_id"], set()).add(entry_id(r))
+        branch[r["run_id"]] = r.get("branch") or ""
+    return {rid: len(s) for rid, s in sorted(ids.items())
+            if len(s) > limit and not maintained.search(own_head(branch[rid]) or "")}
+
+
 def mass_reason(free, rules, manual=None):
     """Reason string when every occurrence is part of a commit-wide breakage, else None. An occurrence is part of one
     when its job failed, with the same signature, in >= `mass_failure_min_tests` distinct test methods (data sets
@@ -1996,11 +2024,13 @@ class RunContext:
     _series - length of the run of consecutive failures of this key#sig in this job on this branch
               (0 if shorter than `series_min_runs`), from allruns.jsonl (green runs included);
     _t      - the run's UTC day (epoch of its midnight), from allruns.jsonl created_at else the runs.jsonl date, for
-              the upmerge and recurrence rules; the series order keeps created_at."""
+              the upmerge and recurrence rules; the series order keeps created_at.
+    `neutral`: runs that tell nothing about a key (broken_runs): never a pass that breaks a series."""
 
-    def __init__(self, args, recs, scan):
+    def __init__(self, args, recs, scan, neutral=()):
         import datetime as dt
         self.min_runs = CFG.get("series_min_runs") or 3
+        self.neutral = set(neutral)
         ledger = load_ledger(args)
         allruns = load_allruns(args)
         self.green_after_rerun = {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
@@ -2055,7 +2085,7 @@ class RunContext:
                 passed = concl == "success" and rid not in self.green_after_rerun or (
                     rid in self.ledger and concl != "success" and (
                         not self.unsure_jobs.get(rid) if job is None else job not in self.unsure_jobs.get(rid, set())))
-                n += 1 if passed else 0
+                n += 1 if passed and rid not in self.neutral else 0
                 pre.append(n)
             self._ok[key] = pre
         return self._ok[key]
@@ -2121,19 +2151,24 @@ def cmd_classify(args):
     recs = load_failures(args)
     manual = jload(p(args, "manual.json"), {}) or {}
     git = Git(args.repo) if getattr(args, "repo", None) else None
-    groups = {}
-    for r in recs:
-        sg = r.get("sig") or sig_of(r["kind"], r.get("excerpt", ""))
-        groups.setdefault(f"{r['key']}#{sg}", []).append(r)
     scan = jload(p(args, "scan.json"), {}) or {}
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
-    ctx = RunContext(args, recs, scan)
+    maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
+    limit = int(scan.get("broken_run_max_entries", BROKEN_RUN_MAX_ENTRIES) or 0)
+    broken = broken_runs(recs, limit, maintained)
+    groups, left_out = {}, set()
+    for r in recs:
+        if r["run_id"] in broken:
+            left_out.add(entry_id(r))
+        else:
+            groups.setdefault(entry_id(r), []).append(r)
+    left_out -= set(groups)  # entries that failed in broken runs only
+    ctx = RunContext(args, recs, scan, neutral=broken)
     listed = {rid: r.get("created_at") or "" for rid, r in load_allruns(args).items()}  # not ctx.created: no cache/
     sib = sibling_dir(args)
     sib_manual = (jload(os.path.join(sib, "manual.json"), {}) or {}) if sib else {}
     patterns = SUGGEST_REAL_PATTERNS + [tuple(x) for x in scan.get("suggest_real_patterns") or []]
-    maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     backlog = {}
     for eid in sorted(groups):
         occ = groups[eid]
@@ -2171,7 +2206,7 @@ def cmd_classify(args):
         if kept:
             entry["suggest_check"] = kept
         backlog[eid] = entry
-    orphans = sorted(set(manual) - set(backlog))
+    orphans = sorted(set(manual) - set(backlog) - left_out)
     if orphans:
         print(f"warning: {len(orphans)} manual.json ids have no failures.jsonl record (kept in manual.json): "
               f"{', '.join(orphans[:5])}", file=sys.stderr)
@@ -2179,6 +2214,14 @@ def cmd_classify(args):
     if not keep:
         save_manual(args, backlog)
     jdump(outp(args, "backlog.json"), backlog)
+    runs = {}
+    for r in recs:
+        if r["run_id"] in broken:
+            runs.setdefault(r["run_id"], {"run_id": r["run_id"], "branch": r.get("branch") or "", "event": r.get("event") or "",
+                                          "date": r.get("date") or "", "entries": broken[r["run_id"]]})
+    jdump(outp(args, "broken_runs.json"), {"limit": limit, "entries_left_out": len(left_out),
+                                           "records_left_out": sum(r["run_id"] in broken for r in recs),
+                                           "runs": [runs[rid] for rid in sorted(runs)]})
     if not keep:  # no STAMP for an unsaved manual.json: the next reader classifies again and saves it
         write_stamp(args)
     c = {}
@@ -2186,6 +2229,11 @@ def cmd_classify(args):
         k = e.get("classification_override") or e.get("classification")
         c[k] = c.get(k, 0) + 1
     print(f"backlog: {len(backlog)} entries {dict(sorted(c.items()))}", file=sys.stderr)
+    if broken:
+        kept_ = len(left_out & set(manual))
+        print(f"broken runs: {len(broken)} runs with more than {limit} entries on a branch that is not maintained "
+              f"(scan.json broken_run_max_entries) left out of the backlog: {len(left_out)} entries failed only there"
+              + (f", {kept_} of them in manual.json (kept)" if kept_ else "") + " (out/broken_runs.json)", file=sys.stderr)
     warning = missing_pairs_warning(ctx.missing, scan.get("out_of_scope_branches") or [])
     if warning:
         print(warning, file=sys.stderr)
@@ -2953,6 +3001,11 @@ def cmd_seen(args):
         print(f"run {args.run}: " + (f"in runs.jsonl ({r['branch']} {r['sha']} {r['date']}, "
                                       f"{len(r['parsed_job_ids'])} parsed / {len(r['unattributed_job_ids'])} unattributed jobs)"
                                       if r else "NOT in runs.jsonl (not processed yet)"))
+    broken = {b["run_id"]: b for b in (jload(outp(args, "broken_runs.json"), {}) or {}).get("runs", [])}
+    for rid in [args.run] if args.run else [rid for rid, r in ledger.items() if args.job in (r.get("failed_job_ids") or [])]:
+        if rid in broken:
+            print(f"run {rid}: left out of the backlog, {broken[rid]['entries']} entries failed in it, more than scan.json "
+                  "broken_run_max_entries (out/broken_runs.json)")
     hits = []
     for eid in sorted(backlog):
         e = backlog[eid]
@@ -3330,6 +3383,7 @@ def cause_groups(records, causes, template, type_notes=None, state_dir=""):
 def cmd_candidates(args):
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
+    broken = jload(outp(args, "broken_runs.json"), {}) or {}
     causes = load_causes(args)
     lost = sorted(eid for eid, e in backlog.items() if e.get("cause") and e["cause"] not in causes)
     if lost:
@@ -3436,7 +3490,11 @@ def cmd_candidates(args):
            + (f" Out-of-scope branches (scan.json): {', '.join(skip)}." if skip else "")
            + (f" Not listed, no file: {len(noise)} entries whose test class + signature failed on fewer than {min_br} "
               "branches and never in a run that passed on re-run (scan.json `candidate_min_branches`; on PR runs, "
-              "the PR's own bugs). See ../BACKLOG.md for them." if noise else ""), "",
+              "the PR's own bugs). See ../BACKLOG.md for them." if noise else "")
+           + (f" Left out of the backlog: {len(broken['runs'])} runs broken as a whole, more than {broken['limit']} "
+              "distinct entries failed in each, on a branch that is not maintained (scan.json `broken_run_max_entries`); "
+              f"{broken['entries_left_out']} entries failed only there. See ../broken_runs.json for the runs."
+              if broken.get("runs") else ""), "",
            "| file | test | sig | class | status | branches | occ | last seen | board |", "|---|---|---|---|---|---|---|---|---|"]
     def row(fname, e, cls, branches, occ):
         return (f"| [{fname}]({fname}) | `{md(e['key'].split(chr(92))[-1])}` | {e['sig']} | {cls} | {e.get('status', 'new')} "
@@ -4190,6 +4248,7 @@ def rebuild_diff(src, from_cache=False):
         cmd_parse(ns)
         cmd_classify(ns)
         new = jload(os.path.join(tmp, "out", "backlog.json"), {}) or {}
+        recorded = {entry_id(r) for r in load_failures(ns)}  # broken runs leave some out of the backlog
         files = []
         for name, label in (("failures.jsonl", lambda r: f"job {r['job_id']} {r['key']}#{r['sig']}"),
                             ("runs.jsonl", lambda r: f"run {r['run_id']}")) if from_cache else ():
@@ -4202,7 +4261,7 @@ def rebuild_diff(src, from_cache=False):
     def dump(e):
         return json.dumps(e, indent=1, sort_keys=True, ensure_ascii=False)
     return (files + sorted(i for i in set(old) | set(new) if dump(old.get(i)) != dump(new.get(i)))
-            + [f"manual.json: {i}" for i in sorted(set(manual) - set(new))])
+            + [f"manual.json: {i}" for i in sorted(set(manual) - set(new) - recorded)])
 
 
 def cmd_rebuild_check(args):
@@ -6747,7 +6806,8 @@ def cmd_selftest(args):
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
-                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups())
+                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(),
+                   broken_runs=selftest_broken_runs())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6993,6 +7053,70 @@ def selftest_clear_fix():
             c["'' with another fix field is refused"] = "fixed_by" in next(iter(jload(os.path.join(sd, "manual.json")).values()))
         m = annotate(fixed_by="")
         c["'' removes the fix record and nothing else"] = "fixed_by" not in m and (m["status"], m["notes"]) == ("fixed", "n")
+    return c
+
+
+def selftest_broken_runs():
+    """scan.json broken_run_max_entries: {check: passed}. Limit 2 in repository o/r; one job per run, its keys failed
+    there. Runs 1 (fork head), 5 (fork head named 7.4) and 11 (a series branch) are broken; 2 (push on 7.4) and 4 (own
+    PR head o:7.4) are on maintained branches; 3 holds A again; S fails in 10 to 13, a series across broken run 11."""
+    global REPO
+    import contextlib
+    import io
+    runs = {1: ("x:feat", "ABC"), 2: ("7.4", "DEF"), 3: ("x:feat2", "A"), 4: ("o:7.4", "GHI"), 5: ("x:7.4", "JKL"),
+            10: ("x:s", "S"), 11: ("x:s", "SMN"), 12: ("x:s", "S"), 13: ("x:s", "S")}
+    c, repo, cfg = {}, REPO, dict(CFG)
+    try:
+        with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()) as err:
+            ns = argparse.Namespace(dir=sd, repo=None, kb=os.path.join(sd, "KB.md"), strict=False, full=False)
+            with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f, \
+                    open(os.path.join(sd, "allruns.jsonl"), "w", encoding="utf-8") as fa, \
+                    open(os.path.join(sd, "failures.jsonl"), "w", encoding="utf-8") as ff:
+                for rid, (branch, keys) in runs.items():
+                    row = {"run_id": rid, "branch": branch, "workflow": "u.yml", "sha": f"s{rid}", "date": "2026-11-10",
+                           "conclusion": "failure", "event": "push" if branch == "7.4" else "pull_request"}
+                    f.write(json.dumps(dict(row, failed_job_ids=[rid * 10], parsed_job_ids=[rid * 10])) + "\n")
+                    if branch == "x:s":
+                        fa.write(json.dumps(dict(row, created_at=f"2026-11-10T{rid}:00:00Z", run_attempt=1)) + "\n")
+                    for k in keys:
+                        ff.write(json.dumps(dict(row, job_id=rid * 10, job="Unit", key=f"{k}::t", kind="test",
+                                                 section="failure", excerpt="boom", component=None)) + "\n")
+
+            def classify_with(**scan):
+                jdump(os.path.join(sd, "scan.json"), {"repo": "o/r", **scan})
+                load_repo_config(ns)
+                cmd_classify(ns)
+                bl = jload(os.path.join(sd, "out", "backlog.json"))
+                return {e["key"][0]: e for e in bl.values()}, jload(os.path.join(sd, "out", "broken_runs.json"))
+            b_id = f"B::t#{sig_of('test', 'boom')}"
+            jdump(os.path.join(sd, "manual.json"), {b_id: {"status": "not-flaky", "owner": "t"}})
+            cmd_parse(argparse.Namespace(**{**vars(ns), "full": True, "parse_cache": False}))
+            bl, br = classify_with(broken_run_max_entries=2)
+            c["runs above the limit off maintained branches are broken"] = [r["run_id"] for r in br["runs"]] == [1, 5, 11]
+            c["an entry that failed in broken runs only leaves the backlog"] = not set("BCJKLMN") & set(bl)
+            c["an entry keeps its occurrences outside broken runs"] = [o["run_id"] for o in bl["A"]["occurrences"]] == [3]
+            c["a push on a maintained branch and an own PR head of one stay"] = set("DEFGHI") <= set(bl)
+            c["a broken run is no pass between two failures of a series"] = (
+                bl["S"]["classification"], [o["run_id"] for o in bl["S"]["occurrences"]]) == ("real", [10, 12, 13])
+            c["counts"] = (br["entries_left_out"], br["records_left_out"], br["limit"]) == (7, 9, 2)
+            c["a manual.json id left out is no orphan"] = ("no failures.jsonl record" not in err.getvalue()
+                                                           and rebuild_diff(sd) == [])
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                cmd_seen(argparse.Namespace(dir=sd, run=1, job=None, key=None, excerpt=None, occurrences=0))
+                cmd_seen(argparse.Namespace(dir=sd, run=None, job=50, key=None, excerpt=None, occurrences=0))
+            c["seen names a left-out run, by run and by job"] = (out.getvalue().count("left out of the backlog, 3 entries")
+                                                                 == 2)
+            cmd_candidates(ns)
+            with open(os.path.join(sd, "out", "candidates", "README.md"), encoding="utf-8") as f:
+                c["the candidates README counts them"] = "Left out of the backlog: 3 runs" in f.read()
+            bl, br = classify_with(broken_run_max_entries=0)
+            c["0 turns it off"] = set("BCJKLMN") <= set(bl) and br["runs"] == []
+            bl, br = classify_with()
+            c["absent: the default limit"] = br["limit"] == BROKEN_RUN_MAX_ENTRIES and br["runs"] == []
+    finally:
+        REPO = repo
+        apply_parser_config(cfg)
     return c
 
 
