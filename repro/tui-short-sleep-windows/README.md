@@ -37,6 +37,7 @@ Branch `fix-tui-short-sleep-windows` (8.1), test-only: both sleeps last 50 ms. A
 - `ClockMock` not used: Tui has no `SymfonyExtension` in its `phpunit.xml.dist`, and the clock reads are in `Tui\Loop`, outside the namespaces it mocks by default for these tests.
 - Mutations, each failing the fixed tests as it fails the old ones: draw after `stop()` (#69379 reverted): 4/4 data sets; `stop()` drops the scheduled callbacks (#69383 reverted): LoaderTest; `setIntervalMs()` ignored: LoaderTest.
 - Tui suite: 2410 tests green (PHP 8.4).
+- Independent review: GREEN on ad0f5d830b3 (2026-12-16). Its own model of the timer: 62 and 65 failures in 1000 before the fix, 0 in 1000 after. Not run on Windows.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Failed asserting that true is false.` in Tui `TuiTest::testNothingIsDrawnOnceStopped`
