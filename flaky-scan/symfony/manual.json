@@ -7700,18 +7700,22 @@
   "status": "not-flaky"
  },
  "Symfony\\Component\\Tui\\Tests\\TuiTest::testNothingIsDrawnOnceStopped#c070a267": {
+  "board": "fix-49",
   "cause": "tui-usleep-2ms-vs-1ms-timer",
   "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: data set \"from a scheduled callback\": scheduleInterval(0.001) + usleep(2000) + tick(); callback not yet due on Windows",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: data set \"from a scheduled callback\": scheduleInterval(0.001) + usleep(2000) + tick(); callback not yet due on Windows\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows",
+  "owner": "local fixer-fix-49",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Tui\\Tests\\Widget\\LoaderTest::testAnimationResumesWhenAStoppedTuiStartsAgain#ecfb8bba": {
+  "board": "fix-49",
   "cause": "tui-usleep-2ms-vs-1ms-timer",
   "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows only, interval 1 ms, usleep 2 ms, one tick (LoaderTest.php:233-245)",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows only, interval 1 ms, usleep 2 ms, one tick (LoaderTest.php:233-245)\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows",
+  "owner": "local fixer-fix-49",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\TypeInfo\\Tests\\TypeFactoryTest::testCannotCreateIterableList#048c620e": {
   "board": "fix-18",

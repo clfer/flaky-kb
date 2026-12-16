@@ -429,8 +429,8 @@
    "triage: jobs 152548840310 (8.2), 152672032039 (8.3): LoaderTest.php:245 frame unchanged",
    "triage: jobs 151834787888, 152359217682 (8.3): TuiTest.php:814 isRunning still true, data set \"from a scheduled callback\" (scheduleInterval 0.001 + usleep 2000, TuiTest.php:824-827)"
   ],
-  "fix_idea": "Inject a clock, or loop tick() until due with a bounded deadline instead of one fixed 2 ms sleep",
-  "mechanism": "Tui::tick() compares microtime(true) (Tui.php:284) with timers due 1 ms after scheduling; the tests sleep only usleep(2000) before one tick(). On the Windows x86 runner the sleep and the clock do not line up (timer resolution / start stall shifting the due time), so the timer is not due on that single tick and the frame/stop never happens.",
+  "fix_idea": "fix-49: sleep 50 ms (several clock ticks, below the 80 ms default interval of the loader), still one tick(). repro/tui-short-sleep-windows",
+  "mechanism": "The tests schedule a 1 ms timer (next_run_at from microtime(true), TickScheduler), usleep(2000), then call tick() once. On Windows usleep() can likely end up to one system clock tick (15.6 ms) early (relative waitable timer, php-src win32/time.c), so less than 1 ms passes and the callback is skipped. A stall is excluded: it makes the timer more due.",
   "ticket": "",
   "title": "Tui tests usleep(2 ms) then tick() and expect a 1 ms microtime timer to be due"
  },
