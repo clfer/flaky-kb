@@ -828,8 +828,8 @@
           <ul class="cd-list" data-rows></ul>
         </details>
     </div></template>
-    <template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-occ cd-n" data-slot="failures"><b data-n>—</b><small><span data-one hidden>failure</span><span data-many>failures</span></small></span><span class="cd-sum"><span class="cd-head"><a class="ff-chip" data-slot="board" hidden></a><span class="ff-pill" data-slot="stage" hidden></span><span class="ff-pill" data-slot="type" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="runswrap" hidden><span data-slot="runs"></span> · </span><span data-slot="entries"></span> tests · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="verdictwrap" hidden><h4>Verdict</h4><p data-slot="verdict"></p></div><div data-slot="ticketwrap" hidden><h4>Ticket</h4><p data-slot="ticket"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="ff-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
-    <template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="ff-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="ff-chip" data-slot="where"></span><a class="ff-chip" data-slot="board" hidden></a><a class="ff-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span class="ff-chip" data-slot="suggested" hidden></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
+    <template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-occ cd-n" data-slot="failures"><b data-n>—</b><small><span data-one hidden>failure</span><span data-many>failures</span></small></span><span class="cd-sum"><span class="cd-head"><a class="ff-chip" data-slot="board" hidden></a><span class="ff-pill" data-slot="stage" hidden></span><span class="ff-pill" data-slot="type" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="runswrap" hidden><span data-slot="runs"></span> · </span><span data-slot="brwrap" hidden><span data-slot="branches"></span> · </span><span data-slot="entries"></span> tests · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="verdictwrap" hidden><h4>Verdict</h4><p data-slot="verdict"></p></div><div data-slot="ticketwrap" hidden><h4>Ticket</h4><p data-slot="ticket"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="ff-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
+    <template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="ff-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="ff-chip" data-slot="where"></span><span data-slot="branches" hidden></span><a class="ff-chip" data-slot="board" hidden></a><a class="ff-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span class="ff-chip" data-slot="suggested" hidden></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
   </section>
 
   <section class="ff-tab" data-tab="fixes">
@@ -1449,6 +1449,14 @@
     return n + (g === 'others' ? rm.realsig : 0);
   };
   // A row's or card's repository, its scan directories as the tooltip.
+  // flaky_scan.py board-files: branch_count, the distinct branches of the failures (a PR run's is <owner>:<head branch>)
+  const cdBranches = (el, x) => {
+    const n = Number(x.branch_count) || 0;
+    if (!n) return false;
+    el.hidden = false; el.textContent = `${n} branch${n === 1 ? '' : 'es'}`;
+    el.title = 'Distinct branches the failures came from (a pull request counts as its head branch)';
+    return true;
+  };
   const cdWhere = (el, x, m) => { el.textContent = window.ffRepoLabel(m.repoFor(x)); el.title = 'Scanned in ' + cdDirs(x).join(' + '); };
   // Distinct workflow runs behind a card's failures; `more` when a member row does not list all its failed jobs.
   const cdRuns = (recs) => {
@@ -1480,6 +1488,7 @@
     slot('method').textContent = i < 0 ? t : t.slice(i + 2);
     slot('cls').textContent = i < 0 ? '' : t.slice(0, i);
     cdWhere(slot('where'), r, m);
+    cdBranches(slot('branches'), r);
     cdBoardChip(li.querySelector('[data-slot="board"]'), cdStr(r.board));
     const pr = Number(r.fixed_pr);
     if (pr > 0 && cdOkRepo(r.repo)) {
@@ -1536,6 +1545,7 @@
     slot('entries').textContent = cdStr(c.entries);
     slot('last').textContent = cdStr(c.last_seen);
     cdWhere(slot('where'), c, m);
+    if (cdBranches(slot('branches'), c)) slot('brwrap').hidden = false;
     const runs = cdRuns(members.map(recOf));
     if (runs.n) { slot('runswrap').hidden = false; slot('runs').textContent = runs.more ? `at least ${runs.n} run${runs.n === 1 ? '' : 's'}` : `${runs.n} run${runs.n === 1 ? '' : 's'}`; }
     slot('mech').textContent = cdStr(c.mechanism);

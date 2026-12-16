@@ -3648,11 +3648,12 @@ def merge_across_dirs(files, order, sources):
     return {**out, "groups.json": groups}
 
 
-BOARD_DROPPED = ("branches", "file", "cause", "kind")  # no reader of the board files uses them
+BOARD_DROPPED = ("branches", "file", "cause", "kind")  # no reader of the board files uses them (branch_count stays)
 
 
 def board_row_ids(merged):
-    """The board files' rows as the database documents take them: the fields no reader uses dropped, a card's `id`
+    """The board files' rows as the database documents take them: the fields no reader uses dropped, `branches` kept
+    as its length `branch_count` (the distinct branches of the failures, on a row and on a card), a card's `id`
     renamed `card_id` (a store dataset names each row's `id` after its document), and `_id` (the document name:
     sha1 of dir + US + test + sig for a record, so a record keeps it when it moves between candidates and others; of
     the card id for a card; 16 hex) and `_h` (sha1 of the row without both, sorted compact JSON; 12 hex) added.
@@ -3661,7 +3662,8 @@ def board_row_ids(merged):
     for n in BOARD_FILES:
         rows = []
         for r in merged[n]:
-            r = {k: v for k, v in r.items() if k not in BOARD_DROPPED}
+            r = {**{k: v for k, v in r.items() if k not in BOARD_DROPPED},
+                 **({"branch_count": len(r["branches"])} if "branches" in r else {})}
             if n == "groups.json":
                 r["card_id"] = r.pop("id")
                 key = r["card_id"]
@@ -5438,6 +5440,8 @@ def cmd_selftest(args):
         "card ids get the dir, as card_id": [g["card_id"] for g in bf["groups.json"]] == ["one/fix-1", "two/fix-1"]
                                              and not any("id" in g for g in bf["groups.json"]),
         "unread fields dropped": not any(k in r for rows in bf.values() for r in rows for k in BOARD_DROPPED),
+        "branches kept as their count": [r.get("branch_count") for n in ("candidates.json", "groups.json", "others.json")
+                                         for r in bf[n]] == [1, 1, 1, 1, None, None, None, None],
         "_id of a record: dir, test and sig": bf["candidates.json"][0]["_id"]
                                               == hashlib.sha1("one\x1fone::t\x1fs".encode()).hexdigest()[:16],
         "_id of a card: its card id": bf["groups.json"][0]["_id"] == hashlib.sha1(b"one/fix-1").hexdigest()[:16],
