@@ -1,0 +1,58 @@
+[
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallableTest::testValidCode@badArray",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallableTest::testValidCode@badArray",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallMapTest::testEntry@phar::current: {\"0\":\"mixed\"}",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallMapTest::testEntry@phar::current: {\"0\":\"mixed\"}",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallMapTest::testNumber@3",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallMapTest::testNumber@3",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallMapTest::testNoData",
+  "kind": "test",
+  "section": "failure"
+ },
+ {
+  "component": null,
+  "excerpt": "Failed asserting that false is true.",
+  "key": "Acme\\Tests\\CallMapTest::testEntry@a name with spaces",
+  "kind": "test",
+  "section": "failure"
+ }
+]

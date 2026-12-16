@@ -16,6 +16,7 @@
  "maker-infra-not-ci-error": "selftest/configs/maker-bundle",
  "maker-nested": "selftest/configs/maker-bundle",
  "maker-skipped": "selftest/configs/maker-bundle",
+ "phpunit-data-set": "selftest/configs/maker-bundle",
  "phpunit-notice": "selftest/configs/generic",
  "phpunit-subject-kind": "selftest/configs/symfony",
  "phpunit-symfony": "selftest/configs/symfony",

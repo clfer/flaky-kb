@@ -1,0 +1,28 @@
+There were 8 failures:
+
+1) Acme\Tests\CallableTest::testValidCode with data set "badArray" ('<?php $a = 1;', 'x')
+Failed asserting that false is true.
+
+2) Acme\Tests\CallableTest::testValidCode@badArray with data ('<?php $a = 1;', 'x')
+Failed asserting that false is true.
+
+3) Acme\Tests\CallMapTest::testEntry with data set "phar::current: {"0":"mixed"}" ('phar::current')
+Failed asserting that false is true.
+
+4) Acme\Tests\CallMapTest::testEntry@phar::current: {"0":"mixed"} with data ('phar::current')
+Failed asserting that false is true.
+
+5) Acme\Tests\CallMapTest::testNumber with data set #3 (1, 2)
+Failed asserting that false is true.
+
+6) Acme\Tests\CallMapTest::testNumber#3 with data (1, 2)
+Failed asserting that false is true.
+
+7) Acme\Tests\CallMapTest::testNoData
+Failed asserting that false is true.
+
+8) Acme\Tests\CallMapTest::testEntry@a name with spaces
+Failed asserting that false is true.
+
+FAILURES!
+Tests: 8, Assertions: 8, Failures: 8.
