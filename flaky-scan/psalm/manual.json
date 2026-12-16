@@ -8401,7 +8401,20 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#3f0793ed": {
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#13b4d69a": {
+  "links": [
+   {
+    "date": "2026-10-29",
+    "matched": "testAlter",
+    "number": 12613,
+    "pr": true,
+    "state": "closed",
+    "title": "Let a Psalm process of the end-to-end tests run for 300 seconds"
+   }
+  ],
+  "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#18b2a7ce": {
   "classification_override": "real",
   "links": [
    {
@@ -8414,12 +8427,17 @@
    }
   ],
   "links_searched": "2026-12-12",
-  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/Windows): 59924cb5 (danog:unused-functions-dead-code) and 7 more commits",
+  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/Windows): 6983d22d (master)",
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#b0d837ee": {
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#40485fa7": {
   "classification_override": "real",
+  "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#48f71fbc": {
   "links": [
    {
     "date": "2026-10-29",
@@ -8430,10 +8448,7 @@
     "title": "Let a Psalm process of the end-to-end tests run for 300 seconds"
    }
   ],
-  "links_searched": "2026-12-12",
-  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/Windows): 59924cb5 (danog:unused-functions-dead-code) and 7 more commits",
-  "owner": "psalm-triage",
-  "status": "not-flaky"
+  "links_searched": "2026-12-12"
  },
  "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#d829c765": {
   "cause": "windows-e2e-process-timeout",
@@ -8459,12 +8474,6 @@
   "notes": "60 s ProcessTimedOutException, Windows; 300 s since the fix",
   "owner": "psalm-triage",
   "status": "fixed"
- },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testAlter#edaa959c": {
-  "classification_override": "real",
-  "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
-  "owner": "psalm-triage",
-  "status": "not-flaky"
  },
  "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testEmptyComposerJsonIsAValidProject#b018038b": {
   "classification_override": "real",
@@ -8497,7 +8506,7 @@
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testInit#edaa959c": {
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testInit#40485fa7": {
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
   "owner": "psalm-triage",
@@ -8635,43 +8644,35 @@
   "owner": "psalm-triage",
   "status": "fixed"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalmSetBaselineWithoutArgumentWritesUseBaselineFile#b0d837ee": {
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalmSetBaselineWithoutArgumentWritesUseBaselineFile#6b1ad504": {
   "classification_override": "real",
   "links_searched": "2026-12-12",
   "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalmWithNoProgressDoesNotProduceOutputOnStderr#3f0793ed": {
-  "classification_override": "real",
-  "links_searched": "2026-12-12",
-  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/Windows): 59924cb5 (danog:unused-functions-dead-code) and 6 more commits",
-  "owner": "psalm-triage",
-  "status": "not-flaky"
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalmWithNoProgressDoesNotProduceOutputOnStderr#13b4d69a": {
+  "links_searched": "2026-12-12"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalmWithNoProgressDoesNotProduceOutputOnStderr#edaa959c": {
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalmWithNoProgressDoesNotProduceOutputOnStderr#40485fa7": {
   "classification_override": "real",
   "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalter#3f0793ed": {
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalter#13b4d69a": {
+  "links_searched": "2026-12-12"
+ },
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalter#40485fa7": {
   "classification_override": "real",
-  "links_searched": "2026-12-12",
-  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/Windows): 59924cb5 (danog:unused-functions-dead-code) and 6 more commits",
+  "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalter#8d009f92": {
+ "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalter#b8d9fe84": {
   "classification_override": "real",
   "links_searched": "2026-12-12",
   "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/Windows): 6983d22d (master)",
-  "owner": "psalm-triage",
-  "status": "not-flaky"
- },
- "Psalm\\Tests\\EndToEnd\\PsalmEndToEndTest::testPsalter#edaa959c": {
-  "classification_override": "real",
-  "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
@@ -8996,7 +8997,7 @@
  "Psalm\\Tests\\EndToEnd\\PsalterEndToEndTest::testAMissingRootDirectoryIsShownAsGiven@psalter with an absolute path#9388e36c": {
   "links_searched": "2026-12-12"
  },
- "Psalm\\Tests\\EndToEnd\\PsalterEndToEndTest::testPsalterFixesTheIssuesAPluginDeclares#9b2ba1f7": {
+ "Psalm\\Tests\\EndToEnd\\PsalterEndToEndTest::testPsalterFixesTheIssuesAPluginDeclares#84f19168": {
   "classification_override": "real",
   "links_searched": "2026-12-12",
   "notes": "PHP 8.6 segfault (exit 139) after fork, again on re-run and on later commits; fixed by the StreamSelectDriver change, vimeo/psalm#14238",
@@ -9047,7 +9048,7 @@
   ],
   "links_searched": "2026-12-12"
  },
- "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#b0d837ee": {
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#2d57735b": {
   "classification_override": "real",
   "links": [
    {
@@ -9076,7 +9077,250 @@
    }
   ],
   "links_searched": "2026-12-12",
-  "notes": "[B] no PHP version passes it on these commits, and the case fails in 3 or more jobs of another commit or under another signature: f0e0e1b9 (alies-dev:feat/php85-deprecated-functions) and 14 more commits",
+  "notes": "[B] no PHP version passes it on these commits, and the case fails in 3 or more jobs of another commit or under another signature: 51c7ec62 (danog:webmozart-assert-plugin) and 1 more commits",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#371d7550": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 15672,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix master CI: give the SuicidalAutoloader fixture its own composer.json"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 11835,
+    "pr": true,
+    "state": "closed",
+    "title": "[6.x] fix tests: whitelist `Override` in SuicidalAutoloader fixture"
+   },
+   {
+    "date": "2020-11-16",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 4578,
+    "pr": false,
+    "state": "closed",
+    "title": "Unit tests fail with ext-ds enabled"
+   }
+  ],
+  "links_searched": "2026-12-12",
+  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 9e588602 (danog:ci-balance-test-split)",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#3b443acd": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 15672,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix master CI: give the SuicidalAutoloader fixture its own composer.json"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 11835,
+    "pr": true,
+    "state": "closed",
+    "title": "[6.x] fix tests: whitelist `Override` in SuicidalAutoloader fixture"
+   },
+   {
+    "date": "2020-11-16",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 4578,
+    "pr": false,
+    "state": "closed",
+    "title": "Unit tests fail with ext-ds enabled"
+   }
+  ],
+  "links_searched": "2026-12-12",
+  "notes": "[B] no PHP version passes it on these commits, and the case fails in 3 or more jobs of another commit or under another signature: f0e0e1b9 (alies-dev:feat/php85-deprecated-functions)",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#6b1ad504": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 15672,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix master CI: give the SuicidalAutoloader fixture its own composer.json"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 11835,
+    "pr": true,
+    "state": "closed",
+    "title": "[6.x] fix tests: whitelist `Override` in SuicidalAutoloader fixture"
+   },
+   {
+    "date": "2020-11-16",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 4578,
+    "pr": false,
+    "state": "closed",
+    "title": "Unit tests fail with ext-ds enabled"
+   }
+  ],
+  "links_searched": "2026-12-12",
+  "notes": "[A] the same case fails in at least 7 jobs of every failing commit (PHP 8.1/PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): e50a81a7 (danog:taint-conditional-sink)",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#9695011f": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 15672,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix master CI: give the SuicidalAutoloader fixture its own composer.json"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 11835,
+    "pr": true,
+    "state": "closed",
+    "title": "[6.x] fix tests: whitelist `Override` in SuicidalAutoloader fixture"
+   },
+   {
+    "date": "2020-11-16",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 4578,
+    "pr": false,
+    "state": "closed",
+    "title": "Unit tests fail with ext-ds enabled"
+   }
+  ],
+  "links_searched": "2026-12-12",
+  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): c31e757e (master) and 6 more commits",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#a5555367": {
+  "classification_override": "real",
+  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 09ff9452 (danog:webmozart-assert-plugin)",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#b33e5b21": {
+  "classification_override": "real",
+  "notes": "[hand] the branch breaks the case (message read, one job left after cancellations or one PHP version): f0e0e1b9 (alies-dev:feat/php85-deprecated-functions) and 1 more commits; green after: 1b0f1c625b fix(scan): don't autoload extension classes named by internal stubs | b8c8ee9220 fix(stubs): deprecate DateTimeInterface::__wakeup on PHP 8.5",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#b54ed8b4": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 15672,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix master CI: give the SuicidalAutoloader fixture its own composer.json"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 11835,
+    "pr": true,
+    "state": "closed",
+    "title": "[6.x] fix tests: whitelist `Override` in SuicidalAutoloader fixture"
+   },
+   {
+    "date": "2020-11-16",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 4578,
+    "pr": false,
+    "state": "closed",
+    "title": "Unit tests fail with ext-ds enabled"
+   }
+  ],
+  "links_searched": "2026-12-12",
+  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): d42e0be1 (danog:extension-sinks-without-extension)",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#d2ec90bd": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 15672,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix master CI: give the SuicidalAutoloader fixture its own composer.json"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 11835,
+    "pr": true,
+    "state": "closed",
+    "title": "[6.x] fix tests: whitelist `Override` in SuicidalAutoloader fixture"
+   },
+   {
+    "date": "2020-11-16",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 4578,
+    "pr": false,
+    "state": "closed",
+    "title": "Unit tests fail with ext-ds enabled"
+   }
+  ],
+  "links_searched": "2026-12-12",
+  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 7ce8be45 (orklah:array-sum-operands)",
+  "owner": "psalm-triage",
+  "status": "not-flaky"
+ },
+ "Psalm\\Tests\\EndToEnd\\SuicidalAutoloaderTest::testSucceedsWithEmptyFile#e3125476": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2026-12-04",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 15672,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix master CI: give the SuicidalAutoloader fixture its own composer.json"
+   },
+   {
+    "date": "2026-05-06",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 11835,
+    "pr": true,
+    "state": "closed",
+    "title": "[6.x] fix tests: whitelist `Override` in SuicidalAutoloader fixture"
+   },
+   {
+    "date": "2020-11-16",
+    "matched": "testSucceedsWithEmptyFile",
+    "number": 4578,
+    "pr": false,
+    "state": "closed",
+    "title": "Unit tests fail with ext-ds enabled"
+   }
+  ],
+  "links_searched": "2026-12-12",
+  "notes": "[A] the same case fails in at least 6 jobs of every failing commit (PHP 8.2/PHP 8.3/PHP 8.4/PHP 8.5/PHP 8.6/Windows): 09ff9452 (danog:webmozart-assert-plugin)",
   "owner": "psalm-triage",
   "status": "not-flaky"
  },
