@@ -50,5 +50,35 @@
   "fix_idea": "Have the TLS fixture signal readiness only after it is accepting (listen/stream_socket_server done) and give the client connect/handshake a generous timeout (only READ_TIMEOUT 0.2 should be short).",
   "mechanism": "testReadsStreamedChunkedTlsBodyAsItArrives starts tests/Handler/tls-http-server.php via proc_open, and on a loaded runner the SSL handshake (fopen) times out before the server serves.",
   "title": "StreamHandlerTest TLS chunked test: handshake timed out against forked TLS server"
+ },
+ "guzzle-windows-node-server-start": {
+  "actionable": "yes",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "start timeout lives in the repo test bootstrap / ci.yml; a longer wait or warm-up step removes it",
+  "board": "",
+  "evidence": [
+   "job 148819631662 l.353-356 (stop-reusing-connections-after-early-success-7.18, 2026-12-10)",
+   "19 jobs over 17 runs, Windows only, many branches incl. 7.17, 8.6, 9.0"
+  ],
+  "fix_idea": "longer or retried Server::wait on Windows, or start/warm node before phpunit in ci.yml",
+  "mechanism": "tests/bootstrap.php:12 starts the node test server and Server::wait() gives up (\"Unable to contact node.js server\") on slow Windows runners, so PHPUnit dies in bootstrap",
+  "ticket": "",
+  "title": "guzzle Windows CI: node.js test server not up when tests/bootstrap.php calls Server::start()"
+ },
+ "guzzle-windows-php-dll-init-failed": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "runner/setup-php DLL init failure, nothing in the repo config triggers it",
+  "board": "",
+  "evidence": [
+   "job 151877174969: step \"Run vendor/bin/phpunit.bat\" then ##[error]Process completed with exit code -1073741502",
+   "6 runs on 6 branches, one Windows job each (8.0-8.4)"
+  ],
+  "fix_idea": "none in the repo; report to setup-php/runner-images if it grows",
+  "mechanism": "the phpunit.bat step exits -1073741502 (0xC0000142) before any PHPUnit output: a DLL of the setup-php build fails to initialise on the runner",
+  "ticket": "",
+  "title": "Windows runner: php.exe dies at startup with STATUS_DLL_INIT_FAILED"
  }
 }

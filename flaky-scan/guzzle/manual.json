@@ -30,7 +30,10 @@
   "notes": "2026-12-09: triage 2026-12-09: Build lowest version on expect-417-replay-7.17: lowest guzzlehttp/psr7 Utils::caselessContains() has a string-only signature, CurlFactory.php:485 passes null -> TypeError instead of InvalidArgumentException; push and pull_request runs of the same sha fail identically, dependency-floor incompatibility of the PR code"
  },
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testCloseFromPrematureRemovalCallbackDefersClose#6423a604": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: only failure is on PR #4181 (closed, \"Fail CurlMultiHandler transfers in flight when a throwable interrupts them\"), which changes src/Handler/CurlMultiHandler.php and this test file; timeout at CurlMultiHandlerTest.php:3287 in run 48597614942 job 149334543574 (Build lowest version)",
+  "status": "not-flaky"
  },
  "GuzzleHttp\\Tests\\Handler\\CurlMultiHandlerTest::testDelayedRequestAttachesBeforeSiblingSelectTimeoutWhenTicking#2c6c484c": {
   "classification_override": "flaky",
@@ -154,5 +157,17 @@
  "GuzzleHttp\\Tests\\PoolTest::testPoolHandlesInvalidResponseStatusAsResponseLessRejection#33c7e0b7": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: PHP 8.6 nightly deprecation (\"is\" as class name) turned into exception on min-psr7 branch; both runs Build 8.6 on 556a866845/dc1e730aaa, dependency/PHP nightly change."
+ },
+ "INFRA PHPUnit bootstrap script crash (branch-local breakage, not CI infra: see SCAN)#5e03a58d": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: 118/137 jobs are utils-deprecations-8.4 only (bootstrap \"Error:\", undefined Psr7\\Message::modifyRequest() with old psr7, SCAN-2026-12-04 l.26), branch-local; the other 19 jobs are the same jobs as the node.js test-server entry (RuntimeException Unable to contact node.js server), counted under that card",
+  "status": "not-flaky"
+ },
+ "INFRA Windows php process died at startup (exit -1073741502, STATUS_DLL_INIT_FAILED)#5e03a58d": {
+  "cause": "guzzle-windows-php-dll-init-failed",
+  "status": "triaged"
+ },
+ "INFRA test server: node.js test server not reachable at bootstrap (Windows)#5e03a58d": {
+  "cause": "guzzle-windows-node-server-start",
+  "status": "triaged"
  }
 }
