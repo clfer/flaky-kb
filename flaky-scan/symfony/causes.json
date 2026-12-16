@@ -41,6 +41,20 @@
   "mechanism": "The test assumes the cache file and its .meta share one mtime second; when write() straddles a second boundary on a slow Windows runner the meta is later, so isFresh() is true (the mirror image of fix-40; siblings fixed with #[Group('time-sensitive')] by b6f12f03db / 52ae1de7ff, this test still has no group).",
   "title": "ResourceCheckerConfigCacheTest::testIsNotFreshWhenResourceIsModifiedInSameSecondAfterBeingLoaded: meta lands a second after the cache file"
  },
+ "console-streamoutput-win-child-deadline": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "job 148989877936 (7.4 b87f4340, x86 minimal-exts lowest-php, PHP 8.2.0): StreamOutputTest.php:113 assertFalse(running) failed; later 7.4 Windows runs green"
+  ],
+  "fix_idea": "assert on the child exit only (proc_close with a longer bound) or make the fixture exit on the first failed/zero write",
+  "mechanism": "the test starts a php child that writes 1 MB to a pipe whose reader is closed, then polls proc_get_status for 10 s of real time; on a loaded Windows x86 lowest-php runner the child (php start + autoload + write/stream_select loop) was still running at the deadline",
+  "ticket": "",
+  "title": "StreamOutputTest::testDoWriteGivesUp... waits 10 s of wall clock for a php child on Windows x86"
+ },
  "console-symfonystyle-memory-exact": {
   "board": "",
   "evidence": [
@@ -61,6 +75,21 @@
   "fix_idea": "Give the test a frozen clock (#[Group('time-sensitive')] and ClockMock::register(ProgressBar::class)) or build the bar with minSecondsBetweenRedraws set high so that intermediate frames can never be drawn.",
   "mechanism": "The expected output has only the 0/10 and 10/10 frames because ProgressBar skips intermediate redraws closer than minSecondsBetweenRedraws (1/25 s, ProgressBar.php:436) from the last write; a stall of 40 ms or more between the first display and step 1 on a slow Windows runner draws an extra '1/10 10%' frame.",
   "title": "SymfonyStyleTest::testOutputProgressIterate: progress bar redraw throttle is wall-clock (40 ms)"
+ },
+ "deps-job-sibling-split-lag": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "job 114841263320 (8.2 0fb88c43, low-deps): FrameworkBundle block locks symfony/scheduler 8.2.x-dev 65868d8 (09:15Z), which lacks the kernel.test_state tag that #66843 (merged 13:43Z, split 940b91875d) added to cache.scheduler; SchedulerTest.php:130 got 0 items",
+   "job 128184631395 (8.1 4ba61fea, high-deps): PropertyInfo block installs symfony/type-info 8.2.x-dev 66ef161; the 8.1 merge-up 4ba61fea changed TypeInfo/TypeContext/TypeContextFactory.php, which 8.2 did not have yet; PhpStanExtractorTest.php:533 resolved Dummy to DummyInAnotherNamespace"
+  ],
+  "fix_idea": "none in the tests; the only lever is CI (path-repo the siblings in deps jobs, or skip them for a few minutes after a merge)",
+  "mechanism": "a deps job installs the other symfony/* packages as X.Y.x-dev from the split repositories; in the minutes after a merge (or before a merge-up reaches the newest branch) the split lacks the sibling change the new test relies on, so the test runs against old code once and passes on later runs",
+  "ticket": "",
+  "title": "low/high-deps jobs install sibling components from the subtree split, which lags a cross-component merge"
  },
  "httpclient-amp-backpressure-release-idle": {
   "board": "",
@@ -308,6 +337,21 @@
   "mechanism": "DummyBatchHandler()/SecondDummyBatchHandler/createCoordinatedBatchHandler use the default idle timeout (1 s) on the real clock; across a second boundary flush(false) acknowledges early, and the unacked Acknowledger left by the failed test throws in __destruct during testGcCollectCyclesIsCalledOnIdleWorker",
   "title": "WorkerTest batch handlers keep BatchHandlerTrait default 1 s idle timeout, compared in whole real seconds"
  },
+ "mime-pgp-gpg-corrupted-protection": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "triage: job 151740459021 (8.3, 12-14) testBccRecipientKeyIdIsHiddenByDefault, PgpTestingProcess.php:105 via :82",
+   "triage: job 152593200634 (8.2, 12-15) testPgpProcessCanEncryptCorrectly, same gpg stderr"
+  ],
+  "fix_idea": "Kill/await gpg-agent per home (gpgconf --kill), or retry decrypt once on Corrupted protection",
+  "mechanism": "PgpTestingProcess::decrypt() imports the passphrase-protected test key into a fresh GNUPGHOME and decrypts with --pinentry-mode loopback; intermittently gpg-agent reports \"public key decryption failed: Corrupted protection\" (exit 2) on Linux unit jobs, different tests and branches, same signature. Unconfirmed: agent startup/import race in the temporary home.",
+  "ticket": "",
+  "title": "PgpEncrypterTest: gpg --decrypt fails \"Corrupted protection\" on the test secret key"
+ },
  "process-idle-timeout-startup-stall": {
   "board": "",
   "evidence": [
@@ -374,6 +418,21 @@
   "mechanism": "Same as the Lock normalizer test: getRemainingLifetime() of the key and its copy read the real clock apart, delta 0.001",
   "title": "SemaphoreKeyNormalizerTest compares two real-clock lifetimes within 1 ms"
  },
+ "tui-usleep-2ms-vs-1ms-timer": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "triage: jobs 152548840310 (8.2), 152672032039 (8.3): LoaderTest.php:245 frame unchanged",
+   "triage: jobs 151834787888, 152359217682 (8.3): TuiTest.php:814 isRunning still true, data set \"from a scheduled callback\" (scheduleInterval 0.001 + usleep 2000, TuiTest.php:824-827)"
+  ],
+  "fix_idea": "Inject a clock, or loop tick() until due with a bounded deadline instead of one fixed 2 ms sleep",
+  "mechanism": "Tui::tick() compares microtime(true) (Tui.php:284) with timers due 1 ms after scheduling; the tests sleep only usleep(2000) before one tick(). On the Windows x86 runner the sleep and the clock do not line up (timer resolution / start stall shifting the due time), so the timer is not due on that single tick and the frame/stop never happens.",
+  "ticket": "",
+  "title": "Tui tests usleep(2 ms) then tick() and expect a 1 ms microtime timer to be due"
+ },
  "weblink-parse-time-ratio": {
   "board": "fix-46",
   "evidence": [
@@ -385,5 +444,49 @@
   "mechanism": "Best-of-3 hrtime of a 16x larger input must be under 64x the small one; runner noise on the tiny input makes it miss by 1-5% (HttpHeaderParserTest and JsonLinksetParserTest have the same pattern)",
   "ticket": "",
   "title": "WebLink testParseTimeGrowsLinearly compares wall-clock times with a tight ratio"
+ },
+ "win-x86-php820-opcache-corruption": {
+  "actionable": "yes",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "a symfony CI config change removes it: #68270 disabled opcache CLI in windows.yml (2026-11-19); no hit since",
+  "board": "",
+  "evidence": [
+   "jobs 104271259082, 108798202011, 111400221025, 112700194066, 121182675156, 125237193772 (7.4, x86 / all extensions / lowest-php), all before #68270",
+   "#68270 c912ac79ff 2026-11-19 removes opcache.enable_cli=1 from .github/workflows/windows.yml"
+  ],
+  "fix_idea": "",
+  "mechanism": "with opcache.enable_cli=1 on PHP 8.2.0 x86, class declarations fail with empty parent names or multi-GB allocations at the class line; random file per run",
+  "ticket": "",
+  "title": "Windows x86 all-extensions lowest-php (PHP 8.2.0): opcache CLI corrupts the class table"
+ },
+ "windows-external-tls-verify-failed": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "TLS certificate verification fails for every network test of one Windows x86 job: runner trust store or network, not repo config",
+  "board": "",
+  "evidence": [
+   "triage: job 151581989914 (7.4, ba4bf58cb6, 12-14): HttpClientTraitTest.php:202 fopen(): SSL operation failed, error:0A000086 certificate verify failed; Amp TlsException in the same log"
+  ],
+  "fix_idea": "CA bundle on the Windows image, or exclude the network group on Windows",
+  "mechanism": "Tests in #[Group(\"network\")] fetch https://github.githubassets.com/... with fopen/HttpClient; on the Windows x86 all-extensions job OpenSSL failed \"certificate verify failed\" for every TLS connection in that job (Amp TlsException too), so fopen returns false and the multipart body becomes garbage",
+  "ticket": "",
+  "title": "Windows runner: TLS certificate verify failed on external HTTPS fetches (network-group tests)"
+ },
+ "windows-tempfile-held-after-create": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "triage: job 116410400186, 115283878694 (8.2): ProcessTest.php:184 unlink(...\\Temp\\sf_*.tmp): Resource temporarily unavailable",
+   "triage: job 115284636312 (8.2): RouterTest.php:36 mkdir(): File exists after tempnam+unlink (RouterTest.php:34-36)"
+  ],
+  "fix_idea": "Use a fresh unique dir name (uniqid) instead of tempnam+unlink+mkdir; retry unlink briefly on Windows",
+  "mechanism": "Tests create a temp file (tempnam or child touch()) and immediately unlink it or reuse its path. On the Windows runner another handle (scanner/indexer) is still open on the fresh file: unlink() fails with \"Resource temporarily unavailable\" or the delete is pending and mkdir() on the same path gets \"File exists\".",
+  "ticket": "",
+  "title": "Windows: a temp file just created by tempnam()/a child is still held open, so unlink() fails or the path survives"
  }
 }
