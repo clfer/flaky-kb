@@ -2518,9 +2518,10 @@ def cmd_extract(args):
         if os.path.exists(dest) and not args.refresh:
             with open(dest, encoding="utf-8") as f:
                 old = f.read()
-            # the log is read again only when it changed after the extract; the bytes still come from the log alone
+            # the log is read again only when it changed after the extract; the bytes still come from the log alone.
+            # Same time = read again: file times move by steps of some ms, so the log may have been replaced since
             if (old.split("\n", 1)[0].endswith(f"extract v{EXTRACT_VERSION})")
-                    and os.path.getmtime(log_file(args, job["id"])) <= os.path.getmtime(dest)):
+                    and os.stat(log_file(args, job["id"])).st_mtime_ns < os.stat(dest).st_mtime_ns):
                 kept += 1
                 continue
         text = extract_text(raw_log_lines(args, job["id"]),
@@ -6662,9 +6663,12 @@ def cmd_selftest(args):
         xt["a file of an older version is rewritten"] = open(path, encoding="utf-8").read() == first
         with open(path, "a", encoding="utf-8") as f:
             f.write("kept\n")
+        os.utime(log_file(en, 70), (0, 0))  # times set by hand: two writes within one clock step get the same one
         cmd_extract(en)
         xt["a current file is kept without --refresh"] = open(path, encoding="utf-8").read().endswith("kept\n")
         save_job(en, 7, 70, "Unit", "\n".join(log + ["one more line"]) + "\n", full=True)
+        os.utime(log_file(en, 70), (1, 1))
+        os.utime(path, (1, 1))  # replaced within the clock step of the extract
         cmd_extract(en)
         xt["a file whose log was replaced is rewritten"] = open(path, encoding="utf-8").read() == extract_text(
             log + ["one more line"], "# job 70 run 7 Unit")
@@ -6675,6 +6679,7 @@ def cmd_selftest(args):
         cmd_extract(en)
         xt["a log replaced with the same line count rewrites its extract"] = (
             open(path, encoding="utf-8").read() == extract_text(same_len, "# job 70 run 7 Unit"))
+        os.utime(log_file(en, 70), (0, 0))
         reads, real_raw = [], raw_log_lines
         try:
             globals()["raw_log_lines"] = lambda a, j: reads.append(j) or real_raw(a, j)
