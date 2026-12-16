@@ -1,11 +1,33 @@
 {
  "FATAL Declaration of Orchestra\\Testbench\\Exceptions\\Handler::report(Throwable $e, arra#b4144cbe": {
   "classification_override": "real",
-  "notes": "2026-12-09: triage 2026-12-09: master broken by Orchestra Testbench Handler::report signature vs framework: 7 consecutive failing master runs 2026-09-24/25 (36045680072..36174367329), green again 2026-09-27; dependency/code incompatibility, not a flake."
+  "notes": "2026-12-09: triage 2026-12-09: master broken by Orchestra Testbench Handler::report signature vs framework: 7 consecutive failing master runs 2026-09-24/25 (36045680072..36174367329), green again 2026-09-27; dependency/code incompatibility, not a flake.\n2026-12-16: re-scan triage 2026-12-15: master 2026-09-24..25, 7 consecutive commits: framework added ?string $level to Handler::report() and orchestra/testbench Handler did not match yet; dependency break (SCAN-2026-12-04 item 5, SCAN-2026-12-09)",
+  "status": "not-flaky"
  },
  "FATAL Premature end of PHP process when running Illuminate\\Tests\\Container\\ContextualA#076c14ee": {
   "classification_override": "real",
-  "notes": "2026-12-09: triage 2026-12-09: PHP 8.5 fatal 'A never-returning method must not return' in jasonmccreary/double ClassGenerator (ContextualAttributeBindingTest:250), deterministic on both master commits dd89c801a4/048ab3ffac; fixed next day by e3461bb24f (composer.json double ^1.1.1)."
+  "notes": "2026-12-09: triage 2026-12-09: PHP 8.5 fatal 'A never-returning method must not return' in jasonmccreary/double ClassGenerator (ContextualAttributeBindingTest:250), deterministic on both master commits dd89c801a4/048ab3ffac; fixed next day by e3461bb24f (composer.json double ^1.1.1).\n2026-12-16: re-scan triage 2026-12-15: 2 consecutive master commits (dd89c801a4, 048ab3ffac) on 2026-11-07, prefer-lowest jobs only (PHP 8.4 and 8.5 Windows), in the same window as the master breakage fixed by e3461bb24f (SCAN-2026-12-09: WorkCommandTest paused sigs, jasonmccreary/double fatal); no repeat in 38 days",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Illuminate\\Tests\\Foundation\\Testing\\Co#9d4c1f5c": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: process-isolated tests died from the same Testbench Handler::report() Declaration fatal (job 108201266001 log l.742-743: PHP Fatal error Declaration of Orchestra\\Testbench\\Exceptions\\Handler::report then Premature end ... EloquentPrunableTest); master 2026-09-24..25 only",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Illuminate\\Tests\\Integration\\Cache\\Mem#4f33d17a": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: process-isolated tests died from the same Testbench Handler::report() Declaration fatal (job 108201266001 log l.742-743: PHP Fatal error Declaration of Orchestra\\Testbench\\Exceptions\\Handler::report then Premature end ... EloquentPrunableTest); master 2026-09-24..25 only",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Illuminate\\Tests\\Integration\\Database\\#55a290e3": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: process-isolated tests died from the same Testbench Handler::report() Declaration fatal (job 108201266001 log l.742-743: PHP Fatal error Declaration of Orchestra\\Testbench\\Exceptions\\Handler::report then Premature end ... EloquentPrunableTest); master 2026-09-24..25 only",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Illuminate\\Tests\\Integration\\Queue\\Deb#7a61a51e": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: process-isolated tests died from the same Testbench Handler::report() Declaration fatal (job 108201266001 log l.742-743: PHP Fatal error Declaration of Orchestra\\Testbench\\Exceptions\\Handler::report then Premature end ... EloquentPrunableTest); master 2026-09-24..25 only",
+  "status": "not-flaky"
+ },
+ "FATAL Premature end of PHP process when running Illuminate\\Tests\\Integration\\Queue\\Del#6c9848e1": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: process-isolated tests died from the same Testbench Handler::report() Declaration fatal (job 108201266001 log l.742-743: PHP Fatal error Declaration of Orchestra\\Testbench\\Exceptions\\Handler::report then Premature end ... EloquentPrunableTest); master 2026-09-24..25 only",
+  "status": "not-flaky"
  },
  "Illuminate\\Tests\\Cache\\CacheDynamoDbStoreTest::testTouchMethodCorrectlyCallsDynamoDb#ff17c858": {
   "cause": "laravel-dynamodb-touch-two-clock-reads",
