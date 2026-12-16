@@ -174,8 +174,13 @@ REAL_PATTERNS = [
 FLAKY_PATTERNS = [
     (r"Idle timeout reached|timed out|Timeout src|Maximum execution time", "timeout"),
     (r"localhost:\d+|127\.0\.0\.1:\d+|Connection refused|Could not connect|Address already in use", "network/port"),
-    (r"Could not (set up|count|send|get|ack|reject)", "external service / transport race"),
-    (r"filemtime|touch\(|is not fresh|false is true", "filesystem timing"),
+    # what could not be reached is named: "Could not get class storage for X" is the application's own error
+    (r"Could not (?:set up|count|send|get|ack|acknowledge|reject)\b[^.]*\b(?:messages?|transport|queue|stream|response)\b",
+     "external service / transport race"),
+    (r"filemtime|touch\(|is not fresh", "filesystem timing"),
+    # `false is true` says nothing alone: it counts for a test method whose class or name speaks of time or freshness
+    (r"^[^@ ]*(?:pause|sleep|elapsed|expir|outdated|lifetime|retryafter|(?<!re)fresh|configcache|(?-i:Ttl|TTL))[^@ ]*(?:@.*)? "
+     r".*false is true", "assertion on time or freshness"),
     (r"two arrays are identical|actual size \d+ matches expected size", "ordering / leftover state"),
 ]
 DEFAULT_INFRA_KEYS, DEFAULT_REAL_PATTERNS, DEFAULT_FLAKY_PATTERNS = tuple(INFRA_KEYS), tuple(REAL_PATTERNS), tuple(FLAKY_PATTERNS)
@@ -6685,7 +6690,8 @@ def cmd_selftest(args):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
-                   subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(), board_groups=selftest_board_groups())
+                   subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
+                   flaky_patterns=selftest_flaky_patterns(), board_groups=selftest_board_groups())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6857,6 +6863,27 @@ def selftest_sig_path():
         "two files keep two signatures": not same("src\\Foo.php is bad", "src/Bar.php is bad"),
         "a class name keeps its separators": normalise('Class "App\\Foo" not found') == 'Class "App\\Foo" not found',
         "an absolute Windows path is still <path>": normalise("in D:\\a\\app\\src\\Foo.php") == "in <path>",
+    }
+
+
+def selftest_flaky_patterns():
+    """What the built-in flaky patterns take and leave, on a single failure of a maintained branch: {check: passed}."""
+    eq = "Failed asserting that false is true."
+
+    def cls(key, excerpt):
+        return classify(key, "test", [{"excerpt": excerpt, "sha": "s1", "job_id": 1, "job": "Unit", "branch": "main"}])[0]
+    return {
+        "a transport that could not be reached is flaky": all(cls("N\\ATest::testA", x) == "flaky" for x in (
+            "TransportException: Could not set up the AMPHP SQL transport.", "Could not count messages in AMPHP SQL.",
+            'Could not acknowledge redis message "1-0".', "Could not send the message to AMPHP SQL.")),
+        "an application's own Could not get is not": cls(
+            "N\\ATest::testA", "InvalidArgumentException: Could not get class storage for splfileinfo") == "unknown",
+        "false is true on a time or freshness test is flaky": all(cls(k, eq) == "flaky" for k in (
+            "N\\HttpTest::testPause", "N\\CacheTest::testIsFreshWhenWritten", "N\\ConfigCacheTest::testBuild",
+            "N\\StoreTest::testPutOffExpiration@a set", "N\\StoreTest::testKeepsTheTtl")),
+        "false is true on another test is not": all(cls(k, eq) == "unknown" for k in (
+            "N\\ConfigTest::testPaths", "N\\UserTest::testRefreshUser", "N\\ATest::testLittleThings",
+            "N\\ATest::testValidCode@expiredCard")),
     }
 
 
