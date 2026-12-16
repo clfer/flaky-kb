@@ -11,8 +11,10 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 - One page per board record, published by the fixer as a **private artifact** (the session's artifact tools,
   `PROTOCOL.md` section 0 **Board tools**: `publish_version`, or the `Artifact` tool). Title:
   `<board id> <TestClass>::<testMethod>`.
-- Its URL goes in the board record's `review_url` and nowhere else: never in a repository, a commit, a PR or a
-  handover. The page is for the user's review; the PR text follows the stack's checklist and does not link it.
+- Its URL goes in the board record's `review_url` and, when the analysis has a PR footer (`KNOWLEDGE.md` section 5),
+  in the footer of the PR body in `draft_link`; nowhere else: never in a repository, a commit or a handover.
+- The page is first for the user's review, then for the readers of the PR that links it: the user shares it publicly
+  before opening the PR (a session cannot change the sharing). So write nothing on it that must stay private.
 - Everything on the page comes from the fixer's verified material (job logs, the diff, the repro and mutation
   results). A claim that was not checked is shown as not checked.
 
@@ -48,5 +50,6 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 
 ## Done when
 `review_url` is set on the board record with `review_read: "owner"` (the page is private), in the same write as the
-`green` stage, and the reply to the user gives the page link, with the push command block when the user pushes the
+`green` stage, and the reply to the user gives the page link, with a reminder to share the page publicly before
+opening the PR when its footer links it, and with the push command block when the user pushes the
 branch (`PROTOCOL.md` section 1, Workflow step 7).

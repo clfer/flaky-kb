@@ -64,4 +64,7 @@ To check that the tests still catch real regressions, I broke the JS in turn, re
 - They pass 5 runs out of 5 unloaded, and 5 out of 5 with one CPU per container.
 - The whole `SupportDataLoading` browser test class passes (5 tests).
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+🤖 Generated with Claude Code.  
+Full analysis [artifact](https://claude.ai/artifact/XXX)
+
+🙋 Reviewed before opening the PR.

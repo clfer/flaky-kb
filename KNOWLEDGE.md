@@ -118,6 +118,20 @@ What `PROTOCOL.md` leaves to the analysis repository.
 ## 5. PR rules and text
 - **No draft PRs (user rule, 2026-11-29):** from the links we prepare, either the PR is ready or the user doesn't open it (`PROTOCOL.md` section 0, PR stages); symfony/symfony doesn't accept draft PRs.
 See `CONTRIBUTING-CHECKLIST.md` (rules with sources and a last-verified date; re-check each one before every PR). Body files and compare URLs are produced by the PR session.
+- **PR footer (user rule, 2026-12-16):** every PR body in a prefilled link (`draft_link`) ends with this block, after a blank line, with `XXX` from the board record's `review_url`. It replaces any other "Generated with" line. Keep the two spaces at the end of the first line (line break).
+
+  ```
+  🤖 Generated with Claude Code.  
+  Full analysis [artifact](https://claude.ai/artifact/XXX)
+
+  🙋 Reviewed before opening the PR.
+  ```
+
+  - The review page is private when published: the reader of the PR can open it only once the user has shared it publicly. Say so with the link while `review_read` is not `public`.
+  - The last line is the user's statement: it holds because the user reads the PR and its page before opening it.
+  - Two records that share a page (fix-46 and fix-46-82) link the same page. No `review_url`: leave out the "Full analysis" line.
+  - Exceptions, where the stack's checklist wins: **laravel** (the link has no body, the user writes it) and **symfony/ux** (no credit to AI tools in a PR body): no footer.
+  - PRs already open are not edited.
 
 ## 6. Classification patterns learned
 One row per pattern, 3 cells: a backticked failure signature in cell 0 (`flaky_scan.py` matches it against excerpts), the cause in a sentence or two, the usual fix. Long investigation notes go in `repro/<slug>/README.md` (template `repro/TEMPLATE.md`), linked from the row. Shorten an existing long row only when you next edit it (no bulk rewrite). Candidate briefs link the matching rows by line number. Rows and lessons that name no target live in the method's `PATTERNS.md`, which the scanner reads too: write a new one there, in a checkout of the method (`PROTOCOL.md` section 1 step 8).

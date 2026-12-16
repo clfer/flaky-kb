@@ -22,7 +22,7 @@ Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in 
 | No CHANGELOG entry for a plain bug fix or test-only change. | `pr-review-merge-prep/SKILL.md` line 29 |
 | Description: problem in one paragraph, fix in one paragraph; say which checks ran and their result, and what was not covered. Plain English, short sentences, factual tone, **no em-dashes**. | `pr-authoring/SKILL.md` "Before opening it", "House rules" |
 | Change only what the fix needs; report other findings separately. Never reference an issue/PR from code or tests; no narrating comments or docblocks in tests. | `pr-authoring/SKILL.md` "While working", "House rules" |
-| **No `Co-Authored-By` trailer and no credit to Claude/AI tools** in code, commits, PR titles/bodies or comments. For symfony/ux this overrides the user's general trailer rule (user decision 2026-11-28: follow upstream). | `pr-authoring/SKILL.md` "House rules"; `pr-review-merge-prep/SKILL.md` line 83 |
+| **No `Co-Authored-By` trailer and no credit to Claude/AI tools** in code, commits, PR titles/bodies or comments. For symfony/ux this overrides the user's general trailer rule (user decision 2026-11-28: follow upstream). So the PR footer of KNOWLEDGE.md section 5 is left out too. | `pr-authoring/SKILL.md` "House rules"; `pr-review-merge-prep/SKILL.md` line 83 |
 | Opening a PR is an outward action: ask the user first. Push only to the fork (`origin` = clfer/ux-fork), never to upstream. | `pr-authoring/SKILL.md` "Opening it" |
 
 ## Building and testing locally
