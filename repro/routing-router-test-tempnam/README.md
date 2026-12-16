@@ -35,7 +35,14 @@ create it: the `Router` does when it writes the cache, and only one test needs i
   (`load()` never invoked) and passes with it.
 - Mutations of `Router::getGenerator()`: default locale not passed, or cache written without loading the routes: the
   fixed test fails on both. No assertion removed or weakened.
-- Routing suite with the fix (PHP 8.4): 1678 OK on 7.4, 1846 on 8.2, 1947 on 8.3. Not run on Windows.
+- Routing suite with the fix (PHP 8.4): 1678 OK on 7.4, 1846 on 8.2, 1947 on 8.3.
+- Windows (fork, `windows-2022`, PHP 8.4.1 x86; branches `ci-repro-fix48`
+  [before](https://github.com/clfer/symfony-fork/actions/runs/49889014029), `ci-repro-fix48-after`
+  [after](https://github.com/clfer/symfony-fork/actions/runs/49889014082)):
+  - another process calls `tempnam()` until it gets the freed name, cache dir test only: before 3/3 fail with
+    `mkdir(): File exists`, after 0/3 (all the `tempnam()` names tried, none is the test's dir);
+  - 8 parallel `tempnam()` workers, nothing forced: 0/300 class runs fail before and after, so no evidence either way;
+  - Routing suite 3/3 OK on both.
 - Two independent reviews GREEN, the second on both commits.
 - Same pattern, no failure seen, not changed: `GeneratedConfigTest` (Config, 7.4 only), `ManagerRegistryTest` (Doctrine
   bridge, prefix `sym`).
