@@ -485,8 +485,8 @@
    "triage: job 116410400186, 115283878694 (8.2): ProcessTest.php:184 unlink(...\\Temp\\sf_*.tmp): Resource temporarily unavailable",
    "triage: job 115284636312 (8.2): RouterTest.php:36 mkdir(): File exists after tempnam+unlink (RouterTest.php:34-36)"
   ],
-  "fix_idea": "Use a fresh unique dir name (uniqid) instead of tempnam+unlink+mkdir; retry unlink briefly on Windows",
-  "mechanism": "Tests create a temp file (tempnam or child touch()) and immediately unlink it or reuse its path. On the Windows runner another handle (scanner/indexer) is still open on the fresh file: unlink() fails with \"Resource temporarily unavailable\" or the delete is pending and mkdir() on the same path gets \"File exists\".",
+  "fix_idea": "RouterTest: stable per-file dir (#68520, #68748), branch fix-routing-router-test-tempnam on 7.4. ProcessTest: already fixed upstream by #66995 (unlink after stop())",
+  "mechanism": "Two causes, no scanner handle involved (fix-48). RouterTest: setUp() frees its tempnam('sf_router_') name before mkdir(); on Windows (3-char prefix, 65535 names) a parallel process's tempnam('sf_...') can take it and create a file: 'mkdir(): File exists' (same as fix-35). ProcessTest: the test unlinked the marker while its own child was still inside touch().",
   "ticket": "",
   "title": "Windows: a temp file just created by tempnam()/a child is still held open, so unlink() fails or the path survives"
  }

@@ -8356,15 +8356,26 @@
   "status": "fixed"
  },
  "src/Symfony/Component/Process/Tests/ProcessTest.php:184#6977aa20": {
+  "board": "fix-48",
   "cause": "windows-tempfile-held-after-create",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: testWaitUntilSeesOutputWrittenBeforeItIsCalled unlinks the marker its child just touched; Windows returns EAGAIN",
-  "status": "triaged"
+  "fixed_by": {
+   "commits": {
+    "8.2": "8008fa52c55"
+   },
+   "merged_at": "2026-10-15T12:04:50Z",
+   "pr": 66995
+  },
+  "notes": "2026-12-16: re-scan triage 2026-12-15: testWaitUntilSeesOutputWrittenBeforeItIsCalled unlinks the marker its child just touched; Windows returns EAGAIN\n2026-12-16: fix-48 triage: already fixed upstream, test-only, by #66995 (0c71e4e6fed; 8.2 via 8008fa52c55, 10-15 16:00Z). Not a scanner handle: testWaitUntilSeesOutputWrittenBeforeItIsCalled unlinked the marker while its own child was still inside touch(), which creates the file and then sets its times; the test now unlinks after stop(). Both failing SHAs (f0e0d9914d, 09f612387b) predate it.",
+  "owner": "symfony fixer fix-48",
+  "status": "fixed"
  },
  "src/Symfony/Component/Routing/Tests/RouterTest.php:36#845f17da": {
+  "board": "fix-48",
   "cause": "windows-tempfile-held-after-create",
   "classification_override": "flaky",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: setUp tempnam()+unlink()+mkdir() on the same path: mkdir(): File exists on Windows (delete pending)",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: setUp tempnam()+unlink()+mkdir() on the same path: mkdir(): File exists on Windows (delete pending)\n2026-12-16: fix-48: not a pending delete: same cause as fix-35, a parallel process's tempnam('sf_...') gets the name setUp() just freed and creates it as a file, so mkdir() says 'File exists'. Fix on 7.4, branch fix-routing-router-test-tempnam (35dbca57367): stable per-file dir, as #68520/#68748. Also PR job 103909593198 (09-14).",
+  "owner": "symfony fixer fix-48",
+  "status": "fix-proposed"
  },
  "src/Symfony/Component/Runtime/Tests/phpt/kernel-loop.phpt#208314a1": {
   "classification_override": "flaky",
