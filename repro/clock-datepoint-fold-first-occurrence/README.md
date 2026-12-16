@@ -70,5 +70,6 @@ the right instant but drops the zone: left to the maintainers.
 Still off every year among the usual zones, as before the fix: Europe/Dublin (first occurrence, negative DST).
 
 ## Links
+- PHP side of the zones still off (Europe/Dublin, Africa/Casablanca): `PHP-UPSTREAM.md`. timelib accepts nothing written with an AI.
 - KNOWLEDGE.md section 6 row: `Failed asserting that N matches expected M.` in `DatePointTest`
 - PR: not opened yet
