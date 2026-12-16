@@ -49,7 +49,7 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 - Self-contained (no external data); the design guidance of the artifact tool applies.
 
 ## Done when
-`review_url` is set on the board record with `review_read: "owner"` (the page is private), in the same write as the
+`review_url` is set on the board record with `review_read: "owner"` (the page is private) and `review_title` (the artifact's title), in the same write as the
 `green` stage, and the reply to the user gives the page link, with a reminder to share the page publicly before
 opening the PR when its footer links it, and with the push command block when the user pushes the
 branch (`PROTOCOL.md` section 1, Workflow step 7).
