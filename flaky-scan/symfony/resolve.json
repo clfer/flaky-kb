@@ -698,45 +698,6 @@
   "workflow": "windows.yml"
  },
  {
-  "branch": "8.2",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 115283878694,
-  "lines": [
-   "KO src\\Symfony/Component/Process"
-  ],
-  "log_host": null,
-  "run_id": 38393815047,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "8.2",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 115284636312,
-  "lines": [
-   "KO src\\Symfony/Component/Routing"
-  ],
-  "log_host": null,
-  "run_id": 38394037308,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
-  "branch": "8.2",
-  "fetch": "gh api ok",
-  "job": "x86 / minimal-exts / lowest-php",
-  "job_id": 116410400186,
-  "lines": [
-   "KO src\\Symfony/Component/Process"
-  ],
-  "log_host": null,
-  "run_id": 38731582664,
-  "source": "full log",
-  "workflow": "windows.yml"
- },
- {
   "branch": "7.4",
   "fetch": "gh api ok",
   "job": "x86 / all extensions / lowest-php",
@@ -1275,32 +1236,6 @@
   ],
   "log_host": null,
   "run_id": 40195449836,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "7.4",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 122991337582,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Translation"
-  ],
-  "log_host": null,
-  "run_id": 40737911660,
-  "source": "full log",
-  "workflow": "unit-tests.yml"
- },
- {
-  "branch": "7.4",
-  "fetch": "gh api ok",
-  "job": "unit (8.2, low-deps, amqp,apcu,brotli,igbinary,intl,mbstring,memcached,redis-5.3.7,relay,zstd)",
-  "job_id": 124086776321,
-  "lines": [
-   "##[error]KO src/Symfony/Component/Translation"
-  ],
-  "log_host": null,
-  "run_id": 41062885711,
   "source": "full log",
   "workflow": "unit-tests.yml"
  },
@@ -2015,6 +1950,175 @@
   "lines": [],
   "log_host": null,
   "run_id": 48286899240,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 148988901669,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48499173623,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, low-deps)",
+  "job_id": 149140016850,
+  "lines": [
+   "##[error]KO src/Symfony/Bundle/FrameworkBundle"
+  ],
+  "log_host": null,
+  "run_id": 48543093173,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / all extensions / lowest-php",
+  "job_id": 149288170788,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48584822843,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 149288170872,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48584822843,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 150105266789,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48819799585,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 150105267015,
+  "lines": [],
+  "log_host": null,
+  "run_id": 48819799585,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 151587794124,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49270659477,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 151594335812,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49272566724,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 151598036753,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49273643204,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 151598375261,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49273740923,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "8.2",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 151631998080,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49283478025,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.3",
+  "fetch": "gh api ok",
+  "job": "unit (8.4)",
+  "job_id": 151784054581,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49326604167,
+  "source": "full log",
+  "workflow": "unit-tests.yml"
+ },
+ {
+  "branch": "8.1",
+  "fetch": "gh api ok",
+  "job": "Integration (8.4)",
+  "job_id": 151801162597,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49331373294,
+  "source": "full log",
+  "workflow": "integration-tests.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "x86 / minimal-exts / lowest-php",
+  "job_id": 152534948680,
+  "lines": [
+   "KO src\\Symfony/Component/HttpKernel"
+  ],
+  "log_host": null,
+  "run_id": 49542450931,
+  "source": "full log",
+  "workflow": "windows.yml"
+ },
+ {
+  "branch": "7.4",
+  "fetch": "gh api ok",
+  "job": "unit (8.4, high-deps)",
+  "job_id": 152585532726,
+  "lines": [],
+  "log_host": null,
+  "run_id": 49556825682,
   "source": "full log",
   "workflow": "unit-tests.yml"
  }

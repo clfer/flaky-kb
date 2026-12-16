@@ -608,6 +608,9 @@
   "owner": "symfony fixer fix-25",
   "status": "fix-proposed"
  },
+ "Symfony\\Bridge\\PsrHttpMessage\\Tests\\Functional\\CovertTest::testConvertResponseMultipleTimes#9f59d95f": {
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\Console\\Descriptor\\JsonDescriptorTest::testDescribeContainerParameter#99d93a60": {
   "board": "fix-18",
   "classification_override": "flaky",
@@ -779,6 +782,9 @@
   "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
   "status": "not-flaky"
  },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testTranslatorGlobals#07897006": {
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\PhpFrameworkExtensionTest::testValidationPaths#b779733e": {
   "classification_override": "real",
   "links": [
@@ -920,6 +926,9 @@
   "classification_override": "real",
   "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
   "status": "not-flaky"
+ },
+ "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testTranslatorGlobals#07897006": {
+  "links_searched": "2026-12-16"
  },
  "Symfony\\Bundle\\FrameworkBundle\\Tests\\DependencyInjection\\YamlFrameworkExtensionTest::testValidationPaths#b779733e": {
   "classification_override": "real",
@@ -3674,6 +3683,9 @@
   "notes": "transient-on-windows; 500 ms-pause tests grouped transient-on-windows by 192982a39 (2026-10-04); gate: pass\n2026-12-10: analysis 2026-12-10: contract test tagged transient-on-windows on 8.2 (excluded by windows.yml)",
   "status": "wontfix"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError#b1dc896a": {
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
   "cause": "httpclient-respond-close-url-warning",
   "classification_override": "flaky",
@@ -4394,6 +4406,19 @@
   "notes": "watch (fix-27, on-hold): deterministic by inspection, live-network dependency. Data set \"symfony\" GETs https://github.githubassets.com/...1f44d.png; #[Group(network)] is not excluded by the Windows x86 all-extensions job (7.4/8.1/8.2, still so on 8.2 720fad67f) nor by Linux unit jobs (only minimal-exts excludes it). Test, provider and exclusions unchanged since the last failure (0bb4dbea83, 09-30). 6/375 Windows 8.2 runs to 09-30, 0/673 after: rate drop is external. No PR: excluding network from that job is a maintainer coverage choice and 2 months without failure gives no case. On repeat: serve the PNG from TestHttpServer (cf. 35bbda97f) or add --exclude-group network to the all-extensions job.",
   "status": "triaged"
  },
+ "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#a1e40f1c": {
+  "links": [
+   {
+    "date": "2026-10-09",
+    "matched": "testNormalizeBodyMultipartForwardStream",
+    "number": 66720,
+    "pr": true,
+    "state": "closed",
+    "title": "[ExpressionLanguage] Fix nesting level of chained ternaries"
+   }
+  ],
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Component\\HttpClient\\Tests\\HttpClientTraitTest::testNormalizeBodyMultipartForwardStream#a58af640": {
   "board": "fix-27",
   "classification_override": "real",
@@ -4414,6 +4439,9 @@
   "links_searched": "2026-12-10",
   "notes": "2026-12-10: re-scan triage 2026-12-10: 8.2 windows x86 lowest-php (0fd45f1f), fopen 127.0.0.1:8067 HTTP request failed, the cause card's own example",
   "status": "triaged"
+ },
+ "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testIdleTimeoutBeforeTheEndOfTheHeadersIsATransportError#eaeaf1e1": {
+  "links_searched": "2026-12-16"
  },
  "Symfony\\Component\\HttpClient\\Tests\\NativeHttpClientTest::testPauseDuringBodyLongerThanTimeout#854d9dfa": {
   "cause": "httpclient-pause-body-timeout-margin",
@@ -5109,6 +5137,51 @@
   "notes": "FlockStoreRemoveOnRelease child got no lock (Windows, one run with 2 hits); cause unconfirmed; gate: pass\n2026-12-12: fix-45 triage: already fixed upstream, in two steps; the waiter's stderr (inherited, in the job log) names the exception. 10-04..10-12 (push af19922a63, f723f7a9d1; PR 8b618d9f0e, 7d89823cfa, dd1430afc2): 'LockStorageException: fopen(...): Permission denied' from FlockStore::openFile() after its 10 retries (~0.4 s): on Windows the removed file stays in the way until the other waiter closes it; #66856 (38a29704d85, 8.2 merge 90b2c158cc2, 10-12) lets blocking acquisitions retry 50 times. 12-08 (PR a679e1689a, 4f5b906ac1, base 8.3): 'ValueError: usleep(): ... (-100663296)': on 32-bit PHP (x86 job) 1000 << retry overflows from retry 22 (~1.6 s of waiting); #69016 (b17d8f36526, 8.2 merge bf548d56c81 12-08 19:24Z, 8.3 via a3a7af7f448 19:45Z) caps the shift. Every failing run predates its fix; 0 failures in 648 push + 2017 PR Windows 8.2/8.3 runs after #66856 other than the two 32-bit ones, 0 in 43 push + 104 PR runs after #69016 (scan ends 12-10). Board already-fixed.",
   "owner": "symfony fixer fix-45",
   "status": "fixed"
+ },
+ "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testExpiration#2fa47e92": {
+  "links": [
+   {
+    "date": "2026-11-28",
+    "matched": "testExpiration",
+    "number": 68517,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix the timing-sensitive Couchbase expiration tests"
+   },
+   {
+    "date": "2021-11-15",
+    "matched": "testExpiration",
+    "number": 44060,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Fix calculate ttl in couchbase sdk 3.0"
+   },
+   {
+    "date": "2021-11-14",
+    "matched": "testExpiration",
+    "number": 44049,
+    "pr": false,
+    "state": "closed",
+    "title": "[Cache] Failure with couchbase collection"
+   },
+   {
+    "date": "2016-12-10",
+    "matched": "testExpiration",
+    "number": 20858,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Simple Memcached Adapter"
+   },
+   {
+    "date": "2016-01-17",
+    "matched": "testExpiration",
+    "number": 17408,
+    "pr": true,
+    "state": "closed",
+    "title": "[Cache] Symfony PSR-6 implementation"
+   }
+  ],
+  "links_searched": "2026-12-16"
  },
  "Symfony\\Component\\Lock\\Tests\\Store\\PdoStoreTest::testSetExpiration#bcce262e": {
   "board": "fix-24",
@@ -6563,6 +6636,9 @@
   "owner": "scan",
   "status": "fixed"
  },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testBccRecipientKeyIdIsHiddenByDefault#6b41b967": {
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testBccRecipientKeyIdIsHiddenWhenTheMessageWasSignedFirst#0e282aff": {
   "board": "fix-34",
   "classification_override": "flaky",
@@ -6594,11 +6670,17 @@
   "owner": "fixer-fix-34",
   "status": "triaged"
  },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAndSigning#5c575438": {
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#04472eea": {
   "board": "fix-34",
   "links_searched": "2026-12-09",
   "notes": "ProcessTimedOutException for gpg --import, Windows x86 minimal-exts, before b78cc10dc (#68211): already fixed in CI; gate: pass\n2026-12-10: analysis 2026-12-10: covered by fix-34",
   "status": "triaged"
+ },
+ "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testPgpProcessCanEncryptCorrectly#6b41b967": {
+  "links_searched": "2026-12-16"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#0e282aff": {
   "board": "fix-34",
@@ -7165,6 +7247,9 @@
   "notes": "2026-12-04: symfony coordinator classify: 2 single hits of debug-command output ('\\n' mismatch) in unrelated components; no mechanism; watch\n2026-12-10: analysis 2 2026-12-10: Windows job at 01:27 America/Los_Angeles on 10-01: row \"Next Run In\" is \"1 mo, -1 d, 24 h\" (DST hour), wider than the hardcoded 13-char column of the regex; 2 hits (push + PR) same day.",
   "status": "triaged"
  },
+ "Symfony\\Component\\Scheduler\\Tests\\DependencyInjection\\AddScheduleMessengerPassTest::testProcessSchedulerTaskCommand#9388e36c": {
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Component\\Scheduler\\Tests\\EventListener\\DispatchSchedulerEventListenerTest::testCanceledMessageIsRejected#6deab2b2": {
   "classification_override": "real",
   "notes": "real: 8.2 low-deps burst 2026-11-04 (2 commits): new code needs unreleased symfony/contracts (ListenerIntrospector interface, ItemInterface::METADATA_* constants); gone after 11-04",
@@ -7518,6 +7603,12 @@
   "notes": "2026-12-03 triage: fails on 2+ commits of maintained branches within 48 h (same-day upmerge or follow-up commit), no re-run pass: branch breakage, not flaky",
   "status": "not-flaky"
  },
+ "Symfony\\Component\\Tui\\Tests\\TuiTest::testNothingIsDrawnOnceStopped#c070a267": {
+  "links_searched": "2026-12-16"
+ },
+ "Symfony\\Component\\Tui\\Tests\\Widget\\LoaderTest::testAnimationResumesWhenAStoppedTuiStartsAgain#ecfb8bba": {
+  "links_searched": "2026-12-16"
+ },
  "Symfony\\Component\\TypeInfo\\Tests\\TypeFactoryTest::testCannotCreateIterableList#048c620e": {
   "board": "fix-18",
   "classification_override": "flaky",
@@ -7653,6 +7744,9 @@
   "notes": "2026-12-10: triage 2026-12-10: wall-clock ratio assertion (best of 3 hrtime, 16x header under 64x time) missed by 1-5% on 3 commits 12-07..09 (7.4, 8.3), green runs around each; runner timing noise\n2026-12-10: triage 2026-12-10: Wall-clock ratio assertion (16x header under 64x time, best of 3 hrtime) missed by 1-5% on 3 unrelated commits 12-07..09 (7.4, 8.3), after the 12-05 rework 5ade7643; green runs around each: runner timing noise, no fix yet.\n2026-12-12: fix-46: mechanism = CPU contention (parallel -j +3) stretches only the long measurement (> 1 scheduler slice); injected repro: busy loops on the test CPU fail it with the CI message; fix: time 16 parses of the short input vs 1 of the long one (x16 both for parameters/attributes), bound 4x = 64x per parse. Branches fix-weblink-parse-time-ratio (7.4, HttpHeaderParserTest), fix-weblink-jsonlinkset-parse-time-ratio (8.2, JsonLinksetParserTest); notes repro/weblink-parse-time-ratio\n2026-12-12: fix-46 reviewed GREEN; PR text and push command on the board record",
   "owner": "local fixer-fix-46",
   "status": "fix-proposed"
+ },
+ "Symfony\\Component\\WebLink\\Tests\\JsonLinksetParserTest::testParseTimeGrowsLinearly#2a89d83a": {
+  "links_searched": "2026-12-16"
  },
  "Symfony\\Component\\Yaml\\Tests\\Command\\LintCommandTest::testLintSkipsMissingSchemaByDefault#0d17f098": {
   "classification_override": "real",
