@@ -127,6 +127,11 @@ IGNORED_SECTIONS = ("skipped test", "incomplete test")  # PHPUnit -v lists them;
 SECTION_KINDS = {"deprecation": "deprecation", "notice": "notice"}
 DEPRECATION_WORDING = re.compile(r"deprecat|should either be compatible", re.I)
 NOTICE_REASON = "PHPUnit or PHP notice: raised by the test's code on every run, not a failure"
+# PHPUnit lists these under its risky tests and warnings, but they are remarks on the test's code: kind `notice` too.
+# The other messages of these sections can be the failure itself (`This test was aborted after 300 seconds`): kind `test`.
+NOTICE_SECTIONS = ("risky", "warning")
+NOTICE_WORDING = re.compile(r"#\[Covers\*\] and #\[Uses\*\] attributes do not have an effect when the #\[CoversNothing\]"
+                            r"|Test code or tested code did not remove its own (?:error|exception) handlers")
 # the data set after the test name, read from the end of TEST_ID; the name may hold quotes, so it runs up to the data
 # dump or the end of the line:
 #   ` with data set "name" ('arg', …)`, ` with data set #3 (…)`   PHPUnit up to 12.4
@@ -400,6 +405,9 @@ def clean(line):
 SIG_RULES = [
     (re.compile(r"https?://[^\s\"']+"), "<url>"),
     (re.compile(r"\b[A-Za-z]:\\[^\s\"'():]*|(?<![\w\\.])/(?:[\w.\-]+/)+[\w.\-]*"), "<path>"),
+    # a relative path on Windows, `src\Foo.php`, as `src/Foo.php`; the extension tells it from a class name
+    (re.compile(r"(?<![\w\\/.$:%-])\w[\w.-]*(?:\\[\w.-]+)+\.(?:php|phpt|inc|phar|json|xml|ya?ml|neon|twig|html|txt|js|ts|css"
+                r"|lock|dist|ini)\b"), lambda m: m.group(0).replace("\\", "/")),
     (re.compile(r"\b(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b"), "<hex>"),
     (re.compile(r"\b0x[0-9a-fA-F]+\b"), "<hex>"),
     (re.compile(r"\b\d+(?:\.\d+)?\s?(?:ms|s|sec|seconds?|minutes?)\b"), "<dur>"),
@@ -414,6 +422,13 @@ def normalise(text):
     for rx, sub_ in SIG_RULES:
         text = rx.sub(sub_, text)
     return text.strip()
+
+
+def test_kind(section, excerpt):
+    """Kind of a Class::method record: its section's kind, `notice` for a NOTICE_WORDING remark, else `test`."""
+    if section in NOTICE_SECTIONS and NOTICE_WORDING.match(excerpt or ""):
+        return "notice"
+    return SECTION_KINDS.get(section, "test")
 
 
 def subject_kind(key, section, excerpt):
@@ -472,6 +487,8 @@ def load_failures(args):
             o = json.loads(line)
             if o.get("section") in SECTION_KINDS or o.get("kind") == "deprecation":  # stored before these kinds
                 o["kind"] = subject_kind(o["key"], o.get("section"), o.get("excerpt"))
+            elif o.get("kind") == "test":
+                o["kind"] = test_kind(o.get("section"), o.get("excerpt"))
             if "jobs" in o:
                 ids = o.pop("jobs")
                 failures.setdefault(json.dumps(o, sort_keys=True), (o, set()))[1].update(ids)
@@ -1074,7 +1091,7 @@ def parse_phpunit(lines, comps, opts):
                 ds = DATA_SET.match(subject, t.end()) if opts.get("data_set_in_key") and not dp else None
                 if ds:
                     key += "@" + next(g for g in ds.groups() if g is not None)
-                kind = SECTION_KINDS.get(section, "test")
+                kind = test_kind(section, detail)
             else:  # e.g. "1) /path/vendor/x.php:96" deprecation sources, a .phpt file, a test class
                 key = re.sub(r"^.*?/vendor/", "vendor/", subject.replace("\\", "/"))
                 key = re.sub(r"^.*?/src/Symfony/", "src/Symfony/", key)
@@ -6668,7 +6685,7 @@ def cmd_selftest(args):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
-                   subject_kind=selftest_subject_kind(), board_groups=selftest_board_groups())
+                   subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(), board_groups=selftest_board_groups())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6778,6 +6795,15 @@ def selftest_notice():
                                                             and "test" in by_section.get("warning", set()))
     c["parse: a PHP warning list after a notice section is not a notice"] = all(
         r["section"] == "warning" for r in parsed if r["key"].endswith("src/Report.php:55"))
+    covers = "#[Covers*] and #[Uses*] attributes do not have an effect when the #[CoversNothing] attribute is used"
+    c["parse: a #[Covers*] warning and a handler left by a risky test give kind notice"] = {
+        r["key"]: r["kind"] for r in parse_log(
+            f"1 test triggered 1 PHPUnit warning:\n\n1) N\\CTest::testA\n{covers}\n\nThere were 3 risky tests:\n\n"
+            "1) N\\CTest::testB\nTest code or tested code did not remove its own error handlers\n\n"
+            "2) N\\CTest::testC\nTest code or tested code did not remove its own exception handlers\n\n"
+            "3) N\\CTest::testD\nThis test was aborted after 300 seconds\n")[0]} == {
+        "N\\CTest::testA": "notice", "N\\CTest::testB": "notice", "N\\CTest::testC": "notice", "N\\CTest::testD": "test"}
+    c["kind: the same words in a failure section stay kind test"] = test_kind("failure", covers) == "test"
     note = "No expectations were configured for the mock object for App\\Clock."
     eq = "Failed asserting that 3 matches expected 4."
 
@@ -6790,7 +6816,8 @@ def selftest_notice():
         jdump(os.path.join(sd, "scan.json"), {})
         jdump(os.path.join(sd, "manual.json"), {})
         rows = [rec(1, "N::t", "notice", "test", note), rec(2, "N::t", "notice", "test", note, "main"),
-                rec(3, "W::t", "warning", "test", "Socket disconnected"), rec(4, "R::t", "risky", "test", eq)]
+                rec(3, "W::t", "warning", "test", "Socket disconnected"), rec(4, "R::t", "risky", "test", eq),
+                rec(5, "C::t", "warning", "test", covers)]
         with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
             f.writelines(json.dumps({k: r[k] for k in ("run_id",) + RUN_FIELDS if k in r}) + "\n" for r in rows)
         write_failures(ns, [dict(r, kind="test", sig=sig_of("test", r["excerpt"])) for r in rows])
@@ -6799,7 +6826,7 @@ def selftest_notice():
             o.get("section") == "notice" and o.get("kind") == "test" for o in stored)
         kinds = {(r["key"], r["kind"]) for r in load_failures(ns)}
         c["read: section notice gives kind notice, warning and risky stay test"] = kinds == {
-            ("N::t", "notice"), ("W::t", "test"), ("R::t", "test")}
+            ("N::t", "notice"), ("W::t", "test"), ("R::t", "test"), ("C::t", "notice")}
         cmd_classify(ns)
         bl = jload(os.path.join(sd, "out", "backlog.json"))
         nid = f"N::t#{sig_of('test', note)}"
@@ -6818,6 +6845,19 @@ def selftest_notice():
         c["board: new real in others/realsig, ruled in others/ruled"] = (
             board_group(e) == ["others", "realsig"] and board_group(dict(e, status="not-flaky")) == ["others", "ruled"])
     return c
+
+
+def selftest_sig_path():
+    """The signature of a message that names a relative path, read on Windows and on Linux: {check: passed}."""
+    def same(a, b):
+        return sig_of("test", a) == sig_of("test", b)
+    return {
+        "src\\Foo.php and src/Foo.php give one signature": same(
+            "InvalidCast - src\\sub\\Foo.php:3:25 - bad", "InvalidCast - src/sub/Foo.php:3:25 - bad"),
+        "two files keep two signatures": not same("src\\Foo.php is bad", "src/Bar.php is bad"),
+        "a class name keeps its separators": normalise('Class "App\\Foo" not found') == 'Class "App\\Foo" not found',
+        "an absolute Windows path is still <path>": normalise("in D:\\a\\app\\src\\Foo.php") == "in <path>",
+    }
 
 
 def returned_pairs(fn):
