@@ -1091,6 +1091,8 @@ def parse_phpunit(lines, comps, opts):
                 detail = nested_error(lines, i + 1) or detail
             if HTTP_STATUS.match(detail):
                 detail = f"{detail} {last_request_exception(lines, i + 1)}".strip()
+            if COMMAND_FAILED.match(detail):
+                detail = failed_command(lines, i + 1, detail)
             if t:
                 key = f"{t['cls']}::{t['meth']}"
                 ds = DATA_SET.match(subject, t.end()) if opts.get("data_set_in_key") and not dp else None
@@ -1385,6 +1387,31 @@ def last_request_exception(lines, start, limit=12):
             msg = next((x.strip() for x in lines[k + 1:k + 4] if x.strip()), "")
             return re.sub(r" in /\S+$", "", msg)
     return ""
+
+
+COMMAND_FAILED = re.compile(r"(?:[\w\\]+\\)?ProcessFailedException: The command .*failed\.$")
+COMMAND_EXIT = re.compile(r"^Exit Code: \d+ ?\((.+)\)$")
+COMMAND_ERROR = re.compile(r"(?:PHP )?(?:Fatal|Parse) error: |\bUncaught \S|^(?:[\w\\]+\\)?\w*(?:Exception|Error)(?: \[[\w-]+\])?: \S"
+                           r"|^(?:ERROR|Error): \S|^Could not open input file")
+
+
+def failed_command(lines, start, detail, limit=600):
+    """`detail` (Symfony Process: `ProcessFailedException: The command "…" failed.`) with what the command said first:
+    its first error line, after the meaning of its exit code unless that is `General error`. Every failure of one
+    command shares one signature without it. The command comes last, where a cut excerpt loses it."""
+    code, error, dump = "", "", False
+    for k in range(start, min(len(lines), start + limit)):
+        if k > start and (NUMBERED.match(lines[k]) or SECTION.match(lines[k])):
+            break
+        m = None if dump else COMMAND_EXIT.match(lines[k].strip())
+        if m:
+            code, dump = "" if m.group(1) == "General error" else m.group(1), True
+        elif dump and COMMAND_ERROR.search(lines[k].strip()):
+            error = re.sub(r" in (?:/|[A-Za-z]:\\).*$", "", lines[k].strip())
+            break
+    said = ": ".join(x for x in (code, error) if x)
+    name, _, command = detail.partition(": ")
+    return f"{name.split(chr(92))[-1]}: {said} - {command}" if said else detail
 
 
 def nested_error(lines, start, limit=600):
@@ -1826,6 +1853,21 @@ class Git:
         out = self._out("merge-base", a, b)
         return out.strip() if out else None
 
+    def fork_point(self, ref, sha):
+        """(base, merge): the merge-base of `sha` and the branch `ref`, and None; when `ref` already holds `sha`, the
+        merge-base with `ref` just before the merge commit that brought `sha` in (a binary search of the first-parent
+        history), and that merge. (None, None) when there is none: `sha` is itself on the first-parent history."""
+        if not self.is_ancestor(sha, ref):
+            return self.merge_base(ref, sha), None
+        line = (self._out("rev-list", "--first-parent", ref) or "").split()  # newest first
+        lo, hi = 0, len(line)  # line[lo] holds sha, line[hi] does not
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            lo, hi = (mid, hi) if self.is_ancestor(sha, line[mid]) else (lo, mid)
+        if hi == len(line) or line[lo].startswith(sha):
+            return None, None
+        return self.merge_base(line[hi], sha), line[lo]
+
     def changed_files(self, a, b):
         out = self._out("diff", "--name-only", a, b)
         return None if out is None else set(out.splitlines())
@@ -1879,28 +1921,31 @@ def suggest_scope(e, maintained):
             and e["kind"] == "test" and len(branches) == 1 and not maintained.search(next(iter(branches))))
 
 
-def suggest_t(e, git, base_branch):
+def suggest_t(e, git, base_branch, maintained):
     """Rule T, "the branch changes this test file": for every failure, `git diff --name-only` from the merge-base of its
-    base (scan.json `base_branch`, else the PR's base when the record gives it) and its commit lists the test's file.
+    base and its commit (for a merged branch, the base just before the merge: Git.fork_point) lists the test's file.
+    The base is the PR's when it is a maintained branch, else scan.json `base_branch`, else the PR's whatever it is.
     {rule, evidence, verified (the commits checked)} when it holds; None when it does not or cannot be checked."""
     tp = test_path(e["key"])
     if not tp or not git:
         return None
     seen = {}
     for o in sorted(e["occurrences"], key=lambda o: (o["sha"], o.get("base") or "")):
-        base = base_branch or o.get("base")  # a step PR into a project branch counts the project's changes too
+        base = o.get("base")
+        if base_branch and not (base and maintained.search(base)):
+            base = base_branch  # a step PR into a project branch counts the project's changes too
         if not base:
             return None
         if (o["sha"], base) in seen:
             continue
         ref = git.branch_ref(base)
-        mb = git.merge_base(ref, o["sha"]) if ref else None
+        mb, merge = git.fork_point(ref, o["sha"]) if ref else (None, None)
         files = git.changed_files(mb, o["sha"]) if mb else None
         if not files or not any(f == tp or f.endswith("/" + tp) for f in files):
             return None
-        seen[(o["sha"], base)] = mb
+        seen[(o["sha"], base)] = f"merge-base {mb[:10]} with {base}" + (f" before its merge {merge[:10]}" if merge else "")
     return {"rule": "T", "evidence": f"{tp} changed by every failing commit since its merge-base: " + ", ".join(
-                f"{sha} (merge-base {mb[:10]} with {base})" for (sha, base), mb in seen.items()),
+                f"{sha} ({how})" for (sha, _), how in seen.items()),
             "verified": sorted({sha for sha, _ in seen})}
 
 
@@ -1926,7 +1971,7 @@ def suggestions(e, git, stored, base_branch, patterns, maintained):
         return [], None
     shas = {o["sha"] for o in e["occurrences"]}
     covered = lambda t: bool(t) and shas <= set(t.get("verified") or [])
-    kept = stored if covered(stored) or not git else suggest_t(e, git, base_branch)
+    kept = stored if covered(stored) or not git else suggest_t(e, git, base_branch, maintained)
     shown = [{"rule": "T", "evidence": kept["evidence"]}] if covered(kept) else []
     d = suggest_d(e["occurrences"], patterns)
     return shown + ([d] if d else []), kept or None
@@ -2753,6 +2798,8 @@ def cmd_annotate(args):
         return
     if len(hits) != 1:
         sys.exit(f"--match must select exactly one entry, got {len(hits)}: {hits[:5]}")
+    if args.fixed_by == "" and (args.merged_at or args.fix_commit):
+        sys.exit("--fixed-by '' removes the whole fix record: not with --merged-at or --fix-commit")
     e = backlog[hits[0]]
     was = {f: json.dumps(e.get(f), sort_keys=True) for f in INHERIT_FIELDS}
     if args.status:
@@ -2812,7 +2859,10 @@ def cmd_annotate(args):
                 and not effective_board(e, causes)):
             sys.exit(f"{hits[0]}: a {cls} verdict names its cause: add --cause <slug> (create it with `cause`), "
                      "or claim a board record with --board")
-    if args.fixed_by is not None or args.fix_commit:
+    if args.fixed_by == "":
+        e["fixed_by"] = {}
+        e.pop("fix_check", None)  # its regressed runs were those of that fix
+    elif args.fixed_by is not None or args.fix_commit:
         fb = dict(e.get("fixed_by") or {})
         if args.fixed_by is not None:
             fb["pr"] = int(args.fixed_by)
@@ -6691,7 +6741,8 @@ def cmd_selftest(args):
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
-                   flaky_patterns=selftest_flaky_patterns(), board_groups=selftest_board_groups())
+                   flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
+                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6885,6 +6936,59 @@ def selftest_flaky_patterns():
             "N\\ConfigTest::testPaths", "N\\UserTest::testRefreshUser", "N\\ATest::testLittleThings",
             "N\\ATest::testValidCode@expiredCard")),
     }
+
+
+def selftest_failed_command():
+    """The excerpt of a Symfony Process failure carries what the command said: {check: passed}."""
+    def excerpt(command, exit_, *output):
+        text = ["There was 1 error:", "", "1) N\\CliTest::testRun", "Symfony\\Component\\Process\\Exception\\"
+                f"ProcessFailedException: The command \"{command}\" failed.", "", f"Exit Code: {exit_}", "",
+                "Working directory: /tmp/CliTest_a", "", "Output:", "================", *output, "",
+                "/app/tests/CliTest.php:12"]
+        return parse_phpunit(text, [None] * len(text), {})[0][1]["excerpt"]
+    general = "1(General error)"
+    a = excerpt("php8.2 app", general, "Loading...", "Uncaught Error: Call to undefined function foo() in /app/src/A.php:3")
+    b = excerpt("php8.3 app", general, "Uncaught Error: Call to undefined function foo() in /other/src/A.php:9")
+    c = excerpt("php8.2 app", general, "Uncaught Error: Call to undefined function bar() in /app/src/A.php:3")
+    segv = excerpt("php8.2 app", "139(Segmentation violation)")
+    return {
+        "the error line before the command": a == (
+            'ProcessFailedException: Uncaught Error: Call to undefined function foo() - The command "php8.2 app" failed.'),
+        "one error, two PHP versions: one signature": sig_of("test", a) == sig_of("test", b),
+        "two errors of one command: two signatures": sig_of("test", a) != sig_of("test", c),
+        "an exit code other than General error is named": segv.startswith("ProcessFailedException: Segmentation violation - "),
+        "nothing said: the message as PHPUnit prints it": excerpt("php8.2 app", general, "Loading...").startswith("Symfony\\"),
+    }
+
+
+def selftest_clear_fix():
+    """`annotate --fixed-by ''`: {check: passed}."""
+    import contextlib
+    import io
+    c = {}
+    with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()):
+        ns = argparse.Namespace(dir=sd, repo=None)
+        jdump(os.path.join(sd, "scan.json"), {})
+        row = {"run_id": 1, "branch": "main", "workflow": "u.yml", "event": "push", "sha": "s1", "date": "2026-11-01"}
+        with open(os.path.join(sd, "runs.jsonl"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(row) + "\n")
+        write_failures(ns, [dict(row, job_id=10, job="Unit", key="A::t", kind="test", section="failure", excerpt="boom",
+                                 component=None, sig=sig_of("test", "boom"))])
+
+        def annotate(**kw):
+            cmd_annotate(argparse.Namespace(**{**dict.fromkeys(("status", "owner", "override", "notes", "append_notes",
+                "board", "fixed_by", "merged_at", "fix_commit")), "dir": sd, "match": "^A::t#", "all_sigs": False, **kw}))
+            return next(iter(jload(os.path.join(sd, "manual.json")).values()), {})
+        m = annotate(status="fixed", notes="n", fixed_by="7", merged_at="2026-11-02", fix_commit=["main=abc"])
+        c["recorded"] = m.get("fixed_by") == {"pr": 7, "merged_at": "2026-11-02", "commits": {"main": "abc"}}
+        try:
+            annotate(fixed_by="", merged_at="2026-11-03")
+            c["'' with another fix field is refused"] = False
+        except SystemExit:
+            c["'' with another fix field is refused"] = "fixed_by" in next(iter(jload(os.path.join(sd, "manual.json")).values()))
+        m = annotate(fixed_by="")
+        c["'' removes the fix record and nothing else"] = "fixed_by" not in m and (m["status"], m["notes"]) == ("fixed", "n")
+    return c
 
 
 def returned_pairs(fn):
@@ -7105,6 +7209,31 @@ def selftest_suggested():
         t["a new commit that lacks the file: T and its manual.json record gone"] = (
             rules("P::t") == [] and "suggested" not in man("P::t"))
 
+        # a merged branch, and a PR against another maintained branch than base_branch
+        def merge(into, what):
+            git_("checkout", "-q", into)
+            git_("merge", "-q", "--no-ff", "-m", f"merge {what}", what)
+            return git_("rev-parse", "HEAD")[:10]
+
+        def t_of(key, sha, base_, base_branch=""):
+            return suggest_t({"key": key, "occurrences": [{"sha": sha, "base": base_}]}, Git(repo), base_branch,
+                             re.compile(r"^(main|1\.x)$")) or {}
+        m1 = merge("main", c1b)
+        commit("main", None, {"src/later.php": "l"})
+        x1 = commit("1.x", base, {"src/A.php": "from 1.x"})
+        x2 = commit("fix1x", x1, {"src/B.php": "fix"})
+        ev = t_of("A::t", c1, "main").get("evidence", "")
+        t["a merged branch: compared with the base before its merge"] = f"merge-base {base} with main before its merge {m1}" in ev
+        t["a merged branch that leaves the file alone: no T"] = t_of("C::t", c1, "main") == {}
+        git_("checkout", "-q", "main")
+        direct = commit("main", None, {"src/A.php": "pushed"})
+        commit("main", None, {"src/later.php": "l2"})
+        t["a commit pushed to the base itself: no T"] = t_of("A::t", direct, "main") == {}
+        t["a PR against a maintained branch: that branch, not base_branch"] = (
+            "with 1.x" in t_of("B::t", x2, "1.x", "main").get("evidence", "") and t_of("A::t", x2, "1.x", "main") == {})
+        merge("1.x", x2)
+        t["the same once merged"] = "with 1.x before its merge" in t_of("B::t", x2, "1.x", "main").get("evidence", "")
+
         f_ = out["suggest_fields"]
         cmd_candidates(argparse.Namespace(dir=sd, repo=None, kb=None))
         cands = jload(os.path.join(sd, "out", "candidates", "candidates.json"))
@@ -7264,7 +7393,8 @@ def main():
     a.add_argument("--notes", help="replace the notes")
     a.add_argument("--append-notes", help="add a line '<UTC date>: <text>' to the notes")
     a.add_argument("--board", help="board record, e.g. fix-12")
-    a.add_argument("--fixed-by", help="upstream PR number that fixed it")
+    a.add_argument("--fixed-by", help="upstream PR number that fixed it; '' removes the fix record (PR, merge "
+                                      "date, commits); the status is left as it is")
     a.add_argument("--merged-at", help="merge date of that PR (ISO 8601)")
     a.add_argument("--fix-commit", action="append", metavar="BRANCH=SHA",
                    help="merge commit of the fix on a branch (repeatable)")
