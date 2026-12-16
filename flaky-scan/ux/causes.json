@@ -20,6 +20,49 @@
   "ticket": "",
   "title": "symfony/ux browser tests: Firefox page closed during page.goto mid-run"
  },
+ "ux-composer-corrupt-dist-download": {
+  "actionable": "yes",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "download is external, but a retry/cache step in the ux workflows removes the job failure; 69 jobs in 3.5 months",
+  "board": "",
+  "evidence": [
+   "69 jobs, 69 runs, 2026-08-31..12-13, 3.x and many PR branches, Linux and Windows",
+   "e.g. 3.x 2026-09-09 Dropzone (Windows), clfer:fix-ci-windows-sodium 2026-12-13"
+  ],
+  "fix_idea": "retry composer install once on a zip error in the workflow (or shared composer cache across package installs)",
+  "mechanism": "per-package composer install (src/*/) downloads a dist zip that arrives empty or truncated; composer aborts (\"corrupted zip archive (0 bytes)\", \"not a valid zip archive, error 35\", \"not a zip archive\"); Autocomplete, LiveComponent, Cropperjs most hit",
+  "ticket": "",
+  "title": "symfony/ux CI: composer dist zip truncated or corrupt"
+ },
+ "ux-composer-windows-cache-lock": {
+  "actionable": "yes",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "how the workflow runs composer on Windows can avoid the shared-cache lock",
+  "board": "",
+  "evidence": [
+   "16 jobs, 16 runs, 2026-09-02..12-10, 3.x x6"
+  ],
+  "fix_idea": "serialize per-package installs on Windows or give each its own COMPOSER_CACHE_DIR",
+  "mechanism": "copy(C:/Users/runneradmin/AppData/Local/Composer/files/...zip) fails with Permission denied: the cache file is held open (parallel composer process or Defender scan) on the Windows runner",
+  "ticket": "",
+  "title": "symfony/ux Windows CI: composer cache file copy Permission denied"
+ },
+ "ux-dockerhub-rate-limit": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "Docker Hub limit/outage day (2026-10-09), not seen since",
+  "board": "",
+  "evidence": [
+   "4 runs on 3.x, 2026-10-09; same day as maker-bundle Docker Hub timeouts"
+  ],
+  "fix_idea": "docker login or a ghcr.io mirror of the image",
+  "mechanism": "pulling the mercure service image hits toomanyrequests (unauthenticated limit) on the shared runner IP",
+  "ticket": "",
+  "title": "Docker Hub unauthenticated pull rate limit (mercure image)"
+ },
  "ux-icons-live-iconify-network": {
   "board": "",
   "evidence": [
@@ -32,6 +75,20 @@
   "mechanism": "Four #[Group(network)] Icons integration tests import icons from the real Iconify API through the kernel HttpClient; a connection reset or idle timeout from the remote fails them.",
   "title": "symfony/ux Icons tests call the live api.iconify.design"
  },
+ "ux-importmap-jsdelivr-5xx": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "CDN outage",
+  "board": "",
+  "evidence": [
+   "11 jobs, 5 runs, feat-* LiveComponent branches, 2026-10-14..11-16"
+  ],
+  "fix_idea": "none in the repo",
+  "mechanism": "bin/console importmap:install downloads 43 packages from cdn.jsdelivr.net and aborts on an Error 503",
+  "ticket": "",
+  "title": "importmap:install fails on jsDelivr 5xx"
+ },
  "ux-map-firefox-goto-load-timeout": {
   "board": "",
   "evidence": [
@@ -41,6 +98,34 @@
   "mechanism": "page.goto('/ux-map/basic?...') waits for 'load' and times out at 30 s mid-run on firefox-latest only (6 entries, Leaflet and Google); likely the load event waits on external map resources (Leaflet default tiles from tile.openstreetmap.org, Google Maps API); not reproduced",
   "ticket": "",
   "title": "symfony/ux Map browser tests: page.goto load timeout (30 s) on firefox-latest"
+ },
+ "ux-npm-registry-unavailable": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "package registry availability / publish lag",
+  "board": "",
+  "evidence": [
+   "18 jobs, 9 runs, 2026-09-16..12-03; 12 are 404 (8 on Kocal:stimulus-fork), 5 fetch failed"
+  ],
+  "fix_idea": "none in the repo",
+  "mechanism": "npm/pnpm install gets \"Could not reach registry.npmjs.org\" or a 404 for a package version",
+  "ticket": "",
+  "title": "npm registry fetch failed / 404"
+ },
+ "ux-pnpm-node-runtime-download": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "Node.js download outage on one day",
+  "board": "",
+  "evidence": [
+   "7 jobs, 5 runs, all 2026-10-28 (3.x, container-build-without-dump-directory)"
+  ],
+  "fix_idea": "none; nodejs.org download outage that day",
+  "mechanism": "pnpm runtime set node ^22.18.0 -g exits 1 when the Node.js download fails",
+  "ticket": "",
+  "title": "pnpm runtime set node fails to download Node.js"
  },
  "ux-shadcn-dropdown-focus-after-open": {
   "board": "",

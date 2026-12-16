@@ -12,7 +12,42 @@
   "notes": "2026-12-10: triage 2026-12-10: new benchmarks app test asserts messages without quotes (\"live/props\" vs live/props), run 44420408243; next commit c1a7d762 green"
  },
  "FATAL Declaration of Symfony\\UX\\DesignTokens\\Tests\\Fixtures\\RecordingLogger::log($leve#14120725": {
-  "links_searched": "2026-12-15"
+  "classification_override": "real",
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: test fixture of the in-progress DesignTokens component on branch sa/ux-design-tokens does not match the installed psr/log LoggerInterface::log signature; branch-local code breakage",
+  "status": "not-flaky"
+ },
+ "INFRA composer: Windows cache file locked#5e03a58d": {
+  "cause": "ux-composer-windows-cache-lock",
+  "status": "triaged"
+ },
+ "INFRA composer: corrupted (0-byte) dist download#5e03a58d": {
+  "cause": "ux-composer-corrupt-dist-download",
+  "status": "triaged"
+ },
+ "INFRA composer: corrupted dist download (not a valid zip archive)#5e03a58d": {
+  "cause": "ux-composer-corrupt-dist-download",
+  "status": "triaged"
+ },
+ "INFRA composer: corrupted dist download (not a zip archive)#5e03a58d": {
+  "cause": "ux-composer-corrupt-dist-download",
+  "status": "triaged"
+ },
+ "INFRA docker: Docker Hub pull rate limit#5e03a58d": {
+  "cause": "ux-dockerhub-rate-limit",
+  "status": "triaged"
+ },
+ "INFRA importmap: jsDelivr CDN error#5e03a58d": {
+  "cause": "ux-importmap-jsdelivr-5xx",
+  "status": "triaged"
+ },
+ "INFRA npm: registry unreachable or version not yet published#5e03a58d": {
+  "cause": "ux-npm-registry-unavailable",
+  "status": "triaged"
+ },
+ "INFRA pnpm: Node.js runtime download failed#5e03a58d": {
+  "cause": "ux-pnpm-node-runtime-download",
+  "status": "triaged"
  },
  "Symfony\\UX\\Autocomplete\\Tests\\Functional\\FieldAutocompleterTest::testItReturnsBasicResults#6bf823f1": {
   "classification_override": "flaky",
@@ -112,6 +147,11 @@
  "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\ImportCommandTest::testReportsAnUnreadableInput#ff17c858": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: new DesignTokens PR: identical deterministic failures (Unknown named parameter $deepClone on Symfony 7.4/lowest, Windows path/annotation asserts) on both bfe35e05 (09-27) and d0a56a55 (12-07)"
+ },
+ "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\LintDesignTokensCommandTest::testADocumentALintedResolverCompletesIsLintedAndFixed#2f297792": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows-only path separator / CRLF mismatch in expected output (\".../dt-tests-*/theme\\brand.tokens.json\\r\\n\") on PR branch smnandre:sa/ux-design-tokens, which adds the component; deterministic",
+  "status": "not-flaky"
  },
  "Symfony\\UX\\DesignTokens\\Tests\\Unit\\Command\\LintDesignTokensCommandTest::testAResolutionThatFailsIsReportedEvenWhenEveryDocumentIsValid#d9599c89": {
   "classification_override": "real",
@@ -1104,6 +1144,10 @@
   "notes": "external Google Maps response: test expected the \"Oops\" error text, empty on firefox; fixed upstream #3888 (3882834c, accepts any Google outcome); gate: pass",
   "status": "fixed"
  },
+ "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#3ebd708d": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: one occurrence, expect(locator).toBeVisible() failed; possibly the Google Maps API load (cf. ux-map-firefox-goto-load-timeout) but different symptom; watch",
+  "status": "triaged"
+ },
  "src/Map/src/Bridge/Google/assets/test/browser/map.test.ts › Can render basic map#8db81b86": {
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
@@ -1143,6 +1187,10 @@
   "cause": "ux-map-firefox-goto-load-timeout",
   "classification_override": "flaky",
   "notes": "page.goto timeout, one PR branch only\n2026-12-10: analysis 2 2026-12-10: firefox-latest page.goto 30 s timeout on first request of the Map package; same pattern on 3.x for other map tests; config has no retries and no readiness wait.\n2026-12-12: ux-08 fixer: not the worker config fetch of ux-08 (page.goto load timeout mid-run, firefox-latest only); moved to cause ux-map-firefox-goto-load-timeout",
+  "status": "triaged"
+ },
+ "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render markers, zoomed on Paris, Lyon marker should be hidden#da39a3ee": {
+  "notes": "2026-12-16: re-scan triage 2026-12-15: one occurrence, no excerpt parsed (sig da39a3ee = empty excerpt); watch",
   "status": "triaged"
  },
  "src/Map/src/Bridge/Leaflet/assets/test/browser/map.test.ts › Can render polylines#8db81b86": {
@@ -1594,6 +1642,10 @@
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: snapshot missing for new toast recipe in run 36766739909; next commit d7828635 adds the 24 PNGs, green"
  },
+ "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (dark)#a4325c4d": {
+  "cause": "ux-toolkit-screenshot-render-flake",
+  "status": "triaged"
+ },
  "src/Toolkit/assets/test/browser/fixtures.ts › daisyui-5/drawer › opens the icon-only sidebar (light)#a4325c4d": {
   "cause": "ux-toolkit-screenshot-render-flake",
   "classification_override": "flaky",
@@ -2011,5 +2063,10 @@
  "src/Vue/assets/bin/release_packages.test.ts › every package this repository publishes belongs to a subtree splitsh.json declares#055f6718": {
   "classification_override": "real",
   "notes": "2026-12-10: triage 2026-12-10: feat/router-component db131e4 (run 37913009590): PR's own breakage (Router bundle uses framework.router 'fallbacks' on lowest deps / Router package.json not in split list); next commit c93d8d4 all green."
+ },
+ "test/unit/ui/panel.test.js › Panel > has centered identity, navigation actions, and a minimal status footer#5a6881c7": {
+  "classification_override": "real",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: deterministic DOM assertion (expected [monitor-status], got [monitor-status, footer-button]) on PR branch MrYamous:feat/change-theme-color only, 2 runs; the PR changes the panel UI",
+  "status": "not-flaky"
  }
 }
