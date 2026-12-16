@@ -20,15 +20,16 @@
   "title": "RedisTagAwareRelayAdapterTest::testRefreshAfterExpires: item still a hit after sleep(2) with TTL 1"
  },
  "clock-datepoint-two-clock-reads": {
-  "board": "",
+  "board": "fix-47",
   "evidence": [
    "jobs 122485420004 sha 52d6aab1b and 124773269117 sha e05d362ed (11-01 06:34 UTC): 3600 s off, NY ambiguous hour",
    "job 145627323283 sha 4b4b2d241 (12-05): now Asia/Tokyo, unit low-deps only",
    "src/Symfony/Component/Clock/Tests/DatePointTest.php l.41-53"
   ],
-  "fix_idea": "Freeze the clock (mockTime/ClockMock) in this test so reference and DatePoint see the same instant, which also removes the DST-fold dependency.",
-  "mechanism": "The test builds $reference then DatePoint with real clocks and asserts timestamps within 1 s; a runner stall of seconds fails it, and the (now, America/New_York) data set was exactly 3600 s off during the US DST fold",
-  "title": "DatePointTest::testNativeClockGivesSameResultAsReferenceDate reads two real clocks"
+  "fix_idea": "Product fix on 7.4 (fix-47): also try Y-m-d\\TH:i:s.uP e. Test fix on 8.2 (fix-47-82): bound the date between references read before and after it. Freezing the clock would skip the NativeClock path under test.",
+  "mechanism": "Three causes. (1) Product bug, 6 of 8 failures: DatePoint built from a reference copies its wall time, which PHP resolves to the first occurrence west of UTC, so the second one is 1 h early. (2) More than 1 s between the two clock reads of the test. (3) One read on microsecond 0.",
+  "ticket": "",
+  "title": "DatePoint one hour off in the fall-back hour west of UTC, and DatePointTest reads two real clocks"
  },
  "config-cache-same-second-after-load": {
   "board": "",

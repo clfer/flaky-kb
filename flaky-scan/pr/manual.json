@@ -5130,15 +5130,17 @@
   "cause": "clock-datepoint-two-clock-reads",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Wall-clock. 11-01 all 6 jobs of e05d362 at 06:34 UTC: data set ('now','America/New_York'), exactly 3600 s off = US DST fold (NY 01:34 EST, ambiguous hour), next commit green. 10-27: 'now Asia/Tokyo' 4 s apart (>1 s delta), runner stall. Test reads two real clocks.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Wall-clock. 11-01 all 6 jobs of e05d362 at 06:34 UTC: data set ('now','America/New_York'), exactly 3600 s off = US DST fold (NY 01:34 EST, ambiguous hour), next commit green. 10-27: 'now Asia/Tokyo' 4 s apart (>1 s delta), runner stall. Test reads two real clocks.\n2026-12-15: fix-47: 6 of 7 are a DatePoint product bug (reference in the second occurrence of the fall-back hour west of UTC, fixed on 7.4), 1 is a 4 s stall between two clock reads (test fix on 8.2, fix-47-82); repro/clock-datepoint-fold-first-occurrence",
+  "owner": "local fixer-fix-47",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Clock\\Tests\\DatePointTest::testNativeClockGivesSameResultAsReferenceDate#c0e3d45f": {
   "cause": "clock-datepoint-two-clock-reads",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: triage 2026-12-10: DatePointTest::testNativeClockGives... compares two wall-clock reads (reference vs DatePoint, microsecond check) data set 'now Asia/Tokyo'; only unit low-deps of 4b4b2d2 failed, Windows and other jobs of the same sha green (job 145627323283)",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: DatePointTest::testNativeClockGives... compares two wall-clock reads (reference vs DatePoint, microsecond check) data set 'now Asia/Tokyo'; only unit low-deps of 4b4b2d2 failed, Windows and other jobs of the same sha green (job 145627323283)\n2026-12-15: fix-47-82: one of the two clock reads fell on microsecond 0 (1 in 10^6); test fix on 8.2; repro/clock-datepoint-fold-first-occurrence",
+  "owner": "local fixer-fix-47",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Clock\\Tests\\MockClockTest::testSleep#331d70a5": {
   "classification_override": "real",
