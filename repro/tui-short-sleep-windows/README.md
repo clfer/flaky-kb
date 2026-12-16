@@ -13,7 +13,7 @@
 ## Mechanism
 Both tests schedule a callback 1 ms later, `usleep(2000)`, then call `tick()` once. The Tui is started at that point, so `TickScheduler::runDue()` skips the callback only when `next_run_at > microtime(true)`: less than 1 ms passed across the 2 ms sleep. The failure itself is the fingerprint. A stall, named in the triage, is excluded: it makes the timer more due.
 
-Likely reason (not measured on the CI runner): PHP on Windows implements `usleep()` with a relative waitable timer (php-src `win32/time.c`), which counts in system clock ticks (15.6 ms by default), and `microtime()` with `GetSystemTimePreciseAsFileTime()`. A short sleep started just before a tick ends on that tick. Microsoft documents that a relative timer can expire up to one clock period early (Windows drivers, "Timer Accuracy").
+Reason, measured on Windows (below): PHP on Windows implements `usleep()` with a relative waitable timer (php-src `win32/time.c`), which counts in system clock ticks (15.6 ms by default), and `microtime()` with `GetSystemTimePreciseAsFileTime()`. A short sleep started just before a tick ends on that tick. Microsoft documents that a relative timer can expire up to one clock period early (Windows drivers, "Timer Accuracy").
 
 `testScheduledCallbacksRunAgainWhenAStoppedTuiStartsAgain` sleeps 2 ms too, but cannot fail: its timer is due after either of its two sleeps, and the second one starts right after a tick.
 
@@ -30,6 +30,24 @@ Likely reason (not measured on the CI runner): PHP on Windows implements `usleep
 
 A `LoaderTest` run alone does not fail with the real clock (0/200): class loading between the scheduling and the sleep already takes 1 ms.
 
+## Measured on Windows
+[Run](https://github.com/clfer/symfony-fork/actions/runs/49899691348) of 2026-12-16 on a fork branch deleted since: `windows-2022`, PHP 8.4.1 x86, same setup as the failing job. Clock tick: median 15.62 ms.
+
+| asked | machine | sleeps | shortest | median | longest | 1 ms timer not due |
+|---|---|---|---|---|---|---|
+| 2 ms | idle | 5000 | 0.06 ms | 7.6 ms | 19.4 ms | 294 (5.9%) |
+| 2 ms | 8 busy processes | 5000 | 0.43 ms | 249 ms | 532 ms | 1 |
+| 18 ms | idle | 2000 | 7.1 ms | 23.4 ms | 32.8 ms | 0 |
+| 18 ms | 8 busy processes | 2000 | 10.6 ms | 26.7 ms | 401 ms | 0 |
+| 50 ms | idle | 1000 | 37.8 ms | 54.1 ms | 65.5 ms | 0 |
+| 50 ms | 8 busy processes | 1000 | 35.6 ms | 54.2 ms | 64.9 ms | 0 |
+
+Tui suite in a loop, 4 runs in parallel: 104/400 runs fail without the fix (70 times `TuiTest`, 40 times `LoaderTest`, with the CI messages, no other test), 0/400 with it.
+
+- 5.9% fits a start at a random moment of the tick (1 ms in 15.6, 6.4%). The rates in the loop, 17.5% and 10%, are higher and not explained: the start is probably not random within the suite (not checked). The CI shows about 2%.
+- 18 ms would have been enough too; 50 ms keeps more margin.
+- The four CI failures themselves can no longer be measured.
+
 ## Fix and verification
 Branch `fix-tui-short-sleep-windows` (8.1), test-only: both sleeps last 50 ms. A sleep cut by one tick still leaves about 34 ms for a 1 ms timer. It stays below the loader's default 80 ms interval, so losing `setIntervalMs(1)` still fails the test. A 2 s stall passes (the loader moves at most 8 of its 10 frames per tick).
 
@@ -37,7 +55,7 @@ Branch `fix-tui-short-sleep-windows` (8.1), test-only: both sleeps last 50 ms. A
 - `ClockMock` not used: Tui has no `SymfonyExtension` in its `phpunit.xml.dist`, and the clock reads are in `Tui\Loop`, outside the namespaces it mocks by default for these tests.
 - Mutations, each failing the fixed tests as it fails the old ones: draw after `stop()` (#69379 reverted): 4/4 data sets; `stop()` drops the scheduled callbacks (#69383 reverted): LoaderTest; `setIntervalMs()` ignored: LoaderTest.
 - Tui suite: 2410 tests green (PHP 8.4).
-- Independent review: GREEN on ad0f5d830b3 (2026-12-16). Its own model of the timer: 62 and 65 failures in 1000 before the fix, 0 in 1000 after. Not run on Windows.
+- Independent review: GREEN on ad0f5d830b3 (2026-12-16). Its own model of the timer: 62 and 65 failures in 1000 before the fix, 0 in 1000 after. The Windows run came after the review.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Failed asserting that true is false.` in Tui `TuiTest::testNothingIsDrawnOnceStopped`

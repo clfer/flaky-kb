@@ -7704,7 +7704,7 @@
   "cause": "tui-usleep-2ms-vs-1ms-timer",
   "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: data set \"from a scheduled callback\": scheduleInterval(0.001) + usleep(2000) + tick(); callback not yet due on Windows\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: data set \"from a scheduled callback\": scheduleInterval(0.001) + usleep(2000) + tick(); callback not yet due on Windows\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows\n2026-12-16: fix-49: cause confirmed on Windows (fork run 49899691348): 294 of 5000 usleep(2000) end before 1 ms; Tui suite 104/400 runs fail without the fix, 0/400 with it",
   "owner": "local fixer-fix-49",
   "status": "fix-proposed"
  },
@@ -7713,7 +7713,7 @@
   "cause": "tui-usleep-2ms-vs-1ms-timer",
   "classification_override": "flaky",
   "links_searched": "2026-12-16",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows only, interval 1 ms, usleep 2 ms, one tick (LoaderTest.php:233-245)\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows",
+  "notes": "2026-12-16: re-scan triage 2026-12-15: Windows only, interval 1 ms, usleep 2 ms, one tick (LoaderTest.php:233-245)\n2026-12-16: fix-49: usleep(2 ms) can end up to one clock tick early on Windows (likely), so the 1 ms timer is not due; a stall is excluded. Fix: sleep 50 ms, branch fix-tui-short-sleep-windows (8.1). repro/tui-short-sleep-windows\n2026-12-16: fix-49: cause confirmed on Windows (fork run 49899691348): 294 of 5000 usleep(2000) end before 1 ms; Tui suite 104/400 runs fail without the fix, 0/400 with it",
   "owner": "local fixer-fix-49",
   "status": "fix-proposed"
  },

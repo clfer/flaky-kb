@@ -427,10 +427,11 @@
   "board": "fix-49",
   "evidence": [
    "triage: jobs 152548840310 (8.2), 152672032039 (8.3): LoaderTest.php:245 frame unchanged",
-   "triage: jobs 151834787888, 152359217682 (8.3): TuiTest.php:814 isRunning still true, data set \"from a scheduled callback\" (scheduleInterval 0.001 + usleep 2000, TuiTest.php:824-827)"
+   "triage: jobs 151834787888, 152359217682 (8.3): TuiTest.php:814 isRunning still true, data set \"from a scheduled callback\" (scheduleInterval 0.001 + usleep 2000, TuiTest.php:824-827)",
+   "fork run 49899691348 (windows-2022, PHP 8.4.1 x86, 2026-12-16): 294 of 5000 usleep(2000) end before 1 ms; Tui suite 104/400 runs fail without the fix, 0/400 with it"
   ],
   "fix_idea": "fix-49: sleep 50 ms (several clock ticks, below the 80 ms default interval of the loader), still one tick(). repro/tui-short-sleep-windows",
-  "mechanism": "The tests schedule a 1 ms timer (next_run_at from microtime(true), TickScheduler), usleep(2000), then call tick() once. On Windows usleep() can likely end up to one system clock tick (15.6 ms) early (relative waitable timer, php-src win32/time.c), so less than 1 ms passes and the callback is skipped. A stall is excluded: it makes the timer more due.",
+  "mechanism": "The tests schedule a 1 ms timer (next_run_at from microtime(true), TickScheduler), usleep(2000), then call tick() once. On Windows usleep() can end up to one system clock tick (15.6 ms) early (relative waitable timer, php-src win32/time.c; measured on windows-2022), so less than 1 ms passes and the callback is skipped. A stall is excluded: it makes the timer more due.",
   "ticket": "",
   "title": "Tui tests usleep(2 ms) then tick() and expect a 1 ms microtime timer to be due"
  },
