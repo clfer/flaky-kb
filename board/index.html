@@ -185,10 +185,8 @@
   .cd-top { display: flex; align-items: baseline; gap: var(--cds-gap-sm); }
   .cd-top .cd-build { flex: 1; min-width: 0; }
   .cd-gear { font: inherit; padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; }
-  /* The artifact frame grows to the page's height, so a fixed modal centers on the whole page: when the page does not
-     scroll inside its frame, the gear's handler opens it level with the gear (class cd-anchored, --cd-set-top). */
-  dialog.cd-set { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(42rem, calc(100vw - 2rem)); max-height: min(calc(100vh - 2rem), 48rem); overflow: auto; box-sizing: border-box; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); padding: var(--cds-pad-lg); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
-  dialog.cd-set.cd-anchored { bottom: auto; margin-top: 0; top: var(--cd-set-top, 1rem); }
+  /* Pinned near the top, not centered: the artifact frame grows to the page's height, so a centered modal lands mid-page. */
+  dialog.cd-set { position: fixed; inset: 0; top: 1rem; bottom: auto; margin: 0 auto; height: fit-content; width: min(42rem, calc(100vw - 2rem)); max-height: min(calc(100vh - 2rem), 48rem); overflow: auto; box-sizing: border-box; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); padding: var(--cds-pad-lg); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
   dialog.cd-set::backdrop { background: rgba(0, 0, 0, .45); }
   .cd-set-body { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
   .cd-set section { display: flex; flex-direction: column; gap: var(--cds-gap-xs); padding-top: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); }
@@ -2043,18 +2041,8 @@
   csOn('cd-do-reinit-att', () => csRun('reinit-att'));
   csOn('cd-set-close', () => document.querySelectorAll('#cd-set').forEach((d) => { if (!S.busy) d.close(); }));
   document.querySelectorAll('#cd-set').forEach((d) => d.addEventListener('cancel', (e) => { if (S.busy) e.preventDefault(); }));
-  // When the page does not scroll inside its frame (the frame grows to the page), a centred modal lands mid-page, out of
-  // sight: open it level with the gear the reader just pressed, kept inside the page.
-  const csPlace = (d) => {
-    const de = document.documentElement, framed = !!de && de.scrollHeight <= window.innerHeight + 1;
-    d.classList.toggle('cd-anchored', framed);
-    if (!framed) return;
-    let top = 16;
-    document.querySelectorAll('#cd-gear').forEach((g) => { top = g.getBoundingClientRect().top; });
-    d.style.setProperty('--cd-set-top', Math.max(16, Math.min(top, window.innerHeight - d.offsetHeight - 16)) + 'px');
-  };
   csOn('cd-gear', async () => {
-    document.querySelectorAll('#cd-set').forEach((d) => { if (!d.open) { d.showModal(); csPlace(d); } });
+    document.querySelectorAll('#cd-set').forEach((d) => { if (!d.open) d.showModal(); });
     await csRole();
     await csReadDb();
     csButtons();
