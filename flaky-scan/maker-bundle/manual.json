@@ -1,4 +1,12 @@
 {
+ "INFRA chocolatey: package source unreachable#5e03a58d": {
+  "cause": "maker-chocolatey-source-down",
+  "status": "triaged"
+ },
+ "INFRA docker hub: image pull failed (rate limit / timeout)#5e03a58d": {
+  "cause": "maker-dockerhub-pull-timeout",
+  "status": "triaged"
+ },
  "Symfony\\Bundle\\MakerBundle\\Tests\\FileManagerTest::testGetTemplateOverridePath#9388e36c": {
   "classification_override": "real",
   "notes": "2026-12-09: triage 2026-12-09: PR feature/template-overrides: new test expects a backslash path, got forward slashes on Windows (D:\\a\\...\\tests/tmp/... vs D:/a/...); deterministic path-separator bug of the PR's tests (jobs 130175288615, 130457520325)."
