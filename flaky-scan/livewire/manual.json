@@ -1,4 +1,12 @@
 {
+ "INFRA actions: artifact download 403#5e03a58d": {
+  "cause": "livewire-gh-artifact-403",
+  "status": "triaged"
+ },
+ "INFRA composer: orchestral/canvas zip download failed#5e03a58d": {
+  "cause": "livewire-codeload-dist-404",
+  "status": "triaged"
+ },
  "LegacyTests\\Browser\\Actions\\Test::test#53c9d338": {
   "cause": "livewire-legacy-actions-click-lost",
   "classification_override": "flaky",
@@ -950,6 +958,11 @@
   "notes": "2026-12-10: triage 2026-12-10: Timestamp assertions (lazy vs polling request times) off by 10-40 ms, passed on re-run (job 102286930399 etc.). Wall-clock timing; b6730559 is also a broken PR commit.",
   "status": "triaged"
  },
+ "Livewire\\Features\\SupportLazyLoading\\BrowserTest::test_can_defer_lazy_load_component_without_mount_using_route#13ee4452": {
+  "cause": "livewire-virtual-props-lazy-race",
+  "classification_override": "flaky",
+  "status": "triaged"
+ },
  "Livewire\\Features\\SupportLegacyModels\\Tests\\DataBindingModelsBrowserTest::test_it_enables_changing_model_attributes_that_have_not_been_initialized_using_entangle#483fff5a": {
   "cause": "livewire-entangle-debounce-race",
   "classification_override": "flaky",
@@ -1025,7 +1038,10 @@
   "status": "wontfix"
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_livewire_before_navigate_event_is_fired_when_click#7e693531": {
-  "links_searched": "2026-12-15"
+  "cause": "livewire-navigate-assertsee-stale-body",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-15",
+  "status": "triaged"
  },
  "Livewire\\Features\\SupportNavigate\\BrowserTest::test_named_elements_visibly_transition_between_pages#50361849": {
   "classification_override": "real",
@@ -1307,7 +1323,10 @@
   "status": "fix-proposed"
  },
  "Livewire\\Tests\\AlpineUiBrowserTest::test_component_with_combobox_and_wire_model_live_should_not_cause_infinite_loop#8d7daccd": {
-  "links_searched": "2026-12-15"
+  "cause": "livewire-alpine-ui-cdn",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-15",
+  "status": "triaged"
  },
  "Livewire\\Tests\\AlpineUiBrowserTest::test_component_with_listbox_and_wire_model_live_should_not_cause_infinite_loop#8d7daccd": {
   "cause": "livewire-alpine-ui-cdn",

@@ -9,6 +9,20 @@
   "mechanism": "test script tag points to unpkg.com; if the CDN is late the listbox button is not interactable.",
   "title": "AlpineUiBrowserTest loads @alpinejs/ui from unpkg at runtime"
  },
+ "livewire-codeload-dist-404": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "package registry / codeload 404, outside the repo",
+  "board": "",
+  "evidence": [
+   "runs 38691606892, 38692048843, 38694327954 (ghabriel25:fix/wire-dirty, 2026-10-15): Failed to download orchestra/canvas from dist (HTTP/2 404)"
+  ],
+  "fix_idea": "none in the repo",
+  "mechanism": "composer resolves a dist URL for orchestra/canvas that codeload.github.com answers 404 (tag/reference gone or CDN miss)",
+  "ticket": "",
+  "title": "composer dist of orchestra/canvas 404 on codeload.github.com"
+ },
  "livewire-data-loading-fixed-pause": {
   "board": "lw-03",
   "evidence": [
@@ -108,6 +122,20 @@
   "mechanism": "assertDialogOpened right after visit; NoAlertOpenException when the script alert has not fired yet.",
   "title": "FrontendAssets custom endpoint: dialog asserted before it opens"
  },
+ "livewire-gh-artifact-403": {
+  "actionable": "no",
+  "actionable_by": "veto-2026-12-15",
+  "actionable_on": "2026-12-16",
+  "actionable_why": "GitHub artifact service incident on one day",
+  "board": "",
+  "evidence": [
+   "runs 34249769741, 34249800034, 34252206447 (2026-09-08, 3 fork PRs)"
+  ],
+  "fix_idea": "none; GitHub service incident",
+  "mechanism": "download-artifact gets 403 \"Error from intermediary\" from ListArtifacts; all browser jobs of the run fail",
+  "ticket": "",
+  "title": "GitHub Actions artifact service 403 (2026-09-08)"
+ },
  "livewire-interceptors-cancel-margin": {
   "board": "",
   "evidence": [
@@ -159,6 +187,21 @@
   "fix_idea": "Make the request long enough or hold it with a release flag, and assert all loaders with one waitUntil/waitFor each.",
   "mechanism": "waitFor('@targeting') then assertVisible('@targeting-both') races a short loading request that may end between the two calls.",
   "title": "legacy_tests Browser/Loading: assertVisible right after waitFor on a short request"
+ },
+ "livewire-navigate-assertsee-stale-body": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "run 49323927463 job 151775005442 (3.x, 2026-12-14): StaleElementReferenceException at BrowserTest.php:900",
+   "BrowserTest.php:899-900 (3.x): ->click(\"@link.to.first\") ->assertSee(\"On first\"), no wait"
+  ],
+  "fix_idea": "waitForText(\"On first\") instead of assertSee after the navigating click",
+  "mechanism": "the third click on @link.to.first starts a wire:navigate; assertSee(\"On first\") right after grabs <body>, which navigate replaces, so WebDriver throws StaleElementReferenceException",
+  "ticket": "",
+  "title": "SupportNavigate before-navigate click: assertSee while wire:navigate swaps the body"
  },
  "livewire-navigate-html-attrs-race": {
   "board": "",
