@@ -47,7 +47,7 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-52",
   "evidence": [
    "job 148989877936 (7.4 b87f4340, x86 minimal-exts lowest-php, PHP 8.2.0): StreamOutputTest.php:113 assertFalse(running) failed; later 7.4 Windows runs green"
   ],
