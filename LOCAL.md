@@ -13,7 +13,7 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 | Scan (`collect`, `resolve`: Actions runs and job logs) | yes: path A of `flaky-scan/README.md` with `gh` on the laptop. Actions logs of a public repository are readable with any authenticated `gh`, so no CI helper sub-session | CI helper session sourced from the upstream repo (`KNOWLEDGE.md` section 2) |
 | Fixer steps 0-3 (triage, mechanism, injected repro, fix) | yes: a worktree of the local fork clone, tests through the analysis's test runner (section 2) | yes |
 | Reviewer (Fixer protocol step 5) | a separate local session (`PROTOCOL.md` section 1, "Reviewer") | reviewer subagent |
-| PR prep (step 6: PR text, compare link, board write) | yes; the user pushes the branch (section 3) | yes; the session pushes |
+| PR prep (step 6: PR text, compare link, board write) | yes; the session pushes (section 3) | yes; the session pushes |
 | `/flaky-kb-board-refresh` | yes: local path of the skill (`gh api` reads the PRs of public repositories directly) | yes |
 
 ## 2. Prerequisites
@@ -32,16 +32,30 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   `user.email …`, `commit.gpgsign false`). The same identity applies to KB commits in the analysis repository.
 
 ## 3. Rules that change
-- **One local session per fix, in its own `git worktree`** of the fork clone:
-  `git -C <fork> worktree add ../<fork>-fix-<slug> -b fix-<slug> upstream/<base>`, then install the dependencies and
-  run every test through the analysis's test runner (`KNOWLEDGE.md` "This analysis"), on every branch, never with
-  the host's own tools unless the runner says so. Remove the worktree once the fix is final
-  (`git -C <fork> worktree remove ../<fork>-fix-<slug>`); the branch stays.
-- **The session never pushes**, neither the fix branch nor the analysis repository's `main`, and never force-pushes. When a push is the
-  next step, it hands the user the exact command in a `bash` block, e.g.
-  `git -C <worktree> push -u origin fix-<slug>` or `git -C <kb> pull --rebase origin main && git -C <kb> push origin main`.
-  Commits stay local until the user pushes: a claim or a `manual.json` change is visible to other sessions only once
-  pushed, so the board record is the claim (`PROTOCOL.md` section 1 step 1).
+- **Two worktrees per fixer, never a shared checkout** (user rule, 2026-12-17):
+  - **The fix**, in a worktree of the fork clone:
+    `git -C <fork> worktree add ../<fork>-fix-<slug> -b fix-<slug> upstream/<base>`, then install the dependencies and
+    run every test through the analysis's test runner (`KNOWLEDGE.md` "This analysis"), on every branch, never with
+    the host's own tools unless the runner says so. Remove the worktree once the fix is final
+    (`git -C <fork> worktree remove ../<fork>-fix-<slug>`); the branch stays.
+  - **Its KB work** (claim, `manual.json`, `causes.json`, repro notes, `KNOWLEDGE.md` rows), in a worktree of the
+    analysis repository: start the fixer with `start_session` `use_worktree: true` from the analysis checkout (the app
+    puts it in `.claude/worktrees/<name>` on `claude/<name>`). The analysis checkout itself (`<kb>`, read by fork
+    worktrees and reviewers) stays on `main`, with no session's commits; nobody works on a long-lived shared branch.
+    `out/` is git-ignored, so run `flaky_scan.py --dir flaky-scan/<dir> all` in the worktree before reading candidates.
+- **The fixer pushes its own work** (user rule, 2026-12-17; never a force-push without the user's yes):
+  - **KB commits go straight to `main`, landed by their author**, not handed to a merger: the author knows what its
+    change means, a merger would have to rediscover it, and KB commits are small. Push the claim as soon as it is
+    committed (a claim is visible to other sessions only once on `main`), then again at the end (step 8):
+    `git fetch origin && git rebase origin/main && git push origin HEAD:main`; on a rejected push, the same again.
+    Conflicts: in `manual.json` or `causes.json`, take `origin/main`'s side and re-run your own `annotate` / `cause`
+    commands; in prose files, keep both sides. If a conflict needs a judgement on another session's content, stop
+    and ask the user; don't push a branch for someone else to merge.
+  - **The fix branch**, once the reviewer is `GREEN` (step 7): `git -C <worktree> push -u origin fix-<slug>`. No
+    `push_cmd` on the board record; `/flaky-kb-board-refresh` writes `pushed_at`. The user still opens the upstream PR.
+  - **When done** (the fix pushed and its KB commits on `main`, or the fixer stops), remove the KB worktree as well:
+    the app's worktree cleanup, or `git -C <kb> worktree remove .claude/worktrees/<name>` and
+    `git -C <kb> branch -d claude/<name>` (`-d` refuses while a commit is not on `main`).
 - **Where handovers live** is an analysis setting: `KNOWLEDGE.md` "This analysis", key **Handovers**.
 - **Board tools:** `PROTOCOL.md` section 0, **Board tools**: the desktop app's local sessions have the
   `claude-artifacts` tools (since 2026-12-08), with the action names mapped there.
@@ -64,8 +78,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 ## 4. Moving a fix between local and cloud
 The state that moves is the board record (stage, `fix_branch`, `note`), the latest handover document and the pushed
 fix branch; nothing else.
-- **Local → cloud:** commit on the fix branch, record the state on the board and write the handover; the user pushes
-  the fix branch and the analysis repository's `main` (commands from the session). The cloud session fetches `fix-<slug>` from the fork
+- **Local → cloud:** commit on the fix branch, record the state on the board and write the handover; the session
+  pushes the fix branch and lands its KB commits on `main` (section 3). The cloud session fetches `fix-<slug>` from the fork
   and follows the handover.
 - **Cloud → local:** the cloud session pushes its fix branch and writes its handover. Locally:
   `git -C <fork> fetch origin && git -C <fork> worktree add ../<fork>-fix-<slug> fix-<slug>`, then
