@@ -27,6 +27,7 @@ Branch `fix-console-stream-output-child-timeout` (8a3f28f202f, test-only, one fi
 - Mutation 1, `doWrite()` without its loop (the bug of #68738): the first test fails, `65536 is identical to 1000005`.
 - Mutation 2, `doWrite()` retrying after a failed write: the second test fails after 60 s, `The write keeps retrying after the reader went away.`
 - Console suite on 7.4 (sf-php84, Docker, the CI's excluded groups): 1820 tests, 77 skipped, green.
+- Independent review: GREEN (2026-12-17). Not run on a Windows runner.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `exceeded the timeout of 10 seconds.`
