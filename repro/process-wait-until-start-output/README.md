@@ -48,7 +48,16 @@ tests are unchanged; no assertion is removed or weakened.
 - On 8.2 (the fix applies as is): the same results, Process 246 tests with only that failure, the 12 HttpClient cases pass.
   No `Process` conflict when merging into 8.1, 8.2 and 8.3.
 - Independent review GREEN (2026-12-17), all 7 checks; HttpClient suite 1460 tests pass (without IPv6, Amp, `testUnixSocket`).
-- Windows: not run yet.
+- Windows (fork, `windows-2022`, PHP 8.4.1 x86, same setup as the failing job; branches `ci-repro-fix51`
+  [before](https://github.com/clfer/symfony-fork/actions/runs/49994524376), `ci-repro-fix51-after`
+  [after](https://github.com/clfer/symfony-fork/actions/runs/49994524343), 2026-12-17). The injection is switched on by
+  `FIX51_INJECT`, in `start()` and `WindowsPipes::readAndWrite()`, 0.5 s each; the "before" branch keeps the new test:
+  - forced race, `--filter testConnectionClosed`: before 3/3 runs fail on both classes, all 8 tests with the CI message
+    `Malformed URL "http://127.0.0.1:…`; after 0/3 on both;
+  - regression test: before 3/3 fail, after 0/3;
+  - nothing injected, 20 runs of the two classes (160 tests): 0 failures before and after, so no evidence from the
+    natural race either way;
+  - Process suite (226 tests, 24 skipped): before 1 failure, the new test; after OK.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Malformed URL "http://127.0.0.1:…`
