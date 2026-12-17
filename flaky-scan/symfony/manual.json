@@ -3806,7 +3806,7 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). usleep after the first chunk: <=0.09 s pass, >=0.11 s fails with the CI message (3/3 each) -> 0.1 s margin (0.5 s server pause vs 0.4 s idle timeout). Precedents #66077, #68318",
+  "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). usleep after the first chunk: <=0.09 s pass, >=0.11 s fails with the CI message (3/3 each) -> 0.1 s margin (0.5 s server pause vs 0.4 s idle timeout). Precedents #66077, #68318\n2026-12-17: fix-12 rework 2026-12-17: branch fix-async-decorator-timing-windows (7.4): commit 1 81ff2d2cb6c retries a stalled attempt (up to 3), commit 2 ccf608155c7 reverts it and adds transient-on-windows (Windows-load fallback, droppable). One-shot injected stall: base fails with the CI message, commit 1 passes. Review GREEN.",
   "owner": "fix-12",
   "status": "fix-proposed"
  },
@@ -4047,7 +4047,7 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). Injected usleep after each CurlHttpClient::request(): 4x0.15 s pass, 4x0.2 s fails \"1.055 is less than 1.0\" (3/3); baseline ~0.255 s. A stall inside __destruct gives the sibling \"TransportExceptionInterface expected\" instead. Precedents #66077, #68316",
+  "notes": "fix-12: transient-on-windows on branch fix-async-decorator-timing-transient-windows (7.4, 77fc061b2). Injected usleep after each CurlHttpClient::request(): 4x0.15 s pass, 4x0.2 s fails \"1.055 is less than 1.0\" (3/3); baseline ~0.255 s. A stall inside __destruct gives the sibling \"TransportExceptionInterface expected\" instead. Precedents #66077, #68316\n2026-12-17: fix-12 rework 2026-12-17: branch fix-async-decorator-timing-windows (7.4): commit 1 81ff2d2cb6c retries a stalled attempt (up to 3), commit 2 ccf608155c7 reverts it and adds transient-on-windows (Windows-load fallback, droppable). One-shot injected stall: base fails with the CI message, commit 1 passes. Review GREEN.",
   "owner": "fix-12",
   "status": "fix-proposed"
  },
