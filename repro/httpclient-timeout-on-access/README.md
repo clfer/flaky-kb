@@ -44,6 +44,10 @@ exit code.
 - HttpClient suite on 7.4, PHP 8.4: 1607 tests green before and after, same time (without `network`, `tty`, `benchmark`, IPv6, `testUnixSocket`). Amp v4 class: 147 OK.
 - Merges into 8.1, 8.2 and 8.3 without an HttpClient conflict. Not run on Windows.
 - Independent review: GREEN (2026-12-17), with its own freeze and mutation.
+- Time (Linux, PHP 8.4, own bridge network, 3 runs per client, `--log-junit`): `testTimeoutOnAccess` 0.17-0.19 s before
+  and after on Amp v5, Curl, Native and AsyncDecoratorTrait; `testTimeoutIsNotAFatalError` 0.80 s before and after; Curl and
+  Native classes together 46.4 s before and after (2 runs). The 2 s answer is never waited for: `finally` stops the server.
+  Not measured on Windows. Windows-load fallback (PROTOCOL.md section 1): not eligible, condition 3 fails (no measurable cost).
 - Left as is: the 0.3 s wait in `testTimeoutIsNotAFatalError` ("wait for the previous test to release the server"), no longer
   needed after this test, harmless; the `/timeout-header` requests with a 0.1 s timeout in `RetryableHttpClientTest` and
   `AsyncDecoratorTraitTest` (same margin, no failure recorded).
