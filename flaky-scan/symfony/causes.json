@@ -205,7 +205,11 @@
   "title": "TestHttpServer::start() restart on the same port: Native 'HTTP request failed'"
  },
  "httpclient-timeout-on-access-margin": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-50",
   "evidence": [
    "job 145680361843 (sha ef5941e896, PR nicolas-grekas:fu-before-after-aliases, 2026-12-05) Failed asserting that exception of type TransportExceptionInterface is thrown",
    "jobs 105700107881 (6df7f701eb, 2026-09-18) and 112833395469 (5ea19926f6, 10-07), 8.2 pushes; 8 hits in total",
@@ -213,6 +217,7 @@
   ],
   "fix_idea": "In testTimeoutOnAccess use '/timeout-header-slow' (2 s) like testTimeoutOnInitialize/Destruct did in #68514; the 0.1 s timeout is kept.",
   "mechanism": "HttpClientTestCase::testTimeoutOnAccess requests /timeout-header (usleep 300000) with timeout 0.1 and expects a TransportException; under a Windows stall > 0.2 s the headers arrive before the idle timer fires, so no exception is thrown. Same 50 ms-margin family as fix-16, but this test was not moved to the slow endpoint and is not tagged.",
+  "ticket": "",
   "title": "testTimeoutOnAccess: 0.1 s timeout vs 0.3 s endpoint leaves a 0.2 s margin"
  },
  "httpkernel-kerneltest-stale-mtime": {
