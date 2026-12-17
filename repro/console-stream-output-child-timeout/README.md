@@ -29,5 +29,12 @@ Branch `fix-console-stream-output-child-timeout` (8a3f28f202f, test-only, one fi
 - Console suite on 7.4 (sf-php84, Docker, the CI's excluded groups): 1820 tests, 77 skipped, green.
 - Independent review: GREEN (2026-12-17). Not run on a Windows runner.
 
+## Windows-load fallback (commit 2)
+Decided by the user on 2026-12-17 (`PROTOCOL.md` section 1, "Windows-load fallback"): the real fix adds 50 s to both bounds, judged too heavy for a failure seen only on the Windows x86 job (7/7), under its load (up to 12 suites on 2 cores; the 12 s start repro above).
+- Commit 2 (2749e2c714b) reverts 8a3f28f202f and adds `#[Group('transient-on-windows')]` (with its `use` line) to both tests. `git diff 4b7982ac1a0 2749e2c714b`: only those 3 lines.
+- Both tests and the class pass on both commits (2/2, 9/9); `--exclude-group transient-on-windows` gives "No tests executed".
+- Review of commit 2 (check 8 only, reviewer subagent): GREEN; it re-ran both mutations and the repro on commit 1.
+- Dropping commit 2 keeps the 60 s fix; the PR asks the maintainer to say so before merging.
+
 ## Links
 - KNOWLEDGE.md section 6 row: `exceeded the timeout of 10 seconds.`
