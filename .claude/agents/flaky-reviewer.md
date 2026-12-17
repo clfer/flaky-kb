@@ -57,6 +57,12 @@ commit messages.
    section 4 for that repository.
 7. **Rules.** The checklist and the commit rules of `PROTOCOL.md` section 1 (base branch, author, unsigned,
    trailers) are met; where the checklist differs from that section, the checklist wins.
+8. **Fallback.** Only when the last commit adds `transient-on-windows` (`PROTOCOL.md` section 1, "Windows-load
+   fallback"): run checks 2 and 5 on the commit before it (`<branch>~1`, in a second detached worktree or by checking
+   it out in yours), which is the real fix; then check that the last commit reverts it exactly (`git diff
+   <base>...<branch>` shows only group lines), that the test run with `--exclude-group transient-on-windows` executes
+   no test, and that the fallback's three conditions are stated with evidence (commit message or board note). When
+   the review was asked only for an added fallback commit on a branch already `GREEN`, run this check alone.
 
 ## Reply
 

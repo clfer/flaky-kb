@@ -37,7 +37,9 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 6. **The resolution.** The diff. A small table of the candidate fixes considered, with a column "still catches the
    real bug?" (where a fix that only silences the failure shows). The mutation check (what was broken in the product
    code, and that the fixed test fails). The injected repro before and after. What is no longer checked, or
-   "nothing".
+   "nothing". **Windows-load fallback** (`PROTOCOL.md` section 1): the real fix of commit 1 as above, its cost (time
+   added, extra steps), the decision to move the tests to `transient-on-windows` and who made it, then commit 2's
+   diff; the candidate-fixes table lists both, and the page says that dropping commit 2 keeps the real fix.
 7. **Sources.** Run and job ids, SHAs, PR numbers, the repro path in the analysis repository. No session ids.
 
 ## Form
