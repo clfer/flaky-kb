@@ -23,7 +23,7 @@ Both tests come from symfony/symfony#68738 (f0278bfa53a, 2026-12-04): `StreamOut
 Expected: before the fix, both tests fail with the two CI messages, at lines 85 and 113; after it, 5/5 pass (24 s).
 
 ## Fix and verification
-Branch `fix-console-stream-output-child-timeout` (8a3f28f202f, test-only, one file): both bounds go from 10 to 60 s, the default timeout of `Process`. No assertion removed or weakened; only a child that ends between 10 and 60 s is now accepted.
+Branch `fix-console-stream-output-child-timeout` (8ae48a1e32a, test-only, one file): both bounds go from 10 to 60 s, the default timeout of `Process`. No assertion removed or weakened; only a child that ends between 10 and 60 s is now accepted.
 - Mutation 1, `doWrite()` without its loop (the bug of #68738): the first test fails, `65536 is identical to 1000005`.
 - Mutation 2, `doWrite()` retrying after a failed write: the second test fails after 60 s, `The write keeps retrying after the reader went away.`
 - Console suite on 7.4 (sf-php84, Docker, the CI's excluded groups): 1820 tests, 77 skipped, green.
