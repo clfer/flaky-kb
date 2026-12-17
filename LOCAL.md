@@ -54,7 +54,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   picked on disk is open to any editor there ((c)). The batch, answer and listing files stay outside the worktree's
   tracked files (`flaky-scan/out/` is git-ignored; the listings under `/tmp`).
 - **Starting another session** (reviewer): `start_session` of the desktop app, not `create_session`; no cloud
-  environment, `add_repo` or `permission_mode` rule of `PROTOCOL.md` section 0 "Starting sessions" applies.
+  environment, `add_repo` or `permission_mode` rule of `PROTOCOL.md` section 0 "Starting sessions" applies. Its
+  "Session titles" rule does: the fixer renames itself once its board record is claimed, and titles its reviewer.
 - **Do not apply locally:** cloud environments and their sync (`env/`, "Lazy sync of Part 1"), `add_repo` approvals,
   the session proxy and blocked hosts, the CA bundle, the GitHub connector workarounds of section 0 "Lessons".
 - **Tool output to a file, then `tail`/`grep` it** (phpunit, composer, docker, CI logs), as in `PROTOCOL.md`
