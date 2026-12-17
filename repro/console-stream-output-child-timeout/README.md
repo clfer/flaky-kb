@@ -27,10 +27,8 @@ Branch `fix-console-stream-output-child-timeout` (8a3f28f202f, test-only, one fi
 - Mutation 1, `doWrite()` without its loop (the bug of #68738): the first test fails, `65536 is identical to 1000005`.
 - Mutation 2, `doWrite()` retrying after a failed write: the second test fails after 60 s, `The write keeps retrying after the reader went away.`
 - Console suite on 7.4 (sf-php84, Docker, the CI's excluded groups): 1820 tests, 77 skipped, green.
+- The 60 s bounds are upper bounds, never reached in a normal run: a passing run takes the same ~0.1 s with 10 s or 60 s; only a child that never ends waits the full 60 s before the test fails.
 - Independent review: GREEN (2026-12-17). Not run on a Windows runner.
-
-## Windows-load fallback: tried and dropped
-On 2026-12-17 the user first asked for the fallback (`PROTOCOL.md` section 1, "Windows-load fallback") on a reading of the fix as "+50 s". Commit 2 (2749e2c714b: revert of 8a3f28f202f plus `#[Group('transient-on-windows')]` on both tests) was added, checked (group excluded: "No tests executed") and reviewed GREEN (check 8), then dropped the same day by the user: the 60 s bounds are ceilings, not waits. A passing run takes the same ~0.1 s with 10 s or 60 s; only a real regression (the child never ends) waits 60 s instead of 10 s to fail. So condition 3 of the fallback (the real fix changes the test's behaviour heavily) does not hold. The branch was force-pushed back to 8a3f28f202f.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `exceeded the timeout of 10 seconds.`
