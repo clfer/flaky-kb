@@ -172,15 +172,20 @@
   "title": "testTransferAfterPauseCountsTowardMaxDuration: 0.1 s margin between pause and max_duration"
  },
  "httpclient-respond-close-url-warning": {
-  "board": "",
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "fix-51",
   "evidence": [
    "jobs 148127680222 (sha 9383d67372, 8.3) and 148145635228 (a4ebe2acbf, 8.2): InvalidArgumentException Malformed URL, AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError, 2026-12-09",
    "jobs 148047402594 (33fbf0f715) and 148323702397 (151c68fdbd), PR runs 2026-12-09: testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError",
    "src/Symfony/Component/HttpClient/Tests/NativeHttpClientTest.php:219-226 (startRespondAndCloseServer), lines 171/185/198 build the URL from getOutput(); Fixtures/respond-and-close.php:17 accept timeout 10"
   ],
-  "fix_idea": "In startRespondAndCloseServer() capture the address once (first line / preg_match of ^127\\.0\\.0\\.1:\\d+) and return it, or keep the Process and use the stored address in the tests; optionally silence the warning with @stream_socket_accept in the fixture.",
-  "mechanism": "NativeHttpClientTest::startRespondAndCloseServer() waits for the first stdout chunk, then each test builds the URL from $server->getOutput() (all output so far). When the 2-core Windows runner stalls so that respond-and-close.php hits its 10 s stream_socket_accept() timeout, the PHP warning is appended to the address and the URL becomes malformed ('Malformed URL \"http://127.0.0.1:51087...\"'). AsyncDecoratorTraitTest extends NativeHttpClientTest, so it inherits both tests.",
-  "title": "HttpClient respond-and-close test server address polluted by its own accept warning"
+  "fix_idea": "Product fix in Process (fix-51): start() keeps the output it reads and waitUntil() passes it to its callback first. Cleaning the address in the test is not enough: the server has exited when the warning is printed.",
+  "mechanism": "Likely (fix-51): Process::start() ends with a status update that writes STDIN, then reads the output. When respond-and-close.php prints its address in between, start() reads it and waitUntil() never sees it: it wakes up on the next output, the stream_socket_accept() warning after 10 s, so getOutput() is the address plus the warning and the URL is malformed. AsyncDecoratorTraitTest extends NativeHttpClientTest.",
+  "ticket": "",
+  "title": "waitUntil() misses the address of the respond-and-close server when start() reads it"
  },
  "httpclient-retry-dns-real-resolver": {
   "board": "",

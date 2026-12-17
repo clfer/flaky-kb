@@ -6879,14 +6879,16 @@
   "status": "triaged"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedAfterTheEndOfTheHeadersIsNotAnError#b1dc896a": {
+  "board": "fix-51",
   "cause": "httpclient-respond-close-url-warning",
   "classification_override": "flaky",
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: Windows x86: test URL is 'http://'.$server->getOutput().'/', and the respond-and-close server printed a stream_socket_accept() timeout warning into that same stdout (job 148047402594), i.e. client connected late under 2-core contention. Unrelated PRs/branches, next runs green.",
-  "status": "triaged"
+  "notes": "2026-12-10: triage 2026-12-10: Windows x86: test URL is 'http://'.$server->getOutput().'/', and the respond-and-close server printed a stream_socket_accept() timeout warning into that same stdout (job 148047402594), i.e. client connected late under 2-core contention. Unrelated PRs/branches, next runs green.\n2026-12-17: fix-51: likely product bug in Process: start() reads the address before waitUntil() has its callback, so waitUntil() returns on the accept warning 10 s later (not a 10 s stall). Fix on 7.4, branch fix-process-wait-until-start-output; notes repro/process-wait-until-start-output",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testConnectionClosedBeforeTheEndOfTheHeadersIsATransportError#b1dc896a": {
-  "links_searched": "2026-12-15"
+  "links_searched": "2026-12-15",
+  "notes": "2026-12-17: fix-51: likely product bug in Process: start() reads the address before waitUntil() has its callback, so waitUntil() returns on the accept warning 10 s later (not a 10 s stall). Fix on 7.4, branch fix-process-wait-until-start-output; notes repro/process-wait-until-start-output"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testCrossOriginRedirectsCanBeDisabled#ff17c858": {
   "classification_override": "real",

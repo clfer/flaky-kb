@@ -1,0 +1,28 @@
+diff --git a/src/Symfony/Component/Process/Pipes/UnixPipes.php b/src/Symfony/Component/Process/Pipes/UnixPipes.php
+index b0a061d2d23..8cc4ca8b92f 100644
+--- a/src/Symfony/Component/Process/Pipes/UnixPipes.php
++++ b/src/Symfony/Component/Process/Pipes/UnixPipes.php
+@@ -93,6 +93,10 @@ class UnixPipes extends AbstractPipes
+     {
+         $this->unblock();
+         $w = $this->write();
++        if ($GLOBALS['INJECT_START'] ?? false) { // INJECTED: the child gets the CPU when its STDIN is closed
++            $GLOBALS['INJECT_START'] = false;
++            usleep(300000);
++        }
+ 
+         $read = $e = [];
+         $r = $this->pipes;
+diff --git a/src/Symfony/Component/Process/Process.php b/src/Symfony/Component/Process/Process.php
+index 2ec4e332375..c25a300d052 100644
+--- a/src/Symfony/Component/Process/Process.php
++++ b/src/Symfony/Component/Process/Process.php
+@@ -424,6 +424,8 @@ class Process implements \IteratorAggregate
+             return;
+         }
+ 
++        usleep(300000); // INJECTED: the child boots before the parent goes on
++        $GLOBALS['INJECT_START'] = true;
+         $this->updateStatus(false);
+         $this->checkTimeout();
+     }
