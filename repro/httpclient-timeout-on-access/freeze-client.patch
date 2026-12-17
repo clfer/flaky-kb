@@ -1,0 +1,15 @@
+diff --git a/src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php b/src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php
+index 2ec6b2c8b8f..9789a9fc0f9 100644
+--- a/src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php
++++ b/src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php
+@@ -764,6 +764,10 @@ abstract class HttpClientTestCase extends TestCase
+         ]);
+ 
+         $this->expectException(TransportExceptionInterface::class);
++        if ($stall = getenv('STALL')) {
++            // freeze this process 50 ms after the request is made, for $stall seconds, like a starved CI runner
++            exec(\sprintf('(sleep 0.05; kill -STOP %1$d; sleep %2$s; kill -CONT %1$d) > /dev/null 2>&1 &', getmypid(), $stall));
++        }
+         $response->getHeaders();
+     }
+ 

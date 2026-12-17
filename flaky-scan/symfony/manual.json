@@ -2597,11 +2597,12 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteGivesUpWhenNothingReadsTheStreamAnymore#0aa27449": {
+  "board": "fix-52",
   "cause": "console-streamoutput-win-child-deadline",
   "classification_override": "flaky",
   "links_searched": "2026-12-10",
-  "notes": "2026-12-10: re-scan triage 2026-12-10: single hit, 7.4 windows x86 lowest-php (b87f4340); test added by f0278bfa53 (2026-12-04) waits 10 s of wall clock for a child writing 1 MB to a closed pipe to exit; later 7.4 windows runs green; watch\n2026-12-16: re-scan triage 2026-12-15: new cause console-streamoutput-win-child-deadline; 10 s wall-clock deadline on a php child, Windows x86 only, 1 hit; mechanism not proven (stall vs a Windows non-blocking pipe write that returns 0)",
-  "status": "triaged"
+  "notes": "2026-12-10: re-scan triage 2026-12-10: single hit, 7.4 windows x86 lowest-php (b87f4340); test added by f0278bfa53 (2026-12-04) waits 10 s of wall clock for a child writing 1 MB to a closed pipe to exit; later 7.4 windows runs green; watch\n2026-12-16: re-scan triage 2026-12-15: new cause console-streamoutput-win-child-deadline; 10 s wall-clock deadline on a php child, Windows x86 only, 1 hit; mechanism not proven (stall vs a Windows non-blocking pipe write that returns 0)\n2026-12-17: fix-52: the 10 s bound covers starting the php child on a 2-core runner with up to 12 suites at once; no retry loop on Windows (stream_set_blocking() is not implemented there for plain streams). Injected 12 s child start reproduces the message; fix: bound 60 s, assertions kept (fix-console-stream-output-child-timeout, 8a3f28f202f)",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Console\\Tests\\Style\\SymfonyStyleTest::testOutputProgressIterate#972074b4": {
   "cause": "console-symfonystyle-progress-throttle",
@@ -3431,6 +3432,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnAccess#06f63396": {
+  "board": "fix-50",
   "cause": "httpclient-timeout-on-access-margin",
   "links": [
    {
@@ -3442,8 +3444,8 @@
     "title": "Add phpdoc return type to v6 codebase to prepare v7 typehint"
    }
   ],
-  "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass",
-  "status": "triaged"
+  "notes": "transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass\n2026-12-17: fix-50: fix-httpclient-timeout-on-access (da80dddb871, 7.4), test-only: /timeout-header-slow on its own port 8067, 0.1 s timeout and assertion kept; injected freeze >= 0.3 s fails with the CI message before, passes to 1.5 s after. Notes: repro/httpclient-timeout-on-access",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#04e5a358": {
   "links": [

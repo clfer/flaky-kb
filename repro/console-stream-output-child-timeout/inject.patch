@@ -1,0 +1,10 @@
+--- a/src/Symfony/Component/Console/Tests/Fixtures/stream_output_non_blocking.php
++++ b/src/Symfony/Component/Console/Tests/Fixtures/stream_output_non_blocking.php
+@@ -1,5 +1,7 @@
+ <?php
+ 
++sleep(12); // a child that the busy runner starts late
++
+ $vendor = __DIR__;
+ while (!file_exists($vendor.'/vendor')) {
+     $vendor = \dirname($vendor);
