@@ -29,12 +29,8 @@ Branch `fix-console-stream-output-child-timeout` (8a3f28f202f, test-only, one fi
 - Console suite on 7.4 (sf-php84, Docker, the CI's excluded groups): 1820 tests, 77 skipped, green.
 - Independent review: GREEN (2026-12-17). Not run on a Windows runner.
 
-## Windows-load fallback (commit 2)
-Decided by the user on 2026-12-17 (`PROTOCOL.md` section 1, "Windows-load fallback"): the real fix adds 50 s to both bounds, judged too heavy for a failure seen only on the Windows x86 job (7/7), under its load (up to 12 suites on 2 cores; the 12 s start repro above).
-- Commit 2 (2749e2c714b) reverts 8a3f28f202f and adds `#[Group('transient-on-windows')]` (with its `use` line) to both tests. `git diff 4b7982ac1a0 2749e2c714b`: only those 3 lines.
-- Both tests and the class pass on both commits (2/2, 9/9); `--exclude-group transient-on-windows` gives "No tests executed".
-- Review of commit 2 (check 8 only, reviewer subagent): GREEN; it re-ran both mutations and the repro on commit 1.
-- Dropping commit 2 keeps the 60 s fix; the PR asks the maintainer to say so before merging.
+## Windows-load fallback: tried and dropped
+On 2026-12-17 the user first asked for the fallback (`PROTOCOL.md` section 1, "Windows-load fallback") on a reading of the fix as "+50 s". Commit 2 (2749e2c714b: revert of 8a3f28f202f plus `#[Group('transient-on-windows')]` on both tests) was added, checked (group excluded: "No tests executed") and reviewed GREEN (check 8), then dropped the same day by the user: the 60 s bounds are ceilings, not waits. A passing run takes the same ~0.1 s with 10 s or 60 s; only a real regression (the child never ends) waits 60 s instead of 10 s to fail. So condition 3 of the fallback (the real fix changes the test's behaviour heavily) does not hold. The branch was force-pushed back to 8a3f28f202f.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `exceeded the timeout of 10 seconds.`
