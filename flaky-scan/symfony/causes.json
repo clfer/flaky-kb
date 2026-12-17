@@ -51,10 +51,10 @@
   "evidence": [
    "job 148989877936 (7.4 b87f4340, x86 minimal-exts lowest-php, PHP 8.2.0): StreamOutputTest.php:113 assertFalse(running) failed; later 7.4 Windows runs green"
   ],
-  "fix_idea": "assert on the child exit only (proc_close with a longer bound) or make the fixture exit on the first failed/zero write",
-  "mechanism": "the test starts a php child that writes 1 MB to a pipe whose reader is closed, then polls proc_get_status for 10 s of real time; on a loaded Windows x86 lowest-php runner the child (php start + autoload + write/stream_select loop) was still running at the deadline",
+  "fix_idea": "bound of 60 s (it only catches a child that never ends), assertions unchanged: branch fix-console-stream-output-child-timeout",
+  "mechanism": "two StreamOutputTest tests give a php child 10 s of real time to end (Process timeout; proc_get_status loop); on the Windows x86 job, 2 cores and up to 12 suites at once, starting the child alone can take longer. Not a retry loop: stream_set_blocking() is not implemented for plain streams on Windows (php-src 8.2.0 plain_wrapper.c), and Process redirects the output to a temp file there",
   "ticket": "",
-  "title": "StreamOutputTest::testDoWriteGivesUp... waits 10 s of wall clock for a php child on Windows x86"
+  "title": "StreamOutputTest: 10 s bounds on a php child also cover its start-up on a busy Windows x86 runner"
  },
  "console-symfonystyle-memory-exact": {
   "board": "",

@@ -5348,10 +5348,11 @@
   "notes": "2026-12-10: triage 2026-12-10: PR own new CombinedOutput tests: low-deps uses array_first() (PHP 8.5 fn, job 135048814086) and Windows line endings (job 135048813928); next commit 97425587a6 all green"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#a87dfd38": {
+  "board": "fix-52",
   "cause": "console-streamoutput-win-child-deadline",
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: test added by f0278bfa53 (8.3, 12-04); php child writing 1 MB exceeds Process timeout 10 s (StreamOutputTest.php:85), 6 hits on 6 branches 12-10..12-15, Windows x86 minimal-exts only; 565 green Windows 8.3 PR runs since 12-05",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: test added by f0278bfa53 (8.3, 12-04); php child writing 1 MB exceeds Process timeout 10 s (StreamOutputTest.php:85), 6 hits on 6 branches 12-10..12-15, Windows x86 minimal-exts only; 565 green Windows 8.3 PR runs since 12-05\n2026-12-17: fix-52: the 10 s bound covers starting the php child on a 2-core runner with up to 12 suites at once; no retry loop on Windows (stream_set_blocking() is not implemented there for plain streams). Injected 12 s child start reproduces the message; fix: bound 60 s, assertions kept (fix-console-stream-output-child-timeout, 8a3f28f202f)",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\Console\\Tests\\Output\\StreamOutputTest::testDoWriteWritesTheWholeMessageToANonBlockingStream#ec336605": {
   "notes": "2026-12-16: re-scan triage 2026-12-15: wontfix by precedent #7cca2ed5: Windows x86 \"Can't initialize heap\" (runner memory), job 152637399742 (7.4, 12-15)",
