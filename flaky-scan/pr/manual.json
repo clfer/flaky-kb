@@ -6352,7 +6352,7 @@
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
   "links_searched": "2026-12-09",
-  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp\n2026-12-17: 2026-12-17 fix-38 reopened: per-phase timing on windows-2022 (fork runs 50012191851, 50012517000): CPU starvation while src\\Symfony saturates the runner (late wake-up from the 0.5 s pause up to 5 s) + localhost lookup up to 9.8 s; server never the cause. User chose the 30 s pause / < 30 s fix. repro/pause-replace-stall/README.md",
   "owner": "fix-38 fixer",
   "status": "fix-proposed"
  },
@@ -7072,7 +7072,7 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
   "links_searched": "2026-12-09",
-  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222); shared HttpClientTestCase test, so it covers the Amp entry (1 occurrence, 8.3) too. Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp\n2026-12-17: 2026-12-17 fix-38 reopened: per-phase timing on windows-2022 (fork runs 50012191851, 50012517000): CPU starvation while src\\Symfony saturates the runner (late wake-up from the 0.5 s pause up to 5 s) + localhost lookup up to 9.8 s; server never the cause. User chose the 30 s pause / < 30 s fix. repro/pause-replace-stall/README.md",
   "owner": "fix-38 fixer",
   "status": "fix-proposed"
  },

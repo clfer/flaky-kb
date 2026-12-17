@@ -55,6 +55,24 @@ Not needed for the mechanism: the failure occurs naturally on the fork's Windows
 (above). The earlier injected repro (fix-38, 2026-12-02): a `usleep()` before `gethostbynamel()` in
 `NativeHttpClient::dnsResolve()` fails the test from 4.6 s, 4.4 s passes.
 
+## Fix and verification
+Branch `fix-pause-replace-stall` (437346cce8e, rebased on 7.4 at a4c026a3d90), test-only, chosen by the user on
+2026-12-17 among the resolutions below: first pause 30 s, assert < 30 s, `hrtime()` (as #67222 for `testPause()`).
+- Assertion weakened: the upper bound goes from 5 s to 30 s; no longer checked: a response that arrives between 5
+  and 30 s after a replaced pause. The 0.5 s lower bound and the 200 status are kept.
+- Mutation: `NativeResponse`'s pause handler made to keep the later expiry (`max()`) instead of replacing it: the
+  fixed test fails on Native and AsyncDecorator (30.002 s, `is less than 30`).
+- PHP 8.4 container: `testPauseReplace` OK on Native, AsyncDecorator, Amp and Curl (Mock skips it); HttpClient suite
+  1629 tests OK (76 skipped, 1 PHPUnit deprecation of AsyncDecoratorTraitTest, not from this test).
+- Windows, PHP 8.2.0, same workflow, run side by side (`ci-repro-fix38` rerun
+  [50143092260](https://github.com/clfer/symfony-fork/actions/runs/50143092260), `ci-repro-fix38-after`
+  [50143098364](https://github.com/clfer/symfony-fork/actions/runs/50143098364)):
+  - before: the plain copy of the upstream job failed once with the CI message, AsyncDecorator 6.29 s (5.77 s late
+    wake-up, lookup 0.00 s);
+  - after: 171 samples, no assertion failure; the plain copy hit the same stall (AsyncDecorator 5.90 s, 5.39 s late
+    wake-up) and passed. One unrelated Amp error in a loop job: `amphp/process` could not start the `powershell` of
+    Amp's DNS config loader ("Process did not connect to server before timeout elapsed").
+
 ## Resolutions weighed (what each still checks)
 1. First pause 30 s, assert < 30 s, `hrtime()` (branch `fix-pause-replace-stall`, as #67222 for `testPause()`):
    a pause that is not replaced still gives >= 30 s, the 0.5 s lower bound is kept; tolerates stalls up to 29.5 s
