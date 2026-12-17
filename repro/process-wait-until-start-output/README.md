@@ -47,6 +47,7 @@ tests are unchanged; no assertion is removed or weakened.
   `pcntl`, so `SIGSTOP` is undefined.
 - On 8.2 (the fix applies as is): the same results, Process 246 tests with only that failure, the 12 HttpClient cases pass.
   No `Process` conflict when merging into 8.1, 8.2 and 8.3.
+- Independent review GREEN (2026-12-17), all 7 checks; HttpClient suite 1460 tests pass (without IPv6, Amp, `testUnixSocket`).
 - Windows: not run yet.
 
 ## Links
