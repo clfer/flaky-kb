@@ -277,7 +277,7 @@ Post the step-2 verdict on the board before writing the fix.
 2. it fails only under the load of the Windows workflow (the whole suite in parallel on a small runner): it passes alone and fails with contention (`KNOWLEDGE.md` section 2b, phase A against phase B, or an injected stall that matches that load);
 3. the real fix changes the test's behaviour heavily: it makes the process more complex, adds more than a few hundred ms to the test, or the like. This is a judgement: the fixer may make it and says so in the board `note`; otherwise the user makes it on reading the review page and the PR text.
 
-A product bug is never eligible: it gets its bug fix. A test whose cause is unknown is never tagged (row Stop).
+A product bug fix stays the fix unless the user decides otherwise (fix-51, 2026-12-17: a Process fix judged too complex). A test whose cause is unknown is never tagged (row Stop).
 - **Branch shape: two commits.** Commit 1 is the real fix, reviewed like any other (its message: mechanism, change, assertions affected). Commit 2 reverts all of commit 1 and adds the group to the affected tests, in the form the target uses (`KNOWLEDGE.md` section 3): `git revert --no-commit HEAD`, add the group, commit. Its message says what commit 1 costs (time added, extra steps), why that was judged too heavy, and that dropping commit 2 keeps the real fix. `git diff <base> <branch>` then shows only the group lines, and the branch without commit 2 is the reviewed fix.
 - **Verify** (Workflow step 5): the test alone and its class on both commits; the group check (`--exclude-group transient-on-windows` gives "No tests executed") on commit 2.
 - **Board:** the `note` says `fallback: transient-on-windows (commit 2 droppable)` and who decided it.
