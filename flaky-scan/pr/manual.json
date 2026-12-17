@@ -6497,6 +6497,7 @@
   "status": "wontfix"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnAccess#06f63396": {
+  "board": "fix-50",
   "cause": "httpclient-timeout-on-access-margin",
   "links": [
    {
@@ -6509,8 +6510,8 @@
    }
   ],
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-timeout-on-access-margin as in symfony; 6 hits Windows x86 minimal-exts 8.2, last job 145680361843 (12-05)",
-  "status": "triaged"
+  "notes": "2026-12-04: symfony coordinator pipe review: same key#sig decided in the push backlog (flaky-scan/symfony): flaky/triaged; transient-on-windows (Amp/Curl timing margin, Windows x86 2-core runner); gate: pass\n2026-12-16: re-scan triage 2026-12-15: cause httpclient-timeout-on-access-margin as in symfony; 6 hits Windows x86 minimal-exts 8.2, last job 145680361843 (12-05)\n2026-12-17: fix-50: fix-httpclient-timeout-on-access (da80dddb871, 7.4), test-only: /timeout-header-slow on its own port 8067, 0.1 s timeout and assertion kept; injected freeze >= 0.3 s fails with the CI message before, passes to 1.5 s after. Notes: repro/httpclient-timeout-on-access",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AmpHttpClientTest::testTimeoutOnDestruct#04e5a358": {
   "links": [
@@ -7132,6 +7133,7 @@
   "links_searched": "2026-12-09"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnAccess#06f63396": {
+  "board": "fix-50",
   "cause": "httpclient-timeout-on-access-margin",
   "classification_override": "flaky",
   "links": [
@@ -7145,8 +7147,8 @@
    }
   ],
   "links_searched": "2026-12-15",
-  "notes": "2026-12-16: re-scan triage 2026-12-15: same shared HttpClientTestCase::testTimeoutOnAccess, no TransportException; jobs 151067100433 (8.1, 12-13), 152483516185 (8.3, 12-15), Windows x86 minimal-exts",
-  "status": "triaged"
+  "notes": "2026-12-16: re-scan triage 2026-12-15: same shared HttpClientTestCase::testTimeoutOnAccess, no TransportException; jobs 151067100433 (8.1, 12-13), 152483516185 (8.3, 12-15), Windows x86 minimal-exts\n2026-12-17: fix-50: fix-httpclient-timeout-on-access (da80dddb871, 7.4), test-only: /timeout-header-slow on its own port 8067, 0.1 s timeout and assertion kept; injected freeze >= 0.3 s fails with the CI message before, passes to 1.5 s after. Notes: repro/httpclient-timeout-on-access",
+  "status": "fix-proposed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutOnDestruct#04e5a358": {
   "board": "fix-12",

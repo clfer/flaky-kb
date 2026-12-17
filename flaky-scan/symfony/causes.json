@@ -215,8 +215,8 @@
    "jobs 105700107881 (6df7f701eb, 2026-09-18) and 112833395469 (5ea19926f6, 10-07), 8.2 pushes; 8 hits in total",
    "src/Symfony/Contracts/HttpClient/Test/HttpClientTestCase.php:759-767; Fixtures/web/index.php:145-151 (/timeout-header 0.3 s, /timeout-header-slow 2 s)"
   ],
-  "fix_idea": "In testTimeoutOnAccess use '/timeout-header-slow' (2 s) like testTimeoutOnInitialize/Destruct did in #68514; the 0.1 s timeout is kept.",
-  "mechanism": "HttpClientTestCase::testTimeoutOnAccess requests /timeout-header (usleep 300000) with timeout 0.1 and expects a TransportException; under a Windows stall > 0.2 s the headers arrive before the idle timer fires, so no exception is thrown. Same 50 ms-margin family as fix-16, but this test was not moved to the slow endpoint and is not tagged.",
+  "fix_idea": "Request /timeout-header-slow (2 s, #68514) on a dedicated port (8067): on 8057, which serves one request at a time, the next test (testTimeoutIsNotAFatalError) would fail. The 0.1 s timeout is kept.",
+  "mechanism": "HttpClientTestCase::testTimeoutOnAccess requests /timeout-header (0.3 s) with timeout 0.1 and expects a TransportException; the clients read received data before checking the idle time, so a test process stalled until the answer is there gets the headers and nothing is thrown (confirmed by an injected freeze on Amp, Curl, Native; stall not visible in the CI logs).",
   "ticket": "",
   "title": "testTimeoutOnAccess: 0.1 s timeout vs 0.3 s endpoint leaves a 0.2 s margin"
  },
