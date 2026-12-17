@@ -43,6 +43,7 @@ exit code.
 - Mutation (idle timeout never reached, and the `timeout` of `NativeHttpClient` replaced by 30 s): the fixed test fails on all 4 clients.
 - HttpClient suite on 7.4, PHP 8.4: 1607 tests green before and after, same time (without `network`, `tty`, `benchmark`, IPv6, `testUnixSocket`). Amp v4 class: 147 OK.
 - Merges into 8.1, 8.2 and 8.3 without an HttpClient conflict. Not run on Windows.
+- Independent review: GREEN (2026-12-17), with its own freeze and mutation.
 - Left as is: the 0.3 s wait in `testTimeoutIsNotAFatalError` ("wait for the previous test to release the server"), no longer
   needed after this test, harmless; the `/timeout-header` requests with a 0.1 s timeout in `RetryableHttpClientTest` and
   `AsyncDecoratorTraitTest` (same margin, no failure recorded).
