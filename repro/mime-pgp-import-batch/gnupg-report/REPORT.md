@@ -1,3 +1,5 @@
+> Status 2026-12-18: draft, parked, not filed: dev.gnupg.org is unavailable. Before filing, search its tracker for an existing report.
+
 **Title:** agent: key file unreadable ("Corrupted protection") when the S2K salt or nonce is written as a quoted string containing a space
 
 **Versions:** GnuPG 2.4.4 / libgcrypt 1.10.3 (Ubuntu 24.04), 2.4.7 / libgcrypt 1.11.0 (Debian trixie); also seen with Git for Windows' gpg. The code involved is unchanged in 2.4.8, 2.5.5 and master.
