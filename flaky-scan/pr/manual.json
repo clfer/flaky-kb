@@ -9302,8 +9302,16 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84": {
   "board": "fix-29",
+  "fixed_by": {
+   "commits": {
+    "8.2": "31ddb8e3090"
+   },
+   "merged_at": "2026-11-16T12:46:33Z",
+   "pr": 68211
+  },
   "links_searched": "2026-12-09",
-  "notes": "coordinator 2026-12-02: PR repeats 10-11..11-01 all predate #68211 (11-16); fix-29 watch decision unchanged"
+  "notes": "coordinator 2026-12-02: PR repeats 10-11..11-01 all predate #68211 (11-16); fix-29 watch decision unchanged\n2026-12-18: already-fixed 2026-12-18 (user): fixed outside the test by #68211 (31ddb8e30, 11-16, Windows suite parallelism cap); no failure after 11-01 in the symfony or pr scans (until 12-15); test unchanged upstream; cause never reproduced. Board fix-29.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testTheTransportCanBeUsedAgainAfterBeingClosed#a461e859": {
   "fixed_by": {

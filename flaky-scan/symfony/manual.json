@@ -5514,9 +5514,16 @@
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testCreatesTransportForAbsolutePath#ed00ea84": {
   "board": "fix-29",
+  "fixed_by": {
+   "commits": {
+    "8.2": "31ddb8e3090"
+   },
+   "merged_at": "2026-11-16T12:46:33Z",
+   "pr": 68211
+  },
   "links_searched": "2026-12-09",
-  "notes": "watch (fix-29, 2026-11-30): AmpSql \"Starting the process failed\", KNOWLEDGE fix log #2 cause (b). 6 failures 09-06..10-21, all Windows 8.2 x86 minimal-exts before #68211 (31ddb8e30, 11-16). 0 failures in 273 later Windows 8.2 runs (84 after #68211, 60 after #68320/334ef893c). Not in the transient-on-windows group of #68320 (upstream/8.2 720fad67f). Add it to that group only if it fails again; gate: pass",
-  "status": "triaged"
+  "notes": "watch (fix-29, 2026-11-30): AmpSql \"Starting the process failed\", KNOWLEDGE fix log #2 cause (b). 6 failures 09-06..10-21, all Windows 8.2 x86 minimal-exts before #68211 (31ddb8e30, 11-16). 0 failures in 273 later Windows 8.2 runs (84 after #68211, 60 after #68320/334ef893c). Not in the transient-on-windows group of #68320 (upstream/8.2 720fad67f). Add it to that group only if it fails again; gate: pass\n2026-12-18: already-fixed 2026-12-18 (user): fixed outside the test by #68211 (31ddb8e30, 11-16, Windows suite parallelism cap); no failure after 11-01 in the symfony or pr scans (until 12-15); test unchanged upstream; cause never reproduced. Board fix-29.",
+  "status": "fixed"
  },
  "Symfony\\Component\\Messenger\\Bridge\\AmpSql\\Tests\\Transport\\AmpSqlTransportFactoryTest::testTheTransportCanBeUsedAgainAfterBeingClosed#cfd1000c": {
   "board": "fix-02",
