@@ -134,5 +134,5 @@ handover's. Collision (that name exists with another parent): the user picks the
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 
 ## 6. Results
-Each analysis keeps its pool snapshot and its per-repo outcomes (status, handoff) in `discovery/RESULTS.md`, an analysis
-file outside `METHOD-PATHS`; the board's `data/flaky/repos` stays the source of truth for each repo's status (section 2).
+Each analysis keeps its pool snapshot in `discovery/RESULTS.md`, an analysis file outside `METHOD-PATHS`. Per-repo outcomes
+(status, handoff) are only on the board, `data/flaky/repos` (section 2).
