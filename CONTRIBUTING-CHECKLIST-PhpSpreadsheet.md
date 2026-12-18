@@ -26,7 +26,7 @@ Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable n
 ## Building and testing locally
 | Rule | Source |
 |---|---|
-| Install: the `PhpSpreadsheet-fork` environment's setup script runs `composer install --prefer-source` without `phpstan/*` (GitHub zip downloads are 403 behind the session proxy). By hand: same script, Part 2. | `env/PhpSpreadsheet-fork.sh` (Part 2) |
+| Install: the `PhpSpreadsheet-fork` environment's setup script runs `composer install --prefer-source` without `phpstan/*` (GitHub zip downloads are 403 behind the session proxy). By hand: the same command, with `phpstan/*` removed from `composer.json` for the install. | the environment's setup script (not versioned yet, `env/PhpSpreadsheet-fork.sh`); KNOWLEDGE.md "This analysis" |
 | Run: `vendor/bin/phpunit --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings`; narrow with the test file and `--filter`. | `.github/workflows/main.yml` job `test` |
 | CI matrix: Linux PHP 8.2-8.6 (+ nightly experimental) with locales `language-pack-fr`, `language-pack-de`, `de_DE@euro`; Windows (`windowsci`) PHP 8.5, 8.6 (+ nightly); coverage job PHP 8.4. Some locale tests need those locales installed. | `.github/workflows/main.yml` jobs `test`, `windowsci`, `coverage` |
 | Network tests: `WebServiceTest` (https cases) and `URLImageTest` skip when `SKIP_URL_IMAGE_TEST=1`; the session proxy may block their hosts, so a local "pass" can be a skip: check `--display-skipped`. | `tests/PhpSpreadsheetTests/Calculation/Functions/Web/WebServiceTest.php:34`; `tests/PhpSpreadsheetTests/Reader/Xlsx/URLImageTest.php:24` |

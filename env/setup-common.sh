@@ -30,7 +30,7 @@ cat > "$CM" <<'CLAUDEMD'
 - Create and change Claude Code cloud environments yourself (create_environment / update_environment); I approve the card when needed.
   Send me to Settings only for what those tools can't change.
 - Every new environment sets GIT_AUTHOR_NAME/EMAIL and GIT_COMMITTER_NAME/EMAIL (my identity, values in flaky-kb
-  CONTRIBUTING-CHECKLIST.md); if an environment lacks them, add them with update_environment.
+  KNOWLEDGE.md "This analysis"); if an environment lacks them, add them with update_environment.
 
 ## GitHub and network limits
 - API reaches attached repos only; GraphQL is 403, so `gh pr` fails. Don't bypass the proxy with tokens.

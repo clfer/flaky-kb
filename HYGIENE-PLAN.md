@@ -11,7 +11,7 @@ Temporary file: deleted in the last commit before landing. Plan approved by the 
 
 ## Progress
 - [x] 0 Plan saved on the pushed branch
-- [ ] 1 Correct facts in place: [A] part, then [M] part
+- [ ] 1 Correct facts in place: [A] part done, [M] part next
 - [ ] 2 [M] Scanner reads both layouts
 - [ ] 3 Named keys: [A] table, then [M] references
 - [ ] 4 [M] Split `PROTOCOL.md`
@@ -22,7 +22,8 @@ Temporary file: deleted in the last commit before landing. Plan approved by the 
 - [ ] Review by the user, then landing on `main`
 
 ## Notes for whoever resumes
-None yet.
+- `flaky-scan/matomo/` is untracked in the main checkout, so `KNOWLEDGE.md` does not list it.
+- fix-12 (#69696) and ux-08 (symfony/ux#4529) merged on 2026-12-18; their §7 rows are left for step 6.
 
 ---
 
