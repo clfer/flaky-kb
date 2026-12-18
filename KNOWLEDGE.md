@@ -1,59 +1,89 @@
 # Flaky-test knowledge base
 
-What this analysis knows about the flaky tests of the repositories it follows ("This analysis", **Stacks**), each fixed from a fork under `clfer`.
-This repository (`clfer/flaky-kb`, branch `main`) holds the KB. Until 2026-11-28 it was the orphan branch `flaky-kb` of `clfer/symfony-fork` (history kept; that branch is now only a pointer here). Keeping it in its own repository means it can never end up in an upstream PR.
+What this analysis knows about the flaky tests of the repositories it follows ("This analysis", Stacks), each fixed from a fork under `clfer`. What belongs to one repository is in `targets/<stack>/`; this file holds the settings, where things are, and what serves several stacks.
 
-To load it in a new session: attach `clfer/flaky-kb` as a source (or `add_repo clfer/flaky-kb`); it checks out to `<cwd>/flaky-kb`, next to `<cwd>/symfony-fork`, so the `../flaky-kb/...` paths below still work.
-Then read `PROTOCOL.md` (sessions, board, workflow, fixer protocol), this file and the status board (`PROTOCOL.md` section 0). A local session (Claude Code on a laptop) also reads `LOCAL.md`, which lists only what differs from the cloud rules below. Don't read a whole `out/BACKLOG.md` (up to ~100k tokens, paid again on every later turn): read your candidate file, or `grep` the backlog.
+This repository (`clfer/flaky-kb`, branch `main`) is apart from the forks so that it can never end up in an upstream PR. Until 2026-11-28 it was the orphan branch `flaky-kb` of `clfer/symfony-fork` (history kept; that branch is now only a pointer here).
 
-"KNOWLEDGE.md section 0" or "section 1" in older handovers, prompts and environment scripts means `PROTOCOL.md`.
+**To start a session:** attach `clfer/flaky-kb` as a source (or `add_repo clfer/flaky-kb`); it checks out to `<cwd>/flaky-kb`, next to the fork clone. Then read `PROTOCOL.md` (sessions, board, workflow, fixer protocol), `CLOUD.md` or `LOCAL.md` depending on where the session runs, this file, your stack's `targets/<stack>/`, and the status board (`PROTOCOL.md` section 0). Don't read a whole `out/BACKLOG.md` (up to ~100k tokens, paid again on every later turn): read your candidate file, or `grep` the backlog.
 
 ## Where things are
-The method files name these by key (`KNOWLEDGE.md` key **Test runs**), never by section number. `<stack>` is the stack's short name (**Stacks** below).
+The method files name these by key (`KNOWLEDGE.md` key **Test runs**), never by section number or file name.
 
 | Key | What | Where |
 |---|---|---|
-| **Cloud facts** | What cloud sessions can reach, CI helper, proxy, PHP versions | Section 2 |
-| **Windows repro** | Reproducing CI-only and Windows-only flakes on a fork | Section 2b |
-| **Conventions** | How a target marks flaky tests, its branch rules | Section 3 (symfony); other stacks: their checklist |
-| **Test runs** | Test commands, exclusions, known local failures | Section 4; other stacks: their checklist |
-| **PR text** | Whether PRs open as drafts, PR footer, body rules | Section 5, then the checklist |
-| **Patterns** | Signature → cause → fix rows of the targets | `targets/<stack>/PATTERNS.md` |
-| **Lessons** | What investigations of these targets taught | Section 6b |
-| **Fix log** | One line per finished fix | Section 7 |
+| **Cloud facts** | What cloud sessions can reach, CI helper, PHP versions | "Cloud facts" below |
+| **Windows repro** | Reproducing CI-only and Windows-only flakes on a fork | "Windows repro" below |
+| **Conventions** | How a target marks flaky tests, its branch rules | `targets/<stack>/README.md`, else its `CHECKLIST.md` |
+| **Test runs** | Test commands, exclusions, known local failures | `targets/<stack>/README.md` and `CHECKLIST.md`; the container: "PHP 8.4 container" below |
+| **PR text** | Whether PRs open as drafts, PR footer, body rules | "PR text" below, then the stack's `CHECKLIST.md`, which wins |
+| **Patterns** | Signature → cause → fix rows | `targets/<stack>/PATTERNS.md` |
+| **Lessons** | What investigations of a target taught | `targets/<stack>/README.md` |
+| **Fix log** | Finished fixes | "Fix log" below |
 | **Checklist** | The upstream's PR rules | `targets/<stack>/CHECKLIST.md` |
-| **Environment file** | The stack's cloud environment | `targets/<stack>/<env>.sh`; `env/<env>.sh` when it serves no single stack |
+| **Environment file** | A cloud environment | `targets/<stack>/<env>.sh`; `env/<env>.sh` when it serves no single stack |
+
+A file exists only when it has content: a stack without a `README.md` has nothing beyond its checklist.
+
+**Older notes** (handovers, `repro/`, scan data, environment scripts) cite `KNOWLEDGE.md` by number, and files by their place before 2026-12-18:
+
+| Old | Now |
+|---|---|
+| Sections 0 and 1 | `PROTOCOL.md` |
+| Section 2, section 2b | "Cloud facts" and "PHP 8.4 container", "Windows repro" below |
+| Sections 3, 4, 6b, 8 | `targets/<stack>/README.md`; general lessons: `PATTERNS.md` section 2 |
+| Section 5 | "PR text" below |
+| Section 6 | `targets/<stack>/PATTERNS.md` |
+| Section 7 | "Fix log" below |
+| `CONTRIBUTING-CHECKLIST.md`, `CONTRIBUTING-CHECKLIST-<name>.md` | `targets/symfony/CHECKLIST.md`, `targets/<stack>/CHECKLIST.md` |
+| `env/<env>.sh` | `targets/<stack>/<env>.sh`, except `env/Default.sh` and `env/flaky-kb.sh` |
 
 ## This analysis
 What `PROTOCOL.md` leaves to the analysis repository.
-- **Board:** the private status board is the artifact titled "Flaky-test fixes". This repository is public: no session id, scheduled-task id or board URL in its files or commit messages. The three 2026-11-29 coordinator handovers were renamed once with a placeholder time `163000`. The separate artifact "PHPUnit repos to scan" is retired: don't write to it.
+
+### Stacks
+`<stack>` is the short name used in handover ids, board records and `targets/<stack>/`. Forks live under `clfer`; the `-fork` suffix avoids a same-name checkout clash with the upstream. A stack's cloud environment has its fork's name (`composer` has none).
+
+| `<stack>` | Upstream | Base | Fork | Board ids | Scan directories (`flaky-scan/`) |
+|---|---|---|---|---|---|
+| `symfony` | symfony/symfony, amphp side PRs | lowest of 7.4, 8.1, 8.2 | `symfony-fork` | `fix-NN` | `symfony` (push runs), `pr` (PR runs), `ai` (symfony/ai) |
+| `ux` | symfony/ux | `3.x` | `ux-fork` | `ux-NN` | `ux` |
+| `maker-bundle` | symfony/maker-bundle | `1.x` | `maker-bundle-fork` | `mb-NN` | `maker-bundle` |
+| `laravel` | laravel/framework | `13.x` | `framework-fork` | `lv-NN` | `laravel` |
+| `livewire` | livewire/livewire | `4.x` | `livewire-fork` | `lw-NN` | `livewire` |
+| `guzzle` | guzzle/guzzle | `8.6` | `guzzle-fork` | `gz-NN` | `guzzle` |
+| `phpspreadsheet` | PHPOffice/PhpSpreadsheet | `master` | `PhpSpreadsheet-fork` | `ps-NN` | `phpspreadsheet` |
+| `composer` (single fixes) | composer/composer | `main` | `composer-fork` | `cmp-NN` | none |
+| `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | none |
+
+- Outside symfony, a record carries `repo` and `fork_repo` (`clfer/<fork>`).
+- `pr/` and `ai/` belong to the symfony coordinator (user decision 2026-12-03). `pipe` for symfony/symfony sums `symfony` and `pr`. `flaky-scan/symfony/cache/` holds the old root cache.
+- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm). Handoffs not yet taken: `cakephp`, `sylius`, `owncloud`.
+- The symfony fork was named `clfer/symfony` until 2026-11-27: "clfer/symfony" in older text means it.
+- Each checklist is written and verified by its stack's coordinator (the cmp fixer for composer), every rule with a source.
+
+### Settings
+- **Board:** the private status board is the artifact titled "Flaky-test fixes". This repository is public: no session id, scheduled-task id or board URL in its files or commit messages. The separate artifact "PHPUnit repos to scan" is retired: don't write to it.
 - **Handovers** (`LOCAL.md` section 3): handovers stay board documents in `data/flaky/sessions`, with the same naming as cloud (`PROTOCOL.md` section 0, "Handover naming"), never local files only: a cloud session must be able to take over.
 - **Bots to ignore** (board refresh, `board/pr_status.py --ignore-bots`): `carsonbot`, `symfony-bot`, bot accounts without the `[bot]` suffix.
-- **Stacks** (`<stack>` of handover ids): `symfony` (symfony/symfony + amphp side PRs), `ux` (symfony/ux), `maker-bundle` (symfony/maker-bundle), `laravel`, `phpspreadsheet`, `guzzle`, `livewire`, single fixes `composer`, `debugbar`; handoffs not yet taken: `cakephp`, `sylius`, `owncloud`. Sections 2-6 were written for symfony/symfony: in the other stacks, read them with that repo's checklist, branches and test commands.
-- **Scan data:** `flaky-scan/symfony/` (push runs), `flaky-scan/pr/` and `flaky-scan/ai/` (symfony PR runs, symfony/ai), `flaky-scan/ux/`, `flaky-scan/maker-bundle/`, and those of the stack setups below. Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm). `flaky-scan/symfony/cache/` holds the old root cache. Ownership (user decision 2026-12-03): `pr/` and `ai/` → symfony coordinator. `pipe` for symfony/symfony sums `symfony` and `pr`.
-- **Candidates data branch** (`PROTOCOL.md` section 0, "Candidates tab data" (b), `<ref>`): `origin/main`.
-- **Forks and checklists:** `clfer/ux-fork`, `clfer/maker-bundle-fork` (the `-fork` suffix avoids the same-name checkout clash with the upstream). PR rules: `targets/symfony/CHECKLIST.md` (symfony), `targets/ux/CHECKLIST.md`, `targets/maker-bundle/CHECKLIST.md`, `targets/composer/CHECKLIST.md`, `targets/livewire/CHECKLIST.md` (each written and verified by its stack's coordinator, or by the cmp fixer for composer, every rule with a source). The symfony fork is `clfer/symfony-fork` (named `clfer/symfony` until 2026-11-27).
-- **Record ids:** `fix-NN` (symfony), `ux-NN`, `mb-NN`, and those of the stack setups below.
-- **Examples of PROTOCOL.md rules** (moved from it on 2026-12-09): stage `already-fixed`: fixes 6, 9, 17, 19, 20, 22, 23, 24, 26, 28, 30, 33, 45, `lv-01`, `ux-03`, `ux-05`, `ux-06`; a 6.4/5.4-only leftover the user chose not to backport stays `rejected` (fix 14). Stage `dropped` was used for fixes 12 and 38 on 2026-12-02; both were reworked since. A root cause stays "likely" with only an injected repro: user decision for #68320, fix #8 and the sql-common issue. Log retention (`410 Gone`): `flaky-scan/maker-bundle/SCAN-2026-11-28.md`, `flaky-scan/pr/SCAN-2026-12-02.md`. Transient-group precedent: symfony #66077 (section 3). Windows-load fallback origin (section 1): fix 12 tagged `AsyncDecoratorTraitTest::testTimeoutOnDestruct` and `testMaxDuration` without trying a fix, and the user dropped it. Test-intent origin (section 1, "Test intent"): symfony/symfony#68677 (2026-12), the first read after a seek expected only the first chunk; the fix shrank the read length to the chunk's size, so the test no longer proved that a seek does not wait for the whole body.
-- **Examples of PATTERNS.md rows** (moved from it on 2026-12-09): live external service: symfony/ux Map Google `Can render basic map` expected Google's "Oops! Something went wrong." text (9 occurrences, fixed by #3888, 3882834c, which accepts every outcome of the service); Icons `LockIconsCommandTest` idle timeout on `api.iconify.design` (1 occurrence, 3.x dev job).
+- **Candidates data branch** (`board/README.md` section 2 (b), `<ref>`): `origin/main`.
+- **Examples of PROTOCOL.md rules:** stage `already-fixed`: fixes 6, 9, 17, 19, 20, 22, 23, 24, 26, 28, 30, 33, 45, `lv-01`, `ux-03`, `ux-05`, `ux-06`; a 6.4/5.4-only leftover the user chose not to backport stays `rejected` (fix 14). Stage `dropped` was used for fixes 12 and 38 on 2026-12-02; both were reworked since. A root cause stays "likely" with only an injected repro: user decision for #68320, fix #8 and the sql-common issue. Log retention (`410 Gone`): `flaky-scan/maker-bundle/SCAN-2026-11-28.md`, `flaky-scan/pr/SCAN-2026-12-02.md`. Transient-group precedent: symfony #66077 (`targets/symfony/README.md`). Windows-load fallback origin (section 1): fix 12 tagged `AsyncDecoratorTraitTest::testTimeoutOnDestruct` and `testMaxDuration` without trying a fix, and the user dropped it. Test-intent origin (section 1, "Test intent"): symfony/symfony#68677 (2026-12), the first read after a seek expected only the first chunk; the fix shrank the read length to the chunk's size, so the test no longer proved that a seek does not wait for the whole body.
+- **Examples of PATTERNS.md rows:** live external service: symfony/ux Map Google `Can render basic map` expected Google's "Oops! Something went wrong." text (9 occurrences, fixed by #3888, 3882834c, which accepts every outcome of the service); Icons `LockIconsCommandTest` idle timeout on `api.iconify.design` (1 occurrence, 3.x dev job).
 - **Environments (user decision, 2026-12-04):** analysis-wide work (coordinator, discovery, board, cross-stack) in environment `flaky-kb`, the symfony stack in `symfony-fork`, other stacks in their `<repo>-fork`.
 - **Analysis checkout (`<kb>`):** this repository, `clfer/flaky-kb`, checked out as `flaky-kb` next to the fork clones (cloud: `<cwd>/flaky-kb`), so `<kb>` is `../flaky-kb` from a fork clone or worktree. Environments list it in their repositories (`discovery/README.md` section 5.1).
 - **Fork account and defaults:** forks live under `clfer` (`clfer/<repo>-fork`). A board record without `repo` targets `symfony/symfony`; without `fork_repo` its fix-branch link uses `clfer/<name>` (defaults of `board/index.html`).
-- **Test runner** (`PROTOCOL.md` section 1 step 5, reviewer agent): PHP through Docker with `php84.sh` and the `sf-php84` image, as section 2 "PHP 8.4" does (cloud build in step 1, then `WD=$PWD <kb>/php84.sh …` for `composer install` and the tests), on every branch, not the host PHP. Locally, build the image once from the checkout: `docker build -t sf-php84 -f php84.Dockerfile .` No CA bundle and no proxy build argument: the Dockerfile and `php84.sh` add them only when present (cloud). `php84.sh` mounts the host's standalone Composer phar (`COMPOSER_PHAR`, else the first `composer.phar` or `composer` on the `PATH` that is a phar; a distro wrapper such as Debian's `/usr/bin/composer` is skipped, the image can't run it), the worktree and its main git directory, and runs as the calling user, so files in the worktree stay yours; the section 2 pitfalls about the proxy variables and about root in the container (`chmod 0` tests) do not apply locally. Symfony test command: `./phpunit <file> --filter <method>` (section 4).
+- **Test runner** (`PROTOCOL.md` section 1 step 5, reviewer agent): PHP through Docker with `php84.sh` and the `sf-php84` image, as "PHP 8.4 container" below does (cloud build in step 1, then `WD=$PWD <kb>/php84.sh …` for `composer install` and the tests), on every branch, not the host PHP. Locally, build the image once from the checkout: `docker build -t sf-php84 -f php84.Dockerfile .` No CA bundle and no proxy build argument: the Dockerfile and `php84.sh` add them only when present (cloud). `php84.sh` mounts the host's standalone Composer phar (`COMPOSER_PHAR`, else the first `composer.phar` or `composer` on the `PATH` that is a phar; a distro wrapper such as Debian's `/usr/bin/composer` is skipped, the image can't run it), the worktree and its main git directory, and runs as the calling user, so files in the worktree stay yours; its pitfalls about the proxy variables and about root in the container (`chmod 0` tests) do not apply locally. Symfony test command: `./phpunit <file> --filter <method>` (`targets/symfony/README.md`, "Test runs").
 - **Review worktree** (local reviewer, `.claude/agents/flaky-reviewer.md`): `../review-<slug>` next to the fork clone, i.e. `git -C <fork> worktree add --detach ../review-<slug> <branch>`; no other cleanup than `worktree remove`.
 - **Pre-fix gate** (`PROTOCOL.md` section 1, Fixer protocol): none beyond the failure-count gate.
 - **Commit trailer** (`PROTOCOL.md` section 1 step 6): fix-branch commits end with `Co-Authored-By: Claude …` only, never `Claude-Session:`; a stack's checklist may forbid even that (it wins).
-- **Commit identity** (`PROTOCOL.md` section 1 step 6a): `Clément FERRIER <6459155+clfer@users.noreply.github.com>`. Symfony keeps commit authors on merge. All open PR heads were re-committed unsigned on 2026-11-23 (same trees; fix #5 message now names `DateTimeValueResolverTest::provideInvalidDates`).
+- **Commit identity** (`PROTOCOL.md` section 1 step 6a): `Clément FERRIER <6459155+clfer@users.noreply.github.com>`. Symfony keeps commit authors on merge.
 - **Force-push** (`--force-with-lease`) is allowed on `main` here and on non-PR branches of the fork (`ci-repro-*`, `investigate-*`) when needed, e.g. a history cleanup (user rule, 2026-11-22); after one, tell live sessions to re-fetch `main` and rebase their unpushed commits.
 - **Approvals:**
-  - **Exception, clfer/flaky-kb only (user rule, 2026-11-29):** standing pre-approval, in every session and also when the task comes from a coordinator or other session, for `add_repo` clfer/flaky-kb with access "push" and for pushing to its `main` (pull --rebase / force-with-lease rules above). It lives in the "Trusted repositories" section of `~/.claude/CLAUDE.md`, written by the setup scripts of the Default, maker-bundle-fork and ux-fork environments (Part 1, common to all; reference copy `env/setup-common.sh`). Reason: sessions start from one source URL, so flaky-kb can't be attached at start. CLAUDE.md text only informs the auto-mode classifier; if it still denies, the next step is a settings-level rule or hook (untested). Every other repository still follows the rule above.
-- **phpspreadsheet stack (set up 2026-12-04):** upstream `PHPOffice/PhpSpreadsheet`, target `master` (release branches security-only), fork `clfer/PhpSpreadsheet-fork` (environment `PhpSpreadsheet-fork`: `composer install --prefer-source` without `phpstan/*`, whose lock entry has no git source), checklist `targets/phpspreadsheet/CHECKLIST.md`, board ids `ps-NN` (`repo: PHPOffice/PhpSpreadsheet`, `fork_repo: clfer/PhpSpreadsheet-fork`), scan dir `flaky-scan/phpspreadsheet/` (push, pull_request and merge_group runs of `main.yml`).
-- **guzzle stack (set up 2026-12-04):** upstream `guzzle/guzzle`, target `8.6` (latest; `7.17` maintenance gets a separate counterpart PR only with the user's go), fork `clfer/guzzle-fork` (environment `guzzle-fork`: Composer cache seeded for the dist-only `guzzle/client-integration-tests`, then `composer install --prefer-source`; section 2), checklist `targets/guzzle/CHECKLIST.md`, board ids `gz-NN` (`repo: guzzle/guzzle`, `fork_repo: clfer/guzzle-fork`), scan dir `flaky-scan/guzzle/` (push and pull_request runs of `ci.yml`). The maintainer fixes flaky tests himself (#3994, #3815): search upstream for a fix of the same test before starting a fixer.
-- **laravel stack (set up 2026-12-04):** upstream `laravel/framework`, target `13.x`, fork `clfer/framework-fork` (environment `framework-fork`), checklist `targets/laravel/CHECKLIST.md`, board ids `lv-NN` (`repo: laravel/framework`, `fork_repo: clfer/framework-fork`), scan dir `flaky-scan/laravel/`. **Laravel closes PRs whose description is AI-generated** (`laravel/docs` `contributions.md`, "AI-Generated Contributions"): the user writes each PR body; the link carries the title only.
-- **livewire board ids (2026-12-10):** `lw-NN` (`repo: livewire/livewire`, `fork_repo: clfer/livewire-fork`); `lv-NN` is laravel's. Fork clone, base `4.x` and checklist: the livewire stack's board repo record and `targets/livewire/CHECKLIST.md`.
+  - **Exception, clfer/flaky-kb only (user rule, 2026-11-29):** standing pre-approval, in every session and also when the task comes from a coordinator or other session, for `add_repo` clfer/flaky-kb with access "push" and for pushing to its `main` (pull --rebase / force-with-lease rules above). It lives in the "Trusted repositories" section of `~/.claude/CLAUDE.md`, written by the setup scripts of the Default, maker-bundle-fork and ux-fork environments (Part 1, common to all; reference copy `env/setup-common.sh`). Reason: sessions start from one source URL, so flaky-kb can't be attached at start. CLAUDE.md text only informs the auto-mode classifier; if it still denies, the next step is a settings-level rule or hook (untested). Every other repository still follows `CLOUD.md` section 2.
+- **Method split, deferred (user decision, 2026-12-18):** the method (`METHOD-PATHS`) is to become its own repository, or another mechanism that makes an update easier to take. It starts once another analysis repository has taken this layout once by the procedure in the `METHOD-PATHS` header and reported what conflicted or was missing: that report decides the mechanism.
 
-## 2. Environment facts (Claude Code cloud sessions)
-- **Reading upstream CI from a cloud session:** use a session whose source is the upstream repository (`source_url=https://github.com/symfony/symfony`): it reads Actions with `gh api` ("CI helper" below) and can't push. `add_repo symfony/symfony` (read) from a fork session was refused by the auto-mode permission classifier (fixes #10 and #11, 2026-11-27). "clfer/symfony" in older text is the fork's former name.
+## Cloud facts
+Measured in this analysis's cloud sessions; the rules are in `CLOUD.md`.
+- **Reading upstream CI from a cloud session:** use a session whose source is the upstream repository (`source_url=https://github.com/symfony/symfony`): it reads Actions with `gh api` ("CI helper" below) and can't push. `add_repo symfony/symfony` (read) from a fork session was refused by the auto-mode permission classifier (fixes #10 and #11, 2026-11-27).
 - **CI helper: read Actions with `gh api`, don't probe (2026-12-04).** In a session sourced from (or attached to) the repo, `gh api` returns its workflow runs, jobs and **full** job logs, while the GitHub MCP Actions tools (`actions_list`, `get_job_logs`) are absent from the session (ai and laravel scans, 2026-12-01..04). Go straight to path A of `flaky-scan/README.md` (`collect`); don't search for the MCP tools or test `gh` first. Path B (MCP, 5000-line tail) is only for a session that has those tools and no `gh` access to the repo.
 - **Logs:**
   - **Tail cap:** MCP `get_job_logs` returns at most the last 5000 lines.
@@ -62,22 +92,6 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **`gh` access:** in the fork session, `gh api` works for `search/*` only; the Actions API returns 403 for upstream.
 - **PHP version:** the container has PHP 8.3. Branches 8.x need PHP ≥ 8.4.1 (`composer install` fails there); 6.4 and 7.4 work.
 - **Blocked hosts: ask, don't work around.** When the network proxy refuses a host (403 `agent proxy: no rule…`), stop and ask the user to allow that exact host. Don't try alternative routes. User rule, 2026-11-21. Hosts every environment allows: `env/allowed-hosts-common.txt`.
-- **PHP 8.4 for 8.x branches**, via Docker:
-  1. Build the image: `docker build --network host --build-arg HTTPS_PROXY="$HTTPS_PROXY" -t sf-php84 -f php84.Dockerfile .` (copy `/root/.ccr/ca-bundle.crt` to `ccr.crt` next to it first).
-  2. Create the worktree: `git worktree add ../sf82 upstream/8.2`, then `cd ../sf82`.
-  3. Install dependencies: `WD=$PWD ../flaky-kb/php84.sh php /usr/local/bin/composer install --ignore-platform-req='ext-*'`.
-  4. Run tests: `WD=$PWD ../flaky-kb/php84.sh php phpunit src/...`.
-
-  Pitfalls:
-  - Mount the main `.git`, because a worktree's `.git` is a pointer file. Without it, the path repos resolve as `dev-main` and Composer fails.
-  - Set `COMPOSER_ROOT_VERSION=8.2.x-dev`.
-  - Don't run `composer install` on the host with `--ignore-platform-reqs`: it leaves a `composer.lock` and `.phpunit` that break the container.
-  - Simulate a slow runner with `DOCKER_OPTS="--cpus=0.5"`.
-  - PHPUnit 13 `--repeat` does not repeat; loop in the shell instead.
-  - **Docker Hub 429:** `docker build` can fail with `429 Too Many Requests` on `php:8.4-cli` (rate limit, not a proxy block). Retry with backoff (30 s, 60 s, ...); it succeeded on the 3rd try (2026-11-21).
-  - The first `./phpunit` call installs PHPUnit into `.phpunit/` and takes ~15 min: GitHub dist downloads time out ("Could not authenticate against github.com") and Composer falls back to git clones. Later calls are instant.
-  - **HttpClient tests in Docker:** `php84.sh` passes the proxy variables, and an empty `HTTP_PROXY`/`http_proxy` makes every HttpClient test error with `Invalid HTTP proxy: host is missing`. Run tests as `php84.sh env -u HTTP_PROXY -u http_proxy -u HTTPS_PROXY -u https_proxy -u NO_PROXY php phpunit …` (keep them for `composer`).
-  - Pre-existing local failure on 8.2 in Docker: `XmlUtilsTest::testLoadFile` ("is not readable" expected), because the container runs as root and `chmod 0` doesn't stop root. Ignore it.
 - **Docker:** the daemon isn't running at start. Start it with `dockerd &`. Pulling images from Docker Hub works (tested with `redis:6.2.8`).
 - **`gh` with the user's token (tested 2026-11-22):** the user saved a GitHub token as a Network secret for `api.github.com`. Run `gh` with a dummy `GH_TOKEN=ghp_0000…`; the proxy injects the real token.
   - Works: `gh api user` → `clfer`. It can't tell whether the token or the proxy's own GitHub credential answered.
@@ -85,11 +99,27 @@ What `PROTOCOL.md` leaves to the analysis repository.
   - `gh pr checks` (GraphQL) is always 403: "GitHub GraphQL is not available from Claude Code sessions; use the REST API". Use `gh api repos/{o}/{r}/commits/{sha}/check-runs` instead.
   - **REST retest (2026-11-22):** `repos/{o}/{r}/commits/{sha}/check-runs`, `/status`, `/issues/{n}` on amphp/sql-common and symfony/symfony → same 403 repo gate. **Working method for reads:** `gh api -X GET search/issues -f q='repo:symfony/symfony is:pr 68320'` returns title, state, author and full `body` of PRs/issues in any public repo. Head SHA: `git ls-remote https://github.com/<o>/<r> refs/pull/<n>/head`. CI checks and writes on non-attached repos: no working method.
   - `docs.github.com` is now allowed.
-- **Upstream remote:** `git remote add upstream https://github.com/symfony/symfony && git fetch upstream 6.4 7.4 8.0`.
-- **Dist-only Composer package on GitHub (guzzle, 2026-12-04):** a `"type": "package"` repository with only a codeload zip (no git source, so `--prefer-source` can't help) gets the proxy's repo gate 403. The user approved seeding Composer's cache: anonymous `git fetch --depth 1` of the pinned commit, `git archive --format=zip --prefix=<name>-<ref>/`, saved as `<cache-files-dir>/<vendor>/<name>/<sha1 of the dist URL>.zip` (key from Composer `FileDownloader`; checked on 2.8.12: install says "Extracting archive", no download). Read the dist URL from `composer.json` `repositories` (`composer.lock` is gitignored upstream, so a fresh clone has none: the first script failed on it). Allowlisting `codeload.github.com` doesn't help: the 403 is GitHub's per-session repo gate ("GitHub access to this repository is not enabled for this session"), after the proxy CONNECT succeeds. Used in the `guzzle-fork` environment's setup script (`targets/guzzle/guzzle-fork.sh`).
-- **Proxy variables break HTTP-client proxy tests (guzzle, 2026-12-04):** with the session's `HTTP(S)_PROXY`/`NO_PROXY` set, guzzle `CurlFactoryTest::testFirstProxyTunnelOwnerReusesPooledHandleWithoutPurging` and `testPersistentRequireAllowsExplicitReuseOptionsSetToFalse` fail every run; both pass with those variables unset (`env -u HTTPS_PROXY -u HTTP_PROXY -u https_proxy -u http_proxy -u NO_PROXY -u no_proxy -u ALL_PROXY -u all_proxy`). Local failures, not flakes.
 
-## 2b. Reproducing Windows-only flakes (fork GitHub Actions)
+## PHP 8.4 container
+For the branches that need PHP ≥ 8.4.1 (symfony 8.x), and for every local test run:
+1. Build the image: `docker build --network host --build-arg HTTPS_PROXY="$HTTPS_PROXY" -t sf-php84 -f php84.Dockerfile .` (copy `/root/.ccr/ca-bundle.crt` to `ccr.crt` next to it first).
+2. Create the worktree: `git worktree add ../sf82 upstream/8.2`, then `cd ../sf82`.
+3. Install dependencies: `WD=$PWD ../flaky-kb/php84.sh php /usr/local/bin/composer install --ignore-platform-req='ext-*'`.
+4. Run tests: `WD=$PWD ../flaky-kb/php84.sh php phpunit src/...`.
+
+Pitfalls:
+- Mount the main `.git`, because a worktree's `.git` is a pointer file. Without it, the path repos resolve as `dev-main` and Composer fails.
+- Set `COMPOSER_ROOT_VERSION=8.2.x-dev`.
+- Don't run `composer install` on the host with `--ignore-platform-reqs`: it leaves a `composer.lock` and `.phpunit` that break the container.
+- Simulate a slow runner with `DOCKER_OPTS="--cpus=0.5"`.
+- PHPUnit 13 `--repeat` does not repeat; loop in the shell instead.
+- **Docker Hub 429:** `docker build` can fail with `429 Too Many Requests` on `php:8.4-cli` (rate limit, not a proxy block). Retry with backoff (30 s, 60 s, ...); it succeeded on the 3rd try (2026-11-21).
+- The first `./phpunit` call installs PHPUnit into `.phpunit/` and takes ~15 min: GitHub dist downloads time out ("Could not authenticate against github.com") and Composer falls back to git clones. Later calls are instant.
+- **HttpClient tests in Docker:** `php84.sh` passes the proxy variables, and an empty `HTTP_PROXY`/`http_proxy` makes every HttpClient test error with `Invalid HTTP proxy: host is missing`. Run tests as `php84.sh env -u HTTP_PROXY -u http_proxy -u HTTPS_PROXY -u https_proxy -u NO_PROXY php phpunit …` (keep them for `composer`).
+- Pre-existing local failure on 8.2 in Docker: `XmlUtilsTest::testLoadFile` ("is not readable" expected), because the container runs as root and `chmod 0` doesn't stop root. Ignore it.
+
+## Windows repro
+Reproducing Windows-only flakes on a fork's GitHub Actions.
 - The fork `clfer/symfony-fork` is public, so Windows runners are free. Actions is enabled.
 - Branch `ci-windows-repro` (based on 8.2) has `.github/workflows/windows-repro.yml`. It copies the upstream `x86 / minimal-exts / lowest-php` setup (windows-2022, PHP 8.4.1 x86, minimal extensions) and loops `php phpunit $TEST_PATH --filter $FILTER` in two phases:
   - Phase A runs the tests alone.
@@ -105,30 +135,9 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Prove the tests ran:** a filter that matches nothing exits 0. Print the `Tests:`/`OK (` line on success too (strip ANSI first: lines start with escape codes, so `^OK` misses).
 - **A 0/N result does not clear a race**: the upstream job runs the whole `src\Symfony` suite in parallel, so its timing differs. Back a fix with a deterministic simulation of the mechanism.
 
-## 3. Symfony conventions for flaky tests
-- **Base branch** (`PROTOCOL.md` section 1 step 3): the lowest branch in the PR template (7.4, 8.1, 8.2) where the test exists and failed. **6.4 and 5.4 are out of scope** (user rule 2026-11-28): a failure only reachable on them is rejected at triage; when a 7.4 fix also applies to 6.4, the PR body says nothing about 6.4. Confirmed by a maintainer on 2026-12-04 (symfony/symfony#68674, nicolas-grekas: "No need for a 6.4 backport: 6.4 only gets security fixes now"); the earlier one-line backport offer is no longer used.
-- **Windows group:** `#[Group('transient-on-windows')]` (PHPUnit attribute, 7.4+; `@group` docblock on 6.4) is excluded by `.github/workflows/windows.yml` (all 3 phpunit invocations).
-  - **Since 2026-12-17, only as the Windows-load fallback** (`PROTOCOL.md` section 1): a real fix is tried first, and the group comes as a second commit that reverts it, which a maintainer can ask to drop. The group alone, as in #66077 and #68316, is no longer proposed.
-  - Precedent: symfony/symfony#66077, commit d6e861ab69a (7.4 only; its PR table said "Bug fix? no"; the short hash only resolves with enough history, e.g. `--shallow-since=2025-06-01`) "[HttpClient] Skip the timing-sensitive timeout tests on Windows" (Alexandre Daubois, 2026-09-15), which covered AmpHttpClientTest and AsyncDecoratorTraitTest.
-  - Rationale used upstream: *"The Windows workflow runs the HttpClient suite concurrently with the rest of src\Symfony on a 2-core runner, and these tests have margins too tight to survive that contention."*
-- **Transient on all platforms:** `#[Group('transient')]`.
-- **Time-dependent tests:** prefer `ClockMock` with `#[Group('time-sensitive')]` (PhpUnitBridge) or `MockClock` over real `sleep`/`microtime`.
-- **Inline skip:** `markTestSkipped('Too transient on Windows')` under `if ('\\' === \DIRECTORY_SEPARATOR)` is an older pattern (see `CurlHttpClientTest::testTimeoutIsNotAFatalError`). Prefer the group attribute.
-- **Test servers:** the HttpClient tests use the `TestHttpServer` PHP built-in server on ports 8057/8067/8077 + offset (`self::port()`). This server is single-threaded, so concurrent requests to the same port are serialized.
-
-## 4. Running tests locally
-- **Pitfall — IPv6:** the container has no IPv6. `CurlHttpClientTest::testIPv6Resolve` and `testBindToPortV6` **hang**, and so does `AmpHttpClientTest` (same inherited tests). Exclude them:
-  `./phpunit src/Symfony/Component/HttpClient/Tests/CurlHttpClientTest.php --exclude-group network,tty,benchmark --filter '/^(?!.*(IPv6|V6)).*$/'`
-- **Pitfall — proxy:** the container's `http(s)_proxy`/`no_proxy` variables make `HttpClient` `testProxy*` fail. Unset them, or expect those 2 failures.
-- **6.4 vs 7.4 Windows:** 6.4 runs HttpClient sequentially (windows.yml:119-121, 133-135); 7.4 runs it concurrently, which explains why timing flakes there are 7.4+ only.
-- **Pitfall — `AmpHttpClientTest::testUnixSocket`** errors locally (`Connection to 'docker:80' failed`), also on unmodified 7.4. Ignore it.
-- **Pitfall — shared ports:** never run a second HttpClient test process while a loop runs: both use `TestHttpServer` on 8057/8067 and kill each other's server (`Connection to tcp://localhost:8057 refused`). Discard such a loop.
-- **Timeouts:** always wrap long runs in `timeout <secs>` and use `--debug` to find the test that hangs.
-- **Livewire Dusk tests, local session (lw-02, 2026-12-10):** keep the browser in Docker too, so parallel sessions never share host ports (Dusk's app server is `127.0.0.1:8001` and Livewire's `tests/TestCase.php` hardcodes chromedriver at `localhost:9515`). One `selenium/standalone-chromium` container per session (`docker run -d --rm --name <s>-chrome --shm-size=2g selenium/standalone-chromium`, then `docker exec -d <s>-chrome chromedriver --port=9515`), PHP in `sf-php84` inside that container's network namespace: `docker run --rm --name <s>-php --network container:<s>-chrome -v <wt>:<wt> -w <wt> --user $(id -u):$(id -g) -e HOME=/tmp -e DUSK_DRIVER_URL=http://localhost:9515 sf-php84 php vendor/bin/phpunit --configuration phpunit.xml.dist <file> --filter '<tests>'` (`DUSK_DRIVER_URL` set = testbench-dusk starts no driver of its own). Install: `composer install --ignore-platform-req=ext-zip` in sf-php84 with a standalone `composer.phar` (the host's `/usr/bin/composer` is a Debian wrapper script that the image can't run), `npm ci && npm run build` in `node:22-slim` (`dist/` is what the tests load: rebuild after any JS change, injections and mutations included). CPU load: `docker update --cpus 1 <s>-chrome` plus `--cpus=1` on the PHP container. A killed `docker run` client leaves its container running and holding port 8001: `docker rm -f <s>-php` before each run. On this laptop the session may lack the `docker` group: `sg docker -c '…'`.
-
-## 5. PR rules and text
+## PR text
 - **No draft PRs (user rule, 2026-11-29):** from the links we prepare, either the PR is ready or the user doesn't open it (`PROTOCOL.md` section 0, PR stages); symfony/symfony doesn't accept draft PRs.
-See `targets/symfony/CHECKLIST.md` (rules with sources and a last-verified date; re-check each one before every PR). Body files and compare URLs are produced by the PR session.
+- **Upstream rules:** the stack's `CHECKLIST.md` (rules with sources and a last-verified date; re-check each one before every PR). Body files and compare URLs are produced by the PR session.
 - **PR footer (user rule, 2026-12-16):** every PR body in a prefilled link (`draft_link`) ends with this block, after a blank line, with `XXX` from the board record's `review_url`. It replaces any other "Generated with" line. Keep the two spaces at the end of the first line (line break).
 
   ```
@@ -144,29 +153,7 @@ See `targets/symfony/CHECKLIST.md` (rules with sources and a last-verified date;
   - Exceptions, where the stack's checklist wins: **laravel** (the link has no body, the user writes it) and **symfony/ux** (no credit to AI tools in a PR body): no footer.
   - PRs already open are not edited.
 
-## 6. Classification patterns learned
-Moved to `targets/<stack>/PATTERNS.md`.
-
-## 6b. Investigation lessons
-- Repro of a SQLite race: 3 background `php` processes opening the same fresh file, ×300.
-- **ClockMock is registered per namespace for the whole process.** Once any `time-sensitive` test in `Tests\Resource` has run, `time()` in `Symfony\Component\Config\Resource` is mocked too. A test can then pass alone and fail in the component run (FileResource's same-second hash decision uses `time()`). Always run the whole component, not just the class, after adding ClockMock. Moving the mocked clock *forward* broke it; starting it in the past (`ClockMock::withClockMock(time() - 10)` then `sleep(10)`) keeps it aligned with the real clock.
-- **ClockMock can silently miss a namespace in a component run (PHPUnit 9, fix #5).** The listener's `time-sensitive` namespaces in `phpunit.xml.dist` (e.g. `Symfony\Component\HttpFoundation` for HttpKernel) are registered when the listener is built, *after* PHPUnit 9 has run every data provider while building the suite. PHP binds an unqualified `time()` call site to the function it finds on first execution, so a provider that calls `Request::create()` (HttpKernel: the first one to run is `Controller/ArgumentResolver/DateTimeValueResolverTest::provideInvalidDates`; removing `ProfilerListenerTest` and `QueryParameterValueResolverTest` still leaves the failure, per the fix #5 review) binds it to the global `\time()` for the whole process. `HttpFoundation\time()` called directly is still mocked, which hides the problem. The class or directory alone passes, the component fails. Probe: compare `Request::create()->server->get('REQUEST_TIME')` with `\Symfony\Component\HttpFoundation\time()` and `\time()` inside the test, after forcing a real second boundary with fully qualified `\usleep()` (unqualified `usleep` is mocked). The same gap can affect other HttpKernel tests that rely on a frozen `REQUEST_TIME` (e.g. SessionListenerTest, cf. #68244). Review of fix #5: no other HttpKernel test compares `Request::create()`'s REQUEST_TIME, but `Fragment/FragmentHandlerTest::testRender` (not time-sensitive) is a latent sibling: it compares two Request::create() calls ignoring only REQUEST_TIME_FLOAT. 7.4+ (PHPUnit 12, SymfonyExtension `clock-mock-namespaces`) registers the mock early, so the gap is 6.4-only. Fix #10 confirmed it (7.4 high-deps CI failure): that test is *not* time-sensitive, so ClockMock returns the real clock on every branch and the early registration doesn't help; the race is between `setUp()` and the test body on 6.4 and 7.4+ alike.
-- **maker-bundle generated-app tests in a cloud session (mb-01, 2026-11-28):** run as root, so set `COMPOSER_ALLOW_SUPERUSER=1` (else `composer repo add` aborts). The container's composer 2.8.12 has no `repo` command (the harness uses `composer repo add`); a local-only patch to `composer config repositories.<name> <json>` works (branch `investigate-mb-01-repro`; downloading a newer composer.phar was refused by the permission classifier). GitHub dists return 403 here, so composer falls back to git clones; the nested `vendor/*/.git` dirs become gitlinks when the harness commits the cached skeleton, and every cloned test app then misses vendor files (`deprecation-contracts/function.php`). Fix the cache once: in `tests/tmp/cache/flex_project`, delete `vendor/**/.git`, `git rm -r --cached vendor && git add -f vendor && git commit --amend`, and remove `tests/tmp/cache/maker_app_*`. First skeleton build ~2 min, one test case ~10-30 s after that.
-- **maker-bundle cloud environment `maker-bundle-fork` (2026-11-28):** start maker-bundle fixers on it (sources `clfer/maker-bundle-fork` + `clfer/flaky-kb`). The setup script installs Composer 2.11.3 (has `repo add`), runs `composer install --prefer-source` and `simple-phpunit install` (~7 min on a fresh container). Variables: git identity, `COMPOSER_ALLOW_SUPERUSER=1`, `MAKER_SKIP_MERCURE_TEST=1`, `MAKER_SKIP_PANTHER_TEST=1`, `COMPOSER_BINARY=/usr/local/bin/composer-source`. Why the wrapper: every GitHub archive URL (api.github.com zipball, codeload, github.com/archive) gets a 403 from the session proxy for repos not attached to the session. Composer's `AuthHelper` then throws "Could not authenticate against github.com" in non-interactive mode, and the exception escapes the download loop instead of falling back to source. `simple-phpunit` hard-codes `--prefer-dist`, so `composer-source` rewrites it to `--prefer-source`. Composer has no env var for this.
-
-- **Amp version per branch (review of fix #4):** on 7.4 with PHP 8.3, `composer install` resolves amphp/http-client **4.x** (AmpResponseV4), while 8.2 on PHP 8.4 uses 5.x (AmpResponseV5). A Linux 7.4 run therefore doesn't exercise the V5 code that failed upstream on 8.2. Say which Amp major you tested.
-- **Upmerge conflicts:** a test override placed next to methods that later branches changed conflicts on merge-up (fix #4: 7.4 → 8.2 in AmpHttpClientTest). Placing it after a stable method avoids that. It isn't a blocker, since maintainers resolve these.
-- **A child process started with `proc_open()` and no descriptor 2 inherits the test's stderr, so its exception is in the CI job log** (fix-45): grep the log around the failure for the child's trace before calling a "child returned nothing" failure unconfirmed. In fix-45 it named three different causes, all fixed upstream.
-
-### CI-only failures (not test bugs), from the fix #7 scan on 2026-11-22
-- **Windows 7.4 "x86 / all extensions / lowest-php" job:**
-  - Symptoms: "Cannot instantiate abstract class " (empty name), "cannot extend final class " (empty name), "X must be of type X, X given", single allocations over 1 GB.
-  - Cause: PHP 8.2.0 opcache class-table corruption.
-  - Fixed in CI by upstream #68270 (merged 2026-11-19 10:02Z: opcache off in the CLI).
-  - Treat failures before that date as FLAKY and already fixed, not as REAL or new.
-- **32-bit PHP on Linux:** `docker pull i386/php:8.2.0-cli` works (`PHP_INT_SIZE` 4). On 7.4 with PHP 8.2, install PHPUnit with `SYMFONY_PHPUNIT_VERSION=11.5 ./phpunit install` (12 needs 8.3) and set `composer config platform.php 8.2.0` locally before `composer update`.
-
-## 7. Fix log
+## Fix log
 | # | Test | Branch | Fix branch | Status | Notes |
 |---|---|---|---|---|---|
 | 34 | `Mime\Tests\Crypto\PgpSignerTest` and `PgpEncrypterTest` (+ Mailer PGP listener tests), `Corrupted protection`, Linux and Windows | 8.2 | `fix-mime-pgp-import-batch` | green (2026-12-18), PR to open by the user | Product fix. On hold from 12-04 (no mechanism), reopened 12-18: GnuPG drops a space from the saved key's random salt or nonce (about 1 key in 18,000, estimate). Fix: import with `--batch`, in `PgpProcess` and the test helper. Forced salt: the 13 Pgp tests that use a secret key fail before, all 22 pass after; reviewed GREEN. GnuPG report drafted, parked while dev.gnupg.org is down. `repro/mime-pgp-import-batch/README.md` |
@@ -207,6 +194,3 @@ Moved to `targets/<stack>/PATTERNS.md`.
 | ux-05 | symfony/ux Autocomplete `FieldAutocompleterTest::testItReturnsBasicResults` | 3.x | - | already fixed (upstream, #3881, ed97b93b, 09-16) | Faker category codes matched `LIKE %bar%`; later failures are 2.x-based PRs (security-only, out of scope) |
 | ux-06 | symfony/ux TwigComponent `TwigComponentDataCollectorTest::testLateCollectWithCollectedData` | 3.x | - | already fixed (upstream, #4108, cb495472, 10-15) | equal `microtime(true)` stamps gave a 0.0 render time; both failures ran on 2.x (security-only, not backported) |
 | ux-08 | symfony/ux browser tests, `(0ms)` + `Error: read ECONNRESET` in one worker (Autocomplete, Chartjs, Dropzone, Inspector, LiveComponent, Leaflet; 6 entries) | 3.x | `fix-playwright-browsers-resolve-once` (66d9bad10) | reviewed GREEN (2026-12-12 as 71f089559, same patch), PR not opened | CI/test infrastructure, `bin/get_browsers.mjs` only: resolve the browsers once, pass `UX_BROWSERS` to the workers and through `GITHUB_ENV` to the test step (no Chrome for Testing request during the tests). 8 look-alike Firefox/Map entries split to other causes. Notes: `repro/playwright-browsers-resolve-once/README.md` |
-
-## 8. Prior contributions
-- symfony/symfony#67636, #67637 (user's earlier flaky-test fixes).
