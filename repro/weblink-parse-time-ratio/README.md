@@ -68,4 +68,4 @@ them one after the other.
 
 ## Links
 - KNOWLEDGE.md section 6 row: `Failed asserting that N is less than M.` in WebLink `testParseTimeGrowsLinearly`
-- PR: none yet
+- PR: none. Superseded on 2026-12-16 by upstream 910beb946fa (7.4) and a3f501f0cae (8.2), the same approach plus up to 5 retries; our branches (tips e0949a5509a, f3b5de3a5ff) deleted 2026-12-18.
