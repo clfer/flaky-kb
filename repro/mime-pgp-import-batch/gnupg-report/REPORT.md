@@ -38,6 +38,15 @@ Forcing the salt makes it deterministic. `shim.c` is an LD_PRELOAD override of `
 
 The natural rate is rare: by our estimate, around 1 in 10,000 to 1 in 100,000 protected keys. That depends on how often libgcrypt chooses the quoted-string form for random bytes.
 
+**Earlier reports**
+
+The same symptom was reported before, both times as a rare failure in CI or a test suite, and closed without a cause being found:
+
+- T5309 (2021, gpg 2.2.25 from Git for Windows, plus one macOS run): "key generation failed: Corrupted protection" and "public key decryption failed: Corrupted protection". It was closed as Resolved because MSYS builds are not supported; no code change.
+- Gentoo bug 641450 (2017, gnupg 2.2.3 test suite): "make_keysig_packet failed for backsig: Corrupted protection" during `--quick-add-key`. Left unexplained.
+
+These may share this cause only if those versions wrote keys in the extended (name-value) format; we have not checked that for 2.2.x.
+
 **Suggested fix**
 
 In `nvc_set_private_key()`, leave the contents of quoted strings untouched while collapsing whitespace. Another option is to print binary atoms as hex (`#..#`) in key files. Already-damaged key files can't be recovered: the dropped byte is lost.
