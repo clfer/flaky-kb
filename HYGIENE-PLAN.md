@@ -18,13 +18,14 @@ Temporary file: deleted in the last commit before landing. Plan approved by the 
 - [x] 5 [A] Move and split into `targets/`
 - [x] 6 [A] Fix log to `FIXES.md`
 - [x] 7 [A] Duplicates and old plans
-- [ ] Verification
+- [x] Verification
 - [ ] Review by the user, then landing on `main`
 
 ## Notes for whoever resumes
 - `flaky-scan/matomo/` is untracked in the main checkout, so `KNOWLEDGE.md` does not list it.
 - fix-12 (#69696) and ux-08 (symfony/ux#4529) merged on 2026-12-18; their §7 rows are left for step 6.
 - Pattern check (verification): for each `flaky-scan/<dir>`, run `all`, then list the `- Pattern rows` line of every `out/candidates/*.md` without file names and line numbers. On the base commit: 393 candidates, 254 with at least one row.
+- Verification done on 2026-12-18 at `fdd6c8c8`: selftest 85/85, same pattern matches, 57 rows, 66 fix lines, no dead link, commit sides clean, transfer rehearsal identical. Left: the user's review, deleting this file, landing.
 
 ---
 
