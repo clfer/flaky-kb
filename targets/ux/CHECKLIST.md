@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `symfony/ux` on branch `3.x` (upstream tip `e12c89b`, 2026-11-28). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-11-28 (ux coordinator, stack setup).
 
-Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in `env/ux-fork.sh` (PROTOCOL.md section 0).
+Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in `targets/ux/ux-fork.sh` (`CLOUD.md` section 4).
 
 ## Branches
 | Rule | Source |
@@ -22,7 +22,7 @@ Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in 
 | No CHANGELOG entry for a plain bug fix or test-only change. | `pr-review-merge-prep/SKILL.md` line 29 |
 | Description: problem in one paragraph, fix in one paragraph; say which checks ran and their result, and what was not covered. Plain English, short sentences, factual tone, **no em-dashes**. | `pr-authoring/SKILL.md` "Before opening it", "House rules" |
 | Change only what the fix needs; report other findings separately. Never reference an issue/PR from code or tests; no narrating comments or docblocks in tests. | `pr-authoring/SKILL.md` "While working", "House rules" |
-| **No `Co-Authored-By` trailer and no credit to Claude/AI tools** in code, commits, PR titles/bodies or comments. For symfony/ux this overrides the user's general trailer rule (user decision 2026-11-28: follow upstream). So the PR footer of KNOWLEDGE.md section 5 is left out too. | `pr-authoring/SKILL.md` "House rules"; `pr-review-merge-prep/SKILL.md` line 83 |
+| **No `Co-Authored-By` trailer and no credit to Claude/AI tools** in code, commits, PR titles/bodies or comments. For symfony/ux this overrides the user's general trailer rule (user decision 2026-11-28: follow upstream). So the PR footer of KNOWLEDGE.md key PR text is left out too. | `pr-authoring/SKILL.md` "House rules"; `pr-review-merge-prep/SKILL.md` line 83 |
 | Opening a PR is an outward action: ask the user first. Push only to the fork (`origin` = clfer/ux-fork), never to upstream. | `pr-authoring/SKILL.md` "Opening it" |
 
 ## Building and testing locally
@@ -36,9 +36,9 @@ Cloud environment: `ux-fork`; its Part 2, extra hosts and variable names are in 
 | Style on touched files: `pnpm run fmt` + `pnpm run lint` (oxfmt/oxlint), `php vendor/bin/php-cs-fixer fix`, `php vendor/bin/twig-cs-fixer lint`. Toolkit snapshots: `php vendor/bin/phpunit -d --update-snapshots`. | `AGENTS.md` "Before committing" |
 | After every rebase onto `upstream/3.x`, rerun the touched packages' tests (`GIT_EDITOR=true`). | `pr-authoring/SKILL.md` "Running the tests" |
 
-## User rules (from CONTRIBUTING-CHECKLIST.md, apply to every stack)
+## User rules (from targets/symfony/CHECKLIST.md, apply to every stack)
 | Rule | Source |
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/3.x..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
 | No `Claude-Session:` line. The general rule to keep `Co-Authored-By: Claude` does **not** apply to symfony/ux: drop it (see above). | user decisions 2026-11-21, 2026-11-28 |
-| No draft PRs unless the repo accepts them; PR stages `created` / `ci-failed` / `waiting-for-review` and later (PROTOCOL.md, "PR stages"). The user opens the upstream PR from a prefilled compare link stored in the board record's `draft_link`: `https://github.com/symfony/ux/compare/3.x...clfer:ux-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
+| No draft PRs unless the repo accepts them; PR stages `created` / `ci-failed` / `waiting-for-review` and later (PROTOCOL.md, "PR stages"). The user opens the upstream PR from a prefilled compare link stored in the board record's `draft_link`: `https://github.com/symfony/ux/compare/3.x...clfer:ux-fork:<branch>?expand=1&title=…&body=…`. | targets/symfony/CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |

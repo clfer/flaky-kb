@@ -3,7 +3,7 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-11-27 (symfony coordinator; fix #10 PR prep).
 
-Cloud environment: `symfony-fork`; its Part 2, extra hosts and variable names are in `env/symfony-fork.sh` (PROTOCOL.md section 0).
+Cloud environment: `symfony-fork`; its Part 2, extra hosts and variable names are in `targets/symfony/symfony-fork.sh` (`CLOUD.md` section 4).
 
 | Rule | Source |
 |---|---|
@@ -23,4 +23,4 @@ Docs moved in 2026: `contributing/code/pull_requests.html`, `patches.html` and `
 
 ## How a PR gets opened from here
 - A session with source symfony/symfony reaches `create_pull_request` but GitHub answers **403 "Resource not accessible by integration"**: the Claude GitHub App isn't installed on symfony/symfony (2026-11-21). Don't retry.
-- Path used: a prefilled compare URL `https://github.com/symfony/symfony/compare/<base>...clfer:symfony-fork:<branch>?expand=1&title=…&body=…`. The user opens it with "Create pull request" (not draft; see above). The body ends with the PR footer of KNOWLEDGE.md section 5 (user rule, 2026-12-16). Store that URL **on the status board** in the fix record's `draft_link` field, never in a scratchpad. Once the user has opened the PR, set `pr_url`, delete `draft_link`, and set stage `created` (PROTOCOL.md, "PR stages").
+- Path used: a prefilled compare URL `https://github.com/symfony/symfony/compare/<base>...clfer:symfony-fork:<branch>?expand=1&title=…&body=…`. The user opens it with "Create pull request" (not draft; see above). The body ends with the PR footer of KNOWLEDGE.md key PR text (user rule, 2026-12-16). Store that URL **on the status board** in the fix record's `draft_link` field, never in a scratchpad. Once the user has opened the PR, set `pr_url`, delete `draft_link`, and set stage `created` (PROTOCOL.md, "PR stages").

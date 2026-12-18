@@ -3,13 +3,13 @@
 Each rule links to its source. **Re-verify before each PR**, and edit this file only when something changed (update the date).
 Last verified: 2026-11-28 (maker-bundle coordinator), against upstream `1.x` at 713997f (`clfer/maker-bundle-fork` `1.x` is identical).
 
-Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable names are in `env/maker-bundle-fork.sh` (PROTOCOL.md section 0).
+Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable names are in `targets/maker-bundle/maker-bundle-fork.sh` (`CLOUD.md` section 4).
 
 ## Upstream rules
 
 | Rule | Source |
 |---|---|
-| Follow the Symfony contribution guidelines (commit/PR conventions as for symfony/symfony; see `CONTRIBUTING-CHECKLIST.md` for the general ones that apply: change only the files the fix needs, no draft PR unless the repo accepts it, no CHANGELOG entry for test-only changes). | `CONTRIBUTING.md` (links https://symfony.com/doc/current/contributing/index.html) |
+| Follow the Symfony contribution guidelines (commit/PR conventions as for symfony/symfony; see `targets/symfony/CHECKLIST.md` for the general ones that apply: change only the files the fix needs, no draft PR unless the repo accepts it, no CHANGELOG entry for test-only changes). | `CONTRIBUTING.md` (links https://symfony.com/doc/current/contributing/index.html) |
 | **One maintained branch: `1.x`.** Target it. Other upstream heads (`feature/make-webauthn`, `security/validate-maker-options`) are topic branches. | `git ls-remote --heads https://github.com/symfony/maker-bundle` (2026-11-28); CI triggers on push to `1.x` only (`.github/workflows/ci-linux.yaml`) |
 | **No PR template** in `.github/` (only `workflows/`). Body: explain the problem, root cause and fix in plain prose; mention any break. | `git ls-tree upstream/1.x .github` (2026-11-28); `CONTRIBUTING.md` "Prefer non-breaking changes, and document any break in the PR" |
 | Commit/PR title: `[make:<command>] Capitalized imperative sentence`, no trailing period; a non-maker change has no prefix (e.g. "Run PHPStan against Symfony 8.2"). Merge commits are `bug|feature|minor|tidy #N … (author)`, added by the merger. | `git log upstream/1.x` (last 25 commits) |
@@ -28,11 +28,11 @@ Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable nam
 | Pitfall (to verify): these flags are read with `getenv()` truthiness, so `phpunit.xml.dist`'s `value="false"` is a non-empty string and may count as set. Set them in the shell (`MAKER_SKIP_PANTHER_TEST=1` or unset) rather than trusting the XML value. | `phpunit.xml.dist`; `getenv()` calls above |
 | Windows CI: one job, PHP 8.2, highest deps, `MAKER_SKIP_MERCURE_TEST=1`, `MAKER_SKIP_PANTHER_TEST=1`, `MAKER_TEST_WINDOWS=1`, `MAKER_DISABLE_FILE_LINKS=1`, `core.autocrlf input`, SQLite via choco. Linux CI: PHP 8.4 × {7.4.*, ^8} highest, PHP 8.2 + 7.4.* lowest, PHP 8.5 + 8.* highest with PHPUnit 11.5; Mercure service container. | `.github/workflows/ci-windows.yaml`, `ci-linux.yaml` |
 
-## User rules (same as symfony, from `CONTRIBUTING-CHECKLIST.md`)
+## User rules (same as symfony, from `targets/symfony/CHECKLIST.md`)
 
 | Rule | Source |
 |---|---|
 | Fix-branch commits keep `Co-Authored-By: Claude …` but must NOT carry `Claude-Session:`. Check before the PR; if one is present, ask the user before amending and force-pushing. | user decision 2026-11-21 |
 | Commit author/committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`, unsigned (`--no-gpg-sign`). Check `git log upstream/1.x..<branch> --format='%an <%ae> | %cn <%ce> | %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/symfony/maker-bundle/compare/1.x...clfer:maker-bundle-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `mb-NN`, `repo` symfony/maker-bundle, `fork_repo` clfer/maker-bundle-fork). The user opens it. | `CONTRIBUTING-CHECKLIST.md` "How a PR gets opened from here"; PROTOCOL.md section 0 |
+| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/symfony/maker-bundle/compare/1.x...clfer:maker-bundle-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `mb-NN`, `repo` symfony/maker-bundle, `fork_repo` clfer/maker-bundle-fork). The user opens it. | `targets/symfony/CHECKLIST.md` "How a PR gets opened from here"; PROTOCOL.md section 0 |
 | Draft PRs: no upstream rule found for maker-bundle; open as a normal PR, like symfony/symfony. | searched `CONTRIBUTING.md`, `.github/` 2026-11-28 |

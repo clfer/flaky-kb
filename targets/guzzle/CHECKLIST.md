@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `guzzle/guzzle` on `8.6` (tip `d55f64a`, 2026-12-01; fork `clfer/guzzle-fork`). PR numbers are guzzle/guzzle PRs, read with the GitHub connector on 2026-12-04. **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (guzzle coordinator v1, stack setup).
 
-Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are in `env/guzzle-fork.sh` (PROTOCOL.md section 0).
+Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are in `targets/guzzle/guzzle-fork.sh` (`CLOUD.md` section 4).
 
 ## Branches
 | Rule | Source |
@@ -27,15 +27,15 @@ Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are
 ## Building and testing locally
 | Rule | Source |
 |---|---|
-| Install: the `guzzle-fork` environment's setup script seeds Composer's cache for `guzzle/client-integration-tests` (dist-only, 403 behind the proxy) and runs `composer install --prefer-source` with `COMPOSER_ROOT_VERSION=8.6.x-dev`. | environment setup script; KNOWLEDGE.md section 2 |
+| Install: the `guzzle-fork` environment's setup script seeds Composer's cache for `guzzle/client-integration-tests` (dist-only, 403 behind the proxy) and runs `composer install --prefer-source` with `COMPOSER_ROOT_VERSION=8.6.x-dev`. | environment setup script; KNOWLEDGE.md key Cloud facts |
 | Run: `./vendor/bin/http_test_server &` (Node 22), then `./vendor/bin/phpunit`; `tests/bootstrap.php` also starts the guzzle test server. Narrow with the test file and `--filter`. | `.github/workflows/ci.yml` steps "Start test servers", "Run tests"; `tests/bootstrap.php` |
-| Unset the session's proxy variables when running tests: with them set, two `CurlFactoryTest` proxy tests fail every run (local only). | KNOWLEDGE.md section 2 (2026-12-04) |
+| Unset the session's proxy variables when running tests: with them set, two `CurlFactoryTest` proxy tests fail every run (local only). | KNOWLEDGE.md key Cloud facts (2026-12-04) |
 | CI matrix: Linux PHP 7.4-8.6 plus a lowest-deps job (PHP 7.4, `--prefer-lowest`), Windows (`windows-2025`) PHP 7.4-8.6. Timing tests fail mostly on Windows and slow runners. | `.github/workflows/ci.yml` jobs `build-lowest-version`, `build`, `build-windows` |
-| Windows-only flakes: reproduce on the fork's Windows runners (KNOWLEDGE.md section 2b); Actions must be enabled on `clfer/guzzle-fork` first (not checked yet). | KNOWLEDGE.md section 2b |
+| Windows-only flakes: reproduce on the fork's Windows runners (KNOWLEDGE.md key Windows repro); Actions must be enabled on `clfer/guzzle-fork` first (not checked yet). | KNOWLEDGE.md key Windows repro |
 
-## User rules (from CONTRIBUTING-CHECKLIST.md, apply to every stack)
+## User rules (from targets/symfony/CHECKLIST.md, apply to every stack)
 | Rule | Source |
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/8.6..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). The `guzzle-fork` environment sets them (`GIT_AUTHOR_*`/`GIT_COMMITTER_*`). | user decisions 2026-11-22/23 |
 | Keep the `Co-Authored-By: Claude` trailer; no `Claude-Session:` line. | user rules (`~/.claude/CLAUDE.md` "Git") |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/guzzle/guzzle/compare/8.6...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
+| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/guzzle/guzzle/compare/8.6...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`. | targets/symfony/CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |

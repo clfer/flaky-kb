@@ -1,6 +1,6 @@
 #!/bin/bash
-# Reference copy of Part 1 (common CLAUDE.md) of the pipeline's environment setup scripts: one per env/<env>.sh
-# (the registry of environments, with each env's Part 2, extra hosts and variable names). Edit here, then paste into
+# Reference copy of Part 1 (common CLAUDE.md) of the pipeline's environment setup scripts: one per <env>.sh, in env/
+# or targets/<stack>/ (the registry of environments, with each env's Part 2, extra hosts and variable names). Edit here, then paste into
 # all of them. Part 1 ends at the first CLAUDEMD line; Part 2 follows it. Network allowlist: env/allowed-hosts-common.txt.
 set -e
 CM="${HOME:-/root}/.claude/CLAUDE.md"

@@ -3,7 +3,7 @@
 Each rule names its source. Paths are in `PHPOffice/PhpSpreadsheet` on `master` (tip `136fb89`, 2026-12-01; fork `clfer/PhpSpreadsheet-fork`). **Re-verify before each PR**; edit this file only when something changed (update the date).
 Last verified: 2026-12-04 (phpspreadsheet coordinator v1, stack setup).
 
-Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable names are in `env/PhpSpreadsheet-fork.sh` (PROTOCOL.md section 0).
+Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable names are in `targets/phpspreadsheet/PhpSpreadsheet-fork.sh` (`CLOUD.md` section 4).
 
 ## Branches
 | Rule | Source |
@@ -26,15 +26,15 @@ Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable n
 ## Building and testing locally
 | Rule | Source |
 |---|---|
-| Install: the `PhpSpreadsheet-fork` environment's setup script runs `composer install --prefer-source` without `phpstan/*` (GitHub zip downloads are 403 behind the session proxy). By hand: the same command, with `phpstan/*` removed from `composer.json` for the install. | the environment's setup script (not versioned yet, `env/PhpSpreadsheet-fork.sh`); KNOWLEDGE.md "This analysis" |
+| Install: the `PhpSpreadsheet-fork` environment's setup script runs `composer install --prefer-source` without `phpstan/*` (GitHub zip downloads are 403 behind the session proxy). By hand: the same command, with `phpstan/*` removed from `composer.json` for the install. | the environment's setup script (not versioned yet, `targets/phpspreadsheet/PhpSpreadsheet-fork.sh`); KNOWLEDGE.md "This analysis" |
 | Run: `vendor/bin/phpunit --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings`; narrow with the test file and `--filter`. | `.github/workflows/main.yml` job `test` |
 | CI matrix: Linux PHP 8.2-8.6 (+ nightly experimental) with locales `language-pack-fr`, `language-pack-de`, `de_DE@euro`; Windows (`windowsci`) PHP 8.5, 8.6 (+ nightly); coverage job PHP 8.4. Some locale tests need those locales installed. | `.github/workflows/main.yml` jobs `test`, `windowsci`, `coverage` |
 | Network tests: `WebServiceTest` (https cases) and `URLImageTest` skip when `SKIP_URL_IMAGE_TEST=1`; the session proxy may block their hosts, so a local "pass" can be a skip: check `--display-skipped`. | `tests/PhpSpreadsheetTests/Calculation/Functions/Web/WebServiceTest.php:34`; `tests/PhpSpreadsheetTests/Reader/Xlsx/URLImageTest.php:24` |
-| Windows-only flakes (e.g. `Web\ServerTest`): reproduce on the fork's Windows runners (KNOWLEDGE.md section 2b); Actions must be enabled on `clfer/PhpSpreadsheet-fork` first (not checked yet). | KNOWLEDGE.md section 2b |
+| Windows-only flakes (e.g. `Web\ServerTest`): reproduce on the fork's Windows runners (KNOWLEDGE.md key Windows repro); Actions must be enabled on `clfer/PhpSpreadsheet-fork` first (not checked yet). | KNOWLEDGE.md key Windows repro |
 
-## User rules (from CONTRIBUTING-CHECKLIST.md, apply to every stack)
+## User rules (from targets/symfony/CHECKLIST.md, apply to every stack)
 | Rule | Source |
 |---|---|
 | Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/master..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). The `PhpSpreadsheet-fork` environment sets them (`GIT_AUTHOR_*`/`GIT_COMMITTER_*`). | user decisions 2026-11-22/23 |
 | Keep the `Co-Authored-By: Claude` trailer; no `Claude-Session:` line. | user rules (`~/.claude/CLAUDE.md` "Git") |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/PHPOffice/PhpSpreadsheet/compare/master...clfer:PhpSpreadsheet-fork:<branch>?expand=1&title=…&body=…`. | CONTRIBUTING-CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
+| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/PHPOffice/PhpSpreadsheet/compare/master...clfer:PhpSpreadsheet-fork:<branch>?expand=1&title=…&body=…`. | targets/symfony/CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
