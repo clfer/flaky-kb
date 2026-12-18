@@ -3461,7 +3461,7 @@ def cmd_candidates(args):
                             "commit is recorded, so no commit was checked; `annotate --fix-commit` to check them)."))
         if not fb.get("pr"):
             lines.append("- No upstream fix recorded.")
-        lines.append("- Pattern rows (PATTERNS.md, KNOWLEDGE.md section 6): " + (
+        lines.append("- Pattern rows (PATTERNS.md, KNOWLEDGE.md key Patterns): " + (
             "; ".join(f"[{pattern_label(path, kb_path)} line {r[4]}]({os.path.relpath(path, outdir).replace(os.sep, '/')}) "
                       f"(`{md(r[3][0][:60]) if r[3] else '?'}`)" for path, r in kb_hits)
             if kb_hits else "none matched"))
@@ -3479,7 +3479,7 @@ def cmd_candidates(args):
                   f"- Test: `{tp}`" if tp else f"- Signature `{md(e['key'])}` is not a single test: find the failing test in the run logs first.",
                   "- Duplicates: search merged PRs and issues by method name (PROTOCOL.md section 1 step 2).",
                   "- Intent first: write what the test must catch before the mechanism (PROTOCOL.md section 1, step 0b).",
-                  "- Repro: " + ("Windows only: KNOWLEDGE.md section 2b (fork Actions repro). " if windows_only else "")
+                  "- Repro: " + ("Windows only: KNOWLEDGE.md key Windows repro (fork Actions). " if windows_only else "")
                   + "Inject the delay, clock shift or leftover state at the suspected point rather than looping "
                   "(PATTERNS.md section 2).",
                   "- Done when: the reviewer answered GREEN and the session pushed the fix branch, or the entry is rejected; `flaky_scan.py annotate "
@@ -3498,7 +3498,7 @@ def cmd_candidates(args):
            + (f"A watch (status triaged, class unknown, no board record) with no failure since {cutoff} "
               f"({WATCH_DAYS} days before scan.json `until`) is not listed. " if cutoff else "") +
            "The fixer gate counts failures summed over a cause group (groups.json); a row with 1 failure and no cause passes it "
-           "only with a pattern row (PATTERNS.md, KNOWLEDGE.md section 6) or a sibling fix "
+           "only with a pattern row (PATTERNS.md, KNOWLEDGE.md key Patterns) or a sibling fix "
            "(PROTOCOL.md section 1, gate)."
            + (f" Out-of-scope branches (scan.json): {', '.join(skip)}." if skip else "")
            + (f" Not listed, no file: {len(noise)} entries whose test class + signature failed on fewer than {min_br} "

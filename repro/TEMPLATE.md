@@ -1,7 +1,7 @@
 # <board id>: <TestClass>::<testMethod>
 
 <!-- Copy to repro/<slug>/README.md (slug = the fix branch name without "fix-"). Long investigation notes go here,
-     not in KNOWLEDGE.md section 6 (one short row that links here) or in `annotate --notes` (one line).
+     not in the pattern table, KNOWLEDGE.md key Patterns (one short row that links here) or in `annotate --notes` (one line).
      The candidate brief links this file when it names the test method, or the board id in its first line.
      Keep the first line as it is above. No session ids, no board URL. -->
 
@@ -21,7 +21,7 @@ the failing job logs (or "not found": then the mechanism is not confirmed)>
 <the injection (patch in this directory), the commands, and the expected result before and after the fix>
 
     git apply <kb>/repro/<slug>/<inject>.patch
-    <test command (KNOWLEDGE.md section 4, through the test runner of "This analysis")> <TestFile> --filter <method>
+    <test command (KNOWLEDGE.md key Test runs, through the test runner of "This analysis")> <TestFile> --filter <method>
 
 Expected: before the fix, N/N fail with `<CI message>`; after it, N/N pass.
 
@@ -31,5 +31,5 @@ test still fails); every assertion removed or weakened and what is no longer che
 verdict>
 
 ## Links
-- KNOWLEDGE.md section 6 row: `<signature>`
+- Pattern row (KNOWLEDGE.md key Patterns): `<signature>`
 - PR: <upstream PR, once opened>

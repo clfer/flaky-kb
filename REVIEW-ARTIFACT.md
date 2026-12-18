@@ -11,7 +11,7 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 - One page per board record, published by the fixer as a **private artifact** (the session's artifact tools,
   `PROTOCOL.md` section 0 **Board tools**: `publish_version`, or the `Artifact` tool). Title:
   `<board id> <TestClass>::<testMethod>`.
-- Its URL goes in the board record's `review_url` and, when the analysis has a PR footer (`KNOWLEDGE.md` section 5),
+- Its URL goes in the board record's `review_url` and, when the analysis has a PR footer (`KNOWLEDGE.md` key **PR text**),
   in the footer of the PR body in `draft_link`; nowhere else: never in a repository, a commit or a handover.
 - The page is first for the user's review, then for the readers of the PR that links it: the user shares it publicly
   before opening the PR (a session cannot change the sharing). So write nothing on it that must stay private.

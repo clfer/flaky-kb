@@ -24,8 +24,8 @@ location `KNOWLEDGE.md` "This analysis" gives (`<review worktree>`, built from `
 1. `git -C <fork> worktree add --detach <review worktree> <branch>`. If it exists, a previous review left it: remove it
    first (step 3), then add it again.
 2. Install the dependencies and run every test there through the analysis's test runner (`KNOWLEDGE.md` "This
-   analysis", "Test runner"), with the stack's test command: the one `KNOWLEDGE.md` section 4 and the checklist give
-   for that repository.
+   analysis", "Test runner"), with the stack's test command: the one `KNOWLEDGE.md` key **Test runs**
+   and the checklist give for that repository.
 3. Before replying, whatever the verdict: `git -C <fork> worktree remove --force <review worktree>`, plus any cleanup
    "This analysis" names for the review worktree.
 
@@ -39,8 +39,8 @@ location `KNOWLEDGE.md` "This analysis" gives (`<review worktree>`, built from `
 
 ## Read first
 
-`PROTOCOL.md` section 1, `PATTERNS.md`, `KNOWLEDGE.md` "This analysis" and sections 3, 6 and 6b, `LOCAL.md`, the checklist (the
-stack's `CONTRIBUTING-CHECKLIST*.md`), the candidate file, then `git -C <fork> diff <base>...<branch>` and the branch's
+`PROTOCOL.md` section 1, `PATTERNS.md`, `KNOWLEDGE.md` "This analysis" and the places its table "Where
+things are" gives for the keys **Conventions**, **Patterns** and **Lessons**, `LOCAL.md`, the checklist, the candidate file, then `git -C <fork> diff <base>...<branch>` and the branch's
 commit messages.
 
 ## Checks
@@ -54,7 +54,7 @@ commit messages.
 5. **Repro.** With the injected change at the suspected point (delay, clock shift, leftover state, test order), the
    test as it was on `<base>` fails with the CI message, and the fixed test passes. Revert.
 6. **Suite.** The test's class and its component (or package) suite pass, with the exclusions of `KNOWLEDGE.md`
-   section 4 for that repository.
+   key **Test runs** for that repository.
 7. **Rules.** The checklist and the commit rules of `PROTOCOL.md` section 1 (base branch, author, unsigned,
    trailers) are met; where the checklist differs from that section, the checklist wins.
 8. **Fallback.** Only when the last commit adds `transient-on-windows` (`PROTOCOL.md` section 1, "Windows-load

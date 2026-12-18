@@ -18,13 +18,13 @@ Two paths: a **local session** (Claude Code on a laptop, `LOCAL.md`) or a **clou
 **Local path.** `gh` on the laptop is authenticated and no proxy repo gate applies, so `gh api` reads every public repository's PR, checks, reviews, comments and timeline: the script's full mode covers every record, with no GitHub connector and no sub-session. A line with `source: "search"` or `checks: "unknown"` means a `gh` call failed (rate limit, network): list its id under `checks unknown`, never retry in a loop. The board tools differ too (steps 1, 2, 5, 6 and 7, "Local:").
 
 **Cloud path.**
-`gh api` gets CI checks, reviews, comments and timeline events only for repositories **attached to this session**; for any other repo the proxy answers 403 (KB section 2). Never call `add_repo` for this skill.
+`gh api` gets CI checks, reviews, comments and timeline events only for repositories **attached to this session**; for any other repo the proxy answers 403 (`KNOWLEDGE.md` key **Cloud facts**). Never call `add_repo` for this skill.
 The **GitHub connector** (`mcp__github__*` tools) is not behind that gate: it reads any public repo's PRs (tested 2026-12-03 on a public upstream repository). Load its tools with ToolSearch (`select:mcp__github__pull_request_read`).
 - Upstream repo attached to this session: the script's full mode covers everything.
 - Otherwise (the usual case): run the script first (fallback mode: state, draft, head, `activity_since`). Then, **only** for records whose line has `state` `open` and (`checks: "unknown"` or `activity_since: true`), read the PR with `mcp__github__pull_request_read` (`owner`, `repo`, `pullNumber`) and build the missing fields yourself:
   - `checks`: method `get_check_runs` with `perPage: 100` (page 2 if `total_count` > 100) plus `get_status` (ignore it when `total_count` is 0). A run not `completed` is pending; conclusion `failure`, `timed_out`, `cancelled`, `action_required`, `startup_failure` or `stale` is a failure; a status `pending` is pending, other non-`success` states are failures. None at all → `none`.
   - `new`: methods `get_reviews`, `get_comments` and `get_review_comments` (`perPage: 100`), keeping only items dated after `since` (`submitted_at` / `created_at`). Drop bots: logins ending in `[bot]` and those of `KNOWLEDGE.md` "This analysis", key **Bots to ignore**. Mark the PR author's own as `author: true`.
-  - The connector has **no timeline** (draft/ready, labels, review requests, pushes). Whether our PRs open as drafts: `KNOWLEDGE.md` section 5. When they never do, `draft: true` on an open PR means a maintainer drafted it, unless an `author: true` entry in `new` says the user did it; when they do, a draft is the author's unless a non-author `convert_to_draft` shows otherwise.
+  - The connector has **no timeline** (draft/ready, labels, review requests, pushes). Whether our PRs open as drafts: `KNOWLEDGE.md` key **PR text**. When they never do, `draft: true` on an open PR means a maintainer drafted it, unless an `author: true` entry in `new` says the user did it; when they do, a draft is the author's unless a non-author `convert_to_draft` shows otherwise.
   - The connector is read-only for this skill: never call its write tools (create, comment, review, merge, update).
 - If a connector call fails, keep the fallback line and list the id under `checks unknown` / `activity unread`. The old route (one Haiku sub-session per upstream repo with `source_url` = that repo, running the script there) still works but is no longer needed.
 
@@ -51,7 +51,7 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    | `state` `none` otherwise (no PR yet) | nothing |
    | `state` `unknown` (API and search both failed) | nothing; list the id under `checks unknown` |
 
-   A draft by the author (not by a maintainer): when `KNOWLEDGE.md` section 5 says our PRs open as drafts, write the stage and summary it gives for one; otherwise write no stage and report it.
+   A draft by the author (not by a maintainer): when `KNOWLEDGE.md` key **PR text** says our PRs open as drafts, write the stage and summary it gives for one; otherwise write no stage and report it.
    **Judge only from `new`** (activity after the record's `pr_checked_at`, oldest first, comment text included); never re-judge older activity, which the current `summary` already covers. In `new`:
    - a review `CHANGES_REQUESTED` → `stage: requested-change`;
    - a human comment that asks for a change or a decision from us → `stage: commented-action`;

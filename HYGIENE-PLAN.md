@@ -13,7 +13,7 @@ Temporary file: deleted in the last commit before landing. Plan approved by the 
 - [x] 0 Plan saved on the pushed branch
 - [x] 1 Correct facts in place: [A] part, then [M] part
 - [x] 2 [M] Scanner reads both layouts
-- [ ] 3 Named keys: [A] table, then [M] references
+- [x] 3 Named keys: [A] table, then [M] references
 - [ ] 4 [M] Split `PROTOCOL.md`
 - [ ] 5 [A] Move and split into `targets/`
 - [ ] 6 [A] Fix log to `FIXES.md`

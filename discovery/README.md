@@ -86,10 +86,10 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): 
 2. **Evidence**: window, source, totals, each candidate with run ids and error line; what was NOT looked at; verified or not.
 3. **Setup, guided with the user** (numbered; say who does each step): fork `<fork account>/<repo>-fork`, cloud environment
    `<repo>-fork` (Part 1 of the analysis's `env/setup-common.sh` as its setup script, so the analysis repository stays trusted), `add_repo` of the fork,
-   upstream CI helper session, `CONTRIBUTING-CHECKLIST-<name>.md` (every rule with a source), board ids and `current` section.
+   upstream CI helper session, PR checklist (`KNOWLEDGE.md` key **Checklist**; every rule with a source), board ids and `current` section.
    Fork and environment: the setup session follows section 5.1; the handover only gives the stack's values (upstream,
    `<stack>`, what Part 2 of the setup script installs).
-4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path A of `flaky-scan/README.md` in the CI helper session, KNOWLEDGE.md section 2) and the fixer gate (PROTOCOL.md
+4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path A of `flaky-scan/README.md` in the CI helper session, `KNOWLEDGE.md` key **Cloud facts**) and the fixer gate (PROTOCOL.md
    section 1), or for a single fix the Fixer protocol steps 0-6.
 5. **Risks and open questions** (each with how to settle it).
 6. **Next step** and **done when**.
@@ -99,7 +99,7 @@ Run by the session that takes over a coordinator or single-fix handoff, before a
 request: the board's "Copy prompt" asks for it while the repo has no `fork` (section 2). This file alone is not a request: the environment
 tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `<fork account>/<repo>-fork` (`KNOWLEDGE.md` "This analysis"),
 environment `<repo>-fork`: the upstream's repository name, not the stack or owner (user rule, 2026-12-04; e.g. laravel stack
-→ `framework-fork`; existing: one `env/<env>.sh` each). These names win over a
+→ `framework-fork`; existing ones: `KNOWLEDGE.md` key **Environment file**). These names win over a
 handover's. Collision (that name exists with another parent): the user picks the name, e.g. `<owner>-<repo>-fork`.
 1. **Fork check.** `list_repos` with query `<repo>-fork`. Found when an entry has `full_name` exactly `<fork account>/<repo>-fork`,
    `fork: true` and `can_push: true`. Then `add_repo` it with access "push" (pre-approved in the setup script's CLAUDE.md,
@@ -130,7 +130,7 @@ handover's. Collision (that name exists with another parent): the user picks the
    user to add the wildcard hosts of that file (`*.blob.core.windows.net`) in Settings; the tools refuse wildcards.
 6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`), and
    `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); add the environment to the list
-   as `env/<repo>-fork.sh` (format: PROTOCOL.md section 0, "Per-environment file": extra hosts with reasons, variable
+   as `<repo>-fork.sh` (place: `KNOWLEDGE.md` key **Environment file**; format: PROTOCOL.md section 0, "Per-environment file": extra hosts with reasons, variable
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 
 ## 6. Results

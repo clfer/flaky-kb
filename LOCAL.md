@@ -10,7 +10,7 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 | Work | Local | Cloud |
 |---|---|---|
 | KB edits, candidate triage from committed data, board writes | yes (board tools: `PROTOCOL.md` section 0) | yes, with board tools (`PROTOCOL.md` section 0) |
-| Scan (`collect`, `resolve`: Actions runs and job logs) | yes: path A of `flaky-scan/README.md` with `gh` on the laptop. Actions logs of a public repository are readable with any authenticated `gh`, so no CI helper sub-session | CI helper session sourced from the upstream repo (`KNOWLEDGE.md` section 2) |
+| Scan (`collect`, `resolve`: Actions runs and job logs) | yes: path A of `flaky-scan/README.md` with `gh` on the laptop. Actions logs of a public repository are readable with any authenticated `gh`, so no CI helper sub-session | CI helper session sourced from the upstream repo (`KNOWLEDGE.md` key **Cloud facts**) |
 | Fixer steps 0-3 (triage, mechanism, injected repro, fix) | yes: a worktree of the local fork clone, tests through the analysis's test runner (section 2) | yes |
 | Reviewer (Fixer protocol step 5) | a separate local session (`PROTOCOL.md` section 1, "Reviewer") | reviewer subagent |
 | PR prep (step 6: PR text, compare link, board write) | yes; the session pushes (section 3) | yes; the session pushes |
