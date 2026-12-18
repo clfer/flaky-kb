@@ -3071,7 +3071,7 @@ def cmd_backfill(args):
 
 # ---------------------------------------------------------------- candidates
 def kb_patterns(path, section="6"):
-    """Rows of the pattern table under the `## <section>. ` heading (KNOWLEDGE.md section 6, PATTERNS.md section 1):
+    """Rows of the pattern table under the `## <section>. ` heading (see pattern_rows for the files that hold one):
     (first cell, second cell, third cell, literal fragments to look for, line)."""
     if not os.path.exists(path):
         return []
@@ -3090,6 +3090,21 @@ def kb_patterns(path, section="6"):
                 frags.append(f_)
         rows.append((cells[0], cells[1], cells[2], frags, n))
     return rows
+
+
+def pattern_rows(kb_path):
+    """[(file, kb_patterns row)] of every pattern table: the method's PATTERNS.md (section 1), then the analysis's
+    own, next to its KNOWLEDGE.md: section 6 of that file when it has one, and section 1 of each
+    targets/<stack>/PATTERNS.md. An analysis keeps its rows in either place, or in both."""
+    tables = [(os.path.abspath(default_patterns()), "1"), (kb_path, "6")]
+    tables += [(f, "1") for f in sorted(glob.glob(os.path.join(os.path.dirname(kb_path), "targets", "*", "PATTERNS.md")))]
+    return [(path, row) for path, section in tables for row in kb_patterns(path, section)]
+
+
+def pattern_label(path, kb_path):
+    """How a brief names a pattern file: targets/<stack>/PATTERNS.md, or the bare name of one at the root."""
+    rel = os.path.relpath(path, os.path.dirname(kb_path)).replace(os.sep, "/")
+    return rel if rel.startswith("targets/") else os.path.basename(path)
 
 
 def repro_notes(repro_dir):
@@ -3390,8 +3405,7 @@ def cmd_candidates(args):
         print(f"warning: {len(lost)} entries name a cause missing from causes.json (shown without it): "
               f"{', '.join(lost[:5])}", file=sys.stderr)
     kb_path = os.path.abspath(args.kb or default_kb())
-    pat_path = os.path.abspath(default_patterns())
-    kb = [(pat_path, r) for r in kb_patterns(pat_path, "1")] + [(kb_path, r) for r in kb_patterns(kb_path)]
+    kb = pattern_rows(kb_path)
     notes = repro_notes(os.path.join(os.path.dirname(kb_path), "repro"))
     scan = jload(p(args, "scan.json"), {}) or {}
     skip, cutoff = tuple(scan.get("out_of_scope_branches", [])), watch_cutoff(scan)
@@ -3448,7 +3462,7 @@ def cmd_candidates(args):
         if not fb.get("pr"):
             lines.append("- No upstream fix recorded.")
         lines.append("- Pattern rows (PATTERNS.md, KNOWLEDGE.md section 6): " + (
-            "; ".join(f"[{os.path.basename(path)} line {r[4]}]({os.path.relpath(path, outdir).replace(os.sep, '/')}) "
+            "; ".join(f"[{pattern_label(path, kb_path)} line {r[4]}]({os.path.relpath(path, outdir).replace(os.sep, '/')}) "
                       f"(`{md(r[3][0][:60]) if r[3] else '?'}`)" for path, r in kb_hits)
             if kb_hits else "none matched"))
         cls_short = e["key"].split("::")[0].split("\\")[-1] if "::" in e["key"] else None
@@ -5789,10 +5803,28 @@ def cmd_selftest(args):
         with open(os.path.join(fx, "P.md"), "w", encoding="utf-8") as f:
             f.write("# P\n## 1. Patterns\n| Signature | a | b |\n|---|---|---|\n| `cannot extend final class` | y | z |\n")
         kb_rows = kb_patterns(os.path.join(fx, "KB.md")) + kb_patterns(os.path.join(fx, "P.md"), "1")
+        # pattern_rows: an analysis's rows are found in section 6 of KNOWLEDGE.md, in targets/<stack>/PATTERNS.md, or in both
+        own = lambda kb_: [(pattern_label(f_, kb_), r_[3]) for f_, r_ in pattern_rows(kb_)
+                           if f_ != os.path.abspath(default_patterns())]
+        kb_old, kb_new = os.path.join(fx, "KB.md"), os.path.join(fx, "new", "KNOWLEDGE.md")
+        os.makedirs(os.path.join(fx, "new", "targets", "acme"))
+        with open(kb_new, "w", encoding="utf-8") as f:
+            f.write("# KB\nno pattern table here\n")
+        with open(os.path.join(fx, "new", "targets", "acme", "PATTERNS.md"), "w", encoding="utf-8") as f:
+            f.write("# acme\n## 1. Patterns\n| Signature | a | b |\n|---|---|---|\n| `Malformed URL here` | y | z |\n")
+        layouts = {"section 6": own(kb_old), "targets": own(kb_new)}
+        with open(kb_new, "a", encoding="utf-8") as f:
+            f.write("## 6. Patterns\n| Signature | a | b |\n|---|---|---|\n| `Idle timeout reached for x` | y | z |\n")
+        layouts["both"] = own(kb_new)
+        method_rows = len(pattern_rows(kb_old)) - 1
     if [(r[3], r[4]) for r in kb_rows] != [(["Idle timeout reached for x"], 5), (["cannot extend final class"], 5)]:
         failed.append("kb_patterns")
         print(f"FAIL kb_patterns: got {kb_rows}", file=sys.stderr)
-    cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None)
+    s6, acme = ("KB.md", ["Idle timeout reached for x"]), ("targets/acme/PATTERNS.md", ["Malformed URL here"])
+    if layouts != {"section 6": [s6], "targets": [acme], "both": [("KNOWLEDGE.md", s6[1]), acme]} or method_rows < 1:
+        failed.append("pattern_rows")
+        print(f"FAIL pattern_rows: got {layouts}, {method_rows} method rows", file=sys.stderr)
+    cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None, pattern_rows=None)
     r = subprocess.run(["git", "-C", here, "ls-files"], capture_output=True, text=True)
     tracked = [f for f in r.stdout.splitlines() if re.search(r"(^|/)(out/|backlog\.json$|BACKLOG\.md$|candidates/)", f)]
     if tracked:
@@ -7560,7 +7592,7 @@ def main():
     bf.add_argument("--refresh", action="store_true")
     pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates) as JSON")
     cd = sub.add_parser("candidates", help="write candidates/*.md, candidates.json, others.json and groups.json")
-    cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/)")
+    cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/); targets/ and repro/ are read next to it")
     sr = sub.add_parser("scan-report", help="the totals of a SCAN-<date>.md against a commit, each with a second count")
     sr.add_argument("--base", default="HEAD", help="commit to compare with (default HEAD: before committing the scan)")
     sr.add_argument("--since", help="start of the runs API counts: failed runs by day, report_workflows (default scan.json since)")
