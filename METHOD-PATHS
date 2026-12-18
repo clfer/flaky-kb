@@ -2,7 +2,8 @@
 # directories under flaky-scan/, CONTRIBUTING-CHECKLIST*.md, env/<env>.sh, env/setup-common.sh and
 # env/allowed-hosts-common.txt (the analysis's cloud environment setup), repro/<slug>/, php84.sh and php84.Dockerfile,
 # flaky-scan/selftest-analysis/.
-# An analysis repository changes these paths only by merging the method, never by editing them.
+# These files are edited in clfer/flaky-kb, the analysis that publishes the method. Any other analysis repository takes
+# them from there and never edits them.
 #
 # Format: git filter-repo --paths-from-file (one path per line, a trailing / for a directory, # for a comment).
 # The same lines work as git pathspecs, e.g. what an analysis changed in method paths since its last merge:

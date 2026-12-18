@@ -1,10 +1,9 @@
 # Flaky-test patterns that hold for any target
 
-This file belongs to the method (`METHOD-PATHS`). An analysis keeps the patterns of its own targets in `KNOWLEDGE.md`
+This file belongs to the method (`METHOD-PATHS`, whose header says where it is edited). An analysis keeps the patterns of its own targets in `KNOWLEDGE.md`
 sections 6 and 6b. `flaky_scan.py candidates` matches the rows of both tables against the failure excerpts, and each
-candidate brief links the rows that matched. A row or lesson that names no target goes here, written in a checkout of
-the method and received by the analysis through its merge of the method (`PROTOCOL.md` section 1 step 8); the
-examples may come from any analysis whose data is public.
+candidate brief links the rows that matched. A row or lesson that names no target goes here
+(`PROTOCOL.md` section 1 step 8); the examples may come from any analysis whose data is public.
 
 ## 1. Classification patterns
 One row per pattern, 3 cells: a backticked failure signature in cell 0 (`flaky_scan.py` matches it against excerpts),

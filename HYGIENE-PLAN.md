@@ -11,7 +11,7 @@ Temporary file: deleted in the last commit before landing. Plan approved by the 
 
 ## Progress
 - [x] 0 Plan saved on the pushed branch
-- [ ] 1 Correct facts in place: [A] part done, [M] part next
+- [x] 1 Correct facts in place: [A] part, then [M] part
 - [ ] 2 [M] Scanner reads both layouts
 - [ ] 3 Named keys: [A] table, then [M] references
 - [ ] 4 [M] Split `PROTOCOL.md`

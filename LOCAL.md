@@ -51,8 +51,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
     Conflicts: in `manual.json` or `causes.json`, take `origin/main`'s side and re-run your own `annotate` / `cause`
     commands; in prose files, keep both sides. If a conflict needs a judgement on another session's content, stop
     and ask the user; don't push a branch for someone else to merge.
-  - **The fix branch**, once the reviewer is `GREEN` (step 7): `git -C <worktree> push -u origin fix-<slug>`. No
-    `push_cmd` on the board record; `/flaky-kb-board-refresh` writes `pushed_at`. The user still opens the upstream PR.
+  - **The fix branch**, once the reviewer is `GREEN` (step 7): `git -C <worktree> push -u origin fix-<slug>`.
+    `/flaky-kb-board-refresh` writes `pushed_at`. The user still opens the upstream PR.
   - **When done** (the fix pushed and its KB commits on `main`, or the fixer stops), remove the KB worktree as well:
     the app's worktree cleanup, or `git -C <kb> worktree remove .claude/worktrees/<name>` and
     `git -C <kb> branch -d claude/<name>` (`-d` refuses while a commit is not on `main`).

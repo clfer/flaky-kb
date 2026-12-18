@@ -3468,8 +3468,7 @@ def cmd_candidates(args):
                   "- Repro: " + ("Windows only: KNOWLEDGE.md section 2b (fork Actions repro). " if windows_only else "")
                   + "Inject the delay, clock shift or leftover state at the suspected point rather than looping "
                   "(PATTERNS.md section 2).",
-                  "- Done when: the reviewer answered GREEN and the push is done or handed over (cloud: the session pushes "
-                  "the fix branch; local: the user pushes it), or the entry is rejected; `flaky_scan.py annotate "
+                  "- Done when: the reviewer answered GREEN and the session pushed the fix branch, or the entry is rejected; `flaky_scan.py annotate "
                   f"'{(re.escape(e['key'].split('::')[0].split(chr(92))[-1] + '::') if (eid, scope) in shared else '') + meth + '#' + e['sig'] if '::' in e['key'] else re.escape(eid)}' --status fix-proposed|wontfix --owner <you> --append-notes ... [--board <id>]` is committed (`manual.json`), "
                   "and the board record is updated."]
         with open(os.path.join(outdir, fname), "w", encoding="utf-8") as f:
