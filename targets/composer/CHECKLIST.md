@@ -25,10 +25,6 @@ Last verified: 2026-12-03 (cmp fixer), against upstream `main` at e9fcd9b (`clfe
 | Command tests use `TestCase::initTempComposer()`: with a `repositories` key it adds `packagist.org: false`; without one, packagist.org stays enabled and the command may hit the network. | `tests/Composer/Test/TestCase.php:150-178` |
 | Cloud-session workarounds (local only, never committed): run as root with `COMPOSER_ALLOW_SUPERUSER=1` (else a root warning breaks output assertions); GitHub dist zipballs fail at the proxy, so `composer config -g preferred-install source`; `phpstan/phpstan` has no git source, so drop `phpstan/*` from `composer.json`/`composer.lock` for the install and restore both files afterwards. | cmp-02, 2026-12-03 |
 
-## User rules (same as symfony, from `targets/symfony/CHECKLIST.md`)
-
-| Rule | Source |
-|---|---|
-| Fix-branch commits keep `Co-Authored-By: Claude …` but must NOT carry `Claude-Session:`. Check before the PR; if one is present, ask the user before amending and force-pushing. | user decision 2026-11-21 |
-| Commit author/committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`, unsigned (`--no-gpg-sign`). Check `git log upstream/main..<branch> --format='%an <%ae> | %cn <%ce> | %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/composer/composer/compare/main...clfer:composer-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `cmp-NN`, `repo` composer/composer, `fork_repo` clfer/composer-fork). The user opens it. | `targets/symfony/CHECKLIST.md` "How a PR gets opened from here"; PROTOCOL.md section 0 |
+## User rules
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+- Compare link: `https://github.com/composer/composer/compare/main...clfer:composer-fork:<branch>?expand=1&title=…&body=…`.

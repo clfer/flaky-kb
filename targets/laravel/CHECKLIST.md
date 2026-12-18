@@ -32,9 +32,7 @@ Cloud environment: `framework-fork`; its Part 2, extra hosts and variable names 
 | Linux tests use services (Memcached 1.6, MySQL 9.7, Redis 7.0, DynamoDB local): start them with Docker (`dockerd &`, KNOWLEDGE.md key Cloud facts) or `docker-compose.yml`. Other suites: `databases.yml`, `queues.yml`, `redis.yml`, `facades.yml`, `static-analysis.yml`. | `.github/workflows/tests.yml` lines 28-50; `docker-compose.yml` (same four services) |
 | Windows-only flakes (e.g. `CommandSchedulingTest`): reproduce on the fork's Windows runners (KNOWLEDGE.md key Windows repro); Actions are enabled on `clfer/framework-fork` (user, 2026-12-04). | KNOWLEDGE.md key Windows repro |
 
-## User rules (from targets/symfony/CHECKLIST.md, apply to every stack)
-| Rule | Source |
-|---|---|
-| Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/13.x..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| No `Claude-Session:` line; no `Co-Authored-By` either (see above). | user decisions 2026-11-21, 2026-12-04 |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/laravel/framework/compare/13.x...clfer:framework-fork:<branch>?expand=1&title=…` (no `body`, so no PR footer either (KNOWLEDGE.md key PR text); see the AI rule above). | targets/symfony/CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
+## User rules
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+- Compare link: `https://github.com/laravel/framework/compare/13.x...clfer:framework-fork:<branch>?expand=1&title=…`.
+- **Exceptions:** no `body` in the link and no PR footer (the user writes the body, see above); no `Co-Authored-By` trailer (user decision 2026-12-04).

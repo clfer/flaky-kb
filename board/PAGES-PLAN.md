@@ -1,4 +1,4 @@
-# Candidates tab: decisions and plan (2026-12-15)
+# Candidates tab: open plan for a GitHub Pages version (2026-12-15)
 
 Decided with the user on 2026-12-15. Counts measured at commit `a0db28b3`.
 
@@ -22,18 +22,13 @@ Constraints: usable from several accounts, few tokens per update, no duplicated 
 | 8 | Fix records and handovers stay on the artifact for now | Sessions write them live |
 | 9 | Need 3 is served by the Pages version | Volume costs no tokens there |
 
-## Step 1: the artifact page (this session)
-- [x] `board/index.html`: decisions 1 to 5. No row is republished: the 104 cards already in the database are enough.
-- [x] Local test with the rows of the published build (rebuilt at `88878499`: 256 candidates, 1,048 others, 104 cards; fix records were samples), then shown to the user.
-- [x] Page written to the board on 2026-12-15 (`files/index.html`, version 134, the `board/index.html` of `01433478`). The sent replacements, replayed on version 95, give that file exactly. The user reloaded the board: everything shows.
-- [ ] Postponed by the user on 2026-12-15: `data/flaky/repos` counters (`pipe`) of symfony/symfony and vimeo/psalm, and a new record for symfony/ai.
-- [x] `PROTOCOL.md` section 0 and `flaky-scan/README.md` describe the new layout (2026-12-15).
+## Step 1: the artifact page
+Done on 2026-12-15 (decisions 1 to 5; the layout is described in `board/README.md` section 1). Left over:
+- [ ] Postponed by the user: the `data/flaky/repos` counters (`pipe`) of symfony/symfony and vimeo/psalm, and a new record for symfony/ai.
+- [ ] `CD_OLD` in `board/index.html` maps three older groups (`triaged/ci`, `others/cisig`, `others/premature`) to "CI failure with no card": remove it once no row on the board carries them.
+- Psalm is not in the list until its triage names causes.
 
-The published page predates `35c5e79b` and `9a77f358`, so the CI environment cards and the "Group not listed" fallback go live with this write too. The rows on the board still carry three older groups (`triaged/ci`, `others/cisig`, `others/premature`): the page shows them under "CI failure with no card" (`CD_OLD`), to remove once no such row is left.
-
-Psalm is not in the list until its triage names causes.
-
-## Step 2: GitHub Pages (dedicated session, before any other work on the rows)
+## Step 2: GitHub Pages, not started (dedicated session, before any other work on the rows)
 1. Read the board notes that would become public and settle what is removed or reworded (e.g. the Laravel note on pull request descriptions).
 2. Choose where the page source lives and add an Actions workflow: on a push to `main` touching `flaky-scan/`, run `classify` and `candidates` on each state directory, then `board-files` and `pipe`, and deploy the result. Generated files are never committed.
    - Measured on a clean clone: 3 min 46 s, 5.8 MB, 0.6 MB gzipped, psalm included. Pages allows 1 GB per site and 10 minutes per deployment.
@@ -43,6 +38,6 @@ Psalm is not in the list until its triage names causes.
 5. Remove from the artifact: the Candidates tab, its settings dialog and its database rows (deletion: ask first). Remove `board-ops`, the shards, the lock and their documentation and selftests.
 6. Decide where the repository decisions (`decision`, written from the page today) are edited: they need a commit, or stay on the artifact.
 
-Open: whether fix records and handovers follow later. It would need a commit and a push per write, while local sessions do not push (`LOCAL.md` section 3).
+Open: whether fix records and handovers follow later. It would need a commit and a push per write.
 
 Sources: GitHub Pages limits, <https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits>.

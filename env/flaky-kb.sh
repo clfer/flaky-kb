@@ -1,6 +1,5 @@
-# Part 2 and extras of the flaky-kb cloud environment. Its setup script = Part 1 (env/setup-common.sh, up to the
-# first CLAUDEMD line) + the Part 2 below. Format and sync rule: PROTOCOL.md section 0 "Lazy sync". Public repo: no secrets.
+# Cloud environment flaky-kb. Part 1: env/setup-common.sh. Format and sync: CLOUD.md section 4. Public repo: no secrets.
 # Created 2026-12-04 to replace Default for the pipeline (user decision): 17 exact common hosts, Part 1, git identity.
 # hosts (beyond env/allowed-hosts-common.txt): none (*.blob.core.windows.net to add in Settings)
-# vars (names only; values live in the environment): GIT_AUTHOR_NAME/EMAIL, GIT_COMMITTER_NAME/EMAIL
+# vars (names only): GIT_AUTHOR_NAME/EMAIL, GIT_COMMITTER_NAME/EMAIL
 # ===== Part 2: flaky-kb environment only (none yet) =====

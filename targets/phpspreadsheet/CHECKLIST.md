@@ -32,9 +32,6 @@ Cloud environment: `PhpSpreadsheet-fork`; its Part 2, extra hosts and variable n
 | Network tests: `WebServiceTest` (https cases) and `URLImageTest` skip when `SKIP_URL_IMAGE_TEST=1`; the session proxy may block their hosts, so a local "pass" can be a skip: check `--display-skipped`. | `tests/PhpSpreadsheetTests/Calculation/Functions/Web/WebServiceTest.php:34`; `tests/PhpSpreadsheetTests/Reader/Xlsx/URLImageTest.php:24` |
 | Windows-only flakes (e.g. `Web\ServerTest`): reproduce on the fork's Windows runners (KNOWLEDGE.md key Windows repro); Actions must be enabled on `clfer/PhpSpreadsheet-fork` first (not checked yet). | KNOWLEDGE.md key Windows repro |
 
-## User rules (from targets/symfony/CHECKLIST.md, apply to every stack)
-| Rule | Source |
-|---|---|
-| Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/master..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). The `PhpSpreadsheet-fork` environment sets them (`GIT_AUTHOR_*`/`GIT_COMMITTER_*`). | user decisions 2026-11-22/23 |
-| Keep the `Co-Authored-By: Claude` trailer; no `Claude-Session:` line. | user rules (`~/.claude/CLAUDE.md` "Git") |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/PHPOffice/PhpSpreadsheet/compare/master...clfer:PhpSpreadsheet-fork:<branch>?expand=1&title=…&body=…`. | targets/symfony/CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
+## User rules
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+- Compare link: `https://github.com/PHPOffice/PhpSpreadsheet/compare/master...clfer:PhpSpreadsheet-fork:<branch>?expand=1&title=…&body=…`.

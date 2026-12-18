@@ -28,11 +28,7 @@ Cloud environment: `maker-bundle-fork`; its Part 2, extra hosts and variable nam
 | Pitfall (to verify): these flags are read with `getenv()` truthiness, so `phpunit.xml.dist`'s `value="false"` is a non-empty string and may count as set. Set them in the shell (`MAKER_SKIP_PANTHER_TEST=1` or unset) rather than trusting the XML value. | `phpunit.xml.dist`; `getenv()` calls above |
 | Windows CI: one job, PHP 8.2, highest deps, `MAKER_SKIP_MERCURE_TEST=1`, `MAKER_SKIP_PANTHER_TEST=1`, `MAKER_TEST_WINDOWS=1`, `MAKER_DISABLE_FILE_LINKS=1`, `core.autocrlf input`, SQLite via choco. Linux CI: PHP 8.4 × {7.4.*, ^8} highest, PHP 8.2 + 7.4.* lowest, PHP 8.5 + 8.* highest with PHPUnit 11.5; Mercure service container. | `.github/workflows/ci-windows.yaml`, `ci-linux.yaml` |
 
-## User rules (same as symfony, from `targets/symfony/CHECKLIST.md`)
-
-| Rule | Source |
-|---|---|
-| Fix-branch commits keep `Co-Authored-By: Claude …` but must NOT carry `Claude-Session:`. Check before the PR; if one is present, ask the user before amending and force-pushing. | user decision 2026-11-21 |
-| Commit author/committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`, unsigned (`--no-gpg-sign`). Check `git log upstream/1.x..<branch> --format='%an <%ae> | %cn <%ce> | %G?'` (expect `N`). | user decisions 2026-11-22/23 |
-| Sessions don't open upstream PRs: put a prefilled compare URL `https://github.com/symfony/maker-bundle/compare/1.x...clfer:maker-bundle-fork:<branch>?expand=1&title=…&body=…` in the board record's `draft_link` (record `mb-NN`, `repo` symfony/maker-bundle, `fork_repo` clfer/maker-bundle-fork). The user opens it. | `targets/symfony/CHECKLIST.md` "How a PR gets opened from here"; PROTOCOL.md section 0 |
-| Draft PRs: no upstream rule found for maker-bundle; open as a normal PR, like symfony/symfony. | searched `CONTRIBUTING.md`, `.github/` 2026-11-28 |
+## User rules
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+- Compare link: `https://github.com/symfony/maker-bundle/compare/1.x...clfer:maker-bundle-fork:<branch>?expand=1&title=…&body=…`.
+- Draft PRs: no upstream rule found (searched `CONTRIBUTING.md`, `.github/` 2026-11-28); open as a normal PR.

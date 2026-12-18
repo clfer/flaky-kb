@@ -33,9 +33,6 @@ Cloud environment: `guzzle-fork`; its Part 2, extra hosts and variable names are
 | CI matrix: Linux PHP 7.4-8.6 plus a lowest-deps job (PHP 7.4, `--prefer-lowest`), Windows (`windows-2025`) PHP 7.4-8.6. Timing tests fail mostly on Windows and slow runners. | `.github/workflows/ci.yml` jobs `build-lowest-version`, `build`, `build-windows` |
 | Windows-only flakes: reproduce on the fork's Windows runners (KNOWLEDGE.md key Windows repro); Actions must be enabled on `clfer/guzzle-fork` first (not checked yet). | KNOWLEDGE.md key Windows repro |
 
-## User rules (from targets/symfony/CHECKLIST.md, apply to every stack)
-| Rule | Source |
-|---|---|
-| Commit author and committer = `Clément FERRIER <6459155+clfer@users.noreply.github.com>`; unsigned (`--no-gpg-sign`); check `git log upstream/8.6..<branch> --format='%an <%ae> \| %cn <%ce> \| %G?'` (expect `N`). The `guzzle-fork` environment sets them (`GIT_AUTHOR_*`/`GIT_COMMITTER_*`). | user decisions 2026-11-22/23 |
-| Keep the `Co-Authored-By: Claude` trailer; no `Claude-Session:` line. | user rules (`~/.claude/CLAUDE.md` "Git") |
-| The user opens the upstream PR from a prefilled compare link in the board record's `draft_link`: `https://github.com/guzzle/guzzle/compare/8.6...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`. | targets/symfony/CHECKLIST.md "How a PR gets opened from here"; PROTOCOL.md section 0 |
+## User rules
+Shared by every stack (author, unsigned commits, trailer, PR footer, the user opens the PR from the board's `draft_link`): `PROTOCOL.md` section 1 steps 6 to 7, with the values in `KNOWLEDGE.md` "This analysis" and "PR text". For this stack:
+- Compare link: `https://github.com/guzzle/guzzle/compare/8.6...clfer:guzzle-fork:<branch>?expand=1&title=…&body=…`.
