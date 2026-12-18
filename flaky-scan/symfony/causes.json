@@ -353,15 +353,17 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "fix-34",
   "evidence": [
    "triage: job 151740459021 (8.3, 12-14) testBccRecipientKeyIdIsHiddenByDefault, PgpTestingProcess.php:105 via :82",
-   "triage: job 152593200634 (8.2, 12-15) testPgpProcessCanEncryptCorrectly, same gpg stderr"
+   "triage: job 152593200634 (8.2, 12-15) testPgpProcessCanEncryptCorrectly, same gpg stderr",
+   "fix-34 2026-12-18: 4 December jobs (146034815380 Windows, 149895804656, 152625235908, 152547428014) all 'signing failed: Corrupted protection'",
+   "fix-34 2026-12-18: forced salt 'ab( cdef' in gpg-agent (LD_PRELOAD gcry_create_nonce) -> exact CI stderr, 13/22 Mime Pgp tests error; with --batch import 22/22 pass"
   ],
-  "fix_idea": "Kill/await gpg-agent per home (gpgconf --kill), or retry decrypt once on Corrupted protection",
-  "mechanism": "PgpTestingProcess::decrypt() imports the passphrase-protected test key into a fresh GNUPGHOME and decrypts with --pinentry-mode loopback; intermittently gpg-agent reports \"public key decryption failed: Corrupted protection\" (exit 2) on Linux unit jobs, different tests and branches, same signature. Unconfirmed: agent startup/import race in the temporary home.",
+  "fix_idea": "Import with --batch (PgpProcess::storeKey, PgpTestingProcess::storeKeys): the agent keeps the OpenPGP protection and converts in memory on first use; fix-mime-pgp-import-batch on 8.2",
+  "mechanism": "GnuPG nvc_set_private_key (common/name-value.c) collapses whitespace inside quoted strings: when the random salt/nonce of the key gpg-agent re-protects at import prints as a quoted string with a space after a space or parenthesis, it reads back 1 byte short and agent_unprotect returns CORRUPTED_PROTECTION (~5.6e-5 per key); sign (PgpProcess) and decrypt (test helper) paths",
   "ticket": "",
-  "title": "PgpEncrypterTest: gpg --decrypt fails \"Corrupted protection\" on the test secret key"
+  "title": "Mime PGP tests: gpg 'Corrupted protection' on the first use of a key imported without --batch"
  },
  "process-idle-timeout-startup-stall": {
   "board": "",
