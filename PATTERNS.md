@@ -50,3 +50,8 @@ the cause in a sentence or two, the usual fix.
 - **PHPUnit "Warnings" are not failures.** Count the tests listed under "Errors" and "Failures" only; a recurring warnings list in a failed job is noise for the scan.
 - **Check what the failing job actually ran** (PHP version, dependency versions from the job's install step, the test batch) before reproducing: a local run on other versions may not execute the code that failed.
 - **A run that went green after a re-run hides its failure from the scan.** `collect` reads the last attempt; the failed first attempts need `collect --reruns`. A hypothesis that predicts failures at times where the scan shows none is not refuted before those runs' first attempts are read (`gh api repos/<repo>/actions/runs/<id>/attempts/1/jobs`).
+- **A child process started with `proc_open()` and no descriptor 2 inherits the test's stderr, so its exception is in the CI job log:** grep the log around the failure for the child's trace before calling a "child returned nothing" failure unconfirmed. In one case it named three different causes, all fixed upstream.
+- **Prove the tests ran:** a filter that matches nothing exits 0. In a repro loop, print the `Tests:` / `OK (` line on success too (strip ANSI first: lines start with escape codes, so `^OK` misses).
+- **A test may pass alone and fail in the whole suite, or the reverse:** after a fix that touches the clock, a mock or static state, run the whole component, not just the class.
+- **Wrap long runs in `timeout <secs>`**, and use PHPUnit's `--debug` to find the test that hangs.
+- **Repro of a SQLite lock race:** three background `php` processes opening the same fresh file, 300 times.
