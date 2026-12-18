@@ -1,25 +1,37 @@
-# Paths the flaky-kb method owns. Everything else belongs to an analysis repository: KNOWLEDGE.md, the state
-# directories under flaky-scan/, CONTRIBUTING-CHECKLIST*.md, env/<env>.sh, env/setup-common.sh and
-# env/allowed-hosts-common.txt (the analysis's cloud environment setup), repro/<slug>/, php84.sh and php84.Dockerfile,
-# flaky-scan/selftest-analysis/.
-# These files are edited in clfer/flaky-kb, the analysis that publishes the method. Any other analysis repository takes
-# them from there and never edits them.
+# Paths the flaky-kb method owns. Everything else belongs to an analysis repository: KNOWLEDGE.md and the files its
+# "Where things are" table names (checklists, patterns, fix logs, environment files), the state directories under
+# flaky-scan/, flaky-scan/selftest-analysis/, env/, repro/<slug>/, php84.sh and php84.Dockerfile.
 #
-# Format: git filter-repo --paths-from-file (one path per line, a trailing / for a directory, # for a comment).
-# The same lines work as git pathspecs, e.g. what an analysis changed in method paths since its last merge:
-#   git diff --name-only method/main HEAD -- $(grep -v '^#' METHOD-PATHS)
+# These files are edited in clfer/flaky-kb, the analysis that publishes the method. Any other analysis repository takes
+# them from there and never edits them. A commit of clfer/flaky-kb touches either method files or analysis files.
+#
+# Taking a new version, <from> = the last clfer/flaky-kb commit taken, <to> = the new one (both fetched):
+#   1. Read the path list from <to>, never from your own copy, which may lack files added since:
+#        git show <to>:METHOD-PATHS | grep -vE '^(#|$)' > /tmp/method-paths
+#   2. git diff --binary <from> <to> -- $(cat /tmp/method-paths) | git apply --3way
+#      A conflict means a method file was edited here: take the <to> side, then report the lost edit.
+#   3. In the same change, make KNOWLEDGE.md "Where things are" hold every key PROTOCOL.md's introduction lists, each
+#      pointing at the place this repository already uses.
+#   4. python3 flaky-scan/flaky_scan.py selftest, then `all` on one state directory.
+#   5. Write <to> in KNOWLEDGE.md "This analysis", and report what conflicted or was missing to clfer/flaky-kb.
+#
+# Format: one path per line, a trailing / for a directory, # for a comment. It works as git pathspecs and as
+# git filter-repo --paths-from-file.
 
 METHOD-PATHS
 PROTOCOL.md
+CLOUD.md
+LOCAL.md
 PATTERNS.md
 REVIEW-ARTIFACT.md
-LOCAL.md
 .claude/agents/flaky-reviewer.md
 .claude/skills/flaky-kb-board-refresh/
+board/README.md
 board/index.html
 board/pr_status.py
 discovery/README.md
 flaky-scan/.gitignore
+flaky-scan/FAILURES-STORAGE.md
 flaky-scan/README.md
 flaky-scan/fixer-prompt.md
 flaky-scan/flaky_scan.py

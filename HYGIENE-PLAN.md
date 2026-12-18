@@ -14,7 +14,7 @@ Temporary file: deleted in the last commit before landing. Plan approved by the 
 - [x] 1 Correct facts in place: [A] part, then [M] part
 - [x] 2 [M] Scanner reads both layouts
 - [x] 3 Named keys: [A] table, then [M] references
-- [ ] 4 [M] Split `PROTOCOL.md`
+- [x] 4 [M] Split `PROTOCOL.md` into `CLOUD.md` and `board/README.md`
 - [ ] 5 [A] Move and split into `targets/`
 - [ ] 6 [A] Fix log to `FIXES.md`
 - [ ] 7 [A] Duplicates and old plans

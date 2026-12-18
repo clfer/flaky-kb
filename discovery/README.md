@@ -116,7 +116,7 @@ handover's. Collision (that name exists with another parent): the user picks the
 3. **Environment exists?** `list_environments`. If `<repo>-fork` is there: `get_environment` on it; if it is in
    `saved_for_session_repositories` and `switchable_by_you`, `switch_environment` (network only); else tell the user to start
    the next session in it. Done.
-4. **Setup script.** Part 1 = the analysis's `env/setup-common.sh` unchanged (keeps the analysis repository trusted, PROTOCOL.md section 0 lessons);
+4. **Setup script.** Part 1 = the analysis's `env/setup-common.sh` unchanged (keeps the analysis repository trusted, CLOUD.md section 1);
    Part 2 = the stack's needs from the handover (PHP extensions, services), each guarded so a missing repository doesn't fail
    the script. Run the whole script here from the directory that holds the checkouts and see each step work: the tool takes
    only commands the session ran itself. At most 100 lines of at most 200 bytes.
@@ -130,7 +130,7 @@ handover's. Collision (that name exists with another parent): the user picks the
    user to add the wildcard hosts of that file (`*.blob.core.windows.net`) in Settings; the tools refuse wildcards.
 6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`), and
    `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); add the environment to the list
-   as `<repo>-fork.sh` (place: `KNOWLEDGE.md` key **Environment file**; format: PROTOCOL.md section 0, "Per-environment file": extra hosts with reasons, variable
+   as `<repo>-fork.sh` (place: `KNOWLEDGE.md` key **Environment file**; format: CLOUD.md section 4, "Per-environment file": extra hosts with reasons, variable
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 
 ## 6. Results

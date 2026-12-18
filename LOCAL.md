@@ -1,8 +1,8 @@
 # Working from a local Claude Code session (a laptop)
 
-`PROTOCOL.md` and `KNOWLEDGE.md` describe cloud sessions (claude.ai/code) and stay the reference. This file lists
-only what **differs in a local session**, so a fix can be worked on locally or in the cloud and move between the two
-(section 4). Where this file says nothing, they apply unchanged.
+`PROTOCOL.md` holds the rules for every session. This file adds what is **specific to a local session**, so a fix can
+be worked on locally or in the cloud and move between the two (section 4). Its counterpart for cloud sessions
+(claude.ai/code) is `CLOUD.md`, which a local session can skip.
 
 A local session reads `PROTOCOL.md` sections 0-1, then this file, then the status board.
 
@@ -62,16 +62,16 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 - **The local session's account must be an editor of the board** (or its owner). A refused write means it is not:
   stop and ask the user, don't route the write through another session.
 - **Candidates tab data, any editor account:** a session publishes the rows with `board-ops` and `db_write` from any
-  account that is an editor of the board (`PROTOCOL.md` section 0, "Candidates tab data" (b)). Uploading the three
+  account that is an editor of the board (`board/README.md` section 2 (b)). Uploading the three
   files is the owner's, from the board's settings view or by a session of the owner's account ((c)); initialising the
   database is the owner's, from that view; a re-initialisation from files
   picked on disk is open to any editor there ((c)). The batch, answer and listing files stay outside the worktree's
   tracked files (`flaky-scan/out/` is git-ignored; the listings under `/tmp`).
 - **Starting another session** (reviewer): `start_session` of the desktop app, not `create_session`; no cloud
-  environment, `add_repo` or `permission_mode` rule of `PROTOCOL.md` section 0 "Starting sessions" applies. Its
-  "Session titles" rule does: the fixer renames itself once its board record is claimed, and titles its reviewer.
-- **Do not apply locally:** cloud environments and their sync (`env/`, "Lazy sync of Part 1"), `add_repo` approvals,
-  the session proxy and blocked hosts, the CA bundle, the GitHub connector workarounds of section 0 "Lessons".
+  environment, `add_repo` or `permission_mode` rule of `CLOUD.md` applies. The "Session titles" rule of `PROTOCOL.md`
+  section 0 does: the fixer renames itself once its board record is claimed, and titles its reviewer.
+- **Do not apply locally:** all of `CLOUD.md` (environments and their sync, `add_repo` approvals, the session proxy, the
+  GitHub connector workarounds), blocked hosts, the CA bundle.
 - **Tool output to a file, then `tail`/`grep` it** (phpunit, composer, docker, CI logs), as in `PROTOCOL.md`
   section 0 "Token cost" rule 3; write it outside the worktree (e.g. under `/tmp`).
 

@@ -34,7 +34,7 @@ was measured on copies of the state dirs in a scratch dir.
    parses as `UNATTRIBUTED` only. A session without `cache/` (cloud, another machine) therefore keeps every job ever
    parsed. If the committed file loses a record, the next parse cannot bring it back unless that log is cached
    again (logs expire: 18 psalm jobs were already HTTP 410).
-2. **`classify` reads no previous backlog** (MIGRATION-PLAN phase 2.4). Every verdict is recomputed from the records,
+2. **`classify` reads no previous backlog**. Every verdict is recomputed from the records,
    plus `runs.jsonl`, `allruns.jsonl` and `manual.json`. `manual.json` holds only the human fields, so "this entry is
    real" exists only as the result of re-running the rules on its occurrences.
 3. **The rules look across entries.** `RunContext.__init__` builds two contexts from all records. `unsure_jobs`
@@ -197,7 +197,7 @@ base`) of that job's run in `runs.jsonl`, which `write_ledger` writes for every 
   anyway. Entries whose occurrences fall past the cap lose them, and so do their classification and `seen`. Which
   records survive the cap depends on the order of the log. Saves at most 43% on psalm (about 52 MB left), less than B.
 
-### F. Shards (MIGRATION-PLAN phase 4, deferred then because pr was 38 MB)
+### F. Shards (planned in 2026-11, deferred then because pr was 38 MB)
 - `failures/NN.jsonl` by key hash. Lossless, same record format, each file kept under 50 MB. The total is unchanged
   (psalm 90.7 MB in the working tree, and every scan rewrites many shards), and it grows with the window. Fine as a
   fallback for B if one dir ever exceeds 50 MB in layout B.
