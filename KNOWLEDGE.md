@@ -8,6 +8,22 @@ Then read `PROTOCOL.md` (sessions, board, workflow, fixer protocol), this file a
 
 "KNOWLEDGE.md section 0" or "section 1" in older handovers, prompts and environment scripts means `PROTOCOL.md`.
 
+## Where things are
+The method files name these by key (`KNOWLEDGE.md` key **Test runs**), never by section number. `<stack>` is the stack's short name (**Stacks** below).
+
+| Key | What | Where |
+|---|---|---|
+| **Cloud facts** | What cloud sessions can reach, CI helper, proxy, PHP versions | Section 2 |
+| **Windows repro** | Reproducing CI-only and Windows-only flakes on a fork | Section 2b |
+| **Conventions** | How a target marks flaky tests, its branch rules | Section 3 (symfony); other stacks: their checklist |
+| **Test runs** | Test commands, exclusions, known local failures | Section 4; other stacks: their checklist |
+| **PR text** | Whether PRs open as drafts, PR footer, body rules | Section 5, then the checklist |
+| **Patterns** | Signature → cause → fix rows of the targets | Section 6 |
+| **Lessons** | What investigations of these targets taught | Section 6b |
+| **Fix log** | One line per finished fix | Section 7 |
+| **Checklist** | The upstream's PR rules | `CONTRIBUTING-CHECKLIST.md` (symfony), `CONTRIBUTING-CHECKLIST-<stack>.md` |
+| **Environment file** | The stack's cloud environment | `env/<env>.sh` |
+
 ## This analysis
 What `PROTOCOL.md` leaves to the analysis repository.
 - **Board:** the private status board is the artifact titled "Flaky-test fixes". This repository is public: no session id, scheduled-task id or board URL in its files or commit messages. The three 2026-11-29 coordinator handovers were renamed once with a placeholder time `163000`. The separate artifact "PHPUnit repos to scan" is retired: don't write to it.
