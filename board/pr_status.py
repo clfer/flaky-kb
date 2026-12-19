@@ -8,13 +8,15 @@ all of it when `since` is empty).
 stdout: one compact JSON line per record:
   {"id", "pr", "state": open|closed|merged|none|unknown, "pushed"?, "draft", "head",
    "checks": {"success": n, "failure": n, "pending": n} | "unknown" | "none" | "n/a",
-   "new": [{"at", "user", "kind", "author"?, "state"?, "event"?, "text"?}],
+   "new": [{"at", "user", "kind", "author"?, "state"?, "event"?, "text"?}] | "unknown",
    "source": api|search, "error"?}
 `new` lists, oldest first, the reviews, comments, line comments and timeline
 events (draft/ready, closed/reopened/merged, review requests, labels, pushes)
-`pushed` (only with state `none` and a `fix_branch`): whether the branch exists on `fork_repo` (else `repo`).
 after `since`; `author: true` marks the PR author's own; bots are dropped: logins ending in `[bot]` and
 those given to `--ignore-bots` (bot accounts without the suffix, a setting of the analysis).
+It is "unknown", with `error` and `activity_since`, when one of those reads failed: never an empty list.
+`pushed` (only with state `none` and a `fix_branch`): true or false, whether the branch exists on `fork_repo`;
+"unknown", with `error`, when the record gives no `fork_repo` or the read failed.
 
 Full API works only for repositories attached to the session. Otherwise it
 falls back to the search API plus `git ls-remote` (head SHA): checks and
@@ -32,12 +34,20 @@ FAILED = {"failure", "timed_out", "cancelled", "action_required", "startup_failu
 
 
 def gh(path, *args):
-    """Return (data, None) or (None, error message)."""
+    """Return (data, None) or (None, error message). With --paginate, data is the items of every page."""
     p = subprocess.run(["gh", "api", "-X", "GET", path, *args], capture_output=True, text=True)
     if p.returncode:
         msg = (p.stderr or p.stdout).strip().splitlines()
-        return None, msg[-1][:160] if msg else "gh failed"
-    return json.loads(p.stdout or "null"), None
+        return None, msg[0][:160] if msg else "gh failed"
+    if "--paginate" not in args:
+        return json.loads(p.stdout or "null"), None
+    # Depending on its version, gh prints one merged array or one array per page. --slurp needs gh >= 2.48.
+    items, text, dec = [], p.stdout.strip(), json.JSONDecoder()
+    while text:
+        page, end = dec.raw_decode(text)
+        items += page
+        text = text[end:].lstrip()
+    return items, None
 
 
 BOTS = set()  # bot accounts without the [bot] suffix, from --ignore-bots
@@ -96,17 +106,23 @@ def full(repo, num, since):
         return None, err
     state = "merged" if pr.get("merged") else pr["state"]
     author = pr["user"]["login"]
-    pages = {k: [x for page in (gh(f"repos/{repo}/{path}", "-f", "per_page=100", "--paginate", "--slurp")[0] or [])
-                 for x in page] for k, path in {
-        "review": f"pulls/{num}/reviews", "comment": f"issues/{num}/comments",
-        "line-comment": f"pulls/{num}/comments", "event": f"issues/{num}/timeline"}.items()}
-    new = [row for k, items in pages.items() for row in activity(author, items, k, since)]
-    return {
+    new, failed = [], None
+    for kind, path in {"review": f"pulls/{num}/reviews", "comment": f"issues/{num}/comments",
+                       "line-comment": f"pulls/{num}/comments", "event": f"issues/{num}/timeline"}.items():
+        items, err = gh(f"repos/{repo}/{path}", "-f", "per_page=100", "--paginate")
+        if err:
+            failed = f"{path}: {err}"
+            break
+        new += activity(author, items, kind, since)
+    out = {
         "state": state, "draft": pr.get("draft", False), "head": pr["head"]["sha"][:10],
         "checks": checks(repo, pr["head"]["sha"]) if state == "open" else "n/a",
         "new": sorted(new, key=lambda row: row["at"]),
         "source": "api",
-    }, None
+    }
+    if failed:
+        out.update(new="unknown", error=failed, activity_since=not since or (pr.get("updated_at") or "") > since)
+    return out, None
 
 
 def fallback(repo, num, since):
@@ -146,9 +162,13 @@ def main():
         m = re.search(r"github\.com/([^/]+/[^/]+)/pull/(\d+)", url)
         if not m:
             out["state"] = "none"
-            if rec.get("fix_branch"):  # the branch lives on the fork when the record names one
-                _, err = gh(f"repos/{rec.get('fork_repo') or rec['repo']}/branches/{rec['fix_branch']}")
-                out["pushed"] = err is None
+            if rec.get("fix_branch"):
+                err = "no fork_repo given"
+                if rec.get("fork_repo"):
+                    _, err = gh(f"repos/{rec['fork_repo']}/branches/{rec['fix_branch']}")
+                out["pushed"] = True if err is None else False if "HTTP 404" in err else "unknown"
+                if out["pushed"] == "unknown":
+                    out["error"] = err
         else:
             repo, num = m.group(1), int(m.group(2))
             out["pr"] = f"{repo}#{num}"
