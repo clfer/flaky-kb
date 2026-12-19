@@ -2268,9 +2268,11 @@ def missing_pairs_warning(missing, skip):
 # ---------------------------------------------------------------- link (search)
 def search_terms(entry):
     key = entry["key"]
-    if "::" in key:  # the method without its data set, which may itself hold `::` (`m@Foo::BAR (#3)`)
-        cls, meth = key.split("@", 1)[0].split("::", 1)
-        return [meth, cls.rsplit("\\", 1)[-1]]
+    # the first Class::method: a data set may itself hold `::` (`m@Foo::BAR (#3)`), and a FATAL or CI-ERROR key is a
+    # message that names one anywhere (`FATAL Declaration of A\Mock@anonymous::query(string $sql`) or holds a bare `::`
+    m = re.search(r"(?:([\w\\]+)(?:@anonymous|>)?|\?)::(\w+)", key)  # `?::testX`: class unknown; `It<A\B>::current`
+    if m:
+        return [m.group(2)] + ([m.group(1).rsplit("\\", 1)[-1]] if m.group(1) else [])
     if key.startswith("FATAL "):  # file name + first significant word of the message
         base = key.split(" ", 1)[1].rsplit("/", 1)[-1].replace(".php", "")
         word = next((w for w in re.findall(r"[A-Za-z]{4,}", entry["occurrences"][0]["excerpt"])
@@ -2473,7 +2475,10 @@ GREP = re.compile(r"^\d+\) (?:Symfony\\|[\w\\]+::)|KO src[\\/]|Remaining (direct
 
 def host_of(url):
     from urllib.parse import urlsplit
-    return urlsplit(url).hostname or "?"
+    try:
+        return urlsplit(url).hostname or "?"
+    except ValueError:  # not a valid URL (a test's `http://[::1`, a message cut inside the brackets)
+        return "?"
 
 
 def scrub(text):
@@ -5980,7 +5985,17 @@ def cmd_selftest(args):
         "a data set holding :: is not searched, nor splits the key": search_terms(
             {"key": "A\\FooTest::testX@Bar::BAZ (#3)"}) == ["testX", "FooTest"]
         and search_terms({"key": "A\\FooTest::testX@set"}) == ["testX", "FooTest"],
+        "a message key: its Class::method, else no crash on `@` or `::`": [search_terms({"key": k}) for k in (
+            "FATAL Declaration of A\\Mock@anonymous::query(string $sql", "PHPUNIT-ERROR FooTest::testX",
+            "PHPUNIT-ERROR ?::testX", "CI-ERROR undefined method It<int, A\\B>::current().",
+            "CI-ERROR user@host: ::error:: no test")] == [
+                ["query", "Mock"], ["testX", "FooTest"], ["testX"], ["current", "B"], []],
     }
+    urls = {"https://h.example/log?sig=secret": "h.example", "http://[::1?sig=secret": "?", "http://[::1]:80/x": "::1"}
+    cases = dict(cases, scrub=None)
+    if {u: scrub(f"a {u} b") for u in urls} != {u: f"a {h} b" for u, h in urls.items()}:
+        failed.append("scrub")
+        print(f"FAIL scrub: {[scrub(u) for u in urls]}", file=sys.stderr)
     cases = dict(cases, link_pacing=None, link_search=None)
     if not all(pace.values()):
         failed.append("link_pacing")
