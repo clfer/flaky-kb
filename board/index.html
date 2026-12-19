@@ -677,7 +677,7 @@
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="partial"></tbody></table></div>
     </details>
     <details class="rg" id="rg-to-check" data-g="to-check" open>
-      <summary><span class="ff-pill" data-tone="info">To check</span> <b class="ff-count" data-draw="rg-count" data-g="to-check">—</b><span class="rg-mean">No check yet; the triage session starts an analyst for each.</span></summary>
+      <summary><span class="ff-pill" data-tone="info">To check</span> <b class="ff-count" data-draw="rg-count" data-g="to-check">—</b><span class="rg-mean">No check yet: a discovery session checks each.</span></summary>
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="to-check"></tbody></table></div>
     </details>
     <details class="rg" id="rg-no" data-g="no">
@@ -1127,7 +1127,7 @@
     let p = `You are the ${ho.stack} ${role}. Read flaky-kb PROTOCOL.md section 0${extra}, then find your handover on the board "Flaky-test fixes" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
     if (r && !r.fork) {
       const name = r.repo.split('/')[1];
-      p += ` Before other setup steps, follow flaky-kb discovery/README.md section 5.1 for the fork clfer/${name}-fork and the cloud environment ${name}-fork: I ask you to create that environment; I'll approve the card.`;
+      p += ` Before other setup steps, follow flaky-kb discovery/README.md section 5.1 for the fork clfer/${name}-fork. Only if you run in the cloud, that includes the cloud environment ${name}-fork: I ask you to create it; I'll approve the card.`;
     }
     return p;
   };

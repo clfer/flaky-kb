@@ -1,8 +1,9 @@
 # Working from a local Claude Code session (a laptop)
 
-`PROTOCOL.md` holds the rules for every session. This file adds what is **specific to a local session**, so a fix can
-be worked on locally or in the cloud and move between the two (section 4). Its counterpart for cloud sessions
-(claude.ai/code) is `CLOUD.md`, which a local session can skip.
+`PROTOCOL.md` holds the rules for every session. This file adds what is **specific to a local session**. A process
+runs whole on one side, local or cloud (`PROTOCOL.md` section 0, "Starting sessions"); section 4 says what a change of
+side between two processes needs. Its counterpart for cloud sessions (claude.ai/code) is `CLOUD.md`, which a local
+session can skip.
 
 A local session reads `PROTOCOL.md` sections 0-1, then this file, then the status board.
 
@@ -10,6 +11,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 | Work | Local | Cloud |
 |---|---|---|
 | KB edits, candidate triage from committed data, board writes | yes (board tools: `PROTOCOL.md` section 0) | yes, with board tools (`PROTOCOL.md` section 0) |
+| First check of candidate repos | yes: one session for all of them, `discovery/README.md` section 3.1 | one analyst session per repo, section 3.2 there |
+| Setup of a new stack (fork, checklist, first scan) | yes: the local steps of `discovery/README.md` section 5.1, no cloud environment | the cloud steps of that section |
 | Scan (`collect`, `resolve`: Actions runs and job logs) | yes: path A of `flaky-scan/README.md` with `gh` on the laptop. Actions logs of a public repository are readable with any authenticated `gh`, so no CI helper sub-session | CI helper session sourced from the upstream repo (`KNOWLEDGE.md` key **Cloud facts**) |
 | Fixer steps 0-3 (triage, mechanism, injected repro, fix) | yes: a worktree of the local fork clone, tests through the analysis's test runner (section 2) | yes |
 | Reviewer (Fixer protocol step 5) | a separate local session (`PROTOCOL.md` section 1, "Reviewer") | reviewer subagent |
@@ -75,12 +78,15 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
 - **Tool output to a file, then `tail`/`grep` it** (phpunit, composer, docker, CI logs), as in `PROTOCOL.md`
   section 0 "Token cost" rule 3; write it outside the worktree (e.g. under `/tmp`).
 
-## 4. Moving a fix between local and cloud
-The state that moves is the board record (stage, `fix_branch`, `note`), the latest handover document and the pushed
-fix branch; nothing else.
-- **Local → cloud:** commit on the fix branch, record the state on the board and write the handover; the session
-  pushes the fix branch and lands its KB commits on `main` (section 3). The cloud session fetches `fix-<slug>` from the fork
-  and follows the handover.
-- **Cloud → local:** the cloud session pushes its fix branch and writes its handover. Locally:
-  `git -C <fork> fetch origin && git -C <fork> worktree add ../<fork>-fix-<slug> fix-<slug>`, then
-  `git -C <kb> pull --rebase origin main`, then the handover.
+## 4. Changing side between two processes
+A fix, a check, a setup or a scan never changes side on its way (`PROTOCOL.md` section 0, "Starting sessions"): finish it
+where it started, or wait for that side. Between two processes the user may change side, e.g. a stack scanned locally and
+fixed in the cloud, or a later rework of a PR, which is a new process. The state that moves is the board record (stage,
+`fix_branch`, `note`), the latest handover document, what is on the analysis's `main` and the pushed fix branch; nothing
+else (a local `cache/` stays behind).
+- **Local, then cloud:** the local session has landed its KB commits on `main`, pushed its fix branch if there is one
+  (section 3), and written the board record and the handover. A stack set up locally has no cloud environment yet: the first
+  cloud session follows the cloud steps of `discovery/README.md` section 5.1.
+- **Cloud, then local:** the cloud session has done the same. Locally: the fork clone of section 2 if it is missing,
+  `git -C <kb> pull --rebase origin main`, then the handover. For a rework:
+  `git -C <fork> fetch origin && git -C <fork> worktree add ../<fork>-fix-<slug> fix-<slug>`.

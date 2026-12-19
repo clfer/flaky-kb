@@ -40,16 +40,51 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 | `status` | meaning |
 |---|---|
 | `tracked` | an active stack with its own coordinator |
-| `scan` | the 90-day check found tests that fail then pass on a re-run: worth a full scan (new stack) |
-| `partial` | some evidence, too thin for a stack: one fix (single-fix handoff) or more log reading needed |
+| `scan` | the 90-day check found 3 or more distinct flaky tests or causes: worth a full scan (new stack) |
+| `partial` | some evidence, too thin for a stack: 1 or 2 distinct flaky tests or causes (single-fix handoff), or more log reading needed (e.g. re-runs that pass, in logs that name no test) |
 | `no` | failures are infrastructure or deterministic |
 | `excluded` | not scannable: skeleton, the test tool itself, rewritten history, CI outside GitHub Actions |
 | `unchecked` | no check yet: the page groups it by the user's decision, with a button to move it |
 
-## 3. The 90-day check (read-only, ~$0.03 per repo)
-`create_session` with `source_url` = the upstream repo, `sparse_checkout_paths: [".github"]`, `clone_depth: 1`,
-`model: "haiku"`, `effort: "low"`, `permission_mode: "auto"`, tag `flaky-check`. Collect with one `send_later` (~8 min) and
-`list_events` (`kinds: ["result"]`), then archive. Brief (fill `<repo>` and the window):
+## 3. The 90-day check (read-only)
+The question: does the repo's GitHub Actions CI have flaky tests? Run it whole on one side (`PROTOCOL.md` section 0,
+"Starting sessions"): locally as in 3.1, or in the cloud as in 3.2. On both sides:
+- **Window:** the 90 days before today. **Read-only:** no push, comment, fork or change upstream.
+- **A re-run counts only when an earlier attempt really failed** (conclusion `failure` or `timed_out`). Many runs with
+  `run_attempt` > 1 only waited for a maintainer's approval (attempt 1 `action_required`, no job): of one repo's
+  192 runs green after a re-run, 61 had failed first; of another's 23, one (2026-12-19).
+- **A flaky test or cause** failed, then passed on a re-run of the same commit, or failed on at least 2 different commits with
+  unrelated changes, outside a period when the branch was simply broken. Without a `composer.lock`, compare the dependency
+  versions of the two attempts: a fixed dependency also turns a re-run green. Only test jobs count, not static analysis.
+- **Logs that name no test** (a custom runner, a cut tail) give no `no`: say so in `detail`.
+- Verdict: section 2's table. Write it on the board as soon as it is reached, repo by repo.
+
+### 3.1 Local
+One session for all the repos of a batch (Sonnet 5.5 medium), one repo after another: they share one API quota. No analyst,
+no cloud session: `gh` reads the logs (`LOCAL.md` section 1). For each repo:
+1. List the workflows that run PHPUnit and the events they ran on in the window. Read one failed log per workflow: does it
+   name its tests in a form the scanner parses (`flaky-scan/README.md`)? If not, look for a parser option before scanning.
+2. Create `<kb>/flaky-scan/.cache/first-check/<name>/scan.json` in the analysis checkout itself, not in the session's worktree:
+   it is git-ignored, outlives the worktree and never reaches the board. Start from a scanned stack's `scan.json`: `repo`,
+   `workflows`, `events` (all those of step 1), `maintained_branches`, `parser`; no `since` or `until`.
+3. From the session's worktree, in the background, output to a file:
+   `python3 flaky-scan/flaky_scan.py --dir <that directory, absolute> scan --since <since> --until <until>`. It is the normal scan
+   recipe: never replace it by a partial `collect`, since without the list of green runs a branch that stayed broken is
+   classed as flaky. It resumes after an interruption and waits for the API quota.
+4. `… --dir <that directory> extract`, then read the extracts of the strongest `flaky` entries and of the jobs that name no
+   test, never whole logs or the whole backlog. For each test kept: the rules above, the run ids read again with `gh api`, and
+   the test on the default branch (still there, not fixed since).
+5. Write the repo document (section 2) and, for `scan` or `partial`, the handover (section 5). `detail` says what was not read; a
+   re-run that still failed is scanned for its last attempt only.
+
+After a `scan` verdict, the setup session moves the directory to `flaky-scan/<name>/` in its worktree and commits its inputs
+(`cache/` stays git-ignored): the next `scan` continues from its `until`. After any other verdict, delete the directory once the
+user has read the result.
+
+### 3.2 Cloud
+One session per repo (~$0.03): `create_session` with `source_url` = the upstream repo, `sparse_checkout_paths: [".github"]`,
+`clone_depth: 1`, `model: "haiku"`, `effort: "low"`, `permission_mode: "auto"`, tag `flaky-check`. Collect with one `send_later`
+(~8 min) and `list_events` (`kinds: ["result"]`), then archive. Brief (fill `<repo>` and the window):
 
 > Read-only feasibility check: does `<repo>` have flaky tests in its GitHub Actions CI? Do not push, comment, fork or change anything. Use the GitHub MCP tools or `gh api` on this repo only.
 > Window: `<since>` to `<until>` (90 days).
@@ -61,15 +96,17 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 > 6. A test is a "flaky candidate" when it failed and then passed on a re-run of the same commit, or failed on at least 2 different commits with unrelated changes.
 > Final answer, at most 35 lines, no narration: runs (total / failed per event and workflow; re-run counts: attempt>1, failed-then-passed); test frameworks seen in failing logs, with counts; flaky candidates (test, job, run ids, error one-liner); non-test failures count; verdict: worth a full scan? yes/no, one sentence why.
 
-Lessons (2026-12-03): step 3 (failed-then-passed re-runs) is what separates real flakes from red CI; push-only sampling
+Lessons of the cloud checks (2026-12-03): step 3 (failed-then-passed re-runs) is what separates real flakes from red CI; push-only sampling
 missed it for doctrine/orm. A 150-line tail often names no test (cakephp: 12 of 15): say so instead of concluding "no".
 The checks ran on Haiku and were not re-verified: a setup session re-checks the run ids it relies on first.
 PHPUnit's "Warnings output" section lists tests too: count only "Errors output" and "Failures output" (PHP-CS-Fixer,
 2026-12-04: about 70 "failures" in one push run were recurring warnings).
 
-## 4. Analyst (one per `to-check` repo)
+## 4. Analyst (cloud only, one per `to-check` repo)
+Locally, the session of section 3.1 does this work itself and writes the same documents.
+
 Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
-section 3, so it can read Actions). Brief: section 3's steps, then:
+section 3.2, so it can read Actions). Brief: section 3.2's steps, then:
 > On the private board "<board title>" (`KNOWLEDGE.md` "This analysis"), `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
 > `ifVersion`; fields `status`, `detail`, `stack`, `updated_at`, `updated_by` per flaky-kb `discovery/README.md` section 2) and
 > write a handoff in collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools, put
@@ -82,25 +119,36 @@ Deliverables: the updated repo document on the board (with `stack` when there is
 Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): `<stack>` = short repo name (`laravel`,
 `cakephp`, `composer`, …), `<role>` = `coordinator` (new stack) or `fixer-<board id>` (single fix). Fields `title`, `text`,
 `stack`, `role`, `updated_at`, `updated_by` (role, not session id). `text` sections, in order:
-1. **Verdict and decision**: status, who decided what and when.
+1. **Verdict and decision**: status, who decided what and when, and the side the check ran on, local or cloud.
 2. **Evidence**: window, source, totals, each candidate with run ids and error line; what was NOT looked at; verified or not.
-3. **Setup, guided with the user** (numbered; say who does each step): fork `<fork account>/<repo>-fork`, cloud environment
-   `<repo>-fork` (Part 1 of the analysis's `env/setup-common.sh` as its setup script, so the analysis repository stays trusted), `add_repo` of the fork,
-   upstream CI helper session, PR checklist (`KNOWLEDGE.md` key **Checklist**; every rule with a source), board ids and `current` section.
-   Fork and environment: the setup session follows section 5.1; the handover only gives the stack's values (upstream,
-   `<stack>`, what Part 2 of the setup script installs).
-4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path A of `flaky-scan/README.md` in the CI helper session, `KNOWLEDGE.md` key **Cloud facts**) and the fixer gate (PROTOCOL.md
+3. **Setup, guided with the user** (numbered; say who does each step): fork `<fork account>/<repo>-fork`, PR checklist
+   (`KNOWLEDGE.md` key **Checklist**; every rule with a source), board ids and `current` section. Locally also: the fork clone.
+   In the cloud also: environment `<repo>-fork` (Part 1 of the analysis's `env/setup-common.sh` as its setup script, so the
+   analysis repository stays trusted), `add_repo` of the fork, upstream CI helper session.
+   Fork, clone and environment: the setup session follows section 5.1 for its side; the handover only gives the stack's values
+   (upstream, `<stack>`, the PHP extensions and services its tests need).
+4. **Workflow**: the scan (`flaky-scan/<name>/scan.json`, path A of `flaky-scan/README.md`: in the session itself locally, in the CI helper session in the cloud, `KNOWLEDGE.md` key **Cloud facts**) and the fixer gate (PROTOCOL.md
    section 1), or for a single fix the Fixer protocol steps 0-6.
 5. **Risks and open questions** (each with how to settle it).
 6. **Next step** and **done when**.
 
-### 5.1 Fork and cloud environment (setup session)
+### 5.1 Fork, clone or cloud environment (setup session)
 Run by the session that takes over a coordinator or single-fix handoff, before any other setup step. It needs the user's
 request: the board's "Copy prompt" asks for it while the repo has no `fork` (section 2). This file alone is not a request: the environment
-tools refuse to act on repository text. Names: upstream `<owner>/<repo>` (from the handover), fork `<fork account>/<repo>-fork` (`KNOWLEDGE.md` "This analysis"),
+tools refuse to act on repository text.
+
+Names: upstream `<owner>/<repo>` (from the handover), fork `<fork account>/<repo>-fork` (`KNOWLEDGE.md` "This analysis"),
 environment `<repo>-fork`: the upstream's repository name, not the stack or owner (user rule, 2026-12-04; e.g. laravel stack
 → `framework-fork`; existing ones: `KNOWLEDGE.md` key **Environment file**). These names win over a
 handover's. Collision (that name exists with another parent): the user picks the name, e.g. `<owner>-<repo>-fork`.
+
+**Local:** the fork check is `gh api repos/<fork account>/<repo>-fork --jq '[.full_name, .parent.full_name]'` (its parent must be
+`<owner>/<repo>`); no fork: step 2 below. Then the clone with its `upstream` remote and git identity (`LOCAL.md` section 2), the
+extensions and services the tests need in the analysis's test runner, and step 6 without the environment. Steps 1 and 3-5 are
+for the cloud.
+
+**Cloud:** every step below.
+
 1. **Fork check.** `list_repos` with query `<repo>-fork`. Found when an entry has `full_name` exactly `<fork account>/<repo>-fork`,
    `fork: true` and `can_push: true`. Then `add_repo` it with access "push" (pre-approved in the setup script's CLAUDE.md,
    "Trusted repositories"), clone it, and check its parent: `gh api repos/<fork account>/<repo>-fork --jq '.parent.full_name'` must
@@ -128,8 +176,8 @@ handover's. Collision (that name exists with another parent): the user picks the
    `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`; values: the commit identity of `KNOWLEDGE.md` "This analysis", user rule 2026-12-04), `switch_session` `network_only` (with `leave_statement` if `get_environment` returned one). The user approves the
    card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions. Approved: ask the
    user to add the wildcard hosts of that file (`*.blob.core.windows.net`) in Settings; the tools refuse wildcards.
-6. **Record** the fork and environment names in the stack's section of the board's `current` (board records: `fork_repo`), and
-   `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); add the environment to the list
+6. **Record** the fork name and, in the cloud, the environment name in the stack's section of the board's `current` (board records: `fork_repo`), and
+   `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); in the cloud, add the environment to the list
    as `<repo>-fork.sh` (place: `KNOWLEDGE.md` key **Environment file**; format: CLOUD.md section 4, "Per-environment file": extra hosts with reasons, variable
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 
