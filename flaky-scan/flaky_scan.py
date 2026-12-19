@@ -962,11 +962,19 @@ def collect_all_runs(args):
 
 
 def failed_runs(args, wf, event, window):
-    """Failed runs of one workflow and event created in `window` (`since..until`), branch filters applied."""
-    out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
-             "-f", f"event={event}", "-f", "status=failure", "-f", f"created={window}",
-             "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | tojson")
-    runs = [json.loads(x) for x in out.splitlines() if x.strip()]
+    """Failed runs of one workflow and event created in `window` (`since..until`), branch filters applied. Listed 7 days
+    at a time: the runs API returns at most 1000 results per query and says nothing of the rest, hence the warning."""
+    found = {}
+    for week in week_slices(*window.split("..")):
+        out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
+                 "-f", f"event={event}", "-f", "status=failure", "-f", f"created={week}",
+                 "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | tojson")
+        got = [json.loads(x) for x in out.splitlines() if x.strip()]
+        if len(got) >= 1000:
+            print(f"  ! {wf} {event} {week}: {len(got)} failed runs listed, the runs API's limit: some may be missing",
+                  file=sys.stderr)
+        found.update((r["id"], r) for r in got)
+    runs = list(found.values())
     if args.branches:
         runs = [r for r in runs if r["head_branch"] in args.branches]
     return [r for r in add_bases(args, runs) if not skip_run(args, r)]
@@ -6123,6 +6131,27 @@ def cmd_selftest(args):
                 os.path.join(fx, "cache", "collect-progress.log")).read()
     finally:
         globals()["gh"] = real_gh
+    # failed_runs: a week a query (the runs API stops at 1000 results), a run listed twice kept once, a full page reported
+    import contextlib
+    import io as io_fr
+    asked, err = [], io_fr.StringIO()
+    by_week = {"created=2026-11-01..2026-11-07": range(1, 1001), "created=2026-11-08..2026-11-10": (1000, 1001)}
+
+    def fake_gh_weeks(*argv, raw=False):
+        asked.append(next(x for x in argv if x.startswith("created=")))
+        return "\n".join(json.dumps({"id": i, "head_branch": "8.1" if i == 7 else "7.4", "event": "push"})
+                         for i in by_week[asked[-1]])
+    try:
+        globals()["gh"] = fake_gh_weeks
+        with contextlib.redirect_stderr(err):
+            got = failed_runs(argparse.Namespace(branches=[], skip_branches=["8.1"], jobs=1), "u.yml", "push",
+                              "2026-11-01..2026-11-10")
+    finally:
+        globals()["gh"] = real_gh
+    zc["failed runs listed a week at a time, each once"] = (asked, [r["id"] for r in got]) == (
+        list(by_week), [i for i in range(1, 1002) if i != 7])
+    zc["a week at the API's limit is reported"] = [x.split(":")[0].strip() for x in err.getvalue().splitlines()] == [
+        "! u.yml push 2026-11-01..2026-11-07"]
     # gh(): a primary rate limit waits for the reset, 5xx retried then GhRetryable, 404 permanent
     real_run, real_sleep, real_flag = subprocess.run, time.sleep, _GH_ESCAPE_FLAG
     slept, answers = [], []
