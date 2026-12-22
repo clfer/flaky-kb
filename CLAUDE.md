@@ -21,6 +21,10 @@ No session id, scheduled-task id, board URL or secret in files or commit message
 - `METHOD-PATHS` lists the method's files. They name no target and no account, and refer to an analysis by the keys
   `PROTOCOL.md`'s introduction lists. They are edited in the method repository only; an analysis takes them with
   `git merge` and never edits them, so its own commits touch only its own files.
+- A checkout that tracks no `KNOWLEDGE.md` is the method repository: it holds no analysis. Flaky-test work (scans,
+  fixes, handovers, board updates) is done in the analysis repository; a session started here for such work, a cloud
+  one whose environment still names this repository included, stops and asks the user which analysis repository to
+  start on. Here, only method changes (`METHOD-PATHS` header).
 - Never rebase an analysis's `main`: on a rejected push, `git pull --no-rebase origin main` (`PROTOCOL.md` section 0).
 - One fact in one place: link to it, don't copy it. Fix status lives on the board only.
 - `python3 flaky-scan/flaky_scan.py selftest` passes before every push that touches `flaky-scan/`, and after every
