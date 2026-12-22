@@ -702,7 +702,7 @@
   <section class="ff-tab ff-view" data-tab="candidates" id="candidates" hidden>
     <span data-draw="cd-state"></span>
     <p class="ff-empty" id="cd-loading" hidden>Loading the scanner rows…</p>
-    <p class="ff-empty" id="cd-missing" hidden>Not on this board yet: <span data-draw="cd-missing">—</span>. An Editor sets the Candidates data up from the gear of this tab, as described in "Candidates tab data" of PROTOCOL.md in the flaky-kb repository.</p>
+    <p class="ff-empty" id="cd-missing" hidden>Not on this board yet: <span data-draw="cd-missing">—</span>. An Editor sets the Candidates data up from the gear of this tab, as described in section 2, "Candidates tab data", of board/README.md.</p>
     <p class="ff-empty" id="cd-uninit" hidden>The Candidates data is not initialised on this board yet: an Editor initialises it from the gear of this tab.</p>
     <div class="cd-top">
       <p class="cd-build" id="cd-build">Scanner rows built <span data-draw="cd-built" data-source="cd-build">—</span> from flaky-kb commit <code data-draw="cd-commit" data-source="cd-build">—</code><span class="cd-warn" id="cd-dirty" hidden>, with uncommitted scan state</span>.<span class="cd-warn" id="cd-publishing" hidden> A write is in progress, or stopped before its end (state <b data-draw="cd-state-name" data-source="cd-build">—</b>): rows may be partly updated until it ends or an Editor re-initialises the data from the gear.</span><span class="cd-warn" id="cd-truncated" hidden> Some rows are not shown: <span data-draw="cd-truncated">—</span> holds more than the 1 000 rows a dataset reads.</span><span class="cd-warn" id="cd-shards" hidden> The data was written with <b data-draw="cd-shards" data-source="cd-build">—</b> shards of other entries and this page reads <span data-draw="cd-shards-page">—</span>: an Editor re-initialises it from the gear.</span></p>
@@ -835,7 +835,7 @@
   <section class="ff-tab" data-tab="fixes">
   <details id="how-to-update">
     <summary>How sessions update this page</summary>
-    <p>Each pull request is one record under <code>data/flaky/fixes/fix-NN</code> (a fix that needs a PR in another repository gets a second record, e.g. <code>fix-02-sqlcommon</code>, with the same <code>num</code>). <code>repo</code> is the target repository (default symfony/symfony), <code>base</code> its target branch, and the fix branch lives in the clfer fork of that repository. <code>summary</code> is one sentence of at most 20 words saying where it stands and who acts next; <code>note</code> keeps the full description. Update both on every write. A session updates only its own record with an <code>update</code> (<code>db_write</code>, or <code>ArtifactData</code>), so parallel sessions never overwrite each other. When a session cannot create the PR itself, it stores the prefilled GitHub compare URL in <code>draft_link</code>, and a prefilled new-issue URL in <code>issue_link</code> if an issue must come first (column "PR", until <code>pr_url</code> is set). The document icon links the review page <code>review_url</code>, with <code>review_title</code> (the artifact's title) as its tooltip: blue when <code>review_read</code> is <code>public</code>, yellow otherwise. The user opens it and picks "Create pull request" (symfony/symfony doesn't accept draft PRs); then <code>pr_url</code> gets the real PR (and <code>issue_url</code> the real issue, if one was opened first). Stages, in order: investigating, fix-proposed, in-review, rework (the independent review found a problem; the fixer fixes it and asks a new reviewer), green (fixed, reviewed, ready for the user to open the PR; no draft PRs from our links), created (PR open, CI running), ci-failed (a check failed; check whether it is related), waiting-for-review (all checks green), commented (a human comment, nothing to do), commented-action (the user validates a suggested action or says what to do), requested-change (a formal changes-requested review; the user gives the go), merged, already-fixed (the failures predate an upstream fix; no PR), maintainer-hold (a maintainer converted the PR back to draft), on-hold, rejected, dropped (the user decided not to open the PR: explanation or resolution not good enough).</p>
+    <p>Each pull request is one record under <code>data/flaky/fixes/fix-NN</code> (a fix that needs a PR in another repository gets a second record, e.g. <code>fix-02-sqlcommon</code>, with the same <code>num</code>). <code>repo</code> is the target repository (a record without it shows under "(no repository)"), <code>base</code> its target branch, and <code>fork_repo</code> the fork that holds the fix branch (without it, the branch shows with no link). <code>summary</code> is one sentence of at most 20 words saying where it stands and who acts next; <code>note</code> keeps the full description. Update both on every write. A session updates only its own record with an <code>update</code> (<code>db_write</code>, or <code>ArtifactData</code>), so parallel sessions never overwrite each other. When a session cannot create the PR itself, it stores the prefilled GitHub compare URL in <code>draft_link</code>, and a prefilled new-issue URL in <code>issue_link</code> if an issue must come first (column "PR", until <code>pr_url</code> is set). The document icon links the review page <code>review_url</code>, with <code>review_title</code> (the artifact's title) as its tooltip: blue when <code>review_read</code> is <code>public</code>, yellow otherwise. The user opens it and picks "Create pull request" (no draft PRs from our links); then <code>pr_url</code> gets the real PR (and <code>issue_url</code> the real issue, if one was opened first). Stages, in order: investigating, fix-proposed, in-review, rework (the independent review found a problem; the fixer fixes it and asks a new reviewer), green (fixed, reviewed, ready for the user to open the PR; no draft PRs from our links), created (PR open, CI running), ci-failed (a check failed; check whether it is related), waiting-for-review (all checks green), commented (a human comment, nothing to do), commented-action (the user validates a suggested action or says what to do), requested-change (a formal changes-requested review; the user gives the go), merged, already-fixed (the failures predate an upstream fix; no PR), maintainer-hold (a maintainer converted the PR back to draft), on-hold, rejected, dropped (the user decided not to open the PR: explanation or resolution not good enough).</p>
     <pre>{"action":"update","url":"&lt;this artifact&gt;","collection":"data/flaky/fixes","doc_id":"fix-03",
  "data":{"stage":"fix-proposed","summary":"…","note":"…","fix_branch":"fix-…","updated_at":"2026-11-21T22:10Z","updated_by":"session_…"}}</pre>
   </details>
@@ -856,9 +856,9 @@
   const REPO_KEY = 'ff-repo';
   window.ffRepo = (() => { try { return localStorage.getItem(REPO_KEY) || ''; } catch (e) { return ''; } })();
   window.ffShown = (repo) => !window.ffRepo || window.ffRepo === repo;
-  window.ffFixRepo = (r) => ((typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo)) ? r.repo : 'symfony/symfony');
+  window.ffFixRepo = (r) => ((typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo)) ? r.repo : '');
   window.ffShownRows = () => { const rows = window.ffRows(); return rows ? rows.filter((r) => window.ffShown(window.ffFixRepo(r))) : null; };
-  // A repository's short name: the owner is dropped when it repeats the name (symfony/symfony, guzzle/guzzle).
+  // A repository's short name: the owner is dropped when it repeats the name (acme/acme shows as acme).
   window.ffRepoLabel = (repo) => { const [o, n] = String(repo || '').split('/'); return !repo ? '(no repository)' : n && o.toLowerCase() === n.toLowerCase() ? n : repo; };
   // Repositories in the Candidates scan order, then the others in order of appearance.
   window.ffRepoOrder = (repos) => {
@@ -943,7 +943,7 @@
       c0.textContent = pre && /^\d+$/.test(String(r.num ?? '')) ? pre[1] + '-' + String(r.num).padStart(2, '0') : (r.num ?? '');
       const t = tr.insertCell(), tw = document.createElement('div');
       t.className = 'ff-test'; tw.className = 'ff-testw'; tw.textContent = r.test ?? ''; t.append(tw);
-      const repo = (typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo)) ? r.repo : 'symfony/symfony';
+      const repo = window.ffFixRepo(r);
       tr.insertCell().textContent = repo;
       tr.insertCell().textContent = r.base ?? '';
       const s = tr.insertCell(); const p = document.createElement('span');
@@ -967,10 +967,10 @@
       }
       const fb = tr.insertCell(); fb.className = 'ff-small';
       if (r.fix_branch) {
-        const a = document.createElement('a');
-        const fork = (typeof r.fork_repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.fork_repo)) ? r.fork_repo : 'clfer/' + repo.split('/')[1];
-        a.href = 'https://github.com/' + fork + '/tree/' + encodeURIComponent(r.fix_branch).replace(/%2F/g, '/');
-        a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.fix_branch;
+        const fork = (typeof r.fork_repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.fork_repo)) ? r.fork_repo : '';
+        const a = document.createElement(fork ? 'a' : 'span');
+        if (fork) { a.href = 'https://github.com/' + fork + '/tree/' + encodeURIComponent(r.fix_branch).replace(/%2F/g, '/'); a.target = '_blank'; a.rel = 'noopener'; }
+        a.textContent = r.fix_branch;
         const w = document.createElement('div'); w.className = 'ff-branch'; w.append(a); fb.append(w);
       }
       const pr = tr.insertCell(); pr.className = 'ff-small';
@@ -1275,7 +1275,7 @@
       for (const [c, f] of [[cStars, 'stars'], [cContrib, 'contrib'], [cWf, 'wf']]) { c.className = 'n'; c.textContent = r[f] == null ? '—' : Number(r[f]).toLocaleString('en-US'); }
       cRun.textContent = r.runner || '—';
       clamp(cDet, String(r.detail ?? '').trim(), 'rt-det', 'Show the details');
-      const mine = fixes.filter((x) => ((typeof x.repo === 'string' && x.repo) ? x.repo : 'symfony/symfony') === r.repo);
+      const mine = fixes.filter((x) => window.ffFixRepo(x) === r.repo);
       const pipe = (r.pipe && typeof r.pipe === 'object') ? r.pipe : null;
       if (mine.length || pipe) {
         cFix.className = 'ff-small';

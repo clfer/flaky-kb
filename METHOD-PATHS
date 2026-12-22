@@ -17,8 +17,9 @@
 #   python3 flaky-scan/flaky_scan.py selftest
 # then push the merge at once (git push origin main): cloud sessions start with `git checkout -B main origin/main`, which
 # drops an unpublished merge.
-#   - A conflict on a method file means the analysis edited it: take the method's side (git checkout --theirs <file>),
-#     then propose the analysis's change to the method repository, or move it to a file of the analysis.
+#   - A conflict on a method file means the analysis edited it: take the method's side (git checkout --theirs <file>,
+#     or git rm <file> when the method deleted it), then propose the analysis's change to the method repository, or
+#     move it to a file of the analysis.
 #   - A conflict on a file the merge adds means the analysis has its own file of that name: move its facts to another
 #     file of the analysis, repoint the citations (git grep <name>), then take the method's file.
 #   - Then KNOWLEDGE.md holds every key PROTOCOL.md's introduction lists, both lists ("Where things are" and "This
@@ -33,6 +34,8 @@
 #   git merge --no-ff -s ours edb6edeae834d2e4ddd1971fdf30a4b94ae83b73
 # which records it as taken and changes nothing, then the normal merge above. Method files that differ from
 # edb6edeae834's: make them equal to it first, in a commit of the analysis, and report what you had to undo.
+# edb6edeae834's METHOD-PATHS lists neither CLAUDE.md nor .gitignore: an analysis with its own CLAUDE.md gets a conflict
+# on it at the next merge, resolved by the conflict rule above.
 #
 # Format: one path per line, a trailing / for a directory, # for a comment. It works as git pathspecs and as
 # git filter-repo --paths-from-file. In the method repository, flaky_scan.py selftest fails on any tracked file not

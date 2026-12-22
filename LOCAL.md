@@ -57,8 +57,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
     `git pull --no-rebase origin main && git push origin HEAD:main`; on a rejected push, the same again. The pull
     makes a merge commit, so the identity of section 2 is set first; never rebase (`PROTOCOL.md` section 0).
     Conflicts: in `manual.json` or `causes.json`, take `origin/main`'s side (`git checkout --theirs <file>`) and re-run
-    your own `annotate` / `cause` commands; in prose files, keep both sides. If a conflict needs a judgement on another session's content, stop
-    and ask the user; don't push a branch for someone else to merge.
+    your own `annotate` / `cause` commands; in prose files, keep both sides. If a conflict needs a judgement on another
+    session's content, stop and ask the user; don't push a branch for someone else to merge.
   - **The fix branch**, once the reviewer is `GREEN` (step 7): `git -C <worktree> push -u origin fix-<slug>`.
     `/flaky-kb-board-refresh` writes `pushed_at`. The user still opens the upstream PR.
   - **When done** (the fix pushed and its KB commits on `main`, or the fixer stops), remove the KB worktree as well:
