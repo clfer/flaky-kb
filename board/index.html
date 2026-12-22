@@ -1124,10 +1124,10 @@
   window.ffPrompt = (ho, r) => {
     const role = ho.role || 'coordinator';
     const extra = ho.stack === 'discovery' ? ' and discovery/README.md' : '';
-    let p = `You are the ${ho.stack} ${role}. Read flaky-kb PROTOCOL.md section 0${extra}, then find your handover on the board "Flaky-test fixes" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
+    let p = `You are the ${ho.stack} ${role}. Read PROTOCOL.md section 0${extra} in the analysis repository, then find your handover on the board "Flaky-test fixes" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
     if (r && !r.fork) {
       const name = r.repo.split('/')[1];
-      p += ` Before other setup steps, follow flaky-kb discovery/README.md section 5.1 for the fork clfer/${name}-fork. Only if you run in the cloud, that includes the cloud environment ${name}-fork: I ask you to create it; I'll approve the card.`;
+      p += ` Before other setup steps, follow discovery/README.md section 5.1 for the fork <fork account>/${name}-fork (KNOWLEDGE.md "This analysis"). Only if you run in the cloud, that includes the cloud environment ${name}-fork: I ask you to create it; I'll approve the card.`;
     }
     return p;
   };

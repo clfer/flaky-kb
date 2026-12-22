@@ -1,6 +1,6 @@
 ---
 name: flaky-reviewer
-description: Independent reviewer of one flaky-test fix in any flaky-kb stack (Fixer protocol step 5 of PROTOCOL.md), for local sessions. Builds its own throwaway worktree of the fix branch in the fork clone, checks intent, mutation, assertions, mechanism, the injected repro, the suite and the checklist, and answers GREEN, CHANGES-NEEDED or INCOMPLETE. Run as its own session, started with the prompt of PROTOCOL.md section 1, "Reviewer in a local session"; never with the fixer's reasoning.
+description: Independent reviewer of one flaky-test fix in any stack of an analysis (Fixer protocol step 5 of PROTOCOL.md), for local sessions. Builds its own throwaway worktree of the fix branch in the fork clone, checks intent, mutation, assertions, mechanism, the injected repro, the suite and the checklist, and answers GREEN, CHANGES-NEEDED or INCOMPLETE. Run as its own session, started with the prompt of PROTOCOL.md section 1, "Reviewer in a local session"; never with the fixer's reasoning.
 disallowedTools: Agent
 model: opus
 effort: high

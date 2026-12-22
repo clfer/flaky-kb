@@ -108,7 +108,7 @@ Locally, the session of section 3.1 does this work itself and writes the same do
 Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
 section 3.2, so it can read Actions). Brief: section 3.2's steps, then:
 > On the private board "<board title>" (`KNOWLEDGE.md` "This analysis"), `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
-> `ifVersion`; fields `status`, `detail`, `stack`, `updated_at`, `updated_by` per flaky-kb `discovery/README.md` section 2) and
+> `ifVersion`; fields `status`, `detail`, `stack`, `updated_at`, `updated_by` per section 2 of `discovery/README.md` in the method repository) and
 > write a handoff in collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools, put
 > both (the status fields and the handoff markdown) in your final answer instead; the triage session writes them.
 

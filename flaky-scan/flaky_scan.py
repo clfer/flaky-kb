@@ -6886,7 +6886,7 @@ def cmd_selftest(args):
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
                    clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(),
-                   broken_runs=selftest_broken_runs())
+                   broken_runs=selftest_broken_runs(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -7214,6 +7214,38 @@ def returned_pairs(fn):
         return [node.value] if isinstance(node, ast.Constant) else [None]
     tree = ast.parse(textwrap.dedent(inspect.getsource(fn)))
     return {p for r in ast.walk(tree) if isinstance(r, ast.Return) and r.value is not None for p in alts(r.value)}
+
+
+def method_path_covers(paths, f):
+    """Whether METHOD-PATHS entries `paths` (a trailing / for a directory) cover the repository path `f`."""
+    return any(f == p or (p.endswith("/") and f.startswith(p)) for p in paths)
+
+
+def selftest_method_paths():
+    """The method repository, a checkout that tracks no KNOWLEDGE.md at its root, tracks only METHOD-PATHS files;
+    files listed from the repository root, with git. An analysis (KNOWLEDGE.md tracked) is not checked."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        top = subprocess.run(["git", "-C", here, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                             check=True).stdout.strip()
+        listed = subprocess.run(["git", "-C", top, "ls-files", "-z"], capture_output=True, text=True,
+                                check=True).stdout.split("\0")
+    except (OSError, subprocess.CalledProcessError):
+        print("selftest method_paths: not a git work tree, tracked files not checked", file=sys.stderr)
+        return {}
+    c = {"method_path_covers: a directory entry covers its files, a file entry only itself": (
+        method_path_covers(["a/", "b"], "a/x/y") and method_path_covers(["a/", "b"], "b")
+        and not method_path_covers(["a/", "b"], "b/c") and not method_path_covers(["a/", "b"], "ab"))}
+    if "KNOWLEDGE.md" in listed:
+        return c
+    with open(os.path.join(top, "METHOD-PATHS"), encoding="utf-8") as f:
+        paths = [ln.strip() for ln in f if ln.strip() and not ln.startswith("#")]
+    outside = sorted(f for f in listed if f and not method_path_covers(paths, f))
+    if outside:
+        print(f"selftest method_paths: no tracked KNOWLEDGE.md, so this is the method repository, and "
+              f"{len(outside)} tracked files are not in METHOD-PATHS: {outside[:10]}", file=sys.stderr)
+    c["method repository: every tracked file is in METHOD-PATHS"] = not outside
+    return c
 
 
 def selftest_board_groups():

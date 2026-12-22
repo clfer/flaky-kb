@@ -1,24 +1,46 @@
-# Paths the flaky-kb method owns. Everything else belongs to an analysis repository: KNOWLEDGE.md and the files its
-# "Where things are" table names (checklists, patterns, fix logs, environment files), the state directories under
-# flaky-scan/, flaky-scan/selftest-analysis/, env/, repro/<slug>/, php84.sh and php84.Dockerfile.
+# Paths the method owns. The method repository, https://github.com/clfer/flaky-kb, holds these files and nothing else.
+# An analysis repository holds them too, next to its own files: KNOWLEDGE.md and the files its "Where things are" table
+# names (checklists, patterns, fix logs, environment files), its state directories under flaky-scan/,
+# flaky-scan/selftest-analysis/, env/, repro/<slug>/ and its test runner's files.
 #
-# These files are edited in clfer/flaky-kb, the analysis that publishes the method. Any other analysis repository takes
-# them from there and never edits them. A commit of clfer/flaky-kb touches either method files or analysis files.
+# Method files are edited in the method repository only, by commits that touch nothing else. An analysis never edits
+# them: a method change it needs is made in a clone of the method repository, pushed there, then taken as below.
 #
-# Taking a new version, <from> = the last clfer/flaky-kb commit taken, <to> = the new one (both fetched):
-#   1. Read the path list from <to>, never from your own copy, which may lack files added since:
-#        git show <to>:METHOD-PATHS | grep -vE '^(#|$)' > /tmp/method-paths
-#   2. git diff --binary <from> <to> -- $(cat /tmp/method-paths) | git apply --3way
-#      A conflict means a method file was edited here: take the <to> side, then report the lost edit.
-#   3. In the same change, make KNOWLEDGE.md "Where things are" hold every key PROTOCOL.md's introduction lists, each
-#      pointing at the place this repository already uses.
-#   4. python3 flaky-scan/flaky_scan.py selftest, then `all` on one state directory.
-#   5. Write <to> in KNOWLEDGE.md "This analysis", and report what conflicted or was missing to clfer/flaky-kb.
+# A clone of an analysis, scratch ones included, needs once:
+#   git remote add method https://github.com/clfer/flaky-kb
+#   git remote set-url --push method DISABLED
+# and the commit identity of KNOWLEDGE.md "This analysis" (key Commit identity) in its config or its environment:
+# `git merge` and `git pull` make commits.
+#
+# Taking the method:
+#   git fetch method && git merge method/main
+#   python3 flaky-scan/flaky_scan.py selftest
+# then push the merge at once (git push origin main): cloud sessions start with `git checkout -B main origin/main`, which
+# drops an unpublished merge.
+#   - A conflict on a method file means the analysis edited it: take the method's side (git checkout --theirs <file>),
+#     then propose the analysis's change to the method repository, or move it to a file of the analysis.
+#   - A conflict on a file the merge adds means the analysis has its own file of that name: move its facts to another
+#     file of the analysis, repoint the citations (git grep <name>), then take the method's file.
+#   - Then KNOWLEDGE.md holds every key PROTOCOL.md's introduction lists, both lists ("Where things are" and "This
+#     analysis"), each pointing at the place the analysis already uses: add the missing ones in an analysis commit.
+#
+# Never rebase an analysis's main, nor a branch that holds a method merge: a rebase drops the merge commits, and replaying
+# the method's first commit (edb6edeae834, which deleted every analysis file) would delete the analysis. A rejected push:
+# git pull --no-rebase origin main, then push again (PROTOCOL.md section 0).
+#
+# Joining an existing analysis whose method files equal those of edb6edeae834: first git fetch method, then check that
+# git diff edb6edeae834 HEAD -- $(git show edb6edeae834:METHOD-PATHS | grep -vE '^(#|$)') shows nothing; then, once,
+#   git merge --no-ff -s ours edb6edeae834d2e4ddd1971fdf30a4b94ae83b73
+# which records it as taken and changes nothing, then the normal merge above. Method files that differ from
+# edb6edeae834's: make them equal to it first, in a commit of the analysis, and report what you had to undo.
 #
 # Format: one path per line, a trailing / for a directory, # for a comment. It works as git pathspecs and as
-# git filter-repo --paths-from-file.
+# git filter-repo --paths-from-file. In the method repository, flaky_scan.py selftest fails on any tracked file not
+# listed here.
 
 METHOD-PATHS
+CLAUDE.md
+.gitignore
 PROTOCOL.md
 CLOUD.md
 LOCAL.md

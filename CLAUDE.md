@@ -1,20 +1,30 @@
 # flaky-kb
 
-Knowledge base, scanner and board for fixing flaky tests upstream. This repository is **public**: no session id, scheduled-task id, board URL or secret in files or commit messages.
+The flaky-kb method: protocol, scanner and board for fixing flaky tests upstream. This file is the same in the method
+repository and in every analysis repository that takes the method (`METHOD-PATHS` header), public or private, whatever
+its layout. What holds for one analysis only (its visibility, where its targets' files are) is in its `KNOWLEDGE.md`.
+
+No session id, scheduled-task id, board URL or secret in files or commit messages.
 
 ## What to read
 | Task | Read |
 |---|---|
-| Any work on flaky tests | `PROTOCOL.md`, then `LOCAL.md` (laptop) or `CLOUD.md` (claude.ai/code), then `KNOWLEDGE.md` |
-| A fix in one repository | `targets/<stack>/`: `README.md`, `CHECKLIST.md`, `PATTERNS.md`; general patterns: `PATTERNS.md` |
+| Any work on flaky tests | `PROTOCOL.md`, then `LOCAL.md` (laptop) or `CLOUD.md` (claude.ai/code), then the analysis's `KNOWLEDGE.md` |
+| A fix in one repository | the stack's checklist, patterns and lessons (`KNOWLEDGE.md` keys **Checklist**, **Patterns**, **Lessons**); general patterns: `PATTERNS.md` |
 | Scanning, triage, candidates | `flaky-scan/README.md` |
 | The board's Candidates tab | `board/README.md` |
 | A new repository to follow | `discovery/README.md` |
 | Refreshing PR stages | the skill `/flaky-kb-board-refresh` |
+| Taking or changing the method | the `METHOD-PATHS` header |
 
-## Rules for this repository
-- `METHOD-PATHS` lists the method's files, shared with other analyses. They name no target and no account, and refer to the analysis by the keys of `KNOWLEDGE.md` "Where things are". A commit touches method files or analysis files, never both.
-- One fact in one place: link to it, don't copy it. What belongs to one target goes in `targets/<stack>/`; fix status lives on the board only.
-- `python3 flaky-scan/flaky_scan.py selftest` passes before every push that touches `flaky-scan/`.
+## Rules
+- `METHOD-PATHS` lists the method's files. They name no target and no account, and refer to an analysis by the keys
+  `PROTOCOL.md`'s introduction lists. They are edited in the method repository only; an analysis takes them with
+  `git merge` and never edits them, so its own commits touch only its own files.
+- Never rebase an analysis's `main`: on a rejected push, `git pull --no-rebase origin main` (`PROTOCOL.md` section 0).
+- One fact in one place: link to it, don't copy it. Fix status lives on the board only.
+- `python3 flaky-scan/flaky_scan.py selftest` passes before every push that touches `flaky-scan/`, and after every
+  method merge.
 - Never read a whole `out/BACKLOG.md` or `failures.jsonl`: `grep` them, or use `flaky_scan.py seen`.
-- Commits: unsigned, no `Claude-Session:` line (`KNOWLEDGE.md` "This analysis").
+- Commits, merges included: the commit identity of the analysis you work for (`KNOWLEDGE.md` "This analysis", key
+  **Commit identity**), unsigned, no `Claude-Session:` line.
