@@ -3935,10 +3935,17 @@
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testPauseReplace#fbd78660": {
   "board": "fix-38",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "7.4": "27001806230"
+   },
+   "merged_at": "2026-12-22T12:08:35Z",
+   "pr": 69800
+  },
   "links_searched": "2026-12-09",
-  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222). Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp\n2026-12-17: 2026-12-17 fix-38 reopened: per-phase timing on windows-2022 (fork runs 50012191851, 50012517000): CPU starvation while src\\Symfony saturates the runner (late wake-up from the 0.5 s pause up to 5 s) + localhost lookup up to 9.8 s; server never the cause. User chose the 30 s pause / < 30 s fix. repro/pause-replace-stall/README.md",
+  "notes": "fix-38: test-only fix on 7.4, branch fix-pause-replace-stall (bcd6ff3bb7): first pause 30 s, bound < 30 s, hrtime() (as #67222). Injected stall in NativeHttpClient::dnsResolve fails from 4.6 s. Window = lazy DNS+connect+reply; runs during the src\\Symfony start-up ramp\n2026-12-17: 2026-12-17 fix-38 reopened: per-phase timing on windows-2022 (fork runs 50012191851, 50012517000): CPU starvation while src\\Symfony saturates the runner (late wake-up from the 0.5 s pause up to 5 s) + localhost lookup up to 9.8 s; server never the cause. User chose the 30 s pause / < 30 s fix. repro/pause-replace-stall/README.md\n2026-12-22: fix-38 merged: symfony/symfony#69800",
   "owner": "fix-38 fixer",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\HttpClient\\Tests\\AsyncDecoratorTraitTest::testTimeoutIsNotAFatalError#c621145b": {
   "links": [
@@ -5436,9 +5443,16 @@
  "Symfony\\Component\\Mailer\\Tests\\EventListener\\PgpMimeSignedMessageListenerTest::testPgpMimeMessageSigningProcess#0e282aff": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: fix-34 family: gpg detach-sign Corrupted protection (Windows Git gpg). Same test passed on re-run in PR run 47821242319; db8e8a29 touches only a Messenger test, next 8.2 Windows run green\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.\n2026-12-10: analysis 2026-12-10: covered by fix-34\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user",
-  "status": "fix-proposed"
+  "notes": "2026-12-10: triage 2026-12-10: fix-34 family: gpg detach-sign Corrupted protection (Windows Git gpg). Same test passed on re-run in PR run 47821242319; db8e8a29 touches only a Messenger test, next 8.2 Windows run green\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.\n2026-12-10: analysis 2026-12-10: covered by fix-34\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user\n2026-12-22: fix-34 merged: symfony/symfony#69799",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mailer\\Tests\\Event\\MessageEventsTest::testMessageLeftInTheQueueIsStillReported#6deab2b2": {
   "classification_override": "real",
@@ -6739,33 +6753,61 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testBccRecipientKeyIdIsHiddenWhenTheMessageWasSignedFirst#0e282aff": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (fdc5f6bb, 10-10), fix-34 gpg family; Windows run a1b120e1 green 74 min later\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.\n2026-12-10: analysis 2026-12-10: covered by fix-34\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user",
-  "status": "fix-proposed"
+  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (fdc5f6bb, 10-10), fix-34 gpg family; Windows run a1b120e1 green 74 min later\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.\n2026-12-10: analysis 2026-12-10: covered by fix-34\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user\n2026-12-22: fix-34 merged: symfony/symfony#69799",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncrypting#6b41b967": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user",
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user\n2026-12-22: fix-34 merged: symfony/symfony#69799",
   "owner": "fixer-fix-34",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#0c347085": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user",
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user\n2026-12-22: fix-34 merged: symfony/symfony#69799",
   "owner": "fixer-fix-34",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAPreviouslySignedMessage#6b41b967": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user",
+  "notes": "2026-12-04: symfony coordinator classify: gpg family (fix-34 on hold since 2026-11-30): hits up to 11-30 on Linux and Windows are recurrences; group candidate\n2026-12-04: symfony coordinator: fix-34 reopened for this group (fixer started)\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user\n2026-12-22: fix-34 merged: symfony/symfony#69799",
   "owner": "fixer-fix-34",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpEncrypterTest::testEncryptingAndSigning#5c575438": {
   "links_searched": "2026-12-16",
@@ -6788,16 +6830,30 @@
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#0e282aff": {
   "board": "fix-34",
   "classification_override": "flaky",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-09",
-  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (882358ea, 11-30), fix-34 gpg family; next Windows run c8dfd713 green\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.\n2026-12-10: analysis 2026-12-10: covered by fix-34\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user",
-  "status": "fix-proposed"
+  "notes": "2026-12-10: triage 2026-12-10: gpg signing failed: Corrupted protection on Windows (882358ea, 11-30), fix-34 gpg family; next Windows run c8dfd713 green\n2026-12-10: triage 2026-12-10: Windows gpg detach-sign 'Corrupted protection' (Windows Git gpg), fix-34 family. Same test passed on re-run in PR run 47821242319; unrelated commits (Messenger test only) and next Windows runs green.\n2026-12-10: analysis 2026-12-10: covered by fix-34\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user\n2026-12-22: fix-34 merged: symfony/symfony#69799",
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Crypto\\PgpSignerTest::testSignatureVerifiesAgainstTransmittedBytes#81f84ab5": {
   "board": "fix-34",
+  "fixed_by": {
+   "commits": {
+    "8.2": "7e801eba65b"
+   },
+   "merged_at": "2026-12-22T12:02:17Z",
+   "pr": 69799
+  },
   "links_searched": "2026-12-09",
-  "notes": "watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import+sign repro; 0 failures in 512 later 8.2 unit runs. On recurrence: get full gpg stderr + runner gpg version; see also Mailer testPgpMimeMessageSigningProcess#0e282aff\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user",
+  "notes": "watch: gpg detach-sign \"Corrupted protection\" (not a passphrase error locally); no shared GNUPGHOME (per-call random homedir/agent, sign path unchanged since the failing SHAs); 0/480 concurrent import+sign repro; 0 failures in 512 later 8.2 unit runs. On recurrence: get full gpg stderr + runner gpg version; see also Mailer testPgpMimeMessageSigningProcess#0e282aff\n2026-12-04: fixer-fix-34: STOP (on-hold). Full stderr of 14 CI jobs 09-08..11-30 (Linux ubuntu-24.04 gpg 2.4.4 + Windows Git gpg.EXE): every failure is gpg-agent \"Corrupted protection\" when first using the secret key imported seconds earlier into a fresh GNUPGHOME (sign: PgpProcess --passphrase-file; decrypt: PgpTestingProcess --passphrase). gpg 2.4.4 source: that code comes only from structural checks of the stored protected key (agent/protect.c agent_unprotect/do_decryption), a wrong passphrase gives \"Bad passphrase\"; no Symfony code touches the key file. Failing paths unchanged by 84bf6c4e6/69b13fb79 (failures before and after). 0/660 local (concurrent, CPU-starved, runtime socket dir) + 0/480 earlier. watch: GnuPG T5309 (intermittent Corrupted protection, loopback CI) unread: dev.gnupg.org blocked\n2026-12-18: fix-34 reviewed GREEN 2026-12-18 (import with --batch, fix-mime-pgp-import-batch on 8.2); PR to open by the user\n2026-12-22: fix-34 merged: symfony/symfony#69799",
   "owner": "fixer-fix-34",
-  "status": "fix-proposed"
+  "status": "fixed"
  },
  "Symfony\\Component\\Mime\\Tests\\Part\\AbstractPartTest::testUnserializeCallsWakeupOfMultipartSubclasses#99d93a60": {
   "board": "fix-18",
