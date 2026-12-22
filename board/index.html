@@ -69,7 +69,8 @@
   .ff-top:empty { display: none; }
   .ff [hidden] { display: none !important; }
   .ff-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); }
-  .ff-out { color: inherit; font-size: var(--cds-font-size-body); white-space: nowrap; }
+  .ff-out a { color: inherit; }
+  .ff-out { font-size: var(--cds-font-size-body); white-space: nowrap; }
   .ff-tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .ff-tabs button { font: inherit; font-size: var(--cds-font-size-body); min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
   .ff-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
@@ -174,7 +175,7 @@
     <button type="button" role="tab" data-tab="repos" aria-selected="false">Repos <b data-draw="repo-count" data-source="repos">—</b></button>
     <button type="button" role="tab" data-tab="handovers" aria-selected="false">Handovers <b data-draw="ho-count" data-source="handovers">—</b></button>
   </div>
-  <a class="ff-out" data-draw="candidates-link" data-source="links" target="_blank" rel="noopener noreferrer" hidden>Candidates ↗</a>
+  <span class="ff-out" data-draw="candidates-link" data-source="links"></span>
   </div>
 
   <section class="ff-tab ff-view" data-tab="fixes" id="tab-fixes">
@@ -934,10 +935,13 @@
     document.querySelectorAll('#repo-unsaved').forEach((p) => { p.hidden = saved; });
   };
   // The Candidates site's address: the record `candidates` of data/flaky/links ({url}). Without it, no link.
-  dash.draw('candidates-link', (a) => {
+  dash.draw('candidates-link', (el) => {
     const d = dash.data('links'), l = d.status === 'ok' ? d.data.find((x) => x.id === 'candidates') : null;
-    a.hidden = !(l && isHttps(l.url));
-    if (!a.hidden) a.href = l.url;
+    el.replaceChildren();
+    if (!l || !isHttps(l.url)) return;
+    const a = document.createElement('a');
+    a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Candidates ↗';
+    el.append(a);
   });
   // Tabs: Flaky tests / Repos / Handovers. Several sections may share one tab (data-tab).
   const TABS = ['fixes', 'repos', 'handovers'];
