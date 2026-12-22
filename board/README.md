@@ -35,6 +35,7 @@ A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechan
    - `db_write` `ops: [{op: "set", path: "files/index.html", ifVersion: <version>, data: {text: <page-00> + "<!--page-continues-->"}}]`.
    - Each next part, in order: `db_str_replace` `path: "files/index.html"`, `field: "text"`, `old_str: "<!--page-continues-->"`, `new_str: <page-NN> + "<!--page-continues-->"`; for the last part `new_str: <page-NN>` alone.
    - A page under 64 KB escaped is one `db_write` `set` with the whole text.
+   - Where the client has `db_write_files`, one call does it, whatever the size up to 256 KiB: a JSON file `{"text": <the page>}` in a git-ignored directory of the checkout, `op: "set"`, `ifVersion: <version>`.
 
    Between the first and the last call the board shows a cut page: send the calls back to back.
 3. `db_get` `files/index.html` again: the text ends with the file's last line and holds no `page-continues`. Record the new `version` and the commit written in your handover.

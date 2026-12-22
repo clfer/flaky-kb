@@ -18,7 +18,7 @@ An analysis repository adds what is its own:
     it), **Analysis checkout** (`<kb>`: where the analysis is checked out, as seen from a fork clone), **Environments**
     (cloud), **Approvals** (standing exceptions to `CLOUD.md` section 2), **Commit identity**, **Commit trailer**,
     **Force-push**, **Test runner**, **Review worktree**, **Pre-fix gate**, **Handovers**, **Bots to ignore**,
-    **Candidates data branch**, **Candidates page** (the address of the public Candidates site, `board/README.md`
+    **Candidates page** (the address of the public Candidates site, `board/README.md`
     section 3), **Examples of PROTOCOL.md rules**, **Examples of PATTERNS.md rows**.
 - One state directory per target under `flaky-scan/` (`scan.json`, scan inputs, `manual.json`, `causes.json`), its
   checklist and environment file, its `repro/<slug>/` notes and the selftest cases it builds from
