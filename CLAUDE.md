@@ -12,7 +12,7 @@ No session id, scheduled-task id, board URL or secret in files or commit message
 | Any work on flaky tests | `PROTOCOL.md`, then `LOCAL.md` (laptop) or `CLOUD.md` (claude.ai/code), then the analysis's `KNOWLEDGE.md` |
 | A fix in one repository | the stack's checklist, patterns and lessons (`KNOWLEDGE.md` keys **Checklist**, **Patterns**, **Lessons**); general patterns: `PATTERNS.md` |
 | Scanning, triage, candidates | `flaky-scan/README.md` |
-| The board's Candidates tab | `board/README.md` |
+| The Candidates site, the board's page | `board/README.md` |
 | A new repository to follow | `discovery/README.md` |
 | Refreshing PR stages | the skill `/flaky-kb-board-refresh` |
 | Taking or changing the method | the `METHOD-PATHS` header |

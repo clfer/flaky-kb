@@ -1,7 +1,7 @@
 # Fixer start prompt for a cause card
 
 `flaky_scan.py candidates` fills the template below the first line for every card of `groups.json` that has a cause,
-no board record and is not a CI environment card (`prompt` field), and the board's Candidates tab shows it with the
+no board record and is not a CI environment card (`prompt` field), and the Candidates site shows it with the
 card. Placeholders: `{slug}`, `{title}`, `{mechanism}`, `{fix_idea}`, `{evidence}`, `{members}`, `{entries}`,
 `{failures}`, `{ticket}` (the cause's `ticket`, `none` when empty), `{repo}`, `{dir}` (the state directory, from the
 repository root), `{type_note}` (on a state-leak card, a space and the sentence below the second line; empty on a

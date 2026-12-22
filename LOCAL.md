@@ -69,12 +69,6 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
   `claude-artifacts` tools (since 2026-12-08), with the action names mapped there.
 - **The local session's account must be an editor of the board** (or its owner). A refused write means it is not:
   stop and ask the user, don't route the write through another session.
-- **Candidates tab data, any editor account:** a session publishes the rows with `board-ops` and `db_write` from any
-  account that is an editor of the board (`board/README.md` section 2 (b)). Uploading the three
-  files is the owner's, from the board's settings view or by a session of the owner's account ((c)); initialising the
-  database is the owner's, from that view; a re-initialisation from files
-  picked on disk is open to any editor there ((c)). The batch, answer and listing files stay outside the worktree's
-  tracked files (`flaky-scan/out/` is git-ignored; the listings under `/tmp`).
 - **Starting another session** (reviewer): `start_session` of the desktop app, not `create_session`; no cloud
   environment, `add_repo` or `permission_mode` rule of `CLOUD.md` applies. The "Session titles" rule of `PROTOCOL.md`
   section 0 does: the fixer renames itself once its board record is claimed, and titles its reviewer.
