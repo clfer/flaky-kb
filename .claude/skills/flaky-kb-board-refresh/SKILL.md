@@ -1,6 +1,7 @@
 ---
 name: flaky-kb-board-refresh
-description: Refresh the PR stages on the analysis's private status board (its title: KNOWLEDGE.md "This analysis") from GitHub. Run on demand by the user in a fresh session, cloud or local. Optional argument - a repository (e.g. symfony/ux) to check only that repo's records.
+description: Refresh the PR stages on this flaky-test analysis's private status board from GitHub - stage and summary of each open record, sharing of its review page, repo documents that look stale. Use when the user asks to refresh or update the board, or the state of the fix PRs, in a fresh session, cloud or local; on request only, never scheduled. Not for the Candidates tab (board/README.md) nor for scanning. Optional argument - a repository, to check only its records.
+argument-hint: "[owner/repo]"
 user-invocable: true
 ---
 
