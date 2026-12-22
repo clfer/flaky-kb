@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Read-only PR status for status-board records (used by the flaky-kb-board-refresh skill).
 
-usage: pr_status.py [--ignore-bots LOGIN,...] < records.json
+usage: pr_status.py [--ignore-bots LOGIN,...] [--quiet] < records.json
 stdin: JSON array of records, each {"id", "repo", "pr_url"?, "fix_branch"?, "since"?}
 (`since` = the record's `pr_checked_at`, written by the refresh skill only; only activity after it is returned,
 all of it when `since` is empty).
+stderr: a progress line every 10 s, none with --quiet.
 stdout: one compact JSON line per record:
   {"id", "pr", "state": open|closed|merged|none|unknown, "pushed"?, "draft", "head",
    "checks": {"success": n, "failure": n, "pending": n} | "unknown" | "none" | "n/a",
@@ -29,6 +30,8 @@ import json
 import re
 import subprocess
 import sys
+import threading
+import time
 
 FAILED = {"failure", "timed_out", "cancelled", "action_required", "startup_failure", "stale"}
 
@@ -151,8 +154,20 @@ def find_pr(repo, branch):
 def main():
     ap = argparse.ArgumentParser(description="Read-only PR status for status-board records (records on stdin).")
     ap.add_argument("--ignore-bots", default="", help="comma-separated bot logins without the [bot] suffix")
-    BOTS.update(b for b in ap.parse_args().ignore_bots.split(",") if b)
-    for rec in json.load(sys.stdin):
+    ap.add_argument("--quiet", action="store_true", help="no progress line on stderr every 10 s")
+    args = ap.parse_args()
+    BOTS.update(b for b in args.ignore_bots.split(",") if b)
+    recs, at, start = json.load(sys.stdin), [0, ""], time.monotonic()
+
+    def beat():
+        while True:
+            time.sleep(10)
+            sys.stderr.write(f"... pr_status: {at[0]}/{len(recs)} records, now {at[1]}, {time.monotonic() - start:.0f} s\n")
+            sys.stderr.flush()
+    if not args.quiet:
+        threading.Thread(target=beat, daemon=True).start()
+    for n, rec in enumerate(recs):
+        at[:] = n, rec["id"]
         out = {"id": rec["id"]}
         url = rec.get("pr_url") or ""
         if not re.search(r"/pull/\d+", url) and rec.get("fix_branch"):
@@ -175,7 +190,7 @@ def main():
             since = rec.get("since") or ""
             data, err = full(repo, num, since)
             out.update(data if data else fallback(repo, num, since))
-        print(json.dumps(out, separators=(",", ":")))
+        print(json.dumps(out, separators=(",", ":")), flush=True)
 
 
 if __name__ == "__main__":

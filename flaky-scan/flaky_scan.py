@@ -30,6 +30,7 @@ Readers of out/backlog.json re-classify first when out/STAMP (hash of the inputs
 Determinism: no wall-clock in outputs, every list is sorted, the time window is
 an explicit --since/--until, and network results are cached on disk, so the same
 cache always produces byte-identical failures.jsonl and out/ files.
+A command that runs for more than 10 s prints a progress line to stderr every 10 s; --quiet turns it off.
 Stdlib only (Python >= 3.9).
 """
 from __future__ import annotations
@@ -46,6 +47,69 @@ import sys
 import tempfile
 import threading
 import time
+
+PROGRESS_EVERY = 10  # seconds between two progress lines, and before the first one
+_ACTIVE_STEPS = []  # the RunStep objects running now, outermost first
+
+
+class RunStep:
+    """`with RunStep(label, total) as st:`, `st.done += 1` per item, `st.note` for more: what the progress line shows.
+    The loop only counts; progress_heartbeat prints."""
+
+    def __init__(self, label, total=None):
+        self.label, self.total, self.done, self.note = label, total, 0, ""
+
+    def __enter__(self):
+        self.start = time.monotonic()
+        _ACTIVE_STEPS.append(self)
+        return self
+
+    def __exit__(self, *exc):
+        _ACTIVE_STEPS[:] = [x for x in _ACTIVE_STEPS if x is not self]
+
+    def text(self, now):
+        count = f" {self.done}/{self.total}" if self.total is not None else f" {self.done} done" if self.done else ""
+        return f"{self.label}{count}{f' ({self.note})' if self.note else ''}, {now - self.start:.0f} s"
+
+
+def with_progress(label, items):
+    """The items, counted as a RunStep: an item counts as done when the next one is asked for."""
+    items = list(items)
+    with RunStep(label, len(items)) as st:
+        for x in items:
+            yield x
+            st.done += 1
+
+
+def with_progress_of(label, total, results):
+    """The results of an iterator of `total` items, counted as they come (ordered_map)."""
+    with RunStep(label, total) as st:
+        for x in results:
+            st.done += 1
+            yield x
+
+
+def progress_line(now):
+    """The line for the steps running now, or None: nothing runs, or for less than PROGRESS_EVERY seconds."""
+    active = list(_ACTIVE_STEPS)
+    if not active or now - active[0].start < 0.9 * PROGRESS_EVERY:  # 0.9: the timer starts just before the step
+        return None
+    return "... " + " > ".join(x.text(now) for x in active)
+
+
+def progress_heartbeat():
+    """Print progress_line to stderr every PROGRESS_EVERY seconds, from a daemon thread: a line also comes while one
+    long call blocks the loop. stdout holds results only. Not started under --quiet."""
+    def beat():
+        while not stop.wait(PROGRESS_EVERY):
+            line = progress_line(time.monotonic())
+            if line:
+                sys.stderr.write(line + "\n")  # one write: never cut by another thread's line
+                sys.stderr.flush()
+    stop = threading.Event()
+    threading.Thread(target=beat, name="progress", daemon=True).start()
+    return stop
+
 
 DEFAULT_REPO = "symfony/symfony"
 REPO = DEFAULT_REPO  # overridden by scan.json "repo"
@@ -389,6 +453,7 @@ def gh(*argv, raw=False):
         err = r.stderr if not raw else r.stderr.decode(errors="replace")
         low = err.lower()
         if "secondary rate limit" in low or "abuse" in low:
+            print(f"secondary rate limit ({resource}): sleeping {60 * (attempt + 1)}s", file=sys.stderr, flush=True)
             time.sleep(60 * (attempt + 1))
             continue
         if "rate limit" in low:
@@ -401,6 +466,7 @@ def gh(*argv, raw=False):
             waited += wait
             continue
         if re.search(r"HTTP 5\d\d|\b50[234]\b", err):
+            print(f"GitHub server error ({resource}): trying again in {10 * (attempt + 1)}s", file=sys.stderr, flush=True)
             time.sleep(10 * (attempt + 1))
             continue
         raise RuntimeError(f"{' '.join(cmd)} failed: {err.strip()[:300]}")
@@ -620,7 +686,8 @@ def add_bases(args, runs):
     """Set the PR base of every pull_request run of `runs` (a list, returned). Each label is looked up once, the
     lookups `--jobs` at a time (ordered_map); cache/prs/ files as a sequential run writes them."""
     labels = list(dict.fromkeys(run_branch(r) for r in runs if r.get("event") == "pull_request"))
-    prs = dict(zip(labels, ordered_map(lambda label: pr_list(args, label), labels, getattr(args, "jobs", 1) or 1)))
+    prs = dict(zip(labels, with_progress_of("PR bases", len(labels), ordered_map(
+        lambda label: pr_list(args, label), labels, getattr(args, "jobs", 1) or 1))))
     for r in runs:
         if r.get("event") == "pull_request":
             r["base"] = pr_base(prs[run_branch(r)], r.get("created_at", ""))
@@ -772,7 +839,7 @@ def failed_jobs_graphql(runs, batch=50):
     the job lists off the REST quota (GraphQL has its own). A run missing from the result (no node_id, more than 100
     failed jobs, a query that failed) is listed over REST by the caller."""
     got, ids = {}, [r for r in runs if r.get("node_id")]
-    for i in range(0, len(ids), batch):
+    for i in with_progress("failed job lists", range(0, len(ids), batch)):
         argv = ["graphql", "-f", f"query={FAILED_JOBS_GQL}"]
         for r in ids[i:i + batch]:
             argv += ["-f", f"ids[]={r['node_id']}"]
@@ -818,7 +885,7 @@ def collect_reruns(args, window, ledger):
                 gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
                    "-f", f"event={event}", "-f", "status=success", "-f", f"created={week}",
                    "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
-                for week in week_slices(*window.split("..")))
+                for week in with_progress(f"list green runs, {wf} {event}, weeks", week_slices(*window.split(".."))))
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
             runs = add_bases(args, [r for r in runs if not args.branches or r["head_branch"] in args.branches])
             runs = [r for r in runs if not skip_run(args, r)]
@@ -866,8 +933,11 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
         return out
 
     window, ahead = [], max(2, 2 * args.jobs)
+    logs_got = failed = 0
+    st = RunStep("fetch the logs of runs", len(runs)).__enter__()
     try:
         for i, r in enumerate(runs):
+            st.done, st.note = i, f"{logs_got} logs, {failed} errors"
             while len(window) <= i + ahead and len(window) < len(runs):
                 window.append(pool.submit(plan, runs[len(window)]))
             got, errors, listed_err, retry = 0, 0, False, False
@@ -895,6 +965,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
                     save_job(args, r["id"], j["id"], j["name"], log, full=True)
                     got += 1
             window[i] = None  # free the logs
+            logs_got, failed = logs_got + got, failed + errors
             if retry or (skip_unlisted and listed_err):
                 if retry:
                     done(r, got, errors, retry=True)
@@ -902,6 +973,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
             save_run(args, r)  # last: marks the run as fetched
             done(r, got, errors)
     finally:
+        st.__exit__()
         pool.shutdown(wait=False, cancel_futures=True)
 
 
@@ -940,25 +1012,24 @@ def collect_all_runs(args):
     """Every completed run of the window, green ones included (no logs) -> allruns.jsonl.
     Listed 7 days at a time: the runs API returns at most 1000 results per query."""
     rows = load_allruns(args)
-    for week in week_slices(args.since, args.until):
-        for wf in args.workflows:
-            for event in args.events:
-                out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
-                         "-f", "status=completed", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
-                         "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
-                                 " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
-                                 " head_owner: .head_repository.owner.login} | tojson")
-                n = 0
-                for r in add_bases(args, [json.loads(x) for x in out.splitlines() if x.strip()]):
-                    if skip_run(args, r):
-                        continue
-                    r["branch"] = run_branch(r)
-                    r["workflow"] = os.path.basename(r["workflow"] or wf)
-                    rows[r["run_id"]] = {k: r.get(k) for k in ALLRUN_FIELDS}
-                    if r.get("base"):
-                        rows[r["run_id"]]["base"] = r["base"]
-                    n += 1
-                progress(args, f"all-runs {week} {wf} {event}: {n} runs")
+    slices = [(week, wf, event) for week in week_slices(args.since, args.until) for wf in args.workflows for event in args.events]
+    for week, wf, event in with_progress("list all runs, week and workflow", slices):
+        out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
+                 "-f", "status=completed", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
+                 "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
+                         " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
+                         " head_owner: .head_repository.owner.login} | tojson")
+        n = 0
+        for r in add_bases(args, [json.loads(x) for x in out.splitlines() if x.strip()]):
+            if skip_run(args, r):
+                continue
+            r["branch"] = run_branch(r)
+            r["workflow"] = os.path.basename(r["workflow"] or wf)
+            rows[r["run_id"]] = {k: r.get(k) for k in ALLRUN_FIELDS}
+            if r.get("base"):
+                rows[r["run_id"]]["base"] = r["base"]
+            n += 1
+        progress(args, f"all-runs {week} {wf} {event}: {n} runs")
     with open(p(args, "allruns.jsonl"), "w", encoding="utf-8") as f:
         for rid in sorted(rows):
             f.write(json.dumps(rows[rid], sort_keys=True) + "\n")
@@ -969,7 +1040,7 @@ def failed_runs(args, wf, event, window):
     """Failed runs of one workflow and event created in `window` (`since..until`), branch filters applied. Listed 7 days
     at a time: the runs API returns at most 1000 results per query and says nothing of the rest, hence the warning."""
     found = {}
-    for week in week_slices(*window.split("..")):
+    for week in with_progress(f"list failed runs, {wf} {event}, weeks", week_slices(*window.split(".."))):
         out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
                  "-f", f"event={event}", "-f", "status=failure", "-f", f"created={week}",
                  "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | tojson")
@@ -1600,7 +1671,7 @@ def cmd_parse(args):
         code_key = hashlib.sha1((parser_source_key(f.read()) + json.dumps(CFG, sort_keys=True)).encode()).hexdigest()
     out, cached_jobs, tails, reparsed = [], set(), set(), 0
     ledger = load_ledger(args)
-    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
+    for meta_path in with_progress("parse: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
         job = jload(meta_path)
         cached_jobs.add(job["id"])
         if job.get("truncated"):
@@ -2182,7 +2253,7 @@ def cmd_classify(args):
     sib_manual = (jload(os.path.join(sib, "manual.json"), {}) or {}) if sib else {}
     patterns = SUGGEST_REAL_PATTERNS + [tuple(x) for x in scan.get("suggest_real_patterns") or []]
     backlog = {}
-    for eid in sorted(groups):
+    for eid in with_progress("classify: entries", sorted(groups)):
         occ = groups[eid]
         m = manual.get(eid, {})
         merged = {}
@@ -2393,7 +2464,7 @@ def cmd_link(args):
     print(f"link: {len(todo)} entries to search, {skipped} skipped (no candidate file: candidate_min_branches; "
           f"--all-entries searches them)", file=sys.stderr)
     try:  # an interrupted link keeps the entries it finished (and the cache all its searches)
-        for key in todo:
+        for key in with_progress("link: entries", todo):
             links = {}
             terms = search_terms(backlog[key])[:1 if args.quick else 2]
             for term in terms:
@@ -2574,7 +2645,7 @@ def cmd_extract(args):
     cached log is kept unless --refresh; an older one is rebuilt and rewritten only when its bytes change. The content
     depends on the log alone, so a rebuild gives the same bytes."""
     n = kept = 0
-    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
+    for meta_path in with_progress("extract: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
         job = jload(meta_path)
         dest = p(args, EXTRACT_DIR, f"{job['id']}.txt")
         if not log_file(args, job["id"]):
@@ -2655,7 +2726,7 @@ def archive_logs(args, month, dest_dir):
     import tarfile
     dest_dir = archive_dest(month, dest_dir)
     months, cached = run_months(args), {}
-    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
+    for meta_path in with_progress("archive: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
         job = jload(meta_path)
         rid = job.get("run_id")
         if not log_file(args, job["id"]) or months.get(rid, (jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {})
@@ -2676,7 +2747,7 @@ def archive_logs(args, month, dest_dir):
     fd, tmp = tempfile.mkstemp(dir=dest_dir, suffix=".tmp")
     try:
         with open(fd, "wb") as raw, lzma.open(raw, "wb", preset=6) as xz, tarfile.open(fileobj=xz, mode="w") as tar:
-            for name, data in sorted(members.items(), key=lambda kv: order(kv[0])):
+            for name, data in with_progress("archive: files compressed", sorted(members.items(), key=lambda kv: order(kv[0]))):
                 info = tarfile.TarInfo(name)
                 info.size, info.mtime, info.mode = len(data), 0, 0o644
                 tar.addfile(info, io.BytesIO(data))
@@ -2782,7 +2853,8 @@ def cmd_resolve(args):
         return row, text, tail, reused
 
     rows, nreused = [], 0
-    for row, text, tail, reused in ordered_map(attempt, todo, args.parallel):  # written in job order, as sequential
+    for row, text, tail, reused in with_progress_of(
+            "resolve: jobs", len(todo), ordered_map(attempt, todo, args.parallel)):  # written in job order, as sequential
         nreused += reused
         if text is not None and not reused:  # longest log wins; `all` re-attributes
             save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text,
@@ -3057,7 +3129,7 @@ def cmd_backfill(args):
     branches = sorted({o["branch"] for e in backlog.values() for o in e["occurrences"]} | set(args.branches),
                       key=lambda b: (branch_version(b), b))
     found = {}
-    for eid in sorted(backlog):
+    for eid in with_progress("backfill: entries", sorted(backlog)):
         e = backlog[eid]
         if (e.get("fixed_by") or {}).get("commits") and not args.refresh:
             continue
@@ -3432,7 +3504,7 @@ def cmd_candidates(args):
     items, noise, min_br = candidate_items(args, backlog, scan)
     items = [x for x in items if (x[0], x[2]) not in noise]
     fnames, shared = candidate_fnames(items)
-    for eid, e, scope, occ, meth in items:
+    for eid, e, scope, occ, meth in with_progress("candidates: files", items):
         fname = fnames[(eid, scope)]
         written.add(fname)
         cls = e.get("classification_override") or e["classification"]
@@ -3759,7 +3831,8 @@ def cmd_pages(args, here=None):
         sys.exit(f"pages: the scan directories differ from the commit: commit or set aside these files first\n{status}")
     prs = pull_requests(os.path.join(here, "pull-requests.json"))
     pipe = []
-    for d in dirs:
+    for d in with_progress("pages: scan directories", dirs):
+        _ACTIVE_STEPS[-1].note = os.path.basename(d)
         a = argparse.Namespace(dir=d, repo=None, kb=None, keep_inputs=True)
         load_repo_config(a)
         cmd_classify(a)
@@ -3920,7 +3993,8 @@ def cmd_scan(args):
              ("collect --reruns", cmd_collect, {"since": overlap, "until": args.until, "reruns": True})]
     for label, fn, extra in steps:
         print(f"scan: {label} {extra['since']}..{extra['until']}", file=sys.stderr)
-        fn(argparse.Namespace(**{**base, **extra}))
+        with RunStep(f"scan: {label}"):
+            fn(argparse.Namespace(**{**base, **extra}))
     if not scan.get("since"):
         set_scan_value(scan_path, "since", start)
     set_scan_value(scan_path, "until", max(args.until, scan.get("until") or ""))
@@ -3932,7 +4006,8 @@ def cmd_scan(args):
     for label, fn, ns in (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
                           ("link --quick", cmd_link, link), ("all", cmd_all, plain)):
         print(f"scan: {label}", file=sys.stderr)
-        fn(argparse.Namespace(**ns))
+        with RunStep(f"scan: {label}"):
+            fn(argparse.Namespace(**ns))
     if args.extract:
         print("scan: extract", file=sys.stderr)
         cmd_extract(argparse.Namespace(**{**plain, "refresh": False}))
@@ -4165,7 +4240,7 @@ def api_failed_runs(scan, since, until):
     1000 results per query); `branch` as run_branch labels it, `base` None (api_bases sets the ones needed)."""
     out = {}
     for wf in scan.get("workflows") or []:
-        for week in week_slices(since, until):
+        for week in with_progress(f"list failed runs, {wf}, weeks", week_slices(since, until)):
             for event in scan.get("events") or ["push"]:
                 got = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
                          "-f", "status=failure", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
@@ -4389,6 +4464,7 @@ def cmd_selftest(args):
     logs, read against its state directories."""
     here = os.path.dirname(os.path.abspath(__file__))
     cases, failed = {}, []
+    st = RunStep("selftest: checks").__enter__()  # to the end of the process
     for sub_ in ("selftest", "selftest-analysis"):
         base = os.path.join(here, sub_)
         own = jload(os.path.join(base, "cases.json"), {}) or {}
@@ -4529,16 +4605,19 @@ def cmd_selftest(args):
         day_class([(1, "7.4", "2026-11-10T00:30:00Z", "2026-11-10"), (3, "7.4", "2026-11-11T23:30:00Z", "2026-11-11")]),
         "unknown")
     cases = dict(cases, fix_check_date=None)
+    st.done = len(cases)
     bad = {k: got for k, (got, exp) in fix_cases.items() if got != exp}
     if bad:
         failed.append("fix_check_date")
         print(f"FAIL fix_check_date: {bad}", file=sys.stderr)
     cases = dict(cases, mass_failure=None)
+    st.done = len(cases)
     bad = {k: got[0] for k, (got, exp) in mass_cases.items() if got[0] != exp}
     if bad:
         failed.append("mass_failure")
         print(f"FAIL mass_failure: {bad}", file=sys.stderr)
     cases = dict(cases, recurrence_branches=None)
+    st.done = len(cases)
     bad = {k: got[0] for k, (got, exp) in rec_cases.items() if got[0] != exp}
     if bad:
         failed.append("recurrence_branches")
@@ -4615,6 +4694,7 @@ def cmd_selftest(args):
         strict_left = rebuild_diff(fx, from_cache=True)
     strict_want = [(11, "A::t"), (81, "UNATTRIBUTED Unit (8.4)"), (91, "D::t")]
     cases = dict(cases, parse_strict=None)
+    st.done = len(cases)
     if strict_recs != strict_want or strict_left:
         failed.append("parse_strict")
         print(f"FAIL parse_strict: expected {strict_want} and nothing left, got {strict_recs} and {strict_left}",
@@ -4622,6 +4702,7 @@ def cmd_selftest(args):
     fc_want = ["failures.jsonl committed only: job 81 INFRA npm install -g some-cli#",
                "failures.jsonl rebuilt only: job 81 UNATTRIBUTED Unit (8.4)#"]
     cases = dict(cases, rebuild_check_from_cache=None)
+    st.done = len(cases)
     fc_rows = ["runs.jsonl committed only: run 8", "runs.jsonl committed only: run 999", "runs.jsonl rebuilt only: run 8"]
     if (fc_same or fc_row != fc_rows or fc_plain
             or [w for w in fc_want if not any(l.startswith(w) for l in fc_lost)]
@@ -4685,6 +4766,7 @@ def cmd_selftest(args):
         put([written[0], written[3], {"job_id": 21, "run_id": 9, "job": "Unit (8.4)"}])
         lay["a job of a run that runs.jsonl lacks stops the load"] = stops(load_failures)
     cases = dict(cases, failures_layout=None)
+    st.done = len(cases)
     if not all(lay.values()):
         failed.append("failures_layout")
         print(f"FAIL failures_layout: {[k for k, v in lay.items() if not v]}", file=sys.stderr)
@@ -4737,6 +4819,7 @@ def cmd_selftest(args):
         print(f"FAIL rebuild_check_read_only: manual.json kept {rc_kept}, STAMP left stale {rc_stale}, "
               f"manual.json read {rc_used}, next reader saves {rc_saved}", file=sys.stderr)
     cases = dict(cases, rebuild_check_read_only=None)
+    st.done = len(cases)
     # candidates: candidates.json and others.json split the backlog (the board concatenates them). One fixer target
     # (A, flaky on a maintained branch); every other entry leaves by a different filter of the candidate list.
     with tempfile.TemporaryDirectory() as fx:
@@ -4771,6 +4854,7 @@ def cmd_selftest(args):
               "others.json": {"B::t": "others/realsig", "C::t": "others/fixed", "D::t": "todo/unknown", "E::t": "todo/unknown",
                               "INFRA x": "todo/ci", "UNATTRIBUTED Unit (8.4)": "others/unattributed"}}
     cases = dict(cases, candidates_group=None)
+    st.done = len(cases)
     if split_g != want_g:
         failed.append("candidates_group")
         print(f"FAIL candidates_group: expected {want_g}, got {split_g}", file=sys.stderr)
@@ -4789,6 +4873,7 @@ def cmd_selftest(args):
                                        "UNATTRIBUTED Unit (8.4)": ""},
     }
     cases = dict(cases, groups_file=None)
+    st.done = len(cases)
     if not all(groups_file.values()):
         failed.append("groups_file")
         print(f"FAIL groups_file: {[k for k, v in groups_file.items() if not v]}; got {split_groups}", file=sys.stderr)
@@ -4856,6 +4941,7 @@ def cmd_selftest(args):
         "crash with a cause: ci card": (be("triaged", kind="fatal", cls="flaky", cause="dst"), "ci/"),
     }
     cases = dict(cases, board_group=None)
+    st.done = len(cases)
     cs, gskip, gcut = {"dst": {"board": ""}, "pinned": {"board": "fix-9"}}, ("chore/skip",), "2026-09-01"
     got_g = {k: "/".join(board_group(e, cs, gskip, gcut)) for k, (e, exp) in group_cases.items()}
     bad = {k: got_g[k] for k, (e, exp) in group_cases.items() if got_g[k] != exp}
@@ -4876,6 +4962,7 @@ def cmd_selftest(args):
         failed.append("board_group")
         print(f"FAIL board_group: {bad}", file=sys.stderr)
     cases = dict(cases, candidates_split=None)
+    st.done = len(cases)
     if (len(split_bl) != 7 or [i.split("#")[0] for i in split_c] != ["A::t"] or len(split_o) != len(set(split_o))
             or set(split_c) & set(split_o) or set(split_c) | set(split_o) != split_bl):
         failed.append("candidates_split")
@@ -5076,6 +5163,7 @@ def cmd_selftest(args):
         "no prompt on the board": by.get("y", {}).get("prompt") == "",
     }
     cases = dict(cases, cause_groups=None)
+    st.done = len(cases)
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
@@ -5127,6 +5215,7 @@ def cmd_selftest(args):
     leftover = classify("A::t", "test", [dict(mo("s1", 1, (0, 0)), excerpt="Failed asserting that two arrays are identical")])
     ci_cards["classify files leftover state as flaky, never state-leak"] = leftover == ("flaky", "ordering / leftover state")
     cases = dict(cases, ci_cards=None)
+    st.done = len(cases)
     if not all(ci_cards.values()):
         failed.append("ci_cards")
         print(f"FAIL ci_cards: {[k for k, v in ci_cards.items() if not v]}; got {ccg}", file=sys.stderr)
@@ -5163,6 +5252,7 @@ def cmd_selftest(args):
         "missing files name the dir and the all command": "three" in bm_missing and " all`" in bm_missing,
     }
     cases = dict(cases, board_files=None)
+    st.done = len(cases)
     if not all(board_files.values()):
         failed.append("board_files")
         print(f"FAIL board_files: {[k for k, v in board_files.items() if not v]}", file=sys.stderr)
@@ -5219,6 +5309,7 @@ def cmd_selftest(args):
                                                              == ("fix-proposed", "flaky", "c1"),
     }
     cases = dict(cases, inherit_decisions=None)
+    st.done = len(cases)
     if not all(inherit.values()):
         failed.append("inherit_decisions")
         print(f"FAIL inherit_decisions: {[k for k, v in inherit.items() if not v]}", file=sys.stderr)
@@ -5252,6 +5343,7 @@ def cmd_selftest(args):
                                                                 == [("symfony/fix-1", 9, ["symfony", "pr"])],
     }
     cases = dict(cases, merge_across_dirs=None)
+    st.done = len(cases)
     if not all(merge.values()):
         failed.append("merge_across_dirs")
         print(f"FAIL merge_across_dirs: {[k for k, v in merge.items() if not v]}; got {mg}", file=sys.stderr)
@@ -5285,6 +5377,7 @@ def cmd_selftest(args):
         failed.append("pattern_rows")
         print(f"FAIL pattern_rows: got {layouts}, {method_rows} method rows", file=sys.stderr)
     cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None, pattern_rows=None)
+    st.done = len(cases)
     r = subprocess.run(["git", "-C", here, "ls-files"], capture_output=True, text=True)
     tracked = [f for f in r.stdout.splitlines() if re.search(r"(^|/)(out/|backlog\.json$|BACKLOG\.md$|candidates/)", f)]
     if tracked:
@@ -5296,6 +5389,7 @@ def cmd_selftest(args):
     apply_parser_config({})
     want = [(51, "C::t"), (61, "UNATTRIBUTED Unit (8.4)"), (71, "D::t")]
     cases = dict(cases, rebuild_check=None, parse_carry_over=None)
+    st.done = len(cases)
     if carried != want:
         failed.append("parse_carry_over")
         print(f"FAIL parse_carry_over: expected {want}, got {carried}", file=sys.stderr)
@@ -5310,6 +5404,7 @@ def cmd_selftest(args):
     exp = ["X--testOne--s1.md", "X--ATest--testTwo--s1.md"]
     got = [names[(k, "")] for k, *_ in it]
     cases = dict(cases, candidate_fnames=None)
+    st.done = len(cases)
     if got[:2] != exp or len(set(got)) != 4 or not got[2].startswith("X--BTest--testTwo--s1--") or len(shared) != 3:
         failed.append("candidate_fnames")
         print(f"FAIL candidate_fnames: got {got}, shared {sorted(shared)}", file=sys.stderr)
@@ -5322,6 +5417,7 @@ def cmd_selftest(args):
            it_("g", "FATAL boom", "s", ["x:p"]), it_("h", "N\\ETest::t1", "s", ["3.x"])]
     got = sorted(k[0] for k in single_branch_noise(its, {9}, 2, re.compile(DEFAULT_MAINTAINED)))
     cases = dict(cases, single_branch_noise=None)
+    st.done = len(cases)
     if got != ["a", "b", "g"] or single_branch_noise(its, {9}, 0):
         failed.append("single_branch_noise")
         print(f"FAIL single_branch_noise: expected ['a', 'b', 'g'], got {got}", file=sys.stderr)
@@ -5440,10 +5536,12 @@ def cmd_selftest(args):
     }
     urls = {"https://h.example/log?sig=secret": "h.example", "http://[::1?sig=secret": "?", "http://[::1]:80/x": "::1"}
     cases = dict(cases, scrub=None)
+    st.done = len(cases)
     if {u: scrub(f"a {u} b") for u in urls} != {u: f"a {h} b" for u, h in urls.items()}:
         failed.append("scrub")
         print(f"FAIL scrub: {[scrub(u) for u in urls]}", file=sys.stderr)
     cases = dict(cases, link_pacing=None, link_search=None)
+    st.done = len(cases)
     if not all(pace.values()):
         failed.append("link_pacing")
         print(f"FAIL link_pacing: {[k for k, v in pace.items() if not v]}", file=sys.stderr)
@@ -5518,6 +5616,7 @@ def cmd_selftest(args):
     finally:
         globals().update(gh=real_gh, save_job=real_save_job, save_run=real_save_run)
     cases = dict(cases, collect_parallel=None)
+    st.done = len(cases)
     if not all(col.values()):
         failed.append("collect_parallel")
         print(f"FAIL collect_parallel: {[k for k, v in col.items() if not v]}; order {order}", file=sys.stderr)
@@ -5652,6 +5751,7 @@ def cmd_selftest(args):
         subprocess.run, time.sleep = real_run, real_sleep
         globals()["_GH_ESCAPE_FLAG"] = real_flag
     cases = dict(cases, collect_zip=None)
+    st.done = len(cases)
     if not all(zc.values()):
         failed.append("collect_zip")
         print(f"FAIL collect_zip: {[k for k, v in zc.items() if not v]}; calls {calls}", file=sys.stderr)
@@ -5726,6 +5826,7 @@ def cmd_selftest(args):
         "--refetch downloads them all again": refetch == (6, first),
     }
     cases = dict(cases, resolve_parallel=None)
+    st.done = len(cases)
     if not all(rsv.values()):
         failed.append("resolve_parallel")
         print(f"FAIL resolve_parallel: {[k for k, v in rsv.items() if not v]}; saved {res[4][3]}, peaks {peaks}", file=sys.stderr)
@@ -5793,6 +5894,7 @@ def cmd_selftest(args):
             and prb[1][0][11] == "1.4" and prb[1][0][-1] is None,
     }
     cases = dict(cases, collect_pr_base=None)
+    st.done = len(cases)
     if not all(pb.values()):
         failed.append("collect_pr_base")
         print(f"FAIL collect_pr_base: {[k for k, v in pb.items() if not v]}; {prb[1][0][:6]} {prb[4][2]}", file=sys.stderr)
@@ -5826,6 +5928,7 @@ def cmd_selftest(args):
                        for w in ("PARSERS['phpunit'] = PARSERS['infra']", "INFRA_KEYS = []")},
     }
     cases = dict(cases, parse_cache_key=None)
+    st.done = len(cases)
     if not all(pk.values()):
         failed.append("parse_cache_key")
         print(f"FAIL parse_cache_key: {[k for k, v in pk.items() if not v]}", file=sys.stderr)
@@ -5862,6 +5965,7 @@ def cmd_selftest(args):
             == [("infra", "INFRA phpunit"), ("infra", "INFRA timeout")],
     }
     cases = dict(cases, parse_prefilter=None)
+    st.done = len(cases)
     if not all(pf.values()):
         failed.append("parse_prefilter")
         print(f"FAIL parse_prefilter: {[k for k, v in pf.items() if not v]}; calls {calls}, kinds {[r['kind'] for r in got]},"
@@ -5918,6 +6022,7 @@ def cmd_selftest(args):
     rc["grep_stream equals grep_lines on the whole text"] = all(
         grep_stream(iter(t.splitlines()), n) == grep_whole(t, n) for t in texts for n in (3, 40))
     cases = dict(cases, resolve_cache=None)
+    st.done = len(cases)
     if not all(rc.values()):
         failed.append("resolve_cache")
         print(f"FAIL resolve_cache: {[k for k, v in rc.items() if not v]}; calls {[r[0] for r in runs]}", file=sys.stderr)
@@ -5969,6 +6074,7 @@ def cmd_selftest(args):
     inc["a component line seen again still sets it (memoized lines)"] = track_components(
         ["Testing src/A", "x", "Testing src/B", "x", "Testing src/A", "x"]) == ["src/A"] * 2 + ["src/B"] * 2 + ["src/A"] * 2
     cases = dict(cases, incremental_parse=None)
+    st.done = len(cases)
     if not all(inc.values()):
         failed.append("incremental_parse")
         print(f"FAIL incremental_parse: {[k for k, v in inc.items() if not v]}", file=sys.stderr)
@@ -6202,6 +6308,7 @@ def cmd_selftest(args):
         "(agree: every difference is expected)" in got[0]
         and "API only, created after the last run allruns.jsonl lists: 1 (9)" in got[-1])
     cases = dict(cases, scan_report=None)
+    st.done = len(cases)
     if not all(rep.values()):
         failed.append("scan_report")
         print(f"FAIL scan_report: {[k for k, v in rep.items() if not v]}\n{text}", file=sys.stderr)
@@ -6322,17 +6429,19 @@ def cmd_selftest(args):
             except SystemExit:
                 xt["archive: a month that is not YYYY-MM is refused"] = True
     cases = dict(cases, extract_archive=None)
+    st.done = len(cases)
     if not all(xt.values()):
         failed.append("extract_archive")
         print(f"FAIL extract_archive: {[k for k, v in xt.items() if not v]}\n{ext}", file=sys.stderr)
     cases = dict(cases, scan_command=None)
+    st.done = len(cases)
     if not all(sc.values()):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
-                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), pages=selftest_pages(),
+                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
                    broken_runs=selftest_broken_runs(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
@@ -6692,6 +6801,44 @@ def selftest_method_paths():
         print(f"selftest method_paths: no tracked KNOWLEDGE.md, so this is the method repository, and "
               f"{len(outside)} tracked files are not in METHOD-PATHS: {outside[:10]}", file=sys.stderr)
     c["method repository: every tracked file is in METHOD-PATHS"] = not outside
+    return c
+
+
+def selftest_progress():
+    """Progress lines: threshold, counts, nesting, and what --quiet and stdout hold: {check: passed}."""
+    global PROGRESS_EVERY, _ACTIVE_STEPS
+    c, every, active = {}, PROGRESS_EVERY, _ACTIVE_STEPS
+    try:
+        _ACTIVE_STEPS = []
+        c["nothing runs: no line"] = progress_line(1e9) is None
+        with RunStep("scan: x") as top:
+            top.start = 100.0
+            items = with_progress("jobs", "abc")
+            next(items), next(items)
+            _ACTIVE_STEPS[1].start, _ACTIVE_STEPS[1].note = 105.0, "2 errors"
+            c["under the threshold: no line"] = progress_line(100 + every / 2) is None
+            c["steps nested, counted, timed"] = progress_line(120.0) == "... scan: x, 20 s > jobs 1/3 (2 errors), 15 s"
+            c["the items are unchanged"] = list(items) == ["c"] and list(with_progress_of("r", 2, iter([1, 2]))) == [1, 2]
+            c["a finished step leaves"] = [x.label for x in _ACTIVE_STEPS] == ["scan: x"]
+        try:
+            with RunStep("fails"):
+                raise ValueError
+        except ValueError:
+            c["a failed step leaves"] = _ACTIVE_STEPS == []
+    finally:
+        PROGRESS_EVERY, _ACTIVE_STEPS = every, active
+    # the real command line: a slow command, with and without --quiet, before or after the command name
+    code = ("import sys, time; sys.path.insert(0, sys.argv.pop(1)); import flaky_scan as f; f.PROGRESS_EVERY = 0.05\n"
+            "def slow(args):\n    with f.RunStep('slow', 2):\n        time.sleep(0.6)\n    print('{}')\n"
+            "f.cmd_pages = slow; f.main()")
+    def run(*argv):
+        return subprocess.Popen([sys.executable, "-B", "-c", code, os.path.dirname(os.path.abspath(__file__)), *argv],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    loud, before, after = [x.communicate() for x in (run("pages", "--out", "x"), run("--quiet", "pages", "--out", "x"),
+                                                     run("pages", "--out", "x", "--quiet"))]
+    c["progress on stderr by default"] = "... slow 0/2" in loud[1]
+    c["stdout holds the result only"] = loud[0] == before[0] == after[0] == "{}\n"
+    c["--quiet, before or after the command: no line"] = before[1] == after[1] == ""
     return c
 
 
@@ -7242,7 +7389,16 @@ def main():
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
     al.add_argument("--full", action="store_true", help="parse: re-read every cached log (ignore cache/parse/)")
 
+    for x in (ap, *sub.choices.values()):  # before or after the command
+        x.add_argument("--quiet", action="store_true", default=False if x is ap else argparse.SUPPRESS,
+                       help=f"no progress lines (stderr, every {PROGRESS_EVERY} s once a command has run that long); "
+                            "results, warnings and rate-limit waits stay")
+
     args = ap.parse_args()
+    if not args.quiet:
+        progress_heartbeat()
+    if args.cmd in ("scan-report", "rebuild-check"):
+        RunStep(args.cmd).__enter__()  # to the end of the process
     if args.cmd == "selftest":
         return cmd_selftest(args)
     if args.cmd == "pages":
