@@ -52,12 +52,13 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `livewire` | livewire/livewire | `4.x` | `livewire-fork` | `lw-NN` | `livewire` |
 | `guzzle` | guzzle/guzzle | `8.6` | `guzzle-fork` | `gz-NN` | `guzzle` |
 | `phpspreadsheet` | PHPOffice/PhpSpreadsheet | `master` | `PhpSpreadsheet-fork` | `ps-NN` | `phpspreadsheet` |
+| `phpmyadmin` | phpmyadmin/phpmyadmin | `QA_5_2` | `phpmyadmin-fork` (not created yet, 2026-12-22) | `pma-NN` | `phpmyadmin` |
 | `composer` (single fixes) | composer/composer | `main` | `composer-fork` | `cmp-NN` | `composer` |
 | `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | none |
 
 - Outside symfony, a record carries `repo` and `fork_repo` (`clfer/<fork>`).
 - `pr/` and `ai/` belong to the symfony coordinator (user decision 2026-12-03). `pipe` for symfony/symfony sums `symfony` and `pr`. `flaky-scan/symfony/cache/` holds the old root cache.
-- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `codeigniter4`, `phpmyadmin`, `predis`, `google-cloud-php`, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoffs not yet taken: `cakephp`, `owncloud`.
+- Scanned without a stack yet: `flaky-scan/psalm/` (vimeo/psalm); since the first checks of 2026-12-19, `codeigniter4`, `predis`, `google-cloud-php`, `phpstan-src` and `aws-sdk-php` (window and limits: `note` in each `scan.json`). Handoffs not yet taken: `cakephp`, `owncloud`.
 - The symfony fork was named `clfer/symfony` until 2026-11-27: "clfer/symfony" in older text means it.
 - Each checklist is written and verified by its stack's coordinator (the cmp fixer for composer), every rule with a source.
 

@@ -2832,9 +2832,12 @@
   "links_searched": "2026-12-19"
  },
  "UNATTRIBUTED Selenium (Database/Procedures)#40b9188f": {
+  "board": "pma-01",
   "cause": "selenium-procedures-not-interactable",
   "classification_override": "flaky",
-  "status": "triaged"
+  "notes": "2026-12-22: All 33 click failures are in getSqlMode(), not in the routine dialog; repro/procedures-extra-options/",
+  "owner": "pma-01-fixer",
+  "status": "fix-proposed"
  },
  "UNATTRIBUTED Selenium (Table/Structure)#40b9188f": {
   "cause": "selenium-change-column-stale",
