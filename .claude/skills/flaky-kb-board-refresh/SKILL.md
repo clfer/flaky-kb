@@ -52,7 +52,7 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    | `state` `none` otherwise (no PR yet) | nothing |
    | `state` `unknown` (API and search both failed) | nothing; list the id under `checks unknown` |
 
-   A draft by the author (not by a maintainer): when `KNOWLEDGE.md` key **PR text** says our PRs open as drafts, write the stage and summary it gives for one; otherwise write no stage and report it.
+   A draft by the author (not by a maintainer): when `KNOWLEDGE.md` key **PR text** says our PRs open as drafts, write the stage and summary it gives for one; otherwise write no stage and list the id under `author draft`.
    **Judge only from `new`** (activity after the record's `pr_checked_at`, oldest first, comment text included); never re-judge older activity, which the current `summary` already covers. In `new`:
    - a review `CHANGES_REQUESTED` → `stage: requested-change`;
    - a human comment that asks for a change or a decision from us → `stage: commented-action`;
@@ -69,7 +69,7 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    - `fork` set and `status` not `tracked`, `partial` or `no` (a stack the user closed keeps its fork);
    - `stack` set, and a handover of that stack is newer than the repo's `updated_at` by more than 2 days (its `detail` probably lags).
    Never write these documents (PROTOCOL.md section 0, "One board, one owner per field"): name them in the reply; the owner fixes them.
-8. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>` and `review page unread: <ids>` if any, then `to close: <ids>` for records that just became `merged` or `rejected` (a session must close them: PROTOCOL.md section 1, Fixer protocol step 8), then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
+8. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>`, `review page unread: <ids>` and `author draft: <ids>` if any, then `to close: <ids>` for records that just became `merged` or `rejected` (a session must close them: PROTOCOL.md section 1, Fixer protocol step 8), then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
 
 ## Don't
 - Push, comment, review, approve or merge on GitHub.
