@@ -20,6 +20,7 @@ extract [--refresh]  ──► extracts/<job>.txt            the failure output 
 rebuild-check        ──► stdout                        is out/backlog.json what the committed inputs alone give?
   --from-cache                                         also: are failures.jsonl and runs.jsonl what today's parser gives from the cached logs?
 board-files          ──► out/board/{candidates,others,groups}.json   the Candidates tab files of every state dir, merged (no --dir)
+pages                ──► <out>/index.html, data/*.json   the public Candidates site, from the committed scans (no --dir; `board/README.md` section 3)
 board-ops plan       ──► out/board-ops/batch-NN.json   db_write calls that publish out/board/ to the board's database (no --dir)
 board-ops finish     ──► out/board-ops/final-NN.json   the last calls: index documents, build done, lock released
 all [--repo] = parse + classify + report + candidates
@@ -304,7 +305,7 @@ A watch is an entry with status `triaged`, class `unknown` and no board record. 
 
 This table is the matching order. `board/index.html` shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, On the board (`board`), Others; only To fix is open by default (`PROTOCOL.md` section 0, "Candidates tab").
 
-A board page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and against `board/index.html`, and an analysis's own board page keeps its list in step with it by hand. On `board/index.html`, a record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen; an analysis's own board page copies that pattern. `board/index.html` also files three pairs of rows written before 2026-12-15 (`triaged/ci`, `others/cisig`, `others/premature`) under `todo/ci`.
+A board page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and against `board/index.html` and `board/pages/index.html`, and an analysis's own board page keeps its list in step with it by hand. On `board/index.html`, a record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen; an analysis's own board page copies that pattern. `board/index.html` also files three pairs of rows written before 2026-12-15 (`triaged/ci`, `others/cisig`, `others/premature`) under `todo/ci`.
 
 ## Causes
 A cause groups the entries one mechanism explains, so one fix covers them all and the fixer gate counts their failures together. It holds one type of entry only: flaky entries, state-leak entries (a state-leak card), or CI entries (a CI environment card, fixed outside the tests).

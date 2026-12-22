@@ -21,6 +21,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   annotate     manual fields -> manual.json (+ out/backlog.json)
   seen         "run already classified? / error already seen? / already fixed?" lookups
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
+  pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
   all          parse + classify + report + candidates
   rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
                  --from-cache: failures.jsonl and runs.jsonl == what today's parser gives from the cached logs?
@@ -272,7 +273,10 @@ def write_stamp(args):
 
 def ensure_out(args, keep_inputs=False):
     """Re-classify when out/backlog.json is missing or older than the inputs (STAMP differs).
-    keep_inputs: classify without saving manual.json or the STAMP (rebuild-check reads the state dir only)."""
+    keep_inputs: classify without saving manual.json or the STAMP (rebuild-check reads the state dir only).
+    args.classified: the caller has just classified this directory that way (`pages`), nothing to check."""
+    if getattr(args, "classified", False):
+        return
     try:
         with open(outp(args, "STAMP"), encoding="utf-8") as f:
             fresh = f.read().strip() == inputs_hash(args) and os.path.exists(outp(args, "backlog.json"))
@@ -3585,10 +3589,10 @@ def state_dirs():
                   if os.path.basename(os.path.dirname(x)) != "selftest")
 
 
-def build_provenance(dirs):
+def build_provenance(dirs, here=None):
     """(commit, dirty) of the scanned state dirs: HEAD of the script's repository, and "true" when a tracked or
     untracked file under the dirs differs from it ("unknown" when git cannot tell, e.g. a dir outside the repo)."""
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = here or os.path.dirname(os.path.abspath(__file__))
     def git(*a):
         r = subprocess.run(["git", "-C", here, *a], capture_output=True, text=True)
         return r.stdout if r.returncode == 0 else None
@@ -3677,6 +3681,12 @@ def merge_across_dirs(files, order, sources):
 BOARD_DROPPED = ("branches", "file", "cause", "kind")  # no reader of the board files uses them (branch_count stays)
 
 
+def board_row(r):
+    """A row without the fields no reader uses, `branches` kept as its length `branch_count`."""
+    return {**{k: v for k, v in r.items() if k not in BOARD_DROPPED},
+            **({"branch_count": len(r["branches"])} if "branches" in r else {})}
+
+
 def board_row_ids(merged):
     """The board files' rows as the database documents take them: the fields no reader uses dropped, `branches` kept
     as its length `branch_count` (the distinct branches of the failures, on a row and on a card), a card's `id`
@@ -3688,8 +3698,7 @@ def board_row_ids(merged):
     for n in BOARD_FILES:
         rows = []
         for r in merged[n]:
-            r = {**{k: v for k, v in r.items() if k not in BOARD_DROPPED},
-                 **({"branch_count": len(r["branches"])} if "branches" in r else {})}
+            r = board_row(r)
             if n == "groups.json":
                 r["card_id"] = r.pop("id")
                 key = r["card_id"]
@@ -3710,17 +3719,11 @@ def board_row_hash(r):
                                    separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
 
 
-def cmd_board_files(args):
-    """The board's Candidates tab files for several state directories: out/candidates/{candidates,others,groups}.json
-    of each, merged into one set in --out, each as {"meta", "rows"} (write_dataset). Each record and card gets `dir`
-    (the directory's name) and each card's `card_id` is `<dir>/<id>`; records keep their `repo`; copies of one
-    signature in several dirs of a repo become one record, and their cards one card (merge_across_dirs); every row gets
-    `_id` and `_h` (board_row_ids). Others of subgroup
-    others/realsig are not written as rows: others.json's meta counts them per dir and repo. Directories in the order
-    given, records in their file order."""
-    dirs = args.dirs or state_dirs()
-    merged = {n: [] for n in BOARD_FILES}
-    realsig = {}
+def board_merge(dirs):
+    """The out/candidates files of the state dirs, merged into one set (merge_across_dirs), and the others/realsig
+    records apart, as each dir lists them (not merged): ({file name: rows}, [real bug records]). Each record and card
+    gets `dir`, the directory's name; a card's `id` becomes `<dir>/<id>`."""
+    merged, real = {n: [] for n in BOARD_FILES}, []
     for d in dirs:
         name = os.path.basename(os.path.normpath(d))
         src = os.path.join(d, "out", "candidates")
@@ -3730,16 +3733,39 @@ def cmd_board_files(args):
                      f"`python3 flaky_scan.py --dir {d} all` first")
         for n in BOARD_FILES:
             for r in jload(os.path.join(src, n), []) or []:
-                if n == "others.json" and r.get("group") == ["others", "realsig"]:
-                    realsig[(name, r.get("repo") or "")] = realsig.get((name, r.get("repo") or ""), 0) + 1
-                    continue
                 r = dict(r, dir=name)
+                if n == "others.json" and r.get("group") == ["others", "realsig"]:
+                    real.append(r)
+                    continue
                 if n == "groups.json":
                     r["id"] = f"{name}/{r['id']}"
                 merged[n].append(r)
     names = [os.path.basename(os.path.normpath(d)) for d in dirs]
     sources = {(jload(os.path.join(d, "scan.json"), {}) or {}).get("inherit_decisions_from") or "" for d in dirs} - {""}
-    merged = board_row_ids(merge_across_dirs(merged, names, sources))
+    return merge_across_dirs(merged, names, sources), real
+
+
+def realsig_counts(rows):
+    """{(dir, repo): number of real bug records}, dirs in the order of the rows."""
+    n = {}
+    for r in rows:
+        k = (r["dir"], r.get("repo") or "")
+        n[k] = n.get(k, 0) + 1
+    return n
+
+
+def cmd_board_files(args):
+    """The board's Candidates tab files for several state directories: out/candidates/{candidates,others,groups}.json
+    of each, merged into one set in --out, each as {"meta", "rows"} (write_dataset). Each record and card gets `dir`
+    (the directory's name) and each card's `card_id` is `<dir>/<id>`; records keep their `repo`; copies of one
+    signature in several dirs of a repo become one record, and their cards one card (merge_across_dirs); every row gets
+    `_id` and `_h` (board_row_ids). Others of subgroup
+    others/realsig are not written as rows: others.json's meta counts them per dir and repo. Directories in the order
+    given, records in their file order."""
+    dirs = args.dirs or state_dirs()
+    merged, real_rows = board_merge(dirs)
+    realsig = realsig_counts(real_rows)
+    merged = board_row_ids(merged)
     commit, dirty = build_provenance(dirs)
     r = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "symbolic-ref", "--short", "-q", "HEAD"],
                        capture_output=True, text=True)
@@ -3759,6 +3785,103 @@ def cmd_board_files(args):
         print(f"{os.path.join(out, n)}: {len(merged[n])} records"
               + (f", {sum(realsig.values())} others/realsig entries counted in meta" if n == "others.json" else ""),
               file=sys.stderr)
+
+
+PR_REF = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$")  # owner/repo#123
+# What the public site never holds: a claude.ai address (board, artifact, session), a session or scheduled-task id, a token.
+PRIVATE_TEXT = re.compile(r"claude\.ai/|\bsession_01[A-Za-z0-9]{20,}|\b(?:cse|trig)_[A-Za-z0-9]{10,}|\blocal_[0-9a-f]{8}-"
+                          r"|\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bsk-ant-[A-Za-z0-9-]{10,}")
+PAGE_FILES = ("index.html", "candidates.js", "style.css")  # board/pages/, copied with BUILD_MARK replaced by the commit
+BUILD_MARK = "__BUILD__"
+
+
+def private_texts(x, where=""):
+    """(place, text found) for each string of a JSON value, or of a text, that PRIVATE_TEXT matches. The strings are read
+    decoded: in the JSON text, a line break is the two characters \\n, and that n would hide an id right after it."""
+    if isinstance(x, str):
+        return [(where, m.group(0)) for m in PRIVATE_TEXT.finditer(x)]
+    items = x.items() if isinstance(x, dict) else enumerate(x) if isinstance(x, (list, tuple)) else ()
+    return [hit for k, v in items for hit in private_texts(v, f"{where}/{k}") + (private_texts(k, where) if isinstance(k, str) else [])]
+
+
+def pull_requests(path):
+    """pull-requests.json, {board id: "owner/repo#123"}: the pull request opened for a board record. No file: none."""
+    prs = jload(path, {}) or {}
+    bad = sorted(k for k, v in prs.items() if not BOARD_ID.match(k) or not isinstance(v, str) or not PR_REF.match(v))
+    if bad:
+        sys.exit(f"{path}: not a board id with an \"owner/repo#123\" pull request: {', '.join(bad)}")
+    return prs
+
+
+def tracked_state_dirs(here):
+    """The state directories next to the script whose scan.json git tracks (selftest/configs/ is deeper, so not one)."""
+    r = subprocess.run(["git", "-C", here, "ls-files", "-z", "--", ":(glob)*/scan.json"], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"pages: git cannot list the scan directories: {r.stderr.strip()}")
+    return sorted(os.path.join(here, os.path.dirname(f)) for f in r.stdout.split("\0") if f)
+
+
+def cmd_pages(args, here=None):
+    """The Candidates site in --out: the page (board/pages/) and, under data/, candidates.json, others.json, groups.json
+    ({"meta": {...}, "rows": [...]}, the merged rows of board_merge), realsig.json (the real bug records, trimmed, latest job only) and
+    pipe.json (the `pipe` counts per directory). Built from the tracked state directories, which must have no uncommitted
+    change; manual.json is never written. Nothing is written when a text matches PRIVATE_TEXT."""
+    here = here or os.path.dirname(os.path.abspath(__file__))
+    page_dir = os.path.join(here, "..", "board", "pages")
+    dirs = tracked_state_dirs(here)
+    if not dirs:
+        sys.exit(f"pages: no tracked scan directory under {here}: the site is built in an analysis repository")
+    commit, dirty = build_provenance(dirs, here)
+    if dirty != "false":
+        status = subprocess.run(["git", "-C", here, "status", "--porcelain", "--untracked-files=all", "--", *dirs],
+                                capture_output=True, text=True).stdout
+        sys.exit(f"pages: the scan directories differ from the commit: commit or set aside these files first\n{status}")
+    prs = pull_requests(os.path.join(here, "pull-requests.json"))
+    pipe = []
+    for d in dirs:
+        a = argparse.Namespace(dir=d, repo=None, kb=None, keep_inputs=True)
+        load_repo_config(a)
+        cmd_classify(a)
+        a.classified = True
+        cmd_candidates(a)
+        pipe.append({"dir": os.path.basename(d), "repo": REPO, **pipe_counts(a)})
+    merged, real = board_merge(dirs)
+    head = subprocess.run(["git", "-C", here, "symbolic-ref", "--short", "-q", "HEAD"], capture_output=True, text=True)
+    slug = os.environ.get("GITHUB_REPOSITORY", "")
+    meta = {"commit": commit, "branch": head.stdout.strip(), "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "repository": f"https://github.com/{slug}" if re.fullmatch(r"[\w.-]+/[\w.-]+", slug) else ""}
+    data = {}
+    for n in BOARD_FILES:
+        rows = [board_row(r) for r in merged[n]]
+        for r in rows:
+            if n == "groups.json":
+                r["card_id"] = r.pop("id")
+            if r.get("board") in prs:
+                r["pr"] = prs[r["board"]]
+        data[n] = {"meta": dict(meta, records=len(rows)), "rows": rows}
+    data["others.json"]["meta"].update(realsig=len(real), realsig_by_dir=[
+        {"dir": k[0], "repo": k[1], "entries": v} for k, v in realsig_counts(real).items()])
+    data["realsig.json"] = {"meta": dict(meta, records=len(real)),
+                            "rows": [{k: v for k, v in dict(board_row(r), jobs=(r.get("jobs") or [])[:1]).items()
+                                      if v not in ("", 0, [])} for r in real]}
+    data["pipe.json"] = {"meta": dict(meta, records=len(pipe)), "rows": pipe}
+    page = {}
+    for n in PAGE_FILES:
+        with open(os.path.join(page_dir, n), encoding="utf-8") as f:
+            page[n] = f.read().replace(BUILD_MARK, commit)
+    hits = private_texts({**data, **page})
+    if hits:
+        sys.exit("pages: nothing written, private text in what the site would publish: "
+                 + "; ".join(f"{w.lstrip('/')}: {t[:12]}…" for w, t in hits[:10]))
+    os.makedirs(os.path.join(args.out, "data"), exist_ok=True)
+    for n, text in page.items():
+        with open(os.path.join(args.out, n), "w", encoding="utf-8") as f:
+            f.write(text)
+    for n, d in data.items():
+        with open(os.path.join(args.out, "data", n), "w", encoding="utf-8") as f:
+            f.write('{"meta": ' + json.dumps(d["meta"], ensure_ascii=False) + ',\n"rows": [\n' + ",\n".join(
+                json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(",", ":")) for r in d["rows"]) + "\n]}\n")
+        print(f"{os.path.join(args.out, 'data', n)}: {len(d['rows'])} rows", file=sys.stderr)
 
 
 CD_ROOT = "data/cd"  # the Candidates tab's documents in the board's database
@@ -4110,8 +4233,8 @@ def cmd_board_ops(args):
           "build `done` and releases the lock.", file=sys.stderr)
 
 
-def cmd_pipe(args):
-    """out/backlog.json -> stdout JSON: the board's pipe counts for this state dir (the repo's Fixes column).
+def pipe_counts(args):
+    """out/backlog.json -> {to_classify, candidates, until}: the board's pipe counts for this state dir (the repo's Fixes column).
     Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
@@ -4138,7 +4261,11 @@ def cmd_pipe(args):
             n["to_classify"] += 1
         elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
-    print(json.dumps({**n, "until": scan.get("until") or ""}, sort_keys=True))
+    return {**n, "until": scan.get("until") or ""}
+
+
+def cmd_pipe(args):
+    print(json.dumps(pipe_counts(args), sort_keys=True))
 
 
 def cmd_all(args):
@@ -6885,7 +7012,7 @@ def cmd_selftest(args):
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
-                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(),
+                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), pages=selftest_pages(),
                    broken_runs=selftest_broken_runs(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
@@ -7249,16 +7376,113 @@ def selftest_method_paths():
 
 
 def selftest_board_groups():
-    """BOARD_GROUPS against what board_group returns and what board/index.html lists: {check: passed}."""
+    """BOARD_GROUPS against what board_group returns and what the two pages list: {check: passed}."""
     c = {}
     returned = returned_pairs(board_group)
     c["board_group returns only BOARD_GROUPS pairs, each of them"] = returned == set(BOARD_GROUPS)
-    page = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html")
-    with open(page, encoding="utf-8") as f:
-        html = f.read()
-    subs = set(re.findall(r'<details class="cd-sub" data-g="([^"]+)" data-s="([^"]+)"', html))
-    cards = {(g, "") for g in re.findall(r'<details class="cd-g" data-g="([^"]+)" data-cards', html)}
-    c["board/index.html lists every BOARD_GROUPS pair"] = set(BOARD_GROUPS) <= subs | cards
+    for page in (("board", "index.html"), ("board", "pages", "index.html")):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", *page), encoding="utf-8") as f:
+            html = f.read()
+        subs = set(re.findall(r'<details class="cd-sub" data-g="([^"]+)" data-s="([^"]+)"', html))
+        cards = {(g, "") for g in re.findall(r'<details class="cd-g" data-g="([^"]+)" data-cards', html)}
+        c[f"{'/'.join(page)} lists every BOARD_GROUPS pair"] = set(BOARD_GROUPS) <= subs | cards
+    return c
+
+
+def selftest_pages():
+    """`pages` in a throwaway analysis: {check: passed}. Directory `one` holds a flaky entry on board record fix-1 and a
+    real one; `x`, under selftest/configs/, and `two`, not tracked, are not scan directories of the site."""
+    global REPO
+    import contextlib
+    import io
+    def found(x):
+        return [t for _, t in private_texts(x)]
+    c = {"private text: an id after a line break": found({"a": ["note\ntrig_abcdefghijkl"]}) == ["trig_abcdefghijkl"],
+         "private text: an address, session and task ids, tokens": len(found([
+             "https://claude" + ".ai/x", "session_01" + "a" * 22, "local_0a1b2c3d-", "cse_" + "a" * 12, "ghp_" + "a" * 36,
+             "github_pat_" + "a" * 22, "sk-ant-" + "a" * 12])) == 7,
+         "private text: PHP's session functions pass": found(["T::t@session_regenerate_id: {", "session_start()", "local_x"]) == []}
+    repo, cfg, env = REPO, dict(CFG), os.environ.pop("GITHUB_REPOSITORY", None)
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            here, out = os.path.join(fx, "flaky-scan"), os.path.join(fx, "site")
+            os.makedirs(os.path.join(fx, "board", "pages"))
+            for n in PAGE_FILES:
+                with open(os.path.join(fx, "board", "pages", n), "w", encoding="utf-8") as f:
+                    f.write(f"{n} v={BUILD_MARK}\n")
+
+            def git(*a):
+                return subprocess.run(["git", "-C", fx, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c",
+                                       "commit.gpgsign=false", *a], capture_output=True, text=True, check=True).stdout.strip()
+
+            def build(name="site"):
+                with contextlib.redirect_stderr(io.StringIO()):
+                    try:
+                        cmd_pages(argparse.Namespace(out=os.path.join(fx, name)), here)
+                        return ""
+                    except SystemExit as ex:
+                        return str(ex)
+
+            def state(name):
+                d = os.path.join(here, name)
+                jdump(os.path.join(d, "scan.json"), {"repo": "o/r", "until": "2026-11-20"})
+                return d
+            one = state("one")
+            state("selftest/configs/x")
+            with open(os.path.join(one, "runs.jsonl"), "w", encoding="utf-8") as f, \
+                    open(os.path.join(one, "failures.jsonl"), "w", encoding="utf-8") as ff:
+                for rid, key, excerpt in ((1, "A::t", "Idle timeout reached"), (2, "A::t", "Idle timeout reached"),
+                                          (3, "R::t", 'Class "Foo" not found')):
+                    row = {"run_id": rid, "branch": f"x:b{rid}", "workflow": "u.yml", "sha": f"s{rid}", "date": f"2026-11-1{rid}",
+                           "conclusion": "failure", "event": "pull_request"}
+                    f.write(json.dumps(dict(row, failed_job_ids=[rid], parsed_job_ids=[rid])) + "\n")
+                    ff.write(json.dumps(dict(row, job_id=rid, job="Unit", key=key, kind="test", sig=sig_of("test", excerpt),
+                                             section="failure", excerpt=excerpt, component=None)) + "\n")
+            manual = os.path.join(one, "manual.json")
+            jdump(manual, {f"A::t#{sig_of('test', 'Idle timeout reached')}": {"status": "fix-proposed", "board": "fix-1",
+                                                                              "classification_override": "flaky", "stray": 1}})
+            with open(manual, encoding="utf-8") as f:
+                before = f.read()
+            with open(os.path.join(fx, ".gitignore"), "w", encoding="utf-8") as f:
+                f.write("out/\nsite*/\n")
+            prs = os.path.join(here, "pull-requests.json")
+            jdump(prs, {"fix-1": "o/r#7"})
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-q", "-m", "x")
+            state("two")
+            c["builds"] = build() == ""
+            got = {n: jload(os.path.join(out, "data", n + ".json")) or {"meta": {}, "rows": []}
+                   for n in ("candidates", "others", "groups", "realsig", "pipe")}
+            commit = git("rev-parse", "HEAD")
+            c["tracked directories only"] = [r["dir"] for r in got["pipe"]["rows"]] == ["one"]
+            c["manual.json is not rewritten"] = open(manual, encoding="utf-8").read() == before
+            c["meta: plain values, no repository outside Actions"] = (
+                got["others"]["meta"].get("commit"), got["others"]["meta"].get("realsig"), got["others"]["meta"].get("realsig_by_dir"),
+                got["others"]["meta"].get("repository")) == (commit, 1, [{"dir": "one", "repo": "o/r", "entries": 1}], "")
+            c["the pull request on the row and on the card"] = [
+                x.get("pr") for n in ("candidates", "groups") for x in got[n]["rows"]] == ["o/r#7", "o/r#7"]
+            c["real bug records apart, trimmed"] = ([r["test"] for r in got["realsig"]["rows"]] == ["R::t"] and not any(
+                k in r for r in got["realsig"]["rows"] for k in (*BOARD_DROPPED, "board")) and got["others"]["rows"] == [])
+            c["no database field"] = not any(k in r for g in got.values() for r in g["rows"] for k in ("_id", "_h"))
+            c["the page carries the commit"] = all(open(os.path.join(out, n), encoding="utf-8").read() == f"{n} v={commit}\n"
+                                                   for n in PAGE_FILES)
+            os.environ["GITHUB_REPOSITORY"] = "o/kb"
+            build()
+            c["repository from Actions"] = jload(os.path.join(out, "data", "pipe.json"))["meta"]["repository"] == "https://github.com/o/kb"
+            jdump(prs, {"fix-1": "https://github.com/o/r/pull/7"})
+            c["a malformed pull request stops it"] = "fix-1" in build("site2")
+            jdump(prs, {})
+            jdump(manual, {"R::t#" + sig_of("test", 'Class "Foo" not found'): {"notes": "see\ntrig_abcdefghijkl"}})
+            c["an uncommitted change stops it"] = "one/manual.json" in build("site2")
+            git("commit", "-q", "-am", "y")
+            c["private text stops it, nothing written"] = "private text" in build("site2") and not os.path.exists(os.path.join(fx, "site2"))
+    finally:
+        REPO = repo
+        apply_parser_config(cfg)
+        os.environ.pop("GITHUB_REPOSITORY", None)
+        if env is not None:
+            os.environ["GITHUB_REPOSITORY"] = env
     return c
 
 
@@ -7683,6 +7907,8 @@ def main():
     bd.add_argument("dirs", nargs="*", help="state directories (default: every flaky-scan/*/ holding scan.json, "
                                             "selftest excluded)")
     bd.add_argument("--out", help="output directory (default: flaky-scan/out/board/, git-ignored)")
+    pg = sub.add_parser("pages", help="build the Candidates site (board/pages/ and its data) from the committed scans (no --dir)")
+    pg.add_argument("--out", required=True, help="output directory, e.g. _site")
     bo = sub.add_parser("board-ops", help="db_write batches that publish the board files to the board's database (no --dir)")
     bos = bo.add_subparsers(dest="step", required=True)
     bop = bos.add_parser("plan", help="check the board files, diff them against the saved index, write batch-NN.json")
@@ -7721,6 +7947,8 @@ def main():
         return cmd_selftest(args)
     if args.cmd == "board-files":
         return cmd_board_files(args)
+    if args.cmd == "pages":
+        return cmd_pages(args)
     if args.cmd == "board-ops":
         return cmd_board_ops(args)
     if not args.dir or not os.path.isfile(p(args, "scan.json")):

@@ -1,7 +1,8 @@
 # Paths the method owns. The method repository, https://github.com/clfer/flaky-kb, holds these files and nothing else.
 # An analysis repository holds them too, next to its own files: KNOWLEDGE.md and the files its "Where things are" table
 # names (checklists, patterns, fix logs, environment files), its state directories under flaky-scan/,
-# flaky-scan/selftest-analysis/, env/, repro/<slug>/ and its test runner's files.
+# flaky-scan/selftest-analysis/, flaky-scan/pull-requests.json, .github/workflows/, env/, repro/<slug>/ and its test
+# runner's files.
 #
 # Method files are edited in the method repository only, by commits that touch nothing else. An analysis never edits
 # them: a method change it needs is made in a clone of the method repository, pushed there, then taken as below.
@@ -53,6 +54,7 @@ REVIEW-ARTIFACT.md
 .claude/skills/flaky-kb-board-refresh/
 board/README.md
 board/index.html
+board/pages/
 board/pr_status.py
 discovery/README.md
 flaky-scan/.gitignore

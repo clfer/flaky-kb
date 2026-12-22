@@ -1,6 +1,6 @@
-# The board's Candidates tab
+# The board's Candidates tab and the public Candidates site
 
-Layout of the tab and how its page and rows are published. This file belongs to the method (`METHOD-PATHS`). The rest
+Layout of the tab, how its page and rows are published, and the site that shows the same list (section 3). This file belongs to the method (`METHOD-PATHS`). The rest
 of the board (records, stages, who writes what): `PROTOCOL.md` section 0.
 
 ## 1. What the tab shows
@@ -64,3 +64,59 @@ Every op passes through the session's output: a publication after a scan is one 
 5. `db_get` `data/cd/build/current`: `state` `done` and the expected `commit`; `data/cd/sync/lock`: `holder` empty.
 
 **(d) A board of your own.** Anyone can run the tab on their own board: `create_from_type` with the slug of the Dashboard type (`list_types`, "Data") and a title of your own, then one `db_write` with `dash/meta` (`{title}`) and the store datasets the page reads, `datasets/fixes`, `datasets/repos` and `datasets/handovers` (`{title, source: {kind: "store", path: "data/flaky/fixes"}}`, `data/flaky/repos`, `data/flaky/sessions`), then the page as in (a) step 2 (no `ifVersion` on the first write of a document), then the initialisation of (c) from your own three files.
+
+## 3. The public Candidates site
+A static GitHub Pages site that shows the same groups, cards and rows as the tab, from the scan results committed in the analysis. Nothing is copied to a database: each push that changes the scans rebuilds it. Its address: `KNOWLEDGE.md` "This analysis", key **Candidates page**.
+
+**Build.** `python3 flaky-scan/flaky_scan.py pages --out <dir>` classifies each scan directory git tracks, without writing its `manual.json`, then writes the page (`board/pages/`) and `data/`:
+- `candidates.json`, `others.json`, `groups.json`: the merged rows of section 1, as `{"meta": {...}, "rows": [...]}`, with no database field;
+- `realsig.json`: the real bug signatures, one job each, loaded when their section is opened;
+- `pipe.json`: what waits for a triage in each directory (`flaky_scan.py pipe`).
+
+It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.
+
+**What it shows of a fix.** The pull request once it is open, else the board id; never a board stage, a fix record or a handover. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}`, which whoever writes `pr_url` on the board also updates. It holds no state. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
+
+**The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS` goes in both pages; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
+
+**Deploy.** The analysis holds the workflow, `.github/workflows/pages.yml`; its repository setting Pages > Source is "GitHub Actions". A method change to the page reaches the site with the method merge and its push. Reference copy:
+```yaml
+name: Candidates site
+on:
+  push:
+    branches: [main]
+    paths: ['flaky-scan/**', 'board/pages/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 flaky-scan/flaky_scan.py selftest
+      - run: python3 flaky-scan/flaky_scan.py pages --out _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+```

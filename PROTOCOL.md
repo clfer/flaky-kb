@@ -18,10 +18,12 @@ An analysis repository adds what is its own:
     it), **Analysis checkout** (`<kb>`: where the analysis is checked out, as seen from a fork clone), **Environments**
     (cloud), **Approvals** (standing exceptions to `CLOUD.md` section 2), **Commit identity**, **Commit trailer**,
     **Force-push**, **Test runner**, **Review worktree**, **Pre-fix gate**, **Handovers**, **Bots to ignore**,
-    **Candidates data branch**, **Examples of PROTOCOL.md rules**, **Examples of PATTERNS.md rows**.
+    **Candidates data branch**, **Candidates page** (the address of the public Candidates site, `board/README.md`
+    section 3), **Examples of PROTOCOL.md rules**, **Examples of PATTERNS.md rows**.
 - One state directory per target under `flaky-scan/` (`scan.json`, scan inputs, `manual.json`, `causes.json`), its
   checklist and environment file, its `repro/<slug>/` notes and the selftest cases it builds from
-  its own CI logs (`flaky-scan/selftest-analysis/`, `flaky-scan/README.md` "selftest").
+  its own CI logs (`flaky-scan/selftest-analysis/`, `flaky-scan/README.md` "selftest"), and, for the Candidates site,
+  `.github/workflows/pages.yml` and `flaky-scan/pull-requests.json` (`board/README.md` section 3).
 
 "Section 0" and "section 1" mean this file. What applies to one kind of session only is apart: read `CLOUD.md` in a cloud
 session (claude.ai/code), `LOCAL.md` in a local one. The board's Candidates tab: `board/README.md`.
@@ -48,12 +50,12 @@ Proxy, GitHub connector and sub-sessions (cloud only): `CLOUD.md` section 1.
 - **Update only your own record**, with an `update` of the board tools (section 0) on `data/flaky/fixes/fix-NN`: `data: {stage, note, fix_branch?, pr_url?, updated_at (ISO UTC), updated_by (your session id)}`.
   - **Version check:** `get` the record first and pass its `version` with the write (`ifVersion`, or `if_version`). On a version conflict, re-read and redo the write.
   - **New fix:** create the next `fix-NN` with `set` and fields `num`, `test`, `base`, `session`.
-- **PR links (`draft_link` field, historical name):** the user opens the PR from the link, draft or not as the stack's checklist says. Sessions can't create upstream PRs (see the stack's checklist). Put the prefilled compare URL in `draft_link`; its body ends with the analysis's PR footer (`KNOWLEDGE.md` key **PR text**), unless the stack's checklist forbids it. `pr_url` is only for a real PR. When you set `pr_url`, delete `draft_link` in the same write (`{"__delete__": true}`), or the page keeps showing the "open PR" link.
+- **PR links (`draft_link` field, historical name):** the user opens the PR from the link, draft or not as the stack's checklist says. Sessions can't create upstream PRs (see the stack's checklist). Put the prefilled compare URL in `draft_link`; its body ends with the analysis's PR footer (`KNOWLEDGE.md` key **PR text**), unless the stack's checklist forbids it. `pr_url` is only for a real PR. When you set `pr_url`, delete `draft_link` in the same write (`{"__delete__": true}`), or the page keeps showing the "open PR" link, and add the pull request to the analysis's `flaky-scan/pull-requests.json` (`board/README.md` section 3), so the Candidates site links it.
 - **Stages:** see "PR stages" below.
 - **Fallback:** if your session has no board tools (section 0, top), put the same fields in your `send_message` to the coordinator, which writes them for you.
 - **Status vs. knowledge:** status lives on the board only. `KNOWLEDGE.md` keeps durable knowledge, and its fix log (key **Fix log**) is updated only when a fix reaches a final state (merged, closed without a merge, rejected, dropped or already-fixed; an open PR is not final), by Fixer protocol step 8.
 - **Refreshing PR stages: `/flaky-kb-board-refresh [owner/repo]`** (user rule, 2026-11-29). Run on demand by the user in a fresh session whose main repo is the analysis repository (the skill lives in `.claude/skills/`; helper `board/pr_status.py`). It reads the open records, gets each PR's state, checks and the activity since the record's `pr_checked_at` (all of it when the field is absent), writes only what changed (one batch, `if_version`, `updated_by: "flaky-kb-board-refresh"`) and replies one line per change, then the records to close (Fixer protocol step 8). It judges only activity after `pr_checked_at`, which only the refresh writes: a session's write moves `updated_at`, and activity before that write would otherwise never be judged. Board stages are no longer polled by scheduled tasks (the daily amphp watcher was disabled and its session archived on 2026-11-29).
-- **Candidates tab** (the backlog of all stacks, grouped by next action) and how to publish the page and its rows: `board/README.md`.
+- **Candidates tab** (the backlog of all stacks, grouped by next action) and how to publish the page and its rows: `board/README.md`; the public Candidates site: its section 3.
 - **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** Whether a PR opened from our links may be a draft: `KNOWLEDGE.md` key **PR text**. In order (board colour; *collapsed* = section closed by default):
   - `investigating` (*collapsed*), `fix-proposed` (*collapsed*), `in-review` (*collapsed*): before an independent review verdict.
   - `rework` (orange, *collapsed*): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
