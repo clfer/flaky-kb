@@ -66,7 +66,7 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
 7. **Repo drift check (read-only, only when no argument is given).** One `db_list` of `data/flaky/repos` and one of `data/flaky/sessions`, paged and saved to a file as in step 2: a handover missed on a later page makes a repo look stale (handover ids sort by date: order them yourself); older tools: one `ArtifactData` `list` of `data/flaky/repos` and one `query` of `data/flaky/sessions` with `order_by` `id` desc, both with `out_dir` set to the scratchpad. Read only the fields named here, never handover `text`. Stale when:
    - `status` `unchecked` and `decision` `to-check`, and no `discovery` handover is newer than the repo's `decision_at` (nobody has been asked to check it);
    - `status` `scan` or `partial` and no handover has its `stack`;
-   - `fork` set and `status` not `tracked` or `partial`;
+   - `fork` set and `status` not `tracked`, `partial` or `no` (a stack the user closed keeps its fork);
    - `stack` set, and a handover of that stack is newer than the repo's `updated_at` by more than 2 days (its `detail` probably lags).
    Never write these documents (PROTOCOL.md section 0, "One board, one owner per field"): name them in the reply; the owner fixes them.
 8. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>` and `review page unread: <ids>` if any, then `to close: <ids>` for records that just became `merged` or `rejected` (a session must close them: PROTOCOL.md section 1, Fixer protocol step 8), then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
