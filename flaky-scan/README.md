@@ -25,6 +25,8 @@ scan-report [--base REV] ──► stdout  the Totals, Checks and Outcome of a S
 scan --until D [--repo] = collect, collect --all-runs, collect --reruns, all, resolve --full-logs, all, link --quick, all; writes only `until` into scan.json
 ```
 
+**Progress.** A command that has run for 10 s prints a line to stderr every 10 s: the step, the items done and the time (`... scan: resolve --full-logs, 42 s > resolve: jobs 12/40, 40 s`). `--quiet`, before or after the command name, turns these lines off; results, warnings, errors and rate-limit waits still show. stdout holds results only. A new loop that can run for long goes through `with_progress` (or `RunStep`). When you run a long command, leave stderr visible instead of sending it all to a file.
+
 ### Files (commit the inputs and `manual.json`; `cache/` and `out/` are git-ignored)
 Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bundle`; the dir must hold `scan.json`). Commands that read `out/backlog.json` re-classify first when `out/STAMP` (a hash of the inputs and of the script) is missing or stale.
 
