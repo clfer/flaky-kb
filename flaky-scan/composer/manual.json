@@ -1,0 +1,479 @@
+{
+ "Composer\\Test\\Advisory\\AuditorTest::testAuditOutputsPartialAdvisories#9388e36c": {
+  "links": [
+   {
+    "date": "2026-09-16",
+    "matched": "testAuditOutputsPartialAdvisories",
+    "number": 13075,
+    "pr": true,
+    "state": "closed",
+    "title": "Explain security-blocked versions with partial advisories instead of failing"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\AllFunctionalTest::testIntegration@installed-versions2.test#6465c934": {
+  "classification_override": "real",
+  "links": [
+   {
+    "date": "2021-08-05",
+    "matched": "testIntegration",
+    "number": 10038,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1 compatibility"
+   },
+   {
+    "date": "2021-01-28",
+    "matched": "testIntegration",
+    "number": 9654,
+    "pr": false,
+    "state": "closed",
+    "title": "\"Undefined index: file\" test failures (running in CI with no network access)"
+   },
+   {
+    "date": "2017-12-18",
+    "matched": "testIntegration",
+    "number": 6915,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix chocolatey php"
+   },
+   {
+    "date": "2017-07-03",
+    "matched": "testIntegration",
+    "number": 6524,
+    "pr": true,
+    "state": "closed",
+    "title": "Fix case insensitivity of ‘require’ command"
+   },
+   {
+    "date": "2016-07-10",
+    "matched": "testIntegration",
+    "number": 5505,
+    "pr": false,
+    "state": "closed",
+    "title": "dev-master does not use branch-alias when compared against conflict rules (bug?)"
+   },
+   {
+    "date": "2012-09-15",
+    "matched": "testIntegration",
+    "number": 1112,
+    "pr": true,
+    "state": "closed",
+    "title": "Verify package name(s) when using an update whitelist"
+   }
+  ],
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: branches of one author (installed-versions and zstd work)",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Command\\AuditCommandTest::testAbandonedReplacementIsPrintedLiterally#7f7bb582": {
+  "fixed_by": {
+   "commits": {
+    "main": "21e8b08f581"
+   },
+   "merged_at": "2026-12-04T09:43:36Z",
+   "pr": 13343
+  },
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testAbandonedReplacementIsPrintedLiterally",
+    "number": 13343,
+    "pr": true,
+    "state": "closed",
+    "title": "Run command tests that query packagist.org without network access"
+   }
+  ],
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01",
+  "status": "fixed"
+ },
+ "Composer\\Test\\Command\\AuditCommandTest::testAuditPackageWithNoDevOptionPassed#41554fc3": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\AuditCommandTest::testAuditPackageWithNoSecurityVulnerabilities#7f7bb582": {
+  "fixed_by": {
+   "commits": {
+    "main": "21e8b08f581"
+   },
+   "merged_at": "2026-12-04T09:43:36Z",
+   "pr": 13343
+  },
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testAuditPackageWithNoSecurityVulnerabilities",
+    "number": 13343,
+    "pr": true,
+    "state": "closed",
+    "title": "Run command tests that query packagist.org without network access"
+   }
+  ],
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01",
+  "status": "fixed"
+ },
+ "Composer\\Test\\Command\\DiagnoseCommandTest::testCmdSuccess#750c4a7c": {
+  "links": [
+   {
+    "date": "2023-08-28",
+    "matched": "testCmdSuccess",
+    "number": 11598,
+    "pr": false,
+    "state": "closed",
+    "title": "[Tests] Suggestion: make command related tests CLI independent"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\RunScriptCommandTest::testExecutionOfSimpleSymfonyCommand#9388e36c": {
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: PHP 8.6 highest job on 12-15 only: a breakage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Command\\SbomCommandTest::testAliasPackagesAreSkipped#738df798": {
+  "links": [
+   {
+    "date": "2026-11-03",
+    "matched": "testAliasPackagesAreSkipped",
+    "number": 13229,
+    "pr": true,
+    "state": "open",
+    "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\SbomCommandTest::testProvidedNamesResolveToTheProvidingPackage#738df798": {
+  "links": [
+   {
+    "date": "2026-11-03",
+    "matched": "testProvidedNamesResolveToTheProvidingPackage",
+    "number": 13229,
+    "pr": true,
+    "state": "open",
+    "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\SbomCommandTest::testPurlEncodesSpecialCharactersInVersion#738df798": {
+  "links": [
+   {
+    "date": "2026-11-03",
+    "matched": "testPurlEncodesSpecialCharactersInVersion",
+    "number": 13229,
+    "pr": true,
+    "state": "open",
+    "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\SbomCommandTest::testSpdxIdsAreUniqueWhenNamesCollide#738df798": {
+  "links": [
+   {
+    "date": "2026-11-03",
+    "matched": "testSpdxIdsAreUniqueWhenNamesCollide",
+    "number": 13229,
+    "pr": true,
+    "state": "open",
+    "title": "Add a `composer sbom` command for CycloneDX and SPDX output"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\ShowCommandTest::testNotExistingPackage@package with --all option#99946f7d": {
+  "fixed_by": {
+   "commits": {
+    "main": "21e8b08f581"
+   },
+   "merged_at": "2026-12-04T09:43:36Z",
+   "pr": 13343
+  },
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testNotExistingPackage",
+    "number": 13343,
+    "pr": true,
+    "state": "closed",
+    "title": "Run command tests that query packagist.org without network access"
+   }
+  ],
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: fixed by #13343 (no live packagist.org call); last failure 12-01",
+  "status": "fixed"
+ },
+ "Composer\\Test\\Command\\StatusCommandTest::testLocallyModifiedPackages@locally modified package from source#08fc7dd6": {
+  "links": [
+   {
+    "date": "2026-12-03",
+    "matched": "testLocallyModifiedPackages",
+    "number": 13343,
+    "pr": true,
+    "state": "closed",
+    "title": "Run command tests that query packagist.org without network access"
+   },
+   {
+    "date": "2024-04-03",
+    "matched": "testLocallyModifiedPackages",
+    "number": 11915,
+    "pr": true,
+    "state": "closed",
+    "title": "Refactor proxy handling to require https_proxy"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\UpdateCommandTest::testUpdateAuditReportsPinnedDevVersion#854c004f": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\ValidateCommandTest::testValidate@passing but with warnings#9388e36c": {
+  "links": [
+   {
+    "date": "2023-08-28",
+    "matched": "testValidate",
+    "number": 11598,
+    "pr": false,
+    "state": "closed",
+    "title": "[Tests] Suggestion: make command related tests CLI independent"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\ValidateCommandTest::testValidate@passing without publish-check#9388e36c": {
+  "links": [
+   {
+    "date": "2023-08-28",
+    "matched": "testValidate",
+    "number": 11598,
+    "pr": false,
+    "state": "closed",
+    "title": "[Tests] Suggestion: make command related tests CLI independent"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Command\\ValidateCommandTest::testValidate@validation passing#9388e36c": {
+  "links": [
+   {
+    "date": "2023-08-28",
+    "matched": "testValidate",
+    "number": 11598,
+    "pr": false,
+    "state": "closed",
+    "title": "[Tests] Suggestion: make command related tests CLI independent"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\CompletionFunctionalTest::testComplete@0#0be580fb": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Console\\ApplicationTest::testNestedApplicationsDoNotOverwriteParentStatus#1bf6336f": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Downloader\\GitDownloaderTest::testDownloadThrowsRuntimeExceptionIfGitCommandFails#62e0223f": {
+  "links": [
+   {
+    "date": "2021-08-12",
+    "matched": "testDownloadThrowsRuntimeExceptionIfGitCommandFails",
+    "number": 10054,
+    "pr": true,
+    "state": "closed",
+    "title": "PHP 8.1: prevent a \"null to non-nullable\" deprecation notice [3]"
+   },
+   {
+    "date": "2021-08-05",
+    "matched": "testDownloadThrowsRuntimeExceptionIfGitCommandFails",
+    "number": 10038,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1 compatibility"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Downloader\\HgDownloaderTest::testDownloadToRelativePath#5d96eda2": {
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: 12-08 only: a breakage",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\InstallerTest::testIntegrationWithPoolOptimizer@update-mirrors-keeps-reference-of-dist-only-packages.test#ccf814b8": {
+  "links": [
+   {
+    "date": "2022-06-11",
+    "matched": "testIntegrationWithPoolOptimizer",
+    "number": 10839,
+    "pr": true,
+    "state": "closed",
+    "title": "Removed blank line in missing extensions hint when having no php.ini loaded file"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\InstallerTest::testIntegrationWithRawPool@update-mirrors-keeps-reference-of-dist-only-packages.test#ccf814b8": {
+  "links": [
+   {
+    "date": "2022-06-11",
+    "matched": "testIntegrationWithRawPool",
+    "number": 10839,
+    "pr": true,
+    "state": "closed",
+    "title": "Removed blank line in missing extensions hint when having no php.ini loaded file"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Archiver\\PharArchiverTest::testTarArchive#7af6aca0": {
+  "links": [
+   {
+    "date": "2021-08-05",
+    "matched": "testTarArchive",
+    "number": 10038,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1 compatibility"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Archiver\\PharArchiverTest::testZipArchive#7af6aca0": {
+  "links": [
+   {
+    "date": "2021-08-05",
+    "matched": "testZipArchive",
+    "number": 10038,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1 compatibility"
+   },
+   {
+    "date": "2016-02-16",
+    "matched": "testZipArchive",
+    "number": 4925,
+    "pr": false,
+    "state": "closed",
+    "title": "Tests *fail* if the zip extension is not loaded"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a bigger-or-eq above the installed version untouched#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a bigger-or-eq below the installed version in another range untouched#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a single-digit bigger-or-eq above the installed version untouched#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@leave a single-digit bigger-or-eq below the installed version in another range untouched#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq in a single-pipe or-constraint#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq on a dev version if aliased#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq to latest with v#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq to latest#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a calendar version#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major and a comma upper bound#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major and a stability flag#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major and an upper bound#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major in an or-constraint#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade bigger-or-eq with a multi-digit major#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Package\\Version\\VersionBumperTest::testBumpRequirement@upgrade caret and leave a bigger-or-eq above the installed version untouched#d27275ae": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Repository\\FilesystemRepositoryTest::testPrimeInstalledVersionsForVendorDir@file with code is not included#0e77695b": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Repository\\FilesystemRepositoryTest::testSafelyLoadInstalledVersions#f6a62562": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Repository\\Vcs\\GitHubDriverTest::testPrivateRepositoryNoInteraction#5d96eda2": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Repository\\Vcs\\PerforceDriverTest::testInitializeCapturesVariablesFromRepoConfig#b67c9aeb": {
+  "links": [
+   {
+    "date": "2021-08-05",
+    "matched": "testInitializeCapturesVariablesFromRepoConfig",
+    "number": 10038,
+    "pr": false,
+    "state": "closed",
+    "title": "PHP 8.1 compatibility"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Util\\AuthHelperTest::testPromptAuthIfNeededGitLabNoAuthChange#d0832b2e": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Util\\GitTest::testRunCommandPrivateBitbucketRepositoryDoesNotRetrySameSshUrl#c3a9a261": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Util\\Http\\CurlDownloaderTest::testInitDownloadFailureAfterFopenClosesBothHandlesAndUnlinksPartialFile#3b2c3df9": {
+  "links_searched": "2026-12-19"
+ },
+ "Composer\\Test\\Util\\Http\\CurlDownloaderTest::testServerWhichNeverAnswersIsGivenUpOnBeforeTheTransferTimeout#1cb48e10": {
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: test under development in one PR, 11-06 only",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Util\\Http\\CurlDownloaderTest::testServerWhichNeverAnswersIsGivenUpOnBeforeTheTransferTimeout#2624d3d0": {
+  "classification_override": "real",
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: test under development in one PR, 11-06 only",
+  "status": "not-flaky"
+ },
+ "Composer\\Test\\Util\\ProcessExecutorTest::testExecuteAsyncCancel#58241ce1": {
+  "links_searched": "2026-12-19"
+ },
+ "FATAL Class 'Acme\\ClassWhichDoesNotExist' not found on line 14#2689bb4b": {
+  "links": [
+   {
+    "date": "2011-09-14",
+    "matched": "Class 'Acme\\ClassWhichDoesNotExist' not found on line 14 Acme",
+    "number": 14,
+    "pr": false,
+    "state": "closed",
+    "title": "Clarify recommends vs suggests"
+   }
+  ],
+  "links_searched": "2026-12-19"
+ },
+ "FATAL Declaration of Composer\\Util\\ProcessRestarter::requiresRestart(bool $default): b#a48fccc1": {
+  "links_searched": "2026-12-19"
+ },
+ "UNATTRIBUTED CI (7.4, macos-latest, locked, false)#40b9188f": {
+  "cause": "execute-async-cancel-kills-phpunit",
+  "classification_override": "flaky",
+  "status": "triaged"
+ }
+}

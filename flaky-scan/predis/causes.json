@@ -1,0 +1,67 @@
+{
+ "expiry-second-boundary": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "8 runs on 7 branches, 2026-10-01..12-18: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
+   "HPEXPIREAT flags: run 36921777475 job 110569327969, run 43194749332 job 131102696882, run 49653598248 job 152932776834, run 50366528964 job 155382027069; HEXPIREAT flags: run 46888845104 job 143487322272",
+   "PEXPIRETIME: run 43828094315 job 133166582587, run 45596439195 job 139143625209; HPEXPIREAT all fields expired: run 46892957046 job 143501672523",
+   "unchanged on main on 2026-12-22 (386cd7a); PEXPIRETIME_Test has the same pattern in its Resp3 variant, not seen failing"
+  ],
+  "fix_idea": "Read time() once per test and use wider gaps between the expiries.",
+  "mechanism": "HPEXPIREAT_Test and HEXPIREAT_Test testHashExpiresCorrectlyWithFlags call time() + n again for each command: when the second changes between the GT call (+3) and the LT call (+2) both expiries are equal and Redis answers 0. PEXPIRETIME_Test and the \"all fields expired\" case set time() + 1, which can be a few ms away: the key has already expired. Read in the code, not reproduced.",
+  "ticket": "",
+  "title": "Expiry tests compute whole-second expiries from time() and break when the second changes"
+ },
+ "fthybrid-approximate-search": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "12 runs on 10 branches, 2026-11-12..12-18, Redis 8.12, 2 of them outside this card: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
+   "run 49467490582 job 152279580197 (attempt 2 green), run 50332871166 job 155264885054, run 44266672372 job 134672807934 (push main), run 48756873879 job 149886467048 (push main)",
+   "unchanged on main on 2026-12-22 (386cd7a)"
+  ],
+  "fix_idea": "Raise ef above the number of items (ef must be at least k), or use the FLAT index field; check the other tests of the class that use ef(1).",
+  "mechanism": "FTHYBRID_Test::testHybridSearchQueryWithCombineScoreAliases asks the HNSW index for k(3) with ef(1), an approximate search, then requires a vsim_score on exactly item:0, item:1 and item:2. Likely cause, read in the code, not reproduced.",
+  "ticket": "",
+  "title": "FTHYBRID test expects exact neighbours from an approximate vector search"
+ },
+ "ftsearch-before-index-ready": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "3 runs on 3 branches, 2026-10-08..12-17, PHP 7.2: run 37809845737 job 113423544555, run 38265829970 job 114867622118 (push main), run 49996870444 job 154113525463",
+   "testSearchValuesByHashIndex has a usleep(10000) for the same reason; eight other tests of the class also write before the index",
+   "unchanged on main on 2026-12-22 (386cd7a)"
+  ],
+  "fix_idea": "Create the index before writing the document, or wait until FT.INFO reports the indexing as finished.",
+  "mechanism": "FTSEARCH_Test::testSearchWithEnhancedMatchingCapabilities writes the document before ftcreate, so Redis indexes it in the background, and the search does not wait: 0 results instead of 1. Likely cause, read in the code, not reproduced.",
+  "ticket": "",
+  "title": "FTSEARCH test searches before the background indexing is done"
+ },
+ "saddex-relay-expired-members": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "6 runs on 6 branches, 2026-11-17..12-18, always job PHP 8.0 (Redis 8.12), step phpunit -c phpunit.relay.xml: counts read job by job on 2026-12-19; the backlog leaves out the runs broken as a whole (broken_run_max_entries 400)",
+   "run 48839109046 job 150173873351 (attempt 2 green), run 50385187906 job 155448272193, run 50262041705 job 155023414884, run 48667672431 job 149585061992 (push main), run 46894413164 job 143506819362, run 44179839665 job 134380890462",
+   "unchanged on main on 2026-12-22 (386cd7a)"
+  ],
+  "fix_idea": "First find the mechanism: repeat the test with the Relay cache disabled on PHP 8.0.",
+  "mechanism": "SADDEX_Test::testAddsMembersWithExpiration (\"PX modifier\", \"combined modifiers\"): smembers still returns the members 200 ms after a 100 ms expiry, only in the Relay suite on PHP 8.0. Cause not known: the in-memory cache of Relay is the first thing to check, and why PHP 8.0 only.",
+  "ticket": "",
+  "title": "SADDEX expiry test still reads the members under Relay on PHP 8.0"
+ }
+}

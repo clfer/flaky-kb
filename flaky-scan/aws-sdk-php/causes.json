@@ -1,0 +1,17 @@
+{
+ "timer-lower-bound-windows": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "3 runs on Windows, all green on a later attempt: run 38060970588 job 117440432346 (attempt 3), run 45683521981 job 139449957794 (push master), run 48374095272 job 148553993894",
+   "tests/MiddlewareTest.php unchanged on master on 2026-12-22"
+  ],
+  "fix_idea": "Assert that a duration is recorded (a float above 0) instead of a minimum tied to usleep, or make the handler wait on hrtime(); keep a mutation that removes the timer failing.",
+  "mechanism": "testCanTimeSuccessfulHandlers and testCanTimeUnsuccessfulHandlers sleep usleep(1000) and require total_time >= 0.0001 s on Windows; the measured time is sometimes lower (7.8e-5 s). Read in the code and the logs, not reproduced.",
+  "ticket": "",
+  "title": "MiddlewareTest timer tests assert a minimum duration that Windows undershoots"
+ }
+}

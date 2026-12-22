@@ -1,0 +1,35 @@
+{
+ "selenium-change-column-stale": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "counted by hand in the job logs: Change column 8 runs, 2026-10-03..12-15, all on QA_5_2 or its pull requests",
+   "run 40609029787 job 122555778341 (attempt 2 green), run 39044024731 job 117429091067 (push QA_5_2)",
+   "the scanner reads no test name in this log format (testdox), so the card holds the job entry: 10 failed jobs, 2 of them (2026-09-20, 11-03) failed before any test and one (run 44333807030, 11-18) with the whole Selenium suite"
+  ],
+  "fix_idea": "Look the element up again after the Ajax reload (wait for the old one to go stale) before reading it.",
+  "mechanism": "StructureTest::testChangeColumn (test/selenium, QA_5_2) uses an element that the page replaced in the meantime: StaleElementReferenceException. The test clicks Structure and reads the table while the page reloads: likely the place, not reproduced.",
+  "ticket": "",
+  "title": "Selenium Table/Structure: stale element in Change column"
+ },
+ "selenium-procedures-not-interactable": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "counted by hand in the job logs: Add procedure 14 runs, Edit procedure 13, Drop procedure 10, 2026-09-29..12-15; 34 of these 37 failures on QA_5_2 or its pull requests",
+   "run 40567816046 job 122413786021 (attempt 2 green), run 40576351940 job 122443787239 (push QA_5_2)",
+   "the scanner reads no test name in this log format (testdox), so the card holds the job entry: 28 failed jobs, 2 of them (2026-09-20, 11-03) failed before any test and one (run 44333807030, 11-18) with the whole Selenium suite",
+   "no change to test/selenium on QA_5_2 from 2026-12-01 to 12-22"
+  ],
+  "fix_idea": "Wait for the dialog element to be clickable (and the overlay gone) before each click; scroll it into view.",
+  "mechanism": "ProceduresTest (test/selenium, QA_5_2) clicks a routine dialog element before it is interactable: ElementNotInteractableException or ElementClickInterceptedException. WebDriver timing, seen in the logs; which element and why it is late were not read in the code, not reproduced.",
+  "ticket": "",
+  "title": "Selenium Database/Procedures: element covered or not ready when clicked"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "note": "phpstan/phpstan-src first check (local session, 2026-12-19), window 2026-09-20..2026-12-19, full logs through gh; causes and fixes recorded 2026-12-22. Verdict partial: its one open cause was fixed upstream on 2026-12-22 (#7509).",
+ "candidate_min_branches": 2,
+ "repo": "phpstan/phpstan-src",
+ "workflows": [
+  "tests.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "2.4.x",
+  "2.3.x"
+ ],
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "infra"
+  ],
+  "ci_errors": false,
+  "data_set_in_key": false,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority"
+ },
+ "since": "2026-09-20",
+ "until": "2026-12-19"
+}

@@ -1,0 +1,31 @@
+{
+ "note": "phpmyadmin/phpmyadmin first check (local session, 2026-12-19), window 2026-09-20..2026-12-19, full logs through gh; causes and fixes recorded 2026-12-22. The Selenium jobs print testdox, which the parser does not read: their failures are UNATTRIBUTED job entries, counted by hand in the causes. SqlQuery and ServerSettings Selenium failures not analysed.",
+ "candidate_min_branches": 2,
+ "repo": "phpmyadmin/phpmyadmin",
+ "workflows": [
+  "tests.yml",
+  "test-selenium.yml"
+ ],
+ "events": [
+  "push",
+  "pull_request"
+ ],
+ "maintained_branches": [
+  "master",
+  "QA_5_2"
+ ],
+ "source": "gh",
+ "parser": {
+  "parsers": [
+   "phpunit",
+   "step",
+   "infra"
+  ],
+  "ci_errors": false,
+  "data_set_in_key": true,
+  "pr_commit_identity": "branch",
+  "same_commit_rule": "majority"
+ },
+ "since": "2026-09-20",
+ "until": "2026-12-19"
+}
