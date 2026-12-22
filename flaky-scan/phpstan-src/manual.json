@@ -1374,6 +1374,7 @@
   "links_searched": "2026-12-19"
  },
  "PHPStan\\Rules\\Methods\\OverridingMethodRuleTest::testBug3403#0d2ac0b0": {
+  "classification_override": "real",
   "links": [
    {
     "date": "2026-10-12",
@@ -1392,7 +1393,9 @@
     "title": "Allow PHPUnit 12"
    }
   ],
-  "links_searched": "2026-12-19"
+  "links_searched": "2026-12-19",
+  "notes": "2026-12-22: first check 2026-12-19, recorded 2026-12-22: not a failure. All 711 logs show it only under \"PHPUnit warnings\" (its data provider has more arguments than the test accepts); 571 of these runs end \"OK, but there were issues!\", the other 140 fail on other tests",
+  "status": "not-flaky"
  },
  "PHPStan\\Rules\\Methods\\ReturnTypeRuleTest::testBug8223#9388e36c": {
   "links_searched": "2026-12-19"
