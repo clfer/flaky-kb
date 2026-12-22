@@ -151,11 +151,14 @@ def find_pr(repo, branch):
 def main():
     ap = argparse.ArgumentParser(description="Read-only PR status for status-board records (records on stdin).")
     ap.add_argument("--ignore-bots", default="", help="comma-separated bot logins without the [bot] suffix")
-    BOTS.update(b for b in ap.parse_args().ignore_bots.split(",") if b)
+    BOTS.update(b.strip() for b in ap.parse_args().ignore_bots.split(",") if b.strip())
     for rec in json.load(sys.stdin):
         out = {"id": rec["id"]}
         url = rec.get("pr_url") or ""
         if not re.search(r"/pull/\d+", url) and rec.get("fix_branch"):
+            if not rec.get("repo"):  # one incomplete record must not cost the others their line
+                print(json.dumps(out | {"state": "unknown", "error": "no repo given"}, separators=(",", ":")))
+                continue
             url = find_pr(rec["repo"], rec["fix_branch"]) or ""
             if url:
                 out["new_pr_url"] = url
