@@ -52,7 +52,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 | `livewire` | livewire/livewire | `4.x` | `livewire-fork` | `lw-NN` | `livewire` |
 | `guzzle` | guzzle/guzzle | `8.6` | `guzzle-fork` | `gz-NN` | `guzzle` |
 | `phpspreadsheet` | PHPOffice/PhpSpreadsheet | `master` | `PhpSpreadsheet-fork` | `ps-NN` | `phpspreadsheet` |
-| `phpmyadmin` | phpmyadmin/phpmyadmin | `QA_5_2` | `phpmyadmin-fork` (not created yet, 2026-12-22) | `pma-NN` | `phpmyadmin` |
+| `phpmyadmin` | phpmyadmin/phpmyadmin | `QA_5_2` | `phpmyadmin-fork` | `pma-NN` | `phpmyadmin` |
 | `composer` (single fixes) | composer/composer | `main` | `composer-fork` | `cmp-NN` | `composer` |
 | `debugbar` (single fixes) | fruitcake/laravel-debugbar | `master` | `laravel-debugbar-fork` | `dbg-NN` | none |
 
