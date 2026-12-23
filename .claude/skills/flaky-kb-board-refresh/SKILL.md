@@ -44,6 +44,7 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    | `state` `merged` | `stage: merged` |
    | `state` `closed` | `stage: rejected` |
    | open, `draft` true and the last `convert_to_draft` is by someone other than the author (connector path: see Access) | `stage: maintainer-hold` |
+   | open, `draft` still true, stage already `maintainer-hold`, no `ready_for_review` in `new` | keep the stage, whatever the checks and comments say: the hold stands, its `convert_to_draft` is older than `since` |
    | open, any check failure | `stage: ci-failed` |
    | open, checks pending (no failure) | `stage: created` |
    | open, `checks` all success (no failure, no pending) | `stage: waiting-for-review`, unless the stage is `commented`, `commented-action` or `requested-change` and no new activity clears it |
