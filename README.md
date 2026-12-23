@@ -57,3 +57,11 @@ python3 flaky-scan/flaky_scan.py --help
 ## Changing the method
 Method files are edited in the method repository only; analyses then merge the change. `selftest` passes before every push
 that touches `flaky-scan/`. The other rules are in [CLAUDE.md](CLAUDE.md).
+
+## Licence
+Copyright 2026 Clément FERRIER. Free to use, change and share, companies included, but **not to sell**: Apache License 2.0
+with the Commons Clause. This makes it source-available, not open source. The exact terms are in [LICENSE](LICENSE);
+keep [NOTICE](NOTICE) when you share it.
+
+Quoted logs and code stay under the licence of the project they come from. A fix proposed to a project is under that
+project's licence.

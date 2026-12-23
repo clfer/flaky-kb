@@ -1,0 +1,9 @@
+flaky-kb
+Copyright 2026 Clément FERRIER
+https://github.com/clfer/flaky-kb
+
+Licensed under the Apache License, Version 2.0, with the "Commons Clause" License Condition v1.0: see LICENSE.
+
+Third-party material is not covered by that licence and stays under the licence of the project it comes from: CI log
+excerpts (those of the scanner's selftest cases included), test names and error messages, and lines of a project's code
+quoted in notes and patches. An analysis repository lists its own in THIRD-PARTY-NOTICES.md.
