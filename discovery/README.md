@@ -26,7 +26,7 @@ write to it.
 One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 `{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, detail, stack?, fork?, pipe?, decision?, decision_at?, updated_at, updated_by}`.
 - **Sessions write** `status`, `detail`, `stack`, `fork`, `pipe`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
-  `db_get`; never `set` an existing document, it would drop the user's decision). `detail` is one paragraph: date, verdict,
+  `db_get`; never `set` an existing document, it would drop the user's decision). `updated_at`: from the clock (PROTOCOL.md section 0, **Times**). `detail` is one paragraph: date, verdict,
   evidence with run ids. `pipe` = `{to_classify, candidates, at}` from `flaky_scan.py --dir <dir> pipe` (PROTOCOL.md section 0). `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
   first handover); `fork` = `<fork account>/<repo>-fork` once it exists (section 5.1; the fork account: `KNOWLEDGE.md` "This analysis").
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
