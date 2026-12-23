@@ -82,11 +82,18 @@ def activity(pr_author, items, kind, since):
 
 
 def checks(repo, sha):
-    runs, err = gh(f"repos/{repo}/commits/{sha}/check-runs", "-f", "per_page=100")
-    if err:
-        return "unknown"
+    runs, total, page = [], None, 1
+    while total is None or len(runs) < total:
+        data, err = gh(f"repos/{repo}/commits/{sha}/check-runs", "-f", "per_page=100", "-f", f"page={page}")
+        if err:
+            return "unknown"
+        found, total = data.get("check_runs", []), data.get("total_count", 0)
+        if not found and len(runs) < total:  # a missing run may be a failed one
+            return "unknown"
+        runs += found
+        page += 1
     c = {"success": 0, "failure": 0, "pending": 0}
-    for r in runs.get("check_runs", []):
+    for r in runs:
         if r.get("status") != "completed":
             c["pending"] += 1
         elif r.get("conclusion") in FAILED:
