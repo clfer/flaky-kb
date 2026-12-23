@@ -145,7 +145,8 @@ handover's. Collision (that name exists with another parent): the user picks the
 **Local:** the fork check is `gh api repos/<fork account>/<repo>-fork --jq '[.full_name, .parent.full_name]'` (its parent must be
 `<owner>/<repo>`); no fork: step 2 below. Then the clone with its `upstream` remote and git identity (`LOCAL.md` section 2), the
 extensions and services the tests need in the analysis's test runner, and step 6 without the environment. Steps 1 and 3-5 are
-for the cloud.
+for the cloud. When step 2 leaves the fork for later, clone the upstream (`git clone -o upstream …`), add the future fork's URL
+as `origin`, and go on.
 
 **Cloud:** every step below.
 
@@ -154,7 +155,19 @@ for the cloud.
    "Trusted repositories"), clone it, and check its parent: `gh api repos/<fork account>/<repo>-fork --jq '.parent.full_name'` must
    print `<owner>/<repo>`. A different parent: stop and tell the user (e.g. on 2026-12-04 the user's `laravel-fork` was a fork of
    `laravel/laravel`; the laravel stack uses `framework-fork`). Names compare case-insensitively.
-2. **No fork: give the link and stop.** Never fork or create a repository from the session. Reply, values filled in:
+2. **No fork.** Never create one from a session, except a local one when `KNOWLEDGE.md` "This analysis", key **Approvals**,
+   allows it, within the limits written there:
+   - **When:** only once a reviewed fix is ready to push. Until then, work in a clone of the upstream; a rejected or
+     already-fixed case then leaves no empty fork.
+   - **Before:** `<fork account>/<repo>-fork` does not exist, and the account has no fork of `<owner>/<repo>` under another
+     name: `gh repo list <fork account> --fork --limit 1000 --json nameWithOwner,parent --jq '.[] | select((.parent.owner.login
+     + "/" + .parent.name | ascii_downcase) == ("<owner>/<repo>" | ascii_downcase)) | .nameWithOwner'` prints nothing.
+     Otherwise stop and ask the user.
+   - **Create:** `gh repo fork <owner>/<repo> --fork-name <repo>-fork --default-branch-only --clone=false`, then the parent
+     check of step 1. Tell the user, and record it (step 6).
+   - A refused command: don't retry or work around it, give the link below.
+
+   In every other case, give the link and stop. Reply, values filled in:
    > Fork needed: open https://github.com/<owner>/<repo>/fork, Owner `<fork account>`, Repository name `<repo>-fork`, keep "Copy the
    > `<default branch>` branch only" checked, then "Create fork". Tell me when it's done.
 

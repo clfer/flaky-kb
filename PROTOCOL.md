@@ -16,7 +16,8 @@ An analysis repository adds what is its own:
     stack's short name, upstream, base, fork, record-id prefix and state directories, the directories a stack shares,
     the default target), **Fork account and defaults**, **Method** (the method repository and the command that takes
     it), **Analysis checkout** (`<kb>`: where the analysis is checked out, as seen from a fork clone), **Environments**
-    (cloud), **Approvals** (standing exceptions to `CLOUD.md` section 2), **Commit identity**, **Commit trailer**,
+    (cloud), **Approvals** (what the user approved in advance: exceptions to
+    `CLOUD.md` section 2, creating a fork from a local session, `discovery/README.md` section 5.1), **Commit identity**, **Commit trailer**,
     **Force-push**, **Test runner**, **Review worktree**, **Pre-fix gate**, **Handovers**, **Bots to ignore**,
     **Candidates page** (the address of the public Candidates site, `board/README.md`
     section 3), **Examples of PROTOCOL.md rules**, **Examples of PATTERNS.md rows**.
