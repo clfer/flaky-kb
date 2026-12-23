@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic flaky-test backlog builder for symfony/* GitHub Actions (default: symfony/symfony).
 
+A GitLab project is read when scan.json has a "gitlab" block (gitlab_source.py, no token).
 Other repositories use their own state directory (--dir) whose scan.json sets "repo" and,
 optionally, a "parser" block (see PARSER_OPTIONS); without them the symfony/symfony behaviour is unchanged.
 
@@ -113,6 +114,11 @@ def progress_heartbeat():
 
 DEFAULT_REPO = "symfony/symfony"
 REPO = DEFAULT_REPO  # overridden by scan.json "repo"
+# scan.json "gitlab": {"host": "gitlab.example.org", "forks": true, "delay": 0.5}: `repo` is a project of that GitLab, read
+# by gitlab_source.py without a token (README.md, "GitLab"); no such key = GitHub. `forks`: also the pipelines of its
+# merge requests that ran in a fork; `delay`: seconds between two requests.
+GITLAB = {}
+GITLAB_EVENTS = ["merge_request_event", "push", "schedule"]  # scan.json `events` when the key is absent
 # Per-repository options, read from scan.json "parser" (all off by default = symfony/symfony behaviour):
 #   parsers              log formats to read, from PARSERS (default DEFAULT_PARSERS; see parse_log)
 #   <parser name>        {options} of one parser, e.g. "phpunit": {"data_set_in_key": true}
@@ -129,12 +135,17 @@ REPO = DEFAULT_REPO  # overridden by scan.json "repo"
 #   series_any_job       classify: a series spans jobs (tests sharded across jobs whose split moves)
 #   test_paths           candidates: [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
 #   component_regex      candidates: regex on the key whose group 1 names the component in candidate file names
+#   sig_rules            signatures: extra [regex, replacement] rows, applied before SIG_RULES (random names of this repo)
+#   report_root          JUnit reports: regex removed from the start of a test's file path (the runner's checkout)
+#   report_max_failures  JUnit reports: failures kept per job, the first ones (default all): a broken change can fail
+#                        thousands of tests; keep it above scan.json `broken_run_max_entries`, which leaves such runs out
 # The flat phpunit/infra keys are kept for existing scan.json files; a parser sub-block overrides them.
 PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
                   "real_patterns", "flaky_patterns", "test_paths", "component_regex",
                   "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs",
                   "series_min_runs", "recurrence_min_hours", "recurrence_min_branches", "maintained_branches_regex",
-                  "mass_failure_min_tests", "series_any_job", "drop_flaky_patterns")
+                  "mass_failure_min_tests", "series_any_job", "drop_flaky_patterns", "sig_rules", "report_root",
+                  "report_max_failures")
 DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained branches (7.4, 1.x, 3.x, main)
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
@@ -169,7 +180,7 @@ BOARD_ID = re.compile(r"^[a-z]+-\d+(?:-[a-z0-9]+)*$")  # fix-12, ux-03, mb-01, f
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
 OPEN_STATUSES = ("new", "triaged", "fix-proposed", "regressed")  # fix-proposed: the reviewer still reads the brief
 # kinds whose excerpt is noise (log tails, timings): one signature per key
-CONSTANT_SIG_KINDS = ("unattributed", "timeout", "infra", "setup")
+CONSTANT_SIG_KINDS = ("unattributed", "timeout", "infra", "setup", "breakage")
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m|\[[0-9;]*m")
 TS = re.compile(r"^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ")
@@ -267,6 +278,24 @@ RETRIED_REASON = "passed on Playwright retry (listed as flaky)"
 
 
 # ---------------------------------------------------------------- helpers
+def on_gitlab():
+    return bool(GITLAB)
+
+
+def passed_ids(ledger):
+    """What `passed_on_rerun` looks up, from the runs.jsonl rows: the runs that ended green after a re-run (GitHub), or
+    the failed jobs whose last attempt passed (GitLab, `passed_on_retry_job_ids`: one job is retried alone, so the run's
+    end says nothing about it: a retried test can pass in a pipeline that failed elsewhere)."""
+    if on_gitlab():
+        return {j for r in ledger.values() for j in r.get("passed_on_retry_job_ids") or []}
+    return {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
+
+
+def passed_on_rerun(o, passed):
+    """Did this occurrence's job pass afterwards on the same commit? `passed`: passed_ids()."""
+    return o["job_id" if on_gitlab() else "run_id"] in passed
+
+
 def p(args, *parts):
     return os.path.join(args.dir, *parts)
 
@@ -493,6 +522,9 @@ SIG_RULES = [
 ]
 
 
+DEFAULT_SIG_RULES = tuple(SIG_RULES)
+
+
 def normalise(text):
     for rx, sub_ in SIG_RULES:
         text = rx.sub(sub_, text)
@@ -527,10 +559,16 @@ def sig_of(kind, excerpt):
 
 def branch_version(b):
     m = re.match(r"^(\d+)\.(\d+)$", b or "")
+    if not m and on_gitlab():  # 11.5.x = 11.5, and 11.x comes after every 11.<n>.x
+        x = re.match(r"^(\d+)\.(?:(\d+)\.)?x$", b or "")
+        if x:
+            return int(x.group(1)), int(x.group(2) or 98)
     return (int(m.group(1)), int(m.group(2))) if m else (99, 99)  # 8.x / main: newest
 
 
-def job_url(run_id, job_id):
+def job_url(run_id, job_id, project=None):
+    if on_gitlab():
+        return f"https://{GITLAB['host']}/{project or REPO}/-/jobs/{job_id}"
     return f"https://github.com/{REPO}/actions/runs/{run_id}/job/{job_id}"
 
 
@@ -541,7 +579,10 @@ def load_ledger(args):
     return {r["run_id"]: r for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())}
 
 
-RUN_FIELDS = ("branch", "workflow", "event", "sha", "date", "base")
+RUN_FIELDS = ("branch", "workflow", "event", "sha", "date", "base", "project")
+# GitLab rows of runs.jsonl only: the parent pipeline, the failed jobs whose last attempt passed, and the pipeline's
+# `updatedAt` when it was read (another value now = a retry since: `collect` reads it again).
+GITLAB_ROW_FIELDS = ("project", "parent", "passed_on_retry_job_ids", "updated_at")
 JOB_FIELDS = ("job_id", "run_id", "job")
 FAILURE_HEAD = ("key", "sig", "kind", "section", "component")
 UNKNOWN_RUN_VALUES = (None, "", "?")
@@ -621,7 +662,10 @@ def short_job(name):
     return name.replace("Unit Tests ", "unit ").strip()
 
 
-def run_url(run_id):
+def run_url(run_id, project=None):
+    """`project`: the fork a GitLab pipeline ran in (the run's `project`), when it is not `repo`."""
+    if on_gitlab():
+        return f"https://{GITLAB['host']}/{project or REPO}/-/pipelines/{run_id}"
     return f"https://github.com/{REPO}/actions/runs/{run_id}"
 
 
@@ -695,6 +739,10 @@ def add_bases(args, runs):
 
 
 def save_run(args, r):
+    if on_gitlab():  # a run of gitlab_source.run_of
+        jdump(p(args, "cache", "runs", f"{r['id']}.json"), {k: r[k] for k in (
+            "id", "workflow", "branch", "event", "sha", "created_at", "conclusion", "base") + GITLAB_ROW_FIELDS if r.get(k)})
+        return
     extra = {"base": r["base"]} if r.get("base") else {}
     jdump(p(args, "cache", "runs", f"{r['id']}.json"), {
         **extra,
@@ -750,10 +798,11 @@ def log_lines(args, job_id):
     return out
 
 
-def save_job(args, run_id, job_id, name, content, original_lines=None, full=False):
+def save_job(args, run_id, job_id, name, content, original_lines=None, full=False, fmt=None):
     """Store a job log (gzip); keep the longest copy if one already exists. full: the content is the whole job log
     (`gh api …/logs` or its signed URL, by collect and resolve), recorded as `"full": true` in the job meta so that
-    `resolve` reuses it (full_log_marked). ingest-mcp stores tails: never full."""
+    `resolve` reuses it (full_log_marked). ingest-mcp stores tails: never full. fmt "junit": the content is the job's JUnit
+    report, not its log ("" when it has none)."""
     log_path = p(args, "cache", "logs", f"{job_id}.log.gz")
     lines = content.count("\n") + 1
     meta_path = p(args, "cache", "jobs", f"{job_id}.json")
@@ -773,7 +822,7 @@ def save_job(args, run_id, job_id, name, content, original_lines=None, full=Fals
         "id": int(job_id), "run_id": int(run_id), "name": name, "log_lines": lines,
         "truncated": bool(original_lines and original_lines > lines),
         "original_lines": original_lines or lines,
-        **({"full": True} if full else {}),
+        **({"full": True} if full else {}), **({"format": fmt} if fmt else {}),
     })
 
 
@@ -998,7 +1047,8 @@ def with_listing(fields, listed):
     out = dict(fields)
     for k, v in (("branch", listed.get("branch")), ("workflow", listed.get("workflow")),
                  ("event", listed.get("event")), ("sha", listed.get("sha")),
-                 ("date", (listed.get("created_at") or "")[:10]), ("base", listed.get("base"))):
+                 ("date", (listed.get("created_at") or "")[:10]), ("base", listed.get("base")),
+                 ("project", listed.get("project"))):
         if v and out.get(k) in UNKNOWN_RUN_VALUES:
             out[k] = v
     head = listed.get("branch") or ""
@@ -1055,7 +1105,135 @@ def failed_runs(args, wf, event, window):
     return [r for r in add_bases(args, runs) if not skip_run(args, r)]
 
 
+# ---- GitLab (scan.json "gitlab"): the listing gives every pipeline with its failed jobs, so one collect reads the failed
+# pipelines and the green ones that hide a failed attempt.
+_GITLAB = {}  # "client": the one client of this process; (repo, events, forks): (since, runs) already listed
+
+
+def gitlab_client():
+    import gitlab_source
+    if "client" not in _GITLAB:
+        _GITLAB["client"] = gitlab_source.Client(GITLAB["host"], float(GITLAB.get("delay") or 0.5))
+    return _GITLAB["client"]
+
+
+def gitlab_runs(scan, since, until):
+    """The finished pipelines created from `since` to `until`, oldest first (gitlab_source.run_of), `scan.json`
+    out_of_scope_branches left out. Listed once per process."""
+    import gitlab_source
+    events = scan.get("events") or GITLAB_EVENTS
+    key = (REPO, tuple(events), bool(GITLAB.get("forks")))
+    if key not in _GITLAB or _GITLAB[key][0] > since:
+        def step(label, items):
+            with RunStep(label) as st:
+                for x in items:
+                    st.done += 1
+                    yield x
+        _GITLAB[key] = since, gitlab_source.list_runs(gitlab_client(), REPO, events, since, key[2], step)
+    skip = scan.get("out_of_scope_branches") or []
+    return [r for _, r in sorted(_GITLAB[key][1].items())
+            if since <= r["created_at"][:10] <= until and not out_of_scope(skip, r["branch"], r.get("base"))]
+
+
+def gitlab_test_jobs(scan, run):
+    """The failed test jobs of a pipeline, attempts included: name matched by scan.json `test_jobs` and not by
+    `skip_jobs`, and not allowed to fail (a job allowed to fail is watched by nobody, and says nothing of the pipeline)."""
+    keep, skip = re.compile(scan.get("test_jobs") or ""), re.compile(scan.get("skip_jobs") or r"(?!)")
+    return [j for j in run["failed_jobs"] if keep.search(j["name"]) and not skip.search(j["name"]) and not j["allow_failure"]]
+
+
+def gitlab_passed(run, jobs):
+    """The ids of `jobs` (failed attempts) whose last attempt passed. A job name with no failed last attempt may still
+    have been canceled or be running: the pipeline's successful jobs are read to tell."""
+    open_ = {j["name"] for j in jobs} - {j["name"] for j in jobs if not j["retried"]}
+    if not open_:
+        return []
+    ok = {j["name"] for j in gitlab_client().jobs(run.get("project") or REPO, run["id"], "SUCCESS") if not j["retried"]}
+    return sorted(j["id"] for j in jobs if j["name"] in open_ & ok)
+
+
+def collect_gitlab(args):
+    """Every finished pipeline of the window with a failed test job: the job's JUnit report -> cache/, save_run last. A
+    pipeline is read when it is new, or when its `updated_at` changed since (a job retried later); a job already in
+    runs.jsonl or in cache/ is not downloaded again. A pipeline with a call that failed for a passing reason is not
+    saved, so the next collect tries it again. A refusal stops the scan."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    import gitlab_source
+    scan, ledger = jload(p(args, "scan.json"), {}) or {}, load_ledger(args)
+    runs = [r for r in gitlab_runs(scan, args.since, args.until)
+            if not args.branches or r["branch"] in args.branches or r.get("base") in args.branches]
+    todo = []
+    for r in runs:
+        jobs = gitlab_test_jobs(scan, r)
+        seen = jload(p(args, "cache", "runs", f"{r['id']}.json")) or ledger.get(r["id"]) or {}
+        if jobs and (args.force or args.refresh or seen.get("updated_at") != r["updated_at"]):
+            todo.append((r, jobs))
+    print(f"{len(runs)} finished pipelines in {args.since}..{args.until}, {len(todo)} to read", file=sys.stderr)
+
+    def job(r, j):
+        known = (ledger.get(r["id"]) or {}).get("failed_job_ids") or []
+        if not args.refresh and (log_file(args, j["id"]) or j["id"] in known and not args.force):
+            return False
+        save_job(args, r["id"], j["id"], j["name"], gitlab_client().report(j["report"]) if j["report"] else "", full=True,
+                 fmt="junit")
+        return True
+
+    pool, got_all, failed = ThreadPoolExecutor(max_workers=max(1, args.jobs)), 0, 0
+    try:
+        with RunStep("fetch the reports of pipelines", len(todo)) as st:
+            ahead, window = 2 * max(1, args.jobs), []
+            for i, (r, jobs) in enumerate(todo):
+                st.done, st.note = i, f"{got_all} reports, {failed} errors"
+                while len(window) <= i + ahead and len(window) < len(todo):
+                    r_, jobs_ = todo[len(window)]
+                    window.append((pool.submit(gitlab_passed, r_, jobs_), [(j, pool.submit(job, r_, j)) for j in jobs_]))
+                passed, reports = window[i]
+                got, errors, retry = 0, 0, False
+                for what, fut in [(f"run {r['id']}", passed)] + [(f"job {j['id']}", f) for j, f in reports]:
+                    try:
+                        res = fut.result()
+                        got += res is True
+                    except gitlab_source.Refused as e:
+                        progress(args, f"error {what}: {scrub(str(e))[:200]}")
+                        raise
+                    except RuntimeError as e:
+                        retry |= isinstance(e, gitlab_source.Retryable) or fut is passed
+                        print(f"  ! {what}: {scrub(str(e))[:300]}", file=sys.stderr)
+                        progress(args, f"error {what}: {scrub(str(e))[:200]}")
+                        errors += 1
+                window[i] = None
+                got_all, failed = got_all + got, failed + errors
+                if not retry:
+                    save_run(args, {**r, "passed_on_retry_job_ids": passed.result()})
+                progress(args, f"{r['created_at'][:10]} {r['workflow']} {r['branch']} run {r['id']}: {got} reports, "
+                               f"{errors} errors" + (", retry later" if retry else ""))
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+    print(f"{len(todo)} pipelines read, {got_all} reports, {failed} errors", file=sys.stderr)
+
+
+def collect_all_gitlab(args):
+    """collect_all_runs for a GitLab source. `run_attempt` 2: a green pipeline with a failed attempt of a test job."""
+    scan, rows = jload(p(args, "scan.json"), {}) or {}, load_allruns(args)
+    for r in gitlab_runs(scan, args.since, args.until):
+        rows[r["id"]] = {"run_id": r["id"], **{k: r[k] for k in ("workflow", "event", "branch", "sha", "created_at", "conclusion")},
+                         "run_attempt": 2 if r["conclusion"] == "success" and gitlab_test_jobs(scan, r) else 1,
+                         **{k: r[k] for k in ("base", "project") if r.get(k)}}
+    with open(p(args, "allruns.jsonl"), "w", encoding="utf-8") as f:
+        for rid in sorted(rows):
+            f.write(json.dumps(rows[rid], sort_keys=True) + "\n")
+    print(f"all-runs: {len(rows)} runs in allruns.jsonl", file=sys.stderr)
+
+
 def cmd_collect(args):
+    if on_gitlab():
+        if args.all_runs:
+            return collect_all_gitlab(args)
+        if args.reruns:
+            print("collect --reruns: nothing to do on GitLab, `collect` reads the retried jobs too", file=sys.stderr)
+            return None
+        return collect_gitlab(args)
     window = f"{args.since}..{args.until}"
     ledger = load_ledger(args)
     if args.all_runs:
@@ -1558,11 +1736,65 @@ def resolve_cut_names(args, recs, old):
             r["key"] = found[0]
 
 
+XML_FORBIDDEN = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")  # a test may print them; XML has no way to hold them
+
+
+def junit_excerpt(el, own):
+    """The line of a JUnit <failure> or <error> that says what went wrong: the first one that is neither the test's own
+    name (`own`) nor a line of a JavaScript stack; an error with no message is told apart by where it was thrown."""
+    lines = [clean(l).strip() for l in (el.text or "").splitlines()]
+    stack = next((l for l in lines if re.match(r"at \S", l)), "")
+    said = next((l for l in lines if l and l != own and not re.match(r"at \S", l)), "")
+    said = said or clean((el.get("message") or "").strip().split("\n")[0]).strip()
+    if stack and (not said or re.fullmatch(r"\w*Error:?", said)):
+        said = f"{said} {stack}".strip()
+    return said or el.get("type") or el.tag
+
+
+def parse_junit(text):
+    """(records, readable) of a JUnit report: one record per <failure> or <error> of a <testcase>, keyed `Class::method` as
+    parse_phpunit does (`data_set_in_key`, `ignore_key_prefixes`), or `<class>::<name>` for another runner. `component`:
+    the test's file, without parser `report_root`. A report may hold several XML documents, one per process."""
+    import xml.etree.ElementTree as ET
+    opts, out, readable = parser_opts("phpunit"), [], True
+    for doc in re.split(r"(?=<\?xml )", text):
+        if not doc.strip():
+            continue
+        try:
+            root = ET.fromstring(XML_FORBIDDEN.sub("", doc.strip()).encode("utf-8", errors="replace"))
+        except ET.ParseError:  # a process killed while it wrote its report
+            readable = False
+            continue
+        for tc in root.iter("testcase"):
+            cls, name = tc.get("class") or tc.get("classname") or "?", tc.get("name") or "?"
+            if any(cls.startswith(px) for px in opts.get("ignore_key_prefixes", [])):
+                continue
+            own, key = f"{cls}::{name}", f"{cls}::{name}"[:300]
+            m = re.match(r"\w+", name) if "\\" in cls else None
+            if m:
+                ds = DATA_SET.match(name, m.end()) if opts.get("data_set_in_key") else None
+                key = f"{cls}::{m.group(0)}" + (f"@{next(g for g in ds.groups() if g is not None)}" if ds else "")
+            file = re.sub(CFG["report_root"], "", tc.get("file") or "") if CFG.get("report_root") else tc.get("file")
+            out += [{"key": key, "kind": "test", "section": el.tag, "excerpt": junit_excerpt(el, own)[:200], "component": file or None}
+                    for el in tc if el.tag in ("failure", "error")]
+    return out, readable
+
+
 def job_records(args, job):
     """The records one cached job log gives, before the run fields are added: parse_lines, else one UNATTRIBUTED
     record (from the log's last lines), each key + kind once. Depends only on the log, the job meta, the scan.json
     parser block and the code parser_source_key covers: what the parse cache (parse_cache_key) keeps."""
-    failures, lines = parse_lines(log_lines(args, job["id"]))
+    if job.get("format") == "junit":
+        text = read_log(args, job["id"])
+        failures, readable = parse_junit(text)
+        failures = failures[:CFG.get("report_max_failures")]
+        if not failures:
+            failures = [{"key": f"UNATTRIBUTED {short_job(job['name'])}", "kind": "unattributed", "section":
+                         "no JUnit report" if not text.strip() else "no failed test in the JUnit report" if readable
+                         else "JUnit report not readable", "excerpt": "", "component": None}]
+        lines = []
+    else:
+        failures, lines = parse_lines(log_lines(args, job["id"]))
     if not failures:
         end = next((k for k, l in enumerate(lines) if "Process completed with exit code" in l), len(lines))
         tail = [l for l in lines[:end] if l.strip() and not l.startswith("##[")][-3:]
@@ -1681,14 +1913,13 @@ def cmd_parse(args):
             # A log fetched by hand (save_job only) has no cache/runs file: take the run from runs.jsonl,
             # or every record of that job would be rewritten with branch "?" and no date.
             row = ledger[job["run_id"]]
-            run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha", "base") if row.get(k)},
+            run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha", "base", "project") if row.get(k)},
                    "created_at": row.get("date") or "", **{k: v for k, v in run.items() if v}}
         base = {"run_id": job["run_id"], "job_id": job["id"], "job": short_job(job["name"]),
                 "branch": run.get("branch", "?"), "workflow": run.get("workflow", "?"),
                 "event": run.get("event", "?"), "sha": run.get("sha", "?"),
                 "date": (run.get("created_at") or "")[:10]}
-        if run.get("base"):
-            base["base"] = run["base"]
+        base.update({k: run[k] for k in ("base", "project") if run.get(k)})
         key = parse_cache_key(args, job["id"], code_key) if use_cache else None
         hit = jload(p(args, "cache", "parse", f"{job['id']}.json")) if reuse else None
         if hit and hit.get("key") == key:
@@ -1763,6 +1994,7 @@ def write_ledger(args, recs, strict=False, listing=None):
             "branch": cached.get("branch") or old.get("branch") or rec.get("branch", "?"),
             "sha": cached.get("sha") or old.get("sha") or rec.get("sha", "?"),
             "date": (cached.get("created_at") or "")[:10] or old.get("date") or rec.get("date", "?"),
+            **{k: v for k in GITLAB_ROW_FIELDS if (v := cached.get(k) or old.get(k))},
         }, listing.get(rid))
         rows.append({
             **fields,
@@ -1847,6 +2079,8 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     text = " ".join([key] + [o["excerpt"] for o in occ])
     if kind == "unattributed":
         return "unknown", "failing test not visible in log (re-fetch full log)"
+    if kind == "breakage":
+        return "real", "known breakage of the environment (scan.json known_breakages)"
     if kind == "deprecation":
         return "real", "deprecation"
     if kind == "notice":
@@ -1877,8 +2111,8 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     maintained = re.compile(rules.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     ident = lambda o: o["sha"] if maintained.search(o.get("branch") or "") else ("branch", o.get("branch"))
     per_sha = {}
-    for o in free:
-        per_sha.setdefault(o["sha"], set()).add(o["job_id"])
+    for o in free:  # `_attempt`, `_passed_too`: GitLab only (RunContext)
+        per_sha.setdefault(o["sha"], set()).update([] if o.get("_passed_too") else [o.get("_attempt") or o["job_id"]])
     max_jobs_same_sha = max(len(v) for v in per_sha.values())
     if rules.get("same_commit_rule") == "majority":
         wide = sum(1 for v in per_sha.values() if len(v) >= 3)
@@ -2037,7 +2271,7 @@ def suggest_t(e, git, base_branch, maintained):
     base and its commit (for a merged branch, the base just before the merge: Git.fork_point) lists the test's file.
     The base is the PR's when it is a maintained branch, else scan.json `base_branch`, else the PR's whatever it is.
     {rule, evidence, verified (the commits checked)} when it holds; None when it does not or cannot be checked."""
-    tp = test_path(e["key"])
+    tp = test_file(e)
     if not tp or not git:
         return None
     seen = {}
@@ -2103,7 +2337,9 @@ def class_of(key):
 
 class RunContext:
     """Per-occurrence facts for classify(), computed on the fly (never stored):
-    _rerun  - the run passed after a re-run (runs.jsonl conclusion "success");
+    _rerun  - the run passed after a re-run (runs.jsonl conclusion "success"), or the job did (GitLab, passed_ids);
+    _attempt, _passed_too - GitLab only: what counts as one job of a commit (two attempts of a job are one), and whether
+              the same commit has a pipeline of this variant with no failed test job: a commit runs in many pipelines there;
     _series - length of the run of consecutive failures of this key#sig in this job on this branch
               (0 if shorter than `series_min_runs`), from allruns.jsonl (green runs included);
     _t      - the run's UTC day (epoch of its midnight), from allruns.jsonl created_at else the runs.jsonl date, for
@@ -2117,6 +2353,9 @@ class RunContext:
         ledger = load_ledger(args)
         allruns = load_allruns(args)
         self.green_after_rerun = {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
+        self.passed = passed_ids(ledger)
+        self.passed_variants = {(r.get("sha"), r.get("workflow")) for rid, r in allruns.items()
+                                if r.get("conclusion") == "success" and rid not in ledger} if on_gitlab() else set()
         self.unsure_jobs = {}  # run_id -> job names stopped by a non-test failure (fatal, timeout, unattributed...)
         for r in recs:
             if r["kind"] not in ("test", "notice"):  # a notice does not stop the job's tests
@@ -2178,7 +2417,10 @@ class RunContext:
         groups = {}
         for o in out:
             o["_mass"] = self.mass.get((o["job_id"], sig), (0, 0))
-            o["_rerun"] = o["run_id"] in self.green_after_rerun
+            o["_rerun"] = passed_on_rerun(o, self.passed)
+            if on_gitlab():
+                o["_attempt"] = (o["run_id"], o.get("job"))
+                o["_passed_too"] = (o.get("sha"), o.get("workflow")) in self.passed_variants
             o["_t"] = self.epoch.get(o["run_id"], 0)
             o["_series"] = 0
             job = None if CFG.get("series_any_job") else o.get("job")
@@ -2229,12 +2471,27 @@ def save_manual(args, backlog):
     jdump(p(args, "manual.json"), manual)
 
 
+def known_breakages(recs, scan, passed):
+    """The records with the ones scan.json `known_breakages` explains given its key: [{"job": regex, "branch": regex of the
+    whole target branch (the run's own when it has none), "label"}]. Only a job that names no test and that no attempt
+    passed; failures.jsonl keeps the record as parsed, so a rule removed gives the job back."""
+    rules = scan.get("known_breakages") or []
+    out = []
+    for r in recs:
+        hit = next((b for b in rules if r["kind"] == "unattributed" and not passed_on_rerun(r, passed)
+                    and re.search(b["job"], r["job"]) and re.fullmatch(b["branch"], r.get("base") or r.get("branch") or "")), None)
+        out.append({**r, "key": f"BREAKAGE {hit['label']}", "kind": "breakage", "sig": sig_of("breakage", "")} if hit else r)
+    return out
+
+
 def cmd_classify(args):
     """failures.jsonl + manual.json -> out/backlog.json (+ manual.json: regressed status). No previous backlog is read."""
     recs = load_failures(args)
     manual = jload(p(args, "manual.json"), {}) or {}
     git = Git(args.repo) if getattr(args, "repo", None) else None
     scan = jload(p(args, "scan.json"), {}) or {}
+    if scan.get("known_breakages"):
+        recs = known_breakages(recs, scan, passed_ids(load_ledger(args)))
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
@@ -2259,7 +2516,7 @@ def cmd_classify(args):
         merged = {}
         for o in occ:
             merged[(o["run_id"], o["job_id"])] = {k: o[k] for k in
-                ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt", "base") if k in o}
+                ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt", "base", "project") if k in o}
         occurrences = [merged[k] for k in sorted(merged)]
         kind = occ[0]["kind"]
         key, sg = eid.rsplit("#", 1)
@@ -2436,14 +2693,62 @@ def cached_search(dirs, term):
     return None
 
 
+TRACKER_PAGES = 50  # most pages of the tracker's list read by one `link`
+
+
+def tracker_issues(args, tracker, refresh=False, fetch=None):
+    """The issues of scan.json `tracker`, as the search cache holds them: a JSON list read page after page (from 0) until
+    one is empty or repeats, `delay` seconds apart, once per UTC day (<flaky-scan>/.cache/search/<repo>/tracker-<day>.json).
+    tracker: {"url", "page_param", "items": key of the list, "number", "title", "state", "created" (epoch): keys of an item,
+    "closed": values of `state` that mean closed, "delay", "issue": address with {number}}."""
+    import datetime as dt
+
+    import gitlab_source
+    path = os.path.join(search_cache_dirs(args)[0], f"tracker-{time.strftime('%Y-%m-%d', time.gmtime())}.json")
+    found = None if refresh else jload(path)
+    if found is not None:
+        return found
+    fetch = fetch or gitlab_source.Client(host_of(tracker["url"]), float(tracker.get("delay") or 1)).fetch
+    found, closed = {}, {str(x) for x in tracker.get("closed") or []}
+    for page in with_progress("list the tracker's issues, pages", range(TRACKER_PAGES)):
+        try:
+            rows = json.loads(fetch(f"{tracker['url']}&{tracker.get('page_param') or 'page'}={page}")).get(tracker["items"]) or []
+        except RuntimeError as e:
+            if not page or not str(e).endswith("HTTP 404"):
+                raise
+            rows = []  # past the last page
+        new = {int(x[tracker["number"]]): x for x in rows if int(x[tracker["number"]]) not in found}
+        if not new:
+            break
+        for n, x in new.items():
+            found[n] = {"number": n, "title": x[tracker["title"]], "pr": False,
+                        "state": "closed" if str(x.get(tracker["state"])) in closed else "open",
+                        "created_at": dt.datetime.fromtimestamp(int(x.get(tracker["created"]) or 0), dt.timezone.utc).isoformat()}
+    else:
+        print(f"  ! tracker: {TRACKER_PAGES} pages read and more to come: the list is cut", file=sys.stderr)
+    found = [found[n] for n in sorted(found)]
+    jdump(path, found)
+    return found
+
+
+def tracker_matches(issues, terms):
+    """The issues whose title names the test class (the method when the class is unknown) as a word; `terms`: search_terms."""
+    rx = re.compile(r"(?<!\w)" + re.escape(terms[-1]) + r"(?!\w)") if terms else re.compile(r"(?!)")
+    return [it for it in issues if rx.search(it["title"])]
+
+
 def cmd_link(args):
     """Related issues/PRs of the flaky, state-leak and unknown entries (--classes): one search per term (the method
     name; also the class without --quick), issues and PRs together (`pr` comes from the item's pull_request field)."""
     # Skipped: entries with links or a `links_searched` date (unless --refresh), and entries that get no candidate
     # file (single_branch_noise; unless --all-entries).
+    scan = jload(p(args, "scan.json"), {}) or {}
+    if on_gitlab() and not scan.get("tracker"):
+        print("link: scan.json has no `tracker`: nothing to search", file=sys.stderr)
+        return
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {})
-    items, noise, _ = candidate_items(args, backlog, jload(p(args, "scan.json"), {}) or {})
+    items, noise, _ = candidate_items(args, backlog, scan)
     scopes = {}
     for eid, e, scope, occ, meth in items:
         scopes.setdefault(eid, set()).add((eid, scope) in noise)
@@ -2457,6 +2762,7 @@ def cmd_link(args):
             skipped += 1
             continue
         todo.append(k)
+    issues = tracker_issues(args, scan["tracker"], args.refresh) if on_gitlab() and todo and not args.dry_run else []
     dirs = search_cache_dirs(args)
     pacer = Pacer(SEARCH_FLOOR if args.sleep is None else args.sleep)
     today = time.strftime("%Y-%m-%d", time.gmtime())
@@ -2467,8 +2773,11 @@ def cmd_link(args):
         for key in with_progress("link: entries", todo):
             links = {}
             terms = search_terms(backlog[key])[:1 if args.quick else 2]
-            for term in terms:
-                items_ = None if args.refresh and term not in fresh else cached_search(dirs, term)
+            for term in terms[:1] if on_gitlab() else terms:
+                if on_gitlab():  # one list for every entry
+                    items_, term = tracker_matches(issues, search_terms(backlog[key])), "tracker"
+                else:
+                    items_ = None if args.refresh and term not in fresh else cached_search(dirs, term)
                 if items_ is None:
                     if args.dry_run:
                         calls += term not in planned
@@ -2517,14 +2826,14 @@ def cmd_report(args):
     meta = jload(p(args, "scan.json"), {}) or {}
     out = [f"# Flaky test backlog — {REPO}", "",
            f"Window: {meta.get('since', '?')} → {meta.get('until', '?')} · workflows: "
-           f"{', '.join(meta.get('workflows', WORKFLOWS))} · events: {', '.join(meta.get('events', ['push']))}",
+           f"{'every pipeline' if on_gitlab() else ', '.join(meta.get('workflows', WORKFLOWS))} · events: {', '.join(meta.get('events', ['push']))}",
            "", "Generated by `flaky_scan.py report` from `out/backlog.json` (do not edit this file; set manual fields with `annotate`).",
            "", "| # | test / signature | sig | class | why | occ | branches | jobs | first excerpt | runs | links | status |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, e in enumerate(rows, 1):
         occ = e["occurrences"]
         cls = e.get("classification_override") or e["classification"]
-        runs = sorted({o["run_id"] for o in occ})
+        runs = sorted({(o["run_id"], o.get("project") or "") for o in occ})
         fb = e.get("fixed_by") or {}
         fixed = f" (fixed by #{fb['pr']})" if fb.get("pr") else ""
         if (e.get("fix_check") or {}).get("open_branches"):
@@ -2534,7 +2843,7 @@ def cmd_report(args):
             ", ".join(sorted({o["branch"] for o in occ})),
             md("; ".join(sorted({o["job"] for o in occ}))[:120]),
             md(occ[0]["excerpt"][:110] if occ else "(no occurrence left)"),
-            " ".join(f"[{r}]({run_url(r)})" for r in runs[:4]) + (" …" if len(runs) > 4 else ""),
+            " ".join(f"[{r}]({run_url(r, project)})" for r, project in runs[:4]) + (" …" if len(runs) > 4 else ""),
             " ".join(f"#{l['number']}{'(PR)' if l['pr'] else ''}" for l in e.get("links", [])[:4]) or "—",
             md(e.get("status", "new")) + md(fixed) + (f" — {md(e['notes'])}" if e.get("notes") else ""),
         ))
@@ -2781,6 +3090,10 @@ def ordered_map(fn, items, workers):
 
 def cmd_resolve(args):
     """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none (--full-logs: full log always)."""
+    if on_gitlab():  # a job log needs a token there: never read in number
+        print("resolve: nothing to do on GitLab: a job's failures come from its JUnit report. Read the log of one job by "
+              "hand (KNOWLEDGE.md \"This analysis\" says with which token).", file=sys.stderr)
+        return
     recs = load_failures(args)
     meta_by_job = {r["job_id"]: r for r in recs}
     jobs = sorted({r["job_id"] for r in recs if r["kind"] == "unattributed"} | set(args.jobs or []))
@@ -3237,6 +3550,11 @@ def test_path(key):
     return "src/" + cls.replace("\\", "/") + ".php"
 
 
+def test_file(e):
+    """The file of an entry's test: the one its JUnit report names (`component`, GitLab), else test_path's guess."""
+    return e.get("component") if on_gitlab() else test_path(e["key"])
+
+
 # A watch (status triaged, class unknown, no board record) with no failure in the WATCH_DAYS days before scan.json
 # `until` leaves the candidates: GitHub keeps job logs about 90 days (PROTOCOL.md section 0, log retention).
 WATCH_DAYS = 90
@@ -3322,11 +3640,11 @@ def candidate_fnames(items):
     return out, shared
 
 
-def single_branch_noise(items, green_after_rerun, min_branches, maintained=None):
+def single_branch_noise(items, passed, min_branches, maintained=None):
     """(entry id, scope) pairs not written as candidates (scan.json candidate_min_branches; 0 = off): the test class
     + signature group (the entry alone for a key without `::`) failed on fewer than `min_branches` distinct branches
     (for PR runs, `<owner>:<head branch>`), never on a maintained branch (`maintained`, a compiled regex), and never
-    in a run that passed on re-run, and the entry is not annotated (status new, no owner, board, notes or override).
+    in a run that passed on re-run (`passed`: passed_ids), and the entry is not annotated (status new, no owner, board, notes or override).
     These are the bugs of the feature / PR branch."""
     if not min_branches:
         return set()
@@ -3336,7 +3654,7 @@ def single_branch_noise(items, green_after_rerun, min_branches, maintained=None)
     for eid, e, scope, occ, meth in items:
         g = group(eid, e)
         branches.setdefault(g, set()).update(o["branch"] for o in occ)
-        if any(o["run_id"] in green_after_rerun or maintained and maintained.search(o["branch"] or "") for o in occ):
+        if any(passed_on_rerun(o, passed) or maintained and maintained.search(o["branch"] or "") for o in occ):
             rerun.add(g)  # a re-run pass or a maintained branch keeps the group
     return {(eid, scope) for eid, e, scope, occ, meth in items
             if len(branches[group(eid, e)]) < min_branches and group(eid, e) not in rerun
@@ -3361,7 +3679,7 @@ def candidate_items(args, backlog, scan):
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
-    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
+    noise = single_branch_noise(items, passed_ids(load_ledger(args)),
                                 min_br, maintained)
     return items, noise, min_br
 
@@ -3513,7 +3831,7 @@ def cmd_candidates(args):
         text = " ".join([e["key"]] + [o["excerpt"] for o in occ])
         kb_hits = [(path, r) for path, r in kb if any(f_ in text for f_ in r[3])]
         windows_only = all("windows" in o["workflow"] for o in occ)
-        tp = test_path(e["key"])
+        tp = test_file(e)
         lines = [
             f"# {e['key']}", "",
             "<!-- generated by flaky_scan.py candidates; do not edit: set manual fields with `annotate` (manual.json) -->", "",
@@ -3532,7 +3850,8 @@ def cmd_candidates(args):
             "## Occurrences", "",
             "| run | job | branch | job name | sha | date | excerpt |", "|---|---|---|---|---|---|---|"]
         for o in sorted(occ, key=lambda o: (o["date"], o["run_id"], o["job_id"])):
-            lines.append(f"| [{o['run_id']}]({run_url(o['run_id'])}) | [{o['job_id']}]({job_url(o['run_id'], o['job_id'])}) "
+            lines.append(f"| [{o['run_id']}]({run_url(o['run_id'], o.get('project'))}) "
+                         f"| [{o['job_id']}]({job_url(o['run_id'], o['job_id'], o.get('project'))}) "
                          f"| {o['branch']} | {md(o['job'])} | {o['sha']} | {o['date']} | {md(o['excerpt'][:160])} |")
         lines += ["", "## Notes, links and fix status", ""]
         lines.append(f"- Notes: {md(e.get('notes')) or '—'}")
@@ -3611,7 +3930,7 @@ def cmd_candidates(args):
              "inherited": e.get("inherited_from") or "",
              **({"suggested": e["suggested"]} if e.get("suggested") else {}),
              "last_seen": max(o["date"] for o in occ),
-             "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
+             "jobs": [{"url": job_url(o["run_id"], o["job_id"], o.get("project")), "branch": o["branch"], "date": o["date"],
                        "job": o["job"], "excerpt": o["excerpt"][:160]}
                       for o in sorted(occ, key=lambda o: (o["date"], o["run_id"], o["job_id"]), reverse=True)]}
             for fname, e, cls, branches, occ in sorted(index, key=lambda x: (-len(x[4]), x[0]))]
@@ -3634,7 +3953,7 @@ def cmd_candidates(args):
                        "fixed_pr": (e.get("fixed_by") or {}).get("pr") or 0,
                        "branches": sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b)),
                        "occurrences": len(occ), "first_seen": occ[-1]["date"], "last_seen": occ[0]["date"],
-                       "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
+                       "jobs": [{"url": job_url(o["run_id"], o["job_id"], o.get("project")), "branch": o["branch"], "date": o["date"],
                                  "job": o["job"], "excerpt": o["excerpt"][:160]} for o in occ[:3]]})
     others.sort(key=lambda r: (-r["occurrences"], r["test"], r["sig"]))
     write_records(os.path.join(outdir, "others.json"), others)
@@ -3893,7 +4212,7 @@ def pipe_counts(args):
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
-    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
+    noise = single_branch_noise(items, passed_ids(load_ledger(args)),
                                 int(scan.get("candidate_min_branches") or 0), maintained)
     listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise}
     n = {"to_classify": 0, "candidates": 0}
@@ -3982,16 +4301,22 @@ def cmd_scan(args):
         overlap = max(overlap, scan["since"])
     base = {**vars(args), "branches": [], "refresh": False, "force": False, "all_runs": False, "reruns": False,
             "workflows": scan.get("workflows") or WORKFLOWS, "events": scan.get("events") or ["push"]}
+    if on_gitlab():  # one listing tells every new or changed pipeline: the overlap is always read
+        base["skip_branches"] = scan.get("out_of_scope_branches") or []
     before = str(dt.date.fromisoformat(prev) - dt.timedelta(days=1))
-    missing = missing_failed_runs(argparse.Namespace(**base), f"{overlap}..{before}") if overlap <= before else 0
-    start = overlap if missing else prev
-    print(f"scan: {missing} failed runs of {overlap}..{before} in neither runs.jsonl nor cache/runs/; failed runs from "
+    missing = (missing_failed_runs(argparse.Namespace(**base), f"{overlap}..{before}")
+               if overlap <= before and not on_gitlab() else 0)
+    start = overlap if missing or on_gitlab() else prev
+    if on_gitlab():
+        print(f"scan: pipelines created from {overlap} to {args.until}, the new ones and those a retry changed", file=sys.stderr)
+    else:
+        print(f"scan: {missing} failed runs of {overlap}..{before} in neither runs.jsonl nor cache/runs/; failed runs from "
           f"{start}, all-runs and re-runs from {overlap}, to {args.until}", file=sys.stderr)
     progress(args, f"{SCAN_MARK}{start}..{args.until}, overlap from {overlap}")
     steps = [("collect", cmd_collect, {"since": start, "until": args.until}),
              ("collect --all-runs", cmd_collect, {"since": overlap, "until": args.until, "all_runs": True}),
              ("collect --reruns", cmd_collect, {"since": overlap, "until": args.until, "reruns": True})]
-    for label, fn, extra in steps:
+    for label, fn, extra in steps[:2] if on_gitlab() else steps:
         print(f"scan: {label} {extra['since']}..{extra['until']}", file=sys.stderr)
         with RunStep(f"scan: {label}"):
             fn(argparse.Namespace(**{**base, **extra}))
@@ -4003,8 +4328,9 @@ def cmd_scan(args):
                "parallel": args.jobs}
     link = {**plain, "classes": list(LINK_CLASSES), "refresh": False, "quick": True, "match": None, "sleep": None,
             "all_entries": False, "dry_run": False}
-    for label, fn, ns in (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
-                          ("link --quick", cmd_link, link), ("all", cmd_all, plain)):
+    after = (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
+             ("link --quick", cmd_link, link), ("all", cmd_all, plain))
+    for label, fn, ns in after[2:] if on_gitlab() else after:
         print(f"scan: {label}", file=sys.stderr)
         with RunStep(f"scan: {label}"):
             fn(argparse.Namespace(**ns))
@@ -4239,6 +4565,10 @@ def api_failed_runs(scan, since, until):
     runs API lists as failed now (their latest attempt), created from `since` to `until`, a week at a time (at most
     1000 results per query); `branch` as run_branch labels it, `base` None (api_bases sets the ones needed)."""
     out = {}
+    if on_gitlab():  # `tests`: whether a test job failed in it (collect reads no other)
+        return {r["id"]: {"date": r["created_at"][:10], "created_at": r["created_at"], "event": r["event"],
+                          "base": r.get("base"), "branch": r["branch"], "tests": bool(gitlab_test_jobs(scan, r))}
+                for r in gitlab_runs(scan, since, until) if r["conclusion"] == "failure"}
     for wf in scan.get("workflows") or []:
         for week in with_progress(f"list failed runs, {wf}, weeks", week_slices(since, until)):
             for event in scan.get("events") or ["push"]:
@@ -4261,7 +4591,7 @@ def api_bases(args, api, ledger, listed):
 
 
 FAILED_RUN_EXPECTED = ("out_of_scope_branches", "not failed in the runs API now",
-                       "created after the last run allruns.jsonl lists")
+                       "created after the last run allruns.jsonl lists", "no failed test job")
 
 
 def failed_runs_by_day(api, ledger, listed, scan, since, until):
@@ -4269,9 +4599,9 @@ def failed_runs_by_day(api, ledger, listed, scan, since, until):
     rows of conclusion failure of the same workflows and events, each difference named by run. Expected differences:
     a branch out of scope (collect skips it), a run re-run green since `collect` (the API reports its latest attempt)
     and a run created after the last one allruns.jsonl lists; any other is a gap of the collect."""
-    wfs, evs = set(scan.get("workflows") or []), set(scan.get("events") or ["push"])
+    wfs, evs = set(scan.get("workflows") or []), set(scan.get("events") or (GITLAB_EVENTS if on_gitlab() else ["push"]))
     skip = scan.get("out_of_scope_branches") or []
-    mine = {rid for rid, r in ledger.items() if r.get("conclusion") == "failure" and r.get("workflow") in wfs
+    mine = {rid for rid, r in ledger.items() if r.get("conclusion") == "failure" and (on_gitlab() or r.get("workflow") in wfs)
             and r.get("event") in evs and since <= (r.get("date") or "")[:10] <= until}
     last_listed = max((r.get("created_at") or "" for r in listed.values()), default="")
 
@@ -4281,6 +4611,8 @@ def failed_runs_by_day(api, ledger, listed, scan, since, until):
             return "not failed in the runs API now"
         if out_of_scope(skip, a["branch"], a.get("base") or own.get("base")):
             return "out_of_scope_branches"
+        if a.get("tests") is False:
+            return "no failed test job"
         if rid in ledger:
             return f"runs.jsonl conclusion {ledger[rid].get('conclusion')}"
         if not own and a.get("created_at", "") > last_listed:
@@ -4447,7 +4779,7 @@ def cmd_scan_report(args):
     out.append("## Failed runs by day: runs API against runs.jsonl")
     if args.no_gh:
         out.append("- not counted (--no-gh).")
-    elif not (since and scan.get("until") and scan.get("workflows")):
+    elif not (since and scan.get("until") and (scan.get("workflows") or on_gitlab())):
         out.append("- not counted: scan.json has no since/until or no workflows.")
     else:
         api, ledger, listed = api_failed_runs(scan, since, scan["until"]), load_ledger(args), load_allruns(args)
@@ -6442,7 +6774,7 @@ def cmd_selftest(args):
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
                    clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
-                   broken_runs=selftest_broken_runs(), method_paths=selftest_method_paths())
+                   broken_runs=selftest_broken_runs(), gitlab=selftest_gitlab(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -6752,6 +7084,199 @@ def selftest_broken_runs():
     finally:
         REPO = repo
         apply_parser_config(cfg)
+    return c
+
+
+def selftest_gitlab():
+    """scan.json "gitlab": {check: passed}. A fake server (project g/p) answers the listings, one item a page, and the
+    JUnit files. Pipelines: 1 failed on `2.x`, K failed twice in it; 2 green, F failed then passed; 3 green, its failed job
+    is allowed to fail; 4 failed on lint only; 5 a child of 6 ("nightly"), B names no test; 7 in a fork, for !9."""
+    global REPO
+    import contextlib
+    import io
+    import urllib.error
+
+    import gitlab_source
+    c, repo, cfg, saved = {}, REPO, dict(CFG), dict(_GITLAB)
+    case = lambda name, inner="", file="/r/a/tests/WidgetTest.php": (
+        f'<testcase name="{name.replace(chr(34), "&quot;")}" class="A\\WidgetTest" file="{file}">{inner}</testcase>')
+    fail = lambda name, text, tag="failure": case(name, f'<{tag} type="E">A\\WidgetTest::{name}\n{text}\n\na.php:3</{tag}>')
+    doc = lambda *cases: '<?xml version="1.0" encoding="UTF-8"?>\n<testsuites><testsuite>' + "".join(cases) + "</testsuite></testsuites>\n"
+    try:
+        # ---- the JUnit parser
+        apply_parser_config({"data_set_in_key": True, "report_root": "^/r/"})
+        recs, ok = parse_junit(doc(case("testOk"), fail("testK", "boom 12")) + doc(
+            fail('testD with data set "x y"', "TypeError: no", "error"), fail("testD with data set #3", "no\x01pe")))
+        c["junit: failure, error, data sets, several documents, a control character"] = ok and [
+            (r["key"], r["section"], r["excerpt"], r["component"]) for r in recs] == [
+            ("A\\WidgetTest::testK", "failure", "boom 12", "a/tests/WidgetTest.php"),
+            ("A\\WidgetTest::testD@x y", "error", "TypeError: no", "a/tests/WidgetTest.php"),
+            ("A\\WidgetTest::testD@3", "failure", "nope", "a/tests/WidgetTest.php")]
+        js = ('<testcase name="opens the menu" classname="ui.menu"><{0}</testcase>').format
+        c["junit: another runner, a stack is no message"] = [(r["key"], r["excerpt"]) for r in parse_junit(doc(
+            js('failure message="Timed out">\n  at x.js:1</failure>'), js('error message="">\n  Error\n    at f (/r/x.js:1)</error>')))[0]] == [
+            ("ui.menu::opens the menu", "Timed out"), ("ui.menu::opens the menu", "Error at f (/r/x.js:1)")]
+        c["junit: a report cut short is not readable"] = parse_junit(doc(fail("testK", "x"))[:-30]) == ([], False)
+
+        # ---- a fake server
+        gid = lambda kind, n: f"gid://gitlab/Ci::{kind}/{n}"
+        art = lambda n, t="JUNIT": {"nodes": [{"fileType": t, "downloadPath": f"/file/{n}"}]}
+        def fj(n, name, retried=False, allow=False, report=True):
+            return {"id": gid("Build", n), "name": name, "retried": retried, "allowFailure": allow,
+                    "artifacts": art(n) if report else {"nodes": []}}
+        page = lambda nodes, more=False, cur=None: {"pageInfo": {"hasNextPage": more, "endCursor": cur}, "nodes": nodes}
+        def pl(n, status, source, ref, jobs, day="2026-01-02", project="g/p", **kw):
+            return {"id": gid("Pipeline", n), "status": status, "source": source, "ref": ref, "sha": f"{n:040d}"[::-1],
+                    "createdAt": f"{day}T0{n}:00:00Z", "updatedAt": f"{day}T1{n}:00:00Z", "project": {"fullPath": project},
+                    "jobs": page(jobs), **kw}
+        top = {k: None for k in ("sourceJob", "mergeRequest", "upstream")}
+        pipelines = [
+            pl(1, "FAILED", "push", "2.x", [fj(11, "Unit 1/2", True), fj(12, "Unit 1/2"), fj(13, "Lint")], **top),
+            pl(2, "SUCCESS", "push", "2.x", [fj(21, "Unit 1/2", True)], **top),
+            pl(3, "SUCCESS", "push", "2.x", [fj(31, "Unit next", allow=True)], **top),
+            pl(4, "FAILED", "push", "2.x", [fj(41, "Lint")], **top),
+            pl(5, "FAILED", "parent_pipeline", "1.5.x", [fj(51, "Browser", True), fj(52, "Browser")], sourceJob={"name": "nightly"},
+               mergeRequest=None, upstream={"id": gid("Pipeline", 6), "source": "schedule", "ref": "1.5.x", "mergeRequest": None}),
+            pl(8, "RUNNING", "push", "2.x", [], **top)]
+        fork = pl(7, "FAILED", "merge_request_event", "2.x", [fj(71, "Unit 2/2", report=False)], project="fork/p", downstream=page([]))
+        other = pl(9, "FAILED", "push", "2.x", [fj(91, "Unit 2/2")], project="fork/p", downstream=page([]))
+        files = {11: doc(fail("testK", "boom")), 12: doc(fail("testK", "boom")), 21: doc(fail("testF", "slow")),
+                 51: doc(case("testOk")), 52: ""}
+        passed_jobs, asked, state = {2: ["Unit 1/2"]}, [], {"code": None, "retry_file": 0}
+
+        def opener(req):
+            path = req.full_url.split("gl.example.org", 1)[1]
+            asked.append(path)
+            if state["code"]:
+                raise urllib.error.HTTPError(req.full_url, state["code"], "no", {}, None)
+            if path.startswith("/file/"):
+                return io.BytesIO(gzip.compress(files[int(path[6:])].encode()))
+            d = json.loads(req.data)
+            v, q = d["variables"], d["query"]
+            at = int(v.get("after") or 0)
+            one = lambda rows: page(rows[at:at + 1], at + 1 < len(rows), str(at + 1))
+            if "statuses: [$status]" in q:
+                n = int(v["id"].rsplit("/", 1)[1])
+                got = {"pipeline": {"jobs": one([fj(1000 + i, x) for i, x in enumerate(["Other"] + passed_jobs.get(n, []))])}}
+            elif "mergeRequests(" in q:
+                got = {"mergeRequests": one([{"iid": "8", "targetBranch": "2.x", "pipelines": page([])},
+                                             {"iid": "9", "targetBranch": "2.x", "pipelines": page([other], True, "0")}])}
+            elif "mergeRequest(iid" in q:
+                got = {"mergeRequest": {"pipelines": one([other, fork])}}
+            else:
+                got = {"pipelines": one([x for x in pipelines if (x["source"], x["status"]) == (v["source"], v["status"])])}
+            return io.BytesIO(json.dumps({"data": {"project": got}}).encode())
+        now = [0.0]
+        def client(**kw):
+            _GITLAB.clear()
+            _GITLAB["client"] = gitlab_source.Client("gl.example.org", 0.5, opener, lambda: now[0],
+                                                     lambda s: now.__setitem__(0, now[0] + s), **kw)
+        with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()):
+            root = os.path.join(sd, "scans")
+            ns = argparse.Namespace(dir=os.path.join(root, "gl"), repo=None, kb=os.path.join(sd, "KB.md"), strict=False, full=False,
+                                    since="2026-01-01", until="2026-01-03", branches=[], skip_branches=[], jobs=1, force=False,
+                                    refresh=False, all_runs=False, reruns=False, workflows=[], events=[])
+            scan = {"repo": "g/p", "gitlab": {"host": "gl.example.org", "forks": True}, "events": ["push", "schedule", "merge_request_event"],
+                    "test_jobs": "Unit|Browser", "since": "2026-01-01", "until": "2026-01-03", "base_branch": "2.x",
+                    "parser": {"maintained_branches_regex": r"^(2|1\.5)\.x$", "report_root": "^/r/"}}
+            def again(**extra):
+                jdump(p(ns, "scan.json"), {**scan, **extra})
+                load_repo_config(ns)
+                cmd_parse(ns)
+                cmd_classify(ns)
+                return {e["key"]: e for e in jload(outp(ns, "backlog.json")).values()}
+            jdump(p(ns, "scan.json"), scan)
+            load_repo_config(ns)
+            client()
+            cmd_collect(ns)
+            cmd_collect(argparse.Namespace(**{**vars(ns), "all_runs": True}))
+            c["calls start `delay` apart"] = now[0] >= 0.5 * (len(asked) - 1)
+            bl, runs, listed = again(), load_ledger(ns), load_allruns(ns)
+            c["every page is read, a running pipeline and another project's push are not runs"] = sorted(listed) == [1, 2, 3, 4, 5, 7]
+            c["only pipelines with a failed test job are read: no lint, no job allowed to fail"] = sorted(runs) == [1, 2, 5, 7] and not {
+                "/file/13", "/file/31", "/file/41"} & set(asked)
+            c["a child takes its parent's source and its trigger job's name"] = [runs[5].get(k) for k in (
+                "event", "workflow", "branch", "parent", "conclusion")] == ["schedule", "nightly", "1.5.x", 6, "failure"]
+            c["a merge request's run: !number, target branch, fork"] = [runs[7].get(k) for k in ("branch", "base", "project")] == [
+                "!9", "2.x", "fork/p"]
+            c["a failed attempt whose last attempt passed is flaky, a job that failed twice is not"] = (
+                bl["A\\WidgetTest::testF"]["classification"], runs[2]["passed_on_retry_job_ids"],
+                bl["A\\WidgetTest::testK"]["classification"], "passed_on_retry_job_ids" in runs[1]) == ("flaky", [21], "unknown", False)
+            c["jobs that name no test"] = sorted((r["job_id"], r["section"]) for r in load_failures(ns) if r["kind"] == "unattributed") == [
+                (51, "no failed test in the JUnit report"), (52, "no JUnit report"), (71, "no JUnit report")]
+            cmd_report(ns)
+            cmd_candidates(ns)
+            with open(outp(ns, "BACKLOG.md"), encoding="utf-8") as f:
+                text = f.read()
+            jobs = [j["url"] for n in ("candidates.json", "others.json") for r in jload(outp(ns, "candidates", n)) for j in r["jobs"]]
+            c["links name the project the pipeline ran in"] = (
+                "https://gl.example.org/fork/p/-/pipelines/7" in text and "https://gl.example.org/fork/p/-/jobs/71" in jobs
+                and "https://gl.example.org/g/p/-/jobs/21" in jobs and "github.com" not in text + "".join(jobs))
+            c["the brief names the report's file"] = "- Test: `a/tests/WidgetTest.php`" in "".join(
+                open(f, encoding="utf-8").read() for f in glob.glob(outp(ns, "candidates", "*testF*.md")))
+            rows = failed_runs_by_day(api_failed_runs(scan, "2026-01-01", "2026-01-03"), runs, listed, scan, "2026-01-01", "2026-01-03")
+            c["scan-report explains a pipeline with no failed test job"] = "every difference is expected" in rows[0] and "no failed test job: 1 (4)" in rows[-1]
+            c["the inputs alone rebuild the same files"] = rebuild_diff(ns.dir, from_cache=True) == [] == rebuild_diff(ns.dir)
+            # ---- known breakages: applied by classify, never stored
+            rule = {"job": "^Browser$", "branch": r"1\.5\.x", "label": "old engine"}
+            c["a known breakage takes the jobs that name no test"] = again(known_breakages=[rule])["BREAKAGE old engine"]["classification"] == "real"
+            c["on its branch only, and it leaves with its rule"] = not any(
+                k.startswith("BREAKAGE") for x in ([dict(rule, branch="2.x")], []) for k in again(known_breakages=x))
+            # ---- a second collect
+            del asked[:]
+            client()
+            cmd_collect(ns)
+            c["a second collect reads nothing again"] = not any(a.startswith("/file/") for a in asked)
+            pipelines[0]["updatedAt"], pipelines[0]["status"] = "2026-01-03T09:00:00Z", "SUCCESS"
+            pipelines[0]["jobs"] = page([fj(11, "Unit 1/2", True), fj(12, "Unit 1/2", True)])
+            passed_jobs[1] = ["Unit 1/2"]
+            client()
+            cmd_collect(ns)
+            bl = again()
+            c["a job retried after the first scan: read again, no download"] = (
+                bl["A\\WidgetTest::testK"]["classification"], load_ledger(ns)[1]["conclusion"]) == ("flaky", "success") and not any(
+                a.startswith("/file/") for a in asked)
+            # ---- errors
+            pipelines[1]["updatedAt"] = "2026-01-03T09:30:00Z"
+            for code, kind in ((403, gitlab_source.Refused), (503, gitlab_source.Retryable)):
+                client()
+                state["code"], n = code, len(asked)
+                try:
+                    cmd_collect(ns)
+                    c[f"HTTP {code}"] = False
+                except (SystemExit, RuntimeError) as e:
+                    c[f"HTTP {code}"] = type(e) is kind and len(asked) - n == (1 if code == 403 else 5)
+            state["code"] = None
+            # ---- the same commit in several pipelines
+            o = lambda job, run, **kw: dict({"run_id": run, "job_id": job, "job": "Unit 1/2", "branch": "2.x", "sha": "s", "excerpt": "boom",
+                                             "_t": 0, "_series": 0, "_rerun": False, "_attempt": (run, "Unit 1/2")}, **kw)
+            why = lambda *occ: classify("A::t", "test", list(occ), rules={"maintained_branches_regex": r"^2\.x$"})[1]
+            c["two attempts of a job are one job of the commit"] = (
+                "3 jobs of the same commit" in why(o(1, 1), o(2, 2), o(3, 3)), "single occurrence" in why(o(1, 1), o(2, 1), o(3, 2)),
+                "single occurrence" in why(*(o(i, i, _passed_too=True) for i in (1, 2, 3)))) == (True, True, True)
+            c["versions: 11.5.x before 11.x before main"] = [branch_version(b) for b in ("11.5.x", "12.0.x", "11.x", "main", "7.4")] == [
+                (11, 5), (12, 0), (11, 98), (99, 99), (7, 4)]
+            # ---- the tracker's list
+            url, seen = "https://t.example.org/l?tag=1", []
+            tracker = {"url": url, "items": "list", "number": "nid", "title": "t", "state": "s", "created": "c", "closed": ["2"]}
+            def fetch(u):
+                seen.append(u)
+                if u.endswith("=2"):
+                    raise RuntimeError(f"{u}: HTTP 404")
+                return json.dumps({"list": [{"nid": str(5 + len(seen)), "t": f"[random] WidgetTest::testF {len(seen)}", "s": "2", "c": "0"}]})
+            issues = tracker_issues(ns, tracker, fetch=fetch)
+            c["the tracker's list ends at a missing page and is read once a day"] = (
+                [i["number"] for i in issues], [i["state"] for i in issues], tracker_issues(ns, tracker, fetch=None) == issues, len(seen)) == (
+                [6, 7], ["closed", "closed"], True, 3)
+            t = [{"title": "WidgetTest fails"}, {"title": "MyWidgetTest fails"}]
+            c["an issue matches by its test class, as a word"] = tracker_matches(t, search_terms({"key": "A\\WidgetTest::testF"})) == t[:1]
+    finally:
+        REPO = repo
+        GITLAB.clear()
+        _GITLAB.clear()
+        _GITLAB.update(saved)
+        apply_parser_config(cfg)
+    c["sig_rules leave with their configuration"] = len(SIG_RULES) == len(DEFAULT_SIG_RULES)
     return c
 
 
@@ -7222,12 +7747,20 @@ def load_repo_config(args):
     global REPO
     scan = jload(p(args, "scan.json"), {}) or {}
     REPO = scan.get("repo", DEFAULT_REPO)
+    gitlab = scan.get("gitlab") or {}
+    if gitlab and (not re.fullmatch(r"[\w-]+(\.[\w-]+)+", str(gitlab.get("host"))) or set(gitlab) - {"host", "forks", "delay"}
+                   or "repo" not in scan):
+        raise SystemExit(f"{p(args, 'scan.json')}: gitlab must be {{\"host\": \"<host name>\"}} (options: forks, delay), with "
+                         "`repo` the project's path")
+    GITLAB.clear()
+    GITLAB.update(gitlab)
     apply_parser_config(scan.get("parser") or {})
 
 
 def apply_parser_config(block):
     """Set CFG and rebuild the rule lists from their defaults (safe to call several times in one process)."""
     global INFRA
+    SIG_RULES[:] = [(re.compile(rx), to) for rx, to in block.get("sig_rules") or []] + list(DEFAULT_SIG_RULES)
     unknown = sorted(set(block) - set(PARSER_OPTIONS) - set(PARSERS))
     unknown += sorted(f"{n}.{k}" for n in PARSERS if isinstance(block.get(n), dict)
                       for k in block[n] if k not in PARSERS[n][1])
@@ -7417,11 +7950,11 @@ def main():
         args.skip_branches = (jload(p(args, "scan.json"), {}) or {}).get("out_of_scope_branches", [])
     if args.cmd == "collect":
         scan = jload(p(args, "scan.json"), {}) or {}
-        args.workflows = args.workflows or scan.get("workflows") or WORKFLOWS
-        args.events = args.events or scan.get("events") or ["push"]
+        args.workflows = args.workflows or scan.get("workflows") or ([] if on_gitlab() else WORKFLOWS)
+        args.events = args.events or scan.get("events") or (GITLAB_EVENTS if on_gitlab() else ["push"])
         scan.update({"since": min(filter(None, [scan.get("since"), args.since])),
                      "until": max(filter(None, [scan.get("until"), args.until])),
-                     "workflows": sorted(set(scan.get("workflows", [])) | set(args.workflows)),
+                     **({} if on_gitlab() else {"workflows": sorted(set(scan.get("workflows", [])) | set(args.workflows))}),
                      "events": sorted(set(scan.get("events", [])) | set(args.events))})
         jdump(p(args, "scan.json"), scan)
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,

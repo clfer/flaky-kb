@@ -62,6 +62,7 @@ flaky-scan/FAILURES-STORAGE.md
 flaky-scan/README.md
 flaky-scan/fixer-prompt.md
 flaky-scan/flaky_scan.py
+flaky-scan/gitlab_source.py
 flaky-scan/selftest/
 repro/TEMPLATE.md
 
