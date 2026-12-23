@@ -1,6 +1,6 @@
 # flaky-scan — deterministic flaky-test backlog for symfony/symfony CI
 
-`flaky_scan.py` (Python ≥ 3.9, standard library only) turns failed GitHub Actions
+`flaky_scan.py` (Python ≥ 3.9, standard library only) turns failed GitHub Actions or GitLab ("GitLab" below)
 jobs into a ranked, annotated backlog. Every step reads and writes files in this
 directory, so any agent (or a human) can pick up where the last one stopped.
 
@@ -136,6 +136,32 @@ Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--r
 **`rebuild-check --from-cache`** also re-parses every cached full job log of X in the temp dir, with nothing carried over from `failures.jsonl` and `runs.jsonl` except the records of jobs with no full log in `cache/` (counted in its last line), and prints the records and rows only one side has (`<file> committed only: …` / `rebuilt only: …`). `parse` is incremental: a job that now parses as `UNATTRIBUTED` only keeps its attributed records (the cached log may be a tail), and `runs.jsonl` keeps its rows and job ids, so a rule that stops matching changes neither file; this check shows it, and **`parse --strict`**, then `all`, applies it: a job whose full log is in `cache/` keeps only what today's parser reads in that log (a log the job metadata marks as a tail keeps its old records). Both need `cache/`, so they run where `collect` ran; without a cache `--from-cache` stops and `--strict` changes nothing.
 
 **Incremental parse.** `parse` (and `all`) keeps what each cached job log gives in `cache/parse/<job>.json` (git-ignored). The entry is keyed by the sha1 of the parser code, the `scan.json` `parser` block, the job meta and the log's bytes. A job whose key is unchanged is not read again, so any change to one of those four re-parses the job. The parser code is what `job_records` reaches by name in the script (functions, classes, constants), plus every function, and the `if __name__ == "__main__":` block, that writes one of those globals (assigns or deletes into it, or calls any method on it: `apply_parser_config`, which rebuilds the rule lists; in that block, which runs at module scope, a plain `X = ` or `del X` too) and every top-level statement that is not a def, a class, an assignment, an import or that block, found by `parser_source_key` from the source and hashed as its syntax tree (a comment or a blank line keeps the cache, a decorator or a Python upgrade drops it): an edit elsewhere (collect, classify, report, the selftest) keeps the cache. Its limit: a write through an alias (`k = INFRA_KEYS; k.pop()`) in a function it does not reach, or in that block, goes unseen; `parse --full` or `rebuild-check --from-cache` (which never uses this cache) catches it. On a synthetic dir of 746 jobs, a parse after a `cmd_report` edit took 12.3 s with the whole-script key (746 logs read again), 0.25 s now (none). `--full` reads every log again. The last line counts the logs parsed and the ones taken from the cache. The output is byte-identical either way; `--strict` is applied after the cache, so it is the same too. `rebuild-check --from-cache` never uses the cache: it is the check that today's parser, run on the logs, still gives the committed files. Logs are read as a stream, and equal lines share one string, so a runaway log costs little memory: one pr/ job logged 11.3 million lines, only 833 of them distinct. On pr/ (746 jobs, 69032 records), `all` took 570–645 s and 5.6–5.9 GB before this. Now it takes about 125 s and 0.3 GB with an empty `cache/parse/`, and about 15 s and 0.3 GB with nothing changed. On symfony/ it went from 41 s to 21 s cold and 3.4 s warm.
+
+## GitLab
+`scan.json` `gitlab` makes a project of a GitLab the source; `repo` is its path. Without the key, GitHub. `gitlab_source.py` holds the network part, `flaky_scan.py` the rest.
+
+**No token, no log.** GraphQL lists the pipelines with their failed jobs, retries, parents and forks; a failure comes from the job's JUnit report, never from its log, which GitLab gives only with a token. Requests start `delay` seconds apart at least (0.5 when absent) and name the tool in their user-agent; 401 or 403 stops the scan (`collect` keeps what it has). Before the first scan, read the site's `robots.txt` and let the user decide on the paths it lists (`KNOWLEDGE.md` "This analysis").
+
+| `scan.json` key | Meaning |
+|---|---|
+| `gitlab` | `{"host", "forks", "delay"}`. `forks`: also the merge request pipelines that ran in a fork, which can be most of them |
+| `events` | pipeline sources (default `merge_request_event`, `push`, `schedule`); a child pipeline counts under its parent's |
+| `test_jobs`, `skip_jobs` | regexes on the job name, applied before any download: lint jobs publish JUnit reports too. A job allowed to fail (`allow_failure`) is always left out |
+| `known_breakages` | `[{"job", "branch", "label"}]`: a job that names no failed test and that no attempt passed gets the key `BREAKAGE <label>` (kind `breakage`, class real). `branch` is a regex of the whole target branch, or of the run's own without one. Applied by `classify`: remove the rule and the job is `UNATTRIBUTED` again |
+| `tracker` | the list of issues `link` matches by test class, read once a day: `url`, `page_param`, `items`, `number`, `title`, `state`, `created` (keys of the JSON), `closed` (state values), `delay` (s), `issue` (address with `{number}`) |
+| `parser.report_root` | regex removed from the start of a test's file path in the report |
+| `parser.report_max_failures` | failures kept per report; keep it above `broken_run_max_entries` |
+| `parser.sig_rules` | `[[regex, replacement]]` applied before the built-in signature rules: the target's random names |
+
+Set `parser.maintained_branches_regex` too when the branches are not named `7.4`, `1.x` or `main`, and `parser.series_any_job` when the suite is sharded.
+
+**A run is a pipeline,** a child one included. `workflow`: the name of the job that triggered the child, else `main`. `branch`: `!<number>` for a merge request, with its target as `base`. `project` (when it ran in a fork), `parent`, `passed_on_retry_job_ids` and `updated_at` are added to its `runs.jsonl` row.
+
+**Passed on re-run is decided per job** (`passed_on_retry_job_ids`): GitLab retries one job alone, so a retried test can pass in a pipeline that failed elsewhere, and a green pipeline can hide a failure. For "fails in 3 jobs of the same commit", two attempts count once, and a commit whose same variant is green in another pipeline does not count.
+
+**Commands that differ:** `collect` reads failed and green pipelines in one pass, and again those a retry changed since, so `--reruns` does nothing; `scan` always reads the overlap window; `resolve` does nothing; `backfill` finds an issue number in the commit titles, and the site links it with `tracker.issue`.
+
+**Limits.** A fork's pipeline is found through its merge request's update date: one rerun by hand long after may be missed. Artifacts expire (the project's `expire_in`): scan before.
 
 ## Quick start
 

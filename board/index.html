@@ -165,7 +165,7 @@
 
 <div class="ff">
   <header>
-    <h1 class="ff-title" id="title">Flaky-test fixes</h1>
+    <h1 class="ff-title" id="title" data-draw="board-title" data-source="links">Flaky-test fixes</h1>
     <div class="ff-repos" data-tabs="fixes"><label for="repo-filter">Repository</label><select class="dash-select" id="repo-filter" data-draw="repo-filter" data-source="fixes"></select></div>
   </header>
 
@@ -713,6 +713,9 @@
     }
   });
 
+  // `host` of a fix or repo record: the GitLab host its repository is on. Without it, GitHub.
+  window.ffHost = (r) => (typeof r.host === 'string' && /^[\w-]+(\.[\w-]+)+$/.test(r.host) && r.host !== 'github.com' ? r.host : '');
+  window.ffRepoUrl = (r) => 'https://' + (window.ffHost(r) || 'github.com') + '/' + r.repo;
   dash.draw('rows', (tbody) => {
     tbody.replaceChildren();
     const all = window.ffShownRows();
@@ -755,13 +758,13 @@
       if (r.fix_branch) {
         const fork = (typeof r.fork_repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.fork_repo)) ? r.fork_repo : '';
         const a = document.createElement(fork ? 'a' : 'span');
-        if (fork) { a.href = 'https://github.com/' + fork + '/tree/' + encodeURIComponent(r.fix_branch).replace(/%2F/g, '/'); a.target = '_blank'; a.rel = 'noopener'; }
+        if (fork) { a.href = window.ffRepoUrl({ repo: fork, host: r.host }) + (window.ffHost(r) ? '/-/tree/' : '/tree/') + encodeURIComponent(r.fix_branch).replace(/%2F/g, '/'); a.target = '_blank'; a.rel = 'noopener'; }
         a.textContent = r.fix_branch;
         const w = document.createElement('div'); w.className = 'ff-branch'; w.append(a); fb.append(w);
       }
       const pr = tr.insertCell(); pr.className = 'ff-small';
       const prLink = (u, label) => { if (!isHttps(u)) return; if (pr.childNodes.length) pr.append(document.createElement('br')); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; pr.append(a); };
-      const num = (u) => { const m = /\/(?:issues|pull)\/(\d+)/.exec(u || ''); return m ? '#' + m[1] : 'open'; };
+      const num = (u) => { const m = /\/(?:issues|pull|node)\/(\d+)/.exec(u || ''), mr = /\/merge_requests\/(\d+)/.exec(u || ''); return mr ? '!' + mr[1] : m ? '#' + m[1] : 'open'; };
       prLink(r.issue_url, 'issue ' + num(r.issue_url));
       prLink(r.pr_url, num(r.pr_url));
       // The prefilled links, until the real issue or PR exists.
@@ -910,7 +913,7 @@
   window.ffPrompt = (ho, r) => {
     const role = ho.role || 'coordinator';
     const extra = ho.stack === 'discovery' ? ' and discovery/README.md' : '';
-    let p = `You are the ${ho.stack} ${role}. Read PROTOCOL.md section 0${extra} in the analysis repository, then find your handover on the board "Flaky-test fixes" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
+    let p = `You are the ${ho.stack} ${role}. Read PROTOCOL.md section 0${extra} in the analysis repository, then find your handover on the board "${window.ffBoardTitle()}" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
     if (r && !r.fork) {
       const name = r.repo.split('/')[1];
       p += ` Before other setup steps, follow discovery/README.md section 5.1 for the fork <fork account>/${name}-fork (KNOWLEDGE.md "This analysis"). Only if you run in the cloud, that includes the cloud environment ${name}-fork: I ask you to create it; I'll approve the card.`;
@@ -934,6 +937,12 @@
     } catch (e) { saved = false; }
     document.querySelectorAll('#repo-unsaved').forEach((p) => { p.hidden = saved; });
   };
+  // The board's title: the record `board` of data/flaky/links ({title}). Without it, the page's own.
+  window.ffBoardTitle = () => {
+    const d = dash.data('links'), l = d.status === 'ok' ? d.data.find((x) => x.id === 'board') : null;
+    return (l && typeof l.title === 'string' && l.title.trim()) || 'Flaky-test fixes';
+  };
+  dash.draw('board-title', (el) => { el.textContent = window.ffBoardTitle(); });
   // The Candidates site's address: the record `candidates` of data/flaky/links ({url}). Without it, no link.
   dash.draw('candidates-link', (el) => {
     const d = dash.data('links'), l = d.status === 'ok' ? d.data.find((x) => x.id === 'candidates') : null;
@@ -1011,7 +1020,7 @@
       const tr = tbody.insertRow(); tr.dataset.key = r.id;
       const [cRepo, cWhat, cFlaky, cUnk, cAt] = ['Repo', 'Waiting for', 'Flaky signature', 'Unknown', 'Last scan'].map((l) => { const c = tr.insertCell(); c.dataset.l = l; return c; });
       cRepo.className = 'rt-repo'; cFlaky.className = cUnk.className = 'n';
-      const a = document.createElement('a'); a.href = 'https://github.com/' + r.repo; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
+      const a = document.createElement('a'); a.href = window.ffRepoUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
       cRepo.append(a);
       cWhat.textContent = what;
       cFlaky.textContent = k ? '—' : flaky; cUnk.textContent = k ? '—' : unknown;
@@ -1059,7 +1068,7 @@
       const tr = tbody.insertRow(); tr.dataset.key = r.id;
       const [cRepo, cDesc, cStars, cContrib, cWf, cRun, cDet, cFix, cHo, cAct] = RT_COLS.map((l) => { const c = tr.insertCell(); if (l) c.dataset.l = l; return c; });
       cRepo.className = 'rt-repo';
-      const a = document.createElement('a'); a.href = 'https://github.com/' + r.repo; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
+      const a = document.createElement('a'); a.href = window.ffRepoUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
       cRepo.append(a);
       const clamp = (cell, text, cls, title) => {
         if (!text) return;

@@ -23,10 +23,15 @@ Full API works only for repositories attached to the session. Otherwise it
 falls back to the search API plus `git ls-remote` (head SHA): checks and
 `new` are "unknown", and `activity_since` tells whether the PR changed after
 `since` (then attach the repo to read what happened).
+
+A record with `host` (a GitLab host), or whose `pr_url` is a merge request's address, is read from that GitLab over
+GraphQL without a token, `source` "gitlab": `checks` counts the head pipeline as one check, `pushed` comes from
+`git ls-remote`. Comments need a token there: `new` is always "unknown", with `activity_since` and `comments`.
 Standard library only; needs `gh` and `git`.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -151,6 +156,69 @@ def find_pr(repo, branch):
     return items[0]["html_url"] if items else None
 
 
+MR_URL = re.compile(r"^https://([\w.-]+)/([\w./-]+?)/-/merge_requests/(\d+)")
+MR_FIELDS = "iid webUrl state draft diffHeadSha updatedAt userNotesCount headPipeline { status }"
+PIPELINE = {"SUCCESS": "success", "FAILED": "failure", "CANCELED": "failure"}
+GITLAB = {}  # host -> client
+
+
+def gitlab(host):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "flaky-scan"))
+    import gitlab_source
+    return GITLAB.setdefault(host, gitlab_source.Client(host, 1))
+
+
+def merge_request(host, project, since, iid=None, branch=None):
+    """The status of one merge request, by number or as the newest of a source branch; None when there is none."""
+    pick = "mergeRequest(iid: $iid)" if iid else "mergeRequests(sourceBranches: [$branch], first: 1, sort: CREATED_DESC)"
+    var = "$iid: String!" if iid else "$branch: String!"
+    fields = MR_FIELDS if iid else f"nodes {{ {MR_FIELDS} }}"
+    try:
+        got = gitlab(host).graphql(f"query($project: ID!, {var}) {{ project(fullPath: $project) {{ {pick} {{ {fields} }} }} }}",
+                                   project=project, **({"iid": str(iid)} if iid else {"branch": branch}))["project"]
+    except (RuntimeError, SystemExit) as e:  # SystemExit: refused
+        return {"state": "unknown", "source": "gitlab", "error": str(e)[:160]}
+    if not got:
+        return {"state": "unknown", "source": "gitlab", "error": "project not found"}
+    mr = got["mergeRequest"] if iid else (got["mergeRequests"]["nodes"] or [None])[0]
+    if not mr:
+        return {"state": "unknown", "source": "gitlab", "error": "merge request not found"} if iid else None
+    state = {"opened": "open", "locked": "open"}.get(mr["state"], mr["state"])
+    c = {"success": 0, "failure": 0, "pending": 0}
+    status = (mr["headPipeline"] or {}).get("status")
+    if status and status != "SKIPPED":
+        c[PIPELINE.get(status, "pending")] = 1
+    return {"pr_url": mr["webUrl"], "pr": f"{project}!{mr['iid']}", "state": state, "draft": mr["draft"],
+            "head": (mr["diffHeadSha"] or "")[:10] or None,
+            "checks": "n/a" if state != "open" else c if sum(c.values()) else "none",
+            "new": "unknown", "comments": mr["userNotesCount"], "activity_since": not since or mr["updatedAt"] > since,
+            "source": "gitlab"}
+
+
+def gitlab_record(rec):
+    """The output line of a record whose repository is on a GitLab."""
+    since, m = rec.get("since") or "", MR_URL.match(rec.get("pr_url") or "")
+    if m:
+        out = merge_request(m.group(1), m.group(2), since, iid=int(m.group(3)))
+        out.pop("pr_url", None)
+        return out
+    out = merge_request(rec["host"], rec["repo"], since, branch=rec["fix_branch"]) if rec.get("fix_branch") else None
+    if out:
+        if "pr_url" in out:
+            out["new_pr_url"] = out.pop("pr_url")
+        return out
+    out = {"state": "none", "source": "gitlab"}
+    if rec.get("fix_branch") and rec.get("fork_repo"):
+        p = subprocess.run(["git", "ls-remote", "--heads", f"https://{rec['host']}/{rec['fork_repo']}.git", rec["fix_branch"]],
+                           capture_output=True, text=True, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        out["pushed"] = "unknown" if p.returncode else bool(p.stdout.strip())
+        if p.returncode:
+            out["error"] = (p.stderr.strip().splitlines() or ["git ls-remote failed"])[-1][:160]
+    elif rec.get("fix_branch"):
+        out.update(pushed="unknown", error="no fork_repo given")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Read-only PR status for status-board records (records on stdin).")
     ap.add_argument("--ignore-bots", default="", help="comma-separated bot logins without the [bot] suffix")
@@ -170,6 +238,9 @@ def main():
         at[:] = n, rec["id"]
         out = {"id": rec["id"]}
         url = rec.get("pr_url") or ""
+        if MR_URL.match(url) or rec.get("host") not in (None, "", "github.com"):
+            print(json.dumps({**out, **gitlab_record(rec)}, separators=(",", ":")), flush=True)
+            continue
         if not re.search(r"/pull/\d+", url) and rec.get("fix_branch"):
             url = find_pr(rec["repo"], rec["fix_branch"]) or ""
             if url:

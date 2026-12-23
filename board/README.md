@@ -28,6 +28,10 @@ A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechan
 
 **The link to the site.** The page reads its address from the board, since a method file names no analysis: document `data/flaky/links/candidates`, `{url}`, through the store dataset `links` (`datasets/links`: `{title, source: {kind: "store", path: "data/flaky/links"}}`). Without them the page shows no link.
 
+**The title.** The page's heading, and the board a copied prompt names: document `data/flaky/links/board`, `{title}`. Without it, "Flaky-test fixes".
+
+**Repositories on a GitLab.** A fix record or a repo document gives its `host` (`gitlab.example.org`): the page links its repository, fork branch and merge request there. Without it, GitHub.
+
 **Writing the page, any board editor.** It follows the type's one-writer rule (text in the HTML, scripts fill only `data-draw` elements): read `artifact-type/reference/one-writer.md` with `describe_type` on the type before changing it. Never change the page in the store only: commit the change to `board/index.html`, then write it.
 1. `db_get` `path: "files/index.html"`, note `version`. If it is not the version the last page write recorded in its handover, someone changed the page on the board (its pencil, or a write that skipped this file): fold that change into `board/index.html` and commit it first.
 2. Write. A `db_write` or `db_str_replace` argument is capped at 64 KB once JSON-escaped, and `board/index.html` is larger (`wc -c board/index.html`), so it goes in parts that leave the page whole at the end:
@@ -51,7 +55,7 @@ A static GitHub Pages site, built from the scan results committed in the analysi
 
 It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.
 
-**What it shows of a fix.** The pull request once it is open, else the board id; never a board stage, a fix record or a handover. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}`, which whoever writes `pr_url` on the board also updates. It holds no state. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
+**What it shows of a fix.** The pull request once it is open, else the board id; never a board stage, a fix record or a handover. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}` (on GitLab, the merge request's address), which whoever writes `pr_url` on the board also updates. It holds no state. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
 
 **The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS` goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
 

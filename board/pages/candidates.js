@@ -115,7 +115,9 @@
   // The pull request once it is open, the record's id before.
   const fixChip = (slot, x) => {
     const pr = /^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(str(x.pr));
-    if (pr) link(slot('pr'), `https://github.com/${pr[1]}/pull/${pr[2]}`, pr[0]);
+    const mr = /^https:\/\/[\w.-]+\/([\w./-]+)\/-\/merge_requests\/(\d+)$/.exec(str(x.pr)); // a GitLab merge request
+    if (mr) link(slot('pr'), mr[0], `${mr[1]}!${mr[2]}`);
+    else if (pr) link(slot('pr'), `https://github.com/${pr[1]}/pull/${pr[2]}`, pr[0]);
     else if (x.board) { const b = slot('board'); b.hidden = false; b.textContent = x.board; b.title = 'Fix record with no pull request'; }
   };
   const message = (r) => str((list(r.jobs).find((j) => str(j.excerpt).trim()) || {}).excerpt).trim();
@@ -130,7 +132,10 @@
     branches(slot('branches'), r);
     fixChip(slot, r);
     if (num(r.fixed_pr) && okRepo(r.repo) && r.pr !== `${r.repo}#${r.fixed_pr}`) {
-      const a = slot('fixedpr'); a.hidden = false; a.href = `https://github.com/${r.repo}/pull/${num(r.fixed_pr)}`; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      const a = slot('fixedpr'); a.hidden = false;
+      // `fixed_url` is there for a GitLab project only; empty, the number has no address.
+      const url = 'fixed_url' in r ? r.fixed_url : `https://github.com/${r.repo}/pull/${num(r.fixed_pr)}`;
+      if (https(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       slot('prnum').textContent = '#' + num(r.fixed_pr);
     }
     slot('last').textContent = str(r.last_seen);

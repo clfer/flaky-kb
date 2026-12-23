@@ -3951,6 +3951,7 @@ def cmd_candidates(args):
                        "inherited": e.get("inherited_from") or "",
                        **({"suggested": e["suggested"]} if e.get("suggested") else {}),
                        "fixed_pr": (e.get("fixed_by") or {}).get("pr") or 0,
+                       **fixed_url(e, scan),
                        "branches": sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b)),
                        "occurrences": len(occ), "first_seen": occ[-1]["date"], "last_seen": occ[0]["date"],
                        "jobs": [{"url": job_url(o["run_id"], o["job_id"], o.get("project")), "branch": o["branch"], "date": o["date"],
@@ -3963,6 +3964,13 @@ def cmd_candidates(args):
     write_records(os.path.join(outdir, "groups.json"), groups)
     print(f"candidates: {len(index)} files in {outdir}, {len(noise)} not listed (single branch), "
           f"{len(others)} other backlog entries in others.json, {len(groups)} cards in groups.json", file=sys.stderr)
+
+
+def fixed_url(e, scan):
+    """{"fixed_url"} of an entry fixed on GitLab: fixed_by.pr is an issue number there (commit titles name the issue), so
+    its address is scan.json `tracker.issue`. {} on GitHub, where the page makes the pull request's address."""
+    pr, issue = (e.get("fixed_by") or {}).get("pr"), (scan.get("tracker") or {}).get("issue")
+    return {"fixed_url": issue.replace("{number}", str(pr)) if issue else ""} if on_gitlab() and pr else {}
 
 
 BOARD_FILES = ("candidates.json", "others.json", "groups.json")
@@ -4099,7 +4107,8 @@ def realsig_counts(rows):
     return n
 
 
-PR_REF = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$")  # owner/repo#123
+PR_REF = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$"  # owner/repo#123, or the address of a GitLab merge request
+                    r"|^https://[\w-]+(?:\.[\w-]+)+/[\w./-]+/-/merge_requests/[1-9]\d*$")
 # What the public site never holds: a claude.ai address (board, artifact, session), a session or scheduled-task id, a token.
 PRIVATE_TEXT = re.compile(r"claude\.ai/|\bsession_01[A-Za-z0-9]{20,}|\b(?:cse|trig)_[A-Za-z0-9]{10,}|\blocal_[0-9a-f]{8}-"
                           r"|\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bsk-ant-[A-Za-z0-9-]{10,}")
@@ -4117,11 +4126,12 @@ def private_texts(x, where=""):
 
 
 def pull_requests(path):
-    """pull-requests.json, {board id: "owner/repo#123"}: the pull request opened for a board record. No file: none."""
+    """pull-requests.json, {board id: "owner/repo#123" or a GitLab merge request's address}: the pull request opened for a
+    board record. No file: none."""
     prs = jload(path, {}) or {}
     bad = sorted(k for k, v in prs.items() if not BOARD_ID.match(k) or not isinstance(v, str) or not PR_REF.match(v))
     if bad:
-        sys.exit(f"{path}: not a board id with an \"owner/repo#123\" pull request: {', '.join(bad)}")
+        sys.exit(f"{path}: not a board id with an \"owner/repo#123\" pull request or a merge request address: {', '.join(bad)}")
     return prs
 
 
@@ -7192,6 +7202,13 @@ def selftest_gitlab():
             cmd_collect(argparse.Namespace(**{**vars(ns), "all_runs": True}))
             c["calls start `delay` apart"] = now[0] >= 0.5 * (len(asked) - 1)
             bl, runs, listed = again(), load_ledger(ns), load_allruns(ns)
+            fixed = {"fixed_by": {"pr": 5}}
+            c["a fix links to the tracker's issue"] = [fixed_url(fixed, {"tracker": {"issue": "https://t.example.org/node/{number}"}}),
+                                                       fixed_url(fixed, {}), fixed_url({}, {})] == [
+                {"fixed_url": "https://t.example.org/node/5"}, {"fixed_url": ""}, {}]
+            c["pull-requests.json takes a merge request address"] = [bool(PR_REF.match(x)) for x in (
+                "o/r#1", "https://gl.example.org/g/p/-/merge_requests/9", "https://gl.example.org/g/p", "http://x.y/g/p/-/merge_requests/9")] == [
+                True, True, False, False]
             c["every page is read, a running pipeline and another project's push are not runs"] = sorted(listed) == [1, 2, 3, 4, 5, 7]
             c["only pipelines with a failed test job are read: no lint, no job allowed to fail"] = sorted(runs) == [1, 2, 5, 7] and not {
                 "/file/13", "/file/31", "/file/41"} & set(asked)
