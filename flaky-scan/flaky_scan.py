@@ -1754,7 +1754,9 @@ def junit_excerpt(el, own):
 def parse_junit(text):
     """(records, readable) of a JUnit report: one record per <failure> or <error> of a <testcase>, keyed `Class::method` as
     parse_phpunit does (`data_set_in_key`, `ignore_key_prefixes`), or `<class>::<name>` for another runner. `component`:
-    the test's file, without parser `report_root`. A report may hold several XML documents, one per process."""
+    the test's file, without parser `report_root`. A report may hold several XML documents, one per process. A failure
+    whose message matches an infrastructure rule (INFRA_KEYS + scan.json infra) is no test's: one `infra` record per key,
+    however many tests the outage failed."""
     import xml.etree.ElementTree as ET
     opts, out, readable = parser_opts("phpunit"), [], True
     for doc in re.split(r"(?=<\?xml )", text):
@@ -1775,8 +1777,17 @@ def parse_junit(text):
                 ds = DATA_SET.match(name, m.end()) if opts.get("data_set_in_key") else None
                 key = f"{cls}::{m.group(0)}" + (f"@{next(g for g in ds.groups() if g is not None)}" if ds else "")
             file = re.sub(CFG["report_root"], "", tc.get("file") or "") if CFG.get("report_root") else tc.get("file")
-            out += [{"key": key, "kind": "test", "section": el.tag, "excerpt": junit_excerpt(el, own)[:200], "component": file or None}
-                    for el in tc if el.tag in ("failure", "error")]
+            for el in tc:
+                if el.tag not in ("failure", "error"):
+                    continue
+                said = junit_excerpt(el, own)
+                rec = {"key": key, "kind": "test", "section": el.tag, "excerpt": said[:200], "component": file or None}
+                if INFRA.search(said):
+                    rec = {"key": next(k for pat, k in INFRA_KEYS if re.search(pat, said)), "kind": "infra", "section": "infra",
+                           "excerpt": scrub(said)[:200], "component": None}
+                    if any(x["key"] == rec["key"] for x in out):
+                        continue
+                out.append(rec)
     return out, readable
 
 
@@ -7127,6 +7138,12 @@ def selftest_gitlab():
             js('failure message="Timed out">\n  at x.js:1</failure>'), js('error message="">\n  Error\n    at f (/r/x.js:1)</error>')))[0]] == [
             ("ui.menu::opens the menu", "Timed out"), ("ui.menu::opens the menu", "Error at f (/r/x.js:1)")]
         c["junit: a report cut short is not readable"] = parse_junit(doc(fail("testK", "x"))[:-30]) == ([], False)
+
+        apply_parser_config({"infra": [["server is down", "INFRA server"]]})
+        c["junit: an outage is one infra record per report, other failures stay"] = [(r["key"], r["kind"]) for r in parse_junit(
+            doc(fail("testK", "x" * 300 + " server is down"), fail("testL", "boom"), fail("testM", "server is down")))[0]] == [
+            ("INFRA server", "infra"), ("A\\WidgetTest::testL", "test")]
+        apply_parser_config({"data_set_in_key": True, "report_root": "^/r/"})
 
         # ---- a fake server
         gid = lambda kind, n: f"gid://gitlab/Ci::{kind}/{n}"

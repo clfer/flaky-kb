@@ -149,6 +149,7 @@ Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--r
 | `test_jobs`, `skip_jobs` | regexes on the job name, applied before any download: lint jobs publish JUnit reports too. A job allowed to fail (`allow_failure`) is always left out |
 | `known_breakages` | `[{"job", "branch", "label"}]`: a job that names no failed test and that no attempt passed gets the key `BREAKAGE <label>` (kind `breakage`, class real). `branch` is a regex of the whole target branch, or of the run's own without one. Applied by `classify`: remove the rule and the job is `UNATTRIBUTED` again |
 | `tracker` | the list of issues `link` matches by test class, read once a day: `url`, `page_param`, `items`, `number`, `title`, `state`, `created` (keys of the JSON), `closed` (state values), `delay` (s), `issue` (address with `{number}`) |
+| `parser.infra` | `[[regex, key]]` (key `INFRA …`), matched here against each failure's whole message: an outage that fails dozens of tests gives one infrastructure entry per job, not one per test |
 | `parser.report_root` | regex removed from the start of a test's file path in the report |
 | `parser.report_max_failures` | failures kept per report; keep it above `broken_run_max_entries` |
 | `parser.sig_rules` | `[[regex, replacement]]` applied before the built-in signature rules: the target's random names |
