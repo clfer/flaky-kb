@@ -22,7 +22,7 @@ State `unknown`, with `error`: the PR could not be read, or the search for a rec
 Full API works only for repositories attached to the session. Otherwise it
 falls back to the search API plus `git ls-remote` (head SHA): checks and
 `new` are "unknown", and `activity_since` tells whether the PR changed after
-`since` (then attach the repo to read what happened).
+`since`, true when `since` is empty (then attach the repo to read what happened).
 Standard library only; needs `gh` and `git`.
 """
 import argparse
@@ -138,7 +138,7 @@ def fallback(repo, num, since):
         "state": "merged" if merged else item["state"], "draft": item.get("draft", False),
         "head": p.stdout.split()[0][:10] if p.stdout else None,
         "checks": "unknown", "new": "unknown", "comments": item.get("comments", 0),
-        "activity_since": bool(since) and (item.get("updated_at") or "") > since,
+        "activity_since": not since or (item.get("updated_at") or "") > since,
         "source": "search",
     }
 
