@@ -51,7 +51,7 @@ Proxy, GitHub connector and sub-sessions (cloud only): `CLOUD.md` section 1.
   - `rework` (orange, *collapsed*): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
   - `green` (green): fixed, reviewed, ready to open the PR; `draft_link` holds the prefilled compare URL.
   - `created` (orange): the PR is open, CI checks still running.
-  - `ci-failed` (red): a check failed; check whether it is related to the fix.
+  - `ci-failed` (red): a check failed; check whether it is related to the fix. A pending `commented-action` or `requested-change` wins over it, and its summary mentions the failed check.
   - `waiting-for-review` (green): all checks green, waiting for maintainers.
   - `commented` (blue): a human comment, nothing to do on our side.
   - `commented-action` (orange): a comment the user must act on: validate the suggested action, or tell the fixer what to do.

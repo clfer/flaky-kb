@@ -45,9 +45,10 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    | `state` `closed` | `stage: rejected` |
    | open, `draft` true and the last `convert_to_draft` is by someone other than the author (connector path: see Access) | `stage: maintainer-hold` |
    | open, `draft` still true, stage already `maintainer-hold`, no `ready_for_review` in `new` | keep the stage, whatever the checks and comments say: the hold stands, its `convert_to_draft` is older than `since` |
+   | open, stage `commented-action` or `requested-change` (the record's, or set from `new` below) | keep that stage over every checks row below until new activity clears it; the summary mentions a failed check |
    | open, any check failure | `stage: ci-failed` |
    | open, checks pending (no failure) | `stage: created` |
-   | open, `checks` all success (no failure, no pending) | `stage: waiting-for-review`, unless the stage is `commented`, `commented-action` or `requested-change` and no new activity clears it |
+   | open, `checks` all success (no failure, no pending) | `stage: waiting-for-review`, unless the stage is `commented` and no new activity clears it |
    | open, `checks` `unknown` or `none` | keep the stage; `created` if the stage was before PR creation (`green`, …) |
    | `state` `none`, `pushed` true, no `pushed_at` | `pushed_at` (ISO UTC now): the fix branch is on the remote, no PR yet |
    | `state` `none`, `pushed` `unknown` | nothing; list the id under `checks unknown` |
