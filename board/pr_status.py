@@ -17,6 +17,7 @@ those given to `--ignore-bots` (bot accounts without the suffix, a setting of th
 It is "unknown", with `error` and `activity_since`, when one of those reads failed: never an empty list.
 `pushed` (only with state `none` and a `fix_branch`): true or false, whether the branch exists on `fork_repo`;
 "unknown", with `error`, when the record gives no `fork_repo` or the read failed.
+State `unknown`, with `error`: the PR could not be read, or the search for a record's PR failed; never `none`.
 
 Full API works only for repositories attached to the session. Otherwise it
 falls back to the search API plus `git ls-remote` (head SHA): checks and
@@ -143,9 +144,12 @@ def fallback(repo, num, since):
 
 
 def find_pr(repo, branch):
-    res, _ = gh("search/issues", "-f", f"q=repo:{repo} is:pr head:{branch}")
-    items = (res or {}).get("items", [])
-    return items[0]["html_url"] if items else None
+    """Return (PR url or "", None) or (None, error message)."""
+    res, err = gh("search/issues", "-f", f"q=repo:{repo} is:pr head:{branch}")
+    if err:
+        return None, err
+    items = res.get("items", [])
+    return items[0]["html_url"] if items else "", None
 
 
 def main():
@@ -156,10 +160,11 @@ def main():
         out = {"id": rec["id"]}
         url = rec.get("pr_url") or ""
         if not re.search(r"/pull/\d+", url) and rec.get("fix_branch"):
-            if not rec.get("repo"):  # one incomplete record must not cost the others their line
-                print(json.dumps(out | {"state": "unknown", "error": "no repo given"}, separators=(",", ":")))
+            # one incomplete record must not cost the others their line
+            url, err = find_pr(rec["repo"], rec["fix_branch"]) if rec.get("repo") else (None, "no repo given")
+            if err:
+                print(json.dumps(out | {"state": "unknown", "error": err}, separators=(",", ":")))
                 continue
-            url = find_pr(rec["repo"], rec["fix_branch"]) or ""
             if url:
                 out["new_pr_url"] = url
         m = re.search(r"github\.com/([^/]+/[^/]+)/pull/(\d+)", url)

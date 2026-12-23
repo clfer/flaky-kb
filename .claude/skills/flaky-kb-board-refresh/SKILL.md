@@ -51,7 +51,7 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    | `state` `none`, `pushed` true, no `pushed_at` | `pushed_at` (ISO UTC now): the fix branch is on the remote, no PR yet |
    | `state` `none`, `pushed` `unknown` | nothing; list the id under `checks unknown` |
    | `state` `none` otherwise (no PR yet) | nothing |
-   | `state` `unknown` (API and search both failed) | nothing; list the id under `checks unknown` |
+   | `state` `unknown` (API and search both failed, or the search for the PR of a record without `pr_url`) | nothing; list the id under `checks unknown` |
 
    A draft by the author (not by a maintainer): when `KNOWLEDGE.md` key **PR text** says our PRs open as drafts, write the stage and summary it gives for one; otherwise write no stage and list the id under `author draft`.
    **Judge only from `new`** (activity after the record's `pr_checked_at`, oldest first, comment text included); never re-judge older activity, which the current `summary` already covers. In `new`:
