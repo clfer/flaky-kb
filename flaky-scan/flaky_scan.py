@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic flaky-test backlog builder for symfony/* GitHub Actions (default: symfony/symfony).
 
+A GitLab project is read when scan.json has a "gitlab" block (gitlab_source.py, no token).
 Other repositories use their own state directory (--dir) whose scan.json sets "repo" and,
 optionally, a "parser" block (see PARSER_OPTIONS); without them the symfony/symfony behaviour is unchanged.
 
@@ -21,6 +22,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   annotate     manual fields -> manual.json (+ out/backlog.json)
   seen         "run already classified? / error already seen? / already fixed?" lookups
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
+  pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
   all          parse + classify + report + candidates
   rebuild-check  out/backlog.json == what the committed inputs alone give (temp dir)?
                  --from-cache: failures.jsonl and runs.jsonl == what today's parser gives from the cached logs?
@@ -29,6 +31,7 @@ Readers of out/backlog.json re-classify first when out/STAMP (hash of the inputs
 Determinism: no wall-clock in outputs, every list is sorted, the time window is
 an explicit --since/--until, and network results are cached on disk, so the same
 cache always produces byte-identical failures.jsonl and out/ files.
+A command that runs for more than 10 s prints a progress line to stderr every 10 s; --quiet turns it off.
 Stdlib only (Python >= 3.9).
 """
 from __future__ import annotations
@@ -46,8 +49,76 @@ import tempfile
 import threading
 import time
 
+PROGRESS_EVERY = 10  # seconds between two progress lines, and before the first one
+_ACTIVE_STEPS = []  # the RunStep objects running now, outermost first
+
+
+class RunStep:
+    """`with RunStep(label, total) as st:`, `st.done += 1` per item, `st.note` for more: what the progress line shows.
+    The loop only counts; progress_heartbeat prints."""
+
+    def __init__(self, label, total=None):
+        self.label, self.total, self.done, self.note = label, total, 0, ""
+
+    def __enter__(self):
+        self.start = time.monotonic()
+        _ACTIVE_STEPS.append(self)
+        return self
+
+    def __exit__(self, *exc):
+        _ACTIVE_STEPS[:] = [x for x in _ACTIVE_STEPS if x is not self]
+
+    def text(self, now):
+        count = f" {self.done}/{self.total}" if self.total is not None else f" {self.done} done" if self.done else ""
+        return f"{self.label}{count}{f' ({self.note})' if self.note else ''}, {now - self.start:.0f} s"
+
+
+def with_progress(label, items):
+    """The items, counted as a RunStep: an item counts as done when the next one is asked for."""
+    items = list(items)
+    with RunStep(label, len(items)) as st:
+        for x in items:
+            yield x
+            st.done += 1
+
+
+def with_progress_of(label, total, results):
+    """The results of an iterator of `total` items, counted as they come (ordered_map)."""
+    with RunStep(label, total) as st:
+        for x in results:
+            st.done += 1
+            yield x
+
+
+def progress_line(now):
+    """The line for the steps running now, or None: nothing runs, or for less than PROGRESS_EVERY seconds."""
+    active = list(_ACTIVE_STEPS)
+    if not active or now - active[0].start < 0.9 * PROGRESS_EVERY:  # 0.9: the timer starts just before the step
+        return None
+    return "... " + " > ".join(x.text(now) for x in active)
+
+
+def progress_heartbeat():
+    """Print progress_line to stderr every PROGRESS_EVERY seconds, from a daemon thread: a line also comes while one
+    long call blocks the loop. stdout holds results only. Not started under --quiet."""
+    def beat():
+        while not stop.wait(PROGRESS_EVERY):
+            line = progress_line(time.monotonic())
+            if line:
+                sys.stderr.write(line + "\n")  # one write: never cut by another thread's line
+                sys.stderr.flush()
+    stop = threading.Event()
+    threading.Thread(target=beat, name="progress", daemon=True).start()
+    return stop
+
+
 DEFAULT_REPO = "symfony/symfony"
 REPO = DEFAULT_REPO  # overridden by scan.json "repo"
+# scan.json "gitlab": {"host": "gitlab.example.org", "forks": true, "delay": 0.5}: `repo` is a project of that GitLab, read
+# by gitlab_source.py without a token (README.md, "GitLab"); no such key = GitHub. `forks`: also the pipelines of its
+# merge requests that ran in a fork; `delay`: seconds between two requests.
+GITLAB = {}
+GITLAB_EVENTS = ["merge_request_event", "push", "schedule"]  # scan.json `events` when the key is absent
 # Per-repository options, read from scan.json "parser" (all off by default = symfony/symfony behaviour):
 #   parsers              log formats to read, from PARSERS (default DEFAULT_PARSERS; see parse_log)
 #   <parser name>        {options} of one parser, e.g. "phpunit": {"data_set_in_key": true}
@@ -64,12 +135,17 @@ REPO = DEFAULT_REPO  # overridden by scan.json "repo"
 #   series_any_job       classify: a series spans jobs (tests sharded across jobs whose split moves)
 #   test_paths           candidates: [[class prefix, directory]] to map a test class to its file (default src/<class>.php)
 #   component_regex      candidates: regex on the key whose group 1 names the component in candidate file names
+#   sig_rules            signatures: extra [regex, replacement] rows, applied before SIG_RULES (random names of this repo)
+#   report_root          JUnit reports: regex removed from the start of a test's file path (the runner's checkout)
+#   report_max_failures  JUnit reports: failures kept per job, the first ones (default all): a broken change can fail
+#                        thousands of tests; keep it above scan.json `broken_run_max_entries`, which leaves such runs out
 # The flat phpunit/infra keys are kept for existing scan.json files; a parser sub-block overrides them.
 PARSER_OPTIONS = ("parsers", "data_set_in_key", "ignore_key_prefixes", "nested_excerpt", "ci_errors", "infra",
                   "real_patterns", "flaky_patterns", "test_paths", "component_regex",
                   "pr_commit_identity", "same_commit_rule", "single_job_real_commits", "single_job_real_jobs",
                   "series_min_runs", "recurrence_min_hours", "recurrence_min_branches", "maintained_branches_regex",
-                  "mass_failure_min_tests", "series_any_job", "drop_flaky_patterns")
+                  "mass_failure_min_tests", "series_any_job", "drop_flaky_patterns", "sig_rules", "report_root",
+                  "report_max_failures")
 DEFAULT_MAINTAINED = r"^(main|master|\d+\.(\d+|x))$"  # release / maintained branches (7.4, 1.x, 3.x, main)
 CFG = {}
 WORKFLOWS = ["unit-tests.yml", "integration-tests.yml", "windows.yml"]
@@ -84,7 +160,7 @@ MANUAL_DEFAULTS = {"status": "new", "fixed_by": {}}
 MANUAL_KEYS = MANUAL_FIELDS + ("links", "links_searched")
 MANUAL_KEY_DEFAULTS = {**MANUAL_DEFAULTS, "links": [], "links_searched": ""}
 # causes.json (committed, per state directory): cause slug -> CAUSE_FIELDS. A flaky entry names its cause in
-# manual.json (`annotate --cause`); the board's Candidates tab shows one card per cause (groups.json, `candidates`).
+# manual.json (`annotate --cause`); the Candidates site shows one card per cause (groups.json, `candidates`).
 CAUSE_SLUG = re.compile(r"^[a-z0-9-]{1,40}$")
 # scan.json "inherit_decisions_from": a sibling state directory of the same repository whose human decisions this one
 # takes (pr/ names "symfony": the same test#sig failing in pull-request runs and in push runs is one test to triage).
@@ -104,7 +180,7 @@ BOARD_ID = re.compile(r"^[a-z]+-\d+(?:-[a-z0-9]+)*$")  # fix-12, ux-03, mb-01, f
 STATUSES = ("new", "triaged", "reported", "fix-proposed", "fixed", "regressed", "wontfix", "not-flaky")
 OPEN_STATUSES = ("new", "triaged", "fix-proposed", "regressed")  # fix-proposed: the reviewer still reads the brief
 # kinds whose excerpt is noise (log tails, timings): one signature per key
-CONSTANT_SIG_KINDS = ("unattributed", "timeout", "infra", "setup")
+CONSTANT_SIG_KINDS = ("unattributed", "timeout", "infra", "setup", "breakage")
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m|\[[0-9;]*m")
 TS = re.compile(r"^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ")
@@ -202,6 +278,24 @@ RETRIED_REASON = "passed on Playwright retry (listed as flaky)"
 
 
 # ---------------------------------------------------------------- helpers
+def on_gitlab():
+    return bool(GITLAB)
+
+
+def passed_ids(ledger):
+    """What `passed_on_rerun` looks up, from the runs.jsonl rows: the runs that ended green after a re-run (GitHub), or
+    the failed jobs whose last attempt passed (GitLab, `passed_on_retry_job_ids`: one job is retried alone, so the run's
+    end says nothing about it: a retried test can pass in a pipeline that failed elsewhere)."""
+    if on_gitlab():
+        return {j for r in ledger.values() for j in r.get("passed_on_retry_job_ids") or []}
+    return {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
+
+
+def passed_on_rerun(o, passed):
+    """Did this occurrence's job pass afterwards on the same commit? `passed`: passed_ids()."""
+    return o["job_id" if on_gitlab() else "run_id"] in passed
+
+
 def p(args, *parts):
     return os.path.join(args.dir, *parts)
 
@@ -272,7 +366,10 @@ def write_stamp(args):
 
 def ensure_out(args, keep_inputs=False):
     """Re-classify when out/backlog.json is missing or older than the inputs (STAMP differs).
-    keep_inputs: classify without saving manual.json or the STAMP (rebuild-check reads the state dir only)."""
+    keep_inputs: classify without saving manual.json or the STAMP (rebuild-check reads the state dir only).
+    args.classified: the caller has just classified this directory that way (`pages`), nothing to check."""
+    if getattr(args, "classified", False):
+        return
     try:
         with open(outp(args, "STAMP"), encoding="utf-8") as f:
             fresh = f.read().strip() == inputs_hash(args) and os.path.exists(outp(args, "backlog.json"))
@@ -385,6 +482,7 @@ def gh(*argv, raw=False):
         err = r.stderr if not raw else r.stderr.decode(errors="replace")
         low = err.lower()
         if "secondary rate limit" in low or "abuse" in low:
+            print(f"secondary rate limit ({resource}): sleeping {60 * (attempt + 1)}s", file=sys.stderr, flush=True)
             time.sleep(60 * (attempt + 1))
             continue
         if "rate limit" in low:
@@ -397,6 +495,7 @@ def gh(*argv, raw=False):
             waited += wait
             continue
         if re.search(r"HTTP 5\d\d|\b50[234]\b", err):
+            print(f"GitHub server error ({resource}): trying again in {10 * (attempt + 1)}s", file=sys.stderr, flush=True)
             time.sleep(10 * (attempt + 1))
             continue
         raise RuntimeError(f"{' '.join(cmd)} failed: {err.strip()[:300]}")
@@ -421,6 +520,9 @@ SIG_RULES = [
     (re.compile(r"\d+(?:\.\d+)?"), "<n>"),
     (re.compile(r"\s+"), " "),
 ]
+
+
+DEFAULT_SIG_RULES = tuple(SIG_RULES)
 
 
 def normalise(text):
@@ -457,10 +559,16 @@ def sig_of(kind, excerpt):
 
 def branch_version(b):
     m = re.match(r"^(\d+)\.(\d+)$", b or "")
+    if not m and on_gitlab():  # 11.5.x = 11.5, and 11.x comes after every 11.<n>.x
+        x = re.match(r"^(\d+)\.(?:(\d+)\.)?x$", b or "")
+        if x:
+            return int(x.group(1)), int(x.group(2) or 98)
     return (int(m.group(1)), int(m.group(2))) if m else (99, 99)  # 8.x / main: newest
 
 
-def job_url(run_id, job_id):
+def job_url(run_id, job_id, project=None):
+    if on_gitlab():
+        return f"https://{GITLAB['host']}/{project or REPO}/-/jobs/{job_id}"
     return f"https://github.com/{REPO}/actions/runs/{run_id}/job/{job_id}"
 
 
@@ -471,7 +579,10 @@ def load_ledger(args):
     return {r["run_id"]: r for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())}
 
 
-RUN_FIELDS = ("branch", "workflow", "event", "sha", "date", "base")
+RUN_FIELDS = ("branch", "workflow", "event", "sha", "date", "base", "project")
+# GitLab rows of runs.jsonl only: the parent pipeline, the failed jobs whose last attempt passed, and the pipeline's
+# `updatedAt` when it was read (another value now = a retry since: `collect` reads it again).
+GITLAB_ROW_FIELDS = ("project", "parent", "passed_on_retry_job_ids", "updated_at")
 JOB_FIELDS = ("job_id", "run_id", "job")
 FAILURE_HEAD = ("key", "sig", "kind", "section", "component")
 UNKNOWN_RUN_VALUES = (None, "", "?")
@@ -551,7 +662,10 @@ def short_job(name):
     return name.replace("Unit Tests ", "unit ").strip()
 
 
-def run_url(run_id):
+def run_url(run_id, project=None):
+    """`project`: the fork a GitLab pipeline ran in (the run's `project`), when it is not `repo`."""
+    if on_gitlab():
+        return f"https://{GITLAB['host']}/{project or REPO}/-/pipelines/{run_id}"
     return f"https://github.com/{REPO}/actions/runs/{run_id}"
 
 
@@ -616,7 +730,8 @@ def add_bases(args, runs):
     """Set the PR base of every pull_request run of `runs` (a list, returned). Each label is looked up once, the
     lookups `--jobs` at a time (ordered_map); cache/prs/ files as a sequential run writes them."""
     labels = list(dict.fromkeys(run_branch(r) for r in runs if r.get("event") == "pull_request"))
-    prs = dict(zip(labels, ordered_map(lambda label: pr_list(args, label), labels, getattr(args, "jobs", 1) or 1)))
+    prs = dict(zip(labels, with_progress_of("PR bases", len(labels), ordered_map(
+        lambda label: pr_list(args, label), labels, getattr(args, "jobs", 1) or 1))))
     for r in runs:
         if r.get("event") == "pull_request":
             r["base"] = pr_base(prs[run_branch(r)], r.get("created_at", ""))
@@ -624,6 +739,10 @@ def add_bases(args, runs):
 
 
 def save_run(args, r):
+    if on_gitlab():  # a run of gitlab_source.run_of
+        jdump(p(args, "cache", "runs", f"{r['id']}.json"), {k: r[k] for k in (
+            "id", "workflow", "branch", "event", "sha", "created_at", "conclusion", "base") + GITLAB_ROW_FIELDS if r.get(k)})
+        return
     extra = {"base": r["base"]} if r.get("base") else {}
     jdump(p(args, "cache", "runs", f"{r['id']}.json"), {
         **extra,
@@ -679,10 +798,11 @@ def log_lines(args, job_id):
     return out
 
 
-def save_job(args, run_id, job_id, name, content, original_lines=None, full=False):
+def save_job(args, run_id, job_id, name, content, original_lines=None, full=False, fmt=None):
     """Store a job log (gzip); keep the longest copy if one already exists. full: the content is the whole job log
     (`gh api …/logs` or its signed URL, by collect and resolve), recorded as `"full": true` in the job meta so that
-    `resolve` reuses it (full_log_marked). ingest-mcp stores tails: never full."""
+    `resolve` reuses it (full_log_marked). ingest-mcp stores tails: never full. fmt "junit": the content is the job's JUnit
+    report, not its log ("" when it has none)."""
     log_path = p(args, "cache", "logs", f"{job_id}.log.gz")
     lines = content.count("\n") + 1
     meta_path = p(args, "cache", "jobs", f"{job_id}.json")
@@ -702,7 +822,7 @@ def save_job(args, run_id, job_id, name, content, original_lines=None, full=Fals
         "id": int(job_id), "run_id": int(run_id), "name": name, "log_lines": lines,
         "truncated": bool(original_lines and original_lines > lines),
         "original_lines": original_lines or lines,
-        **({"full": True} if full else {}),
+        **({"full": True} if full else {}), **({"format": fmt} if fmt else {}),
     })
 
 
@@ -768,7 +888,7 @@ def failed_jobs_graphql(runs, batch=50):
     the job lists off the REST quota (GraphQL has its own). A run missing from the result (no node_id, more than 100
     failed jobs, a query that failed) is listed over REST by the caller."""
     got, ids = {}, [r for r in runs if r.get("node_id")]
-    for i in range(0, len(ids), batch):
+    for i in with_progress("failed job lists", range(0, len(ids), batch)):
         argv = ["graphql", "-f", f"query={FAILED_JOBS_GQL}"]
         for r in ids[i:i + batch]:
             argv += ["-f", f"ids[]={r['node_id']}"]
@@ -814,7 +934,7 @@ def collect_reruns(args, window, ledger):
                 gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
                    "-f", f"event={event}", "-f", "status=success", "-f", f"created={week}",
                    "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
-                for week in week_slices(*window.split("..")))
+                for week in with_progress(f"list green runs, {wf} {event}, weeks", week_slices(*window.split(".."))))
             runs = [json.loads(x) for x in out.splitlines() if x.strip()]
             runs = add_bases(args, [r for r in runs if not args.branches or r["head_branch"] in args.branches])
             runs = [r for r in runs if not skip_run(args, r)]
@@ -862,8 +982,11 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
         return out
 
     window, ahead = [], max(2, 2 * args.jobs)
+    logs_got = failed = 0
+    st = RunStep("fetch the logs of runs", len(runs)).__enter__()
     try:
         for i, r in enumerate(runs):
+            st.done, st.note = i, f"{logs_got} logs, {failed} errors"
             while len(window) <= i + ahead and len(window) < len(runs):
                 window.append(pool.submit(plan, runs[len(window)]))
             got, errors, listed_err, retry = 0, 0, False, False
@@ -891,6 +1014,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
                     save_job(args, r["id"], j["id"], j["name"], log, full=True)
                     got += 1
             window[i] = None  # free the logs
+            logs_got, failed = logs_got + got, failed + errors
             if retry or (skip_unlisted and listed_err):
                 if retry:
                     done(r, got, errors, retry=True)
@@ -898,6 +1022,7 @@ def fetch_runs(args, runs, job_lists, done, skip_unlisted=False):
             save_run(args, r)  # last: marks the run as fetched
             done(r, got, errors)
     finally:
+        st.__exit__()
         pool.shutdown(wait=False, cancel_futures=True)
 
 
@@ -922,7 +1047,8 @@ def with_listing(fields, listed):
     out = dict(fields)
     for k, v in (("branch", listed.get("branch")), ("workflow", listed.get("workflow")),
                  ("event", listed.get("event")), ("sha", listed.get("sha")),
-                 ("date", (listed.get("created_at") or "")[:10]), ("base", listed.get("base"))):
+                 ("date", (listed.get("created_at") or "")[:10]), ("base", listed.get("base")),
+                 ("project", listed.get("project"))):
         if v and out.get(k) in UNKNOWN_RUN_VALUES:
             out[k] = v
     head = listed.get("branch") or ""
@@ -936,25 +1062,24 @@ def collect_all_runs(args):
     """Every completed run of the window, green ones included (no logs) -> allruns.jsonl.
     Listed 7 days at a time: the runs API returns at most 1000 results per query."""
     rows = load_allruns(args)
-    for week in week_slices(args.since, args.until):
-        for wf in args.workflows:
-            for event in args.events:
-                out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
-                         "-f", "status=completed", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
-                         "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
-                                 " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
-                                 " head_owner: .head_repository.owner.login} | tojson")
-                n = 0
-                for r in add_bases(args, [json.loads(x) for x in out.splitlines() if x.strip()]):
-                    if skip_run(args, r):
-                        continue
-                    r["branch"] = run_branch(r)
-                    r["workflow"] = os.path.basename(r["workflow"] or wf)
-                    rows[r["run_id"]] = {k: r.get(k) for k in ALLRUN_FIELDS}
-                    if r.get("base"):
-                        rows[r["run_id"]]["base"] = r["base"]
-                    n += 1
-                progress(args, f"all-runs {week} {wf} {event}: {n} runs")
+    slices = [(week, wf, event) for week in week_slices(args.since, args.until) for wf in args.workflows for event in args.events]
+    for week, wf, event in with_progress("list all runs, week and workflow", slices):
+        out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
+                 "-f", "status=completed", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
+                 "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
+                         " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
+                         " head_owner: .head_repository.owner.login} | tojson")
+        n = 0
+        for r in add_bases(args, [json.loads(x) for x in out.splitlines() if x.strip()]):
+            if skip_run(args, r):
+                continue
+            r["branch"] = run_branch(r)
+            r["workflow"] = os.path.basename(r["workflow"] or wf)
+            rows[r["run_id"]] = {k: r.get(k) for k in ALLRUN_FIELDS}
+            if r.get("base"):
+                rows[r["run_id"]]["base"] = r["base"]
+            n += 1
+        progress(args, f"all-runs {week} {wf} {event}: {n} runs")
     with open(p(args, "allruns.jsonl"), "w", encoding="utf-8") as f:
         for rid in sorted(rows):
             f.write(json.dumps(rows[rid], sort_keys=True) + "\n")
@@ -965,7 +1090,7 @@ def failed_runs(args, wf, event, window):
     """Failed runs of one workflow and event created in `window` (`since..until`), branch filters applied. Listed 7 days
     at a time: the runs API returns at most 1000 results per query and says nothing of the rest, hence the warning."""
     found = {}
-    for week in week_slices(*window.split("..")):
+    for week in with_progress(f"list failed runs, {wf} {event}, weeks", week_slices(*window.split(".."))):
         out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
                  "-f", f"event={event}", "-f", "status=failure", "-f", f"created={week}",
                  "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | tojson")
@@ -980,7 +1105,135 @@ def failed_runs(args, wf, event, window):
     return [r for r in add_bases(args, runs) if not skip_run(args, r)]
 
 
+# ---- GitLab (scan.json "gitlab"): the listing gives every pipeline with its failed jobs, so one collect reads the failed
+# pipelines and the green ones that hide a failed attempt.
+_GITLAB = {}  # "client": the one client of this process; (repo, events, forks): (since, runs) already listed
+
+
+def gitlab_client():
+    import gitlab_source
+    if "client" not in _GITLAB:
+        _GITLAB["client"] = gitlab_source.Client(GITLAB["host"], float(GITLAB.get("delay") or 0.5))
+    return _GITLAB["client"]
+
+
+def gitlab_runs(scan, since, until):
+    """The finished pipelines created from `since` to `until`, oldest first (gitlab_source.run_of), `scan.json`
+    out_of_scope_branches left out. Listed once per process."""
+    import gitlab_source
+    events = scan.get("events") or GITLAB_EVENTS
+    key = (REPO, tuple(events), bool(GITLAB.get("forks")))
+    if key not in _GITLAB or _GITLAB[key][0] > since:
+        def step(label, items):
+            with RunStep(label) as st:
+                for x in items:
+                    st.done += 1
+                    yield x
+        _GITLAB[key] = since, gitlab_source.list_runs(gitlab_client(), REPO, events, since, key[2], step)
+    skip = scan.get("out_of_scope_branches") or []
+    return [r for _, r in sorted(_GITLAB[key][1].items())
+            if since <= r["created_at"][:10] <= until and not out_of_scope(skip, r["branch"], r.get("base"))]
+
+
+def gitlab_test_jobs(scan, run):
+    """The failed test jobs of a pipeline, attempts included: name matched by scan.json `test_jobs` and not by
+    `skip_jobs`, and not allowed to fail (a job allowed to fail is watched by nobody, and says nothing of the pipeline)."""
+    keep, skip = re.compile(scan.get("test_jobs") or ""), re.compile(scan.get("skip_jobs") or r"(?!)")
+    return [j for j in run["failed_jobs"] if keep.search(j["name"]) and not skip.search(j["name"]) and not j["allow_failure"]]
+
+
+def gitlab_passed(run, jobs):
+    """The ids of `jobs` (failed attempts) whose last attempt passed. A job name with no failed last attempt may still
+    have been canceled or be running: the pipeline's successful jobs are read to tell."""
+    open_ = {j["name"] for j in jobs} - {j["name"] for j in jobs if not j["retried"]}
+    if not open_:
+        return []
+    ok = {j["name"] for j in gitlab_client().jobs(run.get("project") or REPO, run["id"], "SUCCESS") if not j["retried"]}
+    return sorted(j["id"] for j in jobs if j["name"] in open_ & ok)
+
+
+def collect_gitlab(args):
+    """Every finished pipeline of the window with a failed test job: the job's JUnit report -> cache/, save_run last. A
+    pipeline is read when it is new, or when its `updated_at` changed since (a job retried later); a job already in
+    runs.jsonl or in cache/ is not downloaded again. A pipeline with a call that failed for a passing reason is not
+    saved, so the next collect tries it again. A refusal stops the scan."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    import gitlab_source
+    scan, ledger = jload(p(args, "scan.json"), {}) or {}, load_ledger(args)
+    runs = [r for r in gitlab_runs(scan, args.since, args.until)
+            if not args.branches or r["branch"] in args.branches or r.get("base") in args.branches]
+    todo = []
+    for r in runs:
+        jobs = gitlab_test_jobs(scan, r)
+        seen = jload(p(args, "cache", "runs", f"{r['id']}.json")) or ledger.get(r["id"]) or {}
+        if jobs and (args.force or args.refresh or seen.get("updated_at") != r["updated_at"]):
+            todo.append((r, jobs))
+    print(f"{len(runs)} finished pipelines in {args.since}..{args.until}, {len(todo)} to read", file=sys.stderr)
+
+    def job(r, j):
+        known = (ledger.get(r["id"]) or {}).get("failed_job_ids") or []
+        if not args.refresh and (log_file(args, j["id"]) or j["id"] in known and not args.force):
+            return False
+        save_job(args, r["id"], j["id"], j["name"], gitlab_client().report(j["report"]) if j["report"] else "", full=True,
+                 fmt="junit")
+        return True
+
+    pool, got_all, failed = ThreadPoolExecutor(max_workers=max(1, args.jobs)), 0, 0
+    try:
+        with RunStep("fetch the reports of pipelines", len(todo)) as st:
+            ahead, window = 2 * max(1, args.jobs), []
+            for i, (r, jobs) in enumerate(todo):
+                st.done, st.note = i, f"{got_all} reports, {failed} errors"
+                while len(window) <= i + ahead and len(window) < len(todo):
+                    r_, jobs_ = todo[len(window)]
+                    window.append((pool.submit(gitlab_passed, r_, jobs_), [(j, pool.submit(job, r_, j)) for j in jobs_]))
+                passed, reports = window[i]
+                got, errors, retry = 0, 0, False
+                for what, fut in [(f"run {r['id']}", passed)] + [(f"job {j['id']}", f) for j, f in reports]:
+                    try:
+                        res = fut.result()
+                        got += res is True
+                    except gitlab_source.Refused as e:
+                        progress(args, f"error {what}: {scrub(str(e))[:200]}")
+                        raise
+                    except RuntimeError as e:
+                        retry |= isinstance(e, gitlab_source.Retryable) or fut is passed
+                        print(f"  ! {what}: {scrub(str(e))[:300]}", file=sys.stderr)
+                        progress(args, f"error {what}: {scrub(str(e))[:200]}")
+                        errors += 1
+                window[i] = None
+                got_all, failed = got_all + got, failed + errors
+                if not retry:
+                    save_run(args, {**r, "passed_on_retry_job_ids": passed.result()})
+                progress(args, f"{r['created_at'][:10]} {r['workflow']} {r['branch']} run {r['id']}: {got} reports, "
+                               f"{errors} errors" + (", retry later" if retry else ""))
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+    print(f"{len(todo)} pipelines read, {got_all} reports, {failed} errors", file=sys.stderr)
+
+
+def collect_all_gitlab(args):
+    """collect_all_runs for a GitLab source. `run_attempt` 2: a green pipeline with a failed attempt of a test job."""
+    scan, rows = jload(p(args, "scan.json"), {}) or {}, load_allruns(args)
+    for r in gitlab_runs(scan, args.since, args.until):
+        rows[r["id"]] = {"run_id": r["id"], **{k: r[k] for k in ("workflow", "event", "branch", "sha", "created_at", "conclusion")},
+                         "run_attempt": 2 if r["conclusion"] == "success" and gitlab_test_jobs(scan, r) else 1,
+                         **{k: r[k] for k in ("base", "project") if r.get(k)}}
+    with open(p(args, "allruns.jsonl"), "w", encoding="utf-8") as f:
+        for rid in sorted(rows):
+            f.write(json.dumps(rows[rid], sort_keys=True) + "\n")
+    print(f"all-runs: {len(rows)} runs in allruns.jsonl", file=sys.stderr)
+
+
 def cmd_collect(args):
+    if on_gitlab():
+        if args.all_runs:
+            return collect_all_gitlab(args)
+        if args.reruns:
+            print("collect --reruns: nothing to do on GitLab, `collect` reads the retried jobs too", file=sys.stderr)
+            return None
+        return collect_gitlab(args)
     window = f"{args.since}..{args.until}"
     ledger = load_ledger(args)
     if args.all_runs:
@@ -1483,11 +1736,65 @@ def resolve_cut_names(args, recs, old):
             r["key"] = found[0]
 
 
+XML_FORBIDDEN = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")  # a test may print them; XML has no way to hold them
+
+
+def junit_excerpt(el, own):
+    """The line of a JUnit <failure> or <error> that says what went wrong: the first one that is neither the test's own
+    name (`own`) nor a line of a JavaScript stack; an error with no message is told apart by where it was thrown."""
+    lines = [clean(l).strip() for l in (el.text or "").splitlines()]
+    stack = next((l for l in lines if re.match(r"at \S", l)), "")
+    said = next((l for l in lines if l and l != own and not re.match(r"at \S", l)), "")
+    said = said or clean((el.get("message") or "").strip().split("\n")[0]).strip()
+    if stack and (not said or re.fullmatch(r"\w*Error:?", said)):
+        said = f"{said} {stack}".strip()
+    return said or el.get("type") or el.tag
+
+
+def parse_junit(text):
+    """(records, readable) of a JUnit report: one record per <failure> or <error> of a <testcase>, keyed `Class::method` as
+    parse_phpunit does (`data_set_in_key`, `ignore_key_prefixes`), or `<class>::<name>` for another runner. `component`:
+    the test's file, without parser `report_root`. A report may hold several XML documents, one per process."""
+    import xml.etree.ElementTree as ET
+    opts, out, readable = parser_opts("phpunit"), [], True
+    for doc in re.split(r"(?=<\?xml )", text):
+        if not doc.strip():
+            continue
+        try:
+            root = ET.fromstring(XML_FORBIDDEN.sub("", doc.strip()).encode("utf-8", errors="replace"))
+        except ET.ParseError:  # a process killed while it wrote its report
+            readable = False
+            continue
+        for tc in root.iter("testcase"):
+            cls, name = tc.get("class") or tc.get("classname") or "?", tc.get("name") or "?"
+            if any(cls.startswith(px) for px in opts.get("ignore_key_prefixes", [])):
+                continue
+            own, key = f"{cls}::{name}", f"{cls}::{name}"[:300]
+            m = re.match(r"\w+", name) if "\\" in cls else None
+            if m:
+                ds = DATA_SET.match(name, m.end()) if opts.get("data_set_in_key") else None
+                key = f"{cls}::{m.group(0)}" + (f"@{next(g for g in ds.groups() if g is not None)}" if ds else "")
+            file = re.sub(CFG["report_root"], "", tc.get("file") or "") if CFG.get("report_root") else tc.get("file")
+            out += [{"key": key, "kind": "test", "section": el.tag, "excerpt": junit_excerpt(el, own)[:200], "component": file or None}
+                    for el in tc if el.tag in ("failure", "error")]
+    return out, readable
+
+
 def job_records(args, job):
     """The records one cached job log gives, before the run fields are added: parse_lines, else one UNATTRIBUTED
     record (from the log's last lines), each key + kind once. Depends only on the log, the job meta, the scan.json
     parser block and the code parser_source_key covers: what the parse cache (parse_cache_key) keeps."""
-    failures, lines = parse_lines(log_lines(args, job["id"]))
+    if job.get("format") == "junit":
+        text = read_log(args, job["id"])
+        failures, readable = parse_junit(text)
+        failures = failures[:CFG.get("report_max_failures")]
+        if not failures:
+            failures = [{"key": f"UNATTRIBUTED {short_job(job['name'])}", "kind": "unattributed", "section":
+                         "no JUnit report" if not text.strip() else "no failed test in the JUnit report" if readable
+                         else "JUnit report not readable", "excerpt": "", "component": None}]
+        lines = []
+    else:
+        failures, lines = parse_lines(log_lines(args, job["id"]))
     if not failures:
         end = next((k for k, l in enumerate(lines) if "Process completed with exit code" in l), len(lines))
         tail = [l for l in lines[:end] if l.strip() and not l.startswith("##[")][-3:]
@@ -1596,7 +1903,7 @@ def cmd_parse(args):
         code_key = hashlib.sha1((parser_source_key(f.read()) + json.dumps(CFG, sort_keys=True)).encode()).hexdigest()
     out, cached_jobs, tails, reparsed = [], set(), set(), 0
     ledger = load_ledger(args)
-    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
+    for meta_path in with_progress("parse: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
         job = jload(meta_path)
         cached_jobs.add(job["id"])
         if job.get("truncated"):
@@ -1606,14 +1913,13 @@ def cmd_parse(args):
             # A log fetched by hand (save_job only) has no cache/runs file: take the run from runs.jsonl,
             # or every record of that job would be rewritten with branch "?" and no date.
             row = ledger[job["run_id"]]
-            run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha", "base") if row.get(k)},
+            run = {**{k: row.get(k) for k in ("branch", "workflow", "event", "sha", "base", "project") if row.get(k)},
                    "created_at": row.get("date") or "", **{k: v for k, v in run.items() if v}}
         base = {"run_id": job["run_id"], "job_id": job["id"], "job": short_job(job["name"]),
                 "branch": run.get("branch", "?"), "workflow": run.get("workflow", "?"),
                 "event": run.get("event", "?"), "sha": run.get("sha", "?"),
                 "date": (run.get("created_at") or "")[:10]}
-        if run.get("base"):
-            base["base"] = run["base"]
+        base.update({k: run[k] for k in ("base", "project") if run.get(k)})
         key = parse_cache_key(args, job["id"], code_key) if use_cache else None
         hit = jload(p(args, "cache", "parse", f"{job['id']}.json")) if reuse else None
         if hit and hit.get("key") == key:
@@ -1688,6 +1994,7 @@ def write_ledger(args, recs, strict=False, listing=None):
             "branch": cached.get("branch") or old.get("branch") or rec.get("branch", "?"),
             "sha": cached.get("sha") or old.get("sha") or rec.get("sha", "?"),
             "date": (cached.get("created_at") or "")[:10] or old.get("date") or rec.get("date", "?"),
+            **{k: v for k in GITLAB_ROW_FIELDS if (v := cached.get(k) or old.get(k))},
         }, listing.get(rid))
         rows.append({
             **fields,
@@ -1772,6 +2079,8 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     text = " ".join([key] + [o["excerpt"] for o in occ])
     if kind == "unattributed":
         return "unknown", "failing test not visible in log (re-fetch full log)"
+    if kind == "breakage":
+        return "real", "known breakage of the environment (scan.json known_breakages)"
     if kind == "deprecation":
         return "real", "deprecation"
     if kind == "notice":
@@ -1802,8 +2111,8 @@ def classify(key, kind, occ, pr_identity="sha", rules=None, manual=None):
     maintained = re.compile(rules.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
     ident = lambda o: o["sha"] if maintained.search(o.get("branch") or "") else ("branch", o.get("branch"))
     per_sha = {}
-    for o in free:
-        per_sha.setdefault(o["sha"], set()).add(o["job_id"])
+    for o in free:  # `_attempt`, `_passed_too`: GitLab only (RunContext)
+        per_sha.setdefault(o["sha"], set()).update([] if o.get("_passed_too") else [o.get("_attempt") or o["job_id"]])
     max_jobs_same_sha = max(len(v) for v in per_sha.values())
     if rules.get("same_commit_rule") == "majority":
         wide = sum(1 for v in per_sha.values() if len(v) >= 3)
@@ -1962,7 +2271,7 @@ def suggest_t(e, git, base_branch, maintained):
     base and its commit (for a merged branch, the base just before the merge: Git.fork_point) lists the test's file.
     The base is the PR's when it is a maintained branch, else scan.json `base_branch`, else the PR's whatever it is.
     {rule, evidence, verified (the commits checked)} when it holds; None when it does not or cannot be checked."""
-    tp = test_path(e["key"])
+    tp = test_file(e)
     if not tp or not git:
         return None
     seen = {}
@@ -2028,7 +2337,9 @@ def class_of(key):
 
 class RunContext:
     """Per-occurrence facts for classify(), computed on the fly (never stored):
-    _rerun  - the run passed after a re-run (runs.jsonl conclusion "success");
+    _rerun  - the run passed after a re-run (runs.jsonl conclusion "success"), or the job did (GitLab, passed_ids);
+    _attempt, _passed_too - GitLab only: what counts as one job of a commit (two attempts of a job are one), and whether
+              the same commit has a pipeline of this variant with no failed test job: a commit runs in many pipelines there;
     _series - length of the run of consecutive failures of this key#sig in this job on this branch
               (0 if shorter than `series_min_runs`), from allruns.jsonl (green runs included);
     _t      - the run's UTC day (epoch of its midnight), from allruns.jsonl created_at else the runs.jsonl date, for
@@ -2042,6 +2353,9 @@ class RunContext:
         ledger = load_ledger(args)
         allruns = load_allruns(args)
         self.green_after_rerun = {rid for rid, r in ledger.items() if r.get("conclusion") == "success"}
+        self.passed = passed_ids(ledger)
+        self.passed_variants = {(r.get("sha"), r.get("workflow")) for rid, r in allruns.items()
+                                if r.get("conclusion") == "success" and rid not in ledger} if on_gitlab() else set()
         self.unsure_jobs = {}  # run_id -> job names stopped by a non-test failure (fatal, timeout, unattributed...)
         for r in recs:
             if r["kind"] not in ("test", "notice"):  # a notice does not stop the job's tests
@@ -2103,7 +2417,10 @@ class RunContext:
         groups = {}
         for o in out:
             o["_mass"] = self.mass.get((o["job_id"], sig), (0, 0))
-            o["_rerun"] = o["run_id"] in self.green_after_rerun
+            o["_rerun"] = passed_on_rerun(o, self.passed)
+            if on_gitlab():
+                o["_attempt"] = (o["run_id"], o.get("job"))
+                o["_passed_too"] = (o.get("sha"), o.get("workflow")) in self.passed_variants
             o["_t"] = self.epoch.get(o["run_id"], 0)
             o["_series"] = 0
             job = None if CFG.get("series_any_job") else o.get("job")
@@ -2154,12 +2471,27 @@ def save_manual(args, backlog):
     jdump(p(args, "manual.json"), manual)
 
 
+def known_breakages(recs, scan, passed):
+    """The records with the ones scan.json `known_breakages` explains given its key: [{"job": regex, "branch": regex of the
+    whole target branch (the run's own when it has none), "label"}]. Only a job that names no test and that no attempt
+    passed; failures.jsonl keeps the record as parsed, so a rule removed gives the job back."""
+    rules = scan.get("known_breakages") or []
+    out = []
+    for r in recs:
+        hit = next((b for b in rules if r["kind"] == "unattributed" and not passed_on_rerun(r, passed)
+                    and re.search(b["job"], r["job"]) and re.fullmatch(b["branch"], r.get("base") or r.get("branch") or "")), None)
+        out.append({**r, "key": f"BREAKAGE {hit['label']}", "kind": "breakage", "sig": sig_of("breakage", "")} if hit else r)
+    return out
+
+
 def cmd_classify(args):
     """failures.jsonl + manual.json -> out/backlog.json (+ manual.json: regressed status). No previous backlog is read."""
     recs = load_failures(args)
     manual = jload(p(args, "manual.json"), {}) or {}
     git = Git(args.repo) if getattr(args, "repo", None) else None
     scan = jload(p(args, "scan.json"), {}) or {}
+    if scan.get("known_breakages"):
+        recs = known_breakages(recs, scan, passed_ids(load_ledger(args)))
     if scan.get("maintained_branches") and not CFG.get("maintained_branches_regex"):
         CFG["maintained_branches_regex"] = "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$"
     maintained = re.compile(CFG.get("maintained_branches_regex") or DEFAULT_MAINTAINED)
@@ -2178,13 +2510,13 @@ def cmd_classify(args):
     sib_manual = (jload(os.path.join(sib, "manual.json"), {}) or {}) if sib else {}
     patterns = SUGGEST_REAL_PATTERNS + [tuple(x) for x in scan.get("suggest_real_patterns") or []]
     backlog = {}
-    for eid in sorted(groups):
+    for eid in with_progress("classify: entries", sorted(groups)):
         occ = groups[eid]
         m = manual.get(eid, {})
         merged = {}
         for o in occ:
             merged[(o["run_id"], o["job_id"])] = {k: o[k] for k in
-                ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt", "base") if k in o}
+                ("run_id", "job_id", "job", "branch", "workflow", "event", "sha", "date", "excerpt", "base", "project") if k in o}
         occurrences = [merged[k] for k in sorted(merged)]
         kind = occ[0]["kind"]
         key, sg = eid.rsplit("#", 1)
@@ -2361,14 +2693,62 @@ def cached_search(dirs, term):
     return None
 
 
+TRACKER_PAGES = 50  # most pages of the tracker's list read by one `link`
+
+
+def tracker_issues(args, tracker, refresh=False, fetch=None):
+    """The issues of scan.json `tracker`, as the search cache holds them: a JSON list read page after page (from 0) until
+    one is empty or repeats, `delay` seconds apart, once per UTC day (<flaky-scan>/.cache/search/<repo>/tracker-<day>.json).
+    tracker: {"url", "page_param", "items": key of the list, "number", "title", "state", "created" (epoch): keys of an item,
+    "closed": values of `state` that mean closed, "delay", "issue": address with {number}}."""
+    import datetime as dt
+
+    import gitlab_source
+    path = os.path.join(search_cache_dirs(args)[0], f"tracker-{time.strftime('%Y-%m-%d', time.gmtime())}.json")
+    found = None if refresh else jload(path)
+    if found is not None:
+        return found
+    fetch = fetch or gitlab_source.Client(host_of(tracker["url"]), float(tracker.get("delay") or 1)).fetch
+    found, closed = {}, {str(x) for x in tracker.get("closed") or []}
+    for page in with_progress("list the tracker's issues, pages", range(TRACKER_PAGES)):
+        try:
+            rows = json.loads(fetch(f"{tracker['url']}&{tracker.get('page_param') or 'page'}={page}")).get(tracker["items"]) or []
+        except RuntimeError as e:
+            if not page or not str(e).endswith("HTTP 404"):
+                raise
+            rows = []  # past the last page
+        new = {int(x[tracker["number"]]): x for x in rows if int(x[tracker["number"]]) not in found}
+        if not new:
+            break
+        for n, x in new.items():
+            found[n] = {"number": n, "title": x[tracker["title"]], "pr": False,
+                        "state": "closed" if str(x.get(tracker["state"])) in closed else "open",
+                        "created_at": dt.datetime.fromtimestamp(int(x.get(tracker["created"]) or 0), dt.timezone.utc).isoformat()}
+    else:
+        print(f"  ! tracker: {TRACKER_PAGES} pages read and more to come: the list is cut", file=sys.stderr)
+    found = [found[n] for n in sorted(found)]
+    jdump(path, found)
+    return found
+
+
+def tracker_matches(issues, terms):
+    """The issues whose title names the test class (the method when the class is unknown) as a word; `terms`: search_terms."""
+    rx = re.compile(r"(?<!\w)" + re.escape(terms[-1]) + r"(?!\w)") if terms else re.compile(r"(?!)")
+    return [it for it in issues if rx.search(it["title"])]
+
+
 def cmd_link(args):
     """Related issues/PRs of the flaky, state-leak and unknown entries (--classes): one search per term (the method
     name; also the class without --quick), issues and PRs together (`pr` comes from the item's pull_request field)."""
     # Skipped: entries with links or a `links_searched` date (unless --refresh), and entries that get no candidate
     # file (single_branch_noise; unless --all-entries).
+    scan = jload(p(args, "scan.json"), {}) or {}
+    if on_gitlab() and not scan.get("tracker"):
+        print("link: scan.json has no `tracker`: nothing to search", file=sys.stderr)
+        return
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {})
-    items, noise, _ = candidate_items(args, backlog, jload(p(args, "scan.json"), {}) or {})
+    items, noise, _ = candidate_items(args, backlog, scan)
     scopes = {}
     for eid, e, scope, occ, meth in items:
         scopes.setdefault(eid, set()).add((eid, scope) in noise)
@@ -2382,6 +2762,7 @@ def cmd_link(args):
             skipped += 1
             continue
         todo.append(k)
+    issues = tracker_issues(args, scan["tracker"], args.refresh) if on_gitlab() and todo and not args.dry_run else []
     dirs = search_cache_dirs(args)
     pacer = Pacer(SEARCH_FLOOR if args.sleep is None else args.sleep)
     today = time.strftime("%Y-%m-%d", time.gmtime())
@@ -2389,11 +2770,14 @@ def cmd_link(args):
     print(f"link: {len(todo)} entries to search, {skipped} skipped (no candidate file: candidate_min_branches; "
           f"--all-entries searches them)", file=sys.stderr)
     try:  # an interrupted link keeps the entries it finished (and the cache all its searches)
-        for key in todo:
+        for key in with_progress("link: entries", todo):
             links = {}
             terms = search_terms(backlog[key])[:1 if args.quick else 2]
-            for term in terms:
-                items_ = None if args.refresh and term not in fresh else cached_search(dirs, term)
+            for term in terms[:1] if on_gitlab() else terms:
+                if on_gitlab():  # one list for every entry
+                    items_, term = tracker_matches(issues, search_terms(backlog[key])), "tracker"
+                else:
+                    items_ = None if args.refresh and term not in fresh else cached_search(dirs, term)
                 if items_ is None:
                     if args.dry_run:
                         calls += term not in planned
@@ -2442,14 +2826,14 @@ def cmd_report(args):
     meta = jload(p(args, "scan.json"), {}) or {}
     out = [f"# Flaky test backlog — {REPO}", "",
            f"Window: {meta.get('since', '?')} → {meta.get('until', '?')} · workflows: "
-           f"{', '.join(meta.get('workflows', WORKFLOWS))} · events: {', '.join(meta.get('events', ['push']))}",
+           f"{'every pipeline' if on_gitlab() else ', '.join(meta.get('workflows', WORKFLOWS))} · events: {', '.join(meta.get('events', ['push']))}",
            "", "Generated by `flaky_scan.py report` from `out/backlog.json` (do not edit this file; set manual fields with `annotate`).",
            "", "| # | test / signature | sig | class | why | occ | branches | jobs | first excerpt | runs | links | status |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, e in enumerate(rows, 1):
         occ = e["occurrences"]
         cls = e.get("classification_override") or e["classification"]
-        runs = sorted({o["run_id"] for o in occ})
+        runs = sorted({(o["run_id"], o.get("project") or "") for o in occ})
         fb = e.get("fixed_by") or {}
         fixed = f" (fixed by #{fb['pr']})" if fb.get("pr") else ""
         if (e.get("fix_check") or {}).get("open_branches"):
@@ -2459,7 +2843,7 @@ def cmd_report(args):
             ", ".join(sorted({o["branch"] for o in occ})),
             md("; ".join(sorted({o["job"] for o in occ}))[:120]),
             md(occ[0]["excerpt"][:110] if occ else "(no occurrence left)"),
-            " ".join(f"[{r}]({run_url(r)})" for r in runs[:4]) + (" …" if len(runs) > 4 else ""),
+            " ".join(f"[{r}]({run_url(r, project)})" for r, project in runs[:4]) + (" …" if len(runs) > 4 else ""),
             " ".join(f"#{l['number']}{'(PR)' if l['pr'] else ''}" for l in e.get("links", [])[:4]) or "—",
             md(e.get("status", "new")) + md(fixed) + (f" — {md(e['notes'])}" if e.get("notes") else ""),
         ))
@@ -2570,7 +2954,7 @@ def cmd_extract(args):
     cached log is kept unless --refresh; an older one is rebuilt and rewritten only when its bytes change. The content
     depends on the log alone, so a rebuild gives the same bytes."""
     n = kept = 0
-    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
+    for meta_path in with_progress("extract: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
         job = jload(meta_path)
         dest = p(args, EXTRACT_DIR, f"{job['id']}.txt")
         if not log_file(args, job["id"]):
@@ -2651,7 +3035,7 @@ def archive_logs(args, month, dest_dir):
     import tarfile
     dest_dir = archive_dest(month, dest_dir)
     months, cached = run_months(args), {}
-    for meta_path in sorted(glob.glob(p(args, "cache", "jobs", "*.json"))):
+    for meta_path in with_progress("archive: job logs", sorted(glob.glob(p(args, "cache", "jobs", "*.json")))):
         job = jload(meta_path)
         rid = job.get("run_id")
         if not log_file(args, job["id"]) or months.get(rid, (jload(p(args, "cache", "runs", f"{rid}.json"), {}) or {})
@@ -2672,7 +3056,7 @@ def archive_logs(args, month, dest_dir):
     fd, tmp = tempfile.mkstemp(dir=dest_dir, suffix=".tmp")
     try:
         with open(fd, "wb") as raw, lzma.open(raw, "wb", preset=6) as xz, tarfile.open(fileobj=xz, mode="w") as tar:
-            for name, data in sorted(members.items(), key=lambda kv: order(kv[0])):
+            for name, data in with_progress("archive: files compressed", sorted(members.items(), key=lambda kv: order(kv[0]))):
                 info = tarfile.TarInfo(name)
                 info.size, info.mtime, info.mode = len(data), 0, 0o644
                 tar.addfile(info, io.BytesIO(data))
@@ -2706,6 +3090,10 @@ def ordered_map(fn, items, workers):
 
 def cmd_resolve(args):
     """UNATTRIBUTED jobs: stored tail -> check-run annotations -> full log -> none (--full-logs: full log always)."""
+    if on_gitlab():  # a job log needs a token there: never read in number
+        print("resolve: nothing to do on GitLab: a job's failures come from its JUnit report. Read the log of one job by "
+              "hand (KNOWLEDGE.md \"This analysis\" says with which token).", file=sys.stderr)
+        return
     recs = load_failures(args)
     meta_by_job = {r["job_id"]: r for r in recs}
     jobs = sorted({r["job_id"] for r in recs if r["kind"] == "unattributed"} | set(args.jobs or []))
@@ -2778,7 +3166,8 @@ def cmd_resolve(args):
         return row, text, tail, reused
 
     rows, nreused = [], 0
-    for row, text, tail, reused in ordered_map(attempt, todo, args.parallel):  # written in job order, as sequential
+    for row, text, tail, reused in with_progress_of(
+            "resolve: jobs", len(todo), ordered_map(attempt, todo, args.parallel)):  # written in job order, as sequential
         nreused += reused
         if text is not None and not reused:  # longest log wins; `all` re-attributes
             save_job(args, row["run_id"] or 0, row["job_id"], meta_by_job.get(row["job_id"], {}).get("job", ""), text,
@@ -3053,7 +3442,7 @@ def cmd_backfill(args):
     branches = sorted({o["branch"] for e in backlog.values() for o in e["occurrences"]} | set(args.branches),
                       key=lambda b: (branch_version(b), b))
     found = {}
-    for eid in sorted(backlog):
+    for eid in with_progress("backfill: entries", sorted(backlog)):
         e = backlog[eid]
         if (e.get("fixed_by") or {}).get("commits") and not args.refresh:
             continue
@@ -3161,6 +3550,11 @@ def test_path(key):
     return "src/" + cls.replace("\\", "/") + ".php"
 
 
+def test_file(e):
+    """The file of an entry's test: the one its JUnit report names (`component`, GitLab), else test_path's guess."""
+    return e.get("component") if on_gitlab() else test_path(e["key"])
+
+
 # A watch (status triaged, class unknown, no board record) with no failure in the WATCH_DAYS days before scan.json
 # `until` leaves the candidates: GitHub keeps job logs about 90 days (PROTOCOL.md section 0, log retention).
 WATCH_DAYS = 90
@@ -3246,11 +3640,11 @@ def candidate_fnames(items):
     return out, shared
 
 
-def single_branch_noise(items, green_after_rerun, min_branches, maintained=None):
+def single_branch_noise(items, passed, min_branches, maintained=None):
     """(entry id, scope) pairs not written as candidates (scan.json candidate_min_branches; 0 = off): the test class
     + signature group (the entry alone for a key without `::`) failed on fewer than `min_branches` distinct branches
     (for PR runs, `<owner>:<head branch>`), never on a maintained branch (`maintained`, a compiled regex), and never
-    in a run that passed on re-run, and the entry is not annotated (status new, no owner, board, notes or override).
+    in a run that passed on re-run (`passed`: passed_ids), and the entry is not annotated (status new, no owner, board, notes or override).
     These are the bugs of the feature / PR branch."""
     if not min_branches:
         return set()
@@ -3260,7 +3654,7 @@ def single_branch_noise(items, green_after_rerun, min_branches, maintained=None)
     for eid, e, scope, occ, meth in items:
         g = group(eid, e)
         branches.setdefault(g, set()).update(o["branch"] for o in occ)
-        if any(o["run_id"] in green_after_rerun or maintained and maintained.search(o["branch"] or "") for o in occ):
+        if any(passed_on_rerun(o, passed) or maintained and maintained.search(o["branch"] or "") for o in occ):
             rerun.add(g)  # a re-run pass or a maintained branch keeps the group
     return {(eid, scope) for eid, e, scope, occ, meth in items
             if len(branches[group(eid, e)]) < min_branches and group(eid, e) not in rerun
@@ -3285,7 +3679,7 @@ def candidate_items(args, backlog, scan):
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
-    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
+    noise = single_branch_noise(items, passed_ids(load_ledger(args)),
                                 min_br, maintained)
     return items, noise, min_br
 
@@ -3303,7 +3697,7 @@ BOARD_GROUPS = (("regressed", "again"), ("regressed", "open"), ("board", ""), ("
 
 
 def board_group(e, causes=None, skip=(), cutoff=""):
-    """[group, subgroup] of a backlog entry on the board's Candidates tab, by its next action. First match wins. A
+    """[group, subgroup] of a backlog entry on the Candidates site, by its next action. First match wins. A
     cause slug that `causes` does not hold counts as no cause. `skip` and `cutoff` as for candidate_scopes, whose
     rule decides the fixed entries a fix does not reach and the expired watches."""
     causes = causes or {}
@@ -3365,7 +3759,7 @@ def sort_cards(cards):
 
 
 def cause_groups(records, causes, template, type_notes=None, state_dir=""):
-    """The cards of the Candidates tab (groups.json) from the records of candidates.json and others.json: one per
+    """The cards of the Candidates site (groups.json) from the records of candidates.json and others.json: one per
     board record (id: the cause slug that holds it, else the record id), one per cause with no board record, and one
     per CI cause (group `ci`, its board record shown on it). Only records of the `board`, `analyzed` and `ci` groups
     are members, so a card whose members are all fixed is not written. `type`: `ci`, `state-leak` (a member of class
@@ -3428,7 +3822,7 @@ def cmd_candidates(args):
     items, noise, min_br = candidate_items(args, backlog, scan)
     items = [x for x in items if (x[0], x[2]) not in noise]
     fnames, shared = candidate_fnames(items)
-    for eid, e, scope, occ, meth in items:
+    for eid, e, scope, occ, meth in with_progress("candidates: files", items):
         fname = fnames[(eid, scope)]
         written.add(fname)
         cls = e.get("classification_override") or e["classification"]
@@ -3437,7 +3831,7 @@ def cmd_candidates(args):
         text = " ".join([e["key"]] + [o["excerpt"] for o in occ])
         kb_hits = [(path, r) for path, r in kb if any(f_ in text for f_ in r[3])]
         windows_only = all("windows" in o["workflow"] for o in occ)
-        tp = test_path(e["key"])
+        tp = test_file(e)
         lines = [
             f"# {e['key']}", "",
             "<!-- generated by flaky_scan.py candidates; do not edit: set manual fields with `annotate` (manual.json) -->", "",
@@ -3456,7 +3850,8 @@ def cmd_candidates(args):
             "## Occurrences", "",
             "| run | job | branch | job name | sha | date | excerpt |", "|---|---|---|---|---|---|---|"]
         for o in sorted(occ, key=lambda o: (o["date"], o["run_id"], o["job_id"])):
-            lines.append(f"| [{o['run_id']}]({run_url(o['run_id'])}) | [{o['job_id']}]({job_url(o['run_id'], o['job_id'])}) "
+            lines.append(f"| [{o['run_id']}]({run_url(o['run_id'], o.get('project'))}) "
+                         f"| [{o['job_id']}]({job_url(o['run_id'], o['job_id'], o.get('project'))}) "
                          f"| {o['branch']} | {md(o['job'])} | {o['sha']} | {o['date']} | {md(o['excerpt'][:160])} |")
         lines += ["", "## Notes, links and fix status", ""]
         lines.append(f"- Notes: {md(e.get('notes')) or '—'}")
@@ -3528,14 +3923,14 @@ def cmd_candidates(args):
     out += [row(*x) for x in sorted(index, key=lambda x: (-len(x[4]), x[0]))]
     with open(os.path.join(outdir, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    # Data for the board's Candidates tab: one record per line.
+    # Data for the Candidates site: one record per line.
     recs = [{"repo": REPO, "file": fname, "test": e["key"], "sig": e["sig"], "class": cls, "status": e.get("status", "new"),
              "group": board_group(e, causes, skip, cutoff), "board": effective_board(e, causes),
              "cause": e["cause"] if e.get("cause") in causes else "", "branches": branches, "occurrences": len(occ),
              "inherited": e.get("inherited_from") or "",
              **({"suggested": e["suggested"]} if e.get("suggested") else {}),
              "last_seen": max(o["date"] for o in occ),
-             "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
+             "jobs": [{"url": job_url(o["run_id"], o["job_id"], o.get("project")), "branch": o["branch"], "date": o["date"],
                        "job": o["job"], "excerpt": o["excerpt"][:160]}
                       for o in sorted(occ, key=lambda o: (o["date"], o["run_id"], o["job_id"]), reverse=True)]}
             for fname, e, cls, branches, occ in sorted(index, key=lambda x: (-len(x[4]), x[0]))]
@@ -3556,9 +3951,10 @@ def cmd_candidates(args):
                        "inherited": e.get("inherited_from") or "",
                        **({"suggested": e["suggested"]} if e.get("suggested") else {}),
                        "fixed_pr": (e.get("fixed_by") or {}).get("pr") or 0,
+                       **fixed_url(e, scan),
                        "branches": sorted({o["branch"] for o in occ}, key=lambda b: (branch_version(b), b)),
                        "occurrences": len(occ), "first_seen": occ[-1]["date"], "last_seen": occ[0]["date"],
-                       "jobs": [{"url": job_url(o["run_id"], o["job_id"]), "branch": o["branch"], "date": o["date"],
+                       "jobs": [{"url": job_url(o["run_id"], o["job_id"], o.get("project")), "branch": o["branch"], "date": o["date"],
                                  "job": o["job"], "excerpt": o["excerpt"][:160]} for o in occ[:3]]})
     others.sort(key=lambda r: (-r["occurrences"], r["test"], r["sig"]))
     write_records(os.path.join(outdir, "others.json"), others)
@@ -3570,6 +3966,13 @@ def cmd_candidates(args):
           f"{len(others)} other backlog entries in others.json, {len(groups)} cards in groups.json", file=sys.stderr)
 
 
+def fixed_url(e, scan):
+    """{"fixed_url"} of an entry fixed on GitLab: fixed_by.pr is an issue number there (commit titles name the issue), so
+    its address is scan.json `tracker.issue`. {} on GitHub, where the page makes the pull request's address."""
+    pr, issue = (e.get("fixed_by") or {}).get("pr"), (scan.get("tracker") or {}).get("issue")
+    return {"fixed_url": issue.replace("{number}", str(pr)) if issue else ""} if on_gitlab() and pr else {}
+
+
 BOARD_FILES = ("candidates.json", "others.json", "groups.json")
 
 
@@ -3578,17 +3981,10 @@ def write_records(path, recs):
         f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in recs) + "\n]\n")
 
 
-def state_dirs():
-    """Every state directory next to the script: a subdirectory holding scan.json, selftest excluded."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    return sorted(os.path.dirname(x) for x in glob.glob(os.path.join(here, "*", "scan.json"))
-                  if os.path.basename(os.path.dirname(x)) != "selftest")
-
-
-def build_provenance(dirs):
+def build_provenance(dirs, here=None):
     """(commit, dirty) of the scanned state dirs: HEAD of the script's repository, and "true" when a tracked or
     untracked file under the dirs differs from it ("unknown" when git cannot tell, e.g. a dir outside the repo)."""
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = here or os.path.dirname(os.path.abspath(__file__))
     def git(*a):
         r = subprocess.run(["git", "-C", here, *a], capture_output=True, text=True)
         return r.stdout if r.returncode == 0 else None
@@ -3597,15 +3993,8 @@ def build_provenance(dirs):
     return commit, "unknown" if status is None else "true" if status.strip() else "false"
 
 
-def write_dataset(path, recs, meta):
-    """A Dashboard file dataset: {"meta": [{label, value}], "rows": [...]}, one record per line."""
-    with open(path, "w", encoding="utf-8") as f:
-        f.write('{"meta": ' + json.dumps(meta, ensure_ascii=False) + ',\n"rows": [\n'
-                + ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in recs) + "\n]}\n")
-
-
 def merge_across_dirs(files, order, sources):
-    """One Candidates tab record per repo + test + sig over the state dirs (pr/ and symfony/ both scan symfony/symfony):
+    """One record of the site per repo + test + sig over the state dirs (pr/ and symfony/ both scan symfony/symfony):
     the copies of a signature become one record, kept in the file of its primary copy, with `dirs` (primary first),
     occurrences summed, first/last seen and branches over all copies, and their jobs (the 3 latest in others.json).
     Primary: a copy from a directory another inherits decisions from (`sources`), then one a triage looked at
@@ -3674,444 +4063,152 @@ def merge_across_dirs(files, order, sources):
     return {**out, "groups.json": groups}
 
 
-BOARD_DROPPED = ("branches", "file", "cause", "kind")  # no reader of the board files uses them (branch_count stays)
+BOARD_DROPPED = ("branches", "file", "cause", "kind")  # the site does not read them (branch_count stays)
 
 
-def board_row_ids(merged):
-    """The board files' rows as the database documents take them: the fields no reader uses dropped, `branches` kept
-    as its length `branch_count` (the distinct branches of the failures, on a row and on a card), a card's `id`
-    renamed `card_id` (a store dataset names each row's `id` after its document), and `_id` (the document name:
-    sha1 of dir + US + test + sig for a record, so a record keeps it when it moves between candidates and others; of
-    the card id for a card; 16 hex) and `_h` (sha1 of the row without both, sorted compact JSON; 12 hex) added.
-    Two rows with one `_id` stop it: the database would hold one of them."""
-    out, seen = {}, {}
-    for n in BOARD_FILES:
-        rows = []
-        for r in merged[n]:
-            r = {**{k: v for k, v in r.items() if k not in BOARD_DROPPED},
-                 **({"branch_count": len(r["branches"])} if "branches" in r else {})}
-            if n == "groups.json":
-                r["card_id"] = r.pop("id")
-                key = r["card_id"]
-            else:
-                key = "\x1f".join((r["dir"], r["test"], r["sig"]))
-            r["_id"] = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
-            if r["_id"] in seen:
-                sys.exit(f"board-files: {key!r} and {seen[r['_id']]!r} share the document id {r['_id']}")
-            seen[r["_id"]] = key
-            r["_h"] = board_row_hash(r)
-            rows.append(r)
-        out[n] = rows
-    return out
+def board_row(r):
+    """A row without the fields no reader uses, `branches` kept as its length `branch_count`."""
+    return {**{k: v for k, v in r.items() if k not in BOARD_DROPPED},
+            **({"branch_count": len(r["branches"])} if "branches" in r else {})}
 
 
-def board_row_hash(r):
-    return hashlib.sha1(json.dumps({k: v for k, v in r.items() if k not in ("_id", "_h")}, sort_keys=True,
-                                   separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
-
-
-def cmd_board_files(args):
-    """The board's Candidates tab files for several state directories: out/candidates/{candidates,others,groups}.json
-    of each, merged into one set in --out, each as {"meta", "rows"} (write_dataset). Each record and card gets `dir`
-    (the directory's name) and each card's `card_id` is `<dir>/<id>`; records keep their `repo`; copies of one
-    signature in several dirs of a repo become one record, and their cards one card (merge_across_dirs); every row gets
-    `_id` and `_h` (board_row_ids). Others of subgroup
-    others/realsig are not written as rows: others.json's meta counts them per dir and repo. Directories in the order
-    given, records in their file order."""
-    dirs = args.dirs or state_dirs()
-    merged = {n: [] for n in BOARD_FILES}
-    realsig = {}
+def board_merge(dirs):
+    """The out/candidates files of the state dirs, merged into one set (merge_across_dirs), and the others/realsig
+    records apart, as each dir lists them (not merged): ({file name: rows}, [real bug records]). Each record and card
+    gets `dir`, the directory's name; a card's `id` becomes `<dir>/<id>`."""
+    merged, real = {n: [] for n in BOARD_FILES}, []
     for d in dirs:
         name = os.path.basename(os.path.normpath(d))
         src = os.path.join(d, "out", "candidates")
         missing = [n for n in BOARD_FILES if not os.path.isfile(os.path.join(src, n))]
         if missing:
-            sys.exit(f"board-files: {d} has no out/candidates/{', '.join(missing)}: run "
+            sys.exit(f"pages: {d} has no out/candidates/{', '.join(missing)}: run "
                      f"`python3 flaky_scan.py --dir {d} all` first")
         for n in BOARD_FILES:
             for r in jload(os.path.join(src, n), []) or []:
-                if n == "others.json" and r.get("group") == ["others", "realsig"]:
-                    realsig[(name, r.get("repo") or "")] = realsig.get((name, r.get("repo") or ""), 0) + 1
-                    continue
                 r = dict(r, dir=name)
+                if n == "others.json" and r.get("group") == ["others", "realsig"]:
+                    real.append(r)
+                    continue
                 if n == "groups.json":
                     r["id"] = f"{name}/{r['id']}"
                 merged[n].append(r)
     names = [os.path.basename(os.path.normpath(d)) for d in dirs]
     sources = {(jload(os.path.join(d, "scan.json"), {}) or {}).get("inherit_decisions_from") or "" for d in dirs} - {""}
-    merged = board_row_ids(merge_across_dirs(merged, names, sources))
-    commit, dirty = build_provenance(dirs)
-    r = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "symbolic-ref", "--short", "-q", "HEAD"],
-                       capture_output=True, text=True)
-    branch = r.stdout.strip() if r.returncode == 0 else ""  # empty in a detached checkout
-    built = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "board")
-    os.makedirs(out, exist_ok=True)
+    return merge_across_dirs(merged, names, sources), real
+
+
+def realsig_counts(rows):
+    """{(dir, repo): number of real bug records}, dirs in the order of the rows."""
+    n = {}
+    for r in rows:
+        k = (r["dir"], r.get("repo") or "")
+        n[k] = n.get(k, 0) + 1
+    return n
+
+
+PR_REF = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$"  # owner/repo#123, or the address of a GitLab merge request
+                    r"|^https://[\w-]+(?:\.[\w-]+)+/[\w./-]+/-/merge_requests/[1-9]\d*$")
+# What the public site never holds: a claude.ai address (board, artifact, session), a session or scheduled-task id, a token.
+PRIVATE_TEXT = re.compile(r"claude\.ai/|\bsession_01[A-Za-z0-9]{20,}|\b(?:cse|trig)_[A-Za-z0-9]{10,}|\blocal_[0-9a-f]{8}-"
+                          r"|\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bsk-ant-[A-Za-z0-9-]{10,}")
+PAGE_FILES = ("index.html", "candidates.js", "style.css")  # board/pages/, copied with BUILD_MARK replaced by the commit
+BUILD_MARK = "__BUILD__"
+
+
+def private_texts(x, where=""):
+    """(place, text found) for each string of a JSON value, or of a text, that PRIVATE_TEXT matches. The strings are read
+    decoded: in the JSON text, a line break is the two characters \\n, and that n would hide an id right after it."""
+    if isinstance(x, str):
+        return [(where, m.group(0)) for m in PRIVATE_TEXT.finditer(x)]
+    items = x.items() if isinstance(x, dict) else enumerate(x) if isinstance(x, (list, tuple)) else ()
+    return [hit for k, v in items for hit in private_texts(v, f"{where}/{k}") + (private_texts(k, where) if isinstance(k, str) else [])]
+
+
+def pull_requests(path):
+    """pull-requests.json, {board id: "owner/repo#123" or a GitLab merge request's address}: the pull request opened for a
+    board record. No file: none."""
+    prs = jload(path, {}) or {}
+    bad = sorted(k for k, v in prs.items() if not BOARD_ID.match(k) or not isinstance(v, str) or not PR_REF.match(v))
+    if bad:
+        sys.exit(f"{path}: not a board id with an \"owner/repo#123\" pull request or a merge request address: {', '.join(bad)}")
+    return prs
+
+
+def tracked_state_dirs(here):
+    """The state directories next to the script whose scan.json git tracks (selftest/configs/ is deeper, so not one)."""
+    r = subprocess.run(["git", "-C", here, "ls-files", "-z", "--", ":(glob)*/scan.json"], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"pages: git cannot list the scan directories: {r.stderr.strip()}")
+    return sorted(os.path.join(here, os.path.dirname(f)) for f in r.stdout.split("\0") if f)
+
+
+def cmd_pages(args, here=None):
+    """The Candidates site in --out: the page (board/pages/) and, under data/, candidates.json, others.json, groups.json
+    ({"meta": {...}, "rows": [...]}, the merged rows of board_merge), realsig.json (the real bug records, trimmed, latest job only) and
+    pipe.json (the `pipe` counts per directory). Built from the tracked state directories, which must have no uncommitted
+    change; manual.json is never written. Nothing is written when a text matches PRIVATE_TEXT."""
+    here = here or os.path.dirname(os.path.abspath(__file__))
+    page_dir = os.path.join(here, "..", "board", "pages")
+    dirs = tracked_state_dirs(here)
+    if not dirs:
+        sys.exit(f"pages: no tracked scan directory under {here}: the site is built in an analysis repository")
+    commit, dirty = build_provenance(dirs, here)
+    if dirty != "false":
+        status = subprocess.run(["git", "-C", here, "status", "--porcelain", "--untracked-files=all", "--", *dirs],
+                                capture_output=True, text=True).stdout
+        sys.exit(f"pages: the scan directories differ from the commit: commit or set aside these files first\n{status}")
+    prs = pull_requests(os.path.join(here, "pull-requests.json"))
+    pipe = []
+    for d in with_progress("pages: scan directories", dirs):
+        _ACTIVE_STEPS[-1].note = os.path.basename(d)
+        a = argparse.Namespace(dir=d, repo=None, kb=None, keep_inputs=True)
+        load_repo_config(a)
+        cmd_classify(a)
+        a.classified = True
+        cmd_candidates(a)
+        pipe.append({"dir": os.path.basename(d), "repo": REPO, **pipe_counts(a)})
+    merged, real = board_merge(dirs)
+    head = subprocess.run(["git", "-C", here, "symbolic-ref", "--short", "-q", "HEAD"], capture_output=True, text=True)
+    slug = os.environ.get("GITHUB_REPOSITORY", "")
+    meta = {"commit": commit, "branch": head.stdout.strip(), "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "repository": f"https://github.com/{slug}" if re.fullmatch(r"[\w.-]+/[\w.-]+", slug) else ""}
+    data = {}
     for n in BOARD_FILES:
-        meta = [{"label": "commit", "value": commit}, {"label": "dirty", "value": dirty},
-                {"label": "built", "value": built}, {"label": "branch", "value": branch},
-                {"label": "records", "value": str(len(merged[n]))}]
-        if n == "others.json":
-            meta += [{"label": "realsig", "value": str(sum(realsig.values()))},
-                     {"label": "realsig_by_dir", "type": "code", "lang": "json", "value": json.dumps(
-                         [{"dir": k[0], "repo": k[1], "entries": v} for k, v in realsig.items()])}]
-        write_dataset(os.path.join(out, n), merged[n], meta)
-        print(f"{os.path.join(out, n)}: {len(merged[n])} records"
-              + (f", {sum(realsig.values())} others/realsig entries counted in meta" if n == "others.json" else ""),
-              file=sys.stderr)
+        rows = [board_row(r) for r in merged[n]]
+        for r in rows:
+            if n == "groups.json":
+                r["card_id"] = r.pop("id")
+            if r.get("board") in prs:
+                r["pr"] = prs[r["board"]]
+        data[n] = {"meta": dict(meta, records=len(rows)), "rows": rows}
+    data["others.json"]["meta"].update(realsig=len(real), realsig_by_dir=[
+        {"dir": k[0], "repo": k[1], "entries": v} for k, v in realsig_counts(real).items()])
+    data["realsig.json"] = {"meta": dict(meta, records=len(real)),
+                            "rows": [{k: v for k, v in dict(board_row(r), jobs=(r.get("jobs") or [])[:1]).items()
+                                      if v not in ("", 0, [])} for r in real]}
+    data["pipe.json"] = {"meta": dict(meta, records=len(pipe)), "rows": pipe}
+    page = {}
+    for n in PAGE_FILES:
+        with open(os.path.join(page_dir, n), encoding="utf-8") as f:
+            page[n] = f.read().replace(BUILD_MARK, commit)
+    hits = private_texts({**data, **page})
+    if hits:
+        sys.exit("pages: nothing written, private text in what the site would publish: "
+                 + "; ".join(f"{w.lstrip('/')}: {t[:12]}…" for w, t in hits[:10]))
+    os.makedirs(os.path.join(args.out, "data"), exist_ok=True)
+    for n, text in page.items():
+        with open(os.path.join(args.out, n), "w", encoding="utf-8") as f:
+            f.write(text)
+    for n, d in data.items():
+        with open(os.path.join(args.out, "data", n), "w", encoding="utf-8") as f:
+            f.write('{"meta": ' + json.dumps(d["meta"], ensure_ascii=False) + ',\n"rows": [\n' + ",\n".join(
+                json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(",", ":")) for r in d["rows"]) + "\n]}\n")
+        print(f"{os.path.join(args.out, 'data', n)}: {len(d['rows'])} rows", file=sys.stderr)
 
 
-CD_ROOT = "data/cd"  # the Candidates tab's documents in the board's database
-CD_SHARDS = 4  # others-<k> collections; the page holds the same constant
-CD_COLLECTIONS = ("candidates", *(f"others-{k}" for k in range(CD_SHARDS)), "groups")
-CD_MAX_DOCS = 900  # a store dataset reads 1 000 documents at most
-CD_BATCH_OPS = 50  # db_write: 50 ops per call
-CD_BATCH_BYTES = 60000  # db_write: 64 KB of arguments per call, with room for the escaping
-CD_LOCK_SECONDS = 15 * 60
-CD_LARGE_BATCH = 10  # ops in a call after which db_write asks for a 2 s pause
-CD_TRANSIENT = ("resource_exhausted", "unavailable", "deadline_exceeded", "internal")  # a call that may have landed
-CD_INIT = "initialise the database from the board's settings view (gear icon)"
-CD_REINIT = "re-initialise the database from the board's settings view (gear icon)"
-
-
-def cd_collection(fname, _id):
-    if fname == "candidates.json":
-        return "candidates"
-    if fname == "groups.json":
-        return "groups"
-    return f"others-{int(_id[0], 16) % CD_SHARDS}"
-
-
-def cd_index_encode(rows):
-    """An index document's `rows`: `<_id>:<_h>:<version>` per row document, comma-separated, sorted by _id."""
-    return ",".join(f"{i}:{h}:{v}" for i, (h, v) in sorted(rows.items()))
-
-
-def cd_index_decode(text):
-    out = {}
-    for x in (text or "").split(","):
-        if x:
-            i, h, v = x.split(":")
-            out[i] = (h, int(v))
-    return out
-
-
-def cd_iso(t):
-    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
-
-
-def cd_epoch(s):
-    import datetime as dt
-    try:
-        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
-    except ValueError:
-        return 0.0
-
-
-def cd_answer_objects(path):
-    """The JSON objects of a tool answer saved to a file: the whole file when it is JSON, else every line that is a
-    JSON object (a db_list answer as the client shows it: a summary line, one document per line, wrapper lines)."""
-    if not os.path.isfile(path):
-        return None
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
-    try:
-        whole = json.loads(text)
-        return [o for o in (whole if isinstance(whole, list) else [whole]) if isinstance(o, dict)]
-    except ValueError:
-        pass
-    objs = []
-    for line in text.splitlines():
-        line = line.strip()
-        if line.startswith("{"):
-            try:
-                o = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(o, dict):
-                objs.append(o)
-    return objs
-
-
-def cd_list_docs(path, collection):
-    """id -> {id, data, version} from a saved `db_list` answer of `collection`."""
-    objs = cd_answer_objects(path)
-    if objs is None:
-        sys.exit(f"board-ops: no file {path}: save the answer of `db_list` `collection: \"{collection}\"` there")
-    docs = {}
-    for o in objs:
-        if "id" in o and "version" in o:
-            if "data" not in o:
-                sys.exit(f"board-ops: {path}: document {o['id']} came without its data (too large for db_list); "
-                         f"{CD_REINIT}")
-            docs[o["id"]] = o
-        elif o.get("nextCursor"):
-            sys.exit(f"board-ops: {path} is one page of db_list {collection}: list it again with `limit: 1000`")
-    return docs
-
-
-def cd_op_bytes(op):
-    return len(json.dumps(op, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1
-
-
-def cd_batches(units, head=None):
-    """Units (lists of (op, tag) kept in one call) cut into db_write calls, in order: CD_BATCH_OPS ops and
-    CD_BATCH_BYTES bytes of compact JSON at most each, room left for `head`, the op the caller opens each call with."""
-    max_ops = CD_BATCH_OPS - (1 if head else 0)
-    max_bytes = CD_BATCH_BYTES - (cd_op_bytes(head) if head else 0)
-    batches, cur, size = [], [], 2
-    for unit in units:
-        b = sum(cd_op_bytes(op) for op, _ in unit)
-        if 1 + b > max_bytes or len(unit) > max_ops:
-            sys.exit(f"board-ops: {unit[0][0]['path']} alone exceeds one db_write ({1 + b} bytes)")
-        if cur and (len(cur) + len(unit) > max_ops or size + b > max_bytes):
-            batches.append(cur)
-            cur, size = [], 2
-        cur += unit
-        size += b
-    if cur:
-        batches.append(cur)
-    return batches
-
-
-def cd_lock_write(writer, version, release_at=None):
-    """The lock write that opens every batch after the first: an update carrying the version the session expects, so
-    a lock another writer took in between refuses the whole call. `release_at`: the release, in the last call."""
-    data = {"holder": writer} if release_at is None else {"holder": "", "at": release_at, "expires": release_at}
-    return {"op": "update", "path": f"{CD_ROOT}/sync/lock", "ifVersion": version, "data": data}
-
-
-def cd_batch_bytes(batch):
-    return len(json.dumps([op for op, _ in batch], ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-
-
-def cd_check_files(metas, rows, tip, ref):
-    """(commit, built) of the three board files, or exit: one build, at the tip of `ref`, not dirty, rows hashed."""
-    builds = {(m.get("commit") or "", m.get("built") or "") for m in metas.values()}
-    if len(builds) != 1:
-        sys.exit("board-ops: the three board files come from different builds: run `board-files` again")
-    commit, built = builds.pop()
-    if not tip:
-        sys.exit(f"board-ops: git does not know {ref}: fetch it first")
-    if commit != tip:
-        sys.exit(f"board-ops: the board files are built at {commit or 'no commit'}, {ref} is at {tip}: check out "
-                 f"{ref}, run `all` on each state dir, then `board-files`")
-    if any(m.get("dirty") != "false" for m in metas.values()):
-        sys.exit("board-ops: the board files say dirty (a state dir differs from the commit): commit or restore, "
-                 "then run `board-files` again")
-    for n, rs in rows.items():
-        for r in rs:
-            if not r.get("_id") or r.get("_h") != board_row_hash(r):
-                sys.exit(f"board-ops: {n}: a row without `_id` or whose `_h` does not match it: run `board-files` again")
-    return commit, built
-
-
-def cd_plan(metas, rows, commit, built, ref, writer, sync, build_docs, now):
-    """The db_write calls that take the database from its index to the board files, and the plan `finish` reads.
-    None when the database already holds this build."""
-    want = {c: {} for c in CD_COLLECTIONS}
-    for n in BOARD_FILES:
-        for r in rows[n]:
-            want[cd_collection(n, r["_id"])][r["_id"]] = {k: v for k, v in r.items() if k != "_id"}
-    over = [f"{c} ({len(w)})" for c, w in want.items() if len(w) > CD_MAX_DOCS]
-    if over:
-        sys.exit(f"board-ops: more than {CD_MAX_DOCS} documents in {', '.join(over)}: a store dataset reads 1 000 at "
-                 "most; raise the shard count (CD_SHARDS and the page's constant), then " + CD_REINIT)
-    missing = [f"index-{c}" for c in CD_COLLECTIONS if f"index-{c}" not in sync]
-    build = build_docs.get("current")
-    if missing or not build:
-        sys.exit(f"board-ops: the database is not initialised (no {', '.join(missing or ['build/current'])}): {CD_INIT}")
-    lock = sync.get("lock")
-    if lock and lock["data"].get("holder") and cd_epoch(lock["data"].get("expires")) > now:
-        sys.exit(f"board-ops: {lock['data']['holder']} holds the lock until {lock['data'].get('expires')}: another "
-                 "publication may be running; wait until then, list data/cd/sync and data/cd/build again and run "
-                 "`board-ops plan` again")
-    if build["data"].get("shards") != CD_SHARDS:
-        sys.exit(f"board-ops: the database spreads others over {build['data'].get('shards')!r} shards, this script over "
-                 f"{CD_SHARDS} (CD_SHARDS): run board-ops from a checkout whose CD_SHARDS is the board page's; a new "
-                 f"shard count is a change of both constants, then {CD_REINIT}")
-    if build["data"].get("state") != "done":
-        sys.exit(f"board-ops: a publication was interrupted (build state {build['data'].get('state')!r}, writer "
-                 f"{build['data'].get('writer')!r}, at {build['data'].get('at')}; the lock is free or expired): the "
-                 f"database may not match its index; {CD_REINIT}")
-    have = {c: cd_index_decode(sync[f"index-{c}"]["data"].get("rows")) for c in CD_COLLECTIONS}
-    where = {}
-    for c, ix in have.items():
-        for i in ix:
-            if i in where:
-                sys.exit(f"board-ops: {i} is in index-{where[i]} and index-{c}: {CD_REINIT}")
-            where[i] = c
-    row_ops = []
-    for c in CD_COLLECTIONS:
-        for i, data in sorted(want[c].items()):
-            old = where.get(i)
-            path = f"{CD_ROOT}/{c}/{i}"
-            if old == c:
-                if have[c][i][0] == data["_h"]:
-                    continue
-                row_ops.append(({"op": "set", "path": path, "ifVersion": have[c][i][1], "data": data},
-                                ["set", c, i, data["_h"], have[c][i][1] + 1]))
-                continue
-            if old:
-                row_ops.append(({"op": "delete", "path": f"{CD_ROOT}/{old}/{i}", "ifVersion": have[old][i][1]},
-                                ["delete", old, i]))
-            row_ops.append(({"op": "set", "path": path, "data": data}, ["set", c, i, data["_h"], 1]))
-    wanted = {i for w in want.values() for i in w}
-    for c in CD_COLLECTIONS:
-        for i in sorted(have[c]):
-            if i not in wanted:
-                row_ops.append(({"op": "delete", "path": f"{CD_ROOT}/{c}/{i}", "ifVersion": have[c][i][1]},
-                                ["delete", c, i]))
-    if not row_ops and (build["data"].get("commit"), build["data"].get("built")) == (commit, built):
-        return None
-    om = metas["others.json"]
-    at = cd_iso(now)
-    build_data = {"state": "publishing", "commit": commit, "built": built, "dirty": False, "branch": ref,
-                  "writer": writer, "at": at, "records": {f"cd-{c}": len(want[c]) for c in CD_COLLECTIONS},
-                  "realsig": int(om.get("realsig") or 0), "realsig_by_dir": json.loads(om.get("realsig_by_dir") or "[]"),
-                  "shards": CD_SHARDS}
-    lock_op = {"op": "set", "path": f"{CD_ROOT}/sync/lock",
-               "data": {"holder": writer, "at": at, "expires": cd_iso(now + CD_LOCK_SECONDS)}}
-    if lock:
-        lock_op["ifVersion"] = lock["version"]
-    # each write raises a version by 1 and a create gives 1 (measured): every tag ends with the version its write
-    # gives, which `finish` uses for a call sent again and refused because its first send landed
-    lock_v = lock["version"] + 1 if lock else 1
-    first = [(lock_op, ["lock", lock_v]),
-             ({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build["version"], "data": build_data},
-              ["build", build["version"] + 1])]
-    batches = [first] + [[(cd_lock_write(writer, lock_v + k), ["lock", lock_v + k + 1])] + b for k, b in enumerate(
-        cd_batches([[x] for x in row_ops], head=cd_lock_write(writer, 10 ** 9)))]
-    plan = {"ref": ref, "commit": commit, "writer": writer, "build": build_data,
-            "index_versions": {c: sync[f"index-{c}"]["version"] for c in CD_COLLECTIONS},
-            "index": {c: {i: list(hv) for i, hv in ix.items()} for c, ix in have.items()},
-            "batches": [[tag for _, tag in b] for b in batches]}
-    return batches, plan
-
-
-def cd_finish(plan, answers, now):
-    """The last db_write calls: the index documents of the collections written, build `done`, the lock released.
-    `answers`: the db_write answer of each batch of the plan, in order (None when missing); {"landed": true} for a
-    call answered with a transient error whose resend was refused with version_mismatch while the lock still names
-    the writer: its first send was written (a db_write is all or nothing, and every call holds a write it makes stale),
-    with the versions its tags predict."""
-    idx = {c: {i: tuple(hv) for i, hv in ix.items()} for c, ix in plan["index"].items()}
-    changed, lock_v, build_v = set(), None, None
-    for k, (tags, ans) in enumerate(zip(plan["batches"], answers), 1):
-        if ans is None:
-            sys.exit(f"board-ops: no answer for batch {k}: send batch-{k:02d}.json, save its answer as "
-                     f"answer-{k:02d}.json, then run `board-ops finish` again")
-        if ans.get("landed") is True:
-            ans = {"results": [{} if tag[0] == "delete" else {"version": tag[-1]} for tag in tags]}
-        if "error" in ans:
-            err = ans["error"] if isinstance(ans["error"], dict) else {"code": str(ans["error"])}
-            code = err.get("code") or "error"
-            if code in CD_TRANSIENT:
-                sys.exit(f"board-ops: batch {k} answered {code}: it may have been written. Send batch-{k:02d}.json once "
-                         f"more (after a minute for resource_exhausted): an answer with results goes to "
-                         f"answer-{k:02d}.json; a refusal with version_mismatch: db_get {CD_ROOT}/sync/lock; holder "
-                         f"{plan['writer']}: the first send was written, save {{\"landed\": true}} as answer-{k:02d}.json; "
-                         f"another holder took the lock in between (its lock write raises the version as the first send "
-                         f"would): send nothing more, do not run finish, and write in the handover that batch {k} may or "
-                         f"may not have been written, so the next publication may be refused and need you to {CD_REINIT}; "
-                         f"{code} again: send it once more later. Then run `board-ops finish` again")
-            if k == 1:
-                sys.exit(f"board-ops: batch 1 was refused ({code}: {err.get('message', '')}); nothing was written: "
-                         "list data/cd/sync and data/cd/build again and run `board-ops plan` again")
-            sys.exit(f"board-ops: batch {k} was refused ({code}: {err.get('message', '')}): another writer took the "
-                     f"lock or changed a row; batches 1 to {k - 1} were written, so the database no longer matches its "
-                     f"index: once the lock is free or expired, {CD_REINIT}")
-        res = ans.get("results")
-        if not isinstance(res, list) or len(res) != len(tags):
-            sys.exit(f"board-ops: answer-{k:02d}.json does not answer batch-{k:02d}.json ({len(tags)} ops)")
-        for tag, r in zip(tags, res):
-            if tag[0] in ("set", "lock", "build") and not isinstance((r or {}).get("version"), int):
-                sys.exit(f"board-ops: answer-{k:02d}.json gives no version for {tag}")
-            if tag[0] == "set":
-                idx[tag[1]][tag[2]] = (tag[3], r["version"])
-                changed.add(tag[1])
-            elif tag[0] == "delete":
-                idx[tag[1]].pop(tag[2], None)
-                changed.add(tag[1])
-            elif tag[0] == "lock":
-                lock_v = r["version"]
-            else:
-                build_v = r["version"]
-    at = cd_iso(now)
-    units = [[({"op": "set", "path": f"{CD_ROOT}/sync/index-{c}", "ifVersion": plan["index_versions"][c],
-                "data": {"rows": cd_index_encode(idx[c])}}, ["index", c])] for c in CD_COLLECTIONS if c in changed]
-    units.append([({"op": "set", "path": f"{CD_ROOT}/build/current", "ifVersion": build_v,
-                    "data": dict(plan["build"], state="done", at=at)}, ["build"])])
-    finals = cd_batches(units, head=cd_lock_write(plan["writer"], 10 ** 9, at))
-    return [[(cd_lock_write(plan["writer"], lock_v + j, at if j == len(finals) - 1 else None), ["lock"])] + b
-            for j, b in enumerate(finals)]
-
-
-def cd_write_batches(out, prefix, batches):
-    for k, b in enumerate(batches, 1):
-        with open(os.path.join(out, f"{prefix}-{k:02d}.json"), "w", encoding="utf-8") as f:
-            f.write("[\n" + ",\n".join(json.dumps(op, ensure_ascii=False, separators=(",", ":")) for op, _ in b)
-                    + "\n]\n")
-        print(f"{prefix}-{k:02d}.json: {len(b)} ops, {cd_batch_bytes(b)} bytes"
-              + (", then wait 2 s" if len(b) >= CD_LARGE_BATCH and k < len(batches) else ""), file=sys.stderr)
-
-
-def cmd_board_ops(args):
-    """Incremental publication of the board files (board-files) to the board's database by db_write calls.
-    plan: checks the files (one build at the tip of --ref, not dirty), reads the saved db_list answers of
-    data/cd/sync and data/cd/build, writes batch-NN.json (each the `ops` of one db_write, lock and build
-    `publishing` first) and plan.json in --out. finish: reads answer-NN.json (each batch's db_write answer) and
-    writes final-NN.json (index documents, build `done`, lock released)."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    out = args.out or os.path.join(here, "out", "board-ops")
-    if args.step == "plan":
-        kept = sorted(os.path.basename(f) for f in glob.glob(os.path.join(out, "answer-*.json")))
-        if kept and not args.discard_answers:
-            sys.exit(f"board-ops: {out} holds the answers of a publication ({', '.join(kept)}): end it with "
-                     "`board-ops finish`; pass --discard-answers only for a publication you know was abandoned")
-        files = args.files or os.path.join(here, "out", "board")
-        metas, rows = {}, {}
-        for n in BOARD_FILES:
-            f = jload(os.path.join(files, n))
-            if not isinstance(f, dict) or "rows" not in f:
-                sys.exit(f"board-ops: no {os.path.join(files, n)}: run `board-files` first")
-            metas[n] = {m["label"]: m["value"] for m in f.get("meta") or []}
-            rows[n] = f["rows"]
-        r = subprocess.run(["git", "-C", here, "rev-parse", "--verify", "--quiet", args.ref + "^{commit}"],
-                           capture_output=True, text=True)
-        commit, built = cd_check_files(metas, rows, r.stdout.strip() if r.returncode == 0 else "", args.ref)
-        res = cd_plan(metas, rows, commit, built, args.ref, args.writer, cd_list_docs(args.sync, f"{CD_ROOT}/sync"),
-                      cd_list_docs(args.build, f"{CD_ROOT}/build"), time.time())
-        os.makedirs(out, exist_ok=True)
-        for old in glob.glob(os.path.join(out, "*.json")):
-            os.remove(old)
-        if res is None:
-            print(f"board-ops: the database already holds this build ({commit}): nothing to write", file=sys.stderr)
-            return
-        batches, plan = res
-        jdump(os.path.join(out, "plan.json"), plan)
-        cd_write_batches(out, "batch", batches)
-        print(f"board-ops plan: {sum(len(b) for b in batches)} ops in {len(batches)} batches in {out}. Send each "
-              "batch-NN.json in order as the `ops` of one db_write, save each answer as is to answer-NN.json in the "
-              "same directory, then run `board-ops finish`.", file=sys.stderr)
-        return
-    plan = jload(os.path.join(out, "plan.json"))
-    if not plan:
-        sys.exit(f"board-ops: no {os.path.join(out, 'plan.json')}: run `board-ops plan` first")
-    answers = []
-    for k in range(1, len(plan["batches"]) + 1):
-        objs = cd_answer_objects(os.path.join(out, f"answer-{k:02d}.json"))
-        answers.append(None if objs is None else next((o for o in objs if {"results", "error", "landed"} & o.keys()), {}))
-    batches = cd_finish(plan, answers, time.time())
-    for old in glob.glob(os.path.join(out, "final-*.json")):
-        os.remove(old)
-    cd_write_batches(out, "final", batches)
-    print("board-ops finish: send each final-NN.json in order as the `ops` of one db_write; the last one sets the "
-          "build `done` and releases the lock.", file=sys.stderr)
-
-
-def cmd_pipe(args):
-    """out/backlog.json -> stdout JSON: the board's pipe counts for this state dir (the repo's Fixes column).
+def pipe_counts(args):
+    """out/backlog.json -> {to_classify, candidates, until}: the board's pipe counts for this state dir (the repo's Fixes column).
     Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
@@ -4125,7 +4222,7 @@ def cmd_pipe(args):
     maintained = re.compile(CFG.get("maintained_branches_regex") or (
         "^(" + "|".join(re.escape(b) for b in scan["maintained_branches"]) + ")$" if scan.get("maintained_branches")
         else DEFAULT_MAINTAINED))
-    noise = single_branch_noise(items, {rid for rid, r in load_ledger(args).items() if r.get("conclusion") == "success"},
+    noise = single_branch_noise(items, passed_ids(load_ledger(args)),
                                 int(scan.get("candidate_min_branches") or 0), maintained)
     listed = {eid for eid, e, scope, occ, _ in items if (eid, scope) not in noise}
     n = {"to_classify": 0, "candidates": 0}
@@ -4138,7 +4235,11 @@ def cmd_pipe(args):
             n["to_classify"] += 1
         elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
-    print(json.dumps({**n, "until": scan.get("until") or ""}, sort_keys=True))
+    return {**n, "until": scan.get("until") or ""}
+
+
+def cmd_pipe(args):
+    print(json.dumps(pipe_counts(args), sort_keys=True))
 
 
 def cmd_all(args):
@@ -4210,18 +4311,25 @@ def cmd_scan(args):
         overlap = max(overlap, scan["since"])
     base = {**vars(args), "branches": [], "refresh": False, "force": False, "all_runs": False, "reruns": False,
             "workflows": scan.get("workflows") or WORKFLOWS, "events": scan.get("events") or ["push"]}
+    if on_gitlab():  # one listing tells every new or changed pipeline: the overlap is always read
+        base["skip_branches"] = scan.get("out_of_scope_branches") or []
     before = str(dt.date.fromisoformat(prev) - dt.timedelta(days=1))
-    missing = missing_failed_runs(argparse.Namespace(**base), f"{overlap}..{before}") if overlap <= before else 0
-    start = overlap if missing else prev
-    print(f"scan: {missing} failed runs of {overlap}..{before} in neither runs.jsonl nor cache/runs/; failed runs from "
+    missing = (missing_failed_runs(argparse.Namespace(**base), f"{overlap}..{before}")
+               if overlap <= before and not on_gitlab() else 0)
+    start = overlap if missing or on_gitlab() else prev
+    if on_gitlab():
+        print(f"scan: pipelines created from {overlap} to {args.until}, the new ones and those a retry changed", file=sys.stderr)
+    else:
+        print(f"scan: {missing} failed runs of {overlap}..{before} in neither runs.jsonl nor cache/runs/; failed runs from "
           f"{start}, all-runs and re-runs from {overlap}, to {args.until}", file=sys.stderr)
     progress(args, f"{SCAN_MARK}{start}..{args.until}, overlap from {overlap}")
     steps = [("collect", cmd_collect, {"since": start, "until": args.until}),
              ("collect --all-runs", cmd_collect, {"since": overlap, "until": args.until, "all_runs": True}),
              ("collect --reruns", cmd_collect, {"since": overlap, "until": args.until, "reruns": True})]
-    for label, fn, extra in steps:
+    for label, fn, extra in steps[:2] if on_gitlab() else steps:
         print(f"scan: {label} {extra['since']}..{extra['until']}", file=sys.stderr)
-        fn(argparse.Namespace(**{**base, **extra}))
+        with RunStep(f"scan: {label}"):
+            fn(argparse.Namespace(**{**base, **extra}))
     if not scan.get("since"):
         set_scan_value(scan_path, "since", start)
     set_scan_value(scan_path, "until", max(args.until, scan.get("until") or ""))
@@ -4230,10 +4338,12 @@ def cmd_scan(args):
                "parallel": args.jobs}
     link = {**plain, "classes": list(LINK_CLASSES), "refresh": False, "quick": True, "match": None, "sleep": None,
             "all_entries": False, "dry_run": False}
-    for label, fn, ns in (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
-                          ("link --quick", cmd_link, link), ("all", cmd_all, plain)):
+    after = (("all", cmd_all, plain), ("resolve --full-logs", cmd_resolve, resolve), ("all", cmd_all, plain),
+             ("link --quick", cmd_link, link), ("all", cmd_all, plain))
+    for label, fn, ns in after[2:] if on_gitlab() else after:
         print(f"scan: {label}", file=sys.stderr)
-        fn(argparse.Namespace(**ns))
+        with RunStep(f"scan: {label}"):
+            fn(argparse.Namespace(**ns))
     if args.extract:
         print("scan: extract", file=sys.stderr)
         cmd_extract(argparse.Namespace(**{**plain, "refresh": False}))
@@ -4465,8 +4575,12 @@ def api_failed_runs(scan, since, until):
     runs API lists as failed now (their latest attempt), created from `since` to `until`, a week at a time (at most
     1000 results per query); `branch` as run_branch labels it, `base` None (api_bases sets the ones needed)."""
     out = {}
+    if on_gitlab():  # `tests`: whether a test job failed in it (collect reads no other)
+        return {r["id"]: {"date": r["created_at"][:10], "created_at": r["created_at"], "event": r["event"],
+                          "base": r.get("base"), "branch": r["branch"], "tests": bool(gitlab_test_jobs(scan, r))}
+                for r in gitlab_runs(scan, since, until) if r["conclusion"] == "failure"}
     for wf in scan.get("workflows") or []:
-        for week in week_slices(since, until):
+        for week in with_progress(f"list failed runs, {wf}, weeks", week_slices(since, until)):
             for event in scan.get("events") or ["push"]:
                 got = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
                          "-f", "status=failure", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
@@ -4487,7 +4601,7 @@ def api_bases(args, api, ledger, listed):
 
 
 FAILED_RUN_EXPECTED = ("out_of_scope_branches", "not failed in the runs API now",
-                       "created after the last run allruns.jsonl lists")
+                       "created after the last run allruns.jsonl lists", "no failed test job")
 
 
 def failed_runs_by_day(api, ledger, listed, scan, since, until):
@@ -4495,9 +4609,9 @@ def failed_runs_by_day(api, ledger, listed, scan, since, until):
     rows of conclusion failure of the same workflows and events, each difference named by run. Expected differences:
     a branch out of scope (collect skips it), a run re-run green since `collect` (the API reports its latest attempt)
     and a run created after the last one allruns.jsonl lists; any other is a gap of the collect."""
-    wfs, evs = set(scan.get("workflows") or []), set(scan.get("events") or ["push"])
+    wfs, evs = set(scan.get("workflows") or []), set(scan.get("events") or (GITLAB_EVENTS if on_gitlab() else ["push"]))
     skip = scan.get("out_of_scope_branches") or []
-    mine = {rid for rid, r in ledger.items() if r.get("conclusion") == "failure" and r.get("workflow") in wfs
+    mine = {rid for rid, r in ledger.items() if r.get("conclusion") == "failure" and (on_gitlab() or r.get("workflow") in wfs)
             and r.get("event") in evs and since <= (r.get("date") or "")[:10] <= until}
     last_listed = max((r.get("created_at") or "" for r in listed.values()), default="")
 
@@ -4507,6 +4621,8 @@ def failed_runs_by_day(api, ledger, listed, scan, since, until):
             return "not failed in the runs API now"
         if out_of_scope(skip, a["branch"], a.get("base") or own.get("base")):
             return "out_of_scope_branches"
+        if a.get("tests") is False:
+            return "no failed test job"
         if rid in ledger:
             return f"runs.jsonl conclusion {ledger[rid].get('conclusion')}"
         if not own and a.get("created_at", "") > last_listed:
@@ -4673,7 +4789,7 @@ def cmd_scan_report(args):
     out.append("## Failed runs by day: runs API against runs.jsonl")
     if args.no_gh:
         out.append("- not counted (--no-gh).")
-    elif not (since and scan.get("until") and scan.get("workflows")):
+    elif not (since and scan.get("until") and (scan.get("workflows") or on_gitlab())):
         out.append("- not counted: scan.json has no since/until or no workflows.")
     else:
         api, ledger, listed = api_failed_runs(scan, since, scan["until"]), load_ledger(args), load_allruns(args)
@@ -4690,6 +4806,7 @@ def cmd_selftest(args):
     logs, read against its state directories."""
     here = os.path.dirname(os.path.abspath(__file__))
     cases, failed = {}, []
+    st = RunStep("selftest: checks").__enter__()  # to the end of the process
     for sub_ in ("selftest", "selftest-analysis"):
         base = os.path.join(here, sub_)
         own = jload(os.path.join(base, "cases.json"), {}) or {}
@@ -4830,16 +4947,19 @@ def cmd_selftest(args):
         day_class([(1, "7.4", "2026-11-10T00:30:00Z", "2026-11-10"), (3, "7.4", "2026-11-11T23:30:00Z", "2026-11-11")]),
         "unknown")
     cases = dict(cases, fix_check_date=None)
+    st.done = len(cases)
     bad = {k: got for k, (got, exp) in fix_cases.items() if got != exp}
     if bad:
         failed.append("fix_check_date")
         print(f"FAIL fix_check_date: {bad}", file=sys.stderr)
     cases = dict(cases, mass_failure=None)
+    st.done = len(cases)
     bad = {k: got[0] for k, (got, exp) in mass_cases.items() if got[0] != exp}
     if bad:
         failed.append("mass_failure")
         print(f"FAIL mass_failure: {bad}", file=sys.stderr)
     cases = dict(cases, recurrence_branches=None)
+    st.done = len(cases)
     bad = {k: got[0] for k, (got, exp) in rec_cases.items() if got[0] != exp}
     if bad:
         failed.append("recurrence_branches")
@@ -4916,6 +5036,7 @@ def cmd_selftest(args):
         strict_left = rebuild_diff(fx, from_cache=True)
     strict_want = [(11, "A::t"), (81, "UNATTRIBUTED Unit (8.4)"), (91, "D::t")]
     cases = dict(cases, parse_strict=None)
+    st.done = len(cases)
     if strict_recs != strict_want or strict_left:
         failed.append("parse_strict")
         print(f"FAIL parse_strict: expected {strict_want} and nothing left, got {strict_recs} and {strict_left}",
@@ -4923,6 +5044,7 @@ def cmd_selftest(args):
     fc_want = ["failures.jsonl committed only: job 81 INFRA npm install -g some-cli#",
                "failures.jsonl rebuilt only: job 81 UNATTRIBUTED Unit (8.4)#"]
     cases = dict(cases, rebuild_check_from_cache=None)
+    st.done = len(cases)
     fc_rows = ["runs.jsonl committed only: run 8", "runs.jsonl committed only: run 999", "runs.jsonl rebuilt only: run 8"]
     if (fc_same or fc_row != fc_rows or fc_plain
             or [w for w in fc_want if not any(l.startswith(w) for l in fc_lost)]
@@ -4986,6 +5108,7 @@ def cmd_selftest(args):
         put([written[0], written[3], {"job_id": 21, "run_id": 9, "job": "Unit (8.4)"}])
         lay["a job of a run that runs.jsonl lacks stops the load"] = stops(load_failures)
     cases = dict(cases, failures_layout=None)
+    st.done = len(cases)
     if not all(lay.values()):
         failed.append("failures_layout")
         print(f"FAIL failures_layout: {[k for k, v in lay.items() if not v]}", file=sys.stderr)
@@ -5038,6 +5161,7 @@ def cmd_selftest(args):
         print(f"FAIL rebuild_check_read_only: manual.json kept {rc_kept}, STAMP left stale {rc_stale}, "
               f"manual.json read {rc_used}, next reader saves {rc_saved}", file=sys.stderr)
     cases = dict(cases, rebuild_check_read_only=None)
+    st.done = len(cases)
     # candidates: candidates.json and others.json split the backlog (the board concatenates them). One fixer target
     # (A, flaky on a maintained branch); every other entry leaves by a different filter of the candidate list.
     with tempfile.TemporaryDirectory() as fx:
@@ -5072,6 +5196,7 @@ def cmd_selftest(args):
               "others.json": {"B::t": "others/realsig", "C::t": "others/fixed", "D::t": "todo/unknown", "E::t": "todo/unknown",
                               "INFRA x": "todo/ci", "UNATTRIBUTED Unit (8.4)": "others/unattributed"}}
     cases = dict(cases, candidates_group=None)
+    st.done = len(cases)
     if split_g != want_g:
         failed.append("candidates_group")
         print(f"FAIL candidates_group: expected {want_g}, got {split_g}", file=sys.stderr)
@@ -5090,10 +5215,11 @@ def cmd_selftest(args):
                                        "UNATTRIBUTED Unit (8.4)": ""},
     }
     cases = dict(cases, groups_file=None)
+    st.done = len(cases)
     if not all(groups_file.values()):
         failed.append("groups_file")
         print(f"FAIL groups_file: {[k for k, v in groups_file.items() if not v]}; got {split_groups}", file=sys.stderr)
-    # board_group: one entry per group and subgroup of the board's Candidates tab, the first-match order, the field
+    # board_group: one entry per group and subgroup of the Candidates site, the first-match order, the field
     # defaults (case list approved by the user, 2026-12-08; next-action groups, 2026-12-10)
     def oc(date="2026-11-01", branch="main"):
         return {"run_id": 1, "job_id": 1, "branch": branch, "date": date}
@@ -5157,6 +5283,7 @@ def cmd_selftest(args):
         "crash with a cause: ci card": (be("triaged", kind="fatal", cls="flaky", cause="dst"), "ci/"),
     }
     cases = dict(cases, board_group=None)
+    st.done = len(cases)
     cs, gskip, gcut = {"dst": {"board": ""}, "pinned": {"board": "fix-9"}}, ("chore/skip",), "2026-09-01"
     got_g = {k: "/".join(board_group(e, cs, gskip, gcut)) for k, (e, exp) in group_cases.items()}
     bad = {k: got_g[k] for k, (e, exp) in group_cases.items() if got_g[k] != exp}
@@ -5177,6 +5304,7 @@ def cmd_selftest(args):
         failed.append("board_group")
         print(f"FAIL board_group: {bad}", file=sys.stderr)
     cases = dict(cases, candidates_split=None)
+    st.done = len(cases)
     if (len(split_bl) != 7 or [i.split("#")[0] for i in split_c] != ["A::t"] or len(split_o) != len(set(split_o))
             or set(split_c) & set(split_o) or set(split_c) | set(split_o) != split_bl):
         failed.append("candidates_split")
@@ -5377,6 +5505,7 @@ def cmd_selftest(args):
         "no prompt on the board": by.get("y", {}).get("prompt") == "",
     }
     cases = dict(cases, cause_groups=None)
+    st.done = len(cases)
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
@@ -5428,11 +5557,11 @@ def cmd_selftest(args):
     leftover = classify("A::t", "test", [dict(mo("s1", 1, (0, 0)), excerpt="Failed asserting that two arrays are identical")])
     ci_cards["classify files leftover state as flaky, never state-leak"] = leftover == ("flaky", "ordering / leftover state")
     cases = dict(cases, ci_cards=None)
+    st.done = len(cases)
     if not all(ci_cards.values()):
         failed.append("ci_cards")
         print(f"FAIL ci_cards: {[k for k, v in ci_cards.items() if not v]}; got {ccg}", file=sys.stderr)
-    # board-files: two state dirs merged; others/realsig counted in meta, not written as rows; a dir with no
-    # out/candidates files is refused with the command to run
+    # board_merge: two state dirs merged; others/realsig apart; a dir with no out/candidates files is refused
     with tempfile.TemporaryDirectory() as fx:
         for name, repo, nreal in (("one", "a/one", 2), ("two", "b/two", 0)):
             os.makedirs(os.path.join(fx, name, "out", "candidates"))
@@ -5443,282 +5572,32 @@ def cmd_selftest(args):
                                              *real, {"repo": repo, "test": f"{name}::v", "sig": "s"}]),
                             ("groups.json", [{"id": "fix-1", "members": [f"{name}::t#s"], "branches": ["b"]}])):
                 write_records(os.path.join(fx, name, "out", "candidates", n), recs)
-        cmd_board_files(argparse.Namespace(dirs=[os.path.join(fx, "one"), os.path.join(fx, "two")], out=os.path.join(fx, "board")))
-        bfile = {n: jload(os.path.join(fx, "board", n)) for n in BOARD_FILES}
-        bf = {n: f["rows"] for n, f in bfile.items()}
-        bmeta = {n: {m["label"]: m["value"] for m in f["meta"]} for n, f in bfile.items()}
+        bm, bm_real = board_merge([os.path.join(fx, "one"), os.path.join(fx, "two")])
         os.makedirs(os.path.join(fx, "three"))
         try:
-            cmd_board_files(argparse.Namespace(dirs=[os.path.join(fx, "three")], out=os.path.join(fx, "board3")))
-            bf_missing = None
+            board_merge([os.path.join(fx, "three")])
+            bm_missing = ""
         except SystemExit as ex:
-            bf_missing = str(ex)
-    try:
-        board_row_ids({"candidates.json": [{"dir": "d", "test": "t", "sig": "s"}], "groups.json": [],
-                       "others.json": [{"dir": "d", "test": "t", "sig": "s"}]})
-        bf_dup = None
-    except SystemExit as ex:
-        bf_dup = str(ex)
+            bm_missing = str(ex)
+    bm_rows = {n: [board_row(r) for r in bm[n]] for n in BOARD_FILES}
     board_files = {
-        "counts are the sums": [len(bf[n]) for n in BOARD_FILES] == [2, 4, 2],
-        "every record names its dir": [r["dir"] for r in bf["others.json"]] == ["one", "one", "two", "two"],
-        "records keep their repo": [r["repo"] for r in bf["candidates.json"]] == ["a/one", "b/two"],
-        "card ids get the dir, as card_id": [g["card_id"] for g in bf["groups.json"]] == ["one/fix-1", "two/fix-1"]
-                                             and not any("id" in g for g in bf["groups.json"]),
-        "unread fields dropped": not any(k in r for rows in bf.values() for r in rows for k in BOARD_DROPPED),
+        "counts are the sums": [len(bm[n]) for n in BOARD_FILES] == [2, 4, 2],
+        "every record names its dir": [r["dir"] for r in bm["others.json"]] == ["one", "one", "two", "two"],
+        "records keep their repo": [r["repo"] for r in bm["candidates.json"]] == ["a/one", "b/two"],
+        "card ids get the dir": [g["id"] for g in bm["groups.json"]] == ["one/fix-1", "two/fix-1"],
+        "unread fields dropped": not any(k in r for rows in bm_rows.values() for r in rows for k in BOARD_DROPPED),
         "branches kept as their count": [r.get("branch_count") for n in ("candidates.json", "groups.json", "others.json")
-                                         for r in bf[n]] == [1, 1, 1, 1, None, None, None, None],
-        "_id of a record: dir, test and sig": bf["candidates.json"][0]["_id"]
-                                              == hashlib.sha1("one\x1fone::t\x1fs".encode()).hexdigest()[:16],
-        "_id of a card: its card id": bf["groups.json"][0]["_id"] == hashlib.sha1(b"one/fix-1").hexdigest()[:16],
-        "_h: the row without _id and _h": all(r["_h"] == hashlib.sha1(json.dumps(
-            {k: v for k, v in r.items() if k not in ("_id", "_h")}, sort_keys=True, separators=(",", ":"),
-            ensure_ascii=False).encode()).hexdigest()[:12] for rows in bf.values() for r in rows),
-        "_id kept when a record moves to others": board_row_ids({
-            "candidates.json": [], "groups.json": [],
-            "others.json": [dict(bf["candidates.json"][0], group=["others", "cisig"])]})["others.json"][0]["_id"]
-                                                   == bf["candidates.json"][0]["_id"],
-        "_h changes with the row": board_row_hash(dict(bf["others.json"][0], status="x")) != bf["others.json"][0]["_h"],
-        "one _id twice is refused": bf_dup is not None and "share the document id" in bf_dup,
-        "realsig not written as rows": not any(r.get("group") == ["others", "realsig"] for r in bf["others.json"]),
-        "meta keys on every file": all(set(m) >= {"commit", "dirty", "built", "branch", "records"} for m in bmeta.values()),
-        "meta branch: the checkout's branch, empty when detached": bmeta["others.json"]["branch"] == (lambda b: "" if b == "HEAD" else b)(
-            subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "rev-parse", "--abbrev-ref", "HEAD"],
-                           capture_output=True, text=True).stdout.strip()),
-        "meta records are the row counts": [bmeta[n]["records"] for n in BOARD_FILES] == ["2", "4", "2"],
-        "built is UTC ISO": bool(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", bmeta["others.json"]["built"])),
-        "dirty unknown outside the repo": bmeta["others.json"]["dirty"] == "unknown",
-        "realsig counted per dir and repo": bmeta["others.json"].get("realsig") == "2" and json.loads(
-            bmeta["others.json"].get("realsig_by_dir", "null")) == [{"dir": "one", "repo": "a/one", "entries": 2}],
-        "realsig only on others": "realsig" not in bmeta["candidates.json"] and "realsig" not in bmeta["groups.json"],
-        "missing files name the dir and the all command": bool(bf_missing) and "three" in bf_missing and " all`" in bf_missing,
+                                         for r in bm_rows[n]] == [1, 1, 1, 1, None, None, None, None],
+        "real bug records apart": len(bm_real) == 2 and not any(
+            r.get("group") == ["others", "realsig"] for r in bm["others.json"]),
+        "real bug records counted per dir and repo": realsig_counts(bm_real) == {("one", "a/one"): 2},
+        "missing files name the dir and the all command": "three" in bm_missing and " all`" in bm_missing,
     }
     cases = dict(cases, board_files=None)
+    st.done = len(cases)
     if not all(board_files.values()):
         failed.append("board_files")
         print(f"FAIL board_files: {[k for k, v in board_files.items() if not v]}", file=sys.stderr)
-    # board-ops: the diff of the board files against the database's index (add, change, remove, move between
-    # candidates and others, shard routing), the call caps, the refusals, and finish from fake db_write answers
-    def cd_rows(cands, others, cards):
-        return board_row_ids({"candidates.json": [dict(dir="d", repo="o/r", test=t, sig="s", **kw) for t, kw in cands],
-                              "others.json": [dict(dir="d", repo="o/r", test=t, sig="s", **kw) for t, kw in others],
-                              "groups.json": [dict(dir="d", id=f"d/{t}", **kw) for t, kw in cards]})
-    def cd_synced(rows, version=1, build_state="done", commit="c0", built="b0", lock=None, shards=CD_SHARDS):
-        ix = {c: {} for c in CD_COLLECTIONS}
-        for n in BOARD_FILES:
-            for r in rows[n]:
-                ix[cd_collection(n, r["_id"])][r["_id"]] = (r["_h"], version)
-        sync = {f"index-{c}": {"id": f"index-{c}", "version": 3, "data": {"rows": cd_index_encode(ix[c])}}
-                for c in CD_COLLECTIONS}
-        if lock:
-            sync["lock"] = {"id": "lock", "version": 5, "data": lock}
-        return sync, {"current": {"id": "current", "version": 7, "data": {"state": build_state, "commit": commit,
-                                                                           "built": built, "shards": shards}}}
-    cd_meta = {n: {"commit": "c1", "built": "b1", "dirty": "false"} for n in BOARD_FILES}
-    cd_meta["others.json"].update(realsig="2", realsig_by_dir='[{"dir": "d", "repo": "o/r", "entries": 2}]')
-    old = cd_rows([("A::keep", {"status": "new"}), ("A::move", {"status": "new"})],
-                  [("B::gone", {}), ("B::same", {})], [("fix-1", {"members": ["A::keep#s"]})])
-    new = cd_rows([("A::keep", {"status": "triaged"})],
-                  [("B::same", {}), ("A::move", {"status": "new"}), ("B::add", {})], [("fix-1", {"members": ["A::keep#s"]})])
-    oid = {r["test"]: r["_id"] for n in BOARD_FILES for r in new[n] if "test" in r}
-    gone_id = next(r["_id"] for r in old["others.json"] if r["test"] == "B::gone")
-    now = 1_800_000_000.0
-    sync, bdocs = cd_synced(old)
-    cd_records = {f"cd-{c}": 0 for c in CD_COLLECTIONS}
-    for n in BOARD_FILES:
-        for r in new[n]:
-            cd_records["cd-" + cd_collection(n, r["_id"])] += 1
-    batches, plan = cd_plan(cd_meta, new, "c1", "b1", "origin/main", "sess-1", sync, bdocs, now)
-    ops = [op for b in batches for op, _ in b]
-    shard = {t: f"others-{int(i[0], 16) % CD_SHARDS}" for t, i in oid.items()}
-    old_ids = {r["test"]: r["_id"] for r in old["others.json"]}
-    # finish from fake answers: each write gets its version (an existing document's + 1, a new one's 1)
-    def cd_answers(batches_):
-        return [{"results": [{} if op["op"] == "delete" else {"version": op.get("ifVersion", 0) + 1} for op, _ in b]}
-                for b in batches_]
-    answers = cd_answers(batches)
-    fin = [op for b in cd_finish(plan, answers, now + 60) for op, _ in b]
-    fin_by = {op["path"]: op for op in fin}
-    def cd_exit(fn):
-        try:
-            fn()
-        except SystemExit as ex:
-            return str(ex)
-        return None
-    free = {"holder": "", "at": cd_iso(now - 60), "expires": cd_iso(now - 60)}
-    held_b = cd_plan(cd_meta, cd_rows([], [(f"T::{i}", {}) for i in range(120)], []), "c1", "b1", "r", "w",
-                     *cd_synced(cd_rows([], [], []), lock=free), now)[0]
-    many = cd_rows([], [(f"T::{i}", {"notes": "x" * 2000}) for i in range(120)], [])
-    tiny = cd_rows([], [(f"T::{i}", {}) for i in range(120)], [])
-    empty = cd_synced(cd_rows([], [], []))
-    many_b = cd_plan(cd_meta, many, "c1", "b1", "r", "w", *empty, now)[0]
-    tiny_b = cd_plan(cd_meta, tiny, "c1", "b1", "r", "w", *empty, now)[0]
-    big = cd_rows([(f"C::{i}", {}) for i in range(CD_MAX_DOCS + 1)], [], [])
-    held = cd_synced(old, lock={"holder": "other", "at": cd_iso(now - 60), "expires": cd_iso(now + 60)})
-    expired = cd_synced(old, lock={"holder": "other", "at": cd_iso(now - 3600), "expires": cd_iso(now - 60)})
-    no_index = (dict(sync), bdocs)
-    del no_index[0]["index-groups"]
-    exp_lock = cd_plan(cd_meta, new, "c1", "b1", "r", "w", *expired, now)[0][0][0][0]
-    full_ix = cd_index_encode({hashlib.sha1(str(i).encode()).hexdigest()[:16]: ("0" * 12, 999999)
-                               for i in range(CD_MAX_DOCS)})
-    bad_h = {n: [dict(r) for r in rs] for n, rs in new.items()}
-    bad_h["others.json"][0]["status"] = "edited"
-    big_b, big_plan = cd_plan(cd_meta, tiny, "c1", "b1", "r", "w", *empty, now)
-    big_plan["index"] = {c: {hashlib.sha1(f"{c}{i}".encode()).hexdigest()[:16]: ["0" * 12, 99] for i in range(800)}
-                         for c in CD_COLLECTIONS}
-    big_fin = cd_finish(big_plan, cd_answers(big_b), now)
-    def fin_err(k, code):
-        a = [dict(x) for x in answers]
-        a[k - 1] = {"error": {"code": code, "message": "m"}}
-        return cd_exit(lambda: cd_finish(plan, a, now))
-    board_ops = {
-        "lock then build publishing, alone in batch 1": [op["path"] for op, _ in batches[0]]
-                                                         == ["data/cd/sync/lock", "data/cd/build/current"]
-                                                         and "ifVersion" not in ops[0] and ops[1]["ifVersion"] == 7
-                                                         and ops[1]["data"]["state"] == "publishing",
-        "later batches open with the lock update at the expected version": [b[0][0] for b in held_b[1:]] == [
-            {"op": "update", "path": "data/cd/sync/lock", "ifVersion": 6 + k, "data": {"holder": "w"}}
-            for k in range(len(held_b) - 1)] and len(held_b) == 4 and held_b[0][0][0]["ifVersion"] == 5,
-        "lock: holder, at, expires 15 minutes later": ops[0]["data"] == {"holder": "sess-1", "at": cd_iso(now),
-                                                                        "expires": cd_iso(now + 900)},
-        "build fields": {k: ops[1]["data"].get(k) for k in ("commit", "built", "dirty", "branch", "writer", "shards",
-                                                            "realsig", "realsig_by_dir")}
-                        == {"commit": "c1", "built": "b1", "dirty": False, "branch": "origin/main", "writer": "sess-1",
-                            "shards": 4, "realsig": 2, "realsig_by_dir": [{"dir": "d", "repo": "o/r", "entries": 2}]}
-                        and ops[1]["data"]["records"] == cd_records,
-        "change: set with the index version": {"op": "set", "path": f"data/cd/candidates/{oid['A::keep']}", "ifVersion": 1,
-                                               "data": {k: v for k, v in new["candidates.json"][0].items() if k != "_id"}}
-                                              in ops,
-        "add: set with no ifVersion, in its shard": {"op": "set", "path": f"data/cd/{shard['B::add']}/{oid['B::add']}",
-                                                     "data": next({k: v for k, v in r.items() if k != "_id"} for r in
-                                                                  new["others.json"] if r["test"] == "B::add")} in ops,
-        "remove: delete with the index version": {"op": "delete", "path": f"data/cd/{cd_collection('others.json', gone_id)}"
-                                                  f"/{gone_id}", "ifVersion": 1} in ops,
-        "move: delete in candidates, set in its others shard, same _id":
-            {"op": "delete", "path": f"data/cd/candidates/{oid['A::move']}", "ifVersion": 1} in ops
-            and any(op["op"] == "set" and op["path"] == f"data/cd/{shard['A::move']}/{oid['A::move']}"
-                    and "ifVersion" not in op for op in ops),
-        "unchanged rows and cards: no op": not any(op["path"].endswith(i) for op in ops for i in
-                                                   (old_ids["B::same"], new["groups.json"][0]["_id"])),
-        "row ops only for the diff": [len(b) for b in batches] == [2, 1 + 5],
-        "shard: first hex digit mod 4": all(cd_collection("others.json", i) == f"others-{int(i[0], 16) % 4}"
-                                            for i in ("0a", "5b", "ff", "c0")),
-        "calls: 50 ops at most": [len(b) for b in tiny_b] == [2, 50, 50, 23],
-        "calls: 60 000 bytes at most": all(cd_batch_bytes(b) <= CD_BATCH_BYTES for b in many_b) and len(many_b) > 3
-                                       and sum(len(b) for b in many_b) == 2 + 120 + len(many_b) - 1,
-        "same build, same rows: nothing to write": cd_plan(cd_meta, new, "c1", "b1", "r", "w",
-                                                           *cd_synced(new, commit="c1", built="b1"), now) is None,
-        "same rows, new build: lock and build only": [len(b) for b in cd_plan(cd_meta, new, "c1", "b1", "r", "w",
-                                                                                *cd_synced(new), now)[0]] == [2],
-        "refused: no index": "settings view" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *no_index, now)) or ""),
-        "refused: no build": "settings view" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", sync, {}, now)) or ""),
-        "refused: a publication left unfinished": "re-initialise" in (cd_exit(lambda: cd_plan(
-            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, build_state="publishing"), now)) or ""),
-        "refused: build of another shard count": "over 8 shards" in (cd_exit(lambda: cd_plan(
-            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, shards=8), now)) or "")
-                                                  and "over None shards" in (cd_exit(lambda: cd_plan(
-            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, shards=None), now)) or ""),
-        "refused: lock held": "other holds the lock" in (cd_exit(lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *held, now)) or ""),
-        "refused: a live publication says wait, not re-initialise": "wait until then" in (cd_exit(lambda: cd_plan(
-            cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, build_state="publishing", lock=held[0]["lock"]["data"]),
-            now)) or ""),
-        "refused: an interrupted publication under an expired lock, re-initialise": "re-initialise" in (cd_exit(
-            lambda: cd_plan(cd_meta, new, "c1", "b1", "r", "w", *cd_synced(old, build_state="publishing",
-                                                                           lock=expired[0]["lock"]["data"]), now)) or ""),
-        "expired lock taken with its version": exp_lock["data"]["holder"] == "w" and exp_lock["ifVersion"] == 5,
-        "refused: more than 900 in one collection": "candidates (901)" in (cd_exit(lambda: cd_plan(
-            cd_meta, big, "c1", "b1", "r", "w", *empty, now)) or ""),
-        "index of 900 rows under 60 KB": len(json.dumps({"rows": full_ix}).encode()) < CD_BATCH_BYTES
-                                         and len(cd_index_decode(full_ix)) == CD_MAX_DOCS,
-        "files: one build": "different builds" in (cd_exit(lambda: cd_check_files(
-            dict(cd_meta, **{"groups.json": dict(cd_meta["groups.json"], built="b2")}), new, "c1", "r")) or ""),
-        "files: built at the ref's tip": "is at c9" in (cd_exit(lambda: cd_check_files(cd_meta, new, "c9", "r")) or ""),
-        "files: not dirty": "dirty" in (cd_exit(lambda: cd_check_files(
-            {n: dict(m, dirty="true") for n, m in cd_meta.items()}, new, "c1", "r")) or ""),
-        "files: _h matches the row": "board-files" in (cd_exit(lambda: cd_check_files(cd_meta, bad_h, "c1", "r")) or "")
-                                     and cd_check_files(cd_meta, new, "c1", "r") == ("c1", "b1"),
-        "finish: index of the written collections only, with the answers' versions":
-            sorted(p_ for p_ in fin_by if "/index-" in p_) == sorted(
-                {f"data/cd/sync/index-{c}" for c in ("candidates", shard["A::move"], shard["B::add"],
-                                                      cd_collection("others.json", gone_id))})
-            and cd_index_decode(fin_by["data/cd/sync/index-candidates"]["data"]["rows"])
-            == {oid["A::keep"]: (new["candidates.json"][0]["_h"], 2)}
-            and cd_index_decode(fin_by[f"data/cd/sync/index-{shard['B::add']}"]["data"]["rows"]).get(oid["B::add"], ("", 0))[1] == 1
-            and all(gone_id not in op["data"]["rows"] for op in fin if "/index-" in op["path"])
-            and all(op["ifVersion"] == 3 for op in fin if "/index-" in op["path"]),
-        "finish: lock released first, build done last, with the answers' versions":
-            fin[0] == {"op": "update", "path": "data/cd/sync/lock", "ifVersion": 2,
-                       "data": {"holder": "", "at": cd_iso(now + 60), "expires": cd_iso(now + 60)}}
-            and fin[-1]["path"] == "data/cd/build/current" and fin[-1]["ifVersion"] == 8
-            and fin[-1]["data"]["state"] == "done" and fin[-1]["data"]["commit"] == "c1",
-        "finish: several final calls, each opens with the lock, the last releases it": len(big_fin) > 1
-            and [b[0][0] for b in big_fin] == [cd_lock_write("w", 4 + j, cd_iso(now) if j == len(big_fin) - 1 else None)
-                                               for j in range(len(big_fin))]
-            and big_fin[-1][-1][0]["path"] == "data/cd/build/current"
-            and all(cd_batch_bytes(b) <= CD_BATCH_BYTES for b in big_fin),
-        "finish: missing answer": "no answer for batch 1" in (cd_exit(lambda: cd_finish(plan, [None], now)) or ""),
-        "finish: batch 1 refused, plan again": "plan` again" in (fin_err(1, "version_mismatch") or ""),
-        "finish: transient refusal, send once more": all("Send batch-01.json once more" in (fin_err(1, c_) or "")
-                                                          and '{"landed": true}' in (fin_err(1, c_) or "")
-                                                          for c_ in CD_TRANSIENT),
-        "finish: a landed call takes the versions its tags predict": cd_finish(
-            plan, [{"landed": True} for _ in answers], now + 60) == cd_finish(plan, answers, now + 60),
-        "finish: answer of another batch": "does not answer" in (cd_exit(lambda: cd_finish(
-            plan, [{"results": [{"version": 1}]}], now)) or ""),
-    }
-    # a later batch refused: the database no longer matches its index
-    with tempfile.TemporaryDirectory() as fx:
-        two = cd_plan(cd_meta, tiny, "c1", "b1", "r", "w", *empty, now)[1]
-        ans2 = [{"results": [{"version": 1}] * len(t)} for t in two["batches"]]
-        ans2[1] = {"error": {"code": "version_mismatch", "message": "m", "version": 4}}
-        board_ops["finish: a later batch refused, re-initialise"] = "re-initialise" in (cd_exit(
-            lambda: cd_finish(two, ans2, now)) or "")
-        # files: the saved db_list answer as the client shows it, the plan and finish commands end to end
-        tip = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "rev-parse", "HEAD"],
-                             capture_output=True, text=True).stdout.strip()
-        if tip:
-            os.makedirs(os.path.join(fx, "board"))
-            for n in BOARD_FILES:
-                write_dataset(os.path.join(fx, "board", n), new[n],
-                              [{"label": "commit", "value": tip}, {"label": "dirty", "value": "false"},
-                               {"label": "built", "value": "b1"}, {"label": "records", "value": str(len(new[n]))}]
-                              + ([{"label": "realsig", "value": "0"}, {"label": "realsig_by_dir", "value": "[]"}]
-                                 if n == "others.json" else []))
-            def listing(docs):
-                return ('{"notice":"…","count":%d,"nextCursor":""}\n<untrusted-document-x>\n' % len(docs)
-                        + "\n".join(json.dumps(dict(d, updatedAt="t")) for d in docs.values()) + "\n</untrusted-document-x>\n")
-            s_, b_ = cd_synced(old)
-            with open(os.path.join(fx, "sync.txt"), "w") as f:
-                f.write(listing(s_))
-            with open(os.path.join(fx, "build.txt"), "w") as f:
-                f.write(listing(b_))
-            out_ = os.path.join(fx, "ops")
-            plan_ns = argparse.Namespace(step="plan", ref="HEAD", writer="w", sync=os.path.join(fx, "sync.txt"),
-                                         build=os.path.join(fx, "build.txt"), files=os.path.join(fx, "board"), out=out_,
-                                         discard_answers=False)
-            cmd_board_ops(plan_ns)
-            plan_f = jload(os.path.join(out_, "plan.json"))
-            for k, tags in enumerate(plan_f["batches"], 1):
-                with open(os.path.join(out_, f"answer-{k:02d}.json"), "w") as f:
-                    f.write('{"landed": true}\n' if k == 1 else json.dumps(
-                        {"results": [{} if t[0] == "delete" else {"version": 2} for t in tags], "slug": "x"}))
-            cmd_board_ops(argparse.Namespace(step="finish", out=out_))
-            board_ops["files: batch-NN.json are op arrays, final-NN.json written, a landed answer read"] = (
-                len(plan_f["batches"]) == 2 and jload(os.path.join(out_, "batch-01.json"))[0]["path"] == "data/cd/sync/lock"
-                and jload(os.path.join(out_, "final-01.json"))[0]["path"] == "data/cd/sync/lock")
-            board_ops["files: plan keeps the answers of a publication unless told to discard them"] = (
-                "--discard-answers" in (cd_exit(lambda: cmd_board_ops(plan_ns)) or "")
-                and os.path.isfile(os.path.join(out_, "answer-01.json"))
-                and cd_exit(lambda: cmd_board_ops(argparse.Namespace(**dict(vars(plan_ns), discard_answers=True)))) is None
-                and not glob.glob(os.path.join(out_, "answer-*.json")))
-            with open(os.path.join(fx, "page.txt"), "w") as f:
-                f.write('{"count":100,"nextCursor":"abc"}\n')
-            board_ops["files: one page of a db_list is refused"] = "limit: 1000" in (cd_exit(
-                lambda: cd_list_docs(os.path.join(fx, "page.txt"), "data/cd/sync")) or "")
-    cases = dict(cases, board_ops=None)
-    if not all(board_ops.values()):
-        failed.append("board_ops")
-        print(f"FAIL board_ops: {[k for k, v in board_ops.items() if not v]}", file=sys.stderr)
     # inherit_decisions_from: an entry with no decision of its own takes the sibling's (never saved here); an own
     # decision wins; annotate on an inherited field makes the decision its own; rebuild-check sees the sibling
     with tempfile.TemporaryDirectory() as fx:
@@ -5772,6 +5651,7 @@ def cmd_selftest(args):
                                                              == ("fix-proposed", "flaky", "c1"),
     }
     cases = dict(cases, inherit_decisions=None)
+    st.done = len(cases)
     if not all(inherit.values()):
         failed.append("inherit_decisions")
         print(f"FAIL inherit_decisions: {[k for k, v in inherit.items() if not v]}", file=sys.stderr)
@@ -5805,6 +5685,7 @@ def cmd_selftest(args):
                                                                 == [("symfony/fix-1", 9, ["symfony", "pr"])],
     }
     cases = dict(cases, merge_across_dirs=None)
+    st.done = len(cases)
     if not all(merge.values()):
         failed.append("merge_across_dirs")
         print(f"FAIL merge_across_dirs: {[k for k, v in merge.items() if not v]}; got {mg}", file=sys.stderr)
@@ -5838,6 +5719,7 @@ def cmd_selftest(args):
         failed.append("pattern_rows")
         print(f"FAIL pattern_rows: got {layouts}, {method_rows} method rows", file=sys.stderr)
     cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None, pattern_rows=None)
+    st.done = len(cases)
     r = subprocess.run(["git", "-C", here, "ls-files"], capture_output=True, text=True)
     tracked = [f for f in r.stdout.splitlines() if re.search(r"(^|/)(out/|backlog\.json$|BACKLOG\.md$|candidates/)", f)]
     if tracked:
@@ -5849,6 +5731,7 @@ def cmd_selftest(args):
     apply_parser_config({})
     want = [(51, "C::t"), (61, "UNATTRIBUTED Unit (8.4)"), (71, "D::t")]
     cases = dict(cases, rebuild_check=None, parse_carry_over=None)
+    st.done = len(cases)
     if carried != want:
         failed.append("parse_carry_over")
         print(f"FAIL parse_carry_over: expected {want}, got {carried}", file=sys.stderr)
@@ -5863,6 +5746,7 @@ def cmd_selftest(args):
     exp = ["X--testOne--s1.md", "X--ATest--testTwo--s1.md"]
     got = [names[(k, "")] for k, *_ in it]
     cases = dict(cases, candidate_fnames=None)
+    st.done = len(cases)
     if got[:2] != exp or len(set(got)) != 4 or not got[2].startswith("X--BTest--testTwo--s1--") or len(shared) != 3:
         failed.append("candidate_fnames")
         print(f"FAIL candidate_fnames: got {got}, shared {sorted(shared)}", file=sys.stderr)
@@ -5875,6 +5759,7 @@ def cmd_selftest(args):
            it_("g", "FATAL boom", "s", ["x:p"]), it_("h", "N\\ETest::t1", "s", ["3.x"])]
     got = sorted(k[0] for k in single_branch_noise(its, {9}, 2, re.compile(DEFAULT_MAINTAINED)))
     cases = dict(cases, single_branch_noise=None)
+    st.done = len(cases)
     if got != ["a", "b", "g"] or single_branch_noise(its, {9}, 0):
         failed.append("single_branch_noise")
         print(f"FAIL single_branch_noise: expected ['a', 'b', 'g'], got {got}", file=sys.stderr)
@@ -5993,10 +5878,12 @@ def cmd_selftest(args):
     }
     urls = {"https://h.example/log?sig=secret": "h.example", "http://[::1?sig=secret": "?", "http://[::1]:80/x": "::1"}
     cases = dict(cases, scrub=None)
+    st.done = len(cases)
     if {u: scrub(f"a {u} b") for u in urls} != {u: f"a {h} b" for u, h in urls.items()}:
         failed.append("scrub")
         print(f"FAIL scrub: {[scrub(u) for u in urls]}", file=sys.stderr)
     cases = dict(cases, link_pacing=None, link_search=None)
+    st.done = len(cases)
     if not all(pace.values()):
         failed.append("link_pacing")
         print(f"FAIL link_pacing: {[k for k, v in pace.items() if not v]}", file=sys.stderr)
@@ -6071,6 +5958,7 @@ def cmd_selftest(args):
     finally:
         globals().update(gh=real_gh, save_job=real_save_job, save_run=real_save_run)
     cases = dict(cases, collect_parallel=None)
+    st.done = len(cases)
     if not all(col.values()):
         failed.append("collect_parallel")
         print(f"FAIL collect_parallel: {[k for k, v in col.items() if not v]}; order {order}", file=sys.stderr)
@@ -6205,6 +6093,7 @@ def cmd_selftest(args):
         subprocess.run, time.sleep = real_run, real_sleep
         globals()["_GH_ESCAPE_FLAG"] = real_flag
     cases = dict(cases, collect_zip=None)
+    st.done = len(cases)
     if not all(zc.values()):
         failed.append("collect_zip")
         print(f"FAIL collect_zip: {[k for k, v in zc.items() if not v]}; calls {calls}", file=sys.stderr)
@@ -6279,6 +6168,7 @@ def cmd_selftest(args):
         "--refetch downloads them all again": refetch == (6, first),
     }
     cases = dict(cases, resolve_parallel=None)
+    st.done = len(cases)
     if not all(rsv.values()):
         failed.append("resolve_parallel")
         print(f"FAIL resolve_parallel: {[k for k, v in rsv.items() if not v]}; saved {res[4][3]}, peaks {peaks}", file=sys.stderr)
@@ -6346,6 +6236,7 @@ def cmd_selftest(args):
             and prb[1][0][11] == "1.4" and prb[1][0][-1] is None,
     }
     cases = dict(cases, collect_pr_base=None)
+    st.done = len(cases)
     if not all(pb.values()):
         failed.append("collect_pr_base")
         print(f"FAIL collect_pr_base: {[k for k, v in pb.items() if not v]}; {prb[1][0][:6]} {prb[4][2]}", file=sys.stderr)
@@ -6379,6 +6270,7 @@ def cmd_selftest(args):
                        for w in ("PARSERS['phpunit'] = PARSERS['infra']", "INFRA_KEYS = []")},
     }
     cases = dict(cases, parse_cache_key=None)
+    st.done = len(cases)
     if not all(pk.values()):
         failed.append("parse_cache_key")
         print(f"FAIL parse_cache_key: {[k for k, v in pk.items() if not v]}", file=sys.stderr)
@@ -6415,6 +6307,7 @@ def cmd_selftest(args):
             == [("infra", "INFRA phpunit"), ("infra", "INFRA timeout")],
     }
     cases = dict(cases, parse_prefilter=None)
+    st.done = len(cases)
     if not all(pf.values()):
         failed.append("parse_prefilter")
         print(f"FAIL parse_prefilter: {[k for k, v in pf.items() if not v]}; calls {calls}, kinds {[r['kind'] for r in got]},"
@@ -6471,6 +6364,7 @@ def cmd_selftest(args):
     rc["grep_stream equals grep_lines on the whole text"] = all(
         grep_stream(iter(t.splitlines()), n) == grep_whole(t, n) for t in texts for n in (3, 40))
     cases = dict(cases, resolve_cache=None)
+    st.done = len(cases)
     if not all(rc.values()):
         failed.append("resolve_cache")
         print(f"FAIL resolve_cache: {[k for k, v in rc.items() if not v]}; calls {[r[0] for r in runs]}", file=sys.stderr)
@@ -6522,6 +6416,7 @@ def cmd_selftest(args):
     inc["a component line seen again still sets it (memoized lines)"] = track_components(
         ["Testing src/A", "x", "Testing src/B", "x", "Testing src/A", "x"]) == ["src/A"] * 2 + ["src/B"] * 2 + ["src/A"] * 2
     cases = dict(cases, incremental_parse=None)
+    st.done = len(cases)
     if not all(inc.values()):
         failed.append("incremental_parse")
         print(f"FAIL incremental_parse: {[k for k, v in inc.items() if not v]}", file=sys.stderr)
@@ -6755,6 +6650,7 @@ def cmd_selftest(args):
         "(agree: every difference is expected)" in got[0]
         and "API only, created after the last run allruns.jsonl lists: 1 (9)" in got[-1])
     cases = dict(cases, scan_report=None)
+    st.done = len(cases)
     if not all(rep.values()):
         failed.append("scan_report")
         print(f"FAIL scan_report: {[k for k, v in rep.items() if not v]}\n{text}", file=sys.stderr)
@@ -6875,18 +6771,20 @@ def cmd_selftest(args):
             except SystemExit:
                 xt["archive: a month that is not YYYY-MM is refused"] = True
     cases = dict(cases, extract_archive=None)
+    st.done = len(cases)
     if not all(xt.values()):
         failed.append("extract_archive")
         print(f"FAIL extract_archive: {[k for k, v in xt.items() if not v]}\n{ext}", file=sys.stderr)
     cases = dict(cases, scan_command=None)
+    st.done = len(cases)
     if not all(sc.values()):
         failed.append("scan_command")
         print(f"FAIL scan_command: {[k for k, v in sc.items() if not v]}; calls {calls}", file=sys.stderr)
     groups_ = dict(selftest_suggested(), notice_kind=selftest_notice(), allruns_listing=selftest_listing(),
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
-                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(),
-                   broken_runs=selftest_broken_runs())
+                   clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
+                   broken_runs=selftest_broken_runs(), gitlab=selftest_gitlab(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -7199,6 +7097,206 @@ def selftest_broken_runs():
     return c
 
 
+def selftest_gitlab():
+    """scan.json "gitlab": {check: passed}. A fake server (project g/p) answers the listings, one item a page, and the
+    JUnit files. Pipelines: 1 failed on `2.x`, K failed twice in it; 2 green, F failed then passed; 3 green, its failed job
+    is allowed to fail; 4 failed on lint only; 5 a child of 6 ("nightly"), B names no test; 7 in a fork, for !9."""
+    global REPO
+    import contextlib
+    import io
+    import urllib.error
+
+    import gitlab_source
+    c, repo, cfg, saved = {}, REPO, dict(CFG), dict(_GITLAB)
+    case = lambda name, inner="", file="/r/a/tests/WidgetTest.php": (
+        f'<testcase name="{name.replace(chr(34), "&quot;")}" class="A\\WidgetTest" file="{file}">{inner}</testcase>')
+    fail = lambda name, text, tag="failure": case(name, f'<{tag} type="E">A\\WidgetTest::{name}\n{text}\n\na.php:3</{tag}>')
+    doc = lambda *cases: '<?xml version="1.0" encoding="UTF-8"?>\n<testsuites><testsuite>' + "".join(cases) + "</testsuite></testsuites>\n"
+    try:
+        # ---- the JUnit parser
+        apply_parser_config({"data_set_in_key": True, "report_root": "^/r/"})
+        recs, ok = parse_junit(doc(case("testOk"), fail("testK", "boom 12")) + doc(
+            fail('testD with data set "x y"', "TypeError: no", "error"), fail("testD with data set #3", "no\x01pe")))
+        c["junit: failure, error, data sets, several documents, a control character"] = ok and [
+            (r["key"], r["section"], r["excerpt"], r["component"]) for r in recs] == [
+            ("A\\WidgetTest::testK", "failure", "boom 12", "a/tests/WidgetTest.php"),
+            ("A\\WidgetTest::testD@x y", "error", "TypeError: no", "a/tests/WidgetTest.php"),
+            ("A\\WidgetTest::testD@3", "failure", "nope", "a/tests/WidgetTest.php")]
+        js = ('<testcase name="opens the menu" classname="ui.menu"><{0}</testcase>').format
+        c["junit: another runner, a stack is no message"] = [(r["key"], r["excerpt"]) for r in parse_junit(doc(
+            js('failure message="Timed out">\n  at x.js:1</failure>'), js('error message="">\n  Error\n    at f (/r/x.js:1)</error>')))[0]] == [
+            ("ui.menu::opens the menu", "Timed out"), ("ui.menu::opens the menu", "Error at f (/r/x.js:1)")]
+        c["junit: a report cut short is not readable"] = parse_junit(doc(fail("testK", "x"))[:-30]) == ([], False)
+
+        # ---- a fake server
+        gid = lambda kind, n: f"gid://gitlab/Ci::{kind}/{n}"
+        art = lambda n, t="JUNIT": {"nodes": [{"fileType": t, "downloadPath": f"/file/{n}"}]}
+        def fj(n, name, retried=False, allow=False, report=True):
+            return {"id": gid("Build", n), "name": name, "retried": retried, "allowFailure": allow,
+                    "artifacts": art(n) if report else {"nodes": []}}
+        page = lambda nodes, more=False, cur=None: {"pageInfo": {"hasNextPage": more, "endCursor": cur}, "nodes": nodes}
+        def pl(n, status, source, ref, jobs, day="2026-01-02", project="g/p", **kw):
+            return {"id": gid("Pipeline", n), "status": status, "source": source, "ref": ref, "sha": f"{n:040d}"[::-1],
+                    "createdAt": f"{day}T0{n}:00:00Z", "updatedAt": f"{day}T1{n}:00:00Z", "project": {"fullPath": project},
+                    "jobs": page(jobs), **kw}
+        top = {k: None for k in ("sourceJob", "mergeRequest", "upstream")}
+        pipelines = [
+            pl(1, "FAILED", "push", "2.x", [fj(11, "Unit 1/2", True), fj(12, "Unit 1/2"), fj(13, "Lint")], **top),
+            pl(2, "SUCCESS", "push", "2.x", [fj(21, "Unit 1/2", True)], **top),
+            pl(3, "SUCCESS", "push", "2.x", [fj(31, "Unit next", allow=True)], **top),
+            pl(4, "FAILED", "push", "2.x", [fj(41, "Lint")], **top),
+            pl(5, "FAILED", "parent_pipeline", "1.5.x", [fj(51, "Browser", True), fj(52, "Browser")], sourceJob={"name": "nightly"},
+               mergeRequest=None, upstream={"id": gid("Pipeline", 6), "source": "schedule", "ref": "1.5.x", "mergeRequest": None}),
+            pl(8, "RUNNING", "push", "2.x", [], **top)]
+        fork = pl(7, "FAILED", "merge_request_event", "2.x", [fj(71, "Unit 2/2", report=False)], project="fork/p", downstream=page([]))
+        other = pl(9, "FAILED", "push", "2.x", [fj(91, "Unit 2/2")], project="fork/p", downstream=page([]))
+        files = {11: doc(fail("testK", "boom")), 12: doc(fail("testK", "boom")), 21: doc(fail("testF", "slow")),
+                 51: doc(case("testOk")), 52: ""}
+        passed_jobs, asked, state = {2: ["Unit 1/2"]}, [], {"code": None, "retry_file": 0}
+
+        def opener(req):
+            path = req.full_url.split("gl.example.org", 1)[1]
+            asked.append(path)
+            if state["code"]:
+                raise urllib.error.HTTPError(req.full_url, state["code"], "no", {}, None)
+            if path.startswith("/file/"):
+                return io.BytesIO(gzip.compress(files[int(path[6:])].encode()))
+            d = json.loads(req.data)
+            v, q = d["variables"], d["query"]
+            at = int(v.get("after") or 0)
+            one = lambda rows: page(rows[at:at + 1], at + 1 < len(rows), str(at + 1))
+            if "statuses: [$status]" in q:
+                n = int(v["id"].rsplit("/", 1)[1])
+                got = {"pipeline": {"jobs": one([fj(1000 + i, x) for i, x in enumerate(["Other"] + passed_jobs.get(n, []))])}}
+            elif "mergeRequests(" in q:
+                got = {"mergeRequests": one([{"iid": "8", "targetBranch": "2.x", "pipelines": page([])},
+                                             {"iid": "9", "targetBranch": "2.x", "pipelines": page([other], True, "0")}])}
+            elif "mergeRequest(iid" in q:
+                got = {"mergeRequest": {"pipelines": one([other, fork])}}
+            else:
+                got = {"pipelines": one([x for x in pipelines if (x["source"], x["status"]) == (v["source"], v["status"])])}
+            return io.BytesIO(json.dumps({"data": {"project": got}}).encode())
+        now = [0.0]
+        def client(**kw):
+            _GITLAB.clear()
+            _GITLAB["client"] = gitlab_source.Client("gl.example.org", 0.5, opener, lambda: now[0],
+                                                     lambda s: now.__setitem__(0, now[0] + s), **kw)
+        with tempfile.TemporaryDirectory() as sd, contextlib.redirect_stderr(io.StringIO()):
+            root = os.path.join(sd, "scans")
+            ns = argparse.Namespace(dir=os.path.join(root, "gl"), repo=None, kb=os.path.join(sd, "KB.md"), strict=False, full=False,
+                                    since="2026-01-01", until="2026-01-03", branches=[], skip_branches=[], jobs=1, force=False,
+                                    refresh=False, all_runs=False, reruns=False, workflows=[], events=[])
+            scan = {"repo": "g/p", "gitlab": {"host": "gl.example.org", "forks": True}, "events": ["push", "schedule", "merge_request_event"],
+                    "test_jobs": "Unit|Browser", "since": "2026-01-01", "until": "2026-01-03", "base_branch": "2.x",
+                    "parser": {"maintained_branches_regex": r"^(2|1\.5)\.x$", "report_root": "^/r/"}}
+            def again(**extra):
+                jdump(p(ns, "scan.json"), {**scan, **extra})
+                load_repo_config(ns)
+                cmd_parse(ns)
+                cmd_classify(ns)
+                return {e["key"]: e for e in jload(outp(ns, "backlog.json")).values()}
+            jdump(p(ns, "scan.json"), scan)
+            load_repo_config(ns)
+            client()
+            cmd_collect(ns)
+            cmd_collect(argparse.Namespace(**{**vars(ns), "all_runs": True}))
+            c["calls start `delay` apart"] = now[0] >= 0.5 * (len(asked) - 1)
+            bl, runs, listed = again(), load_ledger(ns), load_allruns(ns)
+            fixed = {"fixed_by": {"pr": 5}}
+            c["a fix links to the tracker's issue"] = [fixed_url(fixed, {"tracker": {"issue": "https://t.example.org/node/{number}"}}),
+                                                       fixed_url(fixed, {}), fixed_url({}, {})] == [
+                {"fixed_url": "https://t.example.org/node/5"}, {"fixed_url": ""}, {}]
+            c["pull-requests.json takes a merge request address"] = [bool(PR_REF.match(x)) for x in (
+                "o/r#1", "https://gl.example.org/g/p/-/merge_requests/9", "https://gl.example.org/g/p", "http://x.y/g/p/-/merge_requests/9")] == [
+                True, True, False, False]
+            c["every page is read, a running pipeline and another project's push are not runs"] = sorted(listed) == [1, 2, 3, 4, 5, 7]
+            c["only pipelines with a failed test job are read: no lint, no job allowed to fail"] = sorted(runs) == [1, 2, 5, 7] and not {
+                "/file/13", "/file/31", "/file/41"} & set(asked)
+            c["a child takes its parent's source and its trigger job's name"] = [runs[5].get(k) for k in (
+                "event", "workflow", "branch", "parent", "conclusion")] == ["schedule", "nightly", "1.5.x", 6, "failure"]
+            c["a merge request's run: !number, target branch, fork"] = [runs[7].get(k) for k in ("branch", "base", "project")] == [
+                "!9", "2.x", "fork/p"]
+            c["a failed attempt whose last attempt passed is flaky, a job that failed twice is not"] = (
+                bl["A\\WidgetTest::testF"]["classification"], runs[2]["passed_on_retry_job_ids"],
+                bl["A\\WidgetTest::testK"]["classification"], "passed_on_retry_job_ids" in runs[1]) == ("flaky", [21], "unknown", False)
+            c["jobs that name no test"] = sorted((r["job_id"], r["section"]) for r in load_failures(ns) if r["kind"] == "unattributed") == [
+                (51, "no failed test in the JUnit report"), (52, "no JUnit report"), (71, "no JUnit report")]
+            cmd_report(ns)
+            cmd_candidates(ns)
+            with open(outp(ns, "BACKLOG.md"), encoding="utf-8") as f:
+                text = f.read()
+            jobs = [j["url"] for n in ("candidates.json", "others.json") for r in jload(outp(ns, "candidates", n)) for j in r["jobs"]]
+            c["links name the project the pipeline ran in"] = (
+                "https://gl.example.org/fork/p/-/pipelines/7" in text and "https://gl.example.org/fork/p/-/jobs/71" in jobs
+                and "https://gl.example.org/g/p/-/jobs/21" in jobs and "github.com" not in text + "".join(jobs))
+            c["the brief names the report's file"] = "- Test: `a/tests/WidgetTest.php`" in "".join(
+                open(f, encoding="utf-8").read() for f in glob.glob(outp(ns, "candidates", "*testF*.md")))
+            rows = failed_runs_by_day(api_failed_runs(scan, "2026-01-01", "2026-01-03"), runs, listed, scan, "2026-01-01", "2026-01-03")
+            c["scan-report explains a pipeline with no failed test job"] = "every difference is expected" in rows[0] and "no failed test job: 1 (4)" in rows[-1]
+            c["the inputs alone rebuild the same files"] = rebuild_diff(ns.dir, from_cache=True) == [] == rebuild_diff(ns.dir)
+            # ---- known breakages: applied by classify, never stored
+            rule = {"job": "^Browser$", "branch": r"1\.5\.x", "label": "old engine"}
+            c["a known breakage takes the jobs that name no test"] = again(known_breakages=[rule])["BREAKAGE old engine"]["classification"] == "real"
+            c["on its branch only, and it leaves with its rule"] = not any(
+                k.startswith("BREAKAGE") for x in ([dict(rule, branch="2.x")], []) for k in again(known_breakages=x))
+            # ---- a second collect
+            del asked[:]
+            client()
+            cmd_collect(ns)
+            c["a second collect reads nothing again"] = not any(a.startswith("/file/") for a in asked)
+            pipelines[0]["updatedAt"], pipelines[0]["status"] = "2026-01-03T09:00:00Z", "SUCCESS"
+            pipelines[0]["jobs"] = page([fj(11, "Unit 1/2", True), fj(12, "Unit 1/2", True)])
+            passed_jobs[1] = ["Unit 1/2"]
+            client()
+            cmd_collect(ns)
+            bl = again()
+            c["a job retried after the first scan: read again, no download"] = (
+                bl["A\\WidgetTest::testK"]["classification"], load_ledger(ns)[1]["conclusion"]) == ("flaky", "success") and not any(
+                a.startswith("/file/") for a in asked)
+            # ---- errors
+            pipelines[1]["updatedAt"] = "2026-01-03T09:30:00Z"
+            for code, kind in ((403, gitlab_source.Refused), (503, gitlab_source.Retryable)):
+                client()
+                state["code"], n = code, len(asked)
+                try:
+                    cmd_collect(ns)
+                    c[f"HTTP {code}"] = False
+                except (SystemExit, RuntimeError) as e:
+                    c[f"HTTP {code}"] = type(e) is kind and len(asked) - n == (1 if code == 403 else 5)
+            state["code"] = None
+            # ---- the same commit in several pipelines
+            o = lambda job, run, **kw: dict({"run_id": run, "job_id": job, "job": "Unit 1/2", "branch": "2.x", "sha": "s", "excerpt": "boom",
+                                             "_t": 0, "_series": 0, "_rerun": False, "_attempt": (run, "Unit 1/2")}, **kw)
+            why = lambda *occ: classify("A::t", "test", list(occ), rules={"maintained_branches_regex": r"^2\.x$"})[1]
+            c["two attempts of a job are one job of the commit"] = (
+                "3 jobs of the same commit" in why(o(1, 1), o(2, 2), o(3, 3)), "single occurrence" in why(o(1, 1), o(2, 1), o(3, 2)),
+                "single occurrence" in why(*(o(i, i, _passed_too=True) for i in (1, 2, 3)))) == (True, True, True)
+            c["versions: 11.5.x before 11.x before main"] = [branch_version(b) for b in ("11.5.x", "12.0.x", "11.x", "main", "7.4")] == [
+                (11, 5), (12, 0), (11, 98), (99, 99), (7, 4)]
+            # ---- the tracker's list
+            url, seen = "https://t.example.org/l?tag=1", []
+            tracker = {"url": url, "items": "list", "number": "nid", "title": "t", "state": "s", "created": "c", "closed": ["2"]}
+            def fetch(u):
+                seen.append(u)
+                if u.endswith("=2"):
+                    raise RuntimeError(f"{u}: HTTP 404")
+                return json.dumps({"list": [{"nid": str(5 + len(seen)), "t": f"[random] WidgetTest::testF {len(seen)}", "s": "2", "c": "0"}]})
+            issues = tracker_issues(ns, tracker, fetch=fetch)
+            c["the tracker's list ends at a missing page and is read once a day"] = (
+                [i["number"] for i in issues], [i["state"] for i in issues], tracker_issues(ns, tracker, fetch=None) == issues, len(seen)) == (
+                [6, 7], ["closed", "closed"], True, 3)
+            t = [{"title": "WidgetTest fails"}, {"title": "MyWidgetTest fails"}]
+            c["an issue matches by its test class, as a word"] = tracker_matches(t, search_terms({"key": "A\\WidgetTest::testF"})) == t[:1]
+    finally:
+        REPO = repo
+        GITLAB.clear()
+        _GITLAB.clear()
+        _GITLAB.update(saved)
+        apply_parser_config(cfg)
+    c["sig_rules leave with their configuration"] = len(SIG_RULES) == len(DEFAULT_SIG_RULES)
+    return c
+
+
 def returned_pairs(fn):
     """Every [group, subgroup] literal `fn` returns, both sides of a conditional expression taken: {(g, s)}."""
     import ast
@@ -7216,17 +7314,182 @@ def returned_pairs(fn):
     return {p for r in ast.walk(tree) if isinstance(r, ast.Return) and r.value is not None for p in alts(r.value)}
 
 
+def method_path_covers(paths, f):
+    """Whether METHOD-PATHS entries `paths` (a trailing / for a directory) cover the repository path `f`."""
+    return any(f == p or (p.endswith("/") and f.startswith(p)) for p in paths)
+
+
+def selftest_method_paths():
+    """The method repository, a checkout that tracks no KNOWLEDGE.md at its root, tracks only METHOD-PATHS files;
+    files listed from the repository root, with git. An analysis (KNOWLEDGE.md tracked) is not checked."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        top = subprocess.run(["git", "-C", here, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                             check=True).stdout.strip()
+        listed = subprocess.run(["git", "-C", top, "ls-files", "-z"], capture_output=True, text=True,
+                                check=True).stdout.split("\0")
+    except (OSError, subprocess.CalledProcessError):
+        print("selftest method_paths: not a git work tree, tracked files not checked", file=sys.stderr)
+        return {}
+    c = {"method_path_covers: a directory entry covers its files, a file entry only itself": (
+        method_path_covers(["a/", "b"], "a/x/y") and method_path_covers(["a/", "b"], "b")
+        and not method_path_covers(["a/", "b"], "b/c") and not method_path_covers(["a/", "b"], "ab"))}
+    if "KNOWLEDGE.md" in listed:
+        return c
+    with open(os.path.join(top, "METHOD-PATHS"), encoding="utf-8") as f:
+        paths = [ln.strip() for ln in f if ln.strip() and not ln.startswith("#")]
+    outside = sorted(f for f in listed if f and not method_path_covers(paths, f))
+    if outside:
+        print(f"selftest method_paths: no tracked KNOWLEDGE.md, so this is the method repository, and "
+              f"{len(outside)} tracked files are not in METHOD-PATHS: {outside[:10]}", file=sys.stderr)
+    c["method repository: every tracked file is in METHOD-PATHS"] = not outside
+    return c
+
+
+def selftest_progress():
+    """Progress lines: threshold, counts, nesting, and what --quiet and stdout hold: {check: passed}."""
+    global PROGRESS_EVERY, _ACTIVE_STEPS
+    c, every, active = {}, PROGRESS_EVERY, _ACTIVE_STEPS
+    try:
+        _ACTIVE_STEPS = []
+        c["nothing runs: no line"] = progress_line(1e9) is None
+        with RunStep("scan: x") as top:
+            top.start = 100.0
+            items = with_progress("jobs", "abc")
+            next(items), next(items)
+            _ACTIVE_STEPS[1].start, _ACTIVE_STEPS[1].note = 105.0, "2 errors"
+            c["under the threshold: no line"] = progress_line(100 + every / 2) is None
+            c["steps nested, counted, timed"] = progress_line(120.0) == "... scan: x, 20 s > jobs 1/3 (2 errors), 15 s"
+            c["the items are unchanged"] = list(items) == ["c"] and list(with_progress_of("r", 2, iter([1, 2]))) == [1, 2]
+            c["a finished step leaves"] = [x.label for x in _ACTIVE_STEPS] == ["scan: x"]
+        try:
+            with RunStep("fails"):
+                raise ValueError
+        except ValueError:
+            c["a failed step leaves"] = _ACTIVE_STEPS == []
+    finally:
+        PROGRESS_EVERY, _ACTIVE_STEPS = every, active
+    # the real command line: a slow command, with and without --quiet, before or after the command name
+    code = ("import sys, time; sys.path.insert(0, sys.argv.pop(1)); import flaky_scan as f; f.PROGRESS_EVERY = 0.05\n"
+            "def slow(args):\n    with f.RunStep('slow', 2):\n        time.sleep(0.6)\n    print('{}')\n"
+            "f.cmd_pages = slow; f.main()")
+    def run(*argv):
+        return subprocess.Popen([sys.executable, "-B", "-c", code, os.path.dirname(os.path.abspath(__file__)), *argv],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    loud, before, after = [x.communicate() for x in (run("pages", "--out", "x"), run("--quiet", "pages", "--out", "x"),
+                                                     run("pages", "--out", "x", "--quiet"))]
+    c["progress on stderr by default"] = "... slow 0/2" in loud[1]
+    c["stdout holds the result only"] = loud[0] == before[0] == after[0] == "{}\n"
+    c["--quiet, before or after the command: no line"] = before[1] == after[1] == ""
+    return c
+
+
 def selftest_board_groups():
-    """BOARD_GROUPS against what board_group returns and what board/index.html lists: {check: passed}."""
+    """BOARD_GROUPS against what board_group returns and what the site's page lists: {check: passed}."""
     c = {}
     returned = returned_pairs(board_group)
     c["board_group returns only BOARD_GROUPS pairs, each of them"] = returned == set(BOARD_GROUPS)
-    page = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html")
-    with open(page, encoding="utf-8") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "pages", "index.html"), encoding="utf-8") as f:
         html = f.read()
     subs = set(re.findall(r'<details class="cd-sub" data-g="([^"]+)" data-s="([^"]+)"', html))
     cards = {(g, "") for g in re.findall(r'<details class="cd-g" data-g="([^"]+)" data-cards', html)}
-    c["board/index.html lists every BOARD_GROUPS pair"] = set(BOARD_GROUPS) <= subs | cards
+    c["board/pages/index.html lists every BOARD_GROUPS pair"] = set(BOARD_GROUPS) <= subs | cards
+    return c
+
+
+def selftest_pages():
+    """`pages` in a throwaway analysis: {check: passed}. Directory `one` holds a flaky entry on board record fix-1 and a
+    real one; `x`, under selftest/configs/, and `two`, not tracked, are not scan directories of the site."""
+    global REPO
+    import contextlib
+    import io
+    def found(x):
+        return [t for _, t in private_texts(x)]
+    c = {"private text: an id after a line break": found({"a": ["note\ntrig_abcdefghijkl"]}) == ["trig_abcdefghijkl"],
+         "private text: an address, session and task ids, tokens": len(found([
+             "https://claude" + ".ai/x", "session_01" + "a" * 22, "local_0a1b2c3d-", "cse_" + "a" * 12, "ghp_" + "a" * 36,
+             "github_pat_" + "a" * 22, "sk-ant-" + "a" * 12])) == 7,
+         "private text: PHP's session functions pass": found(["T::t@session_regenerate_id: {", "session_start()", "local_x"]) == []}
+    repo, cfg, env = REPO, dict(CFG), os.environ.pop("GITHUB_REPOSITORY", None)
+    try:
+        with tempfile.TemporaryDirectory() as fx:
+            here, out = os.path.join(fx, "flaky-scan"), os.path.join(fx, "site")
+            os.makedirs(os.path.join(fx, "board", "pages"))
+            for n in PAGE_FILES:
+                with open(os.path.join(fx, "board", "pages", n), "w", encoding="utf-8") as f:
+                    f.write(f"{n} v={BUILD_MARK}\n")
+
+            def git(*a):
+                return subprocess.run(["git", "-C", fx, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c",
+                                       "commit.gpgsign=false", *a], capture_output=True, text=True, check=True).stdout.strip()
+
+            def build(name="site"):
+                with contextlib.redirect_stderr(io.StringIO()):
+                    try:
+                        cmd_pages(argparse.Namespace(out=os.path.join(fx, name)), here)
+                        return ""
+                    except SystemExit as ex:
+                        return str(ex)
+
+            def state(name):
+                d = os.path.join(here, name)
+                jdump(os.path.join(d, "scan.json"), {"repo": "o/r", "until": "2026-11-20"})
+                return d
+            one = state("one")
+            state("selftest/configs/x")
+            with open(os.path.join(one, "runs.jsonl"), "w", encoding="utf-8") as f, \
+                    open(os.path.join(one, "failures.jsonl"), "w", encoding="utf-8") as ff:
+                for rid, key, excerpt in ((1, "A::t", "Idle timeout reached"), (2, "A::t", "Idle timeout reached"),
+                                          (3, "R::t", 'Class "Foo" not found')):
+                    row = {"run_id": rid, "branch": f"x:b{rid}", "workflow": "u.yml", "sha": f"s{rid}", "date": f"2026-11-1{rid}",
+                           "conclusion": "failure", "event": "pull_request"}
+                    f.write(json.dumps(dict(row, failed_job_ids=[rid], parsed_job_ids=[rid])) + "\n")
+                    ff.write(json.dumps(dict(row, job_id=rid, job="Unit", key=key, kind="test", sig=sig_of("test", excerpt),
+                                             section="failure", excerpt=excerpt, component=None)) + "\n")
+            manual = os.path.join(one, "manual.json")
+            jdump(manual, {f"A::t#{sig_of('test', 'Idle timeout reached')}": {"status": "fix-proposed", "board": "fix-1",
+                                                                              "classification_override": "flaky", "stray": 1}})
+            with open(manual, encoding="utf-8") as f:
+                before = f.read()
+            with open(os.path.join(fx, ".gitignore"), "w", encoding="utf-8") as f:
+                f.write("out/\nsite*/\n")
+            prs = os.path.join(here, "pull-requests.json")
+            jdump(prs, {"fix-1": "o/r#7"})
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-q", "-m", "x")
+            state("two")
+            c["builds"] = build() == ""
+            got = {n: jload(os.path.join(out, "data", n + ".json")) or {"meta": {}, "rows": []}
+                   for n in ("candidates", "others", "groups", "realsig", "pipe")}
+            commit = git("rev-parse", "HEAD")
+            c["tracked directories only"] = [r["dir"] for r in got["pipe"]["rows"]] == ["one"]
+            c["manual.json is not rewritten"] = open(manual, encoding="utf-8").read() == before
+            c["meta: plain values, no repository outside Actions"] = (
+                got["others"]["meta"].get("commit"), got["others"]["meta"].get("realsig"), got["others"]["meta"].get("realsig_by_dir"),
+                got["others"]["meta"].get("repository")) == (commit, 1, [{"dir": "one", "repo": "o/r", "entries": 1}], "")
+            c["the pull request on the row and on the card"] = [
+                x.get("pr") for n in ("candidates", "groups") for x in got[n]["rows"]] == ["o/r#7", "o/r#7"]
+            c["real bug records apart, trimmed"] = ([r["test"] for r in got["realsig"]["rows"]] == ["R::t"] and not any(
+                k in r for r in got["realsig"]["rows"] for k in (*BOARD_DROPPED, "board")) and got["others"]["rows"] == [])
+            c["the page carries the commit"] = all(open(os.path.join(out, n), encoding="utf-8").read() == f"{n} v={commit}\n"
+                                                   for n in PAGE_FILES)
+            os.environ["GITHUB_REPOSITORY"] = "o/kb"
+            build()
+            c["repository from Actions"] = jload(os.path.join(out, "data", "pipe.json"))["meta"]["repository"] == "https://github.com/o/kb"
+            jdump(prs, {"fix-1": "https://github.com/o/r/pull/7"})
+            c["a malformed pull request stops it"] = "fix-1" in build("site2")
+            jdump(prs, {})
+            jdump(manual, {"R::t#" + sig_of("test", 'Class "Foo" not found'): {"notes": "see\ntrig_abcdefghijkl"}})
+            c["an uncommitted change stops it"] = "one/manual.json" in build("site2")
+            git("commit", "-q", "-am", "y")
+            c["private text stops it, nothing written"] = "private text" in build("site2") and not os.path.exists(os.path.join(fx, "site2"))
+    finally:
+        REPO = repo
+        apply_parser_config(cfg)
+        os.environ.pop("GITHUB_REPOSITORY", None)
+        if env is not None:
+            os.environ["GITHUB_REPOSITORY"] = env
     return c
 
 
@@ -7501,12 +7764,20 @@ def load_repo_config(args):
     global REPO
     scan = jload(p(args, "scan.json"), {}) or {}
     REPO = scan.get("repo", DEFAULT_REPO)
+    gitlab = scan.get("gitlab") or {}
+    if gitlab and (not re.fullmatch(r"[\w-]+(\.[\w-]+)+", str(gitlab.get("host"))) or set(gitlab) - {"host", "forks", "delay"}
+                   or "repo" not in scan):
+        raise SystemExit(f"{p(args, 'scan.json')}: gitlab must be {{\"host\": \"<host name>\"}} (options: forks, delay), with "
+                         "`repo` the project's path")
+    GITLAB.clear()
+    GITLAB.update(gitlab)
     apply_parser_config(scan.get("parser") or {})
 
 
 def apply_parser_config(block):
     """Set CFG and rebuild the rule lists from their defaults (safe to call several times in one process)."""
     global INFRA
+    SIG_RULES[:] = [(re.compile(rx), to) for rx, to in block.get("sig_rules") or []] + list(DEFAULT_SIG_RULES)
     unknown = sorted(set(block) - set(PARSER_OPTIONS) - set(PARSERS))
     unknown += sorted(f"{n}.{k}" for n in PARSERS if isinstance(block.get(n), dict)
                       for k in block[n] if k not in PARSERS[n][1])
@@ -7609,7 +7880,7 @@ def main():
     a.add_argument("--all-sigs", action="store_true", help="apply to every entry the regex matches")
     a.add_argument("--cause", help="cause slug of causes.json (a flaky or state-leak verdict, or a triaged CI entry); "
                                    "'' removes it")
-    ca = sub.add_parser("cause", help="create or edit a cause of causes.json (the cards of the board's Candidates tab)")
+    ca = sub.add_parser("cause", help="create or edit a cause of causes.json (the cards of the Candidates site)")
     ca.add_argument("slug", help="lowercase letters, digits, hyphens; 40 characters at most")
     ca.add_argument("--title")
     ca.add_argument("--mechanism", help="one line: why the tests fail")
@@ -7647,24 +7918,8 @@ def main():
                          "that today's parser no longer gives, or gives anew (run it after a parser or rule change)")
     st = sub.add_parser("selftest", help="parse selftest/*.log and compare with the expected records")
     st.add_argument("--update", action="store_true", help="rewrite selftest/*.expected.json")
-    bd = sub.add_parser("board-files", help="merge the Candidates tab files of several state dirs (no --dir)")
-    bd.add_argument("dirs", nargs="*", help="state directories (default: every flaky-scan/*/ holding scan.json, "
-                                            "selftest excluded)")
-    bd.add_argument("--out", help="output directory (default: flaky-scan/out/board/, git-ignored)")
-    bo = sub.add_parser("board-ops", help="db_write batches that publish the board files to the board's database (no --dir)")
-    bos = bo.add_subparsers(dest="step", required=True)
-    bop = bos.add_parser("plan", help="check the board files, diff them against the saved index, write batch-NN.json")
-    bop.add_argument("--ref", required=True, help="the analysis branch the board files must be built at "
-                                                  "(KNOWLEDGE.md \"This analysis\"), e.g. origin/main")
-    bop.add_argument("--writer", required=True, help="your session id: the lock holder and the build's writer")
-    bop.add_argument("--sync", required=True, help="file holding the answer of db_list data/cd/sync")
-    bop.add_argument("--build", required=True, help="file holding the answer of db_list data/cd/build")
-    bop.add_argument("--files", help="the board files' directory (default: out/board/ next to the script)")
-    bop.add_argument("--out", help="batch directory (default: out/board-ops/ next to the script, git-ignored)")
-    bop.add_argument("--discard-answers", action="store_true",
-                     help="empty --out even when it holds answer-NN.json of a publication (one known to be abandoned)")
-    bof = bos.add_parser("finish", help="read answer-NN.json, write final-NN.json (index, build done, lock released)")
-    bof.add_argument("--out", help="batch directory (default: out/board-ops/ next to the script)")
+    pg = sub.add_parser("pages", help="build the Candidates site (board/pages/ and its data) from the committed scans (no --dir)")
+    pg.add_argument("--out", required=True, help="output directory, e.g. _site")
     sc = sub.add_parser("scan", help="the scan recipe: three collects, all, resolve --full-logs, all, link --quick, all")
     sc.add_argument("--until", required=True, help="YYYY-MM-DD (inclusive), the new end of the window")
     sc.add_argument("--since", help="YYYY-MM-DD: start of a first scan (default: scan.json until)")
@@ -7684,13 +7939,20 @@ def main():
     al.add_argument("--kb", help="path to KNOWLEDGE.md")
     al.add_argument("--full", action="store_true", help="parse: re-read every cached log (ignore cache/parse/)")
 
+    for x in (ap, *sub.choices.values()):  # before or after the command
+        x.add_argument("--quiet", action="store_true", default=False if x is ap else argparse.SUPPRESS,
+                       help=f"no progress lines (stderr, every {PROGRESS_EVERY} s once a command has run that long); "
+                            "results, warnings and rate-limit waits stay")
+
     args = ap.parse_args()
+    if not args.quiet:
+        progress_heartbeat()
+    if args.cmd in ("scan-report", "rebuild-check"):
+        RunStep(args.cmd).__enter__()  # to the end of the process
     if args.cmd == "selftest":
         return cmd_selftest(args)
-    if args.cmd == "board-files":
-        return cmd_board_files(args)
-    if args.cmd == "board-ops":
-        return cmd_board_ops(args)
+    if args.cmd == "pages":
+        return cmd_pages(args)
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")
@@ -7705,11 +7967,11 @@ def main():
         args.skip_branches = (jload(p(args, "scan.json"), {}) or {}).get("out_of_scope_branches", [])
     if args.cmd == "collect":
         scan = jload(p(args, "scan.json"), {}) or {}
-        args.workflows = args.workflows or scan.get("workflows") or WORKFLOWS
-        args.events = args.events or scan.get("events") or ["push"]
+        args.workflows = args.workflows or scan.get("workflows") or ([] if on_gitlab() else WORKFLOWS)
+        args.events = args.events or scan.get("events") or (GITLAB_EVENTS if on_gitlab() else ["push"])
         scan.update({"since": min(filter(None, [scan.get("since"), args.since])),
                      "until": max(filter(None, [scan.get("until"), args.until])),
-                     "workflows": sorted(set(scan.get("workflows", [])) | set(args.workflows)),
+                     **({} if on_gitlab() else {"workflows": sorted(set(scan.get("workflows", [])) | set(args.workflows))}),
                      "events": sorted(set(scan.get("events", [])) | set(args.events))})
         jdump(p(args, "scan.json"), scan)
     {"collect": cmd_collect, "ingest-mcp": cmd_ingest_mcp, "parse": cmd_parse, "classify": cmd_classify,

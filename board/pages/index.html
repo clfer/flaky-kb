@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="build" content="__BUILD__">
+<title>Flaky-test candidates</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=__BUILD__">
+<script src="candidates.js?v=__BUILD__" defer></script>
+</head>
+<body>
+<!-- Built by `flaky_scan.py pages` (board/README.md). Text is here, candidates.js fills it. The groups template lists every
+     [group, subgroup] of BOARD_GROUPS in flaky_scan.py: the selftest compares them. -->
+<main>
+  <header>
+    <h1>Flaky-test candidates</h1>
+    <div class="cd-repos"><label for="repo">Repository</label><select id="repo"><option value="">All repositories</option></select></div>
+    <p class="cd-build" id="build" hidden>Built <span id="built"></span> from commit <a id="commit"></a>.</p>
+  </header>
+  <noscript><p class="cd-note">This page needs JavaScript to read its data files.</p></noscript>
+  <p class="cd-note" id="loading" role="status" hidden>Loading the scan results…</p>
+  <p class="cd-note cd-warn" id="failed" role="alert" hidden>The scan results did not load (<span id="failed-what"></span>). Reload the page to try again.</p>
+  <p class="cd-note cd-warn" id="stale" role="status" hidden>A newer version of this page was published. <button type="button" class="cd-btn" id="reload">Reload</button></p>
+  <p class="cd-note cd-warn" id="unlisted" hidden><span id="unlisted-n"></span> records carry a group this page does not list (<span id="unlisted-pairs"></span>). They are shown under "Group not listed".</p>
+  <p class="cd-note" id="none-shown" hidden>No candidate for this repository. Choose another one above.</p>
+  <div id="groups"></div>
+  <details class="cd-g" id="scans" hidden>
+    <summary><span class="cd-gl">Scans</span> <span class="cd-count"><b id="scans-n"></b> tests to triage</span><span class="cd-hint">What waits for a triage in each scan directory, and the last day its scan covers. Tests that failed on too few branches to be candidates are not counted.</span></summary>
+    <div class="cd-scroll"><table><thead><tr><th>Repository</th><th class="cd-num">To triage</th><th class="cd-num">Candidates</th><th>Scanned until</th><th>Directory</th></tr></thead><tbody id="scans-rows"></tbody></table></div>
+  </details>
+</main>
+<template id="cd-groups-tpl"><div class="cd-groups">
+        <details class="cd-g" data-g="analyzed" data-cards open>
+          <summary><span class="cd-gl">To fix</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Causes with no fix record yet, most failures first; open one for its fixer prompt.</span></summary>
+          <div data-cards></div>
+          <details class="cd-one">
+            <summary><span class="cd-gl">Failed once</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span><span class="cd-hint">A fix needs a second failure, a known pattern or a sibling fix.</span></summary>
+            <div data-cards-once></div>
+          </details>
+        </details>
+        <details class="cd-g" data-g="regressed">
+          <summary><span class="cd-gl">Regressed</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">A fix that did not hold, or does not reach every branch.</span></summary>
+          <details class="cd-sub" data-g="regressed" data-s="again" open>
+            <summary><span class="cd-gl">Failed again after the fix</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Find why the fix did not hold.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="regressed" data-s="open" open>
+            <summary><span class="cd-gl">A branch the fix does not reach</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Bring the fix to that branch.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+        </details>
+        <details class="cd-g" data-g="todo">
+          <summary><span class="cd-gl">To analyze</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">A triage names their cause or rules them out.</span></summary>
+          <details class="cd-sub" data-g="todo" data-s="flakysig" open>
+            <summary><span class="cd-gl">Flaky signature</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The scanner's flaky patterns match; no triage yet.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="todo" data-s="unknown">
+            <summary><span class="cd-gl">Unknown</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="todo" data-s="ci" open>
+            <summary><span class="cd-gl">CI failure with no card</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">A CI environment failure or a crashed run: attach it to a CI environment card.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="todo" data-s="nocause" open>
+            <summary><span class="cd-gl">Flaky, no cause named</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Found flaky before a flaky verdict had to name its cause.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+        </details>
+        <details class="cd-g" data-g="ci" data-cards>
+          <summary><span class="cd-gl">CI environment</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">One card per CI cause, fixed outside the tests; those without a verdict, or failing again after a "no", come first.</span></summary>
+          <div data-cards></div>
+        </details>
+        <details class="cd-g" data-g="triaged">
+          <summary><span class="cd-gl">Triaged</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Open waits: a triage looked, nothing to fix in the test until they change.</span></summary>
+          <details class="cd-sub" data-g="triaged" data-s="inconclusive" open>
+            <summary><span class="cd-gl">Watch for a repeat</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">No cause found; a new failure reopens it. Expires after 90 days without one.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+        </details>
+        <details class="cd-g" data-g="board" data-cards>
+          <summary><span class="cd-gl">With a fix record</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">A fix is recorded for these. Its pull request is linked once it is open.</span></summary>
+          <div data-cards></div>
+        </details>
+        <details class="cd-g" data-g="others">
+          <summary><span class="cd-gl">Others</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets: real bugs, ruled out, expired watches, already fixed, unattributed.</span></summary>
+          <details class="cd-sub" data-g="others" data-s="realsig">
+            <summary><span class="cd-gl">Real bug signature</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The failure comes from the code under test, not from a flaky test. Loaded when opened.</span></summary>
+            <ul class="cd-list" data-rows data-lazy="realsig"></ul>
+          </details>
+          <details class="cd-sub" data-g="others" data-s="ruled">
+            <summary><span class="cd-gl">Ruled not flaky</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">A triage ruled them not flaky, or closed a CI failure (not-flaky, wontfix).</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="others" data-s="expired">
+            <summary><span class="cd-gl">Watch expired</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">No failure in the 90 days before the scan's end.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="others" data-s="fixed">
+            <summary><span class="cd-gl">Already fixed</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="others" data-s="unattributed">
+            <summary><span class="cd-gl">Unattributed</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">The failing test was not found in the log.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+        </details>
+        <details class="cd-g" data-g="unlisted" open>
+          <summary><span class="cd-gl">Group not listed</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Records whose group this page does not list (the warning above names them), kept here rather than dropped.</span></summary>
+          <ul class="cd-list" data-rows></ul>
+        </details>
+    </div></template>
+<template id="cd-card-tpl"><details class="cd-card"><summary><span class="cd-occ cd-n" data-slot="failures"><b data-n>—</b><small><span data-one hidden>failure</span><span data-many>failures</span></small></span><span class="cd-sum"><span class="cd-head"><a class="cd-chip" data-slot="pr" hidden></a><span class="cd-chip" data-slot="board" hidden></span><span class="cd-pill" data-slot="type" hidden></span><strong data-slot="title"></strong></span><span class="cd-line"><span data-slot="runswrap" hidden><span data-slot="runs"></span> · </span><span data-slot="brwrap" hidden><span data-slot="branches"></span> · </span><span data-slot="entries"></span> · last seen <span data-slot="last"></span> · <span data-slot="where"></span></span><span class="cd-mech" data-slot="mech"></span></span></summary><div class="cd-body"><div data-slot="evwrap" hidden><h4>Evidence</h4><ul data-slot="ev"></ul></div><div data-slot="fixwrap" hidden><h4>Fix idea</h4><p data-slot="fix"></p></div><div data-slot="verdictwrap" hidden><h4>Verdict</h4><p data-slot="verdict"></p></div><div data-slot="ticketwrap" hidden><h4>Ticket</h4><p data-slot="ticket"></p></div><div data-slot="promptwrap" hidden><h4>Start fixer</h4><div class="cd-act"><button type="button" data-slot="copy">Copy prompt</button></div><pre class="cd-prompt" data-slot="prompt"></pre></div><div><h4>Members</h4><ul class="cd-list" data-slot="members"></ul></div></div></details></template>
+<template id="cd-row-tpl"><li class="cd-row"><div class="cd-occ"><b data-slot="occ"></b><small>failures</small></div><div class="cd-main"><div class="cd-test"><b data-slot="method"></b> <span class="cd-cls" data-slot="cls"></span></div><div class="cd-chips"><span class="cd-chip" data-slot="where"></span><span data-slot="branches" hidden></span><a class="cd-chip" data-slot="pr" hidden></a><span class="cd-chip" data-slot="board" hidden></span><a class="cd-chip" data-slot="fixedpr" hidden>fixed by PR <span data-slot="prnum"></span></a><span>last seen <span data-slot="last"></span></span><span data-slot="firstwrap" hidden>first seen <span data-slot="first"></span></span><span data-slot="state"></span><span class="cd-chip" data-slot="suggested" hidden></span><span data-slot="sig"></span></div><p class="cd-ex" data-slot="ex"></p><details class="cd-jobs" data-slot="jobswrap" hidden><summary>Failed jobs: <span data-slot="njobs"></span></summary><ul data-slot="jobs"></ul></details></div></li></template>
+<template id="cd-msg-tpl"><li><details class="cd-msg"><summary><span class="cd-count"><b data-slot="tests"></b> tests · <b data-slot="failures"></b> failures</span> <span class="cd-msgt" data-slot="message"></span></summary><ul class="cd-list" data-slot="rows"></ul></details></li></template>
+</body>
+</html>

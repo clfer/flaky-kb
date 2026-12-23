@@ -59,7 +59,7 @@ was measured on copies of the state dirs in a scratch dir.
 | `others.json` (l. 2812-2832) | per other entry: count, branches, first/last seen, the 3 latest jobs with excerpt | aggregates + 3 jobs |
 | `single_branch_noise` (l. 2572) | branches and run ids of candidate items | aggregates |
 | `link` → `search_terms` (l. 1846) | first excerpt | one excerpt per entry |
-| `board-files`, `board-ops` | `out/candidates/*.json` only | no |
+| `pages` | `out/candidates/*.json` only | no |
 | `inherit_decisions_from` (`sibling_dir` l. 170, `load_causes` l. 185; classify reads the sibling's manual.json at l. 1792) | the sibling's `manual.json` and `causes.json` only | no |
 | `rebuild-check` (l. 3421) | copies the file; `--from-cache` diffs record lines | yes (or the same set, expanded) |
 
