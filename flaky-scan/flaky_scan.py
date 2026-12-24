@@ -4020,7 +4020,8 @@ def merge_across_dirs(files, order, sources):
     the copies of a signature become one record, kept in the file of its primary copy, with `dirs` (primary first),
     occurrences summed, first/last seen and branches over all copies, and their jobs (the 3 latest in others.json).
     Primary: a copy from a directory another inherits decisions from (`sources`), then one a triage looked at
-    (group other than todo), then the first in `order`. Cards (groups.json) of one repo and one board record, or one
+    (group other than todo), then the first in `order`. When the primary is not fixed, a copy its own directory marks
+    fixed stays in `dirs` but its failures, dates, branches and jobs do not count: they predate that fix. Cards (groups.json) of one repo and one board record, or one
     cause slug, become one card over all their members, and every card's failures are its members' merged
     occurrences, so the fixer gate counts every directory. `files`: file name -> rows, each with its `dir`."""
     def rank(r):
@@ -4041,7 +4042,10 @@ def merge_across_dirs(files, order, sources):
                 merged_of[k] = r
                 continue
             allc = [prim] + sorted((c for _, c in copies[k] if c is not prim), key=lambda c: order.index(c["dir"]))
-            m = dict(prim, dirs=[c["dir"] for c in allc], occurrences=sum(int(c.get("occurrences") or 0) for c in allc),
+            dirs_ = [c["dir"] for c in allc]
+            if prim.get("group") != ["others", "fixed"]:
+                allc = [c for c in allc if c.get("group") != ["others", "fixed"]]
+            m = dict(prim, dirs=dirs_, occurrences=sum(int(c.get("occurrences") or 0) for c in allc),
                      last_seen=max(c.get("last_seen") or "" for c in allc),
                      branches=sorted({b for c in allc for b in c.get("branches") or []}, key=lambda b: (branch_version(b), b)))
             firsts = [c["first_seen"] for c in allc if c.get("first_seen")]
@@ -5774,12 +5778,21 @@ def cmd_selftest(args):
                             mr("x", "T1", ["todo", "flakysig"], 1, "2026-11-01", repo="other/r", jobs=1)],
         "others.json": [mr("symfony", "T1", ["triaged", "flaky"], 2, "2026-11-03", first="2026-10-01", jobs=2),
                         mr("symfony", "T3", ["board", ""], 5, "2026-11-05", jobs=4, board="fix-1"),
-                        mr("pr", "T3", ["board", ""], 4, "2026-11-06", jobs=1, board="fix-1")],
+                        mr("pr", "T3", ["board", ""], 4, "2026-11-06", jobs=1, board="fix-1"),
+                        mr("symfony", "T4", ["analyzed", ""], 1, "2026-12-23", first="2026-12-23", jobs=1),
+                        mr("pr", "T4", ["others", "fixed"], 5, "2026-10-02", first="2026-09-01", jobs=3),
+                        mr("symfony", "T5", ["others", "fixed"], 1, "2026-10-01", jobs=1),
+                        mr("pr", "T5", ["others", "fixed"], 2, "2026-10-02", jobs=1)],
         "groups.json": [{"dir": "pr", "id": "pr/fix-1", "board": "fix-1", "members": ["T3#s"], "failures": 4, "last_seen": "2026-11-06", "branches": ["pr-b"]},
-                        {"dir": "symfony", "id": "symfony/fix-1", "board": "fix-1", "members": ["T3#s"], "failures": 5, "last_seen": "2026-11-05", "branches": ["symfony-b"]}],
+                        {"dir": "symfony", "id": "symfony/fix-1", "board": "fix-1", "members": ["T3#s"], "failures": 5, "last_seen": "2026-11-05", "branches": ["symfony-b"]},
+                        {"dir": "symfony", "id": "symfony/c4", "board": "", "members": ["T4#s"], "failures": 1, "last_seen": "2026-12-23", "branches": ["symfony-b"]}],
     }, ["pr", "symfony", "x"], {"symfony"})
     t1 = [r for n in ("candidates.json", "others.json") for r in mg[n] if r["test"] == "T1" and r["repo"] == "o/r"]
+    t4, t5 = ([r for r in mg["others.json"] if r["test"] == t] for t in ("T4", "T5"))
     merge = {
+        "a fixed copy of an open record does not count": [(r["dirs"], r["occurrences"], r["first_seen"], r["branches"], len(r["jobs"])) for r in t4]
+                                                         == [(["symfony", "pr"], 1, "2026-12-23", ["symfony-b"], 1)],
+        "fixed copies of a fixed record count": [r["occurrences"] for r in t5] == [3],
         "one record per signature and repo": len(t1) == 1 and sum(r["test"] == "T1" for r in mg["candidates.json"] + mg["others.json"]) == 2,
         "primary from the inherited-from dir, in its file": t1 and t1[0]["dir"] == "symfony" and t1[0] in mg["others.json"]
                                                            and t1[0]["group"] == ["triaged", "flaky"],
@@ -5789,7 +5802,7 @@ def cmd_selftest(args):
         "others keep the 3 latest jobs": t1 and [j["url"] for j in t1[0]["jobs"]] == ["pr2", "symfony1", "pr1"],
         "a signature in one dir is left as it is": [r for r in mg["candidates.json"] if r["test"] == "T2"][0].get("dirs") is None,
         "cards of one board record merged, failures recounted": [(g["id"], g["failures"], g.get("dirs")) for g in mg["groups.json"]]
-                                                                == [("symfony/fix-1", 9, ["symfony", "pr"])],
+                                                                == [("symfony/fix-1", 9, ["symfony", "pr"]), ("symfony/c4", 1, None)],
     }
     cases = dict(cases, merge_across_dirs=None)
     st.done = len(cases)
