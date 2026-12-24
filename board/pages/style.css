@@ -56,6 +56,12 @@ details[open] > summary::before { transform: rotate(90deg); }
 .cd-occ { text-align: end; }
 .cd-occ b { display: block; font-size: 1.15rem; line-height: 1.3; font-weight: 600; }
 .cd-chip { padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; overflow-wrap: anywhere; }
+.cd-repo { --l: 93%; --c: .05; --tl: 36%; background: oklch(var(--l) var(--c) var(--hue)); border-color: transparent; color: oklch(var(--tl) .09 var(--hue)); }
+.cd-repo.cd-deep { --l: 82%; --c: .1; --tl: 27%; }
+@media (prefers-color-scheme: dark) {
+  .cd-repo { --l: 31%; --c: .06; --tl: 87%; }
+  .cd-repo.cd-deep { --l: 46%; --c: .1; --tl: 97%; }
+}
 .cd-pill { padding: 0 8px; border: 1px solid; border-radius: 999px; font-size: 13px; white-space: nowrap; }
 .cd-pill[data-tone="ok"] { color: var(--ok); }
 .cd-pill[data-tone="warn"] { color: var(--warn); }
