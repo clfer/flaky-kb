@@ -2,6 +2,10 @@
 <style>
   .ff { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
   .ff-title { font-family: var(--font-anthropic-sans); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-title); margin: 0; }
+  .ff-head { display: flex; align-items: center; gap: var(--cds-gap-sm); }
+  .ff-mark { flex: none; width: 32px; height: 32px; color: var(--color-fg-muted); }
+  .ff-mark a { display: block; color: inherit; }
+  .ff-mark svg { display: block; width: 32px; height: 32px; }
   .ff-lede { color: var(--color-fg-muted); margin: 0; }
   .ff-stages { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); min-height: 2rem; }
   .ff-chip { display: inline-flex; gap: var(--cds-gap-xs); align-items: baseline; padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; font-size: var(--cds-font-size-caption); background: var(--color-panel); }
@@ -168,7 +172,7 @@
 
 <div class="ff">
   <header>
-    <h1 class="ff-title" id="title" data-draw="board-title" data-source="links">Flaky-test fixes</h1>
+    <div class="ff-head"><span class="ff-mark" data-draw="board-mark" data-source="links"></span><h1 class="ff-title" id="title" data-draw="board-title" data-source="links">Flaky-test fixes</h1></div>
     <div class="ff-repos" data-tabs="fixes"><label for="repo-filter">Repository</label><select class="dash-select" id="repo-filter" data-draw="repo-filter" data-source="fixes"></select></div>
   </header>
 
@@ -962,6 +966,23 @@
     return (l && typeof l.title === 'string' && l.title.trim()) || 'Flaky-test fixes';
   };
   dash.draw('board-title', (el) => { el.textContent = window.ffBoardTitle(); });
+  // The drawing of board/pages/icon.svg, linked to the analysis repository: the record `repository` of data/flaky/links
+  // ({url, color}). Without it, the drawing alone, in grey.
+  const MARK = `<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-10 16 16)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6.5 5h19M8.5 5v18.5a3.5 3.5 0 0 0 3.5 3.5h8a3.5 3.5 0 0 0 3.5-3.5V5"/>
+<path d="M4.2 11.5q-2.4 4.5 0 9.0M27.8 11.5q2.4 4.5 0 9.0"/>
+<path stroke-width="2.4" d="M16 16L16.00 10.60M16 16L20.68 13.30M16 16L20.68 18.70M16 16L16.00 21.40M16 16L11.32 18.70M16 16L11.32 13.30"/>
+</g></svg>`;
+  dash.draw('board-mark', (el) => {
+    const d = dash.data('links'), l = d.status === 'ok' ? d.data.find((x) => x.id === 'repository') : null;
+    el.innerHTML = MARK;
+    el.style.color = l && /^#[0-9a-f]{6}$/i.test(l.color) ? l.color : '';
+    if (!l || !isHttps(l.url)) return;
+    const a = document.createElement('a');
+    a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.title = l.url.replace(/^https:\/\/[^/]+\/|\/$/g, ''); a.setAttribute('aria-label', a.title);
+    a.append(el.firstChild); el.append(a);
+  });
   // The Candidates site's address: the record `candidates` of data/flaky/links ({url}). Without it, no link.
   window.ffSite = () => {
     const d = dash.data('links'), l = d.status === 'ok' ? d.data.find((x) => x.id === 'candidates') : null;

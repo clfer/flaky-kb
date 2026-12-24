@@ -340,6 +340,10 @@
     const { built, commit, repository } = cand.meta;
     $('build').hidden = false; $('built').textContent = utc(built);
     if (https(repository)) link($('commit'), `${repository}/commit/${commit}`, commit.slice(0, 12)); else $('commit').textContent = commit.slice(0, 12);
+    if (https(repository)) { // the header's drawing leads to the analysis repository
+      const mark = $('mark'), name = repository.replace(/^https:\/\/[^/]+\//, '');
+      mark.href = repository; mark.target = '_blank'; mark.rel = 'noopener noreferrer'; mark.title = name; mark.querySelector('img').alt = name;
+    }
     const m = buildModel(cand, oth, grp), sel = $('repo');
     if (m.unlisted.size) {
       $('unlisted').hidden = false;

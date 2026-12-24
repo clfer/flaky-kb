@@ -30,6 +30,8 @@ A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechan
 
 **The title.** The page's heading, and the board a copied prompt names: document `data/flaky/links/board`, `{title}`. Without it, "Flaky-test fixes".
 
+**The drawing beside the title.** It links to the analysis repository, with `<owner>/<repo>` as its tooltip: document `data/flaky/links/repository`, `{url, color}`, `color` optional (`#rrggbb`, grey without it). Without the document, the drawing has no link. The page holds its own copy of the `<g>` of `board/pages/icon.svg`; the selftest compares them.
+
 **Repositories on a GitLab.** A fix record or a repo document gives its `host` (`gitlab.example.org`): the page links its repository, fork branch and merge request there. Without it, GitHub.
 
 **Writing the page, any board editor.** It follows the type's one-writer rule (text in the HTML, scripts fill only `data-draw` elements): read `artifact-type/reference/one-writer.md` with `describe_type` on the type before changing it. Never change the page in the store only: commit the change to `board/index.html`, then write it.
@@ -72,7 +74,7 @@ A record the file does not hold counts as `wip`. A new stage goes in `STAGE_STAT
 
 **The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS`, or part of one (`SITE_SPLITS`), goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
 
-**The tab icon.** `board/pages/icon.svg`, a shaking beaker that holds a snowflake, is the same shape in every analysis; the analysis chooses its colours in `flaky-scan/site.json`, `{"icon": {"light": "#rrggbb", "dark": "#rrggbb"}}` (the line's colour on a light and on a dark tab). Without the file, grey. The review pages show the same drawing (`REVIEW-ARTIFACT.md`, "Icon").
+**The tab icon.** `board/pages/icon.svg`, a shaking beaker that holds a snowflake, is the same shape in every analysis; the analysis chooses its colours in `flaky-scan/site.json`, `{"icon": {"light": "#rrggbb", "dark": "#rrggbb"}}` (the line's colour on a light and on a dark tab). Without the file, grey. The site shows it beside its title too, linked to the analysis repository. So do the board (section 2) and the review pages (`REVIEW-ARTIFACT.md`, "Icon").
 
 **Deploy.** The analysis holds the workflow, `.github/workflows/pages.yml`; its repository setting Pages > Source is "GitHub Actions". A method change to the page reaches the site with the method merge and its push. Reference copy:
 ```yaml

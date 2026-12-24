@@ -59,12 +59,15 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 The same on every page (user rule, 2026-12-24):
 - **Tab:** pass `icon: "beaker"` on every publish, whatever the test is about. claude.ai draws it from its own set, picks the
   tint, and ignores an icon the page declares.
-- **Header:** the drawing of the Candidates site, the `<g>` element of `board/pages/icon.svg` copied unchanged into
-  `<svg viewBox="0 0 32 32" aria-hidden="true" style="display:inline-block;margin:0 8px 0 0!important;width:28px;height:28px;vertical-align:middle;color:<colour>">`.
+- **Header:** the drawing of the Candidates site, linked to the analysis repository: the `<g>` element of
+  `board/pages/icon.svg` copied unchanged into
+  ```html
+  <a href="https://github.com/<owner>/<repo>/" title="<owner>/<repo>" aria-label="<owner>/<repo>" style="display:inline-block;margin:0 8px 0 0;vertical-align:middle;color:<colour>"><svg viewBox="0 0 32 32" aria-hidden="true" style="display:block;margin:0!important;width:28px;height:28px"><g …></g></svg></a>
+  ```
   It goes first inside the element that holds the page's id: beside it, it would push the id to the middle of the row.
-  With no id row: right before the `<h1>`, with `display:block;margin:0!important`. The size stays in `style`: a page's own
-  `svg` rule would stretch it. `<colour>`: a colour of the page's theme that reads on the header in light and dark;
-  `var(--ctl)` always does.
+  With no id row: right before the `<h1>`, the link with `display:block;width:28px;margin:0`. The size stays in `style`: a
+  page's own `svg` rule would stretch it. `<colour>`: a colour of the page's theme that reads on the header in light and
+  dark; `var(--ctl)` always does. Private analysis repository: the same without `href` and `title`.
 
 ## Language and theme controls
 The same block on every page, in the header's first row (after the page's id when that row has one, else before the

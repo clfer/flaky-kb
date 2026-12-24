@@ -8281,6 +8281,8 @@ def selftest_pages():
     c["the page links icon.svg and its policy lets it load"] = (
         f'<link rel="icon" type="image/svg+xml" href="icon.svg?v={BUILD_MARK}">' in real["index.html"]
         and "img-src 'self'" in real["index.html"])
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html"), encoding="utf-8") as f:
+        c["the board page draws icon.svg"] = real["icon.svg"][real["icon.svg"].find("<g "):real["icon.svg"].find("</svg>")].strip() in f.read()
     repo, cfg, env = REPO, dict(CFG), os.environ.pop("GITHUB_REPOSITORY", None)
     try:
         with tempfile.TemporaryDirectory() as fx:
