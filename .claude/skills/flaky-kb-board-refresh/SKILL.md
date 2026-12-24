@@ -83,6 +83,6 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
 9. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>`, `review page unread: <ids>` and `author draft: <ids>` if any, then from step 8 `closed: <ids>`, `left open: <id: entries>`, `failed after the merge: <id: entry, day>`, `to decide: <id (suggestion)>` and `to close: <ids (why)>` if any, then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
 
 ## Don't
-- Push, comment, review, approve or merge on GitHub.
+- Push, comment, review, approve or merge on an upstream repository or a fork.
 - Message other sessions or send push notifications.
 - Write on the board outside `data/flaky/fixes`, or create records (the repo drift check only reads).
