@@ -119,6 +119,8 @@
   }
   .rt-links { display: flex; flex-wrap: wrap; gap: 4px; }
   .rt-links a { text-decoration: none; }
+  .rt th.rt-cand, .rt td.rt-cand { text-align: center; }
+  .rt-cand .rt-links { justify-content: center; }
   .rt-links a:hover { text-decoration: underline; }
   /* The Fixes chip: one number per color of the Flaky tests tab. */
   .fx-n { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
@@ -143,7 +145,8 @@
     .rt tbody tr:first-child { border-top: 0; }
     .rt td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; }
     .rt td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--color-fg-muted); }
-    .rt td.n { text-align: start; }
+    .rt td.n, .rt td.rt-cand { text-align: start; }
+    .rt-cand .rt-links { justify-content: flex-start; }
     .rt td:empty { display: none; }
     .rt-more, .rt-sum { max-width: none; }
   }
@@ -583,8 +586,8 @@
 
   <section class="ff-tab ff-view" data-tab="repos" id="repos" hidden>
     <div class="ff-top" data-draw="triage"></div>
-    <p class="rg-lede">The repositories followed: the most fixes first, then the most pending candidates. Pending opens the Candidates site: a cause that failed at least twice has no fix record, or failures wait for a triage. Fixes opens the Flaky tests tab: <span class="fx-n" data-g="wip">in progress</span>, <span class="fx-n" data-g="ready">ready to open</span>, <span class="fx-n" data-g="open">open</span>, <span class="fx-n" data-g="me">waiting on you</span>, <span class="fx-n" data-g="merged">merged</span>.</p>
-    <div class="rt-wrap"><table class="rt" id="repo-followed" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th title="Last day the scan covers">Scan</th><th data-field="triaged_on">Triage</th><th data-field="analysed_on">Analysis</th><th>Candidates</th><th>Fixes</th><th></th></tr></thead><tbody data-draw="repo-followed"></tbody></table></div>
+    <p class="rg-lede">The repositories followed: the most fixes first, then the most pending candidates. Candidates counts the causes that failed at least twice and have no fix record, and the failures that wait for a triage; it opens the Candidates site. Fixes opens the Flaky tests tab: <span class="fx-n" data-g="wip">in progress</span>, <span class="fx-n" data-g="ready">ready to open</span>, <span class="fx-n" data-g="open">open</span>, <span class="fx-n" data-g="me">waiting on you</span>, <span class="fx-n" data-g="merged">merged</span>.</p>
+    <div class="rt-wrap"><table class="rt" id="repo-followed" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th title="Last day the scan covers">Scan</th><th data-field="triaged_on">Triage</th><th data-field="analysed_on">Analysis</th><th class="rt-cand">Candidates</th><th>Fixes</th><th></th></tr></thead><tbody data-draw="repo-followed"></tbody></table></div>
     <p class="ff-empty" id="repo-unsaved" hidden>That decision wasn't saved.</p>
     <div>
     <details class="rg" id="rg-tbd" data-g="tbd" open>
@@ -1086,8 +1089,9 @@
       const pipe = window.ffRepoPipe(r);
       for (const [c, v] of [[cScan, pipe && pipe.at], [cTri, r.triaged_on], [cAna, r.analysed_on]]) { c.className = 'rt-day'; c.textContent = window.ffDay(v) || '—'; }
       const pending = window.ffRepoPending(r);
+      cCand.className = 'rt-cand';
       if (pending === 'yes') {
-        const a = document.createElement(site ? 'a' : 'span'); a.className = 'ff-pill'; a.dataset.tone = 'info'; a.textContent = `Pending ${window.ffPending(r)}`;
+        const a = document.createElement(site ? 'a' : 'span'); a.className = 'ff-pill'; a.dataset.tone = 'info'; a.textContent = window.ffPending(r);
         if (site) { a.href = site.split('#')[0] + '#repo=' + encodeURIComponent(r.repo); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
         a.setAttribute('aria-label', `${window.ffPending(r)} pending candidates of ${r.repo}`);
         const box = document.createElement('div'); box.className = 'rt-links'; box.append(a); cCand.append(box);

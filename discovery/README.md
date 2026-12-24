@@ -17,8 +17,8 @@ write to it.
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors plus the repos the analysis already
   works on. The Repos tab links the Candidates site to the Flaky tests tab: one table of the followed repos (`tracked`, `partial`,
-  and `scan` once scanned, the only one with a label: To set up) with the days of the last scan, triage and full analysis, Pending (`pipe.pending`
-  above 0) and the Fixes chip (in progress / ready to open / open / waiting on the user / merged), the most fixes first, then the most pending candidates, then by name; then one collapsible list per status for the others, sorted by stars: tbd (open,
+  and `scan` once scanned, the only one with a label: To set up) with the days of the last scan, triage and full analysis, the number of pending
+  candidates (`pipe.pending`) and the Fixes chip (in progress / ready to open / open / waiting on the user / merged), the most fixes first, then the most pending candidates, then by name; then one collapsible list per status for the others, sorted by stars: tbd (open,
   shown only when not empty), to scan (open: `scan` with no `pipe` yet), to check, checked: no, not scannable, not interested. Rows stack as cards on a phone.
 - The analysis records its pool snapshot (date, counts, extra repos) in its own `discovery/RESULTS.md`, not in this file
   (section 6).

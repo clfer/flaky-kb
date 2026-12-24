@@ -262,7 +262,7 @@ python3 flaky-scan/flaky_scan.py pipe --all   # under a minute for 17 directorie
 ```
 | field | value | written by |
 |---|---|---|
-| `pipe` | this repository's line, without `repo` and `dirs`. `at` is the Scan column; `pending` above 0 shows as Pending: causes with no board record that failed twice or more, entries to triage, failures back after a fix | each of the three, and the board refresh |
+| `pipe` | this repository's line, without `repo` and `dirs`. `at` is the Scan column; `pending` is the number of the Candidates column: causes with no board record that failed twice or more, entries to triage, failures back after a fix | each of the three, and the board refresh |
 | `triaged_on` | the day of the triage, `YYYY-MM-DD` | a triage of the open entries only; a scan alone does not move it |
 | `analysed_on` | the day of the full analysis: every open entry read, none left open, reported in `<dir>/ANALYSIS-<day>.md` | a full analysis only |
 | `summary` | one plain sentence, 140 characters at most: which causes are known, what is left. No run id, and no state of a fix or pull request: the Fixes column shows it, and the sentence would lie at the next merge | whoever changes `detail` |
