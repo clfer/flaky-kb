@@ -3422,18 +3422,18 @@ def claim(args):
     """(exit code, line). The commit is built on the main just fetched, with a temporary index and a temporary copy of
     the state directory, and pushed by its sha. So the checkout's branch, files, index and unpushed commits play no
     part, and a rejected push leaves nothing behind: the next attempt checks and commits again on the new main."""
-    if not BOARD_ID.match(args.board):
+    if not BOARD_ID.fullmatch(args.board):
         sys.exit(f"claim --board {args.board!r}: a board record id looks like fix-12, ux-03 or fix-02-sqlcommon")
 
     def git(*a, **kw):
         r = claim_git(top, *a, **kw)
         if r.returncode:
-            sys.exit(f"claim: nothing claimed, git {a[0]} failed: {r.stderr.strip()}")
+            sys.exit(f"claim: {'not known if claimed, run it again with the same id' if tried else 'nothing claimed'}, "
+                     f"git {a[0]} failed: {r.stderr.strip()}")  # `tried`: a push whose answer was lost may have landed
         return r.stdout.strip()
-    top = args.dir
+    top, tried, refused = args.dir, None, ""
     prefix = git("rev-parse", "--show-prefix").rstrip("/")
     top = git("rev-parse", "--show-toplevel")
-    tried, refused = None, ""
     for _ in range(CLAIM_ATTEMPTS):
         # No tracking ref is written: sessions that fetch at the same time in one clone would fail on its lock.
         base = git("ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0]
@@ -3456,7 +3456,7 @@ def claim(args):
         if push.returncode == 0:
             return 0, f"claimed: {what} is {args.board}" + claim_take(top, commit)
         tried, refused = base, push.stderr.strip()
-    sys.exit(f"claim: nothing claimed, main moved during {CLAIM_ATTEMPTS} attempts: run it again")
+    sys.exit(f"claim: main moved during each of {CLAIM_ATTEMPTS} attempts: run it again with the same id")
 
 
 def claim_git(cwd, *a, env=None):
@@ -3467,56 +3467,81 @@ def claim_git(cwd, *a, env=None):
 
 def claim_record(args, top, rev, prefix, tmp):
     """(record already held or "", cause or entry, file name, copy of the state directory): the state directory of
-    commit `rev` copied under `tmp`, with the claim written in the copy when no record is held."""
+    commit `rev` copied under `tmp`, with the claim written in the copy when no record is held. The directories that
+    share its decisions (inherit_decisions_from, either way) are read too: the site shows their copies as one."""
     import contextlib
     import io
+    parent, name = os.path.split(prefix)
 
-    def copy(path, names):
-        dest = os.path.join(tmp, "scan", os.path.basename(path))
-        os.makedirs(dest)
+    def copy(name, names=("scan.json", "manual.json", "causes.json")):
+        ns = argparse.Namespace(dir=os.path.join(tmp, "scan", name), repo=None)
+        os.makedirs(ns.dir)
         for n in names:
-            data = git_show(top, rev, f"{path}/{n}")
+            data = git_show(top, rev, f"{parent}/{name}/{n}")
             if data is not None:
-                with open(os.path.join(dest, n), "wb") as f:
+                with open(p(ns, n), "wb") as f:
                     f.write(data)
-        return dest
+        return ns
+
+    def backlog_of(ns):
+        load_repo_config(ns)
+        ensure_out(ns)
+        return jload(outp(ns, "backlog.json"), {})
+
+    def other(boards):  # a record that is not the one asked for
+        return next((b for b in boards if b not in (None, "", args.board)), "")
     entry = "#" in args.what  # an entry id is `key#sig`; a cause slug has no `#`
-    state = copy(prefix, REPORT_INPUTS if entry else ("scan.json", "manual.json", "causes.json"))
-    ns = argparse.Namespace(dir=state, repo=None, match=None, slug=args.what, board=args.board, **dict.fromkeys(
-        ("status", "owner", "override", "notes", "append_notes", "cause", "fixed_by", "merged_at", "fix_commit",
-         "all_sigs", "title", "mechanism", "fix_idea", "ticket", "evidence")))
+    inputs = [REPORT_INPUTS] if entry else []
+    ns = copy(name, *inputs)
+    vars(ns).update(dict.fromkeys(("status", "owner", "override", "notes", "append_notes", "cause", "fixed_by", "merged_at",
+                                   "fix_commit", "all_sigs", "title", "mechanism", "fix_idea", "ticket", "evidence")),
+                    slug=args.what, board=args.board)
     if not os.path.exists(p(ns, "scan.json")):
         sys.exit(f"claim: nothing claimed, {prefix} is not a scan directory on origin's main")
-    sib = sibling_dir(ns)
-    if sib:
-        copy(os.path.join(os.path.dirname(prefix), os.path.basename(sib)), ("manual.json", "causes.json"))
-    causes = load_causes(ns)
+    sib = os.path.basename(sibling_dir(ns) or "")
+    sib_ns = copy(sib, *inputs) if sib else None
+    listed = claim_git(top, "grep", "-l", "inherit_decisions_from", rev, "--", f"{parent}/*/scan.json").stdout.split()
+    heirs = [h for h in (copy(d) for d in sorted(os.path.basename(os.path.dirname(x)) for x in listed
+                                               if os.path.dirname(os.path.dirname(x.partition(":")[2])) == parent)
+                         if d not in (name, sib)) if os.path.basename(sibling_dir(h) or "") == name]
+    causes, kin = load_causes(ns), [k for k in (ns, sib_ns, *heirs) if k]
     with contextlib.redirect_stderr(io.StringIO()):
         if not entry:
             if args.what not in (jload(p(ns, "causes.json"), {}) or {}):
                 sys.exit(f"claim: nothing claimed, {prefix}/causes.json on origin's main has no cause {args.what}"
-                         + (f": it is in {os.path.basename(sib)}, claim it there" if args.what in causes else ""))
-            manual = jload(p(ns, "manual.json"), {}) or {}
-            held = causes[args.what].get("board") or next(  # or a member claimed on its own before it joined the cause
-                (m["board"] for _, m in sorted(manual.items()) if m.get("cause") == args.what and m.get("board")
-                 not in (None, "", args.board) and m.get("status", "new") in OPEN_STATUSES), "")
+                         + (f": it is in {sib}, claim it there" if args.what in causes else ""))
+            held = causes[args.what].get("board") or other(
+                [(load_causes(k).get(args.what) or {}).get("board") for k in kin]
+                # a member claimed on its own before it joined the cause
+                + [m.get("board") for k in kin for _, m in sorted((jload(p(k, "manual.json"), {}) or {}).items())
+                   if m.get("cause") == args.what and m.get("status", "new") in OPEN_STATUSES])
             if not held:
                 cmd_cause(ns)
-            return held, args.what, "causes.json", state
-        load_repo_config(ns)
-        ensure_out(ns)
-        backlog = jload(outp(ns, "backlog.json"), {})
-        hits = [args.what] if args.what in backlog else [k for k in sorted(backlog) if re.search(args.what, k)]
+            return held, args.what, "causes.json", ns.dir
+        backlog = backlog_of(ns)
+        try:
+            hits = [args.what] if args.what in backlog else [k for k in sorted(backlog) if re.search(args.what, k)]
+        except re.error as ex:
+            sys.exit(f"claim: nothing claimed, {args.what!r} is no entry id and no regex: {ex}")
         if len(hits) != 1:
             sys.exit(f"claim: nothing claimed, {args.what!r} must select one entry, got {len(hits)}: {hits[:5]}")
-        e = backlog[hits[0]]
-        held = effective_board(e, causes)
+        eid = hits[0]
+        copies = [(name, backlog[eid], causes)]
+        for h in heirs:  # the decision an heir took itself on this entry
+            m = (jload(p(h, "manual.json"), {}) or {}).get(eid) or {}
+            if m.get("status", "new") in OPEN_STATUSES:
+                copies.append((os.path.basename(h.dir), m, load_causes(h)))
+        held = effective_board(backlog[eid], causes) or other([effective_board(m, cs) for _, m, cs in copies])
         if not held:
-            if e.get("cause") in causes:
-                sys.exit(f"claim: nothing claimed, {hits[0]} belongs to cause {e['cause']}: claim the cause")
-            ns.match = "^" + re.escape(hits[0]) + "$"
+            for d, m, cs in copies:
+                if m.get("cause") in cs:
+                    sys.exit(f"claim: nothing claimed, {eid} belongs to cause {m['cause']} ({d}): claim the cause")
+            if sib and eid in backlog_of(sib_ns):  # its copy is the one the site shows
+                sys.exit(f"claim: nothing claimed, {eid} is in {sib} too: claim it there")
+            load_repo_config(ns)
+            ns.match = "^" + re.escape(eid) + "$"
             cmd_annotate(ns)
-        return held, hits[0], "manual.json", state
+        return held, eid, "manual.json", ns.dir
 
 
 def claim_take(top, commit):
@@ -3529,9 +3554,10 @@ def claim_take(top, commit):
     if git("symbolic-ref", "-q", "HEAD").returncode:
         why = "detached HEAD"
     elif git("merge-base", "--is-ancestor", commit, "HEAD").returncode:
-        if (git("merge-base", "--is-ancestor", "HEAD", commit).returncode
-                and git("merge-tree", "--write-tree", "HEAD", commit).returncode):
-            why = "it conflicts with this branch"
+        clash = (git("merge-base", "--is-ancestor", "HEAD", commit).returncode
+                 and git("merge-tree", "--write-tree", "HEAD", commit).returncode)
+        if clash:
+            why = "it conflicts with this branch" if clash == 1 else "git merge-tree cannot tell if it conflicts (git < 2.38?)"
         else:
             r = git("merge", "-q", "--ff", "--no-edit", "--no-autostash", "--no-gpg-sign",
                     "-m", "Merge remote-tracking branch 'origin/main'", commit)
@@ -7781,19 +7807,22 @@ def selftest_claim():
             jdump(os.path.join(one, "scan.json"), {"repo": "o/r"})
             jdump(os.path.join(two, "scan.json"), {"repo": "o/r", "inherit_decisions_from": "one"})
             jdump(os.path.join(one, "causes.json"), {s: {"title": "T", "mechanism": "M", "evidence": [], "board": ""}
-                                                      for s in ("c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9")})
+                                                      for s in ("c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10")})
+            jdump(os.path.join(two, "causes.json"), {"c10": {"title": "T", "mechanism": "M", "board": "fix-42"}})
             rows = [{"run_id": i, "job_id": i, "job": "Unit", "branch": "main", "workflow": "u.yml", "event": "push", "sha": f"s{i}",
                      "date": "2026-11-11", "key": k, "kind": "test", "section": "failure", "excerpt": "Idle timeout reached",
                      "component": None, "sig": sig_of("test", "Idle timeout reached")}
-                    for i, k in enumerate(("N\\A::t", "N\\B::t", "N\\C::t", "N\\D::t"), 1)]
+                    for i, k in enumerate(("N\\A::t", "N\\B::t", "N\\C::t", "N\\D::t", "N\\E::t", "N\\F::t", "N\\G::t"), 1)]
             eid = {r["key"][2]: f"{r['key']}#{r['sig']}" for r in rows}
-            for d in (one, two):
+            for d, rs in ((one, rows[:6]), (two, rows)):  # G is in two only
                 write(d, "runs.jsonl", "".join(json.dumps({k: r[k] for k in ("run_id", "branch", "workflow", "event", "sha", "date")}
                                                           | {"conclusion": "failure", "failed_job_ids": [r["job_id"]],
-                                                             "parsed_job_ids": [r["job_id"]]}) + "\n" for r in rows))
-                write_failures(argparse.Namespace(dir=d), rows)
+                                                             "parsed_job_ids": [r["job_id"]]}) + "\n" for r in rs))
+                write_failures(argparse.Namespace(dir=d), rs)
             jdump(os.path.join(one, "manual.json"), {eid["C"]: {"status": "triaged", "cause": "c1"},
-                                                     eid["D"]: {"status": "triaged", "cause": "c8", "board": "fix-40"}})
+                                                     eid["D"]: {"status": "triaged", "cause": "c8", "board": "fix-40"},
+                                                     eid["F"]: {"status": "triaged", "cause": "c9"}})
+            jdump(os.path.join(two, "manual.json"), {eid["E"]: {"board": "fix-41"}})
             write(b, "note.txt", "1\n")
             write(b, ".gitignore", "out/\n")
             git(b, "add", "-A")
@@ -7822,13 +7851,19 @@ def selftest_claim():
                                                                        (eid["A"], "fix-2"))]
             c["already taken: a cause whose open member has a record"] = run("c8", "fix-9") == (
                 CLAIM_TAKEN, "already taken: c8 is fix-40")
+            c["already taken in the directory that inherits: a cause, an entry"] = [run("c10", "fix-9"), run("E::t#", "fix-9")] == [
+                (CLAIM_TAKEN, "already taken: c10 is fix-42"), (CLAIM_TAKEN, f"already taken: {eid['E']} is fix-41")]
             c["the same id again"] = [run(*x)[0] for x in (("c1", "fix-1"), (eid["A"], "fix-2"))] == [0, 0]
-            c["refused: unknown, ambiguous, the sibling's cause, a record another cause holds, a bad id"] = [
-                (r[0], w in r[1]) for r, w in ((run("nope", "fix-9"), "no cause nope"), (run("::t#", "fix-9"), "got 4"),
+            c["refused: unknown, ambiguous, no regex, a member, the sibling's cause or entry, a record in use, a bad id"] = [
+                (r[0], w in r[1]) for r, w in ((run("nope", "fix-9"), "no cause nope"), (run("::t#", "fix-9"), "got 6"),
+                                               (run("[#", "fix-9"), "no regex"), (run("F::t#", "fix-9"), "belongs to cause c9 (one)"),
+                                               (run("B::t#", "fix-9", a, "two"), "claim it there"),
                                                (run("c2", "fix-9", a, "two"), "claim it there"),
-                                               (run("c2", "fix-1"), "held by cause c1"), (run("c2", "12"), "looks like"))] == [(1, True)] * 5
+                                               (run("c2", "fix-1"), "held by cause c1"), (run("c2", "fix-9\n"), "looks like"))] == [(1, True)] * 8
             c["none of these wrote anything"] = (git(b, "ls-remote", "origin", "main").split()[0], git(a, "rev-parse", "HEAD")) == (tip, tip)
 
+            c["an entry only the inheriting directory has"] = run("G::t#", "fix-12", a, "two")[0] == 0 and published(
+                "manual.json", "two")[eid["G"]] == {"board": "fix-12"}
             compete("echo 2 > note2.txt && git add note2.txt")
             c["push rejected by an unrelated commit: claimed on top of it"] = run("c2", "fix-3")[0] == 0 and (
                 published("causes.json")["c2"]["board"], git(a, "log", "-2", "--format=%s", "origin/main").split("\n")) == (
@@ -7843,6 +7878,29 @@ def selftest_claim():
             compete(edit.format("causes", "c4", "fix-6"))
             c["push rejected by a claim of another cause: both kept"] = run("c5", "fix-7")[0] == 0 and [
                 published("causes.json")[s]["board"] for s in ("c4", "c5")] == ["fix-6", "fix-7"]
+            real, state = claim_git, {"push": 0, "lost": False}
+
+            def fake(cwd, *g, **kw):  # a push that lands before git reads main, then one whose answer is lost
+                if g[0] == "push" and not state["lost"]:
+                    state["push"] += 1
+                    if state["push"] == 1:
+                        git(b, "pull", "-q", "--no-rebase", "origin", "main")
+                        git(b, "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "between")
+                        git(b, "push", "-q", "origin", "main")
+                    else:
+                        state["lost"] = real(cwd, *g, **kw).returncode == 0
+                        return subprocess.CompletedProcess(g, 128, "", "lost")
+                if g[0] == "ls-remote" and state["lost"]:
+                    return subprocess.CompletedProcess(g, 128, "", "no network")
+                return real(cwd, *g, **kw)
+            globals()["claim_git"] = fake
+            try:
+                r = run("B::t#", "fix-10")
+            finally:
+                globals()["claim_git"] = real
+            c["a push between the read of main and ours is kept; a lost answer is not called unclaimed"] = (
+                state["push"], r[0], "not known if claimed" in r[1], git(os.path.join(fx, "o.git"), "log", "-2", "--format=%s", "main")) == (
+                2, 1, True, f"[A] one: fix-10 claims {eid['B']}\nbetween")
             compete("date +%N >> note2.txt", once=False)
             r = run("c6", "fix-8")
             c["attempts are bounded"] = r[0] == 1 and f"{CLAIM_ATTEMPTS} attempts" in r[1] and not published("causes.json")["c6"]["board"]
@@ -7870,9 +7928,10 @@ def selftest_claim():
             git(a, "add", "mine.txt")
             git(a, "-c", "commit.gpgsign=false", "commit", "-qm", "mine")
             c["a worktree branch: main merged into it, its own commit not published"] = (
-                run(eid["B"], "fix-10") == (0, f"claimed: {eid['B']} is fix-10")
+                run(eid["B"], "fix-10") == (0, f"claimed: {eid['B']} is fix-10 (already on main)")
                 and git(a, "log", "--format=%s", "origin/main..HEAD").split("\n") == ["Merge remote-tracking branch 'origin/main'", "mine"])
             git(a, "config", "--unset", "user.email")
+            os.environ["EMAIL"] = "guessed@example.org"
             r = run("c9", "fix-11")
             c["no commit identity: refused"] = r[0] == 1 and "commit-tree failed" in r[1] and not published("causes.json")["c9"]["board"]
     finally:
