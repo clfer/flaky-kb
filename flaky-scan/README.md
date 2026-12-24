@@ -16,6 +16,7 @@ annotate             ──► manual.json + out/backlog.json    status / owner 
 cause                ──► causes.json                   create or edit a cause: title, mechanism, evidence, fix idea, board record
 claim                ──► origin's main                 at Pick: the board record of a cause or entry, committed and pushed ("Claiming" below)
 backfill --repo      ──► manual.json + out/ fixed_by         from "fixed by #NNNN" notes (merge commit found with git log)
+close                ──► origin's main                 after the merge: a fix's entries `fixed` in every directory, with its fix-log row ("Closing" below; no --dir)
 seen                 ──► stdout                        run already classified? error already seen? already fixed?
 extract [--refresh]  ──► extracts/<job>.txt            the failure output of each cached job log and its surroundings (committable)
 rebuild-check        ──► stdout                        is out/backlog.json what the committed inputs alone give?
@@ -366,6 +367,29 @@ Prints one line. The board is private and out of its reach: reserve the number t
 The commit (`[A] <dir>: <id> claims <what>`, unsigned, the identity of git's config or environment, one file) is built on the `main` just fetched from `origin`, not in the checkout. So it works from any branch, publishes no other commit, and touches no uncommitted file; a cause that is not on `main` yet has to be pushed first. A rejected push starts again from the new `main`, check included, 5 attempts at most. Then the checkout's branch is fast-forwarded to `main`; when it cannot be (commits of its own, a file being edited) the line says `checkout not updated` and why, the checkout is left as it is, and the claim holds: `git pull --no-rebase origin main` when you need it there. `out/` is not rebuilt.
 
 A reopened entry (fixed, failing again) keeps its old record, so `claim` answers `already taken`: release that record first (`cause <slug> --board ''` or `annotate '<id>' --board ''`, committed and pushed).
+
+## Closing
+```bash
+python3 flaky-scan/flaky_scan.py close --list fix-10 fix-12 ux-08          # which of these final records are not closed
+python3 flaky-scan/flaky_scan.py close fix-12 --log-file targets/symfony/FIXES.md --log '| fix-12 | … |'
+```
+`/flaky-kb-board-refresh` runs it (step 8 of the skill). It sets `status: fixed` and `fixed_by` on the entries of a merged fix, in every state directory, commits and pushes as `claim` does ("Claiming"), all files in one commit. Closing twice changes nothing.
+
+- **Entries:** those of status `fix-proposed` (the fixer set it on what the fix covers) whose own `board` is the record, or that have none and whose cause holds the record.
+- **The merge** is read with `gh`: the pull request of `pull-requests.json`, or `--pr` (a rejected fix that another one replaced). When `gh` cannot read it: `--fixed-by`, `--merged-at`, `--fix-commit`, as for `annotate`; on a GitLab `--fixed-by` is the issue's number and is required.
+- **The fix-log row** is placed by id, highest first; a record that has one keeps it. A file that does not exist is created with the text of `--log`.
+
+| line printed | what to do |
+|---|---|
+| `left open, <status>` | an entry of the record the fixer did not mark. If its notes say this fix covers it, `--also '<regex>'`; else leave it |
+| `left open, <id> or <id>?` | the fix has several pull requests and the entry only names the cause: `--also` with the record whose pull request fixed it, with both, one after the other, when it needed both |
+| `left open, <dir> scans <repo>` | the merge commit is of another repository: `annotate` by hand |
+| `failed after the merge` | a branch the fix does not reach, or a fix that did not hold: tell the user |
+| `no fix-log row` | give `--log-file` and `--log` |
+
+`--also` takes any entry of the record or of the fix's other records, whatever its status, and refuses one that failed after the merge day on a branch in scope (a false alarm, a run started from an older commit: `annotate` by hand). `--with <id>` names the fix's other records when the repository does not yet.
+
+An entry set to `wontfix` keeps its record, so the site still shows it with the fix records. A new failure on a commit that has the fix makes the entry `regressed` at the next `classify --repo <clone>`, not without a clone.
 
 ## Candidates files
 `groups.json` holds the cards (`cause_groups`): one per board record (id: the cause slug that holds it, else the record id), one per cause with no record, and one per CI cause, with `board`, `group` (`board`, `analyzed`, or `ci` and the CI card's state), `type` (`flaky`, `state-leak` when a member has that class, or `ci`), `title`, `mechanism`, `evidence`, `fix_idea`, `ticket`, `members` (entry ids), `entries`, `failures` (summed), `last_seen`, `branches` and `prompt` (the fixer start prompt from `fixer-prompt.md`, filled for a cause with no board record that is not a CI card; empty otherwise); a CI card adds the cause's `actionable`, `actionable_by`, `actionable_why` and `actionable_on`. Members are the records of the `board`, `analyzed` and `ci` groups only: a fixed or regressed entry leaves its card, and a card with no member is not written. Order: CI cards in state `torule` or `repeat` before the other CI cards, then failures, then last failure (`sort_cards`; the site sorts the same way). The merge recomputes a merged CI card's state from its merged `last_seen`.

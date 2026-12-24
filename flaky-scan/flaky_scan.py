@@ -21,6 +21,7 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   candidates   out/backlog.json -> out/candidates/*.md + README.md (one brief per open flaky candidate)
   annotate     manual fields -> manual.json (+ out/backlog.json)
   claim        board record of a cause or entry -> causes.json / manual.json of origin's main, committed and pushed
+  close        entries of a merged fix -> fixed in every manual.json of origin's main, with its fix-log row
   seen         "run already classified? / error already seen? / already fixed?" lookups
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
@@ -3405,9 +3406,9 @@ def cmd_cause(args):
           f"{' (actionable ' + causes[args.slug]['actionable'] + ')' if causes[args.slug]['actionable'] else ''}", file=sys.stderr)
 
 
-# ---------------------------------------------------------------- claim
+# ---------------------------------------------------------------- claim / close
 CLAIM_TAKEN = 3  # exit code of `claim`: another board record holds the cause or entry (0 claimed, 1 error, 2 usage)
-CLAIM_ATTEMPTS = 5
+PUSH_ATTEMPTS = 5
 
 
 def cmd_claim(args):
@@ -3419,44 +3420,76 @@ def cmd_claim(args):
 
 
 def claim(args):
-    """(exit code, line). The commit is built on the main just fetched, with a temporary index and a temporary copy of
-    the state directory, and pushed by its sha. So the checkout's branch, files, index and unpushed commits play no
-    part, and a rejected push leaves nothing behind: the next attempt checks and commits again on the new main."""
+    """(exit code, line) of cmd_claim."""
     if not BOARD_ID.fullmatch(args.board):
         sys.exit(f"claim --board {args.board!r}: a board record id looks like fix-12, ux-03 or fix-02-sqlcommon")
 
+    def build(top, base, prefix, tmp):
+        held, what, name, state = claim_record(args, top, base, prefix, tmp)
+        if held and held != args.board:
+            return CLAIM_TAKEN, f"already taken: {what} is {held}", {}, ""
+        if held:
+            return 0, f"claimed: {what} is {held} (already on main)", {}, ""
+        return (0, f"claimed: {what} is {args.board}", {f"{prefix}/{name}": os.path.join(state, name)},
+                f"[A] {os.path.basename(prefix)}: {args.board} claims {what}")
+    return commit_on_main(args.dir, "claim", "claimed", build)
+
+
+def commit_on_main(cwd, cmd, done, build):
+    """(exit code, line). Commit files on origin's main and push them. `build(top, base, prefix, tmp)`, with `prefix` the path
+    of `cwd` in the repository, reads commit `base` and returns (exit code, line, {path in the repository: file to
+    commit there}, message); a code other than 0, or no file: nothing to commit. The commit is built on the main just
+    fetched, with a temporary index, and pushed by its sha. So the checkout's branch, files, index and unpushed commits
+    play no part, and a rejected push leaves nothing behind: the next attempt reads and commits again on the new main."""
     def git(*a, **kw):
         r = claim_git(top, *a, **kw)
         if r.returncode:
-            sys.exit(f"claim: {'not known if claimed, run it again with the same id' if tried else 'nothing claimed'}, "
+            sys.exit(f"{cmd}: {f'not known if {done}, run it again with the same id' if tried else f'nothing {done}'}, "
                      f"git {a[0]} failed: {' '.join(r.stderr.split())}")  # `tried`: a push whose answer was lost may have landed
         return r.stdout.strip()
-    top, tried, refused = args.dir, None, ""
+    top, tried, refused = cwd, None, ""
     prefix = git("rev-parse", "--show-prefix").rstrip("/")
     top = git("rev-parse", "--show-toplevel")
-    for _ in range(CLAIM_ATTEMPTS):
-        # No tracking ref is written: sessions that fetch at the same time in one clone would fail on its lock.
-        base = git("ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0]
+    for _ in range(PUSH_ATTEMPTS):
+        base = fetch_main(git)
         if base == tried:  # not a race: a hook, a permission, the network
-            sys.exit(f"claim: nothing claimed, push refused: {refused}")
-        git("fetch", "-q", "--refmap=", "--no-tags", "--no-write-fetch-head", "origin", "refs/heads/main")
+            sys.exit(f"{cmd}: nothing {done}, push refused: {refused}")
         with tempfile.TemporaryDirectory() as tmp:
-            held, what, name, state = claim_record(args, top, base, prefix, tmp)
-            if held and held != args.board:
-                return CLAIM_TAKEN, f"already taken: {what} is {held}"
-            if held:
-                return 0, f"claimed: {what} is {held} (already on main)" + claim_take(top, base)
+            code, line, files, message = build(top, base, prefix, tmp)
+            if code or not files:
+                return code, line if code else line + claim_take(top, base)
             env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
             git("read-tree", base, env=env)
-            blob = git("hash-object", "-w", "--no-filters", os.path.join(state, name))
-            git("update-index", "--add", "--cacheinfo", f"100644,{blob},{prefix}/{name}", env=env)
-            commit = git("commit-tree", "--no-gpg-sign", "-p", base, "-m",
-                         f"[A] {os.path.basename(prefix)}: {args.board} claims {what}", git("write-tree", env=env))
+            for path, src in sorted(files.items()):
+                blob = git("hash-object", "-w", "--no-filters", src)
+                git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
+            commit = git("commit-tree", "--no-gpg-sign", "-p", base, "-m", message, git("write-tree", env=env))
         push = claim_git(top, "push", "-q", "--no-follow-tags", "origin", f"{commit}:refs/heads/main")
         if push.returncode == 0:
-            return 0, f"claimed: {what} is {args.board}" + claim_take(top, commit)
+            return 0, line + claim_take(top, commit)
         tried, refused = base, " ".join(push.stderr.split())
-    sys.exit(f"claim: main moved during each of {CLAIM_ATTEMPTS} attempts: run it again with the same id")
+    sys.exit(f"{cmd}: main moved during each of {PUSH_ATTEMPTS} attempts: run it again with the same id")
+
+
+def fetch_main(git):
+    """The sha of origin's main, fetched. No tracking ref is written: sessions that fetch at the same time in one clone
+    would fail on its lock."""
+    base = git("ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0]
+    git("fetch", "-q", "--refmap=", "--no-tags", "--no-write-fetch-head", "origin", "refs/heads/main")
+    return base
+
+
+def files_of(top, rev, cmd):
+    """(paths of commit `rev`, a function that reads one of them, None for a path it does not have)."""
+    listing = claim_git(top, "ls-tree", "-r", "-z", "--name-only", rev)
+    tracked = set(listing.stdout.split("\0"))
+
+    def read(path):  # a file that main has but git cannot read must not pass for a missing one: it would be emptied
+        data = git_show(top, rev, path) if path in tracked else None
+        if listing.returncode or (data is None and path in tracked):
+            sys.exit(f"{cmd}: cannot read {path} of origin's main: run it again with the same id")
+        return data
+    return tracked, read
 
 
 def claim_git(cwd, *a, env=None):
@@ -3473,14 +3506,7 @@ def claim_record(args, top, rev, prefix, tmp):
     import contextlib
     import io
     parent, name = os.path.split(prefix)
-    listing = claim_git(top, "ls-tree", "-r", "-z", "--name-only", rev, "--", f"{parent}/")
-    tracked = set(listing.stdout.split("\0"))
-
-    def read(path):  # a file that main has but git cannot read must not pass for a missing one: it would be emptied
-        data = git_show(top, rev, path) if path in tracked else None
-        if listing.returncode or (data is None and path in tracked):
-            sys.exit(f"claim: cannot read {path} of origin's main: run it again with the same id")
-        return data
+    tracked, read = files_of(top, rev, "claim")
 
     def copy(name, names=("scan.json", "manual.json", "causes.json")):
         ns = argparse.Namespace(dir=os.path.join(tmp, "scan", name), repo=None)
@@ -3555,7 +3581,7 @@ def claim_record(args, top, rev, prefix, tmp):
 
 
 def claim_take(top, commit):
-    """Fast-forward the checkout's branch to main, which now holds the claim. "" when done, else why not: the claim is
+    """Fast-forward the checkout's branch to main, which now holds the commit. "" when done, else why not: it is
     published all the same. Never a real merge: when another git process holds the index lock, git leaves one half
     done (MERGE_HEAD with the old files), and the next commit of any session there would undo main's changes."""
     def git(*a):
@@ -3571,6 +3597,247 @@ def claim_take(top, commit):
             # first paragraph only: for a held lock, the next one tells the reader to delete it
             why = " ".join(r.stderr.split("\n\n")[0].split()) or "git merge failed" if r.returncode else ""
     return f"; checkout not updated: {why}" if why else ""
+
+
+LOG_ROW = re.compile(r"^\| *([a-z]+-\d+(?:-[a-z0-9]+)*) *\|", re.M)  # a fix-log line: a table row that starts with a board id
+
+
+def record_num(i):
+    """fix-47 for fix-47 and fix-47-82: the records of one fix, one per pull request."""
+    return re.match(r"[a-z]+-\d+", i).group(0)
+
+
+def cmd_close(args, here=None):
+    """Mark the entries of merged fixes `fixed` on origin's main, with their pull request and merge commit, or list the
+    records not closed. Prints one line, then one per entry that needs a look."""
+    line, notes = close(args, here or os.path.dirname(os.path.abspath(__file__)))
+    print("\n".join([line, *notes]))
+
+
+def close(args, here):
+    """(line, further lines) of cmd_close. Entries: those of status fix-proposed, which the fixer set on what its fix
+    covers, held by the record (their own `board`, else their cause's). When the fix has other records, one per pull
+    request, an entry held through its cause alone is only named: nothing says which of them fixed it."""
+    bad = [i for i in args.ids + (args.others or []) if not BOARD_ID.fullmatch(i)]
+    if bad:
+        sys.exit(f"close: {bad[0]!r} is no board record id, e.g. fix-12, ux-03 or fix-02-sqlcommon")
+    one = [o for o in ("pr", "also", "log", "log_file", "fixed_by", "merged_at", "fix_commit") if getattr(args, o)]
+    if one and (len(args.ids) > 1 or args.list):
+        sys.exit(f"close: --{one[0].replace('_', '-')} goes with one id, without --list")
+    if bool(args.log) != bool(args.log_file):
+        sys.exit("close: --log and --log-file go together")
+    if (args.merged_at or args.fix_commit) and not args.fixed_by or args.fixed_by and not args.merged_at:
+        sys.exit("close: --fixed-by, --merged-at and --fix-commit go together (--fix-commit may be absent)")
+    if args.merged_at and not re.match(r"\d{4}-\d\d-\d\d(T|$)", args.merged_at):
+        sys.exit(f"close: --merged-at {args.merged_at!r} is not an ISO 8601 date")
+    wrong = [x for x in args.fix_commit or [] if not re.fullmatch(r"[^=]+=[0-9a-f]{7,40}", x)]
+    if wrong:
+        sys.exit(f"close: --fix-commit {wrong[0]!r} is not BRANCH=SHA")
+    if args.log_file and (os.path.isabs(args.log_file) or ".." in args.log_file.split("/") or not args.log_file.endswith(".md")):
+        sys.exit("close: --log-file is a Markdown file, by its path from the repository's root")
+    if args.log and args.ids[0] not in LOG_ROW.findall(args.log):
+        sys.exit(f"close: --log has no table row that starts with | {args.ids[0]} |")
+    hits = private_texts(args.log or "")
+    if hits:
+        sys.exit(f"close: private text in --log: {hits[0][1]}")
+    try:
+        also = re.compile(args.also) if args.also else None
+    except re.error as ex:
+        sys.exit(f"close: --also {args.also!r} is no regex: {ex}")
+    notes, merges = [], {}
+
+    def build(top, base, prefix, tmp):
+        tracked, read = files_of(top, base, "close")
+        states = close_states(tracked, read, prefix)
+        prs = json.loads(read(f"{prefix}/pull-requests.json") or "{}")
+        rows = claim_git(top, "grep", "-hE", r"^\| *[a-z]+-[0-9]", base, "--", "*.md")
+        if rows.returncode > 1:
+            sys.exit(f"close: nothing closed, git grep failed: {' '.join(rows.stderr.split())}")
+        logged = set(LOG_ROW.findall(rows.stdout))
+        known = {r for st in states.values() for _, r, _ in st["held"].values()} | {
+            c.get("board") for st in states.values() for c in st["causes"].values()} | set(prs) | logged | set(
+            args.ids) | set(args.others or [])
+        notes.clear()
+        if args.list:
+            for i in args.ids:
+                mark, ask, _, halves = close_entries(states, i, known)
+                why = [f"entries fix-proposed: {len(mark)}"] * bool(mark) + [
+                    f"entries to attribute to {' or '.join(sorted({i} | halves))} (--also): {len(ask)}"] * bool(ask) + [
+                    "no fix-log row"] * (i not in logged)
+                if why:
+                    notes.append(f"{i}: {', '.join(why)}")
+            return 0, f"not closed: {len(notes)} of {len(args.ids)}", {}, ""
+        done, changed, picked, unsure = [], set(), [], False
+        for i in args.ids:
+            merges[i] = merge = merges.get(i) or close_merge(args, i, prs)
+            mark, ask, rest, halves = close_entries(states, i, known)
+            if also:
+                pool = [(d, e) for d, st in states.items() for e, (_, r, _) in st["held"].items() if r == i or r in halves]
+                extra = [x for x in pool if also.search(x[1]) and x not in mark]
+                if not extra:
+                    sys.exit(f"close: nothing closed, --also {args.also!r} selects no other entry of {' or '.join(sorted({i} | halves))}")
+                ask, rest = [x for x in ask if x not in extra], [x for x in rest if x not in extra]
+            else:
+                extra = []
+            count = len(picked)
+            for d, e in mark + extra:
+                scanned = states[d]["scan"].get("repo", DEFAULT_REPO)
+                if merge["repo"] and merge["repo"].lower() != scanned.lower():
+                    notes.append(f"left open, {d} scans {scanned}, not {merge['repo']}: {e}")
+                    continue
+                picked.append((d, e, merge["at"], (d, e) in extra))
+                if close_entry(states[d]["manual"][e], merge, e):
+                    changed.add(d)
+            unsure = unsure or bool(ask)
+            notes.extend(f"left open, {i} or {' or '.join(sorted(halves))}? (--also): {d} {e}" for d, e in ask)
+            notes.extend(f"left open, {states[d]['manual'][e].get('status', 'new')}: {d} {e}" for d, e in rest)
+            if i not in logged and not args.log:
+                notes.append(f"no fix-log row: {i}")
+            done.append(f"{i} ({merge['name']}, entries: {len(picked) - count})")
+        late = close_late(states, read, prefix, picked, tmp)
+        held_back = [f"{d} {e} ({day})" for d, e, day, chosen in late if chosen]
+        if held_back:
+            sys.exit(f"close: nothing closed, --also takes no entry that failed after the merge day: {', '.join(held_back)}")
+        notes.extend(f"failed after the merge, last on {day}: {d} {e}" for d, e, day, _ in late)
+        files = {}
+        for d in changed:
+            files[f"{prefix}/{d}/manual.json"] = path = os.path.join(tmp, "new", d, "manual.json")
+            jdump(path, states[d]["manual"])
+        if args.log:
+            old = read(args.log_file)
+            new = log_insert(old.decode("utf-8") if old is not None else None, args.ids[0], args.log, args.log_file)
+            if new is not None:
+                files[args.log_file] = path = os.path.join(tmp, "log.md")
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(new)
+        return (0, f"{'closed' if files else 'not closed' if unsure else 'nothing to close'}: {', '.join(done)}", files,
+                f"[A] {', '.join(args.ids)} closed")  # no pull request there: it would post a mention upstream
+    _, line = commit_on_main(here, "close", "closed", build)
+    return line, notes
+
+
+def close_states(tracked, read, parent):
+    """{state directory of the commit: its scan.json, manual.json and causes (over the sibling's), and `held`: entry id ->
+    (own board, record that holds the entry, status)}."""
+    def load(d, n):
+        return json.loads(read(f"{parent}/{d}/{n}") or "{}")
+    dirs = sorted(x.split("/")[-2] for x in tracked if re.fullmatch(re.escape(parent) + "/[^/]+/scan.json", x))
+    states = {d: {n: load(d, f"{f}.json") for n, f in (("scan", "scan"), ("manual", "manual"), ("own", "causes"))} for d in dirs}
+    for st in states.values():
+        st["causes"] = {**states.get(st["scan"].get("inherit_decisions_from"), {}).get("own", {}), **st["own"]}
+        st["held"] = {}
+        for e, m in st["manual"].items():
+            own = m.get("board") or ""
+            holder = own or (st["causes"].get(m.get("cause") or "") or {}).get("board") or ""
+            if holder:
+                st["held"][e] = (own, holder, m.get("status", "new"))
+    return states
+
+
+def close_entries(states, i, known):
+    """(entries record `i` closes, entries to attribute to one of the fix's records, its other open entries, the fix's
+    other records). `known`: ids seen in the repository or given; the notes of the entries may name more."""
+    held = [(d, e, *v) for d, st in states.items() for e, v in st["held"].items() if BOARD_ID.match(v[1])
+            and record_num(v[1]) == record_num(i)]
+    said = re.compile(re.escape(record_num(i)) + r"(?:-[a-z0-9]+)*\b")
+    halves = {x for x in known if x and BOARD_ID.match(x) and record_num(x) == record_num(i)}
+    halves |= {x for d, e, *_ in held for x in said.findall(states[d]["manual"][e].get("notes") or "")}
+    halves.discard(i)
+    mark, ask, rest = [], [], []
+    for d, e, own, holder, status in held:
+        if status == "fix-proposed" and halves and not own:
+            ask.append((d, e))
+        elif holder == i and status in OPEN_STATUSES:
+            (mark if status == "fix-proposed" else rest).append((d, e))
+    return mark, ask, rest, halves
+
+
+def close_merge(args, i, prs):
+    """The merge that fixed record `i`: {repo ("" when not known), pr, at, commits, name}."""
+    ref = args.pr or prs.get(i) or ""
+    if ref and not PR_REF.match(ref):
+        sys.exit(f"close: {ref!r} is no pull request, e.g. owner/repo#123")
+    gitlab = re.match(r"https://[^/]+/(.+?)/-/merge_requests/", ref)
+    repo = gitlab.group(1) if gitlab else ref.split("#")[0]
+    if args.fixed_by:
+        commits = {b: sha[:11] for b, _, sha in (x.partition("=") for x in args.fix_commit or [])}
+        return {"repo": repo, "pr": args.fixed_by, "at": args.merged_at, "commits": commits, "name": f"#{args.fixed_by}"}
+    if gitlab:
+        sys.exit(f"close: nothing closed, {i} is on a GitLab: give --fixed-by <issue number>, --merged-at and --fix-commit")
+    if not ref:
+        sys.exit(f"close: nothing closed, pull-requests.json has no {i}: give --pr <owner/repo#N>")
+    try:
+        pr = json.loads(gh("repos/{}/pulls/{}".format(*ref.split("#"))))
+    except RuntimeError as ex:
+        sys.exit(f"close: nothing closed, {ref} cannot be read ({' '.join(str(ex).split())}): give --fixed-by, --merged-at "
+                 "and --fix-commit")
+    if not pr.get("merged_at"):
+        sys.exit(f"close: nothing closed, {ref} is not merged ({pr.get('state')}): --pr names the one that replaced it")
+    return {"repo": repo, "pr": pr["number"], "at": pr["merged_at"], "commits": {pr["base"]["ref"]: pr["merge_commit_sha"][:11]},
+            "name": ref}
+
+
+def close_entry(m, merge, eid):
+    """Mark one manual.json entry fixed; True when it changed. An entry the fix's other pull request has already fixed
+    keeps that number and takes this commit too."""
+    before = json.dumps(m, sort_keys=True)
+    old = m.get("fixed_by") or {}
+    if m.get("status") == "fixed" and old:
+        commits = dict(old.get("commits") or {})
+        for b, sha in merge["commits"].items():
+            if commits.setdefault(b, sha) != sha:
+                sys.exit(f"close: nothing closed, {eid} already has the fix {commits[b]} on {b}, not {sha}")
+        m["fixed_by"] = {**old, "commits": commits}
+    else:
+        m.update(status="fixed", fixed_by={"pr": merge["pr"], "merged_at": merge["at"], "commits": merge["commits"]})
+        m.pop("regressed_runs", None)  # those of an older fix
+    return json.dumps(m, sort_keys=True) != before
+
+
+def close_late(states, read, parent, picked, tmp):
+    """[(directory, entry, day of the last failure, chosen by --also)] for the entries that failed after the day of the
+    merge, on a branch in scope; the copies a directory takes from this one's decision count."""
+    want = {}
+    for d, e, at, chosen in picked:
+        for x, st in states.items():
+            if x == d or st["scan"].get("inherit_decisions_from") == d and not has_decision(st["manual"].get(e) or {}):
+                want.setdefault(x, {})[e] = (at, chosen)
+    late = []
+    for d, entries in sorted(want.items()):
+        ns = argparse.Namespace(dir=os.path.join(tmp, "late", d))
+        os.makedirs(ns.dir)
+        for n in ("scan.json", "failures.jsonl", "runs.jsonl"):
+            with open(p(ns, n), "wb") as f:
+                f.write(read(f"{parent}/{d}/{n}") or b"")
+        load_repo_config(ns)
+        skip, last = states[d]["scan"].get("out_of_scope_branches", []), {}
+        for r in load_failures(ns):
+            e = f"{r['key']}#{r['sig']}"
+            if e in entries and r["date"][:10] > entries[e][0][:10] and not out_of_scope(skip, r["branch"], r.get("base")):
+                last[e] = max(last.get(e, ""), r["date"][:10])
+        late += [(d, e, day, entries[e][1]) for e, day in sorted(last.items())]
+    return late
+
+
+def log_insert(text, i, row, path):
+    """The fix log with the row of record `i` in its place, ids descending; None when it has one. No file yet: `row` is
+    its whole text."""
+    def rank(x):
+        return int(re.search(r"\d+", x).group(0)), x
+    if text is None:
+        return row.rstrip("\n") + "\n"
+    if i in LOG_ROW.findall(text):
+        return None
+    row = row.strip()
+    if "\n" in row:
+        sys.exit(f"close: nothing closed, {path} exists: --log is its one new row")
+    lines = text.splitlines()
+    rows = [(n, m.group(1)) for n, m in enumerate(map(LOG_ROW.match, lines)) if m]
+    at = next((n for n, x in rows if rank(x) < rank(i)), rows[-1][0] + 1 if rows else next(
+        (n + 1 for n, x in enumerate(lines) if re.fullmatch(r"\|[ :|-]+\|\s*", x)), None))
+    if at is None:
+        sys.exit(f"close: nothing closed, {path} has no table")
+    return "\n".join([*lines[:at], row, *lines[at:]]) + "\n"
 
 
 # ---------------------------------------------------------------- seen / backfill
@@ -7053,7 +7320,7 @@ def cmd_selftest(args):
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
                    clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
-                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), gitlab=selftest_gitlab(), method_paths=selftest_method_paths())
+                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -7928,7 +8195,7 @@ def selftest_claim():
                 2, 1, True, f"[A] one: fix-10 claims {eid['B']}\nbetween")
             compete("date +%N >> note2.txt", once=False)
             r = run("c6", "fix-8")
-            c["attempts are bounded"] = r[0] == 1 and f"{CLAIM_ATTEMPTS} attempts" in r[1] and not published("causes.json")["c6"]["board"]
+            c["attempts are bounded"] = r[0] == 1 and f"{PUSH_ATTEMPTS} attempts" in r[1] and not published("causes.json")["c6"]["board"]
             write(a, ".git/hooks/pre-push", "#!/bin/sh\necho not allowed >&2\nexit 1\n")
             r = run("c6", "fix-8")
             c["a push refused for another reason stops at once"] = r[0] == 1 and "not allowed" in r[1]
@@ -7969,6 +8236,164 @@ def selftest_claim():
             r = run("c9", "fix-11")
             c["no commit identity: refused"] = r[0] == 1 and "commit-tree failed" in r[1] and not published("causes.json")["c9"]["board"]
     finally:
+        os.environ.clear()
+        os.environ.update(old)
+        REPO = repo
+        apply_parser_config(cfg)
+    return c
+
+
+def selftest_close():
+    """`close` in a clone of a throwaway bare repository, with a fake `gh`: {check: passed}. Directory `two` takes `one`'s
+    decisions, `other` scans another repository. How the commit is built and pushed: selftest_claim."""
+    global REPO
+    c = {}
+    repo, cfg, old, real_gh = REPO, dict(CFG), dict(os.environ), gh
+    for k in [k for k in os.environ if k.startswith("GIT_")]:
+        del os.environ[k]
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    pulls = {11: ("7.4", "2026-12-10"), 12: ("7.4", "2026-12-10"), 13: ("7.4", None), 14: ("8.2", "2026-12-11"), 15: ("8.2", "2026-12-12")}
+
+    def fake_gh(path):
+        n = int(path.rsplit("/", 1)[1])
+        if n not in pulls:
+            raise RuntimeError("HTTP 403")
+        base, day = pulls[n]
+        return json.dumps({"number": n, "state": "closed", "merged_at": day and day + "T10:00:00Z", "base": {"ref": base},
+                           "merge_commit_sha": f"{n:x}" * 40})
+
+    def fixed(n, commits=None):
+        base, day = pulls[n]
+        return {"pr": n, "merged_at": day + "T10:00:00Z", "commits": commits or {base: (f"{n:x}" * 40)[:11]}}
+    try:
+        globals()["gh"] = fake_gh
+        with tempfile.TemporaryDirectory() as fx:
+            a, here, bare = os.path.join(fx, "a"), os.path.join(fx, "a", "flaky-scan"), os.path.join(fx, "o.git")
+
+            def git(d, *g):
+                return subprocess.run(["git", "-C", d, *g], capture_output=True, text=True, check=True).stdout.strip()
+
+            def write(path, text):
+                os.makedirs(os.path.dirname(os.path.join(a, path)), exist_ok=True)
+                with open(os.path.join(a, path), "w", encoding="utf-8") as f:
+                    f.write(text)
+
+            def run(*ids, **opt):
+                ns = argparse.Namespace(**{**dict.fromkeys(("others", "pr", "also", "log", "log_file", "fixed_by", "merged_at",
+                                                            "fix_commit", "list")), "ids": list(ids), **opt})
+                try:
+                    return close(ns, here)
+                except SystemExit as ex:
+                    return "exit", [str(ex)]
+
+            def show(path):
+                return git(bare, "show", f"main:{path}")
+
+            def entry(d, k):
+                return json.loads(show(f"flaky-scan/{d}/manual.json"))[ids[k]]
+            sig = sig_of("test", "Idle timeout reached")
+            ids = {k: f"N\\{k}::t#{sig}" for k in "ABCDEFGHIJ"}
+
+            def state(d, scan, manual, causes, failures):
+                for n, x in (("scan", scan), ("manual", {ids[k]: m for k, m in manual.items()}), ("causes", causes)):
+                    jdump(os.path.join(here, d, f"{n}.json"), x)
+                rows = [{"run_id": i, "job_id": i, "job": "Unit", "branch": b, "workflow": "u.yml", "event": "push", "sha": f"s{i}",
+                         "date": day, "key": f"N\\{k}::t", "kind": "test", "section": "failure", "excerpt": "Idle timeout reached",
+                         "component": None, "sig": sig} for i, (k, b, day) in enumerate(failures, 1)]
+                write(f"flaky-scan/{d}/runs.jsonl", "".join(json.dumps({k: r[k] for k in (
+                    "run_id", "branch", "workflow", "event", "sha", "date")}) + "\n" for r in rows))
+                write_failures(argparse.Namespace(dir=os.path.join(here, d)), rows)
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", bare], check=True)
+            subprocess.run(["git", "clone", "-q", bare, a], capture_output=True, check=True)
+            for k, v in (("user.name", "t"), ("user.email", "t@example.org"), ("commit.gpgsign", "false")):
+                git(a, "config", k, v)
+            prop = {"status": "fix-proposed"}
+            state("one", {"repo": "o/r", "out_of_scope_branches": ["5.4"]}, {
+                "A": {**prop, "board": "fix-1", "notes": "kept"}, "B": {"status": "triaged", "board": "fix-1", "notes": "covered by fix-1"},
+                "C": {**prop, "cause": "c2"}, "D": {**prop, "cause": "c2", "notes": "test part: fix-2-82"},
+                "E": {**prop, "board": "fix-3"},
+                "F": {**prop, "board": "fix-4", "regressed_runs": [9], "fixed_by": {"pr": 5, "commits": {"6.4": "aaaaaaaaaaa"}}},
+                "G": {"status": "triaged", "board": "fix-4"}, "H": {"status": "triaged", "board": "fix-4"},
+                "I": {**prop, "board": "fix-5"}, "J": {**prop, "board": "fix-6"}},
+                {"c1": {"board": "fix-1"}, "c2": {"board": "fix-2"}},
+                [("A", "7.4", "2026-12-10"), ("F", "7.4", "2026-12-01"), ("G", "7.4", "2026-12-20"), ("H", "5.4", "2026-12-20")])
+            state("two", {"repo": "O/R", "inherit_decisions_from": "one"}, {"A": {**prop, "cause": "c1"}}, {}, [("F", "7.4", "2026-12-13")])
+            state("other", {"repo": "x/y"}, {"A": {**prop, "board": "fix-1"}}, {}, [])
+            jdump(os.path.join(here, "pull-requests.json"), {
+                "fix-1": "o/r#11", "fix-2": "o/r#12", "fix-2-82": "o/r#15", "fix-3": "o/r#13", "fix-4": "o/r#14",
+                "fix-5": "https://gitlab.example.org/o/r/-/merge_requests/77", "fix-6": "o/r#99"})
+            write("log/FIXES.md", "# Log\n\n| Id | Notes |\n|---|---|\n| fix-10 | x |\n| fix-2-82 | y |\n| fix-2 | y |\n| fix-0 | z |\n\nend\n")
+            git(a, "add", "-A")
+            git(a, "commit", "-qm", "x")
+            git(a, "push", "-q", "origin", "HEAD:main")
+            git(a, "fetch", "-q")
+
+            every = ["fix-0", "fix-1", "fix-2", "fix-2-82", "fix-3"]
+            c["--list: open entries, two records of one cause, no log row"] = run(*every, list=True) == ("not closed: 4 of 5", [
+                "fix-1: entries fix-proposed: 3, no fix-log row",
+                "fix-2: entries to attribute to fix-2 or fix-2-82 (--also): 2",
+                "fix-2-82: entries to attribute to fix-2 or fix-2-82 (--also): 2",
+                "fix-3: entries fix-proposed: 1, no fix-log row"])
+            write("mine.txt", "m\n")
+            hook = os.path.join(a, ".git", "hooks", "pre-push")  # another session edits the same file just before the push
+            write(".git/hooks/pre-push", f"#!/bin/sh\nrm \"$0\"\nunset $(git rev-parse --local-env-vars)\ngit clone -q '{bare}' '{fx}/b' && "
+                  f"cd '{fx}/b' && sed -i 's/covered by fix-1/covered, edited/' flaky-scan/one/manual.json && "
+                  "git -c user.name=b -c user.email=b@example.org commit -qam other && git push -q origin main\n")
+            os.chmod(hook, 0o755)
+            line, notes = run("fix-1", log="| fix-1 | merged |", log_file="log/FIXES.md")
+            c["closed: own board, cause, the directory that inherits"] = (line, entry("one", "A"), entry("two", "A")) == (
+                "closed: fix-1 (o/r#11, entries: 2)", {"status": "fixed", "board": "fix-1", "notes": "kept", "fixed_by": fixed(11)},
+                {"status": "fixed", "cause": "c1", "fixed_by": fixed(11)})
+            c["another status and another repository: left and named"] = (sorted(notes), entry("one", "B")["status"], entry(
+                "other", "A")["status"]) == ([f"left open, other scans x/y, not o/r: {ids['A']}", f"left open, triaged: one {ids['B']}"],
+                                             "triaged", "fix-proposed")
+            c["another session's edit of the same file is kept"] = entry("one", "B")["notes"] == "covered, edited"
+            c["one commit, no pull request in its message; the checkout's own file left"] = (
+                git(bare, "log", "-1", "--format=%B|%G?", "main"), git(bare, "show", "--name-only", "--format=", "main").split(),
+                git(a, "status", "--porcelain")) == ("[A] fix-1 closed\n|N", ["flaky-scan/one/manual.json", "flaky-scan/two/manual.json",
+                                                                             "log/FIXES.md"], "?? mine.txt")
+            c["log row in id order"] = [x for x in LOG_ROW.findall(show("log/FIXES.md"))] == ["fix-10", "fix-2-82", "fix-2", "fix-1", "fix-0"]
+            tip = git(bare, "rev-parse", "main")
+            c["closing again changes nothing"] = run("fix-1", log="| fix-1 | again |", log_file="log/FIXES.md")[0].startswith(
+                "nothing to close") and git(bare, "rev-parse", "main") == tip
+            line, notes = run("fix-2")
+            c["two records of one cause: nothing guessed"] = (line, notes, git(bare, "rev-parse", "main")) == (
+                "not closed: fix-2 (o/r#12, entries: 0)", [f"left open, fix-2 or fix-2-82? (--also): one {ids[k]}" for k in "CD"], tip)
+            run("fix-2", also="C::t")
+            run("fix-2", also="D::t")
+            run("fix-2-82", also="C::t")
+            c["--also attributes them, an entry takes both commits"] = (entry("one", "C")["fixed_by"], entry("one", "D")["fixed_by"]) == (
+                fixed(12, {"7.4": "ccccccccccc", "8.2": "fffffffffff"}), fixed(12)) and run(*every[2:4], list=True)[0] == "not closed: 0 of 2"
+            r = run("fix-2-82", also="C::t", fixed_by=16, merged_at="2026-12-12", fix_commit=["7.4=" + "d" * 40])
+            c["a second commit for one branch is refused"] = "already has the fix" in r[1][0]
+            c["not merged: refused, --pr names the replacement"] = "not merged" in run("fix-3")[1][0] and run("fix-3", pr="o/r#14")[
+                0].startswith("closed: fix-3 (o/r#14") and entry("one", "E")["fixed_by"] == fixed(14)
+            r = run("fix-4", also="[GH]::t")
+            c["--also refuses what failed after the merge, out-of-scope branches apart"] = (
+                r[0] == "exit" and ids["G"] in r[1][0] and ids["H"] not in r[1][0] and entry("one", "F")["status"] == "fix-proposed")
+            line, notes = run("fix-4", also="H::t")
+            c["a reopened entry takes the new fix only; a late failure of an inherited copy is named"] = (
+                entry("one", "F"), f"failed after the merge, last on 2026-12-13: two {ids['F']}" in notes, entry("one", "H")["status"]) == (
+                {"status": "fixed", "board": "fix-4", "fixed_by": fixed(14)}, True, "fixed")
+            r = run("fix-5")
+            run("fix-5", fixed_by=3649, merged_at="2026-12-11T00:00:00Z", fix_commit=["main=" + "b" * 40], log="# New\n\n| Id |\n|---|\n| fix-5 |",
+                log_file="new/FIXES.md")
+            c["GitLab: the issue number is required, never the merge request's"] = "issue number" in r[1][0] and entry("one", "I")[
+                "fixed_by"] == {"pr": 3649, "merged_at": "2026-12-11T00:00:00Z", "commits": {"main": "b" * 11}}
+            c["a fix log that does not exist is created"] = show("new/FIXES.md") == "# New\n\n| Id |\n|---|\n| fix-5 |"
+            tip = git(bare, "rev-parse", "main")
+            bad = [("cannot be read", run("fix-6")), ("has no fix-7", run("fix-7")), ("no board record", run("x")),
+                   ("goes with one id", run("fix-1", "fix-2", also="x")), ("go together", run("fix-1", log="| fix-1 |")),
+                   ("no table row", run("fix-6", log="| fix-9 |", log_file="a.md")), ("private text", run(
+                       "fix-6", log="| fix-6 | trig_abcdefghijkl |", log_file="a.md")), ("path from", run("fix-6", log="| fix-6 |", log_file="../a.md")),
+                   ("BRANCH=SHA", run("fix-6", fixed_by=1, merged_at="2026-12-01", fix_commit=["x"])), ("no other entry", run("fix-1", also="zz")),
+                   ("ISO 8601", run("fix-6", fixed_by=1, merged_at="yesterday")), ("no regex", run("fix-3", also="["))]
+            c["refused, nothing written"] = [w for w, r in bad if r[0] != "exit" or w not in r[1][0]] == [] and git(bare, "rev-parse", "main") == tip
+            pulls[99] = ("7.4", "2026-12-10")
+            c["several ids, one commit"] = run("fix-6", "fix-4")[0] == "closed: fix-6 (o/r#99, entries: 1), fix-4 (o/r#14, entries: 0)" and git(
+                bare, "log", "-1", "--format=%s", "main") == "[A] fix-6, fix-4 closed"
+    finally:
+        globals()["gh"] = real_gh
         os.environ.clear()
         os.environ.update(old)
         REPO = repo
@@ -8380,6 +8805,21 @@ def main():
                                       f"main; exit code {CLAIM_TAKEN} when another record holds it")
     cm.add_argument("what", help="cause slug, or entry: its id `key#sig` or a regex with a `#` that selects one")
     cm.add_argument("--board", required=True, help="the board record you reserved, e.g. fix-12")
+    co = sub.add_parser("close", help="after the merge: mark a fix's entries fixed on origin's main, in every state directory "
+                                      "(no --dir), with its fix-log row; --list names the records not closed")
+    co.add_argument("ids", nargs="+", metavar="id", help="board record, e.g. fix-12 (several: no option but --with)")
+    co.add_argument("--list", action="store_true", help="these records are final: print those not closed, and why; writes nothing")
+    co.add_argument("--with", dest="others", nargs="+", metavar="ID", help="the fix's other records, one per pull request, when "
+                                                                           "the repository does not name them yet")
+    co.add_argument("--also", metavar="REGEX", help="also these entries of the record or of the fix's other records, whatever "
+                                                    "their status; refused when one failed after the merge day")
+    co.add_argument("--pr", metavar="OWNER/REPO#N", help="the merged pull request (default: pull-requests.json)")
+    co.add_argument("--fixed-by", type=int, metavar="N", help="with --merged-at and --fix-commit, for a merge gh cannot read: "
+                                                              "the pull request's number, on a GitLab the issue's")
+    co.add_argument("--merged-at", help="merge date (ISO 8601)")
+    co.add_argument("--fix-commit", action="append", metavar="BRANCH=SHA", help="merge commit on a branch (repeatable)")
+    co.add_argument("--log-file", metavar="PATH", help="the fix log, from the repository's root (KNOWLEDGE.md key Fix log)")
+    co.add_argument("--log", metavar="ROW", help="its new table row, `| <id> | ...`; the whole text of a file that does not exist")
     se = sub.add_parser("seen", help="run already classified? / error already seen? / already fixed?")
     se.add_argument("--run", type=int)
     se.add_argument("--job", type=int)
@@ -8440,6 +8880,8 @@ def main():
         return cmd_selftest(args)
     if args.cmd == "pages":
         return cmd_pages(args)
+    if args.cmd == "close":
+        return cmd_close(args)
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")

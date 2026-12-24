@@ -7,10 +7,10 @@ user-invocable: true
 
 # flaky-kb-board-refresh
 
-Update the stage and summary of every open board record from its pull or merge request, and the sharing of its review page, then print only what changed. Read-only on GitHub. Writes only to `data/flaky/fixes`.
+Update the stage and summary of every open board record from its pull or merge request, and the sharing of its review page, close the merged records (`flaky_scan.py close`), then print only what changed. Read-only on upstream repositories. On the board, writes only to `data/flaky/fixes`; in the analysis repository, only what steps 6 and 8 say.
 
 ## Argument
-- None: every record whose `stage` is not `merged`, `already-fixed`, `rejected` or `dropped`.
+- None: every record whose `stage` is not `merged`, `already-fixed`, `rejected` or `dropped` (step 8 reads the others).
 - `<owner/repo>`: only records whose `repo` equals it. A record without `repo` targets the analysis's default target (`KNOWLEDGE.md` "This analysis"): it counts for that repository.
 
 ## Access (read once, don't retry)
@@ -75,9 +75,14 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    - `fork` set and `status` not `tracked`, `partial` or `no` (a stack the user closed keeps its fork);
    - `stack` set, and a handover of that stack is newer than the repo's `updated_at` by more than 2 days (its `detail` probably lags).
    Never write these documents (PROTOCOL.md section 0, "One board, one owner per field"): name them in the reply; the owner fixes them.
-8. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>`, `review page unread: <ids>` and `author draft: <ids>` if any, then `to close: <ids>` for records that just became `merged` or `rejected` (a session must close them: PROTOCOL.md section 1, Fixer protocol step 8), then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
+8. **Close.** Every final record, not only this run's: a record missed once is found here.
+   1. Read the records of stage `merged`, `already-fixed`, `rejected` or `dropped` as in step 2 (same `repo` filter), saved to a file, and give all their ids to `python3 flaky-scan/flaky_scan.py close --list <ids>`. It names those not closed, and why.
+   2. `merged`: `python3 flaky-scan/flaky_scan.py close <id>` with, when `--list` says `no fix-log row`, `--log-file <path> --log '<row>'`: the file of `KNOWLEDGE.md` key **Fix log**, a row in the columns of its other rows, written from the record's `description` (else `summary`; `note` allowed here). No file yet: `--log` is its whole text, the title and header lines of another stack's file and the row. Add `--with <ids>` when the board has other records of the same fix (`fix-47`, `fix-47-82`). `flaky-scan/README.md`, "Closing", explains the lines it prints; do not guess at entries it leaves open.
+   3. A merge `gh` cannot read (cloud session, GitLab): give `--fixed-by`, `--merged-at` and `--fix-commit <base>=<sha>`, from `mcp__github__pull_request_read` (method `get`) or the merge request's page; on a GitLab `--fixed-by` is the number of the **issue**. A value you cannot read: list the id under `to close`.
+   4. `rejected`, `dropped`, `already-fixed`: change nothing. List the id under `to decide`, with a suggestion: another pull request fixed it (look for one in the pull request's last comments; `close <id> --pr <owner/repo#N>`), `wontfix`, or still a candidate. The user answers, then do it (`PROTOCOL.md` section 1, Fixer protocol step 8).
+9. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>`, `review page unread: <ids>` and `author draft: <ids>` if any, then from step 8 `closed: <ids>`, `left open: <id: entries>`, `failed after the merge: <id: entry, day>`, `to decide: <id (suggestion)>` and `to close: <ids (why)>` if any, then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
 
 ## Don't
 - Push, comment, review, approve or merge on GitHub.
 - Message other sessions or send push notifications.
-- Write outside `data/flaky/fixes`, or create records (the repo drift check only reads).
+- Write on the board outside `data/flaky/fixes`, or create records (the repo drift check only reads).
