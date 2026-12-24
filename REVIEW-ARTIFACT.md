@@ -43,12 +43,66 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
 7. **Sources.** Run and job ids, SHAs, PR numbers, the repro path in the analysis repository. No session ids.
 
 ## Form
-- **Language toggle EN / FR** (a button, remembered; default from the browser language). Code, identifiers and log
-  excerpts stay as they are.
+- **Language and theme controls** (user rule, 2026-12-24): at the top right of the header, EN and FR both visible with
+  the current one filled, then light/dark behind a sun or moon icon. Both choices are remembered; the defaults are the
+  browser language and the viewer's theme. Paste the block of "Language and theme controls" below unchanged. Code,
+  identifiers and log excerpts stay as they are.
 - **Read on a phone first:** one column, code blocks scroll horizontally, diagrams and charts drawn in SVG or HTML
   that fits the width (no ASCII art). Light and dark themes.
 - Check the page once at 390 px width (screenshot) before giving the link; fix overlaps.
 - Self-contained (no external data); the design guidance of the artifact tool applies.
+
+## Language and theme controls
+The same block on every page, in the header's first row (after the page's id when that row has one, else before the
+`<h1>`). The page only sets, in its own `<style>`:
+- `header{--ctl:<the header's text colour>;--ctl-on:<the header's background>}`, from its palette;
+- its colours with `light-dark()`, and `:root{color-scheme:light dark}` with the `data-theme` overrides;
+- what hides the other language, from `<html lang>`, which the block sets: `html[lang=en] .fr,html[lang=fr] .en{display:none}`.
+  A script that depends on the language observes that attribute.
+
+```html
+<style>
+:root[data-review-mode=light]{color-scheme:light!important}:root[data-review-mode=dark]{color-scheme:dark!important}
+.controls{display:flex;gap:8px;flex:none;width:max-content;margin:0 0 0 auto;--size:32px}
+.controls>*{height:var(--size);border:1px solid color-mix(in srgb,var(--ctl) 50%,transparent);border-radius:6px;overflow:hidden}
+.controls .langs{display:flex}
+.controls button{box-sizing:border-box;min-width:var(--size);min-height:0;margin:0;padding:0 10px;display:grid;place-items:center;border-width:0;border-radius:0;background:none;color:var(--ctl);font:500 13px/1 system-ui,sans-serif;cursor:pointer}
+.controls #mode{width:var(--size);padding:0;border-width:1px;border-radius:6px}
+.controls [aria-pressed=true]{background:var(--ctl);color:var(--ctl-on)}
+.controls button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.controls svg{display:block;width:16px;height:16px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(pointer:coarse){.controls{--size:44px}}
+@media(min-width:700px){.controls{float:right;margin-left:16px}}
+</style>
+<div class="controls"><div class="langs" role="group" aria-label="Language / Langue"><button type="button" data-set="en" aria-label="English">EN</button><button type="button" data-set="fr" aria-label="Français">FR</button></div><button id="mode" type="button"></button></div>
+<script>
+{
+  const root = document.documentElement, langs = document.querySelectorAll('.controls [data-set]'), mode = document.getElementById('mode');
+  const load = (key, allowed) => { try { const v = localStorage.getItem(key); return allowed.includes(v) ? v : null; } catch (e) { return null; } };
+  const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
+  // The reader's choice (data-review-mode) wins over the viewer's theme (data-theme), then the system's.
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.reviewMode || root.dataset.theme || (system.matches ? 'dark' : 'light')) === 'dark';
+  const moon = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>';
+  const sun = '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>';
+  const draw = () => {
+    const dark = isDark(), fr = root.lang === 'fr';
+    langs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.set === root.lang));
+    mode.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${dark ? sun : moon}</svg>`;
+    mode.title = fr ? (dark ? 'Mode clair' : 'Mode sombre') : (dark ? 'Light mode' : 'Dark mode');
+    mode.setAttribute('aria-label', mode.title);
+  };
+  root.lang = load('lang', ['en', 'fr']) || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
+  const saved = load('mode', ['light', 'dark']);
+  if (saved) root.dataset.reviewMode = saved;
+  langs.forEach((b) => { b.onclick = () => { root.lang = b.dataset.set; save('lang', root.lang); }; });
+  mode.onclick = () => { root.dataset.reviewMode = isDark() ? 'light' : 'dark'; save('mode', root.dataset.reviewMode); };
+  new MutationObserver(draw).observe(root, { attributeFilter: ['lang', 'data-theme', 'data-review-mode'] });
+  system.addEventListener('change', draw);
+  draw();
+}
+</script>
+```
 
 ## Done when
 `review_url` is set on the board record with `review_read: "owner"` (the page is private) and `review_title` (the artifact's title), in the same write as the
