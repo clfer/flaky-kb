@@ -914,14 +914,38 @@ def progress(args, line):
         f.write(time.strftime("%H:%M:%S ") + line + "\n")
 
 
-def week_slices(since, until):
-    """`since..until` cut into windows of at most 7 days (`YYYY-MM-DD..YYYY-MM-DD`), oldest first."""
+def week_slices(since, until, days=7):
+    """`since..until` cut into windows of at most `days` days (`YYYY-MM-DD..YYYY-MM-DD`), oldest first."""
     import datetime as dt
     day, last = dt.date.fromisoformat(since), dt.date.fromisoformat(until)
     while day <= last:
-        end = min(last, day + dt.timedelta(days=6))
+        end = min(last, day + dt.timedelta(days=days - 1))
         yield f"{day}..{end}"
         day = end + dt.timedelta(days=1)
+
+
+RUNS_API_LIMIT = 1000  # the most results the runs API returns for one query; it says nothing of the rest
+
+
+def list_runs(wf, event, status, window, jq):
+    """The output lines of the filter `jq`, applied to each run of one workflow, event and status created in `window`
+    (`since..until`, a week_slices window). A window that reaches RUNS_API_LIMIT is listed again in two halves, down to
+    one day; a single day that reaches it is reported. The runs are counted before `jq`, which may drop some: each page
+    starts with a line `# <runs>`, so no line of `jq` may start with `# `."""
+    import datetime as dt
+    out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}", "-f", f"status={status}",
+             "-f", f"created={window}", "-f", "per_page=100", "--paginate",
+             "--jq", f'"# \\(.workflow_runs | length)", (.workflow_runs[] | {jq})')
+    lines = [x for x in out.splitlines() if x.strip()]
+    count = sum(int(x[2:]) for x in lines if x.startswith("# "))
+    if count >= RUNS_API_LIMIT:
+        since, until = window.split("..")
+        days = (dt.date.fromisoformat(until) - dt.date.fromisoformat(since)).days + 1
+        if days > 1:
+            return [x for half in week_slices(since, until, (days + 1) // 2) for x in list_runs(wf, event, status, half, jq)]
+        print(f"  ! {wf} {event} {since}: {count} {status} runs listed in one day, the runs API's limit: some may be missing",
+              file=sys.stderr)
+    return [x for x in lines if not x.startswith("# ")]
 
 
 def collect_reruns(args, window, ledger):
@@ -929,13 +953,9 @@ def collect_reruns(args, window, ledger):
     the earlier attempts. Their runs.jsonl row keeps conclusion "success" = passed on re-run, same commit."""
     for wf in args.workflows:
         for event in args.events:
-            # green runs are many: listed 7 days at a time, the runs API returns at most 1000 results per query
-            out = "\n".join(
-                gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
-                   "-f", f"event={event}", "-f", "status=success", "-f", f"created={week}",
-                   "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | select(.run_attempt > 1) | tojson")
-                for week in with_progress(f"list green runs, {wf} {event}, weeks", week_slices(*window.split(".."))))
-            runs = [json.loads(x) for x in out.splitlines() if x.strip()]
+            runs = [json.loads(x)
+                    for week in with_progress(f"list green runs, {wf} {event}, weeks", week_slices(*window.split("..")))
+                    for x in list_runs(wf, event, "success", week, "select(.run_attempt > 1) | tojson")]
             runs = add_bases(args, [r for r in runs if not args.branches or r["head_branch"] in args.branches])
             runs = [r for r in runs if not skip_run(args, r)]
             print(f"{wf} {event}: {len(runs)} runs green after a re-run in {window}", file=sys.stderr)
@@ -1060,17 +1080,15 @@ def with_listing(fields, listed):
 
 def collect_all_runs(args):
     """Every completed run of the window, green ones included (no logs) -> allruns.jsonl.
-    Listed 7 days at a time: the runs API returns at most 1000 results per query."""
+    Listed 7 days at a time, less when a week reaches the runs API's limit (list_runs)."""
     rows = load_allruns(args)
     slices = [(week, wf, event) for week in week_slices(args.since, args.until) for wf in args.workflows for event in args.events]
     for week, wf, event in with_progress("list all runs, week and workflow", slices):
-        out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
-                 "-f", "status=completed", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
-                 "--jq", ".workflow_runs[] | {run_id: .id, workflow: .path, event, branch: .head_branch,"
-                         " sha: .head_sha[0:10], created_at, conclusion, run_attempt,"
-                         " head_owner: .head_repository.owner.login} | tojson")
+        lines = list_runs(wf, event, "completed", week,
+                          "{run_id: .id, workflow: .path, event, branch: .head_branch, sha: .head_sha[0:10], created_at,"
+                          " conclusion, run_attempt, head_owner: .head_repository.owner.login} | tojson")
         n = 0
-        for r in add_bases(args, [json.loads(x) for x in out.splitlines() if x.strip()]):
+        for r in add_bases(args, [json.loads(x) for x in lines]):
             if skip_run(args, r):
                 continue
             r["branch"] = run_branch(r)
@@ -1088,17 +1106,10 @@ def collect_all_runs(args):
 
 def failed_runs(args, wf, event, window):
     """Failed runs of one workflow and event created in `window` (`since..until`), branch filters applied. Listed 7 days
-    at a time: the runs API returns at most 1000 results per query and says nothing of the rest, hence the warning."""
+    at a time, less when a week reaches the runs API's limit (list_runs)."""
     found = {}
     for week in with_progress(f"list failed runs, {wf} {event}, weeks", week_slices(*window.split(".."))):
-        out = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs",
-                 "-f", f"event={event}", "-f", "status=failure", "-f", f"created={week}",
-                 "-f", "per_page=100", "--paginate", "--jq", ".workflow_runs[] | tojson")
-        got = [json.loads(x) for x in out.splitlines() if x.strip()]
-        if len(got) >= 1000:
-            print(f"  ! {wf} {event} {week}: {len(got)} failed runs listed, the runs API's limit: some may be missing",
-                  file=sys.stderr)
-        found.update((r["id"], r) for r in got)
+        found.update((r["id"], r) for r in map(json.loads, list_runs(wf, event, "failure", week, "tojson")))
     runs = list(found.values())
     if args.branches:
         runs = [r for r in runs if r["head_branch"] in args.branches]
@@ -4566,25 +4577,23 @@ def resolve_fetch_errors(args):
 
 
 def extra_workflow_reruns(args, scan, since, until):
-    """{workflow: {YYYY-MM: runs green after a re-run}} of scan.json `report_workflows`, listed a week at a time (the
-    runs API returns at most 1000 results per query); no log is fetched."""
+    """{workflow: {YYYY-MM: runs green after a re-run}} of scan.json `report_workflows`, listed a week at a time, less
+    when a week reaches the runs API's limit (list_runs); no log is fetched."""
     out = {}
     for wf in scan.get("report_workflows") or []:
         months = out.setdefault(wf, {})
         for week in week_slices(since, until):
             for event in scan.get("events") or ["push"]:
-                got = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
-                         "-f", "status=success", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
-                         "--jq", ".workflow_runs[] | select(.run_attempt > 1) | .created_at[0:7]")
-                for m in got.split():
+                for m in list_runs(wf, event, "success", week, "select(.run_attempt > 1) | .created_at[0:7]"):
                     months[m] = months.get(m, 0) + 1
     return out
 
 
 def api_failed_runs(scan, since, until):
     """{run_id: {date, created_at, event, branch, base}} of the runs of scan.json `workflows` and `events` that the
-    runs API lists as failed now (their latest attempt), created from `since` to `until`, a week at a time (at most
-    1000 results per query); `branch` as run_branch labels it, `base` None (api_bases sets the ones needed)."""
+    runs API lists as failed now (their latest attempt), created from `since` to `until`, a week at a time, less
+    when a week reaches the runs API's limit (list_runs); `branch` as run_branch labels it, `base` None (api_bases sets
+    the ones needed)."""
     out = {}
     if on_gitlab():  # `tests`: whether a test job failed in it (collect reads no other)
         return {r["id"]: {"date": r["created_at"][:10], "created_at": r["created_at"], "event": r["event"],
@@ -4593,11 +4602,8 @@ def api_failed_runs(scan, since, until):
     for wf in scan.get("workflows") or []:
         for week in with_progress(f"list failed runs, {wf}, weeks", week_slices(since, until)):
             for event in scan.get("events") or ["push"]:
-                got = gh("-X", "GET", f"repos/{REPO}/actions/workflows/{wf}/runs", "-f", f"event={event}",
-                         "-f", "status=failure", "-f", f"created={week}", "-f", "per_page=100", "--paginate",
-                         "--jq", '.workflow_runs[] | [.id, .created_at, .event, .head_branch, '
-                                 '(.head_repository.owner.login // "")] | @tsv')
-                for line in got.splitlines():
+                for line in list_runs(wf, event, "failure", week, '[.id, .created_at, .event, .head_branch, '
+                                                                  '(.head_repository.owner.login // "")] | @tsv'):
                     rid, created, ev, head, owner = (line.split("\t") + [""] * 5)[:5]
                     out[int(rid)] = {"date": created[:10], "created_at": created, "event": ev, "base": None,
                                      "branch": run_branch({"head_branch": head, "event": ev, "head_owner": owner})}
@@ -4810,6 +4816,96 @@ def cmd_scan_report(args):
 
 
 # ---------------------------------------------------------------- selftest
+def selftest_list_runs():
+    """{case: passed} of list_runs, through the listings that use it: a week a query, a full window (the runs API stops
+    at 1000 results) listed again in halves down to one day, only a full day reported, a run listed twice kept once."""
+    import contextlib
+    import datetime as dt
+    import io
+    zc, per_day, asked, real_gh = {}, {}, [], gh
+
+    def fake_gh_runs(*argv, raw=False):
+        """The runs API for `per_day` ({day: runs}): run ids day * 10000 + n, every 100th a green re-run; pages of 100,
+        newest first, nothing past 1000."""
+        opts = dict(x.split("=", 1) for x in argv if re.match(r"(created|status)=", x))
+        asked.append(opts["created"])
+        since, until = opts["created"].split("..")
+        runs = [{"id": int(d[-2:]) * 10000 + n, "head_branch": "7.4", "event": "push", "created_at": f"{d}T00:00:00Z",
+                 "run_attempt": 1 if n % 100 else 2}
+                for d in sorted(per_day, reverse=True) if since <= d <= until for n in range(per_day[d])][:1000]
+        jq, lines = argv[argv.index("--jq") + 1], []
+        for i in range(0, max(1, len(runs)), 100):
+            page = runs[i:i + 100]
+            lines.append(f"# {len(page)}")
+            for r in page:
+                if "select(.run_attempt > 1)" in jq and r["run_attempt"] < 2:
+                    continue
+                lines.append(r["created_at"][:7] if jq.endswith(".created_at[0:7])") else
+                             "\t".join([str(r["id"]), r["created_at"], "push", "7.4", ""]) if "@tsv" in jq else
+                             json.dumps({"run_id": r["id"], "workflow": "u.yml", "event": "push", "branch": "7.4",
+                                         "created_at": r["created_at"], "run_attempt": r["run_attempt"]}
+                                        if "{run_id" in jq else r))
+        return "\n".join(lines)
+
+    def listed_by(days, call):
+        """(what `call` returns, the windows asked, the warnings) with `days` as the API's runs."""
+        per_day.clear()
+        per_day.update(days)
+        asked.clear()
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            got = call()
+        return got, list(asked), [x.strip() for x in err.getvalue().splitlines() if x.startswith("  ! ")]
+    ids = lambda days: {int(d[-2:]) * 10000 + n for d, k in days.items() for n in range(k)}
+    lr = argparse.Namespace(branches=[], skip_branches=[], jobs=1, workflows=["u.yml"], events=["push"], force=False,
+                            since="2026-11-01", until="2026-11-10")
+    window, real_fetch = "2026-11-01..2026-11-10", fetch_runs
+    weeks = ["2026-11-01..2026-11-07", "2026-11-08..2026-11-10"]
+    halves = [weeks[0], "2026-11-01..2026-11-04", "2026-11-05..2026-11-07", weeks[1]]
+    # 7 days of 240 runs: the week is full, neither half is
+    busy = {str(dt.date(2026, 11, d)): 240 for d in range(1, 8)}
+    busy["2026-11-09"] = 5
+    try:
+        globals()["gh"] = fake_gh_runs
+        got, q, warned = listed_by({"2026-11-01": 999, "2026-11-08": 3},
+                                   lambda: failed_runs(lr, "u.yml", "push", window))
+        zc["list_runs: a week under the limit is one query"] = (len(got), q, warned) == (1002, weeks, [])
+        got, q, warned = listed_by(busy, lambda: failed_runs(lr, "u.yml", "push", window))
+        zc["list_runs: failed_runs splits a full week"] = (sorted(r["id"] for r in got), q, warned) == (
+            sorted(ids(busy)), halves, [])
+        got, q, warned = listed_by(busy, lambda: api_failed_runs({"workflows": ["u.yml"]}, lr.since, lr.until))
+        zc["list_runs: api_failed_runs splits a full week"] = (set(got), q, warned) == (ids(busy), halves, [])
+        with tempfile.TemporaryDirectory() as fx:
+            lr.dir = fx
+            _, q, warned = listed_by(busy, lambda: collect_all_runs(lr))
+            zc["list_runs: collect_all_runs splits a full week"] = (set(load_allruns(lr)), q, warned) == (
+                ids(busy), halves, [])
+            # the re-run listings keep 1 run in 100: the limit is counted before the filter
+            globals()["fetch_runs"] = lambda args, runs, *a, **k: refetched.extend(r["id"] for r in runs)
+            refetched = []
+            _, q, warned = listed_by(busy, lambda: collect_reruns(lr, window, {}))
+            zc["list_runs: collect --reruns splits a full week"] = (sorted(refetched), q, warned) == (
+                sorted(i for i in ids(busy) if i % 10000 % 100 == 0), halves, [])
+        got, q, warned = listed_by(busy, lambda: extra_workflow_reruns(None, {"report_workflows": ["u.yml"]},
+                                                                       lr.since, lr.until))
+        zc["list_runs: extra_workflow_reruns splits a full week"] = (got, q, warned) == (
+            {"u.yml": {"2026-11": 22}}, halves, [])
+        got, q, warned = listed_by({"2026-11-03": 1200, "2026-11-04": 2},
+                                   lambda: failed_runs(lr, "u.yml", "push", weeks[0]))
+        zc["list_runs: a full day is reported once, its neighbours complete"] = (len(got), q, warned) == (
+            1002, [weeks[0], "2026-11-01..2026-11-04", "2026-11-01..2026-11-02", "2026-11-03..2026-11-04",
+                   "2026-11-03..2026-11-03", "2026-11-04..2026-11-04", "2026-11-05..2026-11-07"],
+            ["! u.yml push 2026-11-03: 1000 failure runs listed in one day, the runs API's limit: some may be missing"])
+        # pages that shift while they are read list a run twice
+        globals()["gh"] = lambda *a, **k: "# 3\n" + "\n".join(
+            json.dumps({"id": i, "head_branch": b, "event": "push"}) for i, b in ((1, "7.4"), (1, "7.4"), (2, "8.1")))
+        lr.skip_branches = ["8.1"]
+        zc["failed runs: each kept once, skipped branches left out"] = [r["id"] for r in failed_runs(lr, "u.yml", "push", weeks[0])] == [1]
+    finally:
+        globals()["gh"], globals()["fetch_runs"] = real_gh, real_fetch
+    return zc
+
+
 def cmd_selftest(args):
     """Parse <case>.log with the "parser" block of the scan.json directory that cases.json names for it, and compare
     with <case>.expected.json (--update rewrites them). selftest/ holds the method's cases, which read only configs
@@ -6045,27 +6141,7 @@ def cmd_selftest(args):
                 os.path.join(fx, "cache", "collect-progress.log")).read()
     finally:
         globals()["gh"] = real_gh
-    # failed_runs: a week a query (the runs API stops at 1000 results), a run listed twice kept once, a full page reported
-    import contextlib
-    import io as io_fr
-    asked, err = [], io_fr.StringIO()
-    by_week = {"created=2026-11-01..2026-11-07": range(1, 1001), "created=2026-11-08..2026-11-10": (1000, 1001)}
-
-    def fake_gh_weeks(*argv, raw=False):
-        asked.append(next(x for x in argv if x.startswith("created=")))
-        return "\n".join(json.dumps({"id": i, "head_branch": "8.1" if i == 7 else "7.4", "event": "push"})
-                         for i in by_week[asked[-1]])
-    try:
-        globals()["gh"] = fake_gh_weeks
-        with contextlib.redirect_stderr(err):
-            got = failed_runs(argparse.Namespace(branches=[], skip_branches=["8.1"], jobs=1), "u.yml", "push",
-                              "2026-11-01..2026-11-10")
-    finally:
-        globals()["gh"] = real_gh
-    zc["failed runs listed a week at a time, each once"] = (asked, [r["id"] for r in got]) == (
-        list(by_week), [i for i in range(1, 1002) if i != 7])
-    zc["a week at the API's limit is reported"] = [x.split(":")[0].strip() for x in err.getvalue().splitlines()] == [
-        "! u.yml push 2026-11-01..2026-11-07"]
+    zc.update(selftest_list_runs())
     # gh(): a primary rate limit waits for the reset, 5xx retried then GhRetryable, 404 permanent
     real_run, real_sleep, real_flag = subprocess.run, time.sleep, _GH_ESCAPE_FLAG
     slept, answers = [], []
