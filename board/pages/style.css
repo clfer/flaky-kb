@@ -14,6 +14,10 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
 .cd-title { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; }
 #mark { flex: none; }
 #mark img { display: block; }
+/* On hover the beaker rocks three times around its snowflake, once. */
+@keyframes rock { 8.33%, 41.67%, 75% { rotate: -14deg; } 25%, 58.33%, 91.67% { rotate: 14deg; } }
+#mark:is(:hover, :focus-visible) img { animation: rock .6s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { #mark img { animation: none !important; } }
 h1 { margin: 0; font-size: 1.6rem; font-weight: 600; text-wrap: balance; }
 a { color: var(--link); }
 small, .cd-build, .cd-hint, .cd-line, .cd-chips, .cd-ex, .cd-jobs, .cd-body h4, .cd-repos label, th { font-size: 13px; }
