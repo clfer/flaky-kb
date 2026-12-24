@@ -402,7 +402,7 @@ The inverse of `claim`, for a fix that ended with nothing merged and whose tests
 
 | line printed | what to do |
 |---|---|
-| `no cause, so no card in To fix` | the entry goes to To analyze: name its cause (`annotate --cause`) |
+| `no cause, so no card in To fix` | the entry goes to To analyze, or to Watch for a repeat when its class is `unknown`: name its cause (`annotate --cause`, with `--override flaky` for an `unknown` one) |
 | `still held by <id>` | another record holds a member of the released cause, so `claim` refuses it: release that one too if it ended |
 
 ## Fix states
