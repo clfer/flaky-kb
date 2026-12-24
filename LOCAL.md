@@ -52,8 +52,8 @@ A local session reads `PROTOCOL.md` sections 0-1, then this file, then the statu
     `out/` is git-ignored, so run `flaky_scan.py --dir flaky-scan/<dir> all` in the worktree before reading candidates.
 - **The fixer pushes its own work** (user rule, 2026-12-17; never a force-push without the user's yes):
   - **KB commits go straight to `main`, landed by their author**, not handed to a merger: the author knows what its
-    change means, a merger would have to rediscover it, and KB commits are small. Push the claim as soon as it is
-    committed (a claim is visible to other sessions only once on `main`), then again at the end (step 8):
+    change means, a merger would have to rediscover it, and KB commits are small. `claim` pushes the claim itself
+    (`PROTOCOL.md` section 1 step 1); the rest goes at the end (step 8):
     `git pull --no-rebase origin main && git push origin HEAD:main`; on a rejected push, the same again. The pull
     makes a merge commit, so the identity of section 2 is set first; never rebase (`PROTOCOL.md` section 0).
     Conflicts: in `manual.json` or `causes.json`, take `origin/main`'s side (`git checkout --theirs <file>`) and re-run

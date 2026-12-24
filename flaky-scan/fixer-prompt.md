@@ -20,6 +20,6 @@ Members ({entries} entries, {failures} failures; ids for `annotate`):
 {members}
 
 Gate (PROTOCOL.md section 1, Fixer protocol): 2 failures or more summed over the cause group ({failures} here), plus the pre-fix gate of KNOWLEDGE.md "This analysis" if it sets one (ticket recorded on this cause: {ticket}); when that gate is not met, stop after the triage and say so.
-Pick (section 1 step 1): claim the next board record with your stack's id prefix (KNOWLEDGE.md "This analysis"), rename this session `<id> worker - <short description>` (PROTOCOL.md section 0, "Session titles"), then run `python3 flaky-scan/flaky_scan.py --dir {dir} cause {slug} --board <id>` and `python3 flaky-scan/flaky_scan.py --dir {dir} all`, and commit `{dir}/causes.json`. One fix covers every member; record each member with `annotate` at step 4.
+Pick (section 1 step 1): create the next board record with your stack's id prefix (KNOWLEDGE.md "This analysis"), rename this session `<id> worker - <short description>` (PROTOCOL.md section 0, "Session titles"), then run `python3 flaky-scan/flaky_scan.py --dir {dir} claim {slug} --board <id>`, which commits and pushes the claim; if it answers "already taken", stop and say so. One fix covers every member; record each member with `annotate` at step 4.
 ---
 This cause is a state leak, and the failing tests only reveal it: fix it at its source (reset the state, or scope it to the test that sets it), list every test the leaked state can reach, and restore any assertion that was weakened to live with it.
