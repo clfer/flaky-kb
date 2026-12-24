@@ -3693,10 +3693,12 @@ def close(args, here):
             unsure = unsure or bool(ask)
             notes.extend(f"left open, {i} or {' or '.join(sorted(halves))}? (--also): {d} {e}" for d, e in ask)
             notes.extend(f"left open, {states[d]['manual'][e].get('status', 'new')}: {d} {e}" for d, e in rest)
-            notes.extend(f"fixed by #{pr} only (--also if it needed {merge['name']} too): {d} {e}" for d, st in states.items()
-                         for e, (own, r, status) in st["held"].items() if halves and not own and status == "fixed"
-                         and (r == i or r in halves) and (pr := (st["manual"][e].get("fixed_by") or {}).get("pr")) != merge["pr"]
-                         and not set(merge["commits"].items()) <= set((st["manual"][e]["fixed_by"].get("commits") or {}).items()))
+            for d, st in states.items():
+                for e, (own, r, status) in st["held"].items():
+                    fb = st["manual"][e].get("fixed_by") or {}
+                    if (halves and not own and status == "fixed" and (r == i or r in halves) and fb.get("pr") not in (None, merge["pr"])
+                            and not set(merge["commits"].items()) <= set((fb.get("commits") or {}).items())):
+                        notes.append(f"fixed by #{fb['pr']} only (--also if it needed {merge['name']} too): {d} {e}")
             if i not in logged and not args.log:
                 notes.append(f"no fix-log row: {i}")
             done.append(f"{i} ({merge['name']}, entries: {len(picked) - count})")
@@ -8302,7 +8304,7 @@ def selftest_close():
             def entry(d, k):
                 return json.loads(show(f"flaky-scan/{d}/manual.json"))[ids[k]]
             sig = sig_of("test", "Idle timeout reached")
-            ids = {k: f"N\\{k}::t#{sig}" for k in "ABCDEFGHIJKLM"}
+            ids = {k: f"N\\{k}::t#{sig}" for k in "ABCDEFGHIJKLMO"}
 
             def state(d, scan, manual, causes, failures):
                 for n, x in (("scan", scan), ("manual", {ids[k]: m for k, m in manual.items()}), ("causes", causes)):
@@ -8325,7 +8327,8 @@ def selftest_close():
                 "F": {**prop, "board": "fix-4", "regressed_runs": [9], "fixed_by": {"pr": 5, "commits": {"6.4": "aaaaaaaaaaa"}}},
                 "G": {"status": "triaged", "board": "fix-4"}, "H": {"status": "triaged", "board": "fix-4"},
                 "I": {**prop, "board": "fix-5"}, "J": {**prop, "cause": "c6"},
-                "K": {**prop, "cause": "c7", "notes": "test part: fix-7-82"}, "L": {**prop, "board": "fix-2-82"}, "M": {**prop, "board": "fix-8"}},
+                "K": {**prop, "cause": "c7", "notes": "test part: fix-7-82"}, "L": {**prop, "board": "fix-2-82"}, "M": {**prop, "board": "fix-8"},
+                "O": {"status": "fixed", "cause": "c2"}},  # as recorded before fixed_by, or by hand: nothing to say
                 {"c1": {"board": "fix-1"}, "c2": {"board": "fix-2"}, "c6": {"board": "fix-6"}, "c7": {"board": "fix-7"}},
                 [("A", "7.4", "2026-12-10"), ("F", "7.4", "2026-12-01"), ("G", "7.4", "2026-12-20"), ("H", "5.4", "2026-12-20")])
             state("two", {"repo": "O/R", "inherit_decisions_from": "one"}, {"A": {**prop, "cause": "c1"}, "H": {"status": "wontfix"}}, {}, [
