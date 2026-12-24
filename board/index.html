@@ -74,9 +74,8 @@
   .ff-tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .ff-tabs button { font: inherit; font-size: var(--cds-font-size-body); min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
   .ff-tabs button[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
-  .ff-tabs button:focus-visible, .rt-x:focus-visible { outline: 2px solid #3b7dd8; outline-offset: 2px; }
+  .ff-tabs button:focus-visible, .rt-more > summary:focus-visible { outline: 2px solid #3b7dd8; outline-offset: 2px; }
   .ff-tabs b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; color: var(--color-fg-muted); margin-inline-start: 4px; }
-  .rg-strip { list-style: none; margin: 0; padding: 0; }
   .ff-pill[data-dashed] { border-style: dashed; }
   details.rg { scroll-margin-top: var(--cds-gap-lg); }
   details.rg > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: var(--cds-pad-sm) 0; min-height: 32px; }
@@ -90,19 +89,15 @@
   .rt thead th { border-top: 0; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
   .rt .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rt-repo { min-width: 14ch; }
-  .rt-repo a, a.rt-ho { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); text-decoration: none; border-bottom: 1px solid var(--color-border-line); overflow-wrap: break-word; }
-  a.rt-ho { font-weight: normal; }
-  .fx-n { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .rt-repo > a { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); text-decoration: none; border-bottom: 1px solid var(--color-border-line); overflow-wrap: break-word; }
   /* Stage groups, chosen by the user in "Stage colors" (2026-12-04), dark-theme palette. Same colors on both tabs. */
-  .fx-n[data-b="classify"] { color: #5ea3a2; }
-  .fx-n[data-b="cand"] { color: #51dfdf; }
-  .fx-n[data-b="wip"], .ff-pill[data-g="wip"] { color: #6a97c1; }
-  .fx-n[data-b="ready"], .ff-pill[data-g="ready"] { color: #6fda75; }
-  .fx-n[data-b="open"], .ff-pill[data-g="open"] { color: #bf8d5b; }
-  .fx-n[data-b="me"], .ff-pill[data-g="me"] { color: #fd7273; }
-  .fx-n[data-b="merged"], .ff-pill[data-g="merged"] { color: #9f84bf; }
-  .fx-n[data-b="hold"], .ff-pill[data-g="hold"] { color: #93928e; }
-  .fx-n[data-b="closed"], .ff-pill[data-g="closed"] { color: #c87976; }
+  .ff-pill[data-g="wip"] { color: #6a97c1; }
+  .ff-pill[data-g="ready"] { color: #6fda75; }
+  .ff-pill[data-g="open"] { color: #bf8d5b; }
+  .ff-pill[data-g="me"] { color: #fd7273; }
+  .ff-pill[data-g="merged"] { color: #9f84bf; }
+  .ff-pill[data-g="hold"] { color: #93928e; }
+  .ff-pill[data-g="closed"] { color: #c87976; }
   .ff-sec[data-stage="investigating"] > summary .ff-pill, .ff-sec[data-stage="fix-proposed"] > summary .ff-pill, .ff-sec[data-stage="in-review"] > summary .ff-pill, .ff-sec[data-stage="rework"] > summary .ff-pill { color: #6a97c1; }
   .ff-sec[data-stage="green"] > summary .ff-pill { color: #6fda75; }
   .ff-sec[data-stage="created"] > summary .ff-pill, .ff-sec[data-stage="commented"] > summary .ff-pill, .ff-sec[data-stage="waiting-for-review"] > summary .ff-pill { color: #bf8d5b; }
@@ -111,33 +106,36 @@
   .ff-sec[data-stage="already-fixed"] > summary .ff-pill { color: #9f84bf; }
   .ff-sec[data-stage="maintainer-hold"] > summary .ff-pill, .ff-sec[data-stage="on-hold"] > summary .ff-pill { color: #93928e; }
   .ff-sec[data-stage="rejected"] > summary .ff-pill, .ff-sec[data-stage="dropped"] > summary .ff-pill { color: #c87976; }
-  .fx-n[data-zero] { opacity: .35; }
-  .fx-sep { color: var(--color-fg-muted); opacity: .6; }
-  .fx-legend { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   @media (pointer: coarse) {
     .ff-act { gap: 8px; }
     .ff-act button, .ff-top button, .ff-ho-id button { min-height: 44px; padding: 0 14px; }
-    .rg-strip .ff-chip { min-height: 36px; align-items: center; }
-    a.rt-ho { display: inline-block; padding-block: 12px; border-bottom: 0; text-decoration: underline; }
+    .rt-links a { min-height: 32px; align-content: center; }
+    .rt-more > summary { padding-block: 8px; }
   }
-  .rt-x { all: unset; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 24ch; }
-  .rt-desc { color: var(--color-fg-muted); }
-  .rt-det { font-size: var(--cds-font-size-caption); max-width: 30ch; }
-  .rt-x[aria-expanded="true"] { display: block; -webkit-line-clamp: unset; max-width: 48ch; }
+  .rt-links { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rt-links a { text-decoration: none; }
+  .rt-links a:hover { text-decoration: underline; }
+  .rt-day { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rt-repo .ff-pill { margin-inline-start: 6px; }
+  .rt-more, .rt-sum { margin: 4px 0 0; max-width: 60ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .rt-more > summary { cursor: pointer; }
+  .rt-more > p { margin: 6px 0 0; color: var(--color-fg); overflow-wrap: anywhere; }
   @media (max-width: 600px) {
     .rt, .rt tbody { display: block; }
     .rt thead { display: none; }
     .rt-repo { min-width: 0; }
     .rt td.ff-small { white-space: normal; }
     .rt td::before { font-size: var(--cds-font-size-body); }
-    .rt-x, .rt td a { overflow-wrap: anywhere; }
+    .rt td a { overflow-wrap: anywhere; }
+    .rt td.rt-repo { padding-inline-start: 0; }
+    .rt td.rt-repo::before { content: none; }
     .rt tr { display: grid; padding: 8px 10px; border-top: 1px solid var(--color-border-line); }
     .rt tbody tr:first-child { border-top: 0; }
     .rt td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; }
     .rt td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--color-fg-muted); }
     .rt td.n { text-align: start; }
     .rt td:empty { display: none; }
-    .rt-x, .rt-x[aria-expanded="true"] { max-width: none; }
+    .rt-more, .rt-sum { max-width: none; }
   }
 </style>
 <style>
@@ -146,9 +144,8 @@
   .ff-repos select { font: inherit; font-size: var(--cds-font-size-body); min-height: 36px; max-width: 100%; padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); color: var(--color-fg); }
   .ff-repos select:focus-visible { outline: 2px solid #3b7dd8; outline-offset: 2px; }
   @media (pointer: coarse) { .ff-repos select { min-height: 44px; } }
-  /* Repos tab: what waits for a triage, a check or a scan. */
-  .rg-wait h2 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
-  .rg-wait p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  /* Repos tab: what a followed repository means. */
+  .rg-lede { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 80ch; }
   /* A tab's data date, at its top right. */
   .ff-tbar { display: flex; justify-content: flex-end; }
   .ff-stamp { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -576,46 +573,33 @@
 
   <section class="ff-tab ff-view" data-tab="repos" id="repos" hidden>
     <div class="ff-top" data-draw="triage"></div>
-    <section class="ff-view rg-wait" id="repo-waiting" aria-labelledby="repo-waiting-title" hidden>
-      <h2 id="repo-waiting-title">Waiting</h2>
-      <p>Repositories whose latest scan still has failures to triage, then those to check or scan.</p>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th>Waiting for</th><th class="n">Flaky signature</th><th class="n">Unknown</th><th>Last scan</th></tr></thead><tbody data-draw="repo-waiting"></tbody></table></div>
-    </section>
-    <ul class="ff-stages rg-strip" data-draw="repo-groups" data-source="repos" aria-label="Statuses"></ul>
-    <p class="fx-legend" id="fixes-legend">Fixes column: <span class="fx-n" data-b="classify">to classify</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="cand">candidates</span> (latest scan, no fix record yet) <span class="fx-sep">/</span> <span class="fx-n" data-b="wip">WIP</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="ready">PR ready to open</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="open">open PR, not waiting on you</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="me">waiting on you</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="merged">merged or already fixed</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="hold">on hold</span> <span class="fx-sep">/</span> <span class="fx-n" data-b="closed">rejected or dropped</span></p>
+    <p class="rg-lede">The repositories followed, those with work left first. Pending opens the Candidates site: a cause that failed at least twice has no fix record, or failures wait for a triage. WIP and Open lead to the fixes on the Flaky tests tab.</p>
+    <div class="rt-wrap"><table class="rt" id="repo-followed" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th title="Last day the scan covers">Scan</th><th data-field="triaged_on">Triage</th><th data-field="analysed_on">Analysis</th><th>Candidates</th><th>Fixes</th><th></th></tr></thead><tbody data-draw="repo-followed"></tbody></table></div>
     <p class="ff-empty" id="repo-unsaved" hidden>That decision wasn't saved.</p>
     <div>
     <details class="rg" id="rg-tbd" data-g="tbd" open>
       <summary><span class="ff-pill" data-tone="muted" data-dashed>tbd</span> <b class="ff-count" data-draw="rg-count" data-g="tbd">—</b><span class="rg-mean">No check and no decision yet: choose to check or not interested.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="tbd"></tbody></table></div>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="tbd"></tbody></table></div>
     </details>
-    <details class="rg" id="rg-tracked" data-g="tracked" open>
-      <summary><span class="ff-pill" data-tone="ok">Tracked</span> <b class="ff-count" data-draw="rg-count" data-g="tracked">—</b><span class="rg-mean">An active stack with its own coordinator; its fixes are in the Flaky tests tab.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="tracked"></tbody></table></div>
+    <details class="rg" id="rg-partial" data-g="partial">
+      <summary><span class="ff-pill" data-tone="warn">Partial, not scanned</span> <b class="ff-count" data-draw="rg-count" data-g="partial">—</b><span class="rg-mean">Some evidence, too thin for a stack, and no scan yet.</span></summary>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="partial"></tbody></table></div>
     </details>
-    <details class="rg" id="rg-scan" data-g="scan" open>
-      <summary><span class="ff-pill" data-tone="ok">Worth a scan</span> <b class="ff-count" data-draw="rg-count" data-g="scan">—</b><span class="rg-mean">The 90-day check found tests that fail, then pass on a re-run: worth a full scan.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="scan"></tbody></table></div>
-    </details>
-    <details class="rg" id="rg-partial" data-g="partial" open>
-      <summary><span class="ff-pill" data-tone="warn">Partial</span> <b class="ff-count" data-draw="rg-count" data-g="partial">—</b><span class="rg-mean">Some evidence, too thin for a stack: one fix, or more log reading needed.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="partial"></tbody></table></div>
-    </details>
-    <details class="rg" id="rg-to-check" data-g="to-check" open>
+    <details class="rg" id="rg-to-check" data-g="to-check">
       <summary><span class="ff-pill" data-tone="info">To check</span> <b class="ff-count" data-draw="rg-count" data-g="to-check">—</b><span class="rg-mean">No check yet: a discovery session checks each.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="to-check"></tbody></table></div>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="to-check"></tbody></table></div>
     </details>
     <details class="rg" id="rg-no" data-g="no">
       <summary><span class="ff-pill" data-tone="bad">Checked: no</span> <b class="ff-count" data-draw="rg-count" data-g="no">—</b><span class="rg-mean">Failures are infrastructure or deterministic.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="no"></tbody></table></div>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="no"></tbody></table></div>
     </details>
     <details class="rg" id="rg-excluded" data-g="excluded">
       <summary><span class="ff-pill" data-tone="muted">Not scannable</span> <b class="ff-count" data-draw="rg-count" data-g="excluded">—</b><span class="rg-mean">A skeleton, the test tool itself, a rewritten history, or no tests in GitHub Actions.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="excluded"></tbody></table></div>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="excluded"></tbody></table></div>
     </details>
     <details class="rg" id="rg-not-interested" data-g="not-interested">
       <summary><span class="ff-pill" data-tone="muted" data-dashed>Not interested</span> <b class="ff-count" data-draw="rg-count" data-g="not-interested">—</b><span class="rg-mean">No check yet, and you chose to skip it.</span></summary>
-      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-field="desc">Description</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th data-field="detail">Details</th><th>Fixes</th><th>Handover</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="not-interested"></tbody></table></div>
+      <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="not-interested"></tbody></table></div>
     </details>
     </div>
   </section>
@@ -881,11 +865,8 @@
   window.addEventListener('hashchange', () => { window.ffHoOpen(hoTarget()); });
 
   // PHPUnit repos to scan (data/flaky/repos). Handover links and prompts are computed, never stored.
-  const RG = [['tbd', 'tbd', 'muted'], ['tracked', 'Tracked', 'ok'], ['scan', 'Worth a scan', 'ok'], ['partial', 'Partial', 'warn'], ['to-check', 'To check', 'info'], ['no', 'Checked: no', 'bad'], ['excluded', 'Not scannable', 'muted'], ['not-interested', 'Not interested', 'muted']];
-  const RG_DASHED = ['tbd', 'not-interested'];
   const RG_CHECKED = ['tracked', 'scan', 'partial', 'no', 'excluded'];
-  const RG_ORDER = RG.map((g) => g[0]);
-  // Fixes column buckets, in display order: [key, stages, label]. Colors in .fx-n[data-b].
+  // Stage groups: [key, stages, label]. Colors in .ff-pill[data-g].
   const FIX_BUCKETS = [
     ['wip', ['investigating', 'fix-proposed', 'in-review', 'rework'], 'WIP'],
     ['ready', ['green'], 'PR ready to open'],
@@ -896,13 +877,41 @@
     ['closed', ['rejected', 'dropped'], 'Rejected or dropped'],
   ];
   window.ffStageGroup = (s) => { for (const [b, stages] of FIX_BUCKETS) if (stages.includes(s)) return b; return ''; };
-  window.ffRepoGroup = (r) => RG_CHECKED.includes(r.status) ? r.status : (['to-check', 'not-interested'].includes(r.decision) ? r.decision : 'tbd');
+  // What a repository has under way: a fix before its pull request, an open pull request. On hold and ended ones don't count.
+  window.ffRepoFixes = (r) => {
+    const d = dash.data('fixes'), has = (keys) => d.status === 'ok' && d.data.some((x) => window.ffFixRepo(x) === r.repo && keys.includes(window.ffStageGroup(x.stage)));
+    return { wip: has(['wip', 'ready']), open: has(['open', 'me']) };
+  };
+  window.ffRepoPipe = (r) => (r.pipe && typeof r.pipe === 'object' ? r.pipe : null);
+  // Followed: tracked, worth a scan, or partial with a scan or a fix under way. Every other repository is in a list by status.
+  window.ffRepoGroup = (r) => {
+    if (r.status === 'tracked' || r.status === 'scan') return 'followed';
+    if (r.status === 'partial') { const f = window.ffRepoFixes(r); return window.ffRepoPipe(r) || f.wip || f.open ? 'followed' : 'partial'; }
+    if (RG_CHECKED.includes(r.status)) return r.status;
+    return ['to-check', 'not-interested'].includes(r.decision) ? r.decision : 'tbd';
+  };
+  // Pending candidates: 'yes', 'no', 'uncounted' (`pipe` without `pending`: written by an older flaky_scan.py) or 'unscanned'.
+  window.ffRepoPending = (r) => {
+    const p = window.ffRepoPipe(r);
+    if (!p) return 'unscanned';
+    return typeof p.pending !== 'number' ? 'uncounted' : p.pending > 0 ? 'yes' : 'no';
+  };
   window.ffRepoRows = () => {
     const d = dash.data('repos');
     if (d.status !== 'ok') return null;
     return d.data.filter((r) => typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo))
-      .sort((a, b) => (RG_ORDER.indexOf(window.ffRepoGroup(a)) - RG_ORDER.indexOf(window.ffRepoGroup(b))) || ((Number(b.stars) || 0) - (Number(a.stars) || 0)));
+      .sort((a, b) => ((Number(b.stars) || 0) - (Number(a.stars) || 0)) || a.repo.localeCompare(b.repo));
   };
+  // The followed ones: work left and no fix under way, then work left and a fix under way, then the rest; in each, the
+  // oldest analysis first, no analysis before any, then by name. A repository not scanned or not counted has work left.
+  window.ffFollowed = () => {
+    const rows = window.ffRepoRows();
+    if (!rows) return null;
+    const rank = (r) => { const f = window.ffRepoFixes(r); return window.ffRepoPending(r) === 'no' ? 2 : f.wip || f.open ? 1 : 0; };
+    return rows.filter((r) => window.ffRepoGroup(r) === 'followed').map((r) => [r, rank(r), window.ffDay(r.analysed_on)])
+      .sort(([a, ka, da], [b, kb, db]) => (ka - kb) || da.localeCompare(db) || a.repo.localeCompare(b.repo)).map(([r]) => r);
+  };
+  window.ffDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
   // Latest handover of a stack: the newest coordinator one, else the newest of any role (single-fix stacks, discovery).
   window.ffLatestHo = (stack) => {
     const rows = window.ffHoRows();
@@ -944,12 +953,16 @@
   };
   dash.draw('board-title', (el) => { el.textContent = window.ffBoardTitle(); });
   // The Candidates site's address: the record `candidates` of data/flaky/links ({url}). Without it, no link.
-  dash.draw('candidates-link', (el) => {
+  window.ffSite = () => {
     const d = dash.data('links'), l = d.status === 'ok' ? d.data.find((x) => x.id === 'candidates') : null;
+    return l && isHttps(l.url) ? l.url : '';
+  };
+  dash.draw('candidates-link', (el) => {
+    const url = window.ffSite();
     el.replaceChildren();
-    if (!l || !isHttps(l.url)) return;
+    if (!url) return;
     const a = document.createElement('a');
-    a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Candidates ↗';
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Candidates ↗';
     el.append(a);
   });
   // Tabs: Flaky tests / Repos / Handovers. Several sections may share one tab (data-tab).
@@ -982,10 +995,6 @@
     window.ffTab('handovers', false);
     requestAnimationFrame(() => { if (window.ffHoOpen(h)) window.ffHoDone = true; });
   });
-  document.querySelectorAll('#repos').forEach((s) => s.addEventListener('click', (e) => {
-    const b = e.target.closest('.rt-x');
-    if (b) b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
-  }));
   window.ffRepoGoTo = (g) => {
     document.querySelectorAll('details.rg').forEach((d) => {
       if (d.dataset.g !== g) return;
@@ -998,55 +1007,9 @@
     document.querySelectorAll('details.rg').forEach((d) => { d.hidden = !rows || !rows.some((r) => window.ffRepoGroup(r) === d.dataset.g); });
   });
 
-  // Waiting view: a triage while the latest scan's counts (`pipe`) are not zero, a first check for the repositories
-  // marked to check, a scan for a tracked or scan-worthy repository with no counts yet.
-  window.ffWaiting = () => {
-    const rows = window.ffRepoRows();
-    if (!rows) return null;
-    const out = [];
-    for (const r of rows) {
-      const g = window.ffRepoGroup(r), p = (r.pipe && typeof r.pipe === 'object') ? r.pipe : null;
-      const flaky = p ? Number(p.candidates) || 0 : 0, unknown = p ? Number(p.to_classify) || 0 : 0;
-      if (flaky + unknown > 0) out.push({ r, k: 0, what: 'Triage', flaky, unknown, at: p.at });
-      else if (!p && ['tracked', 'scan'].includes(g)) out.push({ r, k: 1, what: 'Scan' });
-      else if (g === 'to-check') out.push({ r, k: 2, what: 'First check' });
-    }
-    return out.sort((a, b) => (a.k - b.k) || ((b.flaky || 0) - (a.flaky || 0)) || ((b.unknown || 0) - (a.unknown || 0)));
-  };
-  dash.onData(() => { const w = window.ffWaiting(); document.querySelectorAll('#repo-waiting').forEach((x) => { x.hidden = !w || !w.length; }); });
-  dash.draw('repo-waiting', (tbody) => {
-    tbody.replaceChildren();
-    for (const { r, k, what, flaky, unknown, at } of window.ffWaiting() || []) {
-      const tr = tbody.insertRow(); tr.dataset.key = r.id;
-      const [cRepo, cWhat, cFlaky, cUnk, cAt] = ['Repo', 'Waiting for', 'Flaky signature', 'Unknown', 'Last scan'].map((l) => { const c = tr.insertCell(); c.dataset.l = l; return c; });
-      cRepo.className = 'rt-repo'; cFlaky.className = cUnk.className = 'n';
-      const a = document.createElement('a'); a.href = window.ffRepoUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
-      cRepo.append(a);
-      cWhat.textContent = what;
-      cFlaky.textContent = k ? '—' : flaky; cUnk.textContent = k ? '—' : unknown;
-      cAt.textContent = at ? String(at) : '—';
-    }
-  });
-
   dash.draw('fix-count', (el) => { const rows = window.ffShownRows(); el.textContent = rows ? rows.length : '—'; });
-  dash.draw('repo-count', (el) => { const rows = window.ffRepoRows(); el.textContent = rows ? rows.length : '—'; });
+  dash.draw('repo-count', (el) => { const rows = window.ffFollowed(); el.textContent = rows ? rows.length : '—'; });
   dash.draw('rg-count', (el) => { const rows = window.ffRepoRows(); el.textContent = rows ? rows.filter((r) => window.ffRepoGroup(r) === el.dataset.g).length : '—'; });
-  dash.draw('repo-groups', (el) => {
-    const rows = window.ffRepoRows();
-    el.replaceChildren();
-    for (const [g, label, tone] of RG) {
-      const n = rows ? rows.filter((r) => window.ffRepoGroup(r) === g).length : null;
-      if (g === 'tbd' && !n) continue;
-      const li = document.createElement('li');
-      const chip = document.createElement(n ? 'a' : 'span'); chip.className = 'ff-chip';
-      if (!n) chip.dataset.empty = '';
-      else { chip.href = '#rg-' + g; chip.onclick = (e) => { e.preventDefault(); window.ffRepoGoTo(g); }; }
-      const pill = document.createElement('span'); pill.className = 'ff-pill'; pill.dataset.tone = tone; pill.textContent = label;
-      if (RG_DASHED.includes(g)) pill.dataset.dashed = '';
-      const c = document.createElement('b'); c.textContent = n == null ? '—' : n;
-      chip.append(pill, c); li.append(chip); el.append(li);
-    }
-  });
   dash.draw('triage', (el) => {
     el.replaceChildren();
     const ho = window.ffLatestHo('discovery');
@@ -1056,66 +1019,71 @@
     btn.onclick = () => window.ffCopy(btn, p, 'Copy triage prompt');
     el.append(btn);
   });
-  const RT_COLS = ['Repo', 'Description', 'Stars', 'Contributors', 'Workflows', 'Runner', 'Details', 'Fixes', 'Handover', ''];
-  dash.draw('repo-rows', (tbody) => {
+  // A repository's cell: its name, a status when given, and one sentence (`summary`, else `desc`) that opens `detail`.
+  const rtOpen = new Set(); // details left open, kept when the table is drawn again
+  const repoCell = (cell, r, status) => {
+    cell.className = 'rt-repo';
+    const a = document.createElement('a'); a.href = window.ffRepoUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
+    cell.append(a);
+    if (status) { const p = document.createElement('span'); p.className = 'ff-pill'; p.dataset.tone = status[1]; p.textContent = status[0]; cell.append(p); }
+    const detail = String(r.detail ?? '').trim(), text = String(r.summary ?? '').trim() || String(r.desc ?? '').trim();
+    if (!detail) {
+      if (text) { const p = document.createElement('p'); p.className = 'rt-sum'; p.textContent = text; cell.append(p); }
+      return;
+    }
+    const d = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
+    d.className = 'rt-more'; s.textContent = text || 'Details'; p.textContent = detail; d.open = rtOpen.has(r.id);
+    d.ontoggle = () => { if (d.open) rtOpen.add(r.id); else rtOpen.delete(r.id); };
+    d.append(s, p); cell.append(d);
+  };
+  const rowOf = (tbody, r, cols) => {
+    const tr = tbody.insertRow(); tr.dataset.key = r.id;
+    return cols.map((l) => { const c = tr.insertCell(); if (l) c.dataset.l = l; return c; });
+  };
+  const FOLLOWED = { tracked: ['Tracked', 'ok'], scan: ['Worth a scan', 'info'], partial: ['Partial', 'warn'] };
+  dash.draw('repo-followed', (tbody) => {
     tbody.replaceChildren();
-    const rows = window.ffRepoRows();
-    if (!rows) return;
-    const g = tbody.dataset.g;
-    const fx = dash.data('fixes');
-    const fixes = fx.status === 'ok' ? fx.data : [];
-    for (const r of rows.filter((x) => window.ffRepoGroup(x) === g)) {
-      const tr = tbody.insertRow(); tr.dataset.key = r.id;
-      const [cRepo, cDesc, cStars, cContrib, cWf, cRun, cDet, cFix, cHo, cAct] = RT_COLS.map((l) => { const c = tr.insertCell(); if (l) c.dataset.l = l; return c; });
-      cRepo.className = 'rt-repo';
-      const a = document.createElement('a'); a.href = window.ffRepoUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.repo;
-      cRepo.append(a);
-      const clamp = (cell, text, cls, title) => {
-        if (!text) return;
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'rt-x ' + cls; b.title = title;
-        b.setAttribute('aria-expanded', 'false'); b.textContent = text; cell.append(b);
-      };
-      clamp(cDesc, String(r.desc ?? '').trim(), 'rt-desc', 'Show the full description');
-      for (const [c, f] of [[cStars, 'stars'], [cContrib, 'contrib'], [cWf, 'wf']]) { c.className = 'n'; c.textContent = r[f] == null ? '—' : Number(r[f]).toLocaleString('en-US'); }
-      cRun.textContent = r.runner || '—';
-      clamp(cDet, String(r.detail ?? '').trim(), 'rt-det', 'Show the details');
-      const mine = fixes.filter((x) => window.ffFixRepo(x) === r.repo);
-      const pipe = (r.pipe && typeof r.pipe === 'object') ? r.pipe : null;
-      if (mine.length || pipe) {
-        cFix.className = 'ff-small';
-        const parts = [];
-        const num = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '') ? Number(v) : null;
-        const cells = [
-          ['classify', pipe ? num(pipe.to_classify) : null, 'To classify (latest scan' + (pipe && pipe.at ? ', ' + String(pipe.at) : '') + ')'],
-          ['cand', pipe ? num(pipe.candidates) : null, 'Candidates, no fix record yet (latest scan' + (pipe && pipe.at ? ', ' + String(pipe.at) : '') + ')'],
-          ...FIX_BUCKETS.map(([b, stages, label]) => [b, mine.filter((x) => stages.includes(x.stage)).length, label]),
-        ];
-        cells.forEach(([b, n, label], i) => {
-          if (i) { const sep = document.createElement('span'); sep.className = 'fx-sep'; sep.textContent = ' / '; cFix.append(sep); }
-          const s = document.createElement('span'); s.className = 'fx-n'; s.dataset.b = b; s.textContent = n == null ? '—' : n; s.title = `${label}: ${n == null ? 'not counted yet' : n}`;
-          if (!n) s.dataset.zero = '';
-          cFix.append(s);
-          parts.push(`${n == null ? 'no count' : n} ${label.toLowerCase()}`);
-        });
-        cFix.setAttribute('aria-label', `${mine.length} fixes: ${parts.join(', ')}`);
+    const site = window.ffSite();
+    for (const r of window.ffFollowed() || []) {
+      const [cRepo, cScan, cTri, cAna, cCand, cFix, cAct] = rowOf(tbody, r, ['Repo', 'Scan', 'Triage', 'Analysis', 'Candidates', 'Fixes', '']);
+      repoCell(cRepo, r, FOLLOWED[r.status]);
+      const pipe = window.ffRepoPipe(r);
+      for (const [c, v] of [[cScan, pipe && pipe.at], [cTri, r.triaged_on], [cAna, r.analysed_on]]) { c.className = 'rt-day'; c.textContent = window.ffDay(v) || '—'; }
+      const pending = window.ffRepoPending(r);
+      if (pending === 'yes') {
+        const a = document.createElement(site ? 'a' : 'span'); a.className = 'ff-pill'; a.dataset.tone = 'info'; a.textContent = 'Pending';
+        if (site) { a.href = site.split('#')[0] + '#repo=' + encodeURIComponent(r.repo); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = `Candidates of ${r.repo}`; }
+        const box = document.createElement('div'); box.className = 'rt-links'; box.append(a); cCand.append(box);
+      } else cCand.textContent = { no: '—', uncounted: 'Not counted', unscanned: 'Not scanned' }[pending];
+      const f = window.ffRepoFixes(r), box = document.createElement('div'); box.className = 'rt-links';
+      for (const [k, label] of [['wip', 'WIP'], ['open', 'Open']]) {
+        if (!f[k]) continue;
+        const a = document.createElement('a'); a.className = 'ff-pill'; a.dataset.g = k; a.href = '#tab-fixes'; a.textContent = label; a.title = `Fixes of ${r.repo}`;
+        a.onclick = (e) => { e.preventDefault(); window.ffRepoPick(r.repo); dash.draw('repo-filter'); window.ffTab('fixes'); };
+        box.append(a);
       }
+      if (box.childNodes.length) cFix.append(box); else cFix.textContent = '—';
       const ho = window.ffLatestHo(r.stack);
       if (ho) {
-        cHo.className = 'ff-small';
-        const l = document.createElement('a'); l.href = '#' + encodeURIComponent(ho.id); l.className = 'rt-ho'; l.textContent = ho.id.replace(/^handover-/, '');
-        l.onclick = (e) => {
-          e.preventDefault();
-          try { history.replaceState(null, '', '#' + encodeURIComponent(ho.id)); } catch (x) {}
-          window.ffHoDone = false;
-          window.ffTab('handovers', false);
-          requestAnimationFrame(() => { if (window.ffHoOpen(ho.id)) window.ffHoDone = true; });
-        };
-        cHo.append(l);
+        const act = document.createElement('div'), b = document.createElement('button'), text = window.ffPrompt(ho, r);
+        act.className = 'ff-act'; b.type = 'button'; b.textContent = 'Copy prompt';
+        b.onclick = () => window.ffCopy(b, text, 'Copy prompt');
+        act.append(b); cAct.append(act);
       }
+    }
+  });
+  dash.draw('repo-rows', (tbody) => {
+    tbody.replaceChildren();
+    const g = tbody.dataset.g;
+    for (const r of (window.ffRepoRows() || []).filter((x) => window.ffRepoGroup(x) === g)) {
+      const [cRepo, cStars, cContrib, cWf, cRun, cAct] = rowOf(tbody, r, ['Repo', 'Stars', 'Contributors', 'Workflows', 'Runner', '']);
+      repoCell(cRepo, r);
+      for (const [c, f] of [[cStars, 'stars'], [cContrib, 'contrib'], [cWf, 'wf']]) { c.className = 'n'; c.textContent = r[f] == null ? '—' : Number(r[f]).toLocaleString('en-US'); }
+      cRun.textContent = r.runner || '—';
       const act = document.createElement('div'); act.className = 'ff-act';
-      if (ho && ['tracked', 'scan', 'partial'].includes(g)) {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy prompt';
-        const text = window.ffPrompt(ho, r);
+      const ho = g === 'partial' ? window.ffLatestHo(r.stack) : null;
+      if (ho) {
+        const b = document.createElement('button'), text = window.ffPrompt(ho, r); b.type = 'button'; b.textContent = 'Copy prompt';
         b.onclick = () => window.ffCopy(b, text, 'Copy prompt');
         act.append(b);
       }

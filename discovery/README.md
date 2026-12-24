@@ -16,25 +16,26 @@ write to it.
   (`git clone --bare --filter=tree:0`; `git log --format=%aE | sort -fu`). People with several emails count more than once;
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors plus the repos the analysis already
-  works on: a status strip as table of contents, then one collapsible table per
-  status, sorted by stars: tbd first (shown only when not empty), then tracked, worth a scan, partial, to check (open), then
-  checked: no, not scannable, not interested (collapsed). Rows stack as cards on a phone.
+  works on. The Repos tab links the Candidates site to the Flaky tests tab: one table of the followed repos (`tracked`, `scan`,
+  and `partial` with a scan or a fix under way) with the days of the last scan, triage and full analysis, Pending (`pipe.pending`
+  above 0) and WIP / Open, those with work left first; then one collapsible list per status for the others, sorted by stars: tbd (open,
+  shown only when not empty), partial and not scanned, to check, checked: no, not scannable, not interested. Rows stack as cards on a phone.
 - The analysis records its pool snapshot (date, counts, extra repos) in its own `discovery/RESULTS.md`, not in this file
   (section 6).
 
 ## 2. Board data (`data/flaky/repos`)
 One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
-`{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, detail, stack?, fork?, pipe?, decision?, decision_at?, updated_at, updated_by}`.
-- **Sessions write** `status`, `detail`, `stack`, `fork`, `pipe`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
+`{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, summary?, detail, stack?, fork?, pipe?, triaged_on?, analysed_on?, decision?, decision_at?, updated_at, updated_by}`.
+- **Sessions write** `status`, `summary`, `detail`, `stack`, `fork`, `pipe`, `triaged_on`, `analysed_on`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
   `db_get`; never `set` an existing document, it would drop the user's decision). `updated_at`: from the clock (PROTOCOL.md section 0, **Times**). `detail` is one paragraph: date, verdict,
-  evidence with run ids. `pipe` = `{to_classify, candidates, at}` from `flaky_scan.py --dir <dir> pipe` (PROTOCOL.md section 0). `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
+  evidence with run ids; `summary` is its one-sentence form, the only text shown until a click. `pipe` = `{to_classify, candidates, pending, at}` from `flaky_scan.py --dir <dir> pipe`; it and the two dates: PROTOCOL.md section 0, "Who updates a repo document". `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
   first handover); `fork` = `<fork account>/<repo>-fork` once it exists (section 5.1; the fork account: `KNOWLEDGE.md` "This analysis").
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
   sessions. Only an `unchecked` repo shows it.
 - **Nothing else is stored.** The page computes, from `data/flaky/sessions` and `data/flaky/fixes`: the latest handover of the
-  repo's `stack` (newest `coordinator` one, else the newest of any role) and its link; the "Copy prompt" text (PROTOCOL.md section 0
-  rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); the count of fix records
-  whose `repo` matches; the triage prompt (latest `discovery` handover). So no session updates links or prompts.
+  repo's `stack` (newest `coordinator` one, else the newest of any role); the "Copy prompt" text (PROTOCOL.md section 0
+  rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); whether a fix
+  record of this `repo` is under way (WIP) or has an open pull request (Open); the triage prompt (latest `discovery` handover). So no session updates links or prompts.
 - New repo (outside the snapshot): `set` it once with the static fields and `status: unchecked`.
 
 | `status` | meaning |

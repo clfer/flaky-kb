@@ -3,7 +3,7 @@
 What the public Candidates site shows and how it is built and deployed (sections 1 and 3), and how the private board's page is written (section 2). This file belongs to the method (`METHOD-PATHS`). The rest of the board (records, stages, who writes what): `PROTOCOL.md` section 0.
 
 ## 1. What the site shows
-The site shows the backlog of all stacks as one list, not split by repository: cards (one per cause) and rows (one per test) in groups, most failures first. A "Repository" menu narrows them to one repository; the choice is kept in that browser only. Each repository's name has its own color, given out by the page from the list of repositories: a new one shifts the others. The board links to the site, beside its tabs.
+The site shows the backlog of all stacks as one list, not split by repository: cards (one per cause) and rows (one per test) in groups, most failures first. A "Repository" menu narrows them to one repository; the choice is kept in that browser only. A link that ends in `#repo=<owner>/<repo>` opens the site on that repository without changing the kept choice (the board's Repos tab uses it). Each repository's name has its own color, given out by the page from the list of repositories: a new one shifts the others. The board links to the site, beside its tabs.
 
 **Data.** `python3 flaky-scan/flaky_scan.py --dir flaky-scan/<dir> candidates` (also run by `all`) writes `flaky-scan/<dir>/out/candidates/{candidates,others,groups}.json` (git-ignored): `candidates.json` the fixer targets, `others.json` every other backlog entry, `groups.json` the cards. The site shows the three files of every state dir merged into one set (`flaky-scan/README.md`, "Candidates files").
 

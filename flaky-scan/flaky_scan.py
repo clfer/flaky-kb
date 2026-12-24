@@ -4862,9 +4862,32 @@ def cmd_pages(args, here=None):
         print(f"{os.path.join(args.out, 'data', n)}: {len(d['rows'])} rows", file=sys.stderr)
 
 
+PENDING_FAILURES = 2  # a cause with fewer failures is not pending: the fixer gate's minimum (PROTOCOL.md section 1)
+
+
+def pending_work(backlog, causes, skip=(), cutoff=""):
+    """What the Candidates site shows as work with no board record, beyond pipe_counts' two counts: the cards of
+    PENDING_FAILURES failures or more (a CI card unless parked), the entries of `todo` / `ci` and `todo` / `nocause`, and
+    the failures back after a fix that has a record. Over the whole backlog, since a card also sums entries `candidates` leaves out.
+    One state directory at a time: a cause with one failure in each of two directories is not seen."""
+    recs, n = [], 0
+    for eid, e in backlog.items():
+        if not e["occurrences"]:
+            continue
+        group, board = board_group(e, causes, skip, cutoff), effective_board(e, causes)
+        n += group in (["todo", "ci"], ["todo", "nocause"]) or (group == ["regressed", "again"] and bool(board))
+        recs.append({"test": e["key"], "sig": e["sig"], "group": group, "board": board,
+                     "cause": e["cause"] if e.get("cause") in causes else "", "occurrences": len(e["occurrences"]),
+                     "last_seen": max(o["date"] for o in e["occurrences"]), "branches": []})
+    return n + sum(1 for g in cause_groups(recs, causes, "")
+                   if not g["board"] and g["failures"] >= PENDING_FAILURES and g["group"] != ["ci", "parked"])
+
+
 def pipe_counts(args):
-    """out/backlog.json -> {to_classify, candidates, until}: the board's pipe counts for this state dir (the repo's Fixes column).
-    Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
+    """out/backlog.json -> {to_classify, candidates, pending, until}: the board's pipe counts for this state dir. `pending`, the
+    other two included, is what the board's Repos tab reads: above 0, the repository has pending candidates (pending_work).
+    The other two are
+    counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
@@ -4890,7 +4913,7 @@ def pipe_counts(args):
             n["to_classify"] += 1
         elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
-    return {**n, "until": scan.get("until") or ""}
+    return {**n, "pending": sum(n.values()) + pending_work(backlog, causes, skip, cutoff), "until": scan.get("until") or ""}
 
 
 def cmd_pipe(args):
@@ -6253,6 +6276,33 @@ def cmd_selftest(args):
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
+    # pending_work: what the board's Repos tab calls pending
+    def pw(status="triaged", cls="flaky", n=2, kind="test", **kw):
+        e = {"key": "A::t", "sig": "s", "kind": kind, "classification": cls, "status": status, **kw,
+             "occurrences": [{"branch": "b", "date": f"2026-11-0{i + 1}"} for i in range(n)]}
+        return pending_work({"A::t#s": e}, pcs)
+    pcs = {"new": {"title": "N", "board": ""}, "held": {"title": "H", "board": "fix-1"},
+           "no": {"title": "C", "board": "", "actionable": "no", "actionable_on": "2026-11-09"},
+           "again": {"title": "C", "board": "", "actionable": "no", "actionable_on": "2026-11-01"}}
+    one = {"key": "A::u", "sig": "s", "kind": "test", "classification": "flaky", "status": "triaged", "cause": "new",
+           "occurrences": [{"branch": "b", "date": "2026-11-01"}]}
+    pending = {
+        "a cause with no record": pw(cause="new") == 1,
+        "a cause that failed once is not": pw(cause="new", n=1) == 0,
+        "failures summed over the cause, counted once": pending_work({"a": one, "b": dict(one, key="A::v")}, pcs) == 1,
+        "a cause or an entry with a record is not": (pw(cause="held"), pw(board="fix-2")) == (0, 0),
+        "a flaky verdict with no cause": pw(n=1) == 1,
+        "a CI cause with no verdict, and one failing again after a no": (pw(cls="infra", cause="new"), pw(cls="infra", cause="again")) == (1, 1),
+        "a parked CI cause is not": pw(cls="infra", cause="no") == 0,
+        "ruled, fixed and real entries are not": [pw(s, cause="new") for s in ("not-flaky", "wontfix")] + [pw(cls="real")] == [0, 0, 0],
+        "failures back after a fix that has a record": pw("regressed", board="fix-2") == 1,
+        "new entries are left to the other counts": (pw("new"), pw("regressed")) == (0, 0),
+    }
+    cases = dict(cases, pending_work=None)
+    st.done = len(cases)
+    if not all(pending.values()):
+        failed.append("pending_work")
+        print(f"FAIL pending_work: {[k for k, v in pending.items() if not v]}", file=sys.stderr)
     # CI cards and state-leak cards: a CI card's state from its cause's verdict, the order, no fixer prompt; a
     # state-leak card's prompt gets the sentence of fixer-prompt.md; classify never sets class state-leak
     def cv(v="", on=""):
@@ -9169,7 +9219,7 @@ def main():
     bf.add_argument("--remote", default="origin")
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--refresh", action="store_true")
-    pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates) as JSON")
+    pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates, pending) as JSON")
     cd = sub.add_parser("candidates", help="write candidates/*.md, candidates.json, others.json and groups.json")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/); targets/ and repro/ are read next to it")
     sr = sub.add_parser("scan-report", help="the totals of a SCAN-<date>.md against a commit, each with a second count")

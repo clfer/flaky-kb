@@ -11,7 +11,7 @@ classify [--repo]    ──► out/backlog.json + manual.json    one entry per `
 link                 ──► manual.json + out/ links  related issues/PRs (search cached per repository in .cache/search/)
 report               ──► out/BACKLOG.md                ranked table: flaky › unknown › real, by occurrences
 candidates           ──► out/candidates/*.md + README.md + candidates.json + others.json + groups.json   one brief per open flaky/unknown entry; the Candidates files, which the site shows (generated; never edit)
-pipe                 ──► stdout JSON                   board pipe counts: to_classify (unknown, status new) and candidates (flaky, new/regressed), among the listed candidates with no board record
+pipe                 ──► stdout JSON                   board pipe counts: to_classify (unknown, status new) and candidates (flaky, new/regressed), among the listed candidates with no board record; pending: those, plus the causes that failed twice or more and the verdicts without a cause that have no record (`pending_work`)
 annotate             ──► manual.json + out/backlog.json    status / owner / notes (`--notes` replaces, `--append-notes` adds a dated line) / classification_override / fixed_by / board / cause; `--accept-suggested T|D` confirms a suggested verdict
 cause                ──► causes.json                   create or edit a cause: title, mechanism, evidence, fix idea, board record
 claim                ──► origin's main                 at Pick: the board record of a cause or entry, committed and pushed ("Claiming" below)

@@ -350,12 +350,28 @@
     setColors(names);
     sel.append(...names.map((r) => new Option(repoLabel(r), r)));
     try { const saved = localStorage.getItem(REPO_KEY); if (names.includes(saved)) sel.value = saved; } catch (e) { /* storage refused: all repositories */ }
+    // A link to one repository, `#repo=owner/name` (the board's Repos tab): it wins over the saved choice and is not saved.
+    // A repository the site does not list shows all of them rather than the saved one.
+    const fromHash = () => {
+      const h = /^#repo=(.+)$/.exec(location.hash);
+      if (!h) return false;
+      let r = '';
+      try { r = decodeURIComponent(h[1]); } catch (e) { /* malformed: all repositories */ }
+      sel.value = names.includes(r) ? r : '';
+      return true;
+    };
     const draw = () => {
       $('none-shown').hidden = !sel.value || m.repos.has(sel.value);
       $('groups').replaceChildren(groupsEl(m, sel.value));
       drawScans(pipe.rows, sel.value);
     };
-    sel.onchange = () => { try { localStorage.setItem(REPO_KEY, sel.value); } catch (e) { /* not kept */ } draw(); };
+    sel.onchange = () => {
+      try { localStorage.setItem(REPO_KEY, sel.value); } catch (e) { /* not kept */ }
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search); // else a reload undoes the choice
+      draw();
+    };
+    window.addEventListener('hashchange', () => { if (fromHash()) draw(); });
+    fromHash();
     draw();
   };
   start();
