@@ -32,6 +32,8 @@ A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechan
 
 **The drawing beside the title.** It links to the analysis repository, with `<owner>/<repo>` as its tooltip: document `data/flaky/links/repository`, `{url, color}`, `color` optional (`#rrggbb`, grey without it). Without the document, the drawing has no link. The page holds its own copy of the `<g>` of `board/pages/icon.svg`; the selftest compares them.
 
+**Nested fields.** `dash.data` gives a field that holds an object (a repo document's `pipe`) as JSON text: parse it (`ffRepoPipe`). A local copy of the page fed with the documents as they are does not show the mistake; after a write, read what the open board displays in `data/users/<id>/page`.
+
 **Repositories on a GitLab.** A fix record or a repo document gives its `host` (`gitlab.example.org`): the page links its repository, fork branch and merge request there. Without it, GitHub.
 
 **Writing the page, any board editor.** It follows the type's one-writer rule (text in the HTML, scripts fill only `data-draw` elements): read `artifact-type/reference/one-writer.md` with `describe_type` on the type before changing it. Never change the page in the store only: commit the change to `board/index.html`, then write it.

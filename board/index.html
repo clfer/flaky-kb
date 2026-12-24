@@ -172,7 +172,7 @@
 
 <div class="ff">
   <header>
-    <div class="ff-head"><span class="ff-mark" data-draw="board-mark" data-source="links"></span><h1 class="ff-title" id="title" data-draw="board-title" data-source="links">Flaky-test fixes</h1></div>
+    <div class="ff-head"><span class="ff-mark" data-draw="board-mark" data-source="links"></span><h1 class="ff-title" id="title" data-draw="board-title" data-source="links">—</h1></div>
     <div class="ff-repos" data-tabs="fixes"><label for="repo-filter">Repository</label><select class="dash-select" id="repo-filter" data-draw="repo-filter" data-source="fixes"></select></div>
   </header>
 
@@ -896,7 +896,12 @@
     for (const x of mine) { const g = window.ffStageGroup(x.stage); n[g] = (n[g] || 0) + 1; }
     return { all: mine.length, n };
   };
-  window.ffRepoPipe = (r) => (r.pipe && typeof r.pipe === 'object' ? r.pipe : null);
+  // The data layer gives a nested object as JSON text.
+  window.ffRepoPipe = (r) => {
+    let p = r.pipe;
+    if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = null; } }
+    return p && typeof p === 'object' ? p : null;
+  };
   // Followed: tracked, partial (fixed one by one) and, once scanned, worth a stack. Every other repository is in a list by status.
   window.ffRepoGroup = (r) => {
     if (r.status === 'tracked' || r.status === 'partial') return 'followed';
