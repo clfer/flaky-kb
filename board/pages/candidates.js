@@ -75,6 +75,8 @@
     const tpl = $('cd-groups-tpl').content;
     const known = new Set([...tpl.querySelectorAll('details.cd-sub')].map((d) => d.dataset.g + '/' + d.dataset.s));
     const cardG = new Set([...tpl.querySelectorAll('details.cd-g[data-cards]')].map((d) => d.dataset.g));
+    // Card groups the page shows in folds, one per subgroup.
+    const folded = new Set([...known].map((k) => k.split('/')[0]).filter((g) => cardG.has(g)));
     const recs = new Map(), repoOf = new Map(), repos = new Map(), unlisted = new Map();
     const all = [...cand.rows, ...oth.rows], real = list(oth.meta.realsig_by_dir);
     for (const r of all) {
@@ -94,11 +96,11 @@
       push(of(r).buckets, known.has(k) ? k : 'unlisted/', r);
     }
     for (const c of grp.rows) {
-      const g = str(list(c.group)[0]);
-      if (cardG.has(g)) push(of(c).cards, g, c); else unlisted.set('card ' + g, (unlisted.get('card ' + g) || 0) + 1);
+      const [g, s] = [str(list(c.group)[0]), str(list(c.group)[1])], k = folded.has(g) ? g + '/' + s : g;
+      if (cardG.has(g) && (k === g || known.has(k))) push(of(c).cards, g, c); else unlisted.set('card ' + k, (unlisted.get('card ' + k) || 0) + 1);
     }
     for (const x of real) of(x).realsig += num(x.entries);
-    return { recs, repoFor, repos, cardG, unlisted };
+    return { recs, repoFor, repos, cardG, unlisted, statesOn: str(grp.meta.states_read_on) };
   };
   // The lists of the repositories shown, as one set, most failures first.
   const shownLists = (m, repo) => {
@@ -109,8 +111,9 @@
     for (const l of out.cards.values()) l.sort(byCard);
     return out;
   };
+  const cardsOf = (rm, g, s) => (rm.cards.get(g) || []).filter((c) => !s || c.group[1] === s);
   const countOf = (m, rm, g, s) => {
-    if (m.cardG.has(g)) return (rm.cards.get(g) || []).length;
+    if (m.cardG.has(g)) return cardsOf(rm, g, s).length;
     if (g === 'others' && s === 'realsig') return rm.realsig;
     if (s) return (rm.buckets.get(g + '/' + s) || []).length;
     let n = g === 'others' ? rm.realsig : 0;
@@ -281,7 +284,7 @@
   const groupsEl = (m, repo) => {
     const rm = shownLists(m, repo), root = $('cd-groups-tpl').content.firstElementChild.cloneNode(true), fills = [];
     root.querySelectorAll('details.cd-g, details.cd-sub').forEach((d) => {
-      const { g, s } = d.dataset, n = countOf(m, rm, g, s), cards = rm.cards.get(g) || [];
+      const { g, s } = d.dataset, n = countOf(m, rm, g, s), cards = cardsOf(rm, g, s);
       d.hidden = !n;
       keep(d, g + '|' + (s || ''));
       d.querySelectorAll(':scope > summary .cd-n').forEach((box) => setN(box, box.dataset.nOf === 'entries' ? cards.reduce((t, c) => t + num(c.entries), 0) : n));
@@ -309,6 +312,7 @@
         });
       });
     });
+    root.querySelectorAll('[data-states]').forEach((x) => { x.hidden = !m.statesOn; x.querySelector('[data-states-on]').textContent = m.statesOn; });
     const fill = () => fills.forEach((f) => f());
     root.querySelectorAll('details.cd-g, details.cd-sub, details.cd-one').forEach((d) => d.addEventListener('toggle', fill));
     fill();

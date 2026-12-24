@@ -14,8 +14,8 @@ The scanner decides the group, not the page (`board_group` in `flaky-scan/flaky_
 - To analyze: Flaky signature, Unknown, CI failure with no card (an open CI entry with no cause), Flaky with no cause (a verdict older than `annotate`'s rule that a flaky verdict names its cause).
 - CI environment: one card per cause of CI entries (class `infra` or kind `fatal`), fixed outside the tests, with its actionable verdict; no fixer prompt. Cards with no verdict, or failing again after a "no", come first.
 - Triaged, open waits: Watch for a repeat (status `triaged`, class `unknown`; it expires after 90 days with no failure before the scan's end).
-- With a fix record: one card per board record (the cause's record, else the entry's own).
-- Others: Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Already fixed, Unattributed.
+- With a fix record: one card per board record (the cause's record, else the entry's own), in folds by the state of the fix (section 3): WIP, PR Opened, On hold, PR Merged (merged, entries not marked fixed yet), PR Closed, To release (ended with no pull request, entries still open).
+- Others: Real bug signature (loaded when opened), Ruled not flaky by triage (`not-flaky`, `wontfix`, closed CI entries included), Watch expired, Fixed by this analysis (the pull request that fixed the entry is in `pull-requests.json`; with no such number, or a GitLab issue's, its record is merged), Fixed elsewhere, Unattributed.
 - Group not listed (open, shown only when needed): records whose group the page does not know; a warning names the group. Add it to `board/pages/index.html`.
 - Scans: per state dir, what waits for a triage (`flaky_scan.py pipe`) and the last day scanned.
 
@@ -53,11 +53,24 @@ A static GitHub Pages site, built from the scan results committed in the analysi
 - `realsig.json`: the real bug signatures, one job each, loaded when their section is opened;
 - `pipe.json`: what waits for a triage in each directory (`flaky_scan.py pipe`).
 
-It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.
+It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json` or `fix-states.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.
 
-**What it shows of a fix.** The pull request once it is open, else the board id; never a board stage, a fix record or a handover. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}` (on GitLab, the merge request's address), which whoever writes `pr_url` on the board also updates. It holds no state. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
+**What it shows of a fix.** The pull request once it is open, else the board id, and the fold its state gives; never the board stage itself, a summary, a note or a handover. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}` (on GitLab, the merge request's address), which whoever writes `pr_url` on the board also updates. It holds no state. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
 
-**The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS` goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
+**The state of a fix.** `flaky-scan/fix-states.json`, `{"read_on": day, "states": {"<board id>": state}}`, a snapshot of the board that `flaky_scan.py fix-states` writes (`/flaky-kb-board-refresh` runs it); never edit it, and read the status on the board. The page gives its day: between two refreshes the site lags behind the board.
+
+| state | board stages | fold |
+|---|---|---|
+| `wip` | `investigating`, `fix-proposed`, `in-review`, `rework`, `green` | WIP; PR Opened once `pull-requests.json` has the record |
+| `open` | `created`, `ci-failed`, `waiting-for-review`, `commented`, `commented-action`, `requested-change` | PR Opened |
+| `hold` | `on-hold`, `maintainer-hold` | On hold |
+| `merged` | `merged` | PR Merged |
+| `closed` | `rejected` | PR Closed; To release with no pull request |
+| `already-fixed`, `dropped` | the same | To release |
+
+A record the file does not hold counts as `wip`. A new stage goes in `STAGE_STATES` (the selftest compares it with the board page's list).
+
+**The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS`, or part of one (`SITE_SPLITS`), goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
 
 **Deploy.** The analysis holds the workflow, `.github/workflows/pages.yml`; its repository setting Pages > Source is "GitHub Actions". A method change to the page reaches the site with the method merge and its push. Reference copy:
 ```yaml

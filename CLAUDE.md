@@ -26,7 +26,8 @@ No session id, scheduled-task id, board URL or secret in files or commit message
   one whose environment still names this repository included, stops and asks the user which analysis repository to
   start on. Here, only method changes (`METHOD-PATHS` header).
 - Never rebase an analysis's `main`: on a rejected push, `git pull --no-rebase origin main` (`PROTOCOL.md` section 0).
-- One fact in one place: link to it, don't copy it. Fix status lives on the board only.
+- One fact in one place: link to it, don't copy it. Fix status lives on the board only;
+  `flaky-scan/fix-states.json` is a coarse snapshot of it that a command writes for the site, never edited nor read as the status.
 - `python3 flaky-scan/flaky_scan.py selftest` passes before every push that touches `flaky-scan/`, and after every
   method merge.
 - Never read a whole `out/BACKLOG.md` or `failures.jsonl`: `grep` them, or use `flaky_scan.py seen`.

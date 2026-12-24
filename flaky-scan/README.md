@@ -17,6 +17,8 @@ cause                ──► causes.json                   create or edit a ca
 claim                ──► origin's main                 at Pick: the board record of a cause or entry, committed and pushed ("Claiming" below)
 backfill --repo      ──► manual.json + out/ fixed_by         from "fixed by #NNNN" notes (merge commit found with git log)
 close                ──► origin's main                 after the merge: a fix's entries `fixed` in every directory, with its fix-log row ("Closing" below; no --dir)
+release              ──► origin's main                 a fix ended unmerged: its board record off the causes and open entries ("Releasing" below; no --dir)
+fix-states           ──► origin's main                 every board record's coarse state, for the site: fix-states.json ("Fix states" below; no --dir)
 seen                 ──► stdout                        run already classified? error already seen? already fixed?
 extract [--refresh]  ──► extracts/<job>.txt            the failure output of each cached job log and its surroundings (committable)
 rebuild-check        ──► stdout                        is out/backlog.json what the committed inputs alone give?
@@ -317,8 +319,8 @@ Open leads:
 | 2 | status `fixed` and still a candidate: a branch the fix does not reach (`fix_check.open_branches`, out-of-scope branches apart) | `regressed` / `open` | bring the fix to that branch |
 | 3 | status `fixed` | `others` / `fixed` | none |
 | 4 | a CI entry (class `infra`, override included, or kind `fatal`) with a cause that `causes.json` holds | `ci` (card group) | give the card its verdict (`cause --actionable`), or fix the environment |
-| 5 | a board record: its cause's (`causes.json` `board`), else the entry's own | `board` | the fix's record on the Flaky tests tab |
-| 6 | a cause that `causes.json` holds | `analyzed` | start a fixer from the card (its `ticket` first where the analysis has a pre-fix gate) |
+| 5 | a board record, its cause's (`causes.json` `board`), else the entry's own; status `not-flaky` or `wontfix`: `others` / `ruled` | `board` | the fix's record on the Flaky tests tab |
+| 6 | a cause that `causes.json` holds; status `not-flaky` or `wontfix`: `others` / `ruled` | `analyzed` | start a fixer from the card (its `ticket` first where the analysis has a pre-fix gate) |
 | 7 | a CI entry with status `not-flaky` or `wontfix` | `others` / `ruled` | none: closed by a triage |
 | 8 | a CI entry (any other status) | `todo` / `ci` | attach it to a CI card (`annotate --status triaged --cause`) |
 | 9 | kind `unattributed` | `others` / `unattributed` | `resolve` |
@@ -329,9 +331,9 @@ Open leads:
 
 A watch is an entry with status `triaged`, class `unknown` and no board record. It expires when none of its failures, out-of-scope branches apart, falls in the `WATCH_DAYS` (90) days before scan.json `until` (the end of the scan, so a rebuild on another day files it the same way; no `until`, no expiry): it then leaves the candidates. GitHub keeps job logs about that long (`PROTOCOL.md` section 0, log retention). `candidate_scopes` and `board_group` share these rules, so no fixer target sits in Others and the fixed entries a fix does not reach are the only candidates of status `fixed`.
 
-This table is the matching order. The site shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, With a fix record (`board`), Others; only To fix is open by default (`board/README.md` section 1).
+This table is the matching order. The site shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, With a fix record (`board`), Others. It shows two pairs in parts (`SITE_SPLITS`, told apart by `pages`): `board` by the state of the fix, `others` / `fixed` by who fixed it. Only To fix is open by default (`board/README.md` section 1).
 
-The site's page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and against `board/pages/index.html`. A record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen.
+The site's page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and, `SITE_SPLITS` applied, against `board/pages/index.html`. A record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen.
 
 ## Causes
 A cause groups the entries one mechanism explains, so one fix covers them all and the fixer gate counts their failures together. It holds one type of entry only: flaky entries, state-leak entries (a state-leak card), or CI entries (a CI environment card, fixed outside the tests).
@@ -366,7 +368,7 @@ Prints one line. The board is private and out of its reach: reserve the number t
 
 The commit (`[A] <dir>: <id> claims <what>`, unsigned, the identity of git's config or environment, one file) is built on the `main` just fetched from `origin`, not in the checkout. So it works from any branch, publishes no other commit, and touches no uncommitted file; a cause that is not on `main` yet has to be pushed first. A rejected push starts again from the new `main`, check included, 5 attempts at most. Then the checkout's branch is fast-forwarded to `main`; when it cannot be (commits of its own, a file being edited) the line says `checkout not updated` and why, the checkout is left as it is, and the claim holds: `git pull --no-rebase origin main` when you need it there. `out/` is not rebuilt.
 
-A reopened entry (fixed, failing again) keeps its old record, so `claim` answers `already taken`: release that record first (`cause <slug> --board ''` or `annotate '<id>' --board ''`, committed and pushed).
+A reopened entry (fixed, failing again) keeps its old record, so `claim` answers `already taken`: release that record first ("Releasing" below).
 
 ## Closing
 ```bash
@@ -390,7 +392,24 @@ python3 flaky-scan/flaky_scan.py close fix-12 --log-file targets/symfony/FIXES.m
 
 `--also` takes any entry of the record or of the fix's other records, whatever its status, and refuses one that failed after the merge day on a branch in scope (a false alarm, a run started from an older commit: `annotate` by hand). `--with <id>` names the fix's other records when the repository does not yet.
 
-An entry set to `wontfix` keeps its record, so the site still shows it with the fix records. A new failure on a commit that has the fix makes the entry `regressed` at the next `classify --repo <clone>`, not without a clone.
+An entry set to `wontfix` or `not-flaky` keeps its record and leaves its card: the site shows it under Others, Ruled not flaky. A new failure on a commit that has the fix makes the entry `regressed` at the next `classify --repo <clone>`, not without a clone.
+
+## Releasing
+```bash
+python3 flaky-scan/flaky_scan.py release fix-12 --why 'the pause hides the race' --branch owner:fix-foo --log-file targets/symfony/FIXES.md --log '| fix-12 | … |'
+```
+The inverse of `claim`, for a fix that ended with nothing merged and whose tests someone else may try to fix. In every state directory, in one commit pushed as `claim` does: the record comes off each cause and each open entry it holds, `fix-proposed` goes back to `triaged`, and a dated line (id, branch, `--why`) joins the cause's evidence and the entries' notes. The card returns to To fix, where the fixer prompt shows that line, and `claim` takes it again. Entries `fixed`, `wontfix` or `not-flaky` keep the record. `--log-file` and `--log`: as for `close`.
+
+| line printed | what to do |
+|---|---|
+| `no cause, so no card in To fix` | the entry goes to To analyze: name its cause (`annotate --cause`) |
+| `still held by <id>` | another record holds a member of the released cause, so `claim` refuses it: release that one too if it ended |
+
+## Fix states
+```bash
+python3 flaky-scan/flaky_scan.py fix-states <file>
+```
+`<file>`: the saved answer of a query of **all** the board's fix records, or a JSON object `{id: stage}`. It writes `flaky-scan/fix-states.json`, `{"read_on": day, "states": {id: state}}`, whole, on `origin`'s `main`; what it holds and what the site does with it: `board/README.md` section 3. It refuses an unknown stage, and a file that misses a record of `pull-requests.json` or of the previous `fix-states.json`. A line `ended (<stage>), entries still open: <id> (<n>)` names a fix that ended unmerged and still holds open entries: `release` it, `close --pr` when another pull request fixed them, or rule them out (`PROTOCOL.md` section 1, Fixer protocol step 8).
 
 ## Candidates files
 `groups.json` holds the cards (`cause_groups`): one per board record (id: the cause slug that holds it, else the record id), one per cause with no record, and one per CI cause, with `board`, `group` (`board`, `analyzed`, or `ci` and the CI card's state), `type` (`flaky`, `state-leak` when a member has that class, or `ci`), `title`, `mechanism`, `evidence`, `fix_idea`, `ticket`, `members` (entry ids), `entries`, `failures` (summed), `last_seen`, `branches` and `prompt` (the fixer start prompt from `fixer-prompt.md`, filled for a cause with no board record that is not a CI card; empty otherwise); a CI card adds the cause's `actionable`, `actionable_by`, `actionable_why` and `actionable_on`. Members are the records of the `board`, `analyzed` and `ci` groups only: a fixed or regressed entry leaves its card, and a card with no member is not written. Order: CI cards in state `torule` or `repeat` before the other CI cards, then failures, then last failure (`sort_cards`; the site sorts the same way). The merge recomputes a merged CI card's state from its merged `last_seen`.

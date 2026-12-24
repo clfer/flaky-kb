@@ -22,6 +22,8 @@ git-ignored <dir>/out/, inputs and manual.json are committed):
   annotate     manual fields -> manual.json (+ out/backlog.json)
   claim        board record of a cause or entry -> causes.json / manual.json of origin's main, committed and pushed
   close        entries of a merged fix -> fixed in every manual.json of origin's main, with its fix-log row
+  release      a fix that ended unmerged: its board record off the causes and open entries of origin's main
+  fix-states   every board record's coarse state -> fix-states.json of origin's main, for the site
   seen         "run already classified? / error already seen? / already fixed?" lookups
   backfill     fixed_by from "fixed by #NNNN" notes (needs --repo, an upstream clone)
   pages        committed scans + board/pages/ -> the public Candidates site (--out; no --dir)
@@ -39,6 +41,7 @@ Stdlib only (Python >= 3.9).
 from __future__ import annotations
 
 import argparse
+import collections
 import glob
 import gzip
 import hashlib
@@ -3624,8 +3627,6 @@ def close(args, here):
     one = [o for o in ("pr", "also", "log", "log_file", "fixed_by", "merged_at", "fix_commit") if getattr(args, o)]
     if one and (len(args.ids) > 1 or args.list):
         sys.exit(f"close: --{one[0].replace('_', '-')} goes with one id, without --list")
-    if bool(args.log) != bool(args.log_file):
-        sys.exit("close: --log and --log-file go together")
     if (args.merged_at or args.fix_commit) and not args.fixed_by or args.fixed_by and not args.merged_at:
         sys.exit("close: --fixed-by, --merged-at and --fix-commit go together (--fix-commit may be absent)")
     if args.merged_at and not re.match(r"\d{4}-\d\d-\d\d(T|$)", args.merged_at):
@@ -3633,13 +3634,7 @@ def close(args, here):
     wrong = [x for x in args.fix_commit or [] if not re.fullmatch(r"[^=]+=[0-9a-f]{7,40}", x)]
     if wrong:
         sys.exit(f"close: --fix-commit {wrong[0]!r} is not BRANCH=SHA")
-    if args.log_file and (os.path.isabs(args.log_file) or ".." in args.log_file.split("/") or not args.log_file.endswith(".md")):
-        sys.exit("close: --log-file is a Markdown file, by its path from the repository's root")
-    if args.log and args.ids[0] not in LOG_ROW.findall(args.log):
-        sys.exit(f"close: --log has no table row that starts with | {args.ids[0]} |")
-    hits = private_texts(args.log or "")
-    if hits:
-        sys.exit(f"close: private text in --log: {hits[0][1]}")
+    log_check("close", args, args.ids[0])
     try:
         also = re.compile(args.also) if args.also else None
     except re.error as ex:
@@ -3711,13 +3706,7 @@ def close(args, here):
         for d in changed:
             files[f"{prefix}/{d}/manual.json"] = path = os.path.join(tmp, "new", d, "manual.json")
             jdump(path, states[d]["manual"])
-        if args.log:
-            old = read(args.log_file)
-            new = log_insert(old.decode("utf-8") if old is not None else None, args.ids[0], args.log, args.log_file)
-            if new is not None:
-                files[args.log_file] = path = os.path.join(tmp, "log.md")
-                with open(path, "w", encoding="utf-8") as f:
-                    f.write(new)
+        files.update(log_files(args, args.ids[0], read, tmp, "close"))
         return (0, f"{'closed' if files else 'not closed' if unsure else 'nothing to close'}: {', '.join(done)}", files,
                 f"[A] {', '.join(args.ids)} closed")  # no pull request there: it would post a mention upstream
     _, line = commit_on_main(here, "close", "closed", build)
@@ -3828,28 +3817,174 @@ def close_late(states, read, parent, picked, tmp):
     return late
 
 
-def log_insert(text, i, row, path):
+def log_check(cmd, args, i):
+    """Stop on --log and --log-file values that cannot be the fix-log row of record `i`."""
+    if bool(args.log) != bool(args.log_file):
+        sys.exit(f"{cmd}: --log and --log-file go together")
+    if args.log_file and (os.path.isabs(args.log_file) or ".." in args.log_file.split("/") or not args.log_file.endswith(".md")):
+        sys.exit(f"{cmd}: --log-file is a Markdown file, by its path from the repository's root")
+    if args.log and i not in LOG_ROW.findall(args.log):
+        sys.exit(f"{cmd}: --log has no table row that starts with | {i} |")
+    hits = private_texts(args.log or "")
+    if hits:
+        sys.exit(f"{cmd}: private text in --log: {hits[0][1]}")
+
+
+def log_files(args, i, read, tmp, cmd):
+    """{path of the fix log: file with the row of record `i` added}; empty with no --log, or when it has the row."""
+    if not args.log:
+        return {}
+    old = read(args.log_file)
+    new = log_insert(old.decode("utf-8") if old is not None else None, i, args.log, args.log_file, cmd)
+    if new is None:
+        return {}
+    path = os.path.join(tmp, "log.md")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
+    return {args.log_file: path}
+
+
+def log_insert(text, i, row, path, cmd="close"):
     """The fix log with the row of record `i` in its place, ids descending; None when it has one. No file yet: `row` is
     its whole text."""
     def rank(x):
         return int(re.search(r"\d+", x).group(0)), x
     if text is None:
         if not re.search(r"^\|[ :|-]+\|\s*$", row, re.M):
-            sys.exit(f"close: nothing closed, main has no {path}: check the path, or give --log the whole text of a new file, "
+            sys.exit(f"{cmd}: nothing written, main has no {path}: check the path, or give --log the whole text of a new file, "
                      "table header included")
         return row.rstrip("\n") + "\n"
     if i in LOG_ROW.findall(text):
         return None
     row = row.strip()
     if "\n" in row:
-        sys.exit(f"close: nothing closed, {path} exists: --log is its one new row")
+        sys.exit(f"{cmd}: nothing written, {path} exists: --log is its one new row")
     lines = text.splitlines()
     rows = [(n, m.group(1)) for n, m in enumerate(map(LOG_ROW.match, lines)) if m]
     at = next((n for n, x in rows if rank(x) < rank(i)), rows[-1][0] + 1 if rows else next(
         (n + 1 for n, x in enumerate(lines) if re.fullmatch(r"\|[ :|-]+\|\s*", x)), None))
     if at is None:
-        sys.exit(f"close: nothing closed, {path} has no table")
+        sys.exit(f"{cmd}: nothing written, {path} has no table")
     return "\n".join([*lines[:at], row, *lines[at:]]) + "\n"
+
+
+def cmd_release(args, here=None):
+    """Take a board record off its causes and open entries on origin's main, so that another fixer can claim them. Prints one
+    line, then one per entry that needs a look."""
+    line, notes = release(args, here or os.path.dirname(os.path.abspath(__file__)))
+    print("\n".join([line, *notes]))
+
+
+def release(args, here):
+    """(line, further lines) of cmd_release: the inverse of `claim`, for a fix that ended with nothing merged. A closed entry
+    (fixed, wontfix, not-flaky) keeps the record: it says what was decided."""
+    import datetime as dt
+    i, why = args.id, " ".join((args.why or "").split())
+    if not BOARD_ID.fullmatch(i):
+        sys.exit(f"release: {i!r} is no board record id, e.g. fix-12, ux-03 or fix-02-sqlcommon")
+    if not why:
+        sys.exit("release: --why says in one line what was tried and why it ended")
+    hits = private_texts([why, args.branch or ""])
+    if hits:
+        sys.exit(f"release: private text in --why or --branch: {hits[0][1]}")
+    log_check("release", args, i)
+    day = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    said = f"earlier attempt {i}{f' (branch {args.branch})' if args.branch else ''}, released: {why}"
+    notes = []
+
+    def build(top, base, prefix, tmp):
+        tracked, read = files_of(top, base, "release")
+        states, files, freed, entries = close_states(tracked, read, prefix), {}, set(), 0
+        notes.clear()
+
+        def put(d, name, value):
+            files[f"{prefix}/{d}/{name}"] = path = os.path.join(tmp, "new", d, name)
+            jdump(path, value)
+        for d, st in states.items():
+            slugs = [s for s, x in st["own"].items() if x.get("board") == i]
+            for s in slugs:
+                st["own"][s].update(board="", evidence=[*(st["own"][s].get("evidence") or []), f"{day}: {said}"])
+            if slugs:
+                freed.update(slugs)
+                put(d, "causes.json", st["own"])
+        for d, st in states.items():
+            mine = [e for e, (_, holder, status) in st["held"].items() if holder == i and status in OPEN_STATUSES]
+            for e in mine:
+                m = st["manual"][e]
+                m.pop("board", None)
+                if m.get("status") == "fix-proposed":
+                    m["status"] = "triaged"
+                m["notes"] = f"{m['notes']}\n{day}: {said}" if m.get("notes") else f"{day}: {said}"
+                if m.get("cause") not in st["causes"]:
+                    notes.append(f"no cause, so no card in To fix (annotate --cause): {d} {e}")
+            if mine:
+                entries += len(mine)
+                put(d, "manual.json", st["manual"])
+            notes.extend(f"still held by {holder}: {d} {e}" for e, (own, holder, status) in st["held"].items()
+                         if own and holder != i and status in OPEN_STATUSES and st["manual"][e].get("cause") in freed)
+        files.update(log_files(args, i, read, tmp, "release"))
+        return (0, f"released: {i} (causes: {len(freed)}, entries: {entries})" if freed or entries else
+                f"nothing to release: {i} holds no cause and no open entry", files, f"[A] {i} released")
+    _, line = commit_on_main(here, "release", "released", build)
+    return line, notes
+
+
+def cmd_fix_states(args, here=None):
+    """Write fix-states.json, the coarse state of every board record, on origin's main. Prints one line, then one per
+    record that ended unmerged and still holds open entries: decide them (`release`, `close --pr`, or a verdict)."""
+    line, notes = write_fix_states(args, here or os.path.dirname(os.path.abspath(__file__)))
+    print("\n".join([line, *notes]))
+
+
+def read_stages(path):
+    """{board id: stage} from the saved answer of a query of all the board's records (one JSON document per line, {"id",
+    "data": {"stage"}}; other lines are left out), or from a JSON object {id: stage}."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+
+    def parsed(x):
+        try:
+            return json.loads(x)
+        except ValueError:
+            return None
+    whole = parsed(text)
+    if isinstance(whole, dict) and whole and all(isinstance(v, str) for v in whole.values()):
+        return whole
+    docs = [x for x in map(parsed, text.splitlines()) if isinstance(x, dict) and isinstance(x.get("data"), dict) and x.get("id")]
+    return {x["id"]: x["data"].get("stage") or "" for x in docs}
+
+
+def write_fix_states(args, here):
+    """(line, further lines) of cmd_fix_states. Every record is needed: one left out would show as if it had no state."""
+    import datetime as dt
+    stages = read_stages(args.records)
+    if not stages:
+        sys.exit(f"fix-states: nothing written, {args.records} holds no board record")
+    bad = sorted(f"{i} ({stage or 'no stage'})" for i, stage in stages.items() if not BOARD_ID.match(i) or stage not in STAGE_STATES)
+    if bad:
+        sys.exit(f"fix-states: nothing written, not a board id with a known stage: {', '.join(bad)}")
+    new = {"read_on": dt.datetime.now(dt.timezone.utc).date().isoformat(),
+           "states": {i: STAGE_STATES[stage] for i, stage in sorted(stages.items())}}
+    notes = []
+
+    def build(top, base, prefix, tmp):
+        tracked, read = files_of(top, base, "fix-states")
+        old, prs = (json.loads(read(f"{prefix}/{n}") or "{}") for n in ("fix-states.json", "pull-requests.json"))
+        missing = sorted((set(old.get("states") or {}) | set(prs)) - set(stages))
+        if missing:
+            sys.exit(f"fix-states: nothing written, not all the board's records: {', '.join(missing)} missing. Query them all, with no "
+                     "filter; for a record deleted from the board, delete its line in fix-states.json and pull-requests.json first")
+        open_ = collections.Counter(holder for st in close_states(tracked, read, prefix).values()
+                                    for _, holder, status in st["held"].values() if status in OPEN_STATUSES)
+        notes[:] = [f"ended ({stages[i]}), entries still open: {i} ({n})" for i, n in sorted(open_.items())
+                    if new["states"].get(i) in ("closed", "already-fixed", "dropped")]
+        if old == new:
+            return 0, "fix-states: up to date", {}, ""
+        path = os.path.join(tmp, "fix-states.json")
+        jdump(path, new)
+        return 0, f"fix-states: {len(stages)} records written", {f"{prefix}/fix-states.json": path}, "[A] Fix states read from the board"
+    _, line = commit_on_main(here, "fix-states", "written", build)
+    return line, notes
 
 
 # ---------------------------------------------------------------- seen / backfill
@@ -4159,11 +4294,20 @@ def effective_board(e, causes):
     return (causes.get(e.get("cause") or "") or {}).get("board") or e.get("board") or ""
 
 
-# The [group, subgroup] pairs board_group returns; a board page lists each (selftest board_groups checks both).
+# The [group, subgroup] pairs board_group returns; the site's page lists each, SITE_SPLITS applied (selftest board_groups).
 BOARD_GROUPS = (("regressed", "again"), ("regressed", "open"), ("board", ""), ("analyzed", ""), ("ci", ""),
                 ("triaged", "inconclusive"), ("todo", "flakysig"), ("todo", "unknown"), ("todo", "ci"),
                 ("todo", "nocause"), ("others", "realsig"), ("others", "ruled"), ("others", "expired"),
                 ("others", "fixed"), ("others", "unattributed"))
+# Pairs the site shows in parts, which `pages` tells apart (site_group) once the state directories are merged.
+FIX_FOLDS = ("wip", "open", "hold", "merged", "closed", "release")
+SITE_SPLITS = {("board", ""): FIX_FOLDS, ("others", "fixed"): ("fixed-here", "fixed-elsewhere")}
+# Board stage -> the state fix-states.json holds: all the public repository and site know of a stage.
+STAGE_STATES = {
+    **dict.fromkeys(("investigating", "fix-proposed", "in-review", "rework", "green"), "wip"),
+    **dict.fromkeys(("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change"), "open"),
+    **dict.fromkeys(("on-hold", "maintainer-hold"), "hold"),
+    "merged": "merged", "rejected": "closed", "already-fixed": "already-fixed", "dropped": "dropped"}
 
 
 def board_group(e, causes=None, skip=(), cutoff=""):
@@ -4179,7 +4323,10 @@ def board_group(e, causes=None, skip=(), cutoff=""):
         return ["regressed", "open"] if candidate_scopes(e, skip, cutoff) else ["others", "fixed"]
     if is_ci(e) and e.get("cause") in causes:
         return ["ci", ""]
-    if effective_board(e, causes):
+    held = effective_board(e, causes)
+    if (held or e.get("cause") in causes) and status in ("not-flaky", "wontfix"):  # ruled: no longer on its card
+        return ["others", "ruled"]
+    if held:
         return ["board", ""]
     if e.get("cause") in causes:
         return ["analyzed", ""]
@@ -4609,6 +4756,38 @@ def pull_requests(path):
     return prs
 
 
+def fix_states(path):
+    """fix-states.json, {"read_on": day, "states": {board id: a STAGE_STATES value}}: the board's stages, coarse, as the last
+    `fix-states` read them. No file: none."""
+    x = jload(path, {}) or {}
+    states = x.get("states") or {}
+    bad = sorted(k for k, v in states.items() if not BOARD_ID.match(k) or v not in STAGE_STATES.values())
+    if bad or states and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(x.get("read_on"))):
+        sys.exit(f"{path}: not {{read_on: day, states: {{board id: state}}}}: {', '.join(bad) or 'read_on'}")
+    return {"read_on": x.get("read_on") or "", "states": states}
+
+
+def site_group(r, prs, states):
+    """[group, subgroup] of a merged row or card on the site: its own, or its part of a SITE_SPLITS pair. A record that `states`
+    does not hold, or holds from before its pull request, goes by the pull request. A fixed entry is ours when the pull
+    request that fixed it is one of ours; the record decides only where that number is none (no number, or a GitLab issue's)."""
+    pair, board = tuple(r["group"]), r.get("board") or ""
+    state = states.get(board, "")
+    if pair == ("board", ""):
+        if state in ("", "wip"):
+            return ["board", "open" if board in prs else "wip"]
+        if state in ("already-fixed", "dropped") or state == "closed" and board not in prs:
+            return ["board", "release"]
+        return ["board", state]
+    if pair == ("others", "fixed"):
+        if r.get("fixed_pr") and "fixed_url" not in r:
+            here = f"{r.get('repo')}#{r['fixed_pr']}".lower() in {x.lower() for x in prs.values()}
+        else:
+            here = state == "merged"
+        return ["others", "fixed-here" if here else "fixed-elsewhere"]
+    return list(r["group"])
+
+
 def tracked_state_dirs(here):
     """The state directories next to the script whose scan.json git tracks (selftest/configs/ is deeper, so not one)."""
     r = subprocess.run(["git", "-C", here, "ls-files", "-z", "--", ":(glob)*/scan.json"], capture_output=True, text=True)
@@ -4632,7 +4811,7 @@ def cmd_pages(args, here=None):
         status = subprocess.run(["git", "-C", here, "status", "--porcelain", "--untracked-files=all", "--", *dirs],
                                 capture_output=True, text=True).stdout
         sys.exit(f"pages: the scan directories differ from the commit: commit or set aside these files first\n{status}")
-    prs = pull_requests(os.path.join(here, "pull-requests.json"))
+    prs, fixes = pull_requests(os.path.join(here, "pull-requests.json")), fix_states(os.path.join(here, "fix-states.json"))
     pipe = []
     for d in with_progress("pages: scan directories", dirs):
         _ACTIVE_STEPS[-1].note = os.path.basename(d)
@@ -4653,9 +4832,11 @@ def cmd_pages(args, here=None):
         for r in rows:
             if n == "groups.json":
                 r["card_id"] = r.pop("id")
+            r["group"] = site_group(r, prs, fixes["states"])
             if r.get("board") in prs:
                 r["pr"] = prs[r["board"]]
         data[n] = {"meta": dict(meta, records=len(rows)), "rows": rows}
+    data["groups.json"]["meta"]["states_read_on"] = fixes["read_on"]
     data["others.json"]["meta"].update(realsig=len(real), realsig_by_dir=[
         {"dir": k[0], "repo": k[1], "entries": v} for k, v in realsig_counts(real).items()])
     data["realsig.json"] = {"meta": dict(meta, records=len(real)),
@@ -5828,6 +6009,10 @@ def cmd_selftest(args):
         "crash of class flaky": (be(kind="fatal", cls="flaky", key="FATAL boom"), "todo/ci"),
         "crash of class real": (be(kind="fatal", cls="real", key="FATAL boom"), "todo/ci"),
         "unattributed": (be(kind="unattributed"), "others/unattributed"),
+        "wontfix leaves its board card": (be("wontfix", "fix-1", cls="flaky"), "others/ruled"),
+        "not flaky leaves its board card": (be("not-flaky", "fix-1", cls="flaky"), "others/ruled"),
+        "wontfix leaves its cause card": (be("wontfix", cls="flaky", cause="dst"), "others/ruled"),
+        "a ci card keeps its wontfix entry": (be("wontfix", kind="fatal", cause="pinned"), "ci/"),
         "fixed before board": (be("fixed", "fix-1"), "others/fixed"),
         "own board before ci with no card": (be(board="fix-1", kind="fatal"), "board/"),
         "board before unattributed": (be(board="fix-1", kind="unattributed"), "board/"),
@@ -7947,7 +8132,35 @@ def selftest_board_groups():
         html = f.read()
     subs = set(re.findall(r'<details class="cd-sub" data-g="([^"]+)" data-s="([^"]+)"', html))
     cards = {(g, "") for g in re.findall(r'<details class="cd-g" data-g="([^"]+)" data-cards', html)}
-    c["board/pages/index.html lists every BOARD_GROUPS pair"] = set(BOARD_GROUPS) <= subs | cards
+    shown = {(g, x) for g, s in BOARD_GROUPS for x in SITE_SPLITS.get((g, s), (s,))}
+    c["board/pages/index.html lists every BOARD_GROUPS pair, SITE_SPLITS applied, and no other"] = (
+        shown <= subs | cards and subs <= shown and {g for g, s in SITE_SPLITS if not s} <= {g for g, _ in cards})
+    prs = {"fix-1": "o/r#7", "fix-2": "https://gitlab.example.org/o/r/-/merge_requests/9"}
+    c["every stage of the board has a state, every state a fold"] = {
+        (stage, pr): site_group({"group": ["board", ""], "board": "fix-1" if pr else "fix-3"}, prs, {"fix-1": st, "fix-3": st})[1]
+        for stage, st in STAGE_STATES.items() for pr in (True, False)} == {
+        **{(x, pr): "open" if pr else "wip" for x in ("investigating", "fix-proposed", "in-review", "rework", "green") for pr in (True, False)},
+        **{(x, pr): "open" for x in ("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change")
+           for pr in (True, False)},
+        **{(x, pr): f for x, f in (("on-hold", "hold"), ("maintainer-hold", "hold"), ("merged", "merged"), ("already-fixed", "release"),
+                                   ("dropped", "release")) for pr in (True, False)},
+        ("rejected", True): "closed", ("rejected", False): "release"}
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html"), encoding="utf-8") as f:
+        stages = re.search(r"const STAGES = \[([^\]]*)\]", f.read())
+    c["STAGE_STATES holds the board page's stages"] = set(re.findall(r"'([^']+)'", stages.group(1))) == set(STAGE_STATES)
+    c["no state read: the pull request decides"] = [site_group({"group": ["board", ""], "board": b}, prs, {})[1] for b in ("fix-1", "fix-3")] == [
+        "open", "wip"]
+
+    def fixed(states=None, **kw):
+        return site_group({"group": ["others", "fixed"], "repo": "o/r", **kw}, prs, states or {})[1]
+    done = {"fix-1": "merged", "fix-2": "merged"}
+    c["fixed here: by the pull request, whatever the record"] = [
+        fixed(fixed_pr=7), fixed(done, fixed_pr=8, board="fix-1"), fixed(fixed_pr=7, repo="x/y"), fixed(fixed_pr=7, repo="O/R")] == [
+        "fixed-here", "fixed-elsewhere", "fixed-elsewhere", "fixed-here"]
+    c["fixed here: by the record when there is no number, or an issue's"] = [
+        fixed(done, fixed_pr=0, board="fix-1"), fixed(fixed_pr=0, board="fix-1"), fixed(done, fixed_pr=7, fixed_url="", board="fix-2"),
+        fixed(done, fixed_pr=7, fixed_url="")] == ["fixed-here", "fixed-elsewhere", "fixed-here", "fixed-elsewhere"]
+    c["other groups stay"] = site_group({"group": ["ci", "fix"], "board": "fix-1"}, prs, done) == ["ci", "fix"]
     return c
 
 
@@ -8028,6 +8241,17 @@ def selftest_pages():
                 k in r for r in got["realsig"]["rows"] for k in (*BOARD_DROPPED, "board")) and got["others"]["rows"] == [])
             c["the page carries the commit"] = all(open(os.path.join(out, n), encoding="utf-8").read() == f"{n} v={commit}\n"
                                                    for n in PAGE_FILES)
+            c["no fix-states.json: no date, the pull request decides"] = (
+                got["groups"]["meta"].get("states_read_on"), [r["group"] for r in got["groups"]["rows"]]) == ("", [["board", "open"]])
+            states = os.path.join(here, "fix-states.json")
+            jdump(states, {"read_on": "2026-12-24", "states": {"fix-1": "hold"}})
+            build()
+            g = jload(os.path.join(out, "data", "groups.json"))
+            c["the state read from the board, and its day"] = (g["meta"]["states_read_on"], [r["group"] for r in g["rows"]]) == (
+                "2026-12-24", [["board", "hold"]])
+            jdump(states, {"read_on": "2026-12-24", "states": {"fix-1": "on-hold"}})
+            c["a board stage, not a state, stops it"] = "fix-1" in build("site2")
+            os.remove(states)
             os.environ["GITHUB_REPOSITORY"] = "o/kb"
             build()
             c["repository from Actions"] = jload(os.path.join(out, "data", "pipe.json"))["meta"]["repository"] == "https://github.com/o/kb"
@@ -8415,6 +8639,7 @@ def selftest_close():
                    ("whole text of a new file", run("fix-1", log="| fix-1 |", log_file="lgo/FIXES.md"))]
             c["refused, nothing written"] = [w for w, r in bad if r[0] != "exit" or w not in r[1][0]] == [] and git(bare, "rev-parse", "main") == tip
             pulls[99] = ("7.4", "2026-12-10")
+            c["release, fix-states"] = selftest_release(a, here, bare, git, ids) == []
             c["several ids, one commit"] = run("fix-6", "fix-4")[0] == "closed: fix-6 (o/r#99, entries: 1), fix-4 (o/r#14, entries: 0)" and git(
                 bare, "log", "-1", "--format=%s", "main") == "[A] fix-6, fix-4 closed"
     finally:
@@ -8424,6 +8649,84 @@ def selftest_close():
         REPO = repo
         apply_parser_config(cfg)
     return c
+
+
+def selftest_release(a, here, bare, git, ids):
+    """`release` and `fix-states` in selftest_close's repository, before its last check: [failed check]. Adds directories `rel`
+    and `heir`, which takes its decisions, and removes them."""
+    c, e = {}, {k: ids[k] for k in "ABCDEFG"}
+
+    def show(path):
+        return json.loads(git(bare, "show", f"main:flaky-scan/{path}"))
+
+    def said(f, **kw):
+        try:
+            return f(argparse.Namespace(**kw), here)
+        except SystemExit as ex:
+            return "exit", [str(ex)]
+
+    def rel(i, **kw):
+        return said(release, **{"id": i, "why": "no  repro\nfound", "branch": None, "log": None, "log_file": None, **kw})
+    for d, scan, manual, causes in (
+            ("rel", {"repo": "p/q"}, {
+                e["A"]: {"status": "fix-proposed", "cause": "leak", "board": "zz-1", "notes": "kept"},
+                e["B"]: {"status": "triaged", "cause": "leak"}, e["C"]: {"status": "fixed", "cause": "leak", "board": "zz-1"},
+                e["D"]: {"status": "fix-proposed", "board": "zz-1"}, e["E"]: {"status": "wontfix", "board": "zz-1"},
+                e["F"]: {"status": "triaged", "cause": "leak", "board": "zz-1-82"}, e["G"]: {"status": "triaged", "board": "zz-2"},
+                ids["H"]: {"status": "triaged", "board": "zz-9"}},
+                {"leak": {"title": "t", "mechanism": "m", "board": "zz-1", "evidence": ["seen"]}, "other": {"board": "zz-2"}}),
+            ("heir", {"repo": "p/q", "inherit_decisions_from": "rel"}, {e["A"]: {"status": "triaged", "cause": "leak"}}, {})):
+        for n, x in (("scan", scan), ("manual", manual), ("causes", causes)):
+            jdump(os.path.join(here, d, f"{n}.json"), x)
+    git(a, "add", "flaky-scan")
+    git(a, "commit", "-qm", "rel")
+    git(a, "push", "-q", "origin", "HEAD:main")
+    line, notes = rel("zz-1", branch="me:fix-x")
+    man, cs, heir = show("rel/manual.json"), show("rel/causes.json"), show("heir/manual.json")
+    text = r"\d{4}-\d\d-\d\d: earlier attempt zz-1 \(branch me:fix-x\), released: no repro found"
+    c["released"] = line == "released: zz-1 (causes: 1, entries: 4)"
+    c["the cause: record off, evidence added"] = cs["leak"]["board"] == "" and cs["leak"]["evidence"][0] == "seen" and bool(
+        re.fullmatch(text, cs["leak"]["evidence"][1])) and cs["other"] == {"board": "zz-2"}
+    c["open entries: record off, triaged, notes kept"] = ["board" in man[e[k]] for k in "ABD"] == [False] * 3 and {
+        man[e[k]]["status"] for k in "ABD"} == {"triaged"} and bool(re.fullmatch("kept\n" + text, man[e["A"]]["notes"]))
+    c["closed entries and other records untouched"] = [man[e[k]] for k in "CEFG"] == [
+        {"status": "fixed", "cause": "leak", "board": "zz-1"}, {"status": "wontfix", "board": "zz-1"},
+        {"status": "triaged", "cause": "leak", "board": "zz-1-82"}, {"status": "triaged", "board": "zz-2"}]
+    c["a directory that inherits the cause"] = bool(re.fullmatch(text, heir[e["A"]]["notes"]))
+    c["said: no cause, another record"] = notes == [f"no cause, so no card in To fix (annotate --cause): rel {e['D']}",
+                                                    f"still held by zz-1-82: rel {e['F']}"]
+    c["one commit"] = git(bare, "log", "-1", "--format=%s", "main") == "[A] zz-1 released"
+    c["claim refused while another record holds a member"] = claim(argparse.Namespace(
+        dir=os.path.join(here, "rel"), what="leak", board="zz-3"))[0] == CLAIM_TAKEN
+    rel("zz-1-82")
+    c["then claimed again"] = claim(argparse.Namespace(dir=os.path.join(here, "rel"), what="leak", board="zz-3")) == (0, "claimed: leak is zz-3")
+    tip = git(bare, "rev-parse", "main")
+    c["releasing again changes nothing"] = rel("zz-1")[0].startswith("nothing to release") and git(bare, "rev-parse", "main") == tip
+    c["refused"] = [w for w, r in (("no board record", rel("leak")), ("--why", rel("zz-2", why=" ")), ("private text", rel(
+        "zz-2", why="trig_abcdefghijkl")), ("go together", rel("zz-2", log="| zz-2 |"))) if r[0] != "exit" or w not in r[1][0]] == []
+
+    def states(x):
+        path = os.path.join(os.path.dirname(bare), "records.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(x)
+        return said(write_fix_states, records=path)
+    board = {**{i: "merged" for i in show("pull-requests.json")}, "zz-1": "dropped", "zz-3": "green", "zz-9": "dropped"}
+    lines = "\n".join(["a notice", *(json.dumps({"id": i, "data": {"stage": x, "note": "n"}}) for i, x in board.items())])
+    c["states written, coarse, every record"] = states(lines) == (
+        f"fix-states: {len(board)} records written", ["ended (dropped), entries still open: zz-9 (1)"]) and show("fix-states.json")[
+        "states"] == dict(sorted({**board, "zz-3": "wip"}.items()))
+    tip = git(bare, "rev-parse", "main")
+    c["same states, same day: no commit"] = states(json.dumps(board))[0] == "fix-states: up to date" and git(bare, "rev-parse", "main") == tip
+    c["states refused"] = [w for w, r in (
+        ("zz-1 missing", states(json.dumps({k: v for k, v in board.items() if k != "zz-1"}))), ("zz-1 (lost)", states(json.dumps(
+            {**board, "zz-1": "lost"}))), ("no board record", states("nothing"))) if r[0] != "exit" or w not in r[1][0]] == []
+    git(a, "rm", "-rq", "flaky-scan/rel", "flaky-scan/heir", "flaky-scan/fix-states.json")
+    git(a, "commit", "-qm", "rel gone")
+    git(a, "push", "-q", "origin", "HEAD:main")
+    bad = [k for k, ok in c.items() if not ok]
+    if bad:
+        print(f"FAIL release: {bad}", file=sys.stderr)
+    return bad
 
 
 def selftest_subject_kind():
@@ -8845,6 +9148,15 @@ def main():
     co.add_argument("--fix-commit", action="append", metavar="BRANCH=SHA", help="merge commit on a branch (repeatable)")
     co.add_argument("--log-file", metavar="PATH", help="the fix log, from the repository's root (KNOWLEDGE.md key Fix log)")
     co.add_argument("--log", metavar="ROW", help="its new table row, `| <id> | ...`; the whole text of a file that does not exist")
+    rl = sub.add_parser("release", help="a fix ended with nothing merged: take its board record off its causes and open entries on "
+                                        "origin's main, so that another fixer can claim them (no --dir)")
+    rl.add_argument("id", help="board record, e.g. fix-12")
+    rl.add_argument("--why", required=True, help="one line for the next fixer: what was tried, why it ended")
+    rl.add_argument("--branch", help="the fix branch kept, e.g. owner:fix-foo")
+    rl.add_argument("--log-file", metavar="PATH", help="as for `close`")
+    rl.add_argument("--log", metavar="ROW", help="as for `close`")
+    fs = sub.add_parser("fix-states", help="write fix-states.json, the coarse state of every board record, on origin's main (no --dir)")
+    fs.add_argument("records", help="saved answer of a query of all the board's records, or a JSON object {id: stage}")
     se = sub.add_parser("seen", help="run already classified? / error already seen? / already fixed?")
     se.add_argument("--run", type=int)
     se.add_argument("--job", type=int)
@@ -8907,6 +9219,10 @@ def main():
         return cmd_pages(args)
     if args.cmd == "close":
         return cmd_close(args)
+    if args.cmd == "release":
+        return cmd_release(args)
+    if args.cmd == "fix-states":
+        return cmd_fix_states(args)
     if not args.dir or not os.path.isfile(p(args, "scan.json")):
         ap.error(f"--dir must name a state directory that holds scan.json (got {args.dir!r}); "
                  f"e.g. --dir flaky-scan/symfony. A new repository: create <dir>/scan.json with its \"repo\" first.")

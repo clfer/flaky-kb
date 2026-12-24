@@ -14,7 +14,7 @@
 </head>
 <body>
 <!-- Built by `flaky_scan.py pages` (board/README.md). Text is here, candidates.js fills it. The groups template lists every
-     [group, subgroup] of BOARD_GROUPS in flaky_scan.py: the selftest compares them. -->
+     [group, subgroup] of BOARD_GROUPS in flaky_scan.py, SITE_SPLITS applied: the selftest compares them. -->
 <main>
   <header>
     <h1>Flaky-test candidates</h1>
@@ -84,8 +84,31 @@
           </details>
         </details>
         <details class="cd-g" data-g="board" data-cards>
-          <summary><span class="cd-gl">With a fix record</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">A fix is recorded for these. Its pull request is linked once it is open.</span></summary>
-          <div data-cards></div>
+          <summary><span class="cd-gl">With a fix record</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">A fix is recorded for these, by where it stands<span data-states hidden> on <span data-states-on></span></span>. Its pull request is linked once it is open.</span></summary>
+          <details class="cd-sub" data-g="board" data-s="wip">
+            <summary><span class="cd-gl">WIP</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">No pull request yet: the fix is being written, reviewed, or waits to be opened.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="open">
+            <summary><span class="cd-gl">PR Opened</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request is open upstream.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="hold">
+            <summary><span class="cd-gl">On hold</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Nothing moves for now: parked here, or put on hold by a maintainer.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="merged">
+            <summary><span class="cd-gl">PR Merged</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Merged fixes of this analysis whose tests are not marked fixed yet; they then move to Others.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="closed">
+            <summary><span class="cd-gl">PR Closed</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">The pull request was closed without a merge.</span></summary>
+            <div data-cards></div>
+          </details>
+          <details class="cd-sub" data-g="board" data-s="release">
+            <summary><span class="cd-gl">To release</span> <span class="cd-count"><span class="cd-n"><b data-n>—</b> <span data-one hidden>cause</span><span data-many>causes</span></span> · <span class="cd-n" data-n-of="entries"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></span><span class="cd-hint">Ended with no pull request, and these tests are still open: rule them out, or release the record so that someone else can try.</span></summary>
+            <div data-cards></div>
+          </details>
         </details>
         <details class="cd-g" data-g="others">
           <summary><span class="cd-gl">Others</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Not fix targets: real bugs, ruled out, expired watches, already fixed, unattributed.</span></summary>
@@ -101,8 +124,12 @@
             <summary><span class="cd-gl">Watch expired</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">No failure in the 90 days before the scan's end.</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
-          <details class="cd-sub" data-g="others" data-s="fixed">
-            <summary><span class="cd-gl">Already fixed</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span></summary>
+          <details class="cd-sub" data-g="others" data-s="fixed-here">
+            <summary><span class="cd-gl">Fixed by this analysis</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">Its own merged pull requests.</span></summary>
+            <ul class="cd-list" data-rows></ul>
+          </details>
+          <details class="cd-sub" data-g="others" data-s="fixed-elsewhere">
+            <summary><span class="cd-gl">Fixed elsewhere</span> <span class="cd-count cd-n"><b data-n>—</b> <span data-one hidden>test</span><span data-many>tests</span></span><span class="cd-hint">By someone else's change.</span></summary>
             <ul class="cd-list" data-rows></ul>
           </details>
           <details class="cd-sub" data-g="others" data-s="unattributed">
