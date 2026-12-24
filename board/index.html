@@ -1087,9 +1087,9 @@
       for (const [c, v] of [[cScan, pipe && pipe.at], [cTri, r.triaged_on], [cAna, r.analysed_on]]) { c.className = 'rt-day'; c.textContent = window.ffDay(v) || '—'; }
       const pending = window.ffRepoPending(r);
       if (pending === 'yes') {
-        const a = document.createElement(site ? 'a' : 'span'); a.className = 'ff-pill'; a.dataset.tone = 'info'; a.textContent = 'Pending';
+        const a = document.createElement(site ? 'a' : 'span'); a.className = 'ff-pill'; a.dataset.tone = 'info'; a.textContent = `Pending ${window.ffPending(r)}`;
         if (site) { a.href = site.split('#')[0] + '#repo=' + encodeURIComponent(r.repo); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-        a.title = `${window.ffPending(r)} pending for ${r.repo}`;
+        a.setAttribute('aria-label', `${window.ffPending(r)} pending candidates of ${r.repo}`);
         const box = document.createElement('div'); box.className = 'rt-links'; box.append(a); cCand.append(box);
       } else cCand.textContent = { no: '—', uncounted: 'Not counted', unscanned: 'Not scanned' }[pending];
       const f = window.ffRepoFixes(r);
