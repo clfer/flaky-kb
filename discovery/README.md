@@ -18,7 +18,7 @@ write to it.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors plus the repos the analysis already
   works on. The Repos tab links the Candidates site to the Flaky tests tab: one table of the followed repos (`tracked`, `partial`,
   and `scan` once scanned, the only one with a label: To set up) with the days of the last scan, triage and full analysis, Pending (`pipe.pending`
-  above 0) and the Fixes chip (in progress / ready to open / open / waiting on the user / merged), those with work left first; then one collapsible list per status for the others, sorted by stars: tbd (open,
+  above 0) and the Fixes chip (in progress / ready to open / open / waiting on the user / merged), the most fixes first, then the most pending candidates, then by name; then one collapsible list per status for the others, sorted by stars: tbd (open,
   shown only when not empty), to scan (open: `scan` with no `pipe` yet), to check, checked: no, not scannable, not interested. Rows stack as cards on a phone.
 - The analysis records its pool snapshot (date, counts, extra repos) in its own `discovery/RESULTS.md`, not in this file
   (section 6).
@@ -28,7 +28,7 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 `{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, summary?, detail, stack?, fork?, pipe?, triaged_on?, analysed_on?, decision?, decision_at?, updated_at, updated_by}`.
 - **Sessions write** `status`, `summary`, `detail`, `stack`, `fork`, `pipe`, `triaged_on`, `analysed_on`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
   `db_get`; never `set` an existing document, it would drop the user's decision). `updated_at`: from the clock (PROTOCOL.md section 0, **Times**). `detail` is one paragraph: date, verdict,
-  evidence with run ids; `summary` is its one-sentence form, the only text shown until a click. `pipe` = `{to_classify, candidates, pending, at}` from `flaky_scan.py --dir <dir> pipe`; it and the two dates: PROTOCOL.md section 0, "Who updates a repo document". `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
+  evidence with run ids; `summary` is its one-sentence form, the only text shown until a click. `pipe` = `{to_classify, candidates, pending, at}`, `triaged_on`, `analysed_on` and what a summary may say: `flaky-scan/README.md`, "The repository's board document". `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
   first handover); `fork` = `<fork account>/<repo>-fork` once it exists (section 5.1; the fork account: `KNOWLEDGE.md` "This analysis").
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
   sessions. Only an `unchecked` repo shows it.
@@ -75,7 +75,7 @@ no cloud session: `gh` reads the logs (`LOCAL.md` section 1). For each repo:
 4. `… --dir <that directory> extract`, then read the extracts of the strongest `flaky` entries and of the jobs that name no
    test, never whole logs or the whole backlog. For each test kept: the rules above, the run ids read again with `gh api`, and
    the test on the default branch (still there, not fixed since).
-5. Write the repo document (section 2) and, for `scan` or `partial`, the handover (section 5). `detail` says what was not read; a
+5. Write the repo document (section 2; `summary` too) and, for `scan` or `partial`, the handover (section 5). `detail` says what was not read; a
    re-run that still failed is scanned for its last attempt only.
 
 After a `scan` verdict, the setup session moves the directory to `flaky-scan/<name>/` in its worktree and commits its inputs
@@ -109,7 +109,7 @@ Locally, the session of section 3.1 does this work itself and writes the same do
 Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
 section 3.2, so it can read Actions). Brief: section 3.2's steps, then:
 > On the private board "<board title>" (`KNOWLEDGE.md` "This analysis"), `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
-> `ifVersion`; fields `status`, `detail`, `stack`, `updated_at`, `updated_by` per section 2 of `discovery/README.md` in the method repository) and
+> `ifVersion`; fields `status`, `summary`, `detail`, `stack`, `updated_at`, `updated_by` per section 2 of `discovery/README.md` in the method repository) and
 > write a handoff in collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools, put
 > both (the status fields and the handoff markdown) in your final answer instead; the triage session writes them.
 
@@ -191,7 +191,8 @@ as `origin`, and go on.
    card; it can't be pre-approved. Declined: don't ask again; write it in the handover's open questions. Approved: ask the
    user to add the wildcard hosts of that file (`*.blob.core.windows.net`) in Settings; the tools refuse wildcards.
 6. **Record** the fork name and, in the cloud, the environment name in the stack's section of the board's `current` (board records: `fork_repo`), and
-   `fork` in `data/flaky/repos/<owner>~<repo>` (section 2); in the cloud, add the environment to the list
+   `fork` in `data/flaky/repos/<owner>~<repo>` (section 2), with its `summary` and `detail` when they said the stack was not set up, and
+   `status: tracked` once the coordinator section exists; in the cloud, add the environment to the list
    as `<repo>-fork.sh` (place: `KNOWLEDGE.md` key **Environment file**; format: CLOUD.md section 4, "Per-environment file": extra hosts with reasons, variable
    names, Part 2 verbatim after the secret check); the stack's checklist points to it.
 

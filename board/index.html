@@ -579,7 +579,7 @@
 
   <section class="ff-tab ff-view" data-tab="repos" id="repos" hidden>
     <div class="ff-top" data-draw="triage"></div>
-    <p class="rg-lede">The repositories followed, those with work left first. Pending opens the Candidates site: a cause that failed at least twice has no fix record, or failures wait for a triage. Fixes opens the Flaky tests tab: <span class="fx-n" data-g="wip">in progress</span>, <span class="fx-n" data-g="ready">ready to open</span>, <span class="fx-n" data-g="open">open</span>, <span class="fx-n" data-g="me">waiting on you</span>, <span class="fx-n" data-g="merged">merged</span>.</p>
+    <p class="rg-lede">The repositories followed: the most fixes first, then the most pending candidates. Pending opens the Candidates site: a cause that failed at least twice has no fix record, or failures wait for a triage. Fixes opens the Flaky tests tab: <span class="fx-n" data-g="wip">in progress</span>, <span class="fx-n" data-g="ready">ready to open</span>, <span class="fx-n" data-g="open">open</span>, <span class="fx-n" data-g="me">waiting on you</span>, <span class="fx-n" data-g="merged">merged</span>.</p>
     <div class="rt-wrap"><table class="rt" id="repo-followed" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th title="Last day the scan covers">Scan</th><th data-field="triaged_on">Triage</th><th data-field="analysed_on">Analysis</th><th>Candidates</th><th>Fixes</th><th></th></tr></thead><tbody data-draw="repo-followed"></tbody></table></div>
     <p class="ff-empty" id="repo-unsaved" hidden>That decision wasn't saved.</p>
     <div>
@@ -884,14 +884,13 @@
     ['closed', ['rejected', 'dropped'], 'Rejected or dropped'],
   ];
   window.ffStageGroup = (s) => { for (const [b, stages] of FIX_BUCKETS) if (stages.includes(s)) return b; return ''; };
-  // A repository's fix records: how many in all, and per stage group (the Fixes chip shows FX_SHOWN). Under way: a fix before
-  // its pull request, or an open pull request.
+  // A repository's fix records: how many in all, and per stage group (the Fixes chip shows FX_SHOWN).
   const FX_SHOWN = [['wip', 'in progress'], ['ready', 'ready to open'], ['open', 'open, not waiting on you'], ['me', 'waiting on you'], ['merged', 'merged']];
   window.ffRepoFixes = (r) => {
     const d = dash.data('fixes'), mine = d.status === 'ok' ? d.data.filter((x) => window.ffFixRepo(x) === r.repo) : [];
     const n = {};
     for (const x of mine) { const g = window.ffStageGroup(x.stage); n[g] = (n[g] || 0) + 1; }
-    return { all: mine.length, n, active: ['wip', 'ready', 'open', 'me'].some((g) => n[g]) };
+    return { all: mine.length, n };
   };
   window.ffRepoPipe = (r) => (r.pipe && typeof r.pipe === 'object' ? r.pipe : null);
   // Followed: tracked, partial (fixed one by one) and, once scanned, worth a stack. Every other repository is in a list by status.
@@ -913,19 +912,14 @@
     return d.data.filter((r) => typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo))
       .sort((a, b) => ((Number(b.stars) || 0) - (Number(a.stars) || 0)) || a.repo.localeCompare(b.repo));
   };
-  // The followed ones: work left and no fix under way, then work left and a fix under way, then the rest; in each, the
-  // oldest analysis first, no analysis before any, then by name. A repository not scanned or not counted has work left,
-  // except a `partial` one: its fixes need no scan.
+  // The followed ones: the most fixes first (the sum of the Fixes chip), then the most pending candidates, then by name.
+  window.ffPending = (r) => { const p = window.ffRepoPipe(r); return p && typeof p.pending === 'number' ? p.pending : 0; };
   window.ffFollowed = () => {
     const rows = window.ffRepoRows();
     if (!rows) return null;
-    const rank = (r) => {
-      const p = window.ffRepoPending(r), active = window.ffRepoFixes(r).active;
-      if (p === 'unscanned' && r.status === 'partial') return active ? 1 : 2;
-      return p === 'no' ? 2 : active ? 1 : 0;
-    };
-    return rows.filter((r) => window.ffRepoGroup(r) === 'followed').map((r) => [r, rank(r), window.ffDay(r.analysed_on)])
-      .sort(([a, ka, da], [b, kb, db]) => (ka - kb) || da.localeCompare(db) || a.repo.localeCompare(b.repo)).map(([r]) => r);
+    const sum = (r) => { const { n } = window.ffRepoFixes(r); return FX_SHOWN.reduce((t, [k]) => t + (n[k] || 0), 0); };
+    return rows.filter((r) => window.ffRepoGroup(r) === 'followed').map((r) => [r, sum(r), window.ffPending(r)])
+      .sort(([a, fa, pa], [b, fb, pb]) => (fb - fa) || (pb - pa) || a.repo.localeCompare(b.repo)).map(([r]) => r);
   };
   window.ffDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
   // Latest handover of a stack: the newest coordinator one, else the newest of any role (single-fix stacks, discovery).
@@ -1068,7 +1062,8 @@
       const pending = window.ffRepoPending(r);
       if (pending === 'yes') {
         const a = document.createElement(site ? 'a' : 'span'); a.className = 'ff-pill'; a.dataset.tone = 'info'; a.textContent = 'Pending';
-        if (site) { a.href = site.split('#')[0] + '#repo=' + encodeURIComponent(r.repo); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = `Candidates of ${r.repo}`; }
+        if (site) { a.href = site.split('#')[0] + '#repo=' + encodeURIComponent(r.repo); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        a.title = `${window.ffPending(r)} pending for ${r.repo}`;
         const box = document.createElement('div'); box.className = 'rt-links'; box.append(a); cCand.append(box);
       } else cCand.textContent = { no: '—', uncounted: 'Not counted', unscanned: 'Not scanned' }[pending];
       const f = window.ffRepoFixes(r);

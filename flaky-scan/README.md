@@ -11,7 +11,7 @@ classify [--repo]    ──► out/backlog.json + manual.json    one entry per `
 link                 ──► manual.json + out/ links  related issues/PRs (search cached per repository in .cache/search/)
 report               ──► out/BACKLOG.md                ranked table: flaky › unknown › real, by occurrences
 candidates           ──► out/candidates/*.md + README.md + candidates.json + others.json + groups.json   one brief per open flaky/unknown entry; the Candidates files, which the site shows (generated; never edit)
-pipe                 ──► stdout JSON                   board pipe counts: to_classify (unknown, status new) and candidates (flaky, new/regressed), among the listed candidates with no board record; pending: those, plus the causes that failed twice or more and the verdicts without a cause that have no record (`pending_work`)
+pipe                 ──► stdout JSON                   --all: per repository, the `pipe` field of its board document ("The repository's board document" below); with --dir: what waits for a triage there
 annotate             ──► manual.json + out/backlog.json    status / owner / notes (`--notes` replaces, `--append-notes` adds a dated line) / classification_override / fixed_by / board / cause; `--accept-suggested T|D` confirms a suggested verdict
 cause                ──► causes.json                   create or edit a cause: title, mechanism, evidence, fix idea, board record
 claim                ──► origin's main                 at Pick: the board record of a cause or entry, committed and pushed ("Claiming" below)
@@ -205,6 +205,7 @@ python3 flaky_scan.py --dir symfony link --quick          # 1 search call per ne
 python3 flaky_scan.py --dir symfony all
 ```
 `collect` downloads the **full** job logs, so the `UNATTRIBUTED` rows usually go away.
+After the push: the board, "The repository's board document" below.
 
 **`collect` speed.** `--jobs N` (alias `--parallel`, default 4) runs up to N `gh` calls at a time: the job lists of the next runs and their failed job logs. The results are still written in run order and job order, and `cache/runs/<run>.json` is written last for each run. So an interrupted `collect` leaves only complete runs behind and resumes after them. `--jobs 1` is the old sequential behaviour.
 
@@ -252,6 +253,21 @@ Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), be
 3. **`UNATTRIBUTED <job>` rows:** run `resolve --full-logs` (without it, a job whose annotations name the failure gets no full log, so `all` can't re-attribute it). It tries the stored tail, then check-run annotations, then the full log (signed URL from MCP `get_job_logs return_content=false`, passed as `--log-urls urls.json`, or `gh api …/logs`), then none. Query strings are scrubbed; never commit `urls.json`. `--parallel N` (default 4; `--jobs` already lists extra job ids) resolves N jobs at a time: their annotations and full logs are fetched together, but logs, `resolve.json` and `RESOLVE.md` are written in job order, the same as a sequential run (`--parallel 1`). A full log already in `cache/` is reused, with no `gh` call and the row a download would give. Such a log has `"full": true` in its `cache/jobs/<job>.json`: `collect` and `resolve` set it when they store a whole `…/logs` download, `ingest-mcp` (tails) never does. A meta written before this marker existed (2026-12-09) is not trusted, because an MCP tail looks the same: its log is downloaded once more, then marked. Annotations are kept in `cache/annotations/<job>.json` once a call succeeds (a finished job's annotations no longer change; an error is not kept) and reused on the next run. `--refetch` downloads logs and annotations again. The summary line counts the reused logs. The stored log is read once, as a stream: a runaway log costs little memory (a synthetic 1.1-million-line log took 9.9 s and 0.97 GB before this, 4.5 s and 32 MB after). Then run `all`. Fallback: the failing test wasn't in the stored log. Re-fetch that job's full log with `gh run view --job <id> --log` (or path A), then run `all`. The row then splits into real test keys.
 4. **Tune the rules, not the output.** The `REAL_PATTERNS` and `FLAKY_PATTERNS` lists sit at the top of the script and the first match wins. After editing them, run `all` and compare `out/backlog.json`/`out/BACKLOG.md` with a copy taken before.
 5. **Several agents at once:** split the work by `--match` regex or by component, and give each agent its own `--owner`. Commit `scan.json`, `failures.jsonl`, `runs.jsonl`, `allruns.jsonl` and `manual.json`. Never commit `cache/` or `out/`. On a conflict in `failures.jsonl`/`runs.jsonl`, keep the lines of both sides and re-run `parse` (the merge is order-independent: two lines for one failure are joined); in `manual.json`, keep both sides' entries.
+6. **Last, the board:** "The repository's board document" below.
+
+## The repository's board document
+The last step of every scan, triage and full analysis, once its commit is on `main`: `update` the repository's document in the board's `data/flaky/repos` (fields and writing rules: `discovery/README.md` section 2). The Repos tab shows nothing else.
+```bash
+python3 flaky-scan/flaky_scan.py pipe --all   # under a minute for 17 directories; writes in out/ only
+```
+| field | value | written by |
+|---|---|---|
+| `pipe` | this repository's line, without `repo` and `dirs`. `at` is the Scan column; `pending` above 0 shows as Pending: causes with no board record that failed twice or more, entries to triage, failures back after a fix | each of the three, and the board refresh |
+| `triaged_on` | the day of the triage, `YYYY-MM-DD` | a triage of the open entries only; a scan alone does not move it |
+| `analysed_on` | the day of the full analysis: every open entry read, none left open, reported in `<dir>/ANALYSIS-<day>.md` | a full analysis only |
+| `summary` | one plain sentence, 140 characters at most: which causes are known, what is left. No run id, and no state of a fix or pull request: the Fixes column shows it, and the sentence would lie at the next merge | whoever changes `detail` |
+
+A repository scanned in several directories keeps the oldest day of each date. A repository on the site with no document gets one (`set`, once).
 
 ## Classification rules (first match wins, same for every repository)
 The rules read every record of `failures.jsonl` except those of the runs left out as broken (**Broken runs** above).

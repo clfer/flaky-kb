@@ -4865,29 +4865,56 @@ def cmd_pages(args, here=None):
 PENDING_FAILURES = 2  # a cause with fewer failures is not pending: the fixer gate's minimum (PROTOCOL.md section 1)
 
 
-def pending_work(backlog, causes, skip=(), cutoff=""):
-    """What the Candidates site shows as work with no board record, beyond pipe_counts' two counts: the cards of
-    PENDING_FAILURES failures or more (a CI card unless parked), the entries of `todo` / `ci` and `todo` / `nocause`, and
-    the failures back after a fix that has a record. Over the whole backlog, since a card also sums entries `candidates` leaves out.
-    One state directory at a time: a cause with one failure in each of two directories is not seen."""
-    recs, n = [], 0
-    for eid, e in backlog.items():
-        if not e["occurrences"]:
-            continue
-        group, board = board_group(e, causes, skip, cutoff), effective_board(e, causes)
-        n += group in (["todo", "ci"], ["todo", "nocause"]) or (group == ["regressed", "again"] and bool(board))
-        recs.append({"test": e["key"], "sig": e["sig"], "group": group, "board": board,
-                     "cause": e["cause"] if e.get("cause") in causes else "", "occurrences": len(e["occurrences"]),
-                     "last_seen": max(o["date"] for o in e["occurrences"]), "branches": []})
-    return n + sum(1 for g in cause_groups(recs, causes, "")
-                   if not g["board"] and g["failures"] >= PENDING_FAILURES and g["group"] != ["ci", "parked"])
+def pending_work(merged):
+    """{directory: count} of what waits for someone in the merged rows of board_merge, under the directory of each row's primary
+    copy: the cards with no board record and PENDING_FAILURES failures or more (a CI card unless parked), the entries to
+    triage, the verdicts with no cause, and the failures back after a fix. Merged, so a cause two directories share counts once."""
+    n = {}
+    def add(r):
+        n[r["dir"]] = n.get(r["dir"], 0) + 1
+    for g in merged["groups.json"]:
+        if not g["board"] and g["failures"] >= PENDING_FAILURES and g["group"] != ["ci", "parked"]:
+            add(g)
+    for name in ("candidates.json", "others.json"):
+        for r in merged[name]:
+            if r["group"] in (["todo", "ci"], ["todo", "nocause"], ["regressed", "again"]) or (
+                    name == "candidates.json" and r["group"][0] == "todo"):  # others.json: the single-branch noise
+                add(r)
+    return n
+
+
+def dir_pipe(d):
+    """(directory name, repository, pipe_counts) of a state directory, its out/candidates written. Inputs are not."""
+    a = argparse.Namespace(dir=d, repo=None, kb=None, keep_inputs=True)
+    load_repo_config(a)
+    cmd_classify(a)
+    a.classified = True
+    cmd_candidates(a)
+    return os.path.basename(d), REPO, pipe_counts(a)
+
+
+def repo_pipes(dirs):
+    """{repository: {to_classify, candidates, pending, at, dirs}} over the state directories `dirs`: the `pipe` field of each
+    repository's board document. `at`: the oldest `until`. Writes in out/ only. Four processes: each holds one directory's
+    configuration, which is global."""
+    from concurrent.futures import ProcessPoolExecutor
+    out, repo_of = {}, {}
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        for name, repo, n in pool.map(dir_pipe, dirs):
+            repo_of[name] = repo
+            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "pending": 0, "at": n["until"], "dirs": []})
+            r["to_classify"] += n["to_classify"]
+            r["candidates"] += n["candidates"]
+            r["at"] = min(r["at"], n["until"])
+            r["dirs"].append(name)
+    for d, k in pending_work(board_merge(dirs)[0]).items():
+        out[repo_of[d]]["pending"] += k
+    return out
 
 
 def pipe_counts(args):
-    """out/backlog.json -> {to_classify, candidates, pending, until}: the board's pipe counts for this state dir. `pending`, the
-    other two included, is what the board's Repos tab reads: above 0, the repository has pending candidates (pending_work).
-    The other two are
-    counted among the entries `candidates` lists (same scopes and single-branch noise filter),
+    """out/backlog.json -> {to_classify, candidates, until}: what waits for a triage in this state dir (the site's Scans table;
+    the board reads repo_pipes). Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
     backlog = jload(outp(args, "backlog.json"), {}) or {}
@@ -4913,11 +4940,16 @@ def pipe_counts(args):
             n["to_classify"] += 1
         elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
-    return {**n, "pending": sum(n.values()) + pending_work(backlog, causes, skip, cutoff), "until": scan.get("until") or ""}
+    return {**n, "until": scan.get("until") or ""}
 
 
 def cmd_pipe(args):
-    print(json.dumps(pipe_counts(args), sort_keys=True))
+    if args.all:
+        dirs = tracked_state_dirs(os.path.dirname(os.path.abspath(__file__)))
+        for repo, r in sorted(repo_pipes(dirs).items()):
+            print(json.dumps({"repo": repo, **r}))
+    else:
+        print(json.dumps(pipe_counts(args), sort_keys=True))
 
 
 def cmd_all(args):
@@ -6276,27 +6308,20 @@ def cmd_selftest(args):
     if not all(cause_group.values()):
         failed.append("cause_groups")
         print(f"FAIL cause_groups: {[k for k, v in cause_group.items() if not v]}; got {cg}", file=sys.stderr)
-    # pending_work: what the board's Repos tab calls pending
-    def pw(status="triaged", cls="flaky", n=2, kind="test", **kw):
-        e = {"key": "A::t", "sig": "s", "kind": kind, "classification": cls, "status": status, **kw,
-             "occurrences": [{"branch": "b", "date": f"2026-11-0{i + 1}"} for i in range(n)]}
-        return pending_work({"A::t#s": e}, pcs)
-    pcs = {"new": {"title": "N", "board": ""}, "held": {"title": "H", "board": "fix-1"},
-           "no": {"title": "C", "board": "", "actionable": "no", "actionable_on": "2026-11-09"},
-           "again": {"title": "C", "board": "", "actionable": "no", "actionable_on": "2026-11-01"}}
-    one = {"key": "A::u", "sig": "s", "kind": "test", "classification": "flaky", "status": "triaged", "cause": "new",
-           "occurrences": [{"branch": "b", "date": "2026-11-01"}]}
+    # pending_work: what the board's Repos tab calls pending, from the merged rows
+    def pw(group, name="groups.json", failures=2, board="", d="a"):
+        row = {"dir": d, "group": group, "board": board, "failures": failures}
+        return pending_work({"groups.json": [], "candidates.json": [], "others.json": [], name: [row]}).get(d, 0)
     pending = {
-        "a cause with no record": pw(cause="new") == 1,
-        "a cause that failed once is not": pw(cause="new", n=1) == 0,
-        "failures summed over the cause, counted once": pending_work({"a": one, "b": dict(one, key="A::v")}, pcs) == 1,
-        "a cause or an entry with a record is not": (pw(cause="held"), pw(board="fix-2")) == (0, 0),
-        "a flaky verdict with no cause": pw(n=1) == 1,
-        "a CI cause with no verdict, and one failing again after a no": (pw(cls="infra", cause="new"), pw(cls="infra", cause="again")) == (1, 1),
-        "a parked CI cause is not": pw(cls="infra", cause="no") == 0,
-        "ruled, fixed and real entries are not": [pw(s, cause="new") for s in ("not-flaky", "wontfix")] + [pw(cls="real")] == [0, 0, 0],
-        "failures back after a fix that has a record": pw("regressed", board="fix-2") == 1,
-        "new entries are left to the other counts": (pw("new"), pw("regressed")) == (0, 0),
+        "a cause with no record": pw(["analyzed", ""]) == 1,
+        "not one that failed once, nor one with a record": (pw(["analyzed", ""], failures=1), pw(["board", ""], board="fix-1")) == (0, 0),
+        "CI causes unless parked or held": [pw(["ci", s]) for s in ("torule", "repeat", "fix", "parked")]
+                                           + [pw(["ci", "torule"], board="fix-1")] == [1, 1, 1, 0, 0],
+        "entries to triage": [pw(["todo", s], "candidates.json") for s in ("flakysig", "unknown", "nocause")] == [1, 1, 1],
+        "of the entries with no candidate file, CI ones and verdicts without a cause only": [
+            pw(["todo", s], "others.json") for s in ("flakysig", "unknown", "ci", "nocause")] == [0, 0, 1, 1],
+        "failures back after a fix, with a record or not": (pw(["regressed", "again"], "candidates.json", board="fix-1"),
+                                                            pw(["regressed", "open"], "candidates.json")) == (1, 0),
     }
     cases = dict(cases, pending_work=None)
     st.done = len(cases)
@@ -8281,6 +8306,10 @@ def selftest_pages():
                    for n in ("candidates", "others", "groups", "realsig", "pipe")}
             commit = git("rev-parse", "HEAD")
             c["tracked directories only"] = [r["dir"] for r in got["pipe"]["rows"]] == ["one"]
+            with contextlib.redirect_stderr(io.StringIO()):
+                pipes = repo_pipes(tracked_state_dirs(here))
+            c["pipe --all: one row per repository, its oldest day"] = [
+                (k, v["at"], v["dirs"]) for k, v in pipes.items()] == [("o/r", "2026-11-20", ["one"])]
             c["manual.json is not rewritten"] = open(manual, encoding="utf-8").read() == before
             c["meta: plain values, no repository outside Actions"] = (
                 got["others"]["meta"].get("commit"), got["others"]["meta"].get("realsig"), got["others"]["meta"].get("realsig_by_dir"),
@@ -9219,7 +9248,8 @@ def main():
     bf.add_argument("--remote", default="origin")
     bf.add_argument("--branches", nargs="*", default=[], help="extra branches to search")
     bf.add_argument("--refresh", action="store_true")
-    pp = sub.add_parser("pipe", help="print the board pipe counts (to_classify, candidates, pending) as JSON")
+    pp = sub.add_parser("pipe", help="print what waits for a triage in --dir as JSON")
+    pp.add_argument("--all", action="store_true", help="no --dir: one JSON line per repository, the `pipe` field of its board document")
     cd = sub.add_parser("candidates", help="write candidates/*.md, candidates.json, others.json and groups.json")
     cd.add_argument("--kb", help="path to KNOWLEDGE.md (default: KNOWLEDGE.md next to flaky-scan/); targets/ and repro/ are read next to it")
     sr = sub.add_parser("scan-report", help="the totals of a SCAN-<date>.md against a commit, each with a second count")
@@ -9267,6 +9297,8 @@ def main():
         return cmd_selftest(args)
     if args.cmd == "pages":
         return cmd_pages(args)
+    if args.cmd == "pipe" and args.all:
+        return cmd_pipe(args)
     if args.cmd == "close":
         return cmd_close(args)
     if args.cmd == "release":

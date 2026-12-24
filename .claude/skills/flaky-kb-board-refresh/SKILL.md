@@ -7,7 +7,7 @@ user-invocable: true
 
 # flaky-kb-board-refresh
 
-Update the stage and summary of every open board record from its pull or merge request, and the sharing of its review page, close the merged records (`flaky_scan.py close`), give the public site the state of each fix (`flaky_scan.py fix-states`), then print only what changed. Read-only on upstream repositories. On the board, writes only to `data/flaky/fixes`; in the analysis repository, only what steps 6 and 8 say.
+Update the stage and summary of every open board record from its pull or merge request, and the sharing of its review page, close the merged records (`flaky_scan.py close`), give the public site the state of each fix (`flaky_scan.py fix-states`), then print only what changed. Read-only on upstream repositories. On the board, writes only to `data/flaky/fixes`, and the `pipe` field of `data/flaky/repos` (step 9); in the analysis repository, only what steps 6 and 8 say.
 
 ## Argument
 - None: every record whose `stage` is not `merged`, `already-fixed`, `rejected` or `dropped` (step 8 reads the others).
@@ -73,8 +73,9 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    - `status` `unchecked` and `decision` `to-check`, and no `discovery` handover is newer than the repo's `decision_at` (nobody has been asked to check it);
    - `status` `scan` or `partial` and no handover has its `stack`;
    - `fork` set and `status` not `tracked`, `partial` or `no` (a stack the user closed keeps its fork);
+   - scanned (it has a `pipe`) and no `summary`;
    - `stack` set, and a handover of that stack is newer than the repo's `updated_at` by more than 2 days (its `detail` probably lags).
-   Never write these documents (PROTOCOL.md section 0, "One board, one owner per field"): name them in the reply; the owner fixes them.
+   This step writes nothing (PROTOCOL.md section 0, "One board, one owner per field"): name the documents in the reply; the owner fixes them.
 8. **Close.** Every final record, not only this run's: a record missed once is found here.
    1. Read the records of stage `merged`, `already-fixed`, `rejected` or `dropped` as in step 2 (same `repo` filter), saved to a file, and give all their ids to `python3 flaky-scan/flaky_scan.py close --list <ids>`. It names those not closed, and why.
    2. `merged`: `python3 flaky-scan/flaky_scan.py close <id>` with, when `--list` says `no fix-log row`, `--log-file <path> --log '<row>'`: the file of `KNOWLEDGE.md` key **Fix log**, a row in the columns of its other rows, written from the record's `description` (else `summary`; `note` allowed here). No file yet: `--log` is its whole text, the title and header lines of another stack's file and the row. Add `--with <ids>` when the board has other records of the same fix (`fix-47`, `fix-47-82`). `flaky-scan/README.md`, "Closing", explains the lines it prints; do not guess at entries it leaves open.
@@ -82,9 +83,10 @@ The session's board tools (`PROTOCOL.md` section 0, **Board tools**): the `claud
    4. **Fix states.** Query `data/flaky/fixes` once more, now with **no filter at all**, whatever the argument (every stage, every repository; `as_file: true`, all pages), and give the saved file to `python3 flaky-scan/flaky_scan.py fix-states <file>` (several pages: one JSON object `{id: stage}` made from them). It writes and pushes `flaky-scan/fix-states.json`, and names the records that ended unmerged with entries still open.
    5. `dropped`, named by `--list` or by `fix-states`: `python3 flaky-scan/flaky_scan.py release <id> --why '<why, from the note>' --branch <fork owner>:<fix_branch>`, with `--log-file` and `--log` when `--list` says `no fix-log row` (`flaky-scan/README.md`, "Releasing").
    6. `rejected`, `already-fixed`, named by either: change nothing. List the id under `to decide`, with a suggestion: another pull request fixed it (look for one in the pull request's last comments; `close <id> --pr <owner/repo#N>`), `wontfix`, or still a candidate (`release`). The user answers, then do it (`PROTOCOL.md` section 1, Fixer protocol step 8).
-9. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>`, `review page unread: <ids>` and `author draft: <ids>` if any, then from step 8 `closed: <ids>`, `released: <ids>`, `left open: <id: entries>`, `failed after the merge: <id: entry, day>`, `to decide: <id (suggestion)>` and `to close: <ids (why)>` if any, then `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
+9. **Pending candidates**, whatever the argument: a claim, a closing or a release changes them, and steps 8.2 and 8.5 write to `origin`'s `main`, not to this checkout. So after step 8, in a checkout whose `flaky-scan/` equals the `origin/main` just fetched (else a detached worktree of it, removed afterwards): `python3 flaky-scan/flaky_scan.py pipe --all`. Compare each line with the document of `data/flaky/repos` that has the same `repo` (not by id), read again now; where `to_classify`, `candidates`, `pending` or `at` differs, or `pipe` is missing, `update` `pipe` alone (`{to_classify, candidates, pending, at}`, `ifVersion`), without `updated_at` or any other field: step 7 reads it. A line with no document: list it under `no repo document`. For each repository where step 8 closed or released a record, list it under `summary to check`: what is left may have changed.
+10. Reply with only the changed records, one line each: `id: old stage → new stage (reason)` or `id: review page now <review_read>`, then `activity unread: <ids>`, `checks unknown: <ids>`, `review page unread: <ids>` and `author draft: <ids>` if any, then from step 8 `closed: <ids>`, `released: <ids>`, `left open: <id: entries>`, `failed after the merge: <id: entry, day>`, `to decide: <id (suggestion)>` and `to close: <ids (why)>` if any, then `pending updated: <repo: old → new>`, `summary to check: <repos>`, `no repo document: <repos>` and `stale repos: <id (reason)>` if any, then `unchanged: N`. No other text.
 
 ## Don't
 - Push, comment, review, approve or merge on an upstream repository or a fork.
 - Message other sessions or send push notifications.
-- Write on the board outside `data/flaky/fixes`, or create records (the repo drift check only reads).
+- Write on the board outside `data/flaky/fixes` and the `pipe` field of `data/flaky/repos`, or create records.
