@@ -16,10 +16,10 @@ write to it.
   (`git clone --bare --filter=tree:0`; `git log --format=%aE | sort -fu`). People with several emails count more than once;
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors plus the repos the analysis already
-  works on. The Repos tab links the Candidates site to the Flaky tests tab: one table of the followed repos (`tracked`, `scan`,
-  and `partial` with a scan or a fix under way) with the days of the last scan, triage and full analysis, Pending (`pipe.pending`
-  above 0) and WIP / Open, those with work left first; then one collapsible list per status for the others, sorted by stars: tbd (open,
-  shown only when not empty), partial and not scanned, to check, checked: no, not scannable, not interested. Rows stack as cards on a phone.
+  works on. The Repos tab links the Candidates site to the Flaky tests tab: one table of the followed repos (`tracked`: Tracked,
+  `partial`: Single fixes, `scan` once scanned: To set up) with the days of the last scan, triage and full analysis, Pending (`pipe.pending`
+  above 0) and the Fixes chip (in progress / ready to open / open / waiting on the user / merged), those with work left first; then one collapsible list per status for the others, sorted by stars: tbd (open,
+  shown only when not empty), to scan (open: `scan` with no `pipe` yet), to check, checked: no, not scannable, not interested. Rows stack as cards on a phone.
 - The analysis records its pool snapshot (date, counts, extra repos) in its own `discovery/RESULTS.md`, not in this file
   (section 6).
 
@@ -34,16 +34,16 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
   sessions. Only an `unchecked` repo shows it.
 - **Nothing else is stored.** The page computes, from `data/flaky/sessions` and `data/flaky/fixes`: the latest handover of the
   repo's `stack` (newest `coordinator` one, else the newest of any role); the "Copy prompt" text (PROTOCOL.md section 0
-  rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); whether a fix
-  record of this `repo` is under way (WIP) or has an open pull request (Open); the triage prompt (latest `discovery` handover). So no session updates links or prompts.
+  rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); the number of fix
+  records of this `repo` per stage color (the Fixes chip); the triage prompt (latest `discovery` handover). So no session updates links or prompts.
 - New repo (outside the snapshot): `set` it once with the static fields and `status: unchecked`.
 
 | `status` | meaning |
 |---|---|
 | `tracked` | an active stack with its own coordinator |
-| `scan` | the 90-day check found 3 or more distinct flaky tests or causes: worth a full scan (new stack) |
-| `partial` | some evidence, too thin for a stack: 1 or 2 distinct flaky tests or causes (single-fix handoff), or more log reading needed (e.g. re-runs that pass, in logs that name no test) |
-| `no` | failures are infrastructure or deterministic |
+| `scan` | the 90-day check found 3 or more distinct flaky tests or causes, or re-runs that pass in logs that name no test: worth a full scan. Once scanned, it waits for the user's decision to set up a stack |
+| `partial` | no stack, fixed one by one: 1 or 2 distinct flaky tests or causes (single-fix handoff), or more when the user chose single fixes |
+| `no` | failures are infrastructure or deterministic, or the logs expire before they can be read |
 | `excluded` | not scannable: skeleton, the test tool itself, rewritten history, CI outside GitHub Actions |
 | `unchecked` | no check yet: the page groups it by the user's decision, with a button to move it |
 

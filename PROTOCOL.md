@@ -59,17 +59,17 @@ Proxy, GitHub connector and sub-sessions (cloud only): `CLOUD.md` section 1.
 - **Refreshing PR stages: `/flaky-kb-board-refresh [owner/repo]`** (user rule, 2026-11-29). Run on demand by the user in a fresh session whose main repo is the analysis repository (the skill lives in `.claude/skills/`; helper `board/pr_status.py`). It reads the open records, gets each PR's state, checks and the activity since the record's `pr_checked_at` (the time just before that refresh read the PRs; all of it when the field is absent), writes only what changed (one batch, `if_version`, `updated_by: "flaky-kb-board-refresh"`) closes the merged records not closed yet (Fixer protocol step 8; user decision 2026-12-24) and replies one line per change, then what the user has to decide. It judges only activity after `pr_checked_at`, which only the refresh writes: a session's write moves `updated_at`, and activity before that write would otherwise never be judged. Board stages are no longer polled by scheduled tasks (the daily amphp watcher was disabled and its session archived on 2026-11-29).
 - **Candidates site** (the backlog of all stacks, grouped by next action): public, rebuilt from the committed scans by each push to `main`; no session publishes rows. What it shows and how it deploys, and how to write the board's page: `board/README.md`.
 - **PR stages (USER RULE, 2026-11-29; replaces the 2026-11-22 list).** Whether a PR opened from our links may be a draft: `KNOWLEDGE.md` key **PR text**. In order (board colour; *collapsed* = section closed by default):
-  - `investigating` (*collapsed*), `fix-proposed` (*collapsed*), `in-review` (*collapsed*): before an independent review verdict.
-  - `rework` (orange, *collapsed*): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
+  - `investigating`, `fix-proposed`, `in-review` (blue, *collapsed*): before an independent review verdict.
+  - `rework` (blue, *collapsed*): the reviewer answered CHANGES-NEEDED. The fixer fixes it and spawns a new reviewer; no user action.
   - `green` (green): fixed, reviewed, ready to open the PR; `draft_link` holds the prefilled compare URL.
   - `created` (orange): the PR is open, CI checks still running.
   - `ci-failed` (red): a check failed; check whether it is related to the fix. A pending `commented-action` or `requested-change` wins over it, and its summary mentions the failed check.
-  - `waiting-for-review` (green): all checks green, waiting for maintainers.
-  - `commented` (blue): a human comment, nothing to do on our side.
-  - `commented-action` (orange): a comment the user must act on: validate the suggested action, or tell the fixer what to do.
+  - `waiting-for-review` (orange): all checks green, waiting for maintainers.
+  - `commented` (orange): a human comment, nothing to do on our side.
+  - `commented-action` (red): a comment the user must act on: validate the suggested action, or tell the fixer what to do.
   - `requested-change` (red): a formal GitHub review "changes requested"; the user gives the go to apply them, or says what else to do. A plain comment asking for changes is `commented-action`.
-  - `merged` (dim purple, *collapsed*).
-  - `already-fixed` (dim purple like `merged`, *collapsed*; user rule, 2026-12-08): step 0 Triage found the failures predate an upstream fix (or one by another contributor); no PR. Final. A failure left only on a branch the user chose not to fix stays `rejected`. Examples: `KNOWLEDGE.md` "This analysis".
+  - `merged` (purple, *collapsed*).
+  - `already-fixed` (darker purple than `merged`, *collapsed*; user rule, 2026-12-08): step 0 Triage found the failures predate an upstream fix (or one by another contributor); no PR. Final. A failure left only on a branch the user chose not to fix stays `rejected`. Examples: `KNOWLEDGE.md` "This analysis".
   - `maintainer-hold` (grey, *collapsed*): a maintainer converted the PR back to draft to put it on hold.
   - `on-hold` (*collapsed*): parked on our side (no mechanism yet, or waiting on something else).
   - `rejected` (*collapsed*).
