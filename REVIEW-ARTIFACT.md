@@ -10,7 +10,7 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
   or rejected candidates. A fix that goes back to `rework` and returns to `green` republishes the same page.
 - One page per board record, published by the fixer as a **private artifact** (the session's artifact tools,
   `PROTOCOL.md` section 0 **Board tools**: `publish_version`, or the `Artifact` tool). Title:
-  `<board id> <TestClass>::<testMethod>`.
+  `<board id> <TestClass>::<testMethod>`. Tab icon: always `beaker` ("Icon" below).
 - Its URL goes in the board record's `review_url` and, when the analysis has a PR footer (`KNOWLEDGE.md` key **PR text**),
   in the footer of the PR body in `draft_link`; nowhere else: never in a repository, a commit or a handover.
 - The page is first for the user's review, then for the readers of the PR that links it: the user shares it publicly
@@ -54,6 +54,15 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
   that fits the width (no ASCII art). Light and dark themes.
 - Check the page once at 390 px width (screenshot) before giving the link; fix overlaps.
 - Self-contained (no external data); the design guidance of the artifact tool applies.
+
+## Icon
+The same on every page (user rule, 2026-12-24):
+- **Tab:** pass `icon: "beaker"` on every publish, whatever the test is about. claude.ai draws it from its own set, picks the
+  tint, and ignores an icon the page declares.
+- **Header:** the drawing of the Candidates site, first in the header's first row, or before the `<h1>` when the header has
+  no such row. It is the `<g>` element of `board/pages/icon.svg`, copied unchanged into
+  `<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" style="flex:none;vertical-align:middle;color:<colour>">`.
+  `<colour>`: a colour of the page's theme that reads on the header in light and dark; `var(--ctl)` always does.
 
 ## Language and theme controls
 The same block on every page, in the header's first row (after the page's id when that row has one, else before the

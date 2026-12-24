@@ -53,7 +53,7 @@ A static GitHub Pages site, built from the scan results committed in the analysi
 - `realsig.json`: the real bug signatures, one job each, loaded when their section is opened;
 - `pipe.json`: what waits for a triage in each directory (`flaky_scan.py pipe`).
 
-It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json` or `fix-states.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.
+It stops, with nothing written, when a scan directory has an uncommitted change, when `pull-requests.json`, `fix-states.json` or `site.json` is malformed, or when a text it would publish holds a claude.ai address, a session or scheduled-task id or a token (`PRIVATE_TEXT`). To see the site locally: `python3 -m http.server -d <dir>`.
 
 **What it shows of a fix.** The pull request once it is open, else the board id, and the fold its state gives; never the board stage itself, a summary, a note or a handover. The link comes from the analysis's `flaky-scan/pull-requests.json`, `{"<board id>": "<owner>/<repo>#<number>"}` (on GitLab, the merge request's address), which whoever writes `pr_url` on the board also updates. It holds no state. Do not write the reference in the commit message: GitHub would post a mention on the upstream pull request.
 
@@ -71,6 +71,8 @@ It stops, with nothing written, when a scan directory has an uncommitted change,
 A record the file does not hold counts as `wip`. A new stage goes in `STAGE_STATES` (the selftest compares it with the board page's list).
 
 **The page.** `board/pages/index.html` holds the text and the templates, `candidates.js` fills them, `style.css` styles them. It names no target and no account. Excerpts, test names and branch names are written by anyone who opens a pull request upstream: they go in `textContent` only, and only `https` addresses become links. The page's Content-Security-Policy allows no inline script or style. A new group of `BOARD_GROUPS`, or part of one (`SITE_SPLITS`), goes in the page; the selftest checks it. `pages` replaces `__BUILD__` with the commit, so a cached page never reads another build's data unnoticed.
+
+**The tab icon.** `board/pages/icon.svg`, a shaking beaker that holds a snowflake, is the same shape in every analysis; the analysis chooses its colours in `flaky-scan/site.json`, `{"icon": {"light": "#rrggbb", "dark": "#rrggbb"}}` (the line's colour on a light and on a dark tab). Without the file, grey. The review pages show the same drawing (`REVIEW-ARTIFACT.md`, "Icon").
 
 **Deploy.** The analysis holds the workflow, `.github/workflows/pages.yml`; its repository setting Pages > Source is "GitHub Actions". A method change to the page reaches the site with the method merge and its push. Reference copy:
 ```yaml

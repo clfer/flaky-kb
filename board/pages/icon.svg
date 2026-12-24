@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<style>svg { color: __ICON_LIGHT__; } @media (prefers-color-scheme: dark) { svg { color: __ICON_DARK__; } }</style>
+<g transform="rotate(-10 16 16)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6.5 5h19M8.5 5v18.5a3.5 3.5 0 0 0 3.5 3.5h8a3.5 3.5 0 0 0 3.5-3.5V5"/>
+<path d="M4.2 11.5q-2.4 4.5 0 9.0M27.8 11.5q2.4 4.5 0 9.0"/>
+<path stroke-width="2.4" d="M16 16L16.00 10.60M16 16L20.68 13.30M16 16L20.68 18.70M16 16L16.00 21.40M16 16L11.32 18.70M16 16L11.32 13.30"/>
+</g>
+</svg>

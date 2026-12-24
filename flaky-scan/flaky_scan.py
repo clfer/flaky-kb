@@ -4733,8 +4733,10 @@ PR_REF = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$"  # owner/repo#123, or the addr
 # What the public site never holds: a claude.ai address (board, artifact, session), a session or scheduled-task id, a token.
 PRIVATE_TEXT = re.compile(r"claude\.ai/|\bsession_01[A-Za-z0-9]{20,}|\b(?:cse|trig)_[A-Za-z0-9]{10,}|\blocal_[0-9a-f]{8}-"
                           r"|\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bsk-ant-[A-Za-z0-9-]{10,}")
-PAGE_FILES = ("index.html", "candidates.js", "style.css")  # board/pages/, copied with BUILD_MARK replaced by the commit
-BUILD_MARK = "__BUILD__"
+PAGE_FILES = ("index.html", "candidates.js", "style.css", "icon.svg")  # board/pages/, copied with the marks replaced
+BUILD_MARK = "__BUILD__"  # by the commit
+ICON_MARKS = {"light": "__ICON_LIGHT__", "dark": "__ICON_DARK__"}  # by the tab icon's colours, on a light and a dark tab
+ICON_DEFAULT = {"light": "#4a4f5a", "dark": "#d5d8de"}  # neutral grey
 
 
 def private_texts(x, where=""):
@@ -4754,6 +4756,17 @@ def pull_requests(path):
     if bad:
         sys.exit(f"{path}: not a board id with an \"owner/repo#123\" pull request or a merge request address: {', '.join(bad)}")
     return prs
+
+
+def icon_colors(path):
+    """site.json, {"icon": {"light": "#rrggbb", "dark": "#rrggbb"}}: the colours of the site's tab icon. No file:
+    ICON_DEFAULT."""
+    x = jload(path, {"icon": ICON_DEFAULT})
+    icon = x["icon"] if isinstance(x, dict) and set(x) == {"icon"} else None
+    if not isinstance(icon, dict) or set(icon) != set(ICON_MARKS) or not all(
+            isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v) for v in icon.values()):
+        sys.exit(f'{path}: not {{"icon": {{"light": "#rrggbb", "dark": "#rrggbb"}}}}')
+    return icon
 
 
 def fix_states(path):
@@ -4812,6 +4825,7 @@ def cmd_pages(args, here=None):
                                 capture_output=True, text=True).stdout
         sys.exit(f"pages: the scan directories differ from the commit: commit or set aside these files first\n{status}")
     prs, fixes = pull_requests(os.path.join(here, "pull-requests.json")), fix_states(os.path.join(here, "fix-states.json"))
+    marks = {BUILD_MARK: commit, **{ICON_MARKS[k]: v for k, v in icon_colors(os.path.join(here, "site.json")).items()}}
     pipe = []
     for d in with_progress("pages: scan directories", dirs):
         _ACTIVE_STEPS[-1].note = os.path.basename(d)
@@ -4846,7 +4860,9 @@ def cmd_pages(args, here=None):
     page = {}
     for n in PAGE_FILES:
         with open(os.path.join(page_dir, n), encoding="utf-8") as f:
-            page[n] = f.read().replace(BUILD_MARK, commit)
+            page[n] = f.read()
+        for mark, value in marks.items():
+            page[n] = page[n].replace(mark, value)
     hits = private_texts({**data, **page})
     if hits:
         sys.exit("pages: nothing written, private text in what the site would publish: "
@@ -8245,6 +8261,7 @@ def selftest_pages():
     global REPO
     import contextlib
     import io
+    from xml.etree import ElementTree
     def found(x):
         return [t for _, t in private_texts(x)]
     c = {"private text: an id after a line break": found({"a": ["note\ntrig_abcdefghijkl"]}) == ["trig_abcdefghijkl"],
@@ -8252,6 +8269,18 @@ def selftest_pages():
              "https://claude" + ".ai/x", "session_01" + "a" * 22, "local_0a1b2c3d-", "cse_" + "a" * 12, "ghp_" + "a" * 36,
              "github_pat_" + "a" * 22, "sk-ant-" + "a" * 12])) == 7,
          "private text: PHP's session functions pass": found(["T::t@session_regenerate_id: {", "session_start()", "local_x"]) == []}
+    real = {}
+    for n in ("index.html", "icon.svg"):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "pages", n), encoding="utf-8") as f:
+            real[n] = f.read()
+    try:
+        ElementTree.fromstring(real["icon.svg"])
+        c["icon.svg is well formed, each colour mark once"] = all(real["icon.svg"].count(m) == 1 for m in ICON_MARKS.values())
+    except ElementTree.ParseError:
+        c["icon.svg is well formed, each colour mark once"] = False
+    c["the page links icon.svg and its policy lets it load"] = (
+        f'<link rel="icon" type="image/svg+xml" href="icon.svg?v={BUILD_MARK}">' in real["index.html"]
+        and "img-src 'self'" in real["index.html"])
     repo, cfg, env = REPO, dict(CFG), os.environ.pop("GITHUB_REPOSITORY", None)
     try:
         with tempfile.TemporaryDirectory() as fx:
@@ -8259,7 +8288,7 @@ def selftest_pages():
             os.makedirs(os.path.join(fx, "board", "pages"))
             for n in PAGE_FILES:
                 with open(os.path.join(fx, "board", "pages", n), "w", encoding="utf-8") as f:
-                    f.write(f"{n} v={BUILD_MARK}\n")
+                    f.write(f"{n} v={BUILD_MARK}\n" + (" ".join(ICON_MARKS.values()) if n == "icon.svg" else ""))
 
             def git(*a):
                 return subprocess.run(["git", "-C", fx, "-c", "user.name=t", "-c", "user.email=t@example.org", "-c",
@@ -8318,8 +8347,21 @@ def selftest_pages():
                 x.get("pr") for n in ("candidates", "groups") for x in got[n]["rows"]] == ["o/r#7", "o/r#7"]
             c["real bug records apart, trimmed"] = ([r["test"] for r in got["realsig"]["rows"]] == ["R::t"] and not any(
                 k in r for r in got["realsig"]["rows"] for k in (*BOARD_DROPPED, "board")) and got["others"]["rows"] == [])
-            c["the page carries the commit"] = all(open(os.path.join(out, n), encoding="utf-8").read() == f"{n} v={commit}\n"
-                                                   for n in PAGE_FILES)
+            def text(n):
+                with open(os.path.join(out, n), encoding="utf-8") as f:
+                    return f.read()
+            c["the page carries the commit"] = all(text(n).startswith(f"{n} v={commit}\n") for n in PAGE_FILES)
+            c["no site.json: a grey icon"] = text("icon.svg").endswith("\n#4a4f5a #d5d8de")
+            site = os.path.join(here, "site.json")
+            jdump(site, {"icon": {"light": "#009cde", "dark": "#009cdf"}})
+            build()
+            c["the icon takes the colours of site.json"] = text("icon.svg").endswith("\n#009cde #009cdf")
+            stopped = []
+            for bad in ({"icon": {"light": "blue", "dark": "#009cde"}}, {"icno": ICON_DEFAULT}, {}, []):
+                jdump(site, bad)
+                stopped.append("site.json" in build("site2"))
+            c["a malformed site.json stops it"] = all(stopped)
+            os.remove(site)
             c["no fix-states.json: no date, the pull request decides"] = (
                 got["groups"]["meta"].get("states_read_on"), [r["group"] for r in got["groups"]["rows"]]) == ("", [["board", "open"]])
             states = os.path.join(here, "fix-states.json")

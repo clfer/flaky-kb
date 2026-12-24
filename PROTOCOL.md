@@ -24,7 +24,7 @@ An analysis repository adds what is its own:
 - One state directory per target under `flaky-scan/` (`scan.json`, scan inputs, `manual.json`, `causes.json`), its
   checklist and environment file, its `repro/<slug>/` notes and the selftest cases it builds from
   its own CI logs (`flaky-scan/selftest-analysis/`, `flaky-scan/README.md` "selftest"), and, for the Candidates site,
-  `.github/workflows/pages.yml`, `flaky-scan/pull-requests.json` and `flaky-scan/fix-states.json` (`board/README.md` section 3).
+  `.github/workflows/pages.yml`, `flaky-scan/pull-requests.json`, `flaky-scan/fix-states.json` and `flaky-scan/site.json` (`board/README.md` section 3).
 
 "Section 0" and "section 1" mean this file. What applies to one kind of session only is apart: read `CLOUD.md` in a cloud
 session (claude.ai/code), `LOCAL.md` in a local one. The board page and the Candidates site: `board/README.md`.
