@@ -1056,7 +1056,7 @@
     const tr = tbody.insertRow(); tr.dataset.key = r.id;
     return cols.map((l) => { const c = tr.insertCell(); if (l) c.dataset.l = l; return c; });
   };
-  const FOLLOWED = { tracked: ['Tracked', 'ok'], partial: ['Single fixes', 'muted'], scan: ['To set up', 'info'] };
+  const FOLLOWED = { scan: ['To set up', 'info'] }; // the one status that waits for the user
   dash.draw('repo-followed', (tbody) => {
     tbody.replaceChildren();
     const site = window.ffSite();
