@@ -40,7 +40,10 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
    "nothing". **Windows-load fallback** (`PROTOCOL.md` section 1): the real fix of commit 1 as above, its cost (time
    added, extra steps), the decision to move the tests to `transient-on-windows` and who made it, then commit 2's
    diff; the candidate-fixes table lists both, and the page says that dropping commit 2 keeps the real fix.
-7. **Sources.** Run and job ids, SHAs, PR numbers, the repro path in the analysis repository. No session ids.
+7. **Sources.** Run and job ids, SHAs, PR numbers, and the repro in the analysis repository, with two links: "Repro
+   notes: `repro/<slug>/` in `<owner>/<repo>`." / "Notes de reproduction : `repro/<slug>/` dans `<owner>/<repo>`." The
+   path links to the folder on `main`, the name to the repository (private repository: the path alone, as text). No
+   session ids.
 
 ## Form
 - **Language and theme controls** (user rule, 2026-12-24): at the top right of the header, EN and FR both visible with
