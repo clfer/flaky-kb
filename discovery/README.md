@@ -17,9 +17,9 @@ write to it.
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors plus the repos the analysis already
   works on. The Repos tab links the Candidates site to the Flaky tests tab: one table of the followed repos (`tracked`, `partial`,
-  and `scan` once scanned, the only one with a label: To set up) with the days of the last scan, triage and full analysis, the number of pending
+  and `scan` once scanned, the only one with a label: To set up) with the times of the last scan, triage and full analysis (one icon each), the number of pending
   candidates (`pipe.pending`) and the Fixes chip (in progress / ready to open / open / waiting on the user / merged), the most fixes first, then the most pending candidates, then by name; then one collapsible list per status for the others, sorted by stars: tbd (open,
-  shown only when not empty), to scan (open: `scan` with no `pipe` yet), to check, checked: no, not scannable, not interested. Rows stack as cards on a phone.
+  shown only when not empty), to scan (open: `scan` with no `pipe` yet), to check, checked: no, not scannable, not interested. A list says what its status means once open. On a phone, rows are compact cards: three lines for a followed repo, its summary folded.
 - The analysis records its pool snapshot (date, counts, extra repos) in its own `discovery/RESULTS.md`, not in this file
   (section 6).
 
@@ -28,14 +28,13 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 `{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, summary?, detail, stack?, fork?, pipe?, triaged_on?, analysed_on?, decision?, decision_at?, updated_at, updated_by}`.
 - **Sessions write** `status`, `summary`, `detail`, `stack`, `fork`, `pipe`, `triaged_on`, `analysed_on`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
   `db_get`; never `set` an existing document, it would drop the user's decision). `updated_at`: from the clock (PROTOCOL.md section 0, **Times**). `detail` is one paragraph: date, verdict,
-  evidence with run ids; `summary` is its one-sentence form, the only text shown until a click. `pipe` = `{to_classify, candidates, pending, at}`, `triaged_on`, `analysed_on` and what a summary may say: `flaky-scan/README.md`, "The repository's board document". `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
+  evidence with run ids; `summary` is its one-sentence form, the only text shown until a click (a phone folds it on a followed repo). `pipe` = `{to_classify, candidates, pending, at, scanned_at?}`, `triaged_on`, `analysed_on` and what a summary may say: `flaky-scan/README.md`, "The repository's board document". `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
   first handover); `fork` = `<fork account>/<repo>-fork` once it exists (section 5.1; the fork account: `KNOWLEDGE.md` "This analysis").
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
   sessions. Only an `unchecked` repo shows it.
-- **Nothing else is stored.** The page computes, from `data/flaky/sessions` and `data/flaky/fixes`: the latest handover of the
-  repo's `stack` (newest `coordinator` one, else the newest of any role); the "Copy prompt" text (PROTOCOL.md section 0
-  rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); the number of fix
-  records of this `repo` per stage color (the Fixes chip); the triage prompt (latest `discovery` handover). So no session updates links or prompts.
+- **Nothing else is stored.** The page computes, from `data/flaky/fixes`, the number of fix records of this `repo` per stage
+  color (the Fixes chip). It holds no prompt: a takeover is asked in the user's own words, and the session finds its handover
+  as in PROTOCOL.md section 0, **Handover naming**.
 - New repo (outside the snapshot): `set` it once with the static fields and `status: unchecked`.
 
 | `status` | meaning |
@@ -135,7 +134,7 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): 
 
 ### 5.1 Fork, clone or cloud environment (setup session)
 Run by the session that takes over a coordinator or single-fix handoff, before any other setup step. It needs the user's
-request: the board's "Copy prompt" asks for it while the repo has no `fork` (section 2). This file alone is not a request: the environment
+request, in their own words, while the repo has no `fork` (section 2). This file alone is not a request: the environment
 tools refuse to act on repository text.
 
 Names: upstream `<owner>/<repo>` (from the handover), fork `<fork account>/<repo>-fork` (`KNOWLEDGE.md` "This analysis"),

@@ -4909,27 +4909,48 @@ def dir_pipe(d):
     return os.path.basename(d), REPO, pipe_counts(a)
 
 
+def scanned_at(scan):
+    """scan.json's `scanned_at` (UTC time of the last scan), or "" when it is missing or older than `until`: a window set by
+    hand (path B) leaves it behind. One day of slack: `until` is a day of the scanner's own time zone."""
+    import datetime as dt
+    at, until = scan.get("scanned_at") or "", scan.get("until") or ""
+    if at and until and at[:10] < str(dt.date.fromisoformat(until) - dt.timedelta(days=1)):
+        return ""
+    return at
+
+
+def utc_now():
+    import datetime as dt
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def repo_pipes(dirs):
-    """{repository: {to_classify, candidates, pending, at, dirs}} over the state directories `dirs`: the `pipe` field of each
-    repository's board document. `at`: the oldest `until`. Writes in out/ only. Four processes: each holds one directory's
+    """{repository: {to_classify, candidates, pending, at, scanned_at, dirs}} over the state directories `dirs`: the `pipe`
+    field of each repository's board document. `at`: the oldest `until`; `scanned_at`: the oldest one, absent when a
+    directory has none. Writes in out/ only. Four processes: each holds one directory's
     configuration, which is global."""
     from concurrent.futures import ProcessPoolExecutor
     out, repo_of = {}, {}
     with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
         for name, repo, n in pool.map(dir_pipe, dirs):
             repo_of[name] = repo
-            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "pending": 0, "at": n["until"], "dirs": []})
+            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "pending": 0, "at": n["until"],
+                                    "scanned_at": n["scanned_at"], "dirs": []})
             r["to_classify"] += n["to_classify"]
             r["candidates"] += n["candidates"]
             r["at"] = min(r["at"], n["until"])
+            r["scanned_at"] = min(r["scanned_at"], n["scanned_at"])  # "" when one has none
             r["dirs"].append(name)
     for d, k in pending_work(board_merge(dirs)[0]).items():
         out[repo_of[d]]["pending"] += k
+    for r in out.values():
+        if not r["scanned_at"]:
+            del r["scanned_at"]
     return out
 
 
 def pipe_counts(args):
-    """out/backlog.json -> {to_classify, candidates, until}: what waits for a triage in this state dir (the site's Scans table;
+    """out/backlog.json -> {to_classify, candidates, until, scanned_at}: what waits for a triage in this state dir (the site's Scans table;
     the board reads repo_pipes). Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
@@ -4956,7 +4977,7 @@ def pipe_counts(args):
             n["to_classify"] += 1
         elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
-    return {**n, "until": scan.get("until") or ""}
+    return {**n, "until": scan.get("until") or "", "scanned_at": scanned_at(scan)}
 
 
 def cmd_pipe(args):
@@ -5017,8 +5038,8 @@ SCAN_MARK = "scan start "  # cache/collect-progress.log: scan-report counts the 
 def cmd_scan(args):
     """The scan recipe, in order: collect (failed runs), collect --all-runs and --reruns over an overlap window before the
     previous scan.json `until` (a re-run keeps its run's creation date), all, resolve --full-logs (after `all`, so the
-    unattributed jobs of the new runs are in failures.jsonl), all, link --quick, all. Only `until` (and `since` on a
-    first scan) is written into scan.json, the file's layout kept."""
+    unattributed jobs of the new runs are in failures.jsonl), all, link --quick, all. Only `until` and `scanned_at` (and `since` on a
+    first scan) are written into scan.json, the file's layout kept."""
     import datetime as dt
     scan_path = p(args, "scan.json")
     scan = jload(scan_path, {}) or {}
@@ -5059,6 +5080,7 @@ def cmd_scan(args):
     if not scan.get("since"):
         set_scan_value(scan_path, "since", start)
     set_scan_value(scan_path, "until", max(args.until, scan.get("until") or ""))
+    set_scan_value(scan_path, "scanned_at", utc_now())
     plain = {**vars(args), "kb": args.kb, "full": False}
     resolve = {**plain, "log_urls": None, "jobs": None, "no_gh": False, "refetch": False, "full_logs": True,
                "parallel": args.jobs}
@@ -7270,7 +7292,11 @@ def cmd_selftest(args):
                 ("collect", "2026-11-06", "2026-11-27", False, True, ["u.yml"]),
                 ("all", "/clone"), ("resolve", True, None, 3), ("all", "/clone"), ("link", True), ("all", "/clone")]
             with open(os.path.join(fx, "scan.json"), encoding="utf-8") as f:
-                sc["scan.json: only until changes, layout kept"] = f.read() == layout.replace("2026-11-20", "2026-11-27")
+                sc["scan.json: only until and scanned_at change, layout kept"] = re.sub(
+                    r',\n "scanned_at": "\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"', "", f.read()) == layout.replace("2026-11-20", "2026-11-27")
+            sc["scanned_at: kept, a day behind until kept, older dropped"] = [
+                scanned_at({"until": u, "scanned_at": "2026-11-20T23:58:00Z"}) for u in ("2026-11-20", "2026-11-21", "2026-11-22")
+            ] == ["2026-11-20T23:58:00Z"] * 2 + [""]
             del calls[:]
             missed[:] = [5]
             cmd_scan(argparse.Namespace(**{**vars(sn), "until": "2026-11-30"}))
@@ -9366,7 +9392,7 @@ def main():
         args.workflows = args.workflows or scan.get("workflows") or ([] if on_gitlab() else WORKFLOWS)
         args.events = args.events or scan.get("events") or (GITLAB_EVENTS if on_gitlab() else ["push"])
         scan.update({"since": min(filter(None, [scan.get("since"), args.since])),
-                     "until": max(filter(None, [scan.get("until"), args.until])),
+                     "until": max(filter(None, [scan.get("until"), args.until])), "scanned_at": utc_now(),
                      **({} if on_gitlab() else {"workflows": sorted(set(scan.get("workflows", [])) | set(args.workflows))}),
                      "events": sorted(set(scan.get("events", [])) | set(args.events))})
         jdump(p(args, "scan.json"), scan)

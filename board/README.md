@@ -28,7 +28,9 @@ A cause is a slug in the committed `flaky-scan/<dir>/causes.json` (title, mechan
 
 **The link to the site.** The page reads its address from the board, since a method file names no analysis: document `data/flaky/links/candidates`, `{url}`, through the store dataset `links` (`datasets/links`: `{title, source: {kind: "store", path: "data/flaky/links"}}`). Without them the page shows no link.
 
-**The title.** The page's heading, and the board a copied prompt names: document `data/flaky/links/board`, `{title}`. Without it, "Flaky-test fixes".
+**The title.** The page's heading: document `data/flaky/links/board`, `{title}`. Without it, "Flaky-test fixes".
+
+**Dates.** Stored in UTC, shown as `dd/mm hh:mm` in the reader's time zone on the three tabs, with the whole UTC date as the tooltip (`ffWhen`). A value that holds a day only shows `dd/mm`.
 
 **The drawing beside the title.** It links to the analysis repository, with `<owner>/<repo>` as its tooltip: document `data/flaky/links/repository`, `{url, color}`, `color` optional (`#rrggbb`, grey without it). Without the document, the drawing has no link. The page holds its own copy of the `<g>` of `board/pages/icon.svg`; the selftest compares them.
 

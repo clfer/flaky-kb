@@ -26,7 +26,7 @@ rebuild-check        ──► stdout                        is out/backlog.json
 pages                ──► <out>/index.html, data/*.json   the public Candidates site, from the committed scans (no --dir; `board/README.md` section 3)
 all [--repo] = parse + classify + report + candidates
 scan-report [--base REV] ──► stdout  the Totals, Checks and Outcome of a SCAN-<date>.md against a commit, each count with a second one
-scan --until D [--repo] = collect, collect --all-runs, collect --reruns, all, resolve --full-logs, all, link --quick, all; writes only `until` into scan.json
+scan --until D [--repo] = collect, collect --all-runs, collect --reruns, all, resolve --full-logs, all, link --quick, all; writes only `until` and `scanned_at` into scan.json
 ```
 
 **Progress.** A command that has run for 10 s prints a line to stderr every 10 s: the step, the items done and the time (`... scan: resolve --full-logs, 42 s > resolve: jobs 12/40, 40 s`). `--quiet`, before or after the command name, turns these lines off; results, warnings, errors and rate-limit waits still show. stdout holds results only. A new loop that can run for long goes through `with_progress` (or `RunStep`). When you run a long command, leave stderr visible instead of sending it all to a file.
@@ -178,7 +178,7 @@ python3 flaky_scan.py --dir symfony scan --until 2026-11-27 --repo ../../symfony
 **`scan`** runs the recipe below in order, `--repo` passed to every `all`:
 1. Counts the failed runs created in the overlap window (`--overlap`, default 14 days before scan.json `until`, not before `since`) that neither `runs.jsonl` nor `cache/runs/` holds, and prints the count; failed runs are collected from the previous `until`, or from the overlap start when that count is not 0.
 2. `collect --all-runs` and `collect --reruns` over the overlap window to `--until`: `--all-runs` overwrites the row of every run it lists and the runs API filters on the run's creation date, which a re-run keeps (longest delay measured from creation to the latest attempt: 9.81 days).
-3. Writes `until` (and `since` on a first scan) into scan.json and changes no other byte of the file, so a hand-kept layout stays; `collect` alone still rewrites scan.json through `jdump`.
+3. Writes `until`, `scanned_at` (the UTC time of the scan, which the board shows) and, on a first scan, `since` into scan.json and changes no other byte of the file, so a hand-kept layout stays; `collect` alone still rewrites scan.json through `jdump`.
 4. `all`, then `resolve --full-logs` (after `all`, so the unattributed jobs of the new runs are in `failures.jsonl`), `all`, `link --quick`, `all`.
 5. `--extract`: `extract` (new jobs only).
 6. `--archive-month YYYY-MM --archive-dir DIR`: the cached logs (decompressed) and job metas of the runs created that month (`allruns.jsonl`, else `runs.jsonl`, else `cache/runs/`) in one `DIR/<state dir>-logs-<month>.tar.xz`, members sorted, times zeroed; refused, before the scan starts, when any git work tree holds `DIR` (symlinks resolved) or the month is not `YYYY-MM`. An existing archive of that month is merged, never shrunk: a log no longer cached stays, a cached one replaces its archived copy, so archiving again after pruning the cache loses nothing. A damaged existing archive stops `scan` before it collects anything and is never replaced. The logs are the only copy of what the parser read (`failures.jsonl` keeps the first error line, `extracts/` the surroundings): a parser fix is retroactive only where a log is kept, and GitHub drops them after about 90 days.
@@ -234,7 +234,7 @@ python3 flaky_scan.py --dir symfony ingest-mcp '/root/.claude/projects/*/*/tool-
 python3 flaky_scan.py --dir symfony all --repo <upstream clone> && python3 flaky_scan.py --dir symfony link --quick && python3 flaky_scan.py --dir symfony all
 ```
 The `ingest-mcp` summary line says how many runs were new and how many were skipped because they are already in `runs.jsonl`.
-Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`), because `collect` isn't used.
+Set the window by hand in `scan.json` (`since`/`until`/`workflows`/`events`, and `scanned_at` from `date -u +%Y-%m-%dT%H:%M:%SZ`), because `collect` isn't used.
 
 ## How to continue the backlog (agent protocol)
 1. **Extend the window:** run `collect` or `ingest-mcp` for the new dates, then `all --repo …`. New occurrences are merged into existing entries; runs already in `runs.jsonl` are skipped. Before triaging a failure by hand, ask `seen` (run, job or first error line).
@@ -262,12 +262,12 @@ python3 flaky-scan/flaky_scan.py pipe --all   # under a minute for 17 directorie
 ```
 | field | value | written by |
 |---|---|---|
-| `pipe` | this repository's line, without `repo` and `dirs`. `at` is the Scan column; `pending` is the number of the Candidates column: causes with no board record that failed twice or more, entries to triage, failures back after a fix | each of the three, and the board refresh |
-| `triaged_on` | the day of the triage, `YYYY-MM-DD` | a triage of the open entries only; a scan alone does not move it |
-| `analysed_on` | the day of the full analysis: every open entry read, none left open, reported in `<dir>/ANALYSIS-<day>.md` | a full analysis only |
+| `pipe` | this repository's line, without `repo` and `dirs`. `scanned_at`, when the last scan ran, is the Scan column; `at`, the last day it covers, is its tooltip, and the column itself while `scanned_at` is missing; `pending` is the number of the Candidates column: causes with no board record that failed twice or more, entries to triage, failures back after a fix | each of the three, and the board refresh |
+| `triaged_on` | when the triage was done, UTC, `YYYY-MM-DDTHH:MM:SSZ` from the clock (an older value may be a day alone) | a triage of the open entries only; a scan alone does not move it |
+| `analysed_on` | the same for the full analysis: every open entry read, none left open, reported in `<dir>/ANALYSIS-<day>.md` | a full analysis only |
 | `summary` | one plain sentence, 140 characters at most: which causes are known, what is left. No run id, and no state of a fix or pull request: the Fixes column shows it, and the sentence would lie at the next merge | whoever changes `detail` |
 
-A repository scanned in several directories keeps the oldest day of each date. A repository on the site with no document gets one (`set`, once).
+A repository scanned in several directories keeps the oldest of each date. A repository on the site with no document gets one (`set`, once).
 
 ## Classification rules (first match wins, same for every repository)
 The rules read every record of `failures.jsonl` except those of the runs left out as broken (**Broken runs** above).

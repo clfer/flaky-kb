@@ -67,10 +67,7 @@
   .ff-repo .ff-small { display: block; white-space: normal; max-width: 22rem; }
   .ff-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ff-act { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
-  .ff-act button, .ff-top button { font: inherit; font-size: var(--cds-font-size-caption); padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; white-space: nowrap; }
-  .ff-act textarea, .ff-top textarea { width: 100%; min-height: 6rem; font: var(--cds-font-size-caption)/1.4 ui-monospace, monospace; }
-  .ff-top { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
-  .ff-top:empty { display: none; }
+  .ff-act button { font: inherit; font-size: var(--cds-font-size-caption); padding: 2px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; background: transparent; color: var(--color-fg); cursor: pointer; white-space: nowrap; }
   .ff [hidden] { display: none !important; }
   .ff-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); }
   .ff-out a { color: inherit; }
@@ -86,7 +83,7 @@
   details.rg > summary::-webkit-details-marker { display: none; }
   details.rg > summary::before { content: ""; align-self: center; border-left: 6px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; }
   details.rg[open] > summary::before { transform: rotate(90deg); }
-  .rg-mean { flex-basis: 100%; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-inline-start: 16px; }
+  .rg-mean { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-inline-start: 16px; }
   .rt-wrap { overflow-x: auto; margin-top: 6px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
   .rt { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
   .rt th, .rt td { padding: 8px 10px; border-top: 1px solid var(--color-border-line); vertical-align: top; text-align: start; }
@@ -113,7 +110,7 @@
   .ff-sec[data-stage="rejected"] > summary .ff-pill, .ff-sec[data-stage="dropped"] > summary .ff-pill { color: #c87976; }
   @media (pointer: coarse) {
     .ff-act { gap: 8px; }
-    .ff-act button, .ff-top button, .ff-ho-id button { min-height: 44px; padding: 0 14px; }
+    .ff-act button, .ff-ho-id button { min-height: 44px; padding: 0 14px; }
     .rt-links a { min-height: 32px; align-content: center; }
     .rt-more > summary { padding-block: 8px; }
   }
@@ -127,28 +124,47 @@
   .rt-links a.fx-chip { color: var(--color-fg-muted); border-color: var(--color-border-line); }
   .rt-links a.fx-chip:hover { text-decoration: none; border-color: currentColor; }
   .fx-chip .fx-n[data-zero] { color: var(--color-fg-muted); font-weight: normal; opacity: .6; }
-  .rt-day { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rt td.rt-day { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-caption); }
+  /* The icons of Scan, Triage and Analysis: in the table's head, and beside each date on a phone (.rt-narrow). */
+  .rt-ico { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .rt .rt-narrow, .rg-lede .rt-narrow { display: none; }
   .rt-repo .ff-pill { margin-inline-start: 6px; }
   .rt-more, .rt-sum { margin: 4px 0 0; max-width: 60ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .rt-more > summary { cursor: pointer; }
   .rt-more > p { margin: 6px 0 0; color: var(--color-fg); overflow-wrap: anywhere; }
+  /* On a phone, a row is a card: three lines for a followed repository, name, excerpt, values and buttons for the others. */
   @media (max-width: 600px) {
     .rt, .rt tbody { display: block; }
-    .rt thead { display: none; }
-    .rt-repo { min-width: 0; }
-    .rt td.ff-small { white-space: normal; }
-    .rt td::before { font-size: var(--cds-font-size-body); }
-    .rt td a { overflow-wrap: anywhere; }
-    .rt td.rt-repo { padding-inline-start: 0; }
-    .rt td.rt-repo::before { content: none; }
-    .rt tr { display: grid; padding: 8px 10px; border-top: 1px solid var(--color-border-line); }
+    .rt thead, .rt .rt-wide { display: none; }
+    .rt .rt-narrow { display: inline; }
+    .rg-lede .rt-narrow { display: block; }
+    .rt tr { display: block; padding: 6px 10px; border-top: 1px solid var(--color-border-line); }
     .rt tbody tr:first-child { border-top: 0; }
-    .rt td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; }
-    .rt td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--color-fg-muted); }
-    .rt td.n, .rt td.rt-cand { text-align: start; }
-    .rt-cand .rt-links { justify-content: flex-start; }
+    .rt td { display: block; border: 0; padding: 2px 0; }
     .rt td:empty { display: none; }
-    .rt-more, .rt-sum { max-width: none; }
+    .rt td a { overflow-wrap: anywhere; }
+    .rt-repo { min-width: 0; }
+    .rt-more { max-width: none; margin: 0; }
+    .rt .rt-more.rt-narrow { display: block; }
+    /* Followed: name / candidates, fixes / the three dates. The arrow beside the name opens the summary and the detail. */
+    #repo-followed tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; }
+    #repo-followed td { grid-column: span 3; text-align: start; }
+    #repo-followed td.rt-repo { grid-column: 1 / -1; position: relative; padding-inline-start: 20px; }
+    #repo-followed td.rt-cand { order: 1; }
+    #repo-followed td.rt-fix { order: 2; }
+    #repo-followed td.rt-day { order: 3; grid-column: span 2; color: var(--color-fg-muted); }
+    #repo-followed .rt-links { flex-wrap: nowrap; align-items: center; justify-content: flex-start; }
+    #repo-followed .rt-links a { min-height: 0; position: relative; }
+    #repo-followed .rt-links a::after { content: ""; position: absolute; inset: -8px 0; }
+    #repo-followed .rt-ico { width: 14px; height: 14px; margin-inline-end: 4px; }
+    #repo-followed .rt-more > summary { position: absolute; inset-inline-start: -10px; top: 0; width: 32px; height: 32px; padding: 6px 0 0 10px; box-sizing: border-box; overflow: hidden; line-height: 1.2; white-space: nowrap; }
+    #repo-followed .rt-more > summary .rt-ex { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #repo-followed .rt-more > p.rt-narrow { display: block; color: var(--color-fg-muted); }
+    /* The other lists: the excerpt on one line, whole once open; the values on one line. */
+    .rt:not(#repo-followed) .rt-more:not([open]) > summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rt td.rt-val { display: inline; text-align: start; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: normal; }
+    .rt td.rt-val::before { content: attr(data-b); }
+    .rt td.rt-val::after { content: attr(data-u); }
   }
 </style>
 <style>
@@ -585,33 +601,38 @@
   </section>
 
   <section class="ff-tab ff-view" data-tab="repos" id="repos" hidden>
-    <div class="ff-top" data-draw="triage"></div>
-    <p class="rg-lede">The repositories followed: the most fixes first, then the most pending candidates. Candidates counts the causes that failed at least twice and have no fix record, and the failures that wait for a triage; it opens the Candidates site. Fixes opens the Flaky tests tab: <span class="fx-n" data-g="wip">in progress</span>, <span class="fx-n" data-g="ready">ready to open</span>, <span class="fx-n" data-g="open">open</span>, <span class="fx-n" data-g="me">waiting on you</span>, <span class="fx-n" data-g="merged">merged</span>.</p>
-    <div class="rt-wrap"><table class="rt" id="repo-followed" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th title="Last day the scan covers">Scan</th><th data-field="triaged_on">Triage</th><th data-field="analysed_on">Analysis</th><th class="rt-cand">Candidates</th><th>Fixes</th><th></th></tr></thead><tbody data-draw="repo-followed"></tbody></table></div>
+    <p class="rg-lede">Fixes: <span class="fx-n" data-g="wip">in progress</span> / <span class="fx-n" data-g="ready">ready to open</span> / <span class="fx-n" data-g="open">open</span> / <span class="fx-n" data-g="me">waiting on you</span> / <span class="fx-n" data-g="merged">merged</span><span class="rt-narrow"><svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg> scan &nbsp; <svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16l-6.2 8v5.5l-3.6 2v-7.5z"/></svg> triage &nbsp; <svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14M7 17.5h6M9 4l4-1.5 3 8-4 1.5zM14.7 7a6.5 6.5 0 0 1 1.3 14"/></svg> analysis</span></p>
+    <div class="rt-wrap"><table class="rt" id="repo-followed" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th data-ico="scan" title="Scan: when the last one ran" aria-label="Scan"><svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></th><th data-field="triaged_on" data-ico="triage" title="Triage: the last one of the open failures" aria-label="Triage"><svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16l-6.2 8v5.5l-3.6 2v-7.5z"/></svg></th><th data-field="analysed_on" data-ico="analysis" title="Analysis: the last one that read every open failure" aria-label="Analysis"><svg class="rt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14M7 17.5h6M9 4l4-1.5 3 8-4 1.5zM14.7 7a6.5 6.5 0 0 1 1.3 14"/></svg></th><th class="rt-cand" title="Causes that failed at least twice and have no fix record, and failures that wait for a triage. Opens the Candidates site.">Candidates</th><th>Fixes</th></tr></thead><tbody data-draw="repo-followed"></tbody></table></div>
     <p class="ff-empty" id="repo-unsaved" hidden>That decision wasn't saved.</p>
     <div>
     <details class="rg" id="rg-tbd" data-g="tbd" open>
-      <summary><span class="ff-pill" data-tone="muted" data-dashed>tbd</span> <b class="ff-count" data-draw="rg-count" data-g="tbd">—</b><span class="rg-mean">No check and no decision yet: choose to check or not interested.</span></summary>
+      <summary><span class="ff-pill" data-tone="muted" data-dashed>tbd</span> <b class="ff-count" data-draw="rg-count" data-g="tbd">—</b></summary>
+      <p class="rg-mean">No check and no decision yet: choose to check or not interested.</p>
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="tbd"></tbody></table></div>
     </details>
     <details class="rg" id="rg-to-scan" data-g="to-scan" open>
-      <summary><span class="ff-pill" data-tone="info">To scan</span> <b class="ff-count" data-draw="rg-count" data-g="to-scan">—</b><span class="rg-mean">The first check found enough to read more: a full scan comes next.</span></summary>
+      <summary><span class="ff-pill" data-tone="info">To scan</span> <b class="ff-count" data-draw="rg-count" data-g="to-scan">—</b></summary>
+      <p class="rg-mean">The first check found enough to read more: a full scan comes next.</p>
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="to-scan"></tbody></table></div>
     </details>
     <details class="rg" id="rg-to-check" data-g="to-check">
-      <summary><span class="ff-pill" data-tone="info">To check</span> <b class="ff-count" data-draw="rg-count" data-g="to-check">—</b><span class="rg-mean">No check yet: a discovery session checks each.</span></summary>
+      <summary><span class="ff-pill" data-tone="info">To check</span> <b class="ff-count" data-draw="rg-count" data-g="to-check">—</b></summary>
+      <p class="rg-mean">No check yet: a discovery session checks each.</p>
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="to-check"></tbody></table></div>
     </details>
     <details class="rg" id="rg-no" data-g="no">
-      <summary><span class="ff-pill" data-tone="bad">Checked: no</span> <b class="ff-count" data-draw="rg-count" data-g="no">—</b><span class="rg-mean">Failures are infrastructure or deterministic, or the logs expire before they can be read.</span></summary>
+      <summary><span class="ff-pill" data-tone="bad">Checked: no</span> <b class="ff-count" data-draw="rg-count" data-g="no">—</b></summary>
+      <p class="rg-mean">Failures are infrastructure or deterministic, or the logs expire before they can be read.</p>
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="no"></tbody></table></div>
     </details>
     <details class="rg" id="rg-excluded" data-g="excluded">
-      <summary><span class="ff-pill" data-tone="muted">Not scannable</span> <b class="ff-count" data-draw="rg-count" data-g="excluded">—</b><span class="rg-mean">A skeleton, the test tool itself, a rewritten history, or no tests in GitHub Actions.</span></summary>
+      <summary><span class="ff-pill" data-tone="muted">Not scannable</span> <b class="ff-count" data-draw="rg-count" data-g="excluded">—</b></summary>
+      <p class="rg-mean">A skeleton, the test tool itself, a rewritten history, or no tests in GitHub Actions.</p>
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="excluded"></tbody></table></div>
     </details>
     <details class="rg" id="rg-not-interested" data-g="not-interested">
-      <summary><span class="ff-pill" data-tone="muted" data-dashed>Not interested</span> <b class="ff-count" data-draw="rg-count" data-g="not-interested">—</b><span class="rg-mean">No check yet, and you chose to skip it.</span></summary>
+      <summary><span class="ff-pill" data-tone="muted" data-dashed>Not interested</span> <b class="ff-count" data-draw="rg-count" data-g="not-interested">—</b></summary>
+      <p class="rg-mean">No check yet, and you chose to skip it.</p>
       <div class="rt-wrap"><table class="rt" data-source="repos" data-row-key="id"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="stars">Stars</th><th class="n" data-field="contrib">Contributors</th><th class="n" data-field="wf">Workflows</th><th data-field="runner">Runner</th><th></th></tr></thead><tbody data-draw="repo-rows" data-g="not-interested"></tbody></table></div>
     </details>
     </div>
@@ -639,7 +660,15 @@
     return d.status === 'ok' ? [...d.data].sort((a, b) => (Number(a.num) - Number(b.num)) || String(a.id).localeCompare(String(b.id))) : null;
   };
   const isHttps = (u) => typeof u === 'string' && /^https:\/\//.test(u);
-  const fmt = d3.utcFormat('%b %d %H:%M UTC');
+  // Every date of the board: dd/mm hh:mm in the reader's time zone, the whole date in UTC as its tooltip. A value that holds
+  // a day only (YYYY-MM-DD) shows dd/mm. Null when it is neither.
+  const ffLocal = d3.timeFormat('%d/%m %H:%M'), ffUtc = d3.utcFormat('%Y-%m-%d %H:%M UTC');
+  window.ffWhen = (v) => {
+    const s = String(v ?? ''), day = /^\d{4}-(\d{2})-(\d{2})$/.exec(s);
+    if (day) return { text: day[2] + '/' + day[1], title: s };
+    const t = /^\d{4}-\d{2}-\d{2}T/.test(s) ? new Date(s) : null;
+    return t && !isNaN(t) ? { text: ffLocal(t), title: ffUtc(t) } : null;
+  };
 
   // Repository menu: the repository shown on the Flaky tests tab ('' = all), kept in this browser only.
   const REPO_KEY = 'ff-repo';
@@ -676,7 +705,8 @@
   dash.draw('fix-stamp', (el) => {
     const rows = window.ffShownRows();
     const t = rows ? Math.max(...rows.map((r) => Date.parse(r.updated_at)).filter((n) => !isNaN(n))) : NaN;
-    el.textContent = Number.isFinite(t) ? fmt(new Date(t)) : '—';
+    const w = Number.isFinite(t) ? window.ffWhen(new Date(t).toISOString()) : null;
+    el.textContent = w ? w.text : '—'; el.title = w ? w.title : '';
   });
 
   dash.draw('lede', (el) => {
@@ -780,8 +810,8 @@
         rv.append(a);
       }
       const u = tr.insertCell(); u.className = 'ff-small';
-      const dt = r.updated_at ? new Date(r.updated_at) : null;
-      u.textContent = dt && !isNaN(dt) ? fmt(dt) : (r.updated_at ?? '');
+      const w = window.ffWhen(r.updated_at);
+      u.textContent = w ? w.text : (r.updated_at ?? ''); if (w) u.title = w.title;
     };
     if (!st) { rows.forEach(add); return; }
     for (const repo of window.ffRepoOrder(rows.map(window.ffFixRepo))) {
@@ -858,8 +888,8 @@
       const sum = document.createElement('summary');
       const t = document.createElement('span'); t.className = 'ff-ho-title'; t.textContent = r.title || r.id;
       const meta = document.createElement('span'); meta.className = 'ff-small';
-      const dt = r.updated_at ? new Date(r.updated_at) : null;
-      meta.textContent = [r.stack, r.role, dt && !isNaN(dt) ? fmt(dt) : ''].filter(Boolean).join(' · ');
+      const w = window.ffWhen(r.updated_at);
+      meta.textContent = [r.stack, r.role, w && w.text].filter(Boolean).join(' · '); if (w) meta.title = w.title;
       sum.append(t, meta);
       const body = document.createElement('div'); body.className = 'ff-ho-body';
       const idl = document.createElement('div'); idl.className = 'ff-ho-id';
@@ -877,7 +907,7 @@
   });
   window.addEventListener('hashchange', () => { window.ffHoOpen(hoTarget()); });
 
-  // PHPUnit repos to scan (data/flaky/repos). Handover links and prompts are computed, never stored.
+  // PHPUnit repos to scan (data/flaky/repos).
   const RG_CHECKED = ['tracked', 'scan', 'partial', 'no', 'excluded'];
   // Stage groups: [key, stages, label]. Colors in .ff-pill[data-g].
   const FIX_BUCKETS = [
@@ -932,32 +962,6 @@
     const sum = (r) => { const { n } = window.ffRepoFixes(r); return FX_SHOWN.reduce((t, [k]) => t + (n[k] || 0), 0); };
     return rows.filter((r) => window.ffRepoGroup(r) === 'followed').map((r) => [r, sum(r), window.ffPending(r)])
       .sort(([a, fa, pa], [b, fb, pb]) => (fb - fa) || (pb - pa) || a.repo.localeCompare(b.repo)).map(([r]) => r);
-  };
-  window.ffDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
-  // Latest handover of a stack: the newest coordinator one, else the newest of any role (single-fix stacks, discovery).
-  window.ffLatestHo = (stack) => {
-    const rows = window.ffHoRows();
-    if (!rows || !stack) return null;
-    const mine = rows.filter((h) => h.stack === stack);
-    return mine.find((h) => h.role === 'coordinator') || mine[0] || null;
-  };
-  window.ffPrompt = (ho, r) => {
-    const role = ho.role || 'coordinator';
-    const extra = ho.stack === 'discovery' ? ' and discovery/README.md' : '';
-    let p = `You are the ${ho.stack} ${role}. Read PROTOCOL.md section 0${extra} in the analysis repository, then find your handover on the board "${window.ffBoardTitle()}" (section 0, Handover naming: latest for stack ${ho.stack}, role ${role}; at the time of copying: ${ho.id}) and data/flaky/sessions/current. Take over its next step; follow section 0 Session lifecycle.`;
-    if (r && !r.fork) {
-      const name = r.repo.split('/')[1];
-      p += ` Before other setup steps, follow discovery/README.md section 5.1 for the fork <fork account>/${name}-fork (KNOWLEDGE.md "This analysis"). Only if you run in the cloud, that includes the cloud environment ${name}-fork: I ask you to create it; I'll approve the card.`;
-    }
-    return p;
-  };
-  window.ffCopy = async (btn, text, label) => {
-    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = label; }, 1500); }
-    catch (e) {
-      let ta = btn.parentElement.querySelector('textarea');
-      if (!ta) { ta = document.createElement('textarea'); ta.readOnly = true; btn.parentElement.append(ta); }
-      ta.value = text; ta.focus(); ta.select();
-    }
   };
   window.ffRepoDecide = async (id, val) => {
     let saved = true;
@@ -1049,16 +1053,12 @@
   dash.draw('fix-count', (el) => { const rows = window.ffShownRows(); el.textContent = rows ? rows.length : '—'; });
   dash.draw('repo-count', (el) => { const rows = window.ffFollowed(); el.textContent = rows ? rows.length : '—'; });
   dash.draw('rg-count', (el) => { const rows = window.ffRepoRows(); el.textContent = rows ? rows.filter((r) => window.ffRepoGroup(r) === el.dataset.g).length : '—'; });
-  dash.draw('triage', (el) => {
-    el.replaceChildren();
-    const ho = window.ffLatestHo('discovery');
-    if (!ho) return;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Copy triage prompt';
-    const p = window.ffPrompt(ho, null);
-    btn.onclick = () => window.ffCopy(btn, p, 'Copy triage prompt');
-    el.append(btn);
-  });
-  // A repository's cell: its name, a status when given, and one sentence (`summary`, else `desc`) that opens `detail`.
+  // Text for a wide screen, and another for a phone's card (.rt-wide, .rt-narrow).
+  const two = (cell, wide, narrow) => {
+    for (const [k, t] of [['rt-wide', wide], ['rt-narrow', narrow]]) { const x = document.createElement('span'); x.className = k; x.textContent = t; cell.append(x); }
+  };
+  // A repository's cell: its name, a status when given, and one sentence (`summary`, else `desc`) that opens `detail`. With no
+  // detail, the sentence stands alone; a phone still folds it. The followed table's card shows it only once open.
   const rtOpen = new Set(); // details left open, kept when the table is drawn again
   const repoCell = (cell, r, status) => {
     cell.className = 'rt-repo';
@@ -1066,37 +1066,48 @@
     cell.append(a);
     if (status) { const p = document.createElement('span'); p.className = 'ff-pill'; p.dataset.tone = status[1]; p.textContent = status[0]; cell.append(p); }
     const detail = String(r.detail ?? '').trim(), text = String(r.summary ?? '').trim() || String(r.desc ?? '').trim();
-    if (!detail) {
-      if (text) { const p = document.createElement('p'); p.className = 'rt-sum'; p.textContent = text; cell.append(p); }
-      return;
-    }
-    const d = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
-    d.className = 'rt-more'; s.textContent = text || 'Details'; p.textContent = detail; d.open = rtOpen.has(r.id);
+    if (!detail && !text) return;
+    const para = (c, t) => { const p = document.createElement('p'); p.className = c; p.textContent = t; return p; };
+    if (!detail) cell.append(para('rt-sum rt-wide', text));
+    const d = document.createElement('details'), s = document.createElement('summary'), x = document.createElement('span');
+    d.className = detail ? 'rt-more' : 'rt-more rt-narrow'; x.className = 'rt-ex'; x.textContent = text || 'Details'; d.open = rtOpen.has(r.id);
     d.ontoggle = () => { if (d.open) rtOpen.add(r.id); else rtOpen.delete(r.id); };
-    d.append(s, p); cell.append(d);
+    s.append(x); d.append(s);
+    if (text && cell.closest('#repo-followed')) d.append(para('rt-narrow', text));
+    if (detail) d.append(para('', detail));
+    cell.append(d);
   };
-  const rowOf = (tbody, r, cols) => {
+  const rowOf = (tbody, r, n) => {
     const tr = tbody.insertRow(); tr.dataset.key = r.id;
-    return cols.map((l) => { const c = tr.insertCell(); if (l) c.dataset.l = l; return c; });
+    return Array.from({ length: n }, () => tr.insertCell());
   };
   const FOLLOWED = { scan: ['To set up', 'info'] }; // the one status that waits for the user
   dash.draw('repo-followed', (tbody) => {
     tbody.replaceChildren();
     const site = window.ffSite();
     for (const r of window.ffFollowed() || []) {
-      const [cRepo, cScan, cTri, cAna, cCand, cFix, cAct] = rowOf(tbody, r, ['Repo', 'Scan', 'Triage', 'Analysis', 'Candidates', 'Fixes', '']);
+      const [cRepo, cScan, cTri, cAna, cCand, cFix] = rowOf(tbody, r, 6);
       repoCell(cRepo, r, FOLLOWED[r.status]);
       const pipe = window.ffRepoPipe(r);
-      for (const [c, v] of [[cScan, pipe && pipe.at], [cTri, r.triaged_on], [cAna, r.analysed_on]]) { c.className = 'rt-day'; c.textContent = window.ffDay(v) || '—'; }
+      // Scan: when it ran; a `pipe` without `scanned_at` gives the last day it covers.
+      const at = pipe && window.ffWhen(pipe.at), ran = pipe && window.ffWhen(pipe.scanned_at);
+      for (const [c, w, k, name] of [[cScan, ran || at, 'scan', 'Scan'], [cTri, window.ffWhen(r.triaged_on), 'triage', 'Triage'], [cAna, window.ffWhen(r.analysed_on), 'analysis', 'Analysis']]) {
+        c.className = 'rt-day';
+        const ico = tbody.parentElement.querySelector(`th[data-ico="${k}"] svg`);
+        if (ico) { const x = document.createElement('span'); x.className = 'rt-narrow'; x.append(ico.cloneNode(true)); c.append(x); }
+        c.append(w ? w.text : '—');
+        c.title = `${name}: ${k === 'scan' && at ? (ran ? ran.title + ', ' : '') + 'covers up to ' + at.title : w ? w.title : 'none'}`;
+      }
       const pending = window.ffRepoPending(r);
       cCand.className = 'rt-cand';
       if (pending === 'yes') {
         const a = document.createElement(site ? 'a' : 'span'); a.className = 'ff-pill'; a.dataset.tone = 'info'; a.textContent = window.ffPending(r);
         if (site) { a.href = site.split('#')[0] + '#repo=' + encodeURIComponent(r.repo); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
         a.setAttribute('aria-label', `${window.ffPending(r)} pending candidates of ${r.repo}`);
-        const box = document.createElement('div'); box.className = 'rt-links'; box.append(a); cCand.append(box);
-      } else cCand.textContent = { no: '—', uncounted: 'Not counted', unscanned: 'Not scanned' }[pending];
+        const box = document.createElement('div'); box.className = 'rt-links'; box.append(a); two(box, '', window.ffPending(r) === 1 ? 'candidate' : 'candidates'); cCand.append(box);
+      } else two(cCand, ...{ no: ['—', 'No candidates'], uncounted: ['Not counted', 'Not counted'], unscanned: ['Not scanned', 'Not scanned'] }[pending]);
       const f = window.ffRepoFixes(r);
+      cFix.className = 'rt-fix';
       if (f.all) {
         const box = document.createElement('div'), a = document.createElement('a');
         box.className = 'rt-links'; a.className = 'ff-pill fx-chip'; a.href = '#tab-fixes';
@@ -1109,31 +1120,19 @@
         });
         a.onclick = (e) => { e.preventDefault(); window.ffRepoPick(r.repo); dash.draw('repo-filter'); window.ffTab('fixes'); };
         box.append(a); cFix.append(box);
-      } else cFix.textContent = '—';
-      const ho = window.ffLatestHo(r.stack);
-      if (ho) {
-        const act = document.createElement('div'), b = document.createElement('button'), text = window.ffPrompt(ho, r);
-        act.className = 'ff-act'; b.type = 'button'; b.textContent = 'Copy prompt';
-        b.onclick = () => window.ffCopy(b, text, 'Copy prompt');
-        act.append(b); cAct.append(act);
-      }
+      } else two(cFix, '—', 'No fixes');
     }
   });
   dash.draw('repo-rows', (tbody) => {
     tbody.replaceChildren();
     const g = tbody.dataset.g;
     for (const r of (window.ffRepoRows() || []).filter((x) => window.ffRepoGroup(x) === g)) {
-      const [cRepo, cStars, cContrib, cWf, cRun, cAct] = rowOf(tbody, r, ['Repo', 'Stars', 'Contributors', 'Workflows', 'Runner', '']);
+      const [cRepo, cStars, cContrib, cWf, cRun, cAct] = rowOf(tbody, r, 6);
       repoCell(cRepo, r);
-      for (const [c, f] of [[cStars, 'stars'], [cContrib, 'contrib'], [cWf, 'wf']]) { c.className = 'n'; c.textContent = r[f] == null ? '—' : Number(r[f]).toLocaleString('en-US'); }
-      cRun.textContent = r.runner || '—';
+      // data-b and data-u: what a phone's card writes before and after the value.
+      for (const [c, f, b, u] of [[cStars, 'stars', '★ ', ''], [cContrib, 'contrib', ' · ', ' contrib.'], [cWf, 'wf', ' · ', ' workflows']]) { c.className = 'n rt-val'; c.dataset.b = b; c.dataset.u = u; c.textContent = r[f] == null ? '—' : Number(r[f]).toLocaleString('en-US'); }
+      cRun.className = 'rt-val'; cRun.dataset.b = ' · '; cRun.textContent = r.runner || '—';
       const act = document.createElement('div'); act.className = 'ff-act';
-      const ho = g === 'to-scan' ? window.ffLatestHo(r.stack) : null;
-      if (ho) {
-        const b = document.createElement('button'), text = window.ffPrompt(ho, r); b.type = 'button'; b.textContent = 'Copy prompt';
-        b.onclick = () => window.ffCopy(b, text, 'Copy prompt');
-        act.append(b);
-      }
       if (!RG_CHECKED.includes(r.status)) {
         for (const [to, label] of [['to-check', '→ To check'], ['not-interested', '→ Not interested']]) {
           if (g === to) continue;
