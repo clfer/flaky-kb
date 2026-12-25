@@ -215,7 +215,7 @@ Post the step-2 verdict on the board before writing the fix.
 - **Draft** → it does not stop the fixer. Do steps 0b to 2 without relying on it, then judge the draft as a fix of ours: it explains the mechanism found, the injected repro passes with it, the test still fails once the product behaviour it guards is broken, the suite is green.
   - **It holds** (the draft is validated): no fix of ours. Show the user the exact text of a comment for the draft (what was checked, the repro, the result) and post it only on their yes, asked each time: no standing approval covers it. A session that cannot post gives the text to the user. Whatever they answer: board `already-open`, `other_pr_url`, `other_pr_validated: true`, so that nobody does the work again.
   - **It does not hold, or the mechanism differs**: steps 3 to 6 as usual, with `other_pr_url` on the record. The PR text links the draft and says, in a factual and courteous sentence or two, what ours does differently and why; the review page lists the draft among the candidate fixes.
-- **Closed without a merge** → read why (a maintainer's refusal binds our fix too), then go on.
+- **Closed without a merge** → first check that it was not accepted (the stack's checklist says so where the upstream commits the change itself and closes the pull request): accepted, it counts as merged, above. Else read why (a maintainer's refusal binds our fix too), then go on.
 
 **Windows-load fallback (user rule, 2026-12-17).** The fixer always looks for the explanation and a real fix (steps 0-3, mutation check included). The group `transient-on-windows` replaces that fix only when all three hold:
 1. the test fails only on Windows (the candidate's CI history);
