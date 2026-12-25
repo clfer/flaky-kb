@@ -62,7 +62,6 @@ board/pages/
 board/pr_status.py
 discovery/README.md
 flaky-scan/.gitignore
-flaky-scan/FAILURES-STORAGE.md
 flaky-scan/README.md
 flaky-scan/fixer-prompt.md
 flaky-scan/flaky_scan.py
@@ -72,3 +71,4 @@ repro/TEMPLATE.md
 
 # Former names, kept so that a history filter keeps their commits.
 .claude/skills/board-refresh/
+flaky-scan/FAILURES-STORAGE.md

@@ -18,7 +18,7 @@ No session id, scheduled-task id, board URL or secret in files or commit message
 | Taking or changing the method | the `METHOD-PATHS` header |
 
 ## Rules
-- `METHOD-PATHS` lists the method's files. They name no target and no account, and refer to an analysis by the keys
+- `METHOD-PATHS` lists the method's files. They hold no target's data and no account, name targets only in examples from public analyses, and refer to an analysis by the keys
   `PROTOCOL.md`'s introduction lists. They are edited in the method repository only; an analysis takes them with
   `git merge` and never edits them, so its own commits touch only its own files.
 - A checkout that tracks no `KNOWLEDGE.md` is the method repository: it holds no analysis. Flaky-test work (scans,

@@ -1,8 +1,9 @@
-# flaky-scan — deterministic flaky-test backlog for symfony/symfony CI
+# flaky-scan: a deterministic backlog of flaky tests, from CI logs
 
 `flaky_scan.py` (Python ≥ 3.9, standard library only) turns failed GitHub Actions or GitLab ("GitLab" below)
 jobs into a ranked, annotated backlog. Every step reads and writes files in this
-directory, so any agent (or a human) can pick up where the last one stopped.
+directory, so any agent (or a human) can pick up where the last one stopped. Names of targets and directories below
+(`symfony`, `pr`, …) are examples; what holds for one target is in its analysis.
 
 ```
 collect / ingest-mcp ──► cache/{runs,jobs,logs}/       raw data (git-ignored, ~13 MB for 2 weeks); skips runs in runs.jsonl
@@ -32,7 +33,7 @@ scan --until D [--repo] = collect, collect --all-runs, collect --reruns, all, re
 **Progress.** A command that has run for 10 s prints a line to stderr every 10 s: the step, the items done and the time (`... scan: resolve --full-logs, 42 s > resolve: jobs 12/40, 40 s`). `--quiet`, before or after the command name, turns these lines off; results, warnings, errors and rate-limit waits still show. stdout holds results only. A new loop that can run for long goes through `with_progress` (or `RunStep`). When you run a long command, leave stderr visible instead of sending it all to a file.
 
 ### Files (commit the inputs and `manual.json`; `cache/` and `out/` are git-ignored)
-Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bundle`; the dir must hold `scan.json`). Commands that read `out/backlog.json` re-classify first when `out/STAMP` (a hash of the inputs and of the script) is missing or stale.
+Every command takes `--dir <state dir>` (the dir must hold `scan.json`) unless the list above says otherwise. Commands that read `out/backlog.json` re-classify first when `out/STAMP` (a hash of the inputs and of the script) is missing or stale.
 
 | file | content |
 |---|---|
@@ -47,6 +48,8 @@ Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bun
 | `out/BACKLOG.md` | ranked table (generated, git-ignored). |
 | `out/candidates/` | one `<component>--<method>--<sig>[--open-<branches>].md` per candidate (class `flaky` or `unknown`, status `new`, `triaged`, `fix-proposed` or `regressed`, or a branch a fix does not reach; no kind `fatal`, `unattributed`, `infra`, `setup` or `notice`, no expired watch: **Candidates groups** below) + `README.md` index, and the Candidates files (generated, git-ignored): `candidates.json` (the fixer targets, one record per brief), `others.json` (every other backlog entry, its 3 latest jobs) and `groups.json` (the cards). Every record of the first two carries `repo`, `group` (see **Candidates groups** below), `cause` and `board` (the cause's record, else the entry's own), and `suggested` when the entry has a suggested verdict; together they hold each backlog entry exactly once. |
 
+**Why `failures.jsonl` keeps every record, real bugs included.** It is the only committed copy of what the parser read: `parse` reads it back as its own input, `classify` rebuilds every verdict from it with no previous backlog, and its rules look across entries. A verdict can be overturned by a later run (7 of 31,094 `real` entries turned flaky within a month on psalm), which a stored verdict would miss. Each failure is written once with its job ids, which costs less than any lossy layout measured; it stays plain sorted text, so `grep`, `git diff` and a merge work. If one ever nears GitHub's 50 MB warning, split it by key hash; do not compress it.
+
 ### Error signature (`sig`)
 `sig` = first 8 hex chars of sha1 of the excerpt (the first error line) after normalisation: a relative Windows path to a file (`src\Foo.php`) is read as `src/Foo.php` (since 2026-12-16; a directory whose logs name such paths gets new ids at its next `parse`, and its `manual.json` must follow), and URLs, absolute paths, hex ids/SHAs, durations, ports, `#N` and every other number are replaced by placeholders. The same test failing with a different message gets a different entry. `UNATTRIBUTED`, `TIMEOUT` and `INFRA` keys use one constant signature (their excerpt is a log tail). Old key-only entries are migrated on the first `classify`: each signature found in their occurrences becomes an entry that inherits the manual fields.
 
@@ -57,7 +60,7 @@ Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bun
 - **Date fallback**, for a fix recorded with no commit (`fixed_by.merged_at` set, `fixed_by.commits` empty) in a state dir whose `scan.json` sets `base_branch`: a push run on that branch created after `merged_at` (`allruns.jsonl` `created_at`, else the `runs.jsonl` date, never the git-ignored `cache/runs/`, so every machine gets the same answer; with a bare date on either side only a later day counts) sets status **`regressed`** (`fix_check.regressed_runs`), with or without `--repo`. It differs from the commit check: it reads dates, not ancestry, so it trusts that every push on the base branch after the merge holds the fix (a force-push or a revert breaks that); it never looks at PR runs (their head commit may predate the merge) nor at other branches (the commit check covers every branch at or above a fix branch); and it needs no clone. Its runs are recomputed by every `classify`, so `manual.json` does not keep them. Record `--fix-commit` to get the commit check instead: its runs then come from `classify --repo` only, never from the date fallback's.
 
 ### Out-of-scope branches
-`scan.json` `out_of_scope_branches` (now `["5.4", "6.4"]` in `symfony/`: maintainers may still backport there, but this KB doesn't work on it) lists branches whose runs are out of scope: a push on the branch, a PR targeting it, or a PR opened from it in this repository (a fork's branch of the same name is not). Their occurrences never make a candidate. `candidates` ignores them when deciding eligibility and the `--open-<branches>` files; they stay in `backlog.json` and `BACKLOG.md` as history, and `collect`/`ingest-mcp` still record them.
+`scan.json` `out_of_scope_branches` (e.g. `["5.4", "6.4"]`: maintainers may still backport there, but the analysis doesn't work on it) lists branches whose runs are out of scope: a push on the branch, a PR targeting it, or a PR opened from it in this repository (a fork's branch of the same name is not). Their occurrences never make a candidate. `candidates` ignores them when deciding eligibility and the `--open-<branches>` files; they stay in `backlog.json` and `BACKLOG.md` as history, and `collect`/`ingest-mcp` still record them.
 
 `scan.json` `base_branch` (optional): the base branch written in every worker brief, the branch `parse --repo` reads a test file on when a cut test name has no failing commit to read it at, and the base of rule T (**Suggested verdicts**) for a failure whose PR base is unknown or not a maintained branch. Without it the brief says "lowest branch with an occurrence", which suits repositories with version branches.
 
@@ -84,7 +87,7 @@ everything is sorted, the time window is explicit, and network answers are cache
 - the manual fields (`status`, `owner`, `notes`, `classification_override`, `fixed_by`, `board`, plus `links`, `links_searched` and `fix_check.regressed_runs`) live in `manual.json` (entry id → non-default fields), with rule T's `suggested`, and are never overwritten, except that `classify --repo` sets `status` to `regressed` when an occurrence contains the fix, and `classify` does when the date fallback of **Fix tracking** flags a run. `classify` reads no previous backlog.
 
 ## Other repositories (`--dir <repo>/`)
-Each repository has its own state directory next to the script: `symfony/` (symfony/symfony push runs), `pr/`, `ai/`, `ux/`, `maker-bundle/`; same files, run with `python3 flaky_scan.py --dir maker-bundle …` (paths are relative to `flaky-scan/`). A new repository: create `<dir>/scan.json` with its `"repo"` first.
+Each repository has its own state directory next to the script: e.g. `symfony/` for the push runs of symfony/symfony and `pr/` for its pull requests; same files, run with `python3 flaky_scan.py --dir maker-bundle …` (paths are relative to `flaky-scan/`). A new repository: create `<dir>/scan.json` with its `"repo"` first.
 Its `scan.json` sets `"repo"` (links, search, `collect`) and an optional `"parser"` block (options listed in `PARSER_OPTIONS` at the top of the script):
 `data_set_in_key` (key `Class::method@<data set>`), `ignore_key_prefixes` (nested `App\` output of generated apps), `nested_excerpt`, `ci_errors` (`##[error]` annotations of PHPStan/setup steps → `CI-ERROR …`, real unless a flaky pattern matches), extra `infra` / `real_patterns` / `flaky_patterns`, `drop_flaky_patterns` (labels of built-in flaky patterns too generic for this repository's tests), `series_any_job` (a series is keyed on workflow + branch, not on the job, for test suites sharded across jobs whose split moves; a failed run then counts as "the key passed" only when every failed job of that run stopped on test failures), `test_paths`, `component_regex`.
 `collect` takes its default `--workflows` and `--events` from `scan.json`, else the symfony/symfony workflows and `push`.
@@ -104,17 +107,13 @@ For a new state directory, settle these before the first `all`:
 - Not PHPUnit: the scanner reads PHPUnit, Playwright and Vitest output (parsers below); Pest's default printer is not
   parsed.
 
-### symfony/ux (`ux/`, scan 2026-11-28, window 2026-08-30..11-28)
-Run with `--dir ux`. Its `parser.infra` adds Docker Hub, npm, pnpm-runtime and composer (Windows lock, bad zip) rules; Playwright headers ending in a `────` rule are trimmed. Besides `repo`, its `scan.json` `parser` block uses the classification options:
-- `pr_commit_identity: "branch"`: pull-request pushes of one branch count as one commit, and a failure seen on one PR branch only stays `unknown` ("likely caused by the PR").
-- `same_commit_rule: "majority"`: "≥ 3 jobs of one commit → real" only when that holds for most failing commits (the Mercure browser test hit 3 jobs of 1 commit out of 36).
-- `single_job_real_commits` + `single_job_real_jobs` (`lowest|dev`): a test failing in one dependency job on ≥ N commits is a dependency break (real). Not for any job: a sharded Playwright suite runs each test in one job only.
-
-### symfony/ai (`ai/`, scan 2026-12-01, window 2026-11-10..12-01)
-Run with `--dir ai`, no parser change. Workflows `ci.yaml` (calls `tests.yaml` since 2026-11-14), `tests.yaml`, `tests-high-volume.yaml`; `pr_commit_identity: "branch"` and `same_commit_rule: "majority"` because 57 of 68 failed runs are pull requests. `collect` needs `--all-runs` and `--reruns` as separate calls (each returns early), and `gh` failed transiently on `…/jobs`: re-run it, it skips fetched runs. Result and verdict: `ai/SCAN-2026-12-01.md` (2 flaky, 14 unknown, 31 real).
-
-### symfony/symfony pull_request runs (`pr/`, scan 2026-12-02, window 2026-09-03..12-01)
-Run with `--dir pr` (`collect --events pull_request`, then `--all-runs` and `--reruns` as separate calls). The push backlog is in `symfony/`; `pr/` takes its decisions (`inherit_decisions_from`), and the board shows a signature found in both as one record. A PR run's `head_branch` is the contributor's branch and can be named `7.4`, `8.2` or `patch-1` in a fork, so `collect` records PR runs as `branch` = `<head owner>:<head branch>` (the PR head label: never matched by `maintained_branches_regex`, one identity per fork branch) and `base` = the PR base branch (looked up with `pulls?head=<label>`, since `pull_requests` is empty for fork runs; cached in `cache/prs/<label>-<sha1(label)[:8]>.json`, the label with every character outside `[\w.-]` as `_`, the hash so that `abc:fix/foo` and `abc:fix_foo` keep one file each; files of the older `<label>.json` form are no longer read, so each label is looked up once more; one lookup per label, `--jobs` at a time). `out_of_scope_branches`, `fix_check` and the `--open-<branches>` files use `base`; push rows carry no `base`, so the other directories are unchanged. `parser`: `pr_commit_identity: "branch"`, `same_commit_rule: "majority"`. Result: `pr/SCAN-2026-12-02.md`.
+### Pull request runs
+A repository whose CI runs mostly on pull requests, or a second directory for the pull request runs of one already scanned (`scan.json` `events: ["pull_request"]`):
+- **Branch and base.** A run's `head_branch` is the contributor's and can be named `7.4` or `patch-1` in a fork, so `collect` records `branch` = `<head owner>:<head branch>` (the PR head label: never matched by `maintained_branches_regex`, one identity per fork branch) and `base` = the PR base branch. `base` is looked up with `pulls?head=<label>`, since `pull_requests` is empty for fork runs, one lookup per label, cached in `cache/prs/<label>-<sha1(label)[:8]>.json` (the label with every character outside `[\w.-]` as `_`; the hash keeps `abc:fix/foo` and `abc:fix_foo` apart). `out_of_scope_branches`, `fix_check` and the `--open-<branches>` files use `base`; push rows carry none.
+- **`pr_commit_identity: "branch"`** (`parser`): the pushes of one PR branch count as one commit, and a failure seen on one PR branch only stays `unknown` ("likely caused by the PR").
+- **`same_commit_rule: "majority"`** (`parser`): "≥ 3 jobs of one commit → real" only when that holds for most failing commits. Without it, one broken commit out of 36 makes a flaky test real.
+- **`single_job_real_commits` + `single_job_real_jobs`** (`parser`; a number, and a regex on the job name such as `lowest|dev`): a test failing in one dependency job on that many commits is a dependency break (real). Not for any job: a sharded suite runs each test in one job only.
+- **Decisions shared with the push runs:** `inherit_decisions_from` ("Starting a fixer from a candidate" below); the site shows a signature found in both as one record.
 
 ### Parsers (one per log format)
 `parse_log` runs every enabled parser over the whole log, each with its own state, then `merge_records` keeps the records in order of appearance and ranks them: test-level records explain the job; otherwise a `setup` step; otherwise `infra`. `ci_error` is a fallback that runs only when nothing else was found. One job can mix formats (ux unit-tests run PHPUnit for ~20 packages; pnpm runs Playwright for several packages), so there is no per-job dispatch.
@@ -197,7 +196,7 @@ python3 flaky_scan.py --dir symfony scan --until 2026-11-27 --repo ../../symfony
 
 The same steps by hand:
 ```bash
-cd flaky-scan   # symfony/collect90.sh does this for a long window
+cd flaky-scan
 python3 flaky_scan.py --dir symfony collect --since 2026-11-20 --until 2026-11-27            # push runs, 3 workflows
 python3 flaky_scan.py --dir symfony collect --since 2026-11-20 --until 2026-11-27 --events pull_request --branches 8.2   # optional
 python3 flaky_scan.py --dir symfony all --repo ../../symfony   # upstream clone with origin/X.Y fetched
@@ -316,16 +315,6 @@ python3 flaky_scan.py --dir pr annotate --accept-suggested T --owner <who> [--ma
 ```
 `--accept-suggested T|D` takes every open entry (status `new`, `triaged`, `fix-proposed` or `regressed`) that carries that rule, narrowed to the ids `--match` (or the positional regex) matches, and gives it status `not-flaky`, the override `real` on a `flaky`, `state-leak` or `unknown` class (as `--status not-flaky` does), `--owner`, and the note line `<UTC date>: rule T suggested, confirmed by <who>: <evidence>`, the rule named being the one confirmed. It prints how many entries it set. It needs `--owner` and takes no other field option. Commit `manual.json`, then run `all`.
 
-## Scan 2026-11-20..27
-Push runs of the 3 workflows on 5.4, 6.4, 7.4, 8.1, 8.2, 8.3: 524 runs, 104 failed, 282 failed-job logs (MCP 5000-line tails); plus 11 failed Windows pull_request runs sampled (all UrlSanitizer). Summary: `SCAN-2026-11-27.md`. Ledger, signatures, fix tracking and `candidates/` were added with this scan; `fixed_by` was back-filled from the notes.
-
-## Seed state (2026-11-21)
-The tool was seeded from the MCP scan of push runs between 2026-11-07 and 2026-11-19. That covers 29 failed runs and 39 job logs, and gives 19 backlog entries: 10 flaky, 3 real, 6 unknown.
-Open leads:
-- `CurlHttpClientTest::testTimeoutOnDestruct` (7.4 Windows) has no issue.
-- The AmpSql transport tests on Windows have no issue.
-- Three AmpHttpClient tests are not covered by #68183/#68184.
-
 ## Candidates groups
 `candidates` files every backlog entry under one `[group, subgroup]` of the Candidates site (`board_group`; the `group` field of `candidates.json` and `others.json`), by its next action. First match wins:
 
@@ -437,6 +426,6 @@ Only for candidates with 2 failures or more, summed over the cause group when th
 
 Candidate file names are `<component>--<method>--<sig>.md`; a name shared by several entries (same method and signature in sibling test classes) gets the test class (`<component>--<class>--<method>--<sig>.md`), then a 6-character hash of the entry id if still shared, and its `annotate` hint includes the class.
 
-`scan.json` `candidate_min_branches` (default 0 = off; 2 in `pr/`, `ux/`, `ai/` and `maker-bundle/`): no candidate file for an entry whose test class + signature failed on fewer branches than that (PR runs: `<owner>:<head branch>`), never on a maintained branch and never in a run that passed on re-run, unless it is annotated. On PR runs these are the PR's own bugs (`pr/SCAN-2026-12-02.md`, Noise); the README header gives their count and BACKLOG.md keeps them. `pr/scan.json` `parser.real_patterns` also classifies the `ListenerIntrospectionInterface" not found` contracts mismatch (5,867 entries on 3 PR branches) as real. Signatures depend on the message, so a repeat with another message is a new entry: the same-test rule keeps both visible.
+`scan.json` `candidate_min_branches` (default 0 = off; 2 suits a repository whose CI runs mostly on pull requests): no candidate file for an entry whose test class + signature failed on fewer branches than that (PR runs: `<owner>:<head branch>`), never on a maintained branch and never in a run that passed on re-run, unless it is annotated. On PR runs these are the PR's own bugs; the README header gives their count and BACKLOG.md keeps them. Signatures depend on the message, so a repeat with another message is a new entry: the same-test rule keeps both visible.
 
-`scan.json` `inherit_decisions_from` (set in `pr/`: `"symfony"`): a sibling state directory of the same repository whose human decisions this one takes. An entry with no decision in its own `manual.json` (none of `status`, `classification_override`, `fixed_by`, `board`, `cause` off its default) takes those fields and `owner` from the sibling's `manual.json` entry of the same id (`<key>#<sig>`), when that one has a decision, and is marked `inherited_from` in `backlog.json` (`inherited` on the board records). Inherited fields are never written to this directory's `manual.json`; an `annotate` that changes one makes the whole decision this directory's own. The sibling's `causes.json` is read under this one's, so an inherited cause keeps its card; the sibling's `manual.json` is a stamp input (a triage there makes this dir stale) and `rebuild-check` copies it. So a signature triaged once in `symfony/` is not triaged again in `pr/`; triage `symfony/` first.
+`scan.json` `inherit_decisions_from` (e.g. `"symfony"` in `pr/`): a sibling state directory of the same repository whose human decisions this one takes. An entry with no decision in its own `manual.json` (none of `status`, `classification_override`, `fixed_by`, `board`, `cause` off its default) takes those fields and `owner` from the sibling's `manual.json` entry of the same id (`<key>#<sig>`), when that one has a decision, and is marked `inherited_from` in `backlog.json` (`inherited` on the board records). Inherited fields are never written to this directory's `manual.json`; an `annotate` that changes one makes the whole decision this directory's own. The sibling's `causes.json` is read under this one's, so an inherited cause keeps its card; the sibling's `manual.json` is a stamp input (a triage there makes this dir stale) and `rebuild-check` copies it. So a signature triaged once in `symfony/` is not triaged again in `pr/`; triage `symfony/` first.

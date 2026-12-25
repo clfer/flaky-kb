@@ -23,7 +23,7 @@ written for those sessions; this page is for people.
 [PROTOCOL.md](PROTOCOL.md) has the full rules.
 
 ## Method and analyses
-- The **method** repository holds what serves any project. It names no target.
+- The **method** repository holds what serves any project, and no project's data.
 - An **analysis** repository follows a set of projects. It adds its `KNOWLEDGE.md` (settings, and where things are), its
   scans, and its notes on each project. It takes the method with `git merge`.
 
