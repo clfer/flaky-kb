@@ -2,7 +2,7 @@
 """Read-only PR status for status-board records (used by the flaky-kb-board-refresh skill).
 
 usage: pr_status.py [--ignore-bots LOGIN,...] [--quiet] < records.json
-stdin: JSON array of records, each {"id", "repo", "pr_url"?, "fix_branch"?, "since"?}
+stdin: JSON array of records, each {"id", "repo", "host"?, "pr_url"?, "fork_repo"?, "fix_branch"?, "since"?}
 (`since` = the record's `pr_checked_at`, written by the refresh skill only; only activity after it is returned,
 all of it when `since` is empty).
 stderr: a progress line every 10 s, none with --quiet.
@@ -17,8 +17,10 @@ after `since`; `author: true` marks the PR author's own; bots are dropped: login
 those given to `--ignore-bots` (bot accounts without the suffix, a setting of the analysis).
 It is "unknown", with `error` and `activity_since`, when one of those reads failed: never an empty list.
 `pushed` (only with state `none` and a `fix_branch`): true or false, whether the branch exists on `fork_repo`;
-"unknown", with `error`, when the record gives no `fork_repo` or the read failed.
-State `unknown`, with `error`: the PR could not be read, or the search for a record's PR failed; never `none`.
+"unknown", with `error`, when the read failed.
+`new_pr_url`: the PR opened from `fix_branch` of `fork_repo`, for a record without `pr_url`; never one from another fork.
+State `unknown`, with `error`: the PR could not be read, the search for a record's PR failed, or the record gives a
+`fix_branch` and no `fork_repo`; never `none`.
 
 Full API works only for repositories attached to the session. Otherwise it
 falls back to the search API plus `git ls-remote` (head SHA): checks and
@@ -158,17 +160,44 @@ def fallback(repo, num, since):
     }
 
 
-def find_pr(repo, branch):
-    """Return (PR url or "", None) or (None, error message)."""
-    res, err = gh("search/issues", "-f", f"q=repo:{repo} is:pr head:{branch}")
+def heads(repo, *refs):
+    """{ref: sha} of a public GitHub repository, without the API; None when git cannot read it."""
+    p = subprocess.run(["git", "ls-remote", f"https://github.com/{repo}", *refs], capture_output=True, text=True,
+                       env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    return None if p.returncode else {ref: sha for sha, ref in (ln.split("\t") for ln in p.stdout.splitlines())}
+
+
+def find_pr(repo, branch, fork):
+    """The newest PR opened from `branch` of `fork`: (its url or "", None) or (None, error message). Never another's: the
+    search's `head:` matches the start of a branch name, in every fork, so a PR it finds counts only when its head is
+    the commit of our branch."""
+    if not fork:
+        return None, "no fork_repo given"
+    owner = fork.split("/")[0].lower()
+    found, err = gh(f"repos/{repo}/pulls", "-f", "state=all", "-f", f"head={owner}:{branch}", "-f", "per_page=100")
+    if not err:  # exact on the owner and the branch; an owner may hold the branch in another fork
+        ours = [x for x in found if x["head"]["ref"] == branch
+                and ((x["head"].get("repo") or {}).get("full_name") or fork).lower() == fork.lower()]
+        return ours[0]["html_url"] if ours else "", None
+    res, err = gh("search/issues", "-f", f"q=repo:{repo} is:pr head:{branch}", "-f", "per_page=100")
     if err:
         return None, err
-    items = res.get("items", [])
-    return items[0]["html_url"] if items else "", None
+    items = {f"refs/pull/{x['number']}/head": x for x in res.get("items", [])}
+    if not items:
+        return "", None
+    ref = f"refs/heads/{branch}"
+    mine, theirs = heads(fork, ref), heads(repo, *items)
+    if mine is None or theirs is None:
+        return None, "git ls-remote failed: the PRs the search found cannot be told from ours"
+    for r, x in items.items():
+        if mine.get(ref) and theirs.get(r) == mine[ref]:
+            return x["html_url"], None
+    unsure = [x["number"] for x in items.values() if (x.get("user") or {}).get("login", "").lower() == owner]
+    return (None, f"#{unsure[0]} may be ours: its head is not our branch's commit") if unsure else ("", None)
 
 
 MR_URL = re.compile(r"^https://([\w.-]+)/([\w./-]+?)/-/merge_requests/(\d+)")
-MR_FIELDS = "iid webUrl state draft diffHeadSha updatedAt userNotesCount headPipeline { status }"
+MR_FIELDS = "iid webUrl state draft diffHeadSha updatedAt userNotesCount headPipeline { status } sourceProject { fullPath }"
 PIPELINE = {"SUCCESS": "success", "FAILED": "failure", "CANCELED": "failure"}
 GITLAB = {}  # host -> client
 
@@ -179,9 +208,9 @@ def gitlab(host):
     return GITLAB.setdefault(host, gitlab_source.Client(host, 1))
 
 
-def merge_request(host, project, since, iid=None, branch=None):
-    """The status of one merge request, by number or as the newest of a source branch; None when there is none."""
-    pick = "mergeRequest(iid: $iid)" if iid else "mergeRequests(sourceBranches: [$branch], first: 1, sort: CREATED_DESC)"
+def merge_request(host, project, since, iid=None, branch=None, fork=""):
+    """The status of one merge request, by number or as the newest from `branch` of `fork`; None when there is none."""
+    pick = "mergeRequest(iid: $iid)" if iid else "mergeRequests(sourceBranches: [$branch], first: 100, sort: CREATED_DESC)"
     var = "$iid: String!" if iid else "$branch: String!"
     fields = MR_FIELDS if iid else f"nodes {{ {MR_FIELDS} }}"
     try:
@@ -191,7 +220,8 @@ def merge_request(host, project, since, iid=None, branch=None):
         return {"state": "unknown", "source": "gitlab", "error": str(e)[:160]}
     if not got:
         return {"state": "unknown", "source": "gitlab", "error": "project not found"}
-    mr = got["mergeRequest"] if iid else (got["mergeRequests"]["nodes"] or [None])[0]
+    mr = got["mergeRequest"] if iid else next(  # another project may have a branch of the same name
+        (x for x in got["mergeRequests"]["nodes"] if ((x["sourceProject"] or {}).get("fullPath") or "").lower() == fork.lower()), None)
     if not mr:
         return {"state": "unknown", "source": "gitlab", "error": "merge request not found"} if iid else None
     state = {"opened": "open", "locked": "open"}.get(mr["state"], mr["state"])
@@ -213,20 +243,20 @@ def gitlab_record(rec):
         out = merge_request(m.group(1), m.group(2), since, iid=int(m.group(3)))
         out.pop("pr_url", None)
         return out
-    out = merge_request(rec["host"], rec["repo"], since, branch=rec["fix_branch"]) if rec.get("fix_branch") else None
+    if rec.get("fix_branch") and not rec.get("fork_repo"):
+        return {"state": "unknown", "source": "gitlab", "error": "no fork_repo given"}
+    out = merge_request(rec["host"], rec["repo"], since, branch=rec["fix_branch"], fork=rec["fork_repo"]) if rec.get("fix_branch") else None
     if out:
         if "pr_url" in out:
             out["new_pr_url"] = out.pop("pr_url")
         return out
     out = {"state": "none", "source": "gitlab"}
-    if rec.get("fix_branch") and rec.get("fork_repo"):
+    if rec.get("fix_branch"):
         p = subprocess.run(["git", "ls-remote", "--heads", f"https://{rec['host']}/{rec['fork_repo']}.git", rec["fix_branch"]],
                            capture_output=True, text=True, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
         out["pushed"] = "unknown" if p.returncode else bool(p.stdout.strip())
         if p.returncode:
             out["error"] = (p.stderr.strip().splitlines() or ["git ls-remote failed"])[-1][:160]
-    elif rec.get("fix_branch"):
-        out.update(pushed="unknown", error="no fork_repo given")
     return out
 
 
@@ -254,7 +284,7 @@ def main():
             continue
         if not re.search(r"/pull/\d+", url) and rec.get("fix_branch"):
             # one incomplete record must not cost the others their line
-            url, err = find_pr(rec["repo"], rec["fix_branch"]) if rec.get("repo") else (None, "no repo given")
+            url, err = find_pr(rec["repo"], rec["fix_branch"], rec.get("fork_repo") or "") if rec.get("repo") else (None, "no repo given")
             if err:
                 print(json.dumps(out | {"state": "unknown", "error": err}, separators=(",", ":")), flush=True)
                 continue
@@ -264,9 +294,7 @@ def main():
         if not m:
             out["state"] = "none"
             if rec.get("fix_branch"):
-                err = "no fork_repo given"
-                if rec.get("fork_repo"):
-                    _, err = gh(f"repos/{rec['fork_repo']}/branches/{rec['fix_branch']}")
+                _, err = gh(f"repos/{rec['fork_repo']}/branches/{rec['fix_branch']}")
                 out["pushed"] = True if err is None else False if "HTTP 404" in err else "unknown"
                 if out["pushed"] == "unknown":
                     out["error"] = err

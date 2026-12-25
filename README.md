@@ -56,7 +56,7 @@ python3 flaky-scan/flaky_scan.py --help
 
 ## Changing the method
 Method files are edited in the method repository only; analyses then merge the change. `selftest` passes before every push
-that touches `flaky-scan/`. The other rules are in [CLAUDE.md](CLAUDE.md).
+that touches `flaky-scan/` or `board/`. The other rules are in [CLAUDE.md](CLAUDE.md).
 
 ## Licence
 Copyright 2026 Clément FERRIER. Free to use, change and share, companies included, but **not to sell**: Apache License 2.0

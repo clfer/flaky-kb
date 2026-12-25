@@ -7660,7 +7660,7 @@ def cmd_selftest(args):
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
                    clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
-                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), method_paths=selftest_method_paths())
+                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), pr_status=selftest_pr_status(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -7670,6 +7670,49 @@ def cmd_selftest(args):
           file=sys.stderr)
     if failed:
         raise SystemExit(1)
+
+
+def selftest_pr_status():
+    """board/pr_status.py finds the pull request of a fix branch, and never another contributor's: {check: passed}."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pr_status", os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "board", "pr_status.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    def pull(n, owner, ref, repo="r-fork"):
+        return {"number": n, "html_url": f"u/{n}", "user": {"login": owner},
+                "head": {"ref": ref, "repo": {"full_name": f"{owner}/{repo}"} if repo else None}}
+
+    def find(api, search=(), shas=None, fork="Me/r-fork"):
+        def gh(path, *a):
+            return ({"items": list(search)}, None) if path == "search/issues" else (None, "HTTP 403") if api is None else (api, None)
+        m.gh = gh
+        m.heads = lambda repo, *refs: None if shas is None else {r: shas[r] for r in refs if r in shas}
+        return m.find_pr("o/r", "fix-a", fork)
+    ours, longer, other = pull(1, "Me", "fix-a"), pull(2, "Me", "fix-a-b"), pull(3, "you", "fix-a")
+    tip = {"refs/heads/fix-a": "s1", "refs/pull/1/head": "s1", "refs/pull/2/head": "s2", "refs/pull/3/head": "s3"}
+    got = {}
+
+    class Host:
+        def graphql(self, query, **kw):
+            return {"project": {"mergeRequests": {"nodes": [dict(
+                iid=n, webUrl=f"https://h.x/o/r/-/merge_requests/{n}", state="opened", draft=False, diffHeadSha="s", updatedAt="2026-01-01",
+                userNotesCount=0, headPipeline=None, sourceProject={"fullPath": src}) for n, src in ((5, "you/r"), (4, "issue/r-1"))]}}}
+    m.gitlab = lambda host: Host()
+    rec = {"id": "x", "host": "h.x", "repo": "o/r", "fix_branch": "fix-a"}
+    got["gitlab"], got["gitlab, no fork"] = m.gitlab_record({**rec, "fork_repo": "issue/r-1"}), m.gitlab_record(rec)
+    return {
+        "api: our branch": find([ours]) == ("u/1", None),
+        "api: a deleted fork is still ours": find([pull(1, "Me", "fix-a", None)]) == ("u/1", None),
+        "api: the same branch in another fork of ours": find([pull(1, "Me", "fix-a", "r2")]) == ("", None),
+        "no api: confirmed by the commit, wherever the search puts it": find(None, [other, longer, ours], tip) == ("u/1", None),
+        "no api: another's branch of the same name is none": find(None, [other], tip) == ("", None),
+        "no api: one of ours that is not confirmed is unknown": find(None, [longer], tip)[0] is None,
+        "no api: git refused is unknown": find(None, [ours])[0] is None,
+        "no fork_repo is unknown": find([ours], fork="") == (None, "no fork_repo given"),
+        "gitlab: the merge request of our project": got["gitlab"].get("new_pr_url", "").endswith("/4"),
+        "gitlab: no fork_repo is unknown": got["gitlab, no fork"]["state"] == "unknown"}
 
 
 def selftest_listing():
