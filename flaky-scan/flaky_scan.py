@@ -4511,7 +4511,8 @@ def cmd_candidates(args):
                    f"- Base branch to try: **{branches[0]}** (lowest branch with an occurrence); first check lower maintained "
                    f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (PROTOCOL.md section 1 step 3)."),
                   f"- Test: `{tp}`" if tp else f"- Signature `{md(e['key'])}` is not a single test: find the failing test in the run logs first.",
-                  "- Duplicates: search merged PRs and issues by method name (PROTOCOL.md section 1 step 2).",
+                  "- Duplicates first, before any investigation: someone else's pull request, open, draft, merged or closed, and issues, by method "
+                  "name (PROTOCOL.md section 1 step 2 and \"Someone else's pull request\"). An open one that is not a draft stops the work.",
                   "- Intent first: write what the test must catch before the mechanism (PROTOCOL.md section 1, step 0b).",
                   "- Repro: " + ("Windows only: KNOWLEDGE.md key Windows repro (fork Actions). " if windows_only else "")
                   + "Inject the delay, clock shift or leftover state at the suspected point rather than looping "
@@ -7687,13 +7688,17 @@ def selftest_pr_status():
 
     def find(api, search=(), shas=None, fork="Me/r-fork"):
         def gh(path, *a):
+            asked.append((path, a))
             return ({"items": list(search)}, None) if path == "search/issues" else (None, "HTTP 403") if api is None else (api, None)
         m.gh = gh
-        m.heads = lambda repo, *refs: None if shas is None else {r: shas[r] for r in refs if r in shas}
+        m.heads = lambda repo, *refs: None if shas is None else {
+            r: s for r, s in shas.items() if r in refs or refs == ("refs/heads/*",) and r.startswith("refs/heads/")}
         return m.find_pr("o/r", "fix-a", fork)
     ours, longer, other = pull(1, "Me", "fix-a"), pull(2, "Me", "fix-a-b"), pull(3, "you", "fix-a")
     tip = {"refs/heads/fix-a": "s1", "refs/pull/1/head": "s1", "refs/pull/2/head": "s2", "refs/pull/3/head": "s3"}
-    got = {}
+    got, asked = {}, []
+    find([ours])
+    path, params = asked[0]
 
     class Host:
         def graphql(self, query, **kw):
@@ -7705,11 +7710,15 @@ def selftest_pr_status():
     got["gitlab"], got["gitlab, no fork"] = m.gitlab_record({**rec, "fork_repo": "issue/r-1"}), m.gitlab_record(rec)
     return {
         "api: our branch": find([ours]) == ("u/1", None),
+        "api: asked by owner and branch, closed ones too": path == "repos/o/r/pulls" and {"head=me:fix-a", "state=all"} <= set(params),
+        "api: a longer branch name is not ours": find([longer]) == ("", None),
+        "api: the newest of several": find([ours, pull(7, "Me", "fix-a"), longer]) == ("u/7", None),
         "api: a deleted fork is still ours": find([pull(1, "Me", "fix-a", None)]) == ("u/1", None),
         "api: the same branch in another fork of ours": find([pull(1, "Me", "fix-a", "r2")]) == ("", None),
         "no api: confirmed by the commit, wherever the search puts it": find(None, [other, longer, ours], tip) == ("u/1", None),
         "no api: another's branch of the same name is none": find(None, [other], tip) == ("", None),
         "no api: one of ours that is not confirmed is unknown": find(None, [longer], tip)[0] is None,
+        "no api: the pull request of another branch of ours is none": find(None, [longer], {**tip, "refs/heads/fix-a-b": "s2"}) == ("", None),
         "no api: git refused is unknown": find(None, [ours])[0] is None,
         "no fork_repo is unknown": find([ours], fork="") == (None, "no fork_repo given"),
         "gitlab: the merge request of our project": got["gitlab"].get("new_pr_url", "").endswith("/4"),

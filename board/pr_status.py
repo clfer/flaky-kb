@@ -10,7 +10,7 @@ stdout: one compact JSON line per record:
   {"id", "pr", "state": open|closed|merged|none|unknown, "pushed"?, "draft", "head",
    "checks": {"success": n, "failure": n, "pending": n} | "unknown" | "none" | "n/a",
    "new": [{"at", "user", "kind", "author"?, "state"?, "event"?, "text"?}] | "unknown",
-   "source": api|search, "error"?}
+   "updated": time of the PR's last activity, "source": api|search, "error"?}
 `new` lists, oldest first, the reviews, comments, line comments and timeline
 events (draft/ready, closed/reopened/merged, review requests, labels, pushes)
 after `since`; `author: true` marks the PR author's own; bots are dropped: logins ending in `[bot]` and
@@ -136,7 +136,7 @@ def full(repo, num, since):
         "state": state, "draft": pr.get("draft", False), "head": pr["head"]["sha"][:10],
         "checks": checks(repo, pr["head"]["sha"]) if state == "open" else "n/a",
         "new": sorted(new, key=lambda row: row["at"]),
-        "source": "api",
+        "updated": pr.get("updated_at"), "source": "api",
     }
     if failed:
         out.update(new="unknown", error=failed, activity_since=not since or (pr.get("updated_at") or "") > since)
@@ -156,7 +156,7 @@ def fallback(repo, num, since):
         "head": p.stdout.split()[0][:10] if p.stdout else None,
         "checks": "unknown", "new": "unknown", "comments": item.get("comments", 0),
         "activity_since": not since or (item.get("updated_at") or "") > since,
-        "source": "search",
+        "updated": item.get("updated_at"), "source": "search",
     }
 
 
@@ -178,7 +178,7 @@ def find_pr(repo, branch, fork):
     if not err:  # exact on the owner and the branch; an owner may hold the branch in another fork
         ours = [x for x in found if x["head"]["ref"] == branch
                 and ((x["head"].get("repo") or {}).get("full_name") or fork).lower() == fork.lower()]
-        return ours[0]["html_url"] if ours else "", None
+        return max(ours, key=lambda x: x["number"])["html_url"] if ours else "", None
     res, err = gh("search/issues", "-f", f"q=repo:{repo} is:pr head:{branch}", "-f", "per_page=100")
     if err:
         return None, err
@@ -186,13 +186,15 @@ def find_pr(repo, branch, fork):
     if not items:
         return "", None
     ref = f"refs/heads/{branch}"
-    mine, theirs = heads(fork, ref), heads(repo, *items)
+    mine, theirs = heads(fork, "refs/heads/*"), heads(repo, *items)
     if mine is None or theirs is None:
         return None, "git ls-remote failed: the PRs the search found cannot be told from ours"
-    for r, x in items.items():
-        if mine.get(ref) and theirs.get(r) == mine[ref]:
-            return x["html_url"], None
-    unsure = [x["number"] for x in items.values() if (x.get("user") or {}).get("login", "").lower() == owner]
+    ours = [x for r, x in items.items() if mine.get(ref) and theirs.get(r) == mine[ref]]
+    if ours:
+        return max(ours, key=lambda x: x["number"])["html_url"], None
+    others = {sha for r, sha in mine.items() if r != ref}  # a PR of another branch of ours: another record's
+    unsure = [x["number"] for r, x in items.items() if (x.get("user") or {}).get("login", "").lower() == owner
+              and theirs.get(r) not in others]
     return (None, f"#{unsure[0]} may be ours: its head is not our branch's commit") if unsure else ("", None)
 
 
@@ -233,7 +235,7 @@ def merge_request(host, project, since, iid=None, branch=None, fork=""):
             "head": (mr["diffHeadSha"] or "")[:10] or None,
             "checks": "n/a" if state != "open" else c if sum(c.values()) else "none",
             "new": "unknown", "comments": mr["userNotesCount"], "activity_since": not since or mr["updatedAt"] > since,
-            "source": "gitlab"}
+            "updated": mr["updatedAt"], "source": "gitlab"}
 
 
 def gitlab_record(rec):
@@ -294,7 +296,9 @@ def main():
         if not m:
             out["state"] = "none"
             if rec.get("fix_branch"):
-                _, err = gh(f"repos/{rec['fork_repo']}/branches/{rec['fix_branch']}")
+                err = "no fork_repo given"
+                if rec.get("fork_repo"):
+                    _, err = gh(f"repos/{rec['fork_repo']}/branches/{rec['fix_branch']}")
                 out["pushed"] = True if err is None else False if "HTTP 404" in err else "unknown"
                 if out["pushed"] == "unknown":
                     out["error"] = err
