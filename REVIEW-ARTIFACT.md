@@ -35,7 +35,8 @@ by hand in 2026-12; change it when a review shows a section is missing or unused
    (`holds` / `weak` / `refuted` / `not checked`). Include the mechanism's fingerprint in the failing logs
    (`PATTERNS.md` section 2, "A repro shows sensitivity, not the cause") and the hypotheses that were ruled out.
 6. **The resolution.** The diff. A small table of the candidate fixes considered, with a column "still catches the
-   real bug?" (where a fix that only silences the failure shows). The mutation check (what was broken in the product
+   real bug?" (where a fix that only silences the failure shows); someone else's draft, when the record has an `other_pr_url`,
+   is one of them, with why ours differs. The mutation check (what was broken in the product
    code, and that the fixed test fails). The injected repro before and after. What is no longer checked, or
    "nothing". **Windows-load fallback** (`PROTOCOL.md` section 1): the real fix of commit 1 as above, its cost (time
    added, extra steps), the decision to move the tests to `transient-on-windows` and who made it, then commit 2's

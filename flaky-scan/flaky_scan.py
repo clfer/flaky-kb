@@ -4307,14 +4307,15 @@ BOARD_GROUPS = (("regressed", "again"), ("regressed", "open"), ("board", ""), ("
                 ("todo", "nocause"), ("others", "realsig"), ("others", "ruled"), ("others", "expired"),
                 ("others", "fixed"), ("others", "unattributed"))
 # Pairs the site shows in parts, which `pages` tells apart (site_group) once the state directories are merged.
-FIX_FOLDS = ("wip", "open", "hold", "merged", "closed", "release")
+FIX_FOLDS = ("wip", "open", "already-open", "hold", "merged", "closed", "release")
 SITE_SPLITS = {("board", ""): FIX_FOLDS, ("others", "fixed"): ("fixed-here", "fixed-elsewhere")}
 # Board stage -> the state fix-states.json holds: all the public repository and site know of a stage.
 STAGE_STATES = {
     **dict.fromkeys(("investigating", "fix-proposed", "in-review", "rework", "green"), "wip"),
     **dict.fromkeys(("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change"), "open"),
     **dict.fromkeys(("on-hold", "maintainer-hold"), "hold"),
-    "merged": "merged", "rejected": "closed", "already-fixed": "already-fixed", "dropped": "dropped"}
+    "merged": "merged", "rejected": "closed", "already-fixed": "already-fixed", "already-open": "already-open",
+    "dropped": "dropped"}
 
 
 def board_group(e, causes=None, skip=(), cutoff=""):
@@ -8329,6 +8330,7 @@ def selftest_board_groups():
         **{(x, pr): "open" for x in ("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change")
            for pr in (True, False)},
         **{(x, pr): f for x, f in (("on-hold", "hold"), ("maintainer-hold", "hold"), ("merged", "merged"), ("already-fixed", "release"),
+                                   ("already-open", "already-open"),
                                    ("dropped", "release")) for pr in (True, False)},
         ("rejected", True): "closed", ("rejected", False): "release"}
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html"), encoding="utf-8") as f:
@@ -8928,11 +8930,14 @@ def selftest_release(a, here, bare, git, ids):
         with open(path, "w", encoding="utf-8") as f:
             f.write(x)
         return said(write_fix_states, records=path)
-    board = {**{i: "merged" for i in show("pull-requests.json")}, "zz-1": "dropped", "zz-3": "green", "zz-9": "dropped"}
+    board = {**{i: "merged" for i in show("pull-requests.json")}, "zz-1": "dropped", "zz-3": "already-open", "zz-9": "dropped"}
     lines = "\n".join(["a notice", *(json.dumps({"id": i, "data": {"stage": x, "note": "n"}}) for i, x in board.items())])
     c["states written, coarse, every record"] = states(lines) == (
         f"fix-states: {len(board)} records written", ["ended (dropped), entries still open: zz-9 (1)"]) and show("fix-states.json")[
-        "states"] == dict(sorted({**board, "zz-3": "wip"}.items()))
+        "states"] == dict(sorted(board.items()))
+    c["a stage before the pull request is wip"] = states(json.dumps({**board, "zz-3": "green"}))[0].endswith("written") and show(
+        "fix-states.json")["states"]["zz-3"] == "wip"
+    states(json.dumps(board))
     tip = git(bare, "rev-parse", "main")
     c["same states, same day: no commit"] = states(json.dumps(board))[0] == "fix-states: up to date" and git(bare, "rev-parse", "main") == tip
     c["states refused"] = [w for w, r in (
