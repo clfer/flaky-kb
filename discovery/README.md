@@ -43,7 +43,7 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 | `scan` | the 90-day check found 3 or more distinct flaky tests or causes, or re-runs that pass in logs that name no test: worth a full scan. Once scanned, it waits for the user's decision to set up a stack |
 | `partial` | no stack, fixed one by one: 1 or 2 distinct flaky tests or causes (single-fix handoff), or more when the user chose single fixes |
 | `no` | failures are infrastructure or deterministic, or the logs expire before they can be read |
-| `excluded` | not scannable: skeleton, the test tool itself, rewritten history, CI outside GitHub Actions |
+| `excluded` | not scannable: skeleton, the test tool itself, rewritten history, CI on neither GitHub Actions nor a GitLab the scanner reads |
 | `unchecked` | no check yet: the page groups it by the user's decision, with a button to move it |
 
 ## 3. The 90-day check (read-only)
@@ -60,7 +60,7 @@ The question: does the repo's GitHub Actions CI have flaky tests? Run it whole o
 - Verdict: section 2's table. Write it on the board as soon as it is reached, repo by repo.
 
 ### 3.1 Local
-One session for all the repos of a batch (Sonnet 5.5 medium), one repo after another: they share one API quota. No analyst,
+One session for all the repos of a batch (Sonnet, medium), one repo after another: they share one API quota. No analyst,
 no cloud session: `gh` reads the logs (`LOCAL.md` section 1). For each repo:
 1. List the workflows that run PHPUnit and the events they ran on in the window. Read one failed log per workflow: does it
    name its tests in a form the scanner parses (`flaky-scan/README.md`)? If not, look for a parser option before scanning.
@@ -82,8 +82,8 @@ After a `scan` verdict, the setup session moves the directory to `flaky-scan/<na
 user has read the result.
 
 ### 3.2 Cloud
-One session per repo (~$0.03): `create_session` with `source_url` = the upstream repo, `sparse_checkout_paths: [".github"]`,
-`clone_depth: 1`, `model: "haiku"`, `effort: "low"`, `permission_mode: "auto"`, tag `flaky-check`. Collect with one `send_later`
+One session per repo: `create_session` with `source_url` = the upstream repo, `sparse_checkout_paths: [".github"]`,
+`clone_depth: 1`, `model: "sonnet"`, `effort: "medium"` (PROTOCOL.md section 0, Token cost rule 6), `permission_mode: "auto"`, tag `flaky-check`. Collect with one `send_later`
 (~8 min) and `list_events` (`kinds: ["result"]`), then archive. Brief (fill `<repo>` and the window):
 
 > Read-only feasibility check: does `<repo>` have flaky tests in its GitHub Actions CI? Do not push, comment, fork or change anything. Use the GitHub MCP tools or `gh api` on this repo only.
@@ -98,15 +98,15 @@ One session per repo (~$0.03): `create_session` with `source_url` = the upstream
 
 Lessons of the cloud checks (2026-12-03): step 3 (failed-then-passed re-runs) is what separates real flakes from red CI; push-only sampling
 missed it for doctrine/orm. A 150-line tail often names no test (cakephp: 12 of 15): say so instead of concluding "no".
-The checks ran on Haiku and were not re-verified: a setup session re-checks the run ids it relies on first.
+Those checks ran on Haiku (~$0.03 each) and were not re-verified: a setup session re-checks the run ids it relies on first.
 PHPUnit's "Warnings output" section lists tests too: count only "Errors output" and "Failures output" (PHP-CS-Fixer,
 2026-12-04: about 70 "failures" in one push run were recurring warnings).
 
 ## 4. Analyst (cloud only, one per `to-check` repo)
 Locally, the session of section 3.1 does this work itself and writes the same documents.
 
-Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
-section 3.2, so it can read Actions). Brief: section 3.2's steps, then:
+Started by the discovery triage session with the `create_session` call of section 3.2 (its source is the upstream repo, so it
+can read Actions). Brief: section 3.2's steps, then:
 > On the private board "<board title>" (`KNOWLEDGE.md` "This analysis"), `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
 > `ifVersion`; fields `status`, `summary`, `detail`, `stack`, `updated_at`, `updated_by` per section 2 of `discovery/README.md` in the method repository) and
 > write a handoff in collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools, put
