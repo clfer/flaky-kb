@@ -4087,7 +4087,7 @@ def kb_patterns(path, section="6"):
     rows = []
     first = text[:m.start(1)].count("\n") + 1 if m else 0
     for n, line in enumerate(m.group(1).splitlines() if m else [], first):
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", re.sub(r"^\||(?<!\\)\|$", "", line.strip()))]
         if len(cells) < 3 or cells[0] in ("Signature", "") or set(cells[0]) <= set("-"):
             continue
         frags = []
@@ -4121,6 +4121,13 @@ def repro_notes(repro_dir):
         with open(path, encoding="utf-8") as f:
             out_.append((os.path.relpath(path, os.path.dirname(repro_dir)).replace(os.sep, "/"), f.read()))
     return out_
+
+
+def note_named(first_line, board):
+    """Whether the first line of an investigation note names the board record: its whole id (`# fix-12: …`), or `fix #12`,
+    an older form of fix-12. The number alone is not enough: every stack has its own 12."""
+    ids = [re.escape(board)] + ([rf"fix #0*{board[4:].lstrip('0')}"] if re.fullmatch(r"fix-0*[1-9]\d*", board) else [])
+    return bool(board) and bool(re.search(rf"(?<![\w-])(?:{'|'.join(ids)})(?![\w-])", first_line))
 
 
 def short_component(e):
@@ -4491,8 +4498,9 @@ def cmd_candidates(args):
                       f"(`{md(r[3][0][:60]) if r[3] else '?'}`)" for path, r in kb_hits)
             if kb_hits else "none matched"))
         cls_short = e["key"].split("::")[0].split("\\")[-1] if "::" in e["key"] else None
-        note_hits = [n_ for n_, text_ in notes if (cls_short and f"{cls_short}::{meth}" in text_) or (e.get("board") and re.search(
-            r"\b" + re.escape(e["board"].replace("fix-", "")) + r"\b", text_.split("\n", 1)[0]))]
+        held_by = effective_board(e, causes)
+        note_hits = [n_ for n_, text_ in notes if (cls_short and f"{cls_short}::{meth}" in text_)
+                     or note_named(text_.split("\n", 1)[0], held_by)]
         lines.append("- Investigation notes: " + (", ".join(
             f"[{n_}]({os.path.relpath(os.path.join(os.path.dirname(kb_path), n_), outdir).replace(os.sep, '/')})"
             for n_ in note_hits) if note_hits else "none (write one from `repro/TEMPLATE.md` when you investigate)"))
@@ -6584,7 +6592,25 @@ def cmd_selftest(args):
     if layouts != {"section 6": [s6], "targets": [acme], "both": [("KNOWLEDGE.md", s6[1]), acme]} or method_rows < 1:
         failed.append("pattern_rows")
         print(f"FAIL pattern_rows: got {layouts}, {method_rows} method rows", file=sys.stderr)
-    cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None, pattern_rows=None)
+    # the method's own table: 3 cells a row, no file name as a signature, and an escaped pipe that splits no cell
+    own_rows = kb_patterns(default_patterns(), "1")
+    with open(default_patterns(), encoding="utf-8") as f:
+        table = f.read().split("\n## 1. ", 1)[1].split("\n## ", 1)[0]
+    wide = [ln[:60] for ln in table.splitlines() if ln.startswith("|") and len(re.findall(r"(?<!\\)\|", ln)) != 4]
+    files_ = [f_ for r in own_rows for f_ in r[3] if f_.endswith(".md")]
+    clock = next((r for r in own_rows if "createFromFormat()" in r[0]), ("", ""))
+    if wide or files_ or not clock[0].endswith("`|`)") or not clock[1].startswith("a second boundary"):
+        failed.append("method_patterns")
+        print(f"FAIL method_patterns: not 3 cells {wide}, file names {files_}, clock row {clock[:2]}", file=sys.stderr)
+    # note_named: the whole record id, never the number of another stack's record
+    named = [note_named(ln, b) for ln, b in (("# fix-02: A::t", "fix-02"), ("# lw-02: A::t", "lw-02"), ("# fix #40: A::t", "fix-40"),
+                                             ("# A repro (DST, fix-25)", "fix-25"), ("# lw-02: A::t", "fix-02"), ("# fix-02: A::t", "lw-02"),
+                                             ("# fix-02-sqlcommon: A::t", "fix-02"), ("# fix #400: A::t", "fix-40"), ("# A::t", ""))]
+    if named != [True] * 4 + [False] * 5:
+        failed.append("note_named")
+        print(f"FAIL note_named: got {named}", file=sys.stderr)
+    cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None, pattern_rows=None, method_patterns=None,
+                 note_named=None)
     st.done = len(cases)
     r = subprocess.run(["git", "-C", here, "ls-files"], capture_output=True, text=True)
     tracked = [f for f in r.stdout.splitlines() if re.search(r"(^|/)(out/|backlog\.json$|BACKLOG\.md$|candidates/)", f)]
